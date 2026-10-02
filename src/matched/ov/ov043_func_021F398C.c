@@ -32,7 +32,7 @@ typedef struct {
 
 extern E d_021F4490[];
 
-extern u32 func_0201210C(void *a);
+extern void *func_0201210C(void *a);
 extern u32 func_02188C80(u32 a);
 extern int *func_021897BC(u32 a, int b);
 extern u32 func_020120F4(u32 a);
