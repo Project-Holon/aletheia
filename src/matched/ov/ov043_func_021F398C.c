@@ -34,12 +34,15 @@ extern E d_021F4490[];
 
 struct Ctx;
 extern void *func_0201210C(const struct Ctx *p);
-extern u32 func_02188C80(void *a);
+typedef unsigned char  u8;
+struct Big;
+struct Desc;
+extern void *func_02188C80(void *p);
 extern int *func_021897BC(char *p, int idx);
-extern u32 func_020120F4(u32 a);
-extern u32 func_02012EC4(u32 a);
+extern void *func_020120F4(const struct Ctx *p);
+extern u8 *func_02012EC4(struct Big *p);
 extern int *func_0200B3A4(u32 a, u32 b);
-extern int func_020122C0(void *a, int b, void *cb, int c);
+extern struct Desc *func_020122C0(void *owner, void *a, void *b, u32 size);
 extern int func_021F3AC0(void *a, int *b);
 
 BOOL func_021F398C(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *mdfi)
