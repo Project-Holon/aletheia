@@ -19,7 +19,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern int func_0201296C(int a);
-extern void func_02014314(int a, u16 b);
+extern void func_02014314(char *a0, int a1);
 typedef unsigned int   u32;
 extern u8 *func_021F37A4(u32 a);
 
