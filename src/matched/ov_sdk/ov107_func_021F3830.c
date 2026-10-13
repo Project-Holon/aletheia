@@ -19,7 +19,7 @@
  *           zero in r4/r2 the other way round and cost 3 bytes at +0x0080.
  *
  * symbols:
- *   func_02088234  0x02088234  arm
+ *   OS_Terminate  0x02088234  arm
  */
 
 typedef unsigned char u8;
@@ -47,7 +47,7 @@ typedef struct {
 
 enum SegType { SEG_A, SEG_B, SEG_C };
 
-extern void func_02088234(void);
+extern void OS_Terminate(void);
 
 
 void MBi_SetSegmentInfo(const RomHeader *hdr, enum SegType *list, SegInfo *seg, u32 *child_recv)
