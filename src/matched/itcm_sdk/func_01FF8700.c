@@ -1,5 +1,5 @@
 /*
- * function: func_01FF8700
+ * function: OSi_ReadCardRom32
  * address:  0x01FF8700
  * packet:   pkt_01FF8700
  * region:   arm9_autoload0_ITCM
@@ -15,7 +15,7 @@ typedef unsigned int u32;
 typedef volatile u8 vu8;
 typedef volatile u32 vu32;
 
-void func_01FF8700(u32 src, void *dst, int len)
+void OSi_ReadCardRom32(u32 src, void *dst, int len)
 {
     u32 ctrl_start = (*(vu32 *)OS_HEADER_CARD_CTRL & ~0x07000000) | 0xA1000000;
     int pos = -(int)(src & (OS_CARD_PAGE_SIZE - 1));
