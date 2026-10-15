@@ -14,7 +14,7 @@
  * symbols:
  *   g_02150B0C                     0x02150B0C  data
  *   g_02150C1C                     0x02150C1C  data
- *   g_020A84A0                     0x020A84A0  data
+ *   fsi_str_slash                     0x020A84A0  data
  *   FSi_CopySafeString             0x02078018  arm
  *   FS_FindArchive                 0x02077EB8  arm
  *   FSi_DecrementSjisPositionToSlash 0x02078834  arm
@@ -39,7 +39,7 @@ typedef struct FsArchiveBss {
 
 extern FsArchiveBss g_02150B0C;
 extern char g_02150C1C[260];    /* current_dir_path */
-extern const char g_020A84A0[]; /* "/" */
+extern const char fsi_str_slash[]; /* "/" */
 
 extern int FSi_CopySafeString(char *dst, int dstlen, const char *src, int srclen, BOOL *stickyFailure);
 extern FSArchive *FS_FindArchive(const char *name, int name_len);
