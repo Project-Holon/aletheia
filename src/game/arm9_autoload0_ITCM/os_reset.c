@@ -21,6 +21,7 @@
  *   OSi_CpuClear32     0x01FF852C  arm
  */
 #include "../types.h"
+#include "../sdk_ioreg.h"
 
 /* hand-written in the original: Thumb hash loop with hand register use, one SDK line-table row per instruction */
 asm BOOL OSi_VerifyStaticSegmentHash(const u8 *src, u32 len, const void *digest)
@@ -213,7 +214,6 @@ void OSi_DoResetSystem(void)
 
 #define HW_DTCM_SYSRV_OFS_INTR_VECTOR 0x3c
 
-#define REG_SUBPINTF_ADDR             0x04000180
 
 #define HW_EXCP_VECTOR_MAIN           0x02FFFD9C
 

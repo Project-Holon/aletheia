@@ -151,7 +151,7 @@ BOOL CARDi_Request(CARDiCommon *p, int req_type, int retry_count)
         }
         if (req_type == 0)
         {
-            const u32 arg = (u32)p->cmd;
+            const u32 arg = (uptr)p->cmd;
 
             while (PXI_SendWordByFifo(11, arg, 1) < 0)
             {
@@ -388,7 +388,7 @@ void CARDi_IdentifyBackupCore(CARDiCommon *p)
 {
     (void)CARDi_Request(p, 2, 1);
     p->cmd->src = 0;
-    p->cmd->dst = (u32)CARDi_backup_cache_page_buf;
+    p->cmd->dst = (uptr)CARDi_backup_cache_page_buf;
     p->cmd->len = 1;
     (void)CARDi_Request(p, 6, 1);
 }
