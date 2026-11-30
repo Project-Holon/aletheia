@@ -30,6 +30,10 @@ boundary kept as large as the evidence allows.
 usage: python tools/datareg.py [--region arm9 --region ov203 ...]
                                (no --region: arm9 and every overlay)
        python tools/datareg.py --report     per-region coverage table
+       python tools/datareg.py --retype-cross [--region ovNNN ...]
+                                            retype only the objects that point at functions of an
+                                            overlay loaded with theirs; boundaries stay
+                                            (externs of such targets carry "region")
 """
 from __future__ import annotations
 
@@ -270,13 +274,76 @@ def numeric_elem(addr, b):
     return "u8", n
 
 
+# Functions of other overlays the current region's data may point at (see cross_overlay_entries):
+# {start: (overlay, thumb)}.  Set per region by build_region; empty for arm9 and twl.
+CROSS = {}
+
+
 def resolve(v, syms):
-    """(target address, addend) if v names a known symbol (thumb bit aware)."""
-    if v in syms:
+    """(target address, addend) if v names a known symbol (thumb bit aware).
+    A function of another overlay (CROSS) matches only its exact entry: start + 1 for Thumb,
+    start for ARM."""
+    if v in syms and not CROSS.get(v, (None, False))[1]:
         return v, 0
-    if v & 1 and (v - 1) in syms:
+    if v & 1 and (v - 1) in syms and CROSS.get(v - 1, (None, True))[1]:
         return v - 1, 1
     return None
+
+
+SYMLINE_REGION_RE = re.compile(r"^ \*\s+\w+\s+0x[0-9A-Fa-f]{8}\s+(?:thumb|arm)\s+(ov\d{3})\b", re.M)
+
+
+def cross_overlay_entries(layout, region):
+    """{start: (overlay, thumb)} of the functions of the overlays that `region` is loaded with.
+
+    An overlay counts as loaded with `region` when the region's own src/game code calls into it
+    (a symbols: line that names the overlay) and its RAM range does not overlap the region's.
+    A start is kept only when no other overlay outside the region's range has a function there,
+    named or not: the word alone cannot say which one it means (the field gimmick and event tables
+    of ov021, whose overlay depends on the map).  build_region and retype_cross also refuse an
+    object whose targets lie in two overlays that overlap each other (they are never loaded together)."""
+    rng = {}
+    for o in layout["overlays"]:
+        rng["ov%03d" % o["id"]] = (o["ram_start"], o["ram_start"] + o["code_size"])
+    if region not in rng:
+        return {}
+    lo, hi = rng[region]
+    named = set()
+    d = os.path.join(ROOT, "src", "game", region)
+    for dirpath, _dirs, files in os.walk(d):
+        for f in files:
+            if f.endswith((".c", ".h")):
+                with open(os.path.join(dirpath, f), encoding="utf-8", errors="replace") as fh:
+                    named.update(SYMLINE_REGION_RE.findall(fh.read()))
+    outside = {x for x in rng if x != region and not (rng[x][0] < hi and lo < rng[x][1])}
+    named &= outside
+    seen = {}
+    path = os.path.join(ROOT, "layout", "function_addrs.tsv")
+    with open(path, encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            t = line.rstrip("\n").split("\t")
+            if t[0] in outside:
+                seen.setdefault(int(t[1], 16), set()).add((t[0], t[3] == "thumb"))
+    return {a: next(iter(s)) for a, s in seen.items() if len(s) == 1 and next(iter(s))[0] in named}
+
+
+def cross_targets_conflict(layout, c, syms):
+    """True when classification `c` points into two overlays of CROSS that overlap in RAM."""
+    regs = []
+    for t in c.get("targets", []):
+        if t:
+            r = resolve(int(t, 16), syms)
+            if r and r[0] in CROSS:
+                regs.append(CROSS[r[0]][0])
+    return overlays_overlap(layout, regs)
+
+
+def overlays_overlap(layout, regions):
+    """True when two of the overlays `regions` overlap in RAM (they are never loaded together)."""
+    rng = {"ov%03d" % o["id"]: (o["ram_start"], o["ram_start"] + o["code_size"]) for o in layout["overlays"]}
+    rs = sorted(set(regions))
+    return any(rng[x][0] < rng[y][1] and rng[y][0] < rng[x][1] for i, x in enumerate(rs) for y in rs[i + 1:])
 
 
 def classify(addr, b, syms):
@@ -392,12 +459,22 @@ def build_region(layout, region, lo_hi, arm9_labels, datamap, old_names, matched
         segs.append((s, b[s - lo:e - lo]))
 
     # symbol universe for pointer resolution: in-tail starts (grow as strings
-    # split, but strings are never pointer targets of interest) + externs.
+    # split, but strings are never pointer targets of interest) + externs
+    # + the functions of the overlays loaded with this one.
     syms = set(starts) | {a for a in known if not (lo <= a < hi)}
+    CROSS.clear()
+    if region != "arm9":
+        CROSS.update(cross_overlay_entries(layout, region))
+        syms |= set(CROSS)
 
     objs = []
+    cross_saved = dict(CROSS)
     for s, sb in segs:
         c = classify(s, sb, syms)
+        if cross_saved and cross_targets_conflict(layout, c, syms):
+            CROSS.clear()
+            c = classify(s, sb, syms - set(cross_saved))
+            CROSS.update(cross_saved)
         if c["kind"] == "string":
             for k, (a2, sb2) in enumerate(split_strings(s, sb)):
                 e2 = set(ev[s]) if k == 0 else {"str"}
@@ -418,7 +495,10 @@ def build_region(layout, region, lo_hi, arm9_labels, datamap, old_names, matched
             if t:
                 v = int(t, 16)
                 r = resolve(v, syms)
-                if r and not (lo <= r[0] < hi):
+                if r and r[0] in CROSS and r[0] not in known:
+                    externs[r[0]] = {"addr": hx(r[0]), "name": "func_%08X" % r[0], "kind": "func",
+                                     "region": CROSS[r[0]][0]}
+                elif r and not (lo <= r[0] < hi):
                     nm = known.get(r[0], "g_%08X" % r[0])
                     kind = "func" if nm.startswith("func_") else "data"
                     externs[r[0]] = {"addr": hx(r[0]), "name": ("func_%08X" % r[0]) if kind == "func" else (arm9_data or {}).get(r[0], "g_%08X" % r[0]),
@@ -565,11 +645,73 @@ def report(layout, reg):
           % (len(rows), to, tc, td, td - tc, len(missing), " ".join(missing)))
 
 
+def retype_cross(layout, reg, regions):
+    """Retype, in place, the objects of an existing registry that hold pointers to functions of an
+    overlay loaded with theirs (cross_overlay_entries).  Object boundaries, names and every other
+    object stay as they are; an object is changed only when its old classification reproduces
+    without those functions (otherwise it is reported and left alone)."""
+    total = Counter()
+    for r in regions:
+        R = reg.get(r)
+        if R is None or not re.fullmatch(r"ov\d{3}", r):
+            continue
+        cross = cross_overlay_entries(layout, r)
+        if not cross:
+            continue
+        base, img, _ = region_image(layout, r)
+        old_syms = {int(o["addr"], 16) for o in R["objects"]} | {int(e["addr"], 16) for e in R["externs"]}
+        for o in R["objects"]:
+            for t in o.get("targets", []):
+                if t:
+                    v = int(t, 16)
+                    old_syms.add(v & ~1 if v & 1 and (v & ~1) not in old_syms and v not in old_syms else v)
+        ext = {int(e["addr"], 16): e for e in R["externs"]}
+        for o in R["objects"]:
+            if o["kind"] in ("string", "zero"):
+                continue
+            a = int(o["addr"], 16)
+            b = img[a - base:a - base + o["size"]]
+            CROSS.clear()
+            before = classify(a, b, old_syms)
+            CROSS.update(cross)
+            after = classify(a, b, old_syms | set(cross))
+            new_t = [int(t, 16) for t in after.get("targets", []) if t]
+            hits = [v for v in new_t if resolve(v, old_syms | set(cross)) and resolve(v, set(cross)) and
+                    resolve(v, set(cross))[0] in cross]
+            if not hits:
+                continue
+            if overlays_overlap(layout, [cross[resolve(v, set(cross))[0]][0] for v in hits]):
+                print("%s %s: targets in overlays that are never loaded together, left alone" % (r, o["name"]))
+                continue
+            want ={k: o[k] for k in ("kind", "elem", "count", "fields", "targets") if k in o}
+            if before != want:
+                print("%s %s: old type does not reproduce, left alone" % (r, o["name"]))
+                continue
+            new = {"addr": o["addr"], "size": o["size"], "kind": after["kind"], "name": o["name"]}
+            for k in ("elem", "count", "fields", "targets"):
+                if k in after:
+                    new[k] = after[k]
+            new["ev"] = o["ev"]
+            o.clear()
+            o.update(new)
+            for v in hits:
+                s = resolve(v, set(cross))[0]
+                ext.setdefault(s, {"addr": hx(s), "name": "func_%08X" % s, "kind": "func", "region": cross[s][0]})
+            total[r] += len(hits)
+            print("%s %s: %d words point into %s" % (r, o["name"], len(hits),
+                  ",".join(sorted({cross[resolve(v, set(cross))[0]][0] for v in hits}))))
+        R["externs"] = [ext[k] for k in sorted(ext)]
+    CROSS.clear()
+    print("retyped words:", dict(total), "total", sum(total.values()))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", action="append")
     ap.add_argument("--out", default=REG_PATH)
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--retype-cross", action="store_true",
+                    help="only retype the objects of the existing registry that point into a co-loaded overlay")
     a = ap.parse_args()
     layout = load_layout()
     old = {}
@@ -578,6 +720,11 @@ def main():
             old = json.load(fh).get("regions", {})
     if a.report:
         report(layout, old)
+        return
+    if a.retype_cross:
+        regions = a.region or ["ov%03d" % o["id"] for o in layout["overlays"]]
+        retype_cross(layout, old, regions)
+        dump({"regions": old}, a.out)
         return
     regions = a.region or ["arm9"] + ["ov%03d" % o["id"] for o in layout["overlays"]] + ["twl"]
     reg = dict(old)
