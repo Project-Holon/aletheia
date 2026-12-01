@@ -18,6 +18,7 @@
  *   MI_CpuFill8 0x02082BCC arm
  *   PROCSYS_FreeProcWork 0x020315D4 arm
  *   GFL_HEAP_DeleteChecked 0x020306F0 arm
+ *   SDK_AUTOLOAD_MAIN_TWL_START 0x02FE0000 data
  *   GFL_USE_AddMainTask 0x020056A0 thumb
  *   TCB_DeleteTask 0x02030EAC arm
  *   BG_SYS_Update 0x020419E4 arm
