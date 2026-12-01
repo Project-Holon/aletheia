@@ -408,21 +408,15 @@ void DENDOU_VIEW_StopVBlankTask(DendouViewWork *work)
 /*
  * VBlank task: updates actors and palettes, then sets the VBlank bit of the
  * IRQ check flag in DTCM (0x02FE3FF8).
- * lever: enum address base preserves split pools; halfword offset closes r1/r2 allocation; const input retains reads.
  */
+extern unsigned SDK_AUTOLOAD_MAIN_TWL_START[];
 void DENDOU_VIEW_VBlankTask(struct TcbTask *unused, void *workArg)
 {
     const DendouViewWork *work = workArg;
-    enum { IRQ_CHECK_FLAG_OFFSET = 0x3ff8 };
-    u16 offset;
-    enum { DTCM_BASE = 0x02fe0000 };
-    enum { DtcmBase_ = DTCM_BASE } base;
     BG_SYS_Update();
     CLACT_VBlankSystem();
     PALANM_TransferPalettes((struct PaletteFade *)work->palAnm);
-    base = DtcmBase_;
-    offset = IRQ_CHECK_FLAG_OFFSET;
-    *(u32 *)((uptr)base + offset) |= 1;
+    *(u32 *)((uptr)SDK_AUTOLOAD_MAIN_TWL_START + 0x3ff8) |= 1;
 }
 
 void DENDOU_VIEW_InitVram(void)
