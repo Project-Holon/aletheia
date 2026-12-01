@@ -721,12 +721,26 @@ def retype_cross(layout, reg, regions):
 #   weather.c WEATHER_LoadOverlay(gWeatherTable[i].overlayId), then .taskParam
 #   field_gimmick.c GF_OVERLAY_Load(gFieldGimmickOverlayIds[id]), then the init/exit/update tables
 #   enceff.c ENCEFF_LoadOverlay(d_021DB4FC[kind].overlayId), then .build and .update
+#   event_shortcut_menu.c GAMESYSTEM_CallProc(.., d_021712CC[i].overlayId, .procTemplate, ..); row 9 has
+#     overlay id -1 because its init (EVENT_FIELD_PROCLINK_CreateMailParam) loads ov136 itself
+#   irc_compatible.c PROCSYS_Push(.., IRC_COMPATIBLE_StepTable[i].overlayId, .procData, ..)
+#   br_main.c PROCSYS_Push(.., scenes[i].procId, .procDescriptor, ..)
+#   wifibattlematch_sys.c PROCSYS_Push of d_02213C58[i] (WIFIBATTLEMATCH_SYS_CreateProcWork); row 8 has
+#     overlay id -1: ov199 loads ov093 itself and its symbols place data_021EFDAC there
+#   br_proc_sys.c PROCSYS_Push(.., ops->overlayId, ops->procData, ..) over d_02200254 (BrProcOps)
+# An optional last element maps a row to its overlay where the code, not the row, names it.
+# A word that points inside the table's own region stays a local pointer.
 ID_TABLES = [
     ("ov021", 0x021D8868, 15, 8, (0,), ("row", 4), "data"),          # gWeatherTable
     ("ov021", 0x021D9CBC, 55, 4, (0,), ("table", 0x021D9D98, 4), "func"),  # gFieldGimmickInitFuncs
     ("ov021", 0x021D9BE0, 55, 4, (0,), ("table", 0x021D9D98, 4), "func"),  # gFieldGimmickExitFuncs
     ("ov021", 0x021D9E74, 55, 4, (0,), ("table", 0x021D9D98, 4), "func"),  # gFieldGimmickCallbackTbl
     ("ov021", 0x021DB4FC, 0x25, 0x14, (0, 4), ("row", 8), "func"),   # d_021DB4FC (EncEffEntry)
+    ("ov010", 0x021712CC, 12, 24, (4,), ("row", 0), "data", {9: 136}),  # d_021712CC (ShortcutProc)
+    ("ov101", 0x021B74B8, 5, 16, (4,), ("row", 0), "data"),          # IRC_COMPATIBLE_StepTable
+    ("ov187", 0x0220B2A0, 2, 16, (4,), ("row", 0), "data"),          # d_0220B2A0 (BrSceneEntry)
+    ("ov199", 0x02213C58, 9, 16, (4,), ("row", 0), "data", {8: 93}),  # d_02213C58 (WifiBattleMatchSysStep)
+    ("ov186", 0x02200254, 13, 20, (0,), ("row", 8), "data"),         # d_02200254 (BrProcOps)
 ]
 
 
@@ -744,7 +758,9 @@ def retype_id_tables(layout, reg):
             t = line.rstrip("\n").split("\t")
             if t[0] in rng:
                 starts.setdefault(int(t[1], 16), set()).add(t[0])
-    for region, first, rows, stride, poffs, idloc, kind in ID_TABLES:
+    for spec in ID_TABLES:
+        region, first, rows, stride, poffs, idloc, kind = spec[:7]
+        row_ov = spec[7] if len(spec) > 7 else {}
         R = reg[region]
         base, img, _ = region_image(layout, region)
         lo, hi = rng[region]
@@ -753,10 +769,11 @@ def retype_id_tables(layout, reg):
         for i in range(rows):
             row = first + i * stride
             ov = word(row + idloc[1]) if idloc[0] == "row" else word(idloc[1] + i * idloc[2])
+            ov = row_ov.get(i, ov)
             ovr = "ov%03d" % ov
             for off in poffs:
                 v = word(row + off)
-                if v == 0:
+                if v == 0 or lo <= v < hi:
                     continue
                 if kind == "data":
                     if not rng[ovr][0] <= v < rng[ovr][1]:
@@ -776,22 +793,35 @@ def retype_id_tables(layout, reg):
         ext = {int(e["addr"], 16): e for e in R["externs"]}
         for o in R["objects"]:
             a = int(o["addr"], 16)
+            if a < first < a + o["size"]:
+                raise SystemExit("%s %s starts before table %08X and runs into it" % (region, o["name"], first))
             if not (first <= a < end):
                 continue
-            if a + o["size"] > end or a % 4 or o["size"] % 4:
-                raise SystemExit("%s %s crosses the end of table %08X" % (region, o["name"], first))
+            if a % 4 or o["size"] % 4:
+                raise SystemExit("%s %s in table %08X is not word aligned" % (region, o["name"], first))
             words = [(a + 4 * k, word(a + 4 * k)) for k in range(o["size"] // 4)]
             if not any(w in ptrs for w, _v in words):
                 continue
+            # the pointers the object already holds stay pointers
+            had = set()
+            if o["kind"] == "pointer_table":
+                had = {w for w, v in words if v}
+            elif o["kind"] == "struct":
+                k = 0
+                for t, c in o["fields"]:
+                    if t == "ptr":
+                        had |= {a + 4 * (k + j) for j in range(c)}
+                    k += c
+            ptr_words = set(ptrs) | had
             new = {"addr": o["addr"], "size": o["size"], "name": o["name"]}
-            if all(v == 0 or w in ptrs for w, v in words):
+            if all(v == 0 or w in ptr_words for w, v in words):
                 new["kind"] = "pointer_table"
                 new["count"] = len(words)
                 new["targets"] = [hx(v) if v else 0 for _w, v in words]
             else:
                 fields, tg = [], []
                 for w, v in words:
-                    t = "ptr" if w in ptrs else "u32"
+                    t = "ptr" if w in ptr_words else "u32"
                     if t == "ptr":
                         tg.append(hx(v))
                     if fields and fields[-1][0] == t:
