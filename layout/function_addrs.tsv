@@ -18022,8 +18022,8 @@ ov051	0x021F3D38	FIELD_GIMMICK_D06_AddStoneMmdl	thumb	52	src/game/ov051/field_gi
 ov051	0x021F3D6C	FIELD_GIMMICK_D06_GetWork	thumb	40	src/game/ov051/field_gimmick_d06.c	no
 ov051	0x021F3D94	FIELD_GIMMICK_D06_GetGimmickId	thumb	30	src/game/ov051/field_gimmick_d06.c	no
 ov052	0x021F36C0	FIELD_GIMMICK_BSUBWAY_Init	thumb	100	src/game/ov052/field_gimmick_bsubway.c	no
-ov052	0x021F3724	FIELD_GIMMICK_BSUBWAY_Update	thumb	76	src/game/ov052/field_gimmick_bsubway.c	no
-ov052	0x021F3770	FIELD_GIMMICK_BSUBWAY_Exit	thumb	80	src/game/ov052/field_gimmick_bsubway.c	no
+ov052	0x021F3724	FIELD_GIMMICK_BSUBWAY_Exit	thumb	76	src/game/ov052/field_gimmick_bsubway.c	no
+ov052	0x021F3770	FIELD_GIMMICK_BSUBWAY_Update	thumb	80	src/game/ov052/field_gimmick_bsubway.c	no
 ov052	0x021F37C0	FIELD_GIMMICK_BSUBWAY_StartTrain	thumb	74	src/game/ov052/field_gimmick_bsubway.c	no
 ov052	0x021F380C	FIELD_GIMMICK_BSUBWAY_GetTrainEffect	thumb	56	src/game/ov052/field_gimmick_bsubway.c	no
 ov052	0x021F3844	FIELD_GIMMICK_BSUBWAY_InitTrain	thumb	60	src/game/ov052/field_gimmick_bsubway.c	no
