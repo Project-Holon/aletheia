@@ -1,5 +1,5 @@
 /*
- * function: FIELD_GIMMICK_BSUBWAY_Exit
+ * function: FIELD_GIMMICK_BSUBWAY_Update
  * address:  0x021F3770
  * packet:   pkt_ov052_021F3770
  * region:   ov052
@@ -36,7 +36,7 @@ struct Rec94;
 extern s32 *GIMMICK_WORK_GetSaveArea(struct Rec94 *p, u32 b);
 extern struct G_021F3A2C sFieldGimmickBsubwayZoneHandlers[];
 
-void FIELD_GIMMICK_BSUBWAY_Exit(void *a)
+void FIELD_GIMMICK_BSUBWAY_Update(void *a)
 {
     int s1;
     int s0;

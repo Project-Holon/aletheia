@@ -78,11 +78,12 @@ typedef struct BsubwayZoneGimmick {
 
 typedef void (*BsubwayZoneHandler)(BsubwayZoneGimmick *zone, struct FieldMap *fieldMap);
 
-/* Handlers of one zone entry; a null handler is skipped. */
+/* Handlers of one zone entry; a null handler is skipped.  The rows give the order: the train
+ * rows hold {InitTrain, ExitTrain, 0} and the sway row {InitTrainSway, ExitTrainSway, UpdateTrainSway}. */
 typedef struct BsubwayZoneHandlers {
     BsubwayZoneHandler init;
-    BsubwayZoneHandler update;
     BsubwayZoneHandler exit;
+    BsubwayZoneHandler update;
 } BsubwayZoneHandlers;
 
 /* Functions of overlay 21 and arm9 that the gimmick uses. */

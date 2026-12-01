@@ -1,7 +1,7 @@
 /*
  * file:     field_gimmick_bsubway.c
  * unit:     yes
- * function: FIELD_GIMMICK_BSUBWAY_Init, FIELD_GIMMICK_BSUBWAY_Update, FIELD_GIMMICK_BSUBWAY_Exit, FIELD_GIMMICK_BSUBWAY_StartTrain, FIELD_GIMMICK_BSUBWAY_GetTrainEffect, FIELD_GIMMICK_BSUBWAY_InitTrain, FIELD_GIMMICK_BSUBWAY_ExitTrain, FIELD_GIMMICK_BSUBWAY_HaltTrainSway, FIELD_GIMMICK_BSUBWAY_InitTrainSway, FIELD_GIMMICK_BSUBWAY_ExitTrainSway, FIELD_GIMMICK_BSUBWAY_UpdateTrainSway, FIELD_GIMMICK_BSUBWAY_FindZoneEntry
+ * function: FIELD_GIMMICK_BSUBWAY_Init, FIELD_GIMMICK_BSUBWAY_Exit, FIELD_GIMMICK_BSUBWAY_Update, FIELD_GIMMICK_BSUBWAY_StartTrain, FIELD_GIMMICK_BSUBWAY_GetTrainEffect, FIELD_GIMMICK_BSUBWAY_InitTrain, FIELD_GIMMICK_BSUBWAY_ExitTrain, FIELD_GIMMICK_BSUBWAY_HaltTrainSway, FIELD_GIMMICK_BSUBWAY_InitTrainSway, FIELD_GIMMICK_BSUBWAY_ExitTrainSway, FIELD_GIMMICK_BSUBWAY_UpdateTrainSway, FIELD_GIMMICK_BSUBWAY_FindZoneEntry
  * address:  0x021F36C0
  * region:   ov052
  * compiler: dsi/1.1p1
@@ -44,8 +44,8 @@
 #include "../arm9/gfl_heap_wrap.h"
 
 void FIELD_GIMMICK_BSUBWAY_Init(struct FieldMap *fieldMap);
-void FIELD_GIMMICK_BSUBWAY_Update(struct FieldMap *fieldMap);
 void FIELD_GIMMICK_BSUBWAY_Exit(struct FieldMap *fieldMap);
+void FIELD_GIMMICK_BSUBWAY_Update(struct FieldMap *fieldMap);
 void FIELD_GIMMICK_BSUBWAY_StartTrain(struct FieldMap *fieldMap, u32 modelIndex, const VecFx32 *pos);
 struct FieldEffectObj *FIELD_GIMMICK_BSUBWAY_GetTrainEffect(struct FieldMap *fieldMap);
 void FIELD_GIMMICK_BSUBWAY_InitTrain(BsubwayZoneGimmick *zone, struct FieldMap *fieldMap);
@@ -90,36 +90,36 @@ void FIELD_GIMMICK_BSUBWAY_Init(struct FieldMap *fieldMap)
         init(zone, fieldMap);
 }
 
-/* Gimmick update: runs the update handler of the zone. */
-void FIELD_GIMMICK_BSUBWAY_Update(struct FieldMap *fieldMap)
-{
-    int handlerIndex;
-    int slotId;
-    struct GimmickWork *gimmickWork;
-    BsubwayZoneGimmick *zone;
-    BsubwayZoneHandler update;
-
-    FIELDMAP_GetHeapId(fieldMap);
-    gimmickWork = (struct GimmickWork *)GAME_DATA_GetFieldSave(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(fieldMap)));
-    FIELD_GIMMICK_BSUBWAY_FindZoneEntry(FIELDMAP_GetZoneId(fieldMap), &slotId, &handlerIndex);
-    zone = (BsubwayZoneGimmick *)GIMMICK_WORK_GetWork(gimmickWork, slotId);
-    update = sFieldGimmickBsubwayZoneHandlers[zone->handlerIndex].update;
-    if (update)
-        update(zone, fieldMap);
-}
-
-/* Gimmick exit: runs the exit handler of the zone. */
+/* Gimmick exit (ov021 gFieldGimmickExitFuncs): runs the exit handler of the zone. */
 void FIELD_GIMMICK_BSUBWAY_Exit(struct FieldMap *fieldMap)
 {
     int handlerIndex;
     int slotId;
     struct GimmickWork *gimmickWork;
+    BsubwayZoneGimmick *zone;
+    BsubwayZoneHandler exitHandler;
+
+    FIELDMAP_GetHeapId(fieldMap);
+    gimmickWork = (struct GimmickWork *)GAME_DATA_GetFieldSave(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(fieldMap)));
+    FIELD_GIMMICK_BSUBWAY_FindZoneEntry(FIELDMAP_GetZoneId(fieldMap), &slotId, &handlerIndex);
+    zone = (BsubwayZoneGimmick *)GIMMICK_WORK_GetWork(gimmickWork, slotId);
+    exitHandler = sFieldGimmickBsubwayZoneHandlers[zone->handlerIndex].exit;
+    if (exitHandler)
+        exitHandler(zone, fieldMap);
+}
+
+/* Gimmick update (ov021 gFieldGimmickCallbackTbl, every frame): runs the update handler of the zone. */
+void FIELD_GIMMICK_BSUBWAY_Update(struct FieldMap *fieldMap)
+{
+    int handlerIndex;
+    int slotId;
+    struct GimmickWork *gimmickWork;
 
     gimmickWork = (struct GimmickWork *)GAME_DATA_GetFieldSave(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(fieldMap)));
     FIELD_GIMMICK_BSUBWAY_FindZoneEntry(FIELDMAP_GetZoneId(fieldMap), &slotId, &handlerIndex);
-    if (sFieldGimmickBsubwayZoneHandlers[handlerIndex].exit) {
+    if (sFieldGimmickBsubwayZoneHandlers[handlerIndex].update) {
         BsubwayZoneGimmick *zone = (BsubwayZoneGimmick *)GIMMICK_WORK_GetWork(gimmickWork, slotId);
-        sFieldGimmickBsubwayZoneHandlers[handlerIndex].exit(zone, fieldMap);
+        sFieldGimmickBsubwayZoneHandlers[handlerIndex].update(zone, fieldMap);
     }
 }
 

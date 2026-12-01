@@ -12,8 +12,8 @@ struct FieldEffectObj;
 #include "../ov052/field_gimmick_bsubway_types.h"
 
 void FIELD_GIMMICK_BSUBWAY_Init(struct FieldMap *fieldMap);
-void FIELD_GIMMICK_BSUBWAY_Update(struct FieldMap *fieldMap);
 void FIELD_GIMMICK_BSUBWAY_Exit(struct FieldMap *fieldMap);
+void FIELD_GIMMICK_BSUBWAY_Update(struct FieldMap *fieldMap);
 void FIELD_GIMMICK_BSUBWAY_StartTrain(struct FieldMap *fieldMap, u32 modelIndex, const VecFx32 *pos);
 struct FieldEffectObj *FIELD_GIMMICK_BSUBWAY_GetTrainEffect(struct FieldMap *fieldMap);
 void FIELD_GIMMICK_BSUBWAY_InitTrain(BsubwayZoneGimmick *zone, struct FieldMap *fieldMap);
