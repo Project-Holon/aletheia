@@ -329,8 +329,6 @@ struct ZukanList {
     short moveDelta;                     /* 0xC42 */
 };
 
-/* Interrupt flag the vblank handler sets at 0x02FE3FF8. */
-struct DtcmIrqFlag { u8 pad[0x3FF8]; unsigned flag; };
 
 typedef struct WordSet WordSet;
 
@@ -820,10 +818,10 @@ void ZUKAN_LIST_StartVBlankTask(struct ZukanList *p){p->vblankTask=GFL_USE_AddMa
 void ZUKAN_LIST_StopVBlankTask(struct ZukanList *p){TCB_DeleteTask((struct TcbTask *)p->vblankTask);}
 
 /*
- * lever: enum-typed DTCM base preserves the base-first two-pool address; constant addition folds and enum offset reverses pool/register roles.
- * volatile: hardware interrupt check flag at 02FE3FF8 read and written by 021BC2D4/021BC2D8.
+ * volatile: IRQ check flag at 0x02FE3FF8 (DTCM base symbol + 0x3ff8), read and written by 021BC2D4/021BC2D8.
  */
-void ZUKAN_LIST_VBlankTask(struct TcbTask *unused, void *work_){ struct ZukanList * p = work_;enum Base { DTCM_BASE=0x02fe0000 } base;BG_SYS_Update();CLACT_VBlankSystem();PALANM_TransferPalettes((struct PaletteFade *)p->palAnm);base=DTCM_BASE;*(volatile unsigned *)&((struct DtcmIrqFlag *)base)->flag|=1;}
+extern unsigned SDK_AUTOLOAD_MAIN_TWL_START[];
+void ZUKAN_LIST_VBlankTask(struct TcbTask *unused, void *work_){ struct ZukanList * p = work_;BG_SYS_Update();CLACT_VBlankSystem();PALANM_TransferPalettes((struct PaletteFade *)p->palAnm);*(volatile unsigned *)((uptr)SDK_AUTOLOAD_MAIN_TWL_START+0x3ff8)|=1;}
 
 void ZUKAN_LIST_StartHBlankTask(struct ZukanList *p){p->hblankTask=GFL_USE_AddHBlankTask(ZUKAN_LIST_HBlankTask,(void *)((uptr)p),0);}
 
