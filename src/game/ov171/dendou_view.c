@@ -28,7 +28,7 @@
  *   BG_SYS_Update 0x020419E4 arm
  *   CLACT_VBlankSystem 0x0204A648 arm
  *   PALANM_TransferPalettes 0x02021D50 thumb
- *   d_02FE0000 0x02FE0000 data a4
+ *   SDK_AUTOLOAD_MAIN_TWL_START 0x02FE0000 data
  *   BG_SYS_ClearGraphicsMemory  0x0204335C  arm
  *   BG_SYS_SetVramBanks  0x020433E0  arm
  *   sVramBanks 0x021DEB20 data a4
