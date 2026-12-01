@@ -34,6 +34,10 @@ usage: python tools/datareg.py [--region arm9 --region ov203 ...]
                                             retype only the objects that point at functions of an
                                             overlay loaded with theirs; boundaries stay
                                             (externs of such targets carry "region")
+       python tools/datareg.py --retype-idtables
+                                            retype only the tables of ID_TABLES, whose rows name
+                                            the overlay of their pointers; boundaries stay
+                                            ("region" is a list when several overlays share an address)
 """
 from __future__ import annotations
 
@@ -300,7 +304,8 @@ def cross_overlay_entries(layout, region):
     (a symbols: line that names the overlay) and its RAM range does not overlap the region's.
     A start is kept only when no other overlay outside the region's range has a function there,
     named or not: the word alone cannot say which one it means (the field gimmick and event tables
-    of ov021, whose overlay depends on the map).  build_region and retype_cross also refuse an
+    of ov021, whose overlay depends on the map: ID_TABLES types those from the row's overlay id).
+    build_region and retype_cross also refuse an
     object whose targets lie in two overlays that overlap each other (they are never loaded together)."""
     rng = {}
     for o in layout["overlays"]:
@@ -483,6 +488,9 @@ def build_region(layout, region, lo_hi, arm9_labels, datamap, old_names, matched
             objs.append((s, sb, c, ev[s]))
     externs = {}
     out = []
+    # a function of src/game is code even where the listing traced no label (the arm9
+    # three-word jump functions of the NNS Gfd VRAM tables sit in the data map)
+    src_funcs = set(region_functions("arm9")) | set(region_functions(region))
     for a, sb, c, e in objs:
         o = {"addr": hx(a), "size": len(sb), "kind": c["kind"],
              "name": old_names.get(a, "g_%08X" % a)}
@@ -500,7 +508,7 @@ def build_region(layout, region, lo_hi, arm9_labels, datamap, old_names, matched
                                      "region": CROSS[r[0]][0]}
                 elif r and not (lo <= r[0] < hi):
                     nm = known.get(r[0], "g_%08X" % r[0])
-                    kind = "func" if nm.startswith("func_") else "data"
+                    kind = "func" if nm.startswith("func_") or r[0] in src_funcs else "data"
                     externs[r[0]] = {"addr": hx(r[0]), "name": ("func_%08X" % r[0]) if kind == "func" else (arm9_data or {}).get(r[0], "g_%08X" % r[0]),
                                      "kind": kind}
     return {"base": hx(base), "range": [hx(lo), hx(hi)], "objects": out,
@@ -705,6 +713,116 @@ def retype_cross(layout, reg, regions):
     print("retyped words:", dict(total), "total", sum(total.values()))
 
 
+# Tables whose rows name the overlay their pointers go into.  The value of a word alone cannot
+# say which overlay it means (the gimmick and effect overlays share one RAM window), but the
+# code loads the overlay of the row before it uses the row's pointers, so the row's overlay id
+# is the evidence.  Per table: region, first row, rows, row stride, pointer offsets in the row,
+# where the overlay id is (("row", offset) or ("table", address, stride)), and the target kind.
+#   weather.c WEATHER_LoadOverlay(gWeatherTable[i].overlayId), then .taskParam
+#   field_gimmick.c GF_OVERLAY_Load(gFieldGimmickOverlayIds[id]), then the init/exit/update tables
+#   enceff.c ENCEFF_LoadOverlay(d_021DB4FC[kind].overlayId), then .build and .update
+ID_TABLES = [
+    ("ov021", 0x021D8868, 15, 8, (0,), ("row", 4), "data"),          # gWeatherTable
+    ("ov021", 0x021D9CBC, 55, 4, (0,), ("table", 0x021D9D98, 4), "func"),  # gFieldGimmickInitFuncs
+    ("ov021", 0x021D9BE0, 55, 4, (0,), ("table", 0x021D9D98, 4), "func"),  # gFieldGimmickExitFuncs
+    ("ov021", 0x021D9E74, 55, 4, (0,), ("table", 0x021D9D98, 4), "func"),  # gFieldGimmickCallbackTbl
+    ("ov021", 0x021DB4FC, 0x25, 0x14, (0, 4), ("row", 8), "func"),   # d_021DB4FC (EncEffEntry)
+]
+
+
+def retype_id_tables(layout, reg):
+    """Retype, in place, the objects that ID_TABLES covers.  A data word must lie in the row's
+    overlay.  A code word must start a function of the row's overlay, or else of exactly one
+    overlay outside the region (ov077 holds the update of the ov079..ov081 effects, which load it
+    with them).  Boundaries, names and ev stay; externs carry the overlay, or a list of overlays
+    when rows of one table name the same address in several."""
+    rng = {"ov%03d" % o["id"]: (o["ram_start"], o["ram_start"] + o["code_size"]) for o in layout["overlays"]}
+    starts = {}
+    with open(os.path.join(ROOT, "layout", "function_addrs.tsv"), encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            t = line.rstrip("\n").split("\t")
+            if t[0] in rng:
+                starts.setdefault(int(t[1], 16), set()).add(t[0])
+    for region, first, rows, stride, poffs, idloc, kind in ID_TABLES:
+        R = reg[region]
+        base, img, _ = region_image(layout, region)
+        lo, hi = rng[region]
+        word = lambda a: struct.unpack_from("<I", img, a - base)[0]
+        ptrs = {}                                   # address of the word -> (value, overlay)
+        for i in range(rows):
+            row = first + i * stride
+            ov = word(row + idloc[1]) if idloc[0] == "row" else word(idloc[1] + i * idloc[2])
+            ovr = "ov%03d" % ov
+            for off in poffs:
+                v = word(row + off)
+                if v == 0:
+                    continue
+                if kind == "data":
+                    if not rng[ovr][0] <= v < rng[ovr][1]:
+                        raise SystemExit("%s %08X row %d: %08X is not in %s" % (region, first, i, v, ovr))
+                    ptrs[row + off] = (v, ovr)
+                    continue
+                s = starts.get(v & ~1, set())
+                if ovr in s:
+                    ptrs[row + off] = (v, ovr)
+                else:
+                    out = sorted(x for x in s if not (rng[x][0] < hi and lo < rng[x][1]))
+                    if len(out) != 1:
+                        raise SystemExit("%s %08X row %d: %08X starts no function of %s, candidates %s"
+                                         % (region, first, i, v, ovr, out))
+                    ptrs[row + off] = (v, out[0])
+        end = first + rows * stride
+        ext = {int(e["addr"], 16): e for e in R["externs"]}
+        for o in R["objects"]:
+            a = int(o["addr"], 16)
+            if not (first <= a < end):
+                continue
+            if a + o["size"] > end or a % 4 or o["size"] % 4:
+                raise SystemExit("%s %s crosses the end of table %08X" % (region, o["name"], first))
+            words = [(a + 4 * k, word(a + 4 * k)) for k in range(o["size"] // 4)]
+            if not any(w in ptrs for w, _v in words):
+                continue
+            new = {"addr": o["addr"], "size": o["size"], "name": o["name"]}
+            if all(v == 0 or w in ptrs for w, v in words):
+                new["kind"] = "pointer_table"
+                new["count"] = len(words)
+                new["targets"] = [hx(v) if v else 0 for _w, v in words]
+            else:
+                fields, tg = [], []
+                for w, v in words:
+                    t = "ptr" if w in ptrs else "u32"
+                    if t == "ptr":
+                        tg.append(hx(v))
+                    if fields and fields[-1][0] == t:
+                        fields[-1][1] += 1
+                    else:
+                        fields.append([t, 1])
+                new["kind"] = "struct"
+                new["fields"] = fields
+                new["targets"] = tg
+            new = {k: new[k] for k in ("addr", "size", "kind", "name", "count", "fields", "targets") if k in new}
+            new["ev"] = o["ev"]
+            o.clear()
+            o.update(new)
+            n = 0
+            for w, _v in words:
+                if w not in ptrs:
+                    continue
+                v, ovr = ptrs[w]
+                s = v if kind == "data" else v & ~1
+                e = ext.setdefault(s, {"addr": hx(s), "name": ("g_%08X" if kind == "data" else "func_%08X") % s,
+                                       "kind": kind})
+                if e["kind"] != kind or (lo <= s < hi) or ("region" not in e and len(e) > 3):
+                    raise SystemExit("%s: extern %08X clashes: %r" % (region, s, e))
+                have = e.get("region", [])
+                have = set([have] if isinstance(have, str) else have) | {ovr}
+                e["region"] = sorted(have)[0] if len(have) == 1 else sorted(have)
+                n += 1
+            print("%s %s: %d words point into the row's overlay" % (region, o["name"], n))
+        R["externs"] = [ext[k] for k in sorted(ext)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", action="append")
@@ -712,6 +830,8 @@ def main():
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--retype-cross", action="store_true",
                     help="only retype the objects of the existing registry that point into a co-loaded overlay")
+    ap.add_argument("--retype-idtables", action="store_true",
+                    help="only retype the tables of ID_TABLES, whose rows name the overlay of their pointers")
     a = ap.parse_args()
     layout = load_layout()
     old = {}
@@ -724,6 +844,10 @@ def main():
     if a.retype_cross:
         regions = a.region or ["ov%03d" % o["id"] for o in layout["overlays"]]
         retype_cross(layout, old, regions)
+        dump({"regions": old}, a.out)
+        return
+    if a.retype_idtables:
+        retype_id_tables(layout, old)
         dump({"regions": old}, a.out)
         return
     regions = a.region or ["arm9"] + ["ov%03d" % o["id"] for o in layout["overlays"]] + ["twl"]
