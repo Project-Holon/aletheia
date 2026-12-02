@@ -23,7 +23,8 @@ TWL_NAMES, function targets named by layout/function_addrs.tsv).  Each object al
 carries "ev", the evidence classes that fix its start: tail (region start),
 label (listing label), datamap (layout/data_objects.txt, arm9), pool (a code
 literal pool word names it), ptr (a pointer stored in the tail names it),
-matched (a symbols: block of matched code names it), str (string split).  An
+matched (a symbols: block of matched code names it), str (string split),
+fnword (a cut that --retype-funcwords makes to type function words).  An
 object whose ev is only tail/str has no outside witness for its start: it is a
 boundary kept as large as the evidence allows.
 
@@ -38,6 +39,9 @@ usage: python tools/datareg.py [--region arm9 --region ov203 ...]
                                             retype only the tables of ID_TABLES, whose rows name
                                             the overlay of their pointers; boundaries stay
                                             ("region" is a list when several overlays share an address)
+       python tools/datareg.py --retype-funcwords
+                                            type as pointers the overlay data words that hold a function
+                                            of their overlay or arm9 that src/game names nowhere else
 """
 from __future__ import annotations
 
@@ -590,7 +594,7 @@ def build_twl(layout, old_names):
             "objects": objs, "externs": [externs[k] for k in sorted(externs)]}
 
 
-EV_ORDER = ("matched", "pool", "label", "datamap", "ptr", "str", "tail")
+EV_ORDER = ("matched", "pool", "label", "datamap", "ptr", "str", "tail", "fnword")
 
 
 def dump(reg, path):
@@ -853,6 +857,143 @@ def retype_id_tables(layout, reg):
         R["externs"] = [ext[k] for k in sorted(ext)]
 
 
+# Function words that src/game also reaches by name, typed from the code that uses the word.
+FUNC_WORD_EXTRA = {
+    ("ov213", 0x021BAE68),   # literal of the jump function at 0x021BAE64 (ldr r3, [pc]; bx r3) to G3D_SYSTEM_DrawEnd
+}
+_DECL_PREV_RE = re.compile(r"^(?:[A-Za-z_]\w*[\s*]+)+$")
+_NOT_DECL = {"return", "else", "case", "goto", "do", "sizeof"}
+
+
+def source_uses(names):
+    """{name: the src/game files (paths as layout/function_addrs.tsv writes them) that use it} for the
+    names of `names` that a file uses outside comments, definitions and prototypes: a call, or the
+    name taken as a value.  src/game is the source the game builds from (src/matched holds older
+    pieces whose names can differ)."""
+    pat = re.compile(r"\b(?:%s)\b" % "|".join(sorted(map(re.escape, names), key=len, reverse=True)))
+    used = {}
+    for d, _s, fs in os.walk(os.path.join(ROOT, "src", "game")):
+        for f in fs:
+            if not f.endswith((".c", ".h", ".inc")):
+                continue
+            path = os.path.join(d, f)
+            rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                s = fh.read()
+            s = re.sub(r"/\*.*?\*/|//[^\n]*", lambda m: re.sub(r"[^\n]", " ", m.group()), s, flags=re.S)
+            for m in pat.finditer(s):
+                if rel in used.get(m.group(), ()):
+                    continue
+                cut = max(s.rfind(c, 0, m.start()) for c in ";{}")
+                prev = "\n".join(x for x in s[cut + 1:m.start()].split("\n") if not x.lstrip().startswith("#"))
+                prev = prev.strip()
+                rest = s[m.end():m.end() + 600]
+                decl = (prev and _DECL_PREV_RE.match(prev + " ") and prev.split()[0] not in _NOT_DECL
+                        and re.match(r"\s*\([^;{}]*\)\s*(\{|;|__attribute__)", rest))
+                if not decl:
+                    used.setdefault(m.group(), set()).add(rel)
+    return used
+
+
+def retype_func_words(layout, reg):
+    """Type as code pointers the words of overlay data that hold the entry of a function (address + 1
+    for Thumb) of their own overlay or of arm9, when src/game reaches that function by no name (no call,
+    no use as a value): with every function of the game in src/game, the data word is then its only
+    reference.  FUNC_WORD_EXTRA adds words whose code shows the use.  An object that does not start on
+    a word is cut at its first and last whole word; the cut starts carry ev "fnword"."""
+    fn = {}                                       # region -> {entry value: (start, name)}
+    with open(os.path.join(ROOT, "layout", "function_addrs.tsv"), encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            t = line.rstrip("\n").split("\t")
+            if not t[1].startswith("0x"):
+                continue
+            a = int(t[1], 16)
+            fn.setdefault(t[0], {})[a + 1 if t[3] == "thumb" else a] = (a, t[2], t[6] == "yes", t[5])
+    cand = {}                                     # (region, object index) -> {word address: start}
+    names = set()
+    for region, R in reg.items():
+        if not region.startswith("ov"):
+            continue
+        base, img, _ = region_image(layout, region)
+        for i, o in enumerate(R["objects"]):
+            if o["kind"] not in ("numeric", "raw", "struct"):
+                continue
+            a, n = int(o["addr"], 16), o["size"]
+            isptr = set()
+            if o["kind"] == "struct":
+                k = 0
+                for t, c in o["fields"]:
+                    if t == "ptr":
+                        isptr |= {a + 4 * (k + j) for j in range(c)}
+                    k += c
+            for w in range((a + 3) & ~3, a + n - 3, 4):
+                if w in isptr:
+                    continue
+                v = struct.unpack_from("<I", img, w - base)[0]
+                hit = fn.get(region, {}).get(v) or fn["arm9"].get(v)
+                if hit:
+                    cand.setdefault((region, i), {})[w] = hit
+                    names.add(hit[1])
+    used = source_uses(names)
+    # a static function is reached only from its own file
+    reached = lambda nm, static, path: path in used.get(nm, ()) if static else bool(used.get(nm))
+    total = 0
+    for (region, i), words in sorted(cand.items(), key=lambda x: (x[0][0], -x[0][1])):
+        R = reg[region]
+        ptrs = {w: h[0] for w, h in words.items() if not reached(*h[1:]) or (region, w) in FUNC_WORD_EXTRA}
+        if not ptrs:
+            continue
+        base, img, _ = region_image(layout, region)
+        o = R["objects"][i]
+        a, n = int(o["addr"], 16), o["size"]
+        a4, e4 = (a + 3) & ~3, (a + n) & ~3
+        word = lambda x: struct.unpack_from("<I", img, x - base)[0]
+        had = set()
+        if o["kind"] == "struct":
+            k = 0
+            for t, c in o["fields"]:
+                if t == "ptr":
+                    had |= {a + 4 * (k + j) for j in range(c)}
+                k += c
+        ws = [(x, word(x)) for x in range(a4, e4, 4)]
+        mid = {"addr": hx(a4), "size": e4 - a4}
+        if all(v == 0 or x in ptrs or x in had for x, v in ws):
+            mid.update(kind="pointer_table", count=len(ws), targets=[hx(v) if v else 0 for _x, v in ws])
+        else:
+            fields, tg = [], []
+            for x, v in ws:
+                t = "ptr" if (x in ptrs or x in had) else "u32"
+                if t == "ptr":
+                    tg.append(hx(v))
+                if fields and fields[-1][0] == t:
+                    fields[-1][1] += 1
+                else:
+                    fields.append([t, 1])
+            mid.update(kind="struct", fields=fields, targets=tg)
+        pieces = []
+        if a4 > a:
+            pieces.append(dict(addr=o["addr"], size=a4 - a, name=o["name"], ev=o["ev"],
+                               **classify(a, bytes(img[a - base:a4 - base]), set())))
+            mid.update(name="g_%08X" % a4, ev="fnword")
+        else:
+            mid.update(name=o["name"], ev=o["ev"])
+        pieces.append(mid)
+        if a + n > e4:
+            pieces.append(dict(addr=hx(e4), size=a + n - e4, name="g_%08X" % e4, ev="fnword",
+                               **classify(e4, bytes(img[e4 - base:a + n - base]), set())))
+        order = ("addr", "size", "kind", "name", "elem", "count", "fields", "targets", "ev")
+        R["objects"][i:i + 1] = [{k: p[k] for k in order if k in p} for p in pieces]
+        ext = {int(e["addr"], 16): e for e in R["externs"]}
+        for s in ptrs.values():
+            ext.setdefault(s, {"addr": hx(s), "name": "func_%08X" % s, "kind": "func"})
+        R["externs"] = [ext[k] for k in sorted(ext)]
+        total += len(ptrs)
+        print("%s %s: %d function words%s" % (region, o["name"], len(ptrs),
+                                             ", cut at %08X" % a4 if a4 > a else ""))
+    print("total %d function words" % total)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", action="append")
@@ -862,6 +1003,8 @@ def main():
                     help="only retype the objects of the existing registry that point into a co-loaded overlay")
     ap.add_argument("--retype-idtables", action="store_true",
                     help="only retype the tables of ID_TABLES, whose rows name the overlay of their pointers")
+    ap.add_argument("--retype-funcwords", action="store_true",
+                    help="only type as pointers the words that hold a function src/game reaches by no name")
     a = ap.parse_args()
     layout = load_layout()
     old = {}
@@ -878,6 +1021,10 @@ def main():
         return
     if a.retype_idtables:
         retype_id_tables(layout, old)
+        dump({"regions": old}, a.out)
+        return
+    if a.retype_funcwords:
+        retype_func_words(layout, old)
         dump({"regions": old}, a.out)
         return
     regions = a.region or ["arm9"] + ["ov%03d" % o["id"] for o in layout["overlays"]] + ["twl"]
