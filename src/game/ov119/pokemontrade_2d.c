@@ -1044,7 +1044,12 @@ void POKETRADE_2D_CreateBoxIcon(TradeWork *p, struct GameData *v, int a, int row
     int kind;
     u16 pos[2];
     PointS16 pt;
+#ifdef __MWERKS__
     enum { VRAM_BASE = HW_DB_OBJ_VRAM } vram;
+#else
+    u8 *const VRAM_BASE = (u8 *)HW_DB_OBJ_VRAM;  /* a pointer cast that the port maps */
+    u8 *vram;
+#endif
     if (a == p->cursorSlot && UI_GetInputMode() == 0) {
         CLACT_SetActorDrawEnable(p->boxIconAlt[row][p->cursorColumn], 1);
     }

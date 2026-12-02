@@ -2753,8 +2753,13 @@ void BTLV_INPUT_DrawWazaButtons(BtlvInput *input, const Slots *slots)
     u8 c[3];
     int col;
     u8 cr, cg, cb;
+#ifdef __MWERKS__
     enum { VRAM_BASE = HW_DB_OBJ_VRAM };
     uptr vram;
+#else
+    u8 *const VRAM_BASE = (u8 *)HW_DB_OBJ_VRAM;  /* a pointer cast that the port maps */
+    u8 *vram;
+#endif
 
     str1 = STRBUF_Create(0x10, input->heap);
     m0 = MSGDATA_AllocString(input->msgData, 0);
@@ -3286,8 +3291,8 @@ void BTLV_INPUT_CreateBackActor(BtlvInput *input)
 #ifdef __MWERKS__
     enum { VRAM_BASE = HW_DB_OBJ_VRAM } vram;
 #else
-    enum { VRAM_BASE = HW_DB_OBJ_VRAM };
-    uptr vram;
+    u8 *const VRAM_BASE = (u8 *)HW_DB_OBJ_VRAM;  /* a pointer cast that the port maps */
+    u8 *vram;
 #endif
 
     input->backActor = CLACT_CreateActor((void *)input->unitBack, input->resCommonChr, input->resCommonPal, input->resCommonCell, &d_0220A392, 1, input->heap);
