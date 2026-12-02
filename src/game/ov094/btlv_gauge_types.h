@@ -37,8 +37,9 @@ typedef enum BtlvGaugeVramBase {
     BTLV_GAUGE_OBJ_VRAM = HW_OBJ_VRAM
 } BtlvGaugeVramBase;
 #else
-typedef uptr BtlvGaugeVramBase;
-#define BTLV_GAUGE_OBJ_VRAM ((BtlvGaugeVramBase)HW_OBJ_VRAM)
+/* a byte pointer on the host, so that the cast names the DS address and the port can map it */
+typedef u8 *BtlvGaugeVramBase;
+#define BTLV_GAUGE_OBJ_VRAM ((u8 *)HW_OBJ_VRAM)
 #endif
 
 /* Loop index type of BTLV_B_GAUGE_SetSideVisible (an enum keeps the entry guard of the loop). */
