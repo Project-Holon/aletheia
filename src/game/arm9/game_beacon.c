@@ -50,8 +50,8 @@
  *   MYSTATUS_GetNation    0x0200856C  thumb
  *   MYSTATUS_GetArea    0x02008570  thumb
  *   MISC_GetResearchRank    0x0200C224  thumb
- *   MISC_GetGreetCount    0x0200C1C4  thumb
- *   MISC_GetThanksCount    0x0200C1DC  thumb
+ *   MISC_GetThankedCount    0x0200C1C4  thumb
+ *   MISC_GetPassByCount    0x0200C1DC  thumb
  *   PLAYTIME_GetMinutes    0x02008650  thumb
  *   SYMBOL_SAVE_GetQuestionnaireBits    0x0200E3A0  thumb
  *   GREETING_SAVEDATA_GetSentence    0x0200E6FC  thumb
@@ -761,8 +761,8 @@ void GAME_BEACON_BuildMyInfo(GameBeaconInfo *info, struct GameData *gameData)
     info->nation = MYSTATUS_GetNation(myStatus);
     info->area = MYSTATUS_GetArea(myStatus);
     info->researchTeamRank = MISC_GetResearchRank(misc);
-    info->passCount = MISC_GetGreetCount(misc);
-    info->thanksCount = MISC_GetThanksCount(misc);
+    info->thankedCount = MISC_GetThankedCount(misc);
+    info->passByCount = MISC_GetPassByCount(misc);
     playTime = GAME_DATA_GetPlayTime(gameData);
     info->playHours = PLAYTIME_GetHours(playTime);
     info->playMinutes = PLAYTIME_GetMinutes(playTime);
@@ -797,8 +797,8 @@ void GAME_BEACON_RequestSend(GameBeaconRecord *record)
     misc = MISC_GetBlock(save);
     record->info.playHours = PLAYTIME_GetHours(playTime);
     record->info.playMinutes = PLAYTIME_GetMinutes(playTime);
-    record->info.passCount = MISC_GetGreetCount(misc);
-    record->info.thanksCount = MISC_GetThanksCount(misc);
+    record->info.thankedCount = MISC_GetThankedCount(misc);
+    record->info.passByCount = MISC_GetPassByCount(misc);
     record->info.serialNo = record->info.serialNo + 1;
     record->elapsed.actionFrames = 0;
     record->sendRequest = 1;

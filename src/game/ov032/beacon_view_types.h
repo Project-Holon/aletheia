@@ -125,7 +125,7 @@ typedef struct BeaconViewWork {
     struct GameBeaconInfoTable *receiveQueue; /* 0x38 */
     struct GameBeaconInfoTable *recordLog; /* 0x3C */
     struct GameBeaconInfo *recordBuffer; /* 0x40 */
-    struct GameBeaconInfo *ownRecord; /* 0x44 */
+    struct GameBeaconInfo *scratchRecord; /* 0x44: log rows are read into it (BEACON_VIEW_CountDifferingRecords) */
     u16 tagBuffer; /* 0x48 */
     u16 currentTag; /* 0x4A */
     struct GameBeaconInfo *currentRecord; /* 0x4C */
@@ -190,7 +190,7 @@ typedef struct BeaconViewWork {
     BeaconViewWindow windows[3]; /* 0x17C */
     BeaconViewEntry icons[5]; /* 0x1B8 */
     struct ClactActor *actors[6]; /* 0x2BC */
-    u32 playTime; /* 0x2D4 */
+    u32 passByTotal; /* 0x2D4: the "Total" line, MISC_GetPassByCount */
     BeaconViewResEntry statusRes[12]; /* 0x2D8 */
     BeaconViewResEntry iconRes[16]; /* 0x338 */
     BeaconViewPaletteFile iconPalette; /* 0x3B8 */

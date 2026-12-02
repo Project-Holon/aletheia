@@ -60,7 +60,7 @@
  *   TRCARD_SIGN_GetColor  0x02008A0C  thumb
  *   TRCARD_SIGN_GetStyle  0x02008A28  thumb
  *   GREETING_SAVEDATA_GetSentence  0x0200E6FC  thumb
- *   MISC_GetThanksCount  0x0200C1DC  thumb
+ *   MISC_GetPassByCount  0x0200C1DC  thumb
  *   INTRUDE_GetFromSave  0x0200BE48  thumb
  *   GPOWER_LoadPowerTable  0x02010F7C  thumb
  *   INTRUDE_GetObtainedFlags  0x0200BF54  thumb
@@ -597,7 +597,7 @@ void TRCARD_SYS_BuildProfile(TrainerCardProfile *out, void *save, int mode, int 
     out->recordSum4 = TRCARD_SYS_SumCappedRecords(records, 4, 999999999);
     out->recordSum5 = TRCARD_SYS_SumCappedRecords(records, 5, 999999999);
     out->recordSum6 = TRCARD_SYS_SumCappedRecords(records, 6, 999999999);
-    out->badgeTotal = MISC_GetThanksCount(badges);
+    out->passByCount = MISC_GetPassByCount(badges);
     out->recordSum7 = TRCARD_SYS_SumCappedRecords(records, 7, 9999);
 
     battleRec = INTRUDE_GetFromSave(playerSave);

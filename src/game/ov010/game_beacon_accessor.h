@@ -41,8 +41,8 @@ void GAME_BEACON_ACCESSOR_GetPlayTime(const GameBeaconInfo *info, u16 *hours, u1
 u8 GAME_BEACON_ACCESSOR_GetInfoVersion(const GameBeaconInfo *info);
 u16 GAME_BEACON_ACCESSOR_GetZoneId(const GameBeaconInfo *info);
 u16 GAME_BEACON_ACCESSOR_GetTownmapRootZoneId(const GameBeaconInfo *info);
-u32 GAME_BEACON_ACCESSOR_GetPassCount(const GameBeaconInfo *info);
-u32 GAME_BEACON_ACCESSOR_GetThanksCount(const GameBeaconInfo *info);
+u32 GAME_BEACON_ACCESSOR_GetThankedCount(const GameBeaconInfo *info);
+u32 GAME_BEACON_ACCESSOR_GetPassByCount(const GameBeaconInfo *info);
 void GAME_BEACON_ACCESSOR_GetGreeting(const GameBeaconInfo *info, struct Strbuf *greeting);
 void GAME_BEACON_ACCESSOR_GetThanksName(const GameBeaconInfo *info, struct Strbuf *name);
 void GAME_BEACON_ACCESSOR_GetFreeText(const GameBeaconInfo *info, struct Strbuf *text);

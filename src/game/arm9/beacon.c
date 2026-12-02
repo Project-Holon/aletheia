@@ -1,7 +1,7 @@
 /*
  * file:     beacon.c
  * unit:     yes
- * function: MISC_GetSize, MISC_Init, MISC_GetFromSave, MISC_GetBlock, MISC_SetInputFlag, MISC_GetInputFlag, MISC_ClearInputFlags, MISC_SetMonRecord, MISC_GetMonRecord, MISC_GetBestScore, MISC_SetBestScore, MISC_GetRank, MISC_SetRank, MISC_GetGreetCount, MISC_IncrementGreetCount, MISC_GetThanksCount, MISC_IncrementThanksCount, MISC_GetGreetMessage, MISC_SetGreetMessage, MISC_GetThanksMessage, MISC_SetThanksMessage, MISC_GetResearchRank, MISC_SetResearchRank, MISC_GetBadge, MISC_SetBadge, MISC_CountBadges, MISC_GetMoney, MISC_AddMoney, MISC_SubMoney, MISC_SetTeam, MISC_GetTeam, MISC_SetSlotState, MISC_GetSlotState, MISC_GetSlotStates, MISC_SetSlotStates, MISC_GetResearchMissionIndex, MISC_SetResearchMissionIndex, MISC_GetRecentId, MISC_SetRecentId, MISC_GetRecentValue, MISC_SetRecentValue, MISC_AddRecentValue, MISC_GetLastTime, MISC_SetLastTime, MISC_SetHashedId, MISC_GetHashedId, MISC_GetGatePoints, MISC_SetGatePoints, MISC_SubGatePoints, MISC_GetRecorderFlag, MISC_SetRecorderFlag
+ * function: MISC_GetSize, MISC_Init, MISC_GetFromSave, MISC_GetBlock, MISC_SetInputFlag, MISC_GetInputFlag, MISC_ClearInputFlags, MISC_SetMonRecord, MISC_GetMonRecord, MISC_GetBestScore, MISC_SetBestScore, MISC_GetRank, MISC_SetRank, MISC_GetThankedCount, MISC_IncrementThankedCount, MISC_GetPassByCount, MISC_IncrementPassByCount, MISC_GetGreetMessage, MISC_SetGreetMessage, MISC_GetThanksMessage, MISC_SetThanksMessage, MISC_GetResearchRank, MISC_SetResearchRank, MISC_GetBadge, MISC_SetBadge, MISC_CountBadges, MISC_GetMoney, MISC_AddMoney, MISC_SubMoney, MISC_SetTeam, MISC_GetTeam, MISC_SetSlotState, MISC_GetSlotState, MISC_GetSlotStates, MISC_SetSlotStates, MISC_GetResearchMissionIndex, MISC_SetResearchMissionIndex, MISC_GetRecentId, MISC_SetRecentId, MISC_GetRecentValue, MISC_SetRecentValue, MISC_AddRecentValue, MISC_GetLastTime, MISC_SetLastTime, MISC_SetHashedId, MISC_GetHashedId, MISC_GetGatePoints, MISC_SetGatePoints, MISC_SubGatePoints, MISC_GetRecorderFlag, MISC_SetRecorderFlag
  * address:  0x0200C054
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -64,8 +64,8 @@ struct MiscSave {
     u8  inputFlags[8];
     u32 bestScore : 28;
     u32 rank : 4;
-    u32 greetCount;
-    u32 thanksCount;
+    u32 thankedCount;   /* times other players thanked this one (beacon action 0x18) */
+    u32 passByCount;    /* people passed by: one more for each new record in the beacon log */
     u16 greetMessage[9];
     u16 thanksMessage[9];
     u8  mode;
@@ -125,13 +125,13 @@ u8 MISC_GetRank(struct MiscSave *beacon);
 
 void MISC_SetRank(struct MiscSave *beacon, u32 rank);
 
-u32 MISC_GetGreetCount(struct MiscSave *beacon);
+u32 MISC_GetThankedCount(struct MiscSave *beacon);
 
-u32 MISC_IncrementGreetCount(struct MiscSave *beacon);
+u32 MISC_IncrementThankedCount(struct MiscSave *beacon);
 
-u32 MISC_GetThanksCount(struct MiscSave *beacon);
+u32 MISC_GetPassByCount(struct MiscSave *beacon);
 
-u32 MISC_IncrementThanksCount(struct MiscSave *beacon);
+u32 MISC_IncrementPassByCount(struct MiscSave *beacon);
 
 u16 *MISC_GetGreetMessage(struct MiscSave *beacon);
 
@@ -244,8 +244,8 @@ void MISC_Init(struct MiscSave *beacon)
  * disassembly in asm/arm9/src/003_0200CA1C.s.
  *
  *           MISC_ClearInputFlags, MISC_SetMonRecord, MISC_GetMonRecord, MISC_GetBestScore,
- *           MISC_SetBestScore, MISC_GetRank, MISC_SetRank, MISC_GetGreetCount,
- *           MISC_IncrementGreetCount, MISC_GetThanksCount, MISC_IncrementThanksCount, MISC_GetGreetMessage,
+ *           MISC_SetBestScore, MISC_GetRank, MISC_SetRank, MISC_GetThankedCount,
+ *           MISC_IncrementThankedCount, MISC_GetPassByCount, MISC_IncrementPassByCount, MISC_GetGreetMessage,
  *           MISC_SetGreetMessage, MISC_GetThanksMessage, MISC_SetThanksMessage, MISC_GetResearchRank,
  *           MISC_SetResearchRank, MISC_GetBadge, MISC_SetBadge, MISC_CountBadges,
  *           MISC_GetMoney, MISC_AddMoney, MISC_SubMoney, MISC_SetTeam,
@@ -351,30 +351,30 @@ void MISC_SetRank(struct MiscSave *beacon, u32 rank)
     beacon->rank = rank;
 }
 
-u32 MISC_GetGreetCount(struct MiscSave *beacon)
+u32 MISC_GetThankedCount(struct MiscSave *beacon)
 {
-    return beacon->greetCount;
+    return beacon->thankedCount;
 }
 
-u32 MISC_IncrementGreetCount(struct MiscSave *beacon)
+u32 MISC_IncrementThankedCount(struct MiscSave *beacon)
 {
-    if (beacon->greetCount < 99999) {
-        beacon->greetCount++;
+    if (beacon->thankedCount < 99999) {
+        beacon->thankedCount++;
     }
-    return beacon->greetCount;
+    return beacon->thankedCount;
 }
 
-u32 MISC_GetThanksCount(struct MiscSave *beacon)
+u32 MISC_GetPassByCount(struct MiscSave *beacon)
 {
-    return beacon->thanksCount;
+    return beacon->passByCount;
 }
 
-u32 MISC_IncrementThanksCount(struct MiscSave *beacon)
+u32 MISC_IncrementPassByCount(struct MiscSave *beacon)
 {
-    if (beacon->thanksCount < 99999) {
-        beacon->thanksCount++;
+    if (beacon->passByCount < 99999) {
+        beacon->passByCount++;
     }
-    return beacon->thanksCount;
+    return beacon->passByCount;
 }
 
 u16 *MISC_GetGreetMessage(struct MiscSave *beacon)

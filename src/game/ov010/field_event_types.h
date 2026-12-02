@@ -129,7 +129,7 @@ typedef struct TrainerCardProfile {
     unsigned int recordSum4;            /* 0x4C */
     unsigned int recordSum5;            /* 0x50 */
     unsigned int recordSum6;            /* 0x54 */
-    unsigned int badgeTotal;            /* 0x58 */
+    unsigned int passByCount;            /* 0x58 */
     unsigned short recordSum7;            /* 0x5C */
     unsigned short visitedSpotCount;            /* 0x5E */
     unsigned short recordSum8;            /* 0x60 */

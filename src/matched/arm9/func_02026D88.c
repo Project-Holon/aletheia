@@ -39,8 +39,8 @@
  *   func_0200856C    0x0200856C  thumb
  *   func_02008570    0x02008570  thumb
  *   MISC_GetResearchRank    0x0200C224  thumb
- *   MISC_GetGreetCount    0x0200C1C4  thumb
- *   MISC_GetThanksCount    0x0200C1DC  thumb
+ *   MISC_GetThankedCount    0x0200C1C4  thumb
+ *   MISC_GetPassByCount    0x0200C1DC  thumb
  *   GAME_DATA_GetPlayTime    0x02012FCC  thumb
  *   func_0200864C    0x0200864C  thumb
  *   func_02008650    0x02008650  thumb
@@ -129,8 +129,8 @@ extern u8 func_02008554(const struct Sub0200852CObj *obj);
 extern u8 func_0200856C(const struct Sub0200852CObj *obj);
 extern u8 func_02008570(const struct Sub0200852CObj *obj);
 extern u8 MISC_GetResearchRank(struct Blk34 *p);
-extern u32 MISC_GetGreetCount(struct Blk34 *p);
-extern u32 MISC_GetThanksCount(struct Blk34 *p);
+extern u32 MISC_GetThankedCount(struct Blk34 *p);
+extern u32 MISC_GetPassByCount(struct Blk34 *p);
 extern int GAME_DATA_GetPlayTime(int p0);
 extern u16 func_0200864C(const struct PlayTime *p);
 extern u8 func_02008650(const struct PlayTime *p);
@@ -183,8 +183,8 @@ void GAME_BEACON_BuildMyInfo(struct Rec *o, void *sys)
     o->b01 = func_0200856C(prof);
     o->b02 = func_02008570(prof);
     o->c9 = MISC_GetResearchRank(tbl);
-    o->peer = MISC_GetGreetCount(tbl);
-    o->id = MISC_GetThanksCount(tbl);
+    o->peer = MISC_GetThankedCount(tbl);
+    o->id = MISC_GetPassByCount(tbl);
     st = (void *)GAME_DATA_GetPlayTime((int)sys);
     o->trainer = func_0200864C(st);
     o->f0chi = func_02008650(st);

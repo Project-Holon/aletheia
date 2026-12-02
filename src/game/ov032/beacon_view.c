@@ -31,7 +31,7 @@
  *   GAME_BEACON_ACCESSOR_TablePop  0x021658D4  thumb  ov010
  *   GAME_BEACON_ACCESSOR_IsInfoInvalid  0x02165B5C  thumb  ov010
  *   GAME_BEACON_ACCESSOR_TableRingAdd  0x02165A10  thumb  ov010
- *   MISC_IncrementThanksCount  0x0200C1E0  thumb
+ *   MISC_IncrementPassByCount  0x0200C1E0  thumb
  *   PALANM_BlendChannel  0x02021FD8  thumb
  *   FLD_VREQ_SetSubBlendAlpha  0x021D3294  thumb  ov021
  *   PRINTSYS_QUE_SetLimitTick 0x0201C4DC thumb
@@ -97,7 +97,7 @@
  *   BG_SYS_ChangeScrollImmediate 0x02040618 arm
  *   GAME_BEACON_ACCESSOR_RegisterRecordWords 0x02165FCC thumb ov010
  *   GAME_BEACON_SEARCH_SetPresetEvent 0x02165374 thumb ov010
- *   MISC_IncrementGreetCount 0x0200C1C8 thumb
+ *   MISC_IncrementThankedCount 0x0200C1C8 thumb
  *   STRBUF_Copy 0x02045838 arm
  *   GAME_BEACON_ACCESSOR_GetDistributionSerial 0x02165EBC thumb ov010
  *   GAME_BEACON_ACCESSOR_GetInfoVersion 0x02165D20 thumb ov010
@@ -152,7 +152,7 @@
  *   GAME_DATA_GetWifiList  0x0201283C  thumb
  *   GAME_DATA_GetMyItem  0x0201292C  thumb
  *   MISC_GetFromSave  0x0200C0E8  thumb
- *   MISC_GetThanksCount  0x0200C1DC  thumb
+ *   MISC_GetPassByCount  0x0200C1DC  thumb
  *   SYSTEM_DATA_GetMyStatus  0x02008730  thumb
  *   MYSTATUS_GetId  0x02008530  thumb
  *   MYSTATUS_GetSex  0x02008550  thumb
@@ -576,7 +576,7 @@ int BEACON_VIEW_LoadNextRecord(BeaconViewWork *work)
         work->currentEntry = BEACON_VIEW_GetEntry(work, work->currentId);
     } else {
         work->currentEntry = 0;
-        work->playTime = MISC_IncrementThanksCount(work->playerBlock);
+        work->passByTotal = MISC_IncrementPassByCount(work->playerBlock);
     }
     if (work->currentEntry != 0 && work->currentEntry->busy != 0)
         work->step = 0;
@@ -795,10 +795,10 @@ void BEACON_VIEW_CountDifferingRecords(BeaconViewWork *work, u8 *outGenderMismat
     *outGenderMismatch = 0;
     *outVersionMismatch = 0;
     for (; i < work->recordCount; i++) {
-        GAME_BEACON_ACCESSOR_TableRingGet(work->recordLog, work->ownRecord, &tag, i);
-        if (work->gender != GAME_BEACON_ACCESSOR_GetSex(work->ownRecord))
+        GAME_BEACON_ACCESSOR_TableRingGet(work->recordLog, work->scratchRecord, &tag, i);
+        if (work->gender != GAME_BEACON_ACCESSOR_GetSex(work->scratchRecord))
             (*outGenderMismatch)++;
-        if (work->styleId != GAME_BEACON_ACCESSOR_GetPmVersion(work->ownRecord))
+        if (work->styleId != GAME_BEACON_ACCESSOR_GetPmVersion(work->scratchRecord))
             (*outVersionMismatch)++;
     }
 }
@@ -814,13 +814,13 @@ void BEACON_VIEW_UpdateAchievements(BeaconViewWork *work, struct GameBeaconInfo 
         BEACON_VIEW_AddHistoryId(work, 1);
     if (work->previousIdB != v[1] && v[1] == 0x14)
         BEACON_VIEW_AddHistoryId(work, 2);
-    if (work->playTime % 100 == 0)
+    if (work->passByTotal % 100 == 0)
         BEACON_VIEW_AddHistoryId(work, 3);
     if (count == 0x1d && work->recordCount == 0x1e)
         BEACON_VIEW_AddHistoryId(work, 4);
     if (work->previousIdA != v[0] && v[0] == 0x14)
         BEACON_VIEW_AddHistoryId(work, 5);
-    if (BEACON_VIEW_HasRepeatedDigits(work->playTime) != 0)
+    if (BEACON_VIEW_HasRepeatedDigits(work->passByTotal) != 0)
         BEACON_VIEW_AddHistoryId(work, 6);
     work->previousIdA = v[0];
     work->previousIdB = v[1];
@@ -976,7 +976,7 @@ void BEACON_VIEW_ShowRecordCount(BeaconViewWork *work)
 
 void BEACON_VIEW_ShowPlayTime(BeaconViewWork *work, int messageId, int *busyCounter)
 {
-    WORDSET_SetSlotNumber(work->wordSet, 0, *(int *)&work->playTime, 5, 0, PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(work->wordSet, 0, *(int *)&work->passByTotal, 5, 0, PM_LANG_HALF_WIDTH_DIGITS);
     BEACON_VIEW_SetupMessageText(work, messageId);
     BEACON_VIEW_DrawWindowText(work, &work->windows[1], work->formatBuffer, 0, 4, 0, 0x3C40, busyCounter);
 }
@@ -1567,7 +1567,7 @@ int BEACON_VIEW_HandleRecordAction(BeaconViewWork *work, struct GameBeaconInfo *
     case 0x32:
         return BEACON_VIEW_HandlePowerRecord(work, record, 1);
     case 0x18:
-        GAME_BEACON_SEARCH_SetPresetEvent(MISC_IncrementGreetCount(work->playerBlock));
+        GAME_BEACON_SEARCH_SetPresetEvent(MISC_IncrementThankedCount(work->playerBlock));
         break;
     }
     BEACON_VIEW_ShowRecordMessage(work, record);
@@ -2480,7 +2480,7 @@ void BEACON_VIEW_InitWorkFromSave(BeaconViewWork *work)
     work->optionData = GAME_DATA_GetWifiList(work->saveInfo);
     work->myItem = GAME_DATA_GetMyItem(work->saveInfo);
     work->playerBlock = MISC_GetFromSave((void *)sv);
-    work->playTime = MISC_GetThanksCount(work->playerBlock);
+    work->passByTotal = MISC_GetPassByCount(work->playerBlock);
     s2 = SYSTEM_DATA_GetMyStatus((void *)sv);
     work->profileId = (u16)MYSTATUS_GetId((struct MyStatus *)s2);
     work->gender = MYSTATUS_GetSex((struct MyStatus *)s2);
@@ -2488,7 +2488,7 @@ void BEACON_VIEW_InitWorkFromSave(BeaconViewWork *work)
     work->styleId = PM_VERSION_ID;
     work->receiveQueue = GAME_BEACON_ACCESSOR_AllocTable(work->mainHeapId);
     work->recordBuffer = GAME_BEACON_ACCESSOR_AllocInfo(work->mainHeapId);
-    work->ownRecord = GAME_BEACON_ACCESSOR_AllocInfo(work->mainHeapId);
+    work->scratchRecord = GAME_BEACON_ACCESSOR_AllocInfo(work->mainHeapId);
     work->currentRecord = GAME_BEACON_ACCESSOR_AllocInfo(work->mainHeapId);
     work->powerRecord = GPOWER_LoadPowerTable(work->mainHeapId);
     BEACON_VIEW_CountDifferingRecords(work, (u8 *)&work->previousIdA, (u8 *)&work->previousIdB);
@@ -2502,7 +2502,7 @@ void BEACON_VIEW_FreeWorkResources(BeaconViewWork *work)
     GAME_BEACON_ACCESSOR_TableMarkLogsNew(work->receiveQueue);
     GPOWER_FreePowerTable(work->powerRecord);
     GFL_HEAP_Free(work->currentRecord);
-    GFL_HEAP_Free(work->ownRecord);
+    GFL_HEAP_Free(work->scratchRecord);
     GFL_HEAP_Free(work->recordBuffer);
     GFL_HEAP_Free(work->receiveQueue);
 }

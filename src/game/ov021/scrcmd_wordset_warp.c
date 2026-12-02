@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_wordset_warp.c
  * unit:     yes
- * function: SCRCMD_BufferPlayerName, SCRCMD_BufferEntryCommon, SCRCMD_BufferItemName, SCRCMD_BufferItemNameAlt, SCRCMD_BufferItemNameWithCount, SCRCMD_BufferConvertedEntryName, SCRCMD_BufferGroupEntryName, SCRCMD_BufferCategoryEntryName, SCRCMD_BufferSpeciesNameCommon, SCRCMD_BufferSpeciesName, SCRCMD_BufferSpeciesEntryName, SCRCMD_BufferShortEntryName, SCRCMD_BufferPartyMonSpeciesName, SCRCMD_BufferPartyMonNickname, SCRCMD_BufferDaycareMonSpeciesName, SCRCMD_BufferDaycareMonNickname, SCRCMD_BufferNumber, SCRCMD_BufferPlaceName, SCRCMD_BufferEasyChatWord, SCRCMD_BufferGroupedEntryName, SCRCMD_BufferByteEntryNameA, SCRCMD_BufferByteEntryNameB, SCRCMD_BufferSignedEntryName, SCRCMD_BufferByteEntryCommon, SCRCMD_BufferMapEntryNameA, SCRCMD_BufferMapEntryNameB, SCRCMD_BufferBeaconThanksCount, SCRCMD_BufferBeaconGreetCount, SCRCMD_WarpToPosition, SCRCMD_WarpToPositionPlain, SCRCMD_WarpToPositionEvent, SCRCMD_WarpToPositionFixedExit, SCRCMD_WarpToFixedZone, SCRCMD_WarpToPosition3D, SCRCMD_WarpToRailLocation, SCRCMD_WarpToRailLocationWithTransition
+ * function: SCRCMD_BufferPlayerName, SCRCMD_BufferEntryCommon, SCRCMD_BufferItemName, SCRCMD_BufferItemNameAlt, SCRCMD_BufferItemNameWithCount, SCRCMD_BufferConvertedEntryName, SCRCMD_BufferGroupEntryName, SCRCMD_BufferCategoryEntryName, SCRCMD_BufferSpeciesNameCommon, SCRCMD_BufferSpeciesName, SCRCMD_BufferSpeciesEntryName, SCRCMD_BufferShortEntryName, SCRCMD_BufferPartyMonSpeciesName, SCRCMD_BufferPartyMonNickname, SCRCMD_BufferDaycareMonSpeciesName, SCRCMD_BufferDaycareMonNickname, SCRCMD_BufferNumber, SCRCMD_BufferPlaceName, SCRCMD_BufferEasyChatWord, SCRCMD_BufferGroupedEntryName, SCRCMD_BufferByteEntryNameA, SCRCMD_BufferByteEntryNameB, SCRCMD_BufferSignedEntryName, SCRCMD_BufferByteEntryCommon, SCRCMD_BufferMapEntryNameA, SCRCMD_BufferMapEntryNameB, SCRCMD_BufferBeaconPassByCount, SCRCMD_BufferBeaconThankedCount, SCRCMD_WarpToPosition, SCRCMD_WarpToPositionPlain, SCRCMD_WarpToPositionEvent, SCRCMD_WarpToPositionFixedExit, SCRCMD_WarpToFixedZone, SCRCMD_WarpToPosition3D, SCRCMD_WarpToRailLocation, SCRCMD_WarpToRailLocationWithTransition
  * address:  0x021AF75C
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -42,8 +42,8 @@
  *   WORDSET_SetSlotFromMsg11B  0x0201F124  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   MISC_GetBlock  0x0200C0F0  thumb
- *   MISC_GetThanksCount  0x0200C1DC  thumb
- *   MISC_GetGreetCount  0x0200C1C4  thumb
+ *   MISC_GetPassByCount  0x0200C1DC  thumb
+ *   MISC_GetThankedCount  0x0200C1C4  thumb
  *   GAMESYSTEM_GetEvent  0x02012104  thumb
  *   GAME_EVENT_CallEvent  0x02012374  thumb
  *   EVENT_MAPCHANGE_CreateWarpEvent  0x02184D38  thumb  ov020
@@ -153,8 +153,8 @@ int SCRCMD_BufferSignedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferByteEntryCommon(ScriptVm *vm, ScrcmdWork *cmdWork, WordSetRegisterFn registerFn);
 int SCRCMD_BufferMapEntryNameA(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferMapEntryNameB(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_BufferBeaconThanksCount(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_BufferBeaconGreetCount(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_BufferBeaconPassByCount(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_BufferBeaconThankedCount(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_WarpToPosition(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_WarpToPositionPlain(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_WarpToPositionEvent(ScriptVm *vm, ScrcmdWork *cmdWork);
@@ -476,8 +476,8 @@ int SCRCMD_BufferMapEntryNameB(ScriptVm *vm, ScrcmdWork *cmdWork) { return SCRCM
 
 #endif
 
-/* Script command: register the beacon save thanks count as a 9-digit number (slot byte). */
-int SCRCMD_BufferBeaconThanksCount(ScriptVm *vm, ScrcmdWork *cmdWork)
+/* Script command: register the beacon save's passed-by count as a 9-digit number (slot byte). */
+int SCRCMD_BufferBeaconPassByCount(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     ScriptWork *scriptWork = SCRCMD_WORK_GetScriptWork(cmdWork);
     MiscSave *beacon;
@@ -487,12 +487,12 @@ int SCRCMD_BufferBeaconThanksCount(ScriptVm *vm, ScrcmdWork *cmdWork)
     beacon = MISC_GetBlock(GAME_DATA_GetSaveControl(SCRCMD_WORK_GetGameData(cmdWork)));
     wordSet = SCRIPT_WORK_GetWordSet(scriptWork);
     slot = ScriptVm_ReadU8(vm);
-    WORDSET_SetSlotNumber(wordSet, slot, MISC_GetThanksCount(beacon), 9, 1, PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(wordSet, slot, MISC_GetPassByCount(beacon), 9, 1, PM_LANG_HALF_WIDTH_DIGITS);
     return 0;
 }
 
-/* Same as SCRCMD_BufferBeaconThanksCount with the greet count. */
-int SCRCMD_BufferBeaconGreetCount(ScriptVm *vm, ScrcmdWork *cmdWork)
+/* Same as SCRCMD_BufferBeaconPassByCount with the times-thanked count. */
+int SCRCMD_BufferBeaconThankedCount(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     ScriptWork *scriptWork = SCRCMD_WORK_GetScriptWork(cmdWork);
     MiscSave *beacon;
@@ -502,7 +502,7 @@ int SCRCMD_BufferBeaconGreetCount(ScriptVm *vm, ScrcmdWork *cmdWork)
     beacon = MISC_GetBlock(GAME_DATA_GetSaveControl(SCRCMD_WORK_GetGameData(cmdWork)));
     wordSet = SCRIPT_WORK_GetWordSet(scriptWork);
     slot = ScriptVm_ReadU8(vm);
-    WORDSET_SetSlotNumber(wordSet, slot, MISC_GetGreetCount(beacon), 9, 1, PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(wordSet, slot, MISC_GetThankedCount(beacon), 9, 1, PM_LANG_HALF_WIDTH_DIGITS);
     return 0;
 }
 

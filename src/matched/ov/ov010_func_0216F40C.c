@@ -49,7 +49,7 @@
  *   func_02008A0C  0x02008A0C  thumb
  *   func_02008A28  0x02008A28  thumb
  *   GREETING_SAVEDATA_GetSentence  0x0200E6FC  thumb
- *   MISC_GetThanksCount  0x0200C1DC  thumb
+ *   MISC_GetPassByCount  0x0200C1DC  thumb
  *   INTRUDE_GetFromSave  0x0200BE48  thumb
  *   GPOWER_LoadPowerTable  0x02010F7C  thumb
  *   INTRUDE_GetObtainedFlags  0x0200BF54  thumb
@@ -190,7 +190,7 @@ extern u8 func_02008650(const struct PlayTime *p);
 extern u16 func_02008A0C(const struct Sub020089A8Obj *obj);
 extern u8 func_02008A28(const struct Sub020089A8Obj *obj);
 extern void GREETING_SAVEDATA_GetSentence(struct Rec0200E6FC *src, int idx, struct Rec0200E6FC *dst);
-extern u32 MISC_GetThanksCount(struct Blk34 *p);
+extern u32 MISC_GetPassByCount(struct Blk34 *p);
 extern u16 *INTRUDE_GetFromSave(void *sys);
 extern void *GPOWER_LoadPowerTable(u32 heap);
 extern void INTRUDE_GetObtainedFlags(struct Rec1B0 *p, u8 *dest, u32 n);
@@ -309,7 +309,7 @@ void TRCARD_SYS_BuildProfile(Profile *out, void *save, int mode, int flag, volat
     out->f4c = TRCARD_SYS_SumCappedRecords(x14, 4, 999999999);
     out->f50 = TRCARD_SYS_SumCappedRecords(x14, 5, 999999999);
     out->f54 = TRCARD_SYS_SumCappedRecords(x14, 6, 999999999);
-    out->f58 = MISC_GetThanksCount(x1c);
+    out->f58 = MISC_GetPassByCount(x1c);
     out->f5c = TRCARD_SYS_SumCappedRecords(x14, 7, 9999);
 
     q = INTRUDE_GetFromSave(x28);

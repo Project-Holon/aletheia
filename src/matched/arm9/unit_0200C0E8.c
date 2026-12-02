@@ -13,8 +13,8 @@
  * status:   EXACT
  * function: MISC_GetFromSave, MISC_GetBlock, MISC_SetInputFlag, MISC_GetInputFlag,
  *           MISC_ClearInputFlags, MISC_SetMonRecord, MISC_GetMonRecord, MISC_GetBestScore,
- *           MISC_SetBestScore, MISC_GetRank, MISC_SetRank, MISC_GetGreetCount,
- *           MISC_IncrementGreetCount, MISC_GetThanksCount, MISC_IncrementThanksCount, MISC_GetGreetMessage,
+ *           MISC_SetBestScore, MISC_GetRank, MISC_SetRank, MISC_GetThankedCount,
+ *           MISC_IncrementThankedCount, MISC_GetPassByCount, MISC_IncrementPassByCount, MISC_GetGreetMessage,
  *           MISC_SetGreetMessage, MISC_GetThanksMessage, MISC_SetThanksMessage, MISC_GetResearchRank,
  *           MISC_SetResearchRank, MISC_GetBadge, MISC_SetBadge, MISC_CountBadges,
  *           MISC_GetMoney, MISC_AddMoney, MISC_SubMoney, MISC_SetTeam,
@@ -179,12 +179,12 @@ void MISC_SetRank(struct Blk34 *p, u32 v)
     p->f14_28 = v;
 }
 
-u32 MISC_GetGreetCount(struct Blk34 *p)
+u32 MISC_GetThankedCount(struct Blk34 *p)
 {
     return p->unk18;
 }
 
-u32 MISC_IncrementGreetCount(struct Blk34 *p)
+u32 MISC_IncrementThankedCount(struct Blk34 *p)
 {
     if (p->unk18 < 99999) {
         p->unk18++;
@@ -192,12 +192,12 @@ u32 MISC_IncrementGreetCount(struct Blk34 *p)
     return p->unk18;
 }
 
-u32 MISC_GetThanksCount(struct Blk34 *p)
+u32 MISC_GetPassByCount(struct Blk34 *p)
 {
     return p->unk1C;
 }
 
-u32 MISC_IncrementThanksCount(struct Blk34 *p)
+u32 MISC_IncrementPassByCount(struct Blk34 *p)
 {
     if (p->unk1C < 99999) {
         p->unk1C++;
