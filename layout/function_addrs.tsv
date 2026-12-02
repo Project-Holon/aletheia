@@ -808,10 +808,10 @@ arm9	0x0200C184	MISC_GetBestScore	thumb	8	src/game/arm9/beacon.c	no
 arm9	0x0200C18C	MISC_SetBestScore	thumb	24	src/game/arm9/beacon.c	no
 arm9	0x0200C1A4	MISC_GetRank	thumb	10	src/game/arm9/beacon.c	no
 arm9	0x0200C1B0	MISC_SetRank	thumb	20	src/game/arm9/beacon.c	no
-arm9	0x0200C1C4	MISC_GetGreetCount	thumb	4	src/game/arm9/beacon.c	no
-arm9	0x0200C1C8	MISC_IncrementGreetCount	thumb	20	src/game/arm9/beacon.c	no
-arm9	0x0200C1DC	MISC_GetThanksCount	thumb	4	src/game/arm9/beacon.c	no
-arm9	0x0200C1E0	MISC_IncrementThanksCount	thumb	20	src/game/arm9/beacon.c	no
+arm9	0x0200C1C4	MISC_GetThankedCount	thumb	4	src/game/arm9/beacon.c	no
+arm9	0x0200C1C8	MISC_IncrementThankedCount	thumb	20	src/game/arm9/beacon.c	no
+arm9	0x0200C1DC	MISC_GetPassByCount	thumb	4	src/game/arm9/beacon.c	no
+arm9	0x0200C1E0	MISC_IncrementPassByCount	thumb	20	src/game/arm9/beacon.c	no
 arm9	0x0200C1F4	MISC_GetGreetMessage	thumb	4	src/game/arm9/beacon.c	no
 arm9	0x0200C1F8	MISC_SetGreetMessage	thumb	20	src/game/arm9/beacon.c	no
 arm9	0x0200C20C	MISC_GetThanksMessage	thumb	4	src/game/arm9/beacon.c	no
@@ -9622,8 +9622,8 @@ ov010	0x02165D10	GAME_BEACON_ACCESSOR_GetPlayTime	thumb	14	src/game/ov010/game_b
 ov010	0x02165D20	GAME_BEACON_ACCESSOR_GetInfoVersion	thumb	8	src/game/ov010/game_beacon_accessor.c	no
 ov010	0x02165D28	GAME_BEACON_ACCESSOR_GetZoneId	thumb	12	src/game/ov010/game_beacon_accessor.c	no
 ov010	0x02165D34	GAME_BEACON_ACCESSOR_GetTownmapRootZoneId	thumb	10	src/game/ov010/game_beacon_accessor.c	no
-ov010	0x02165D40	GAME_BEACON_ACCESSOR_GetPassCount	thumb	8	src/game/ov010/game_beacon_accessor.c	no
-ov010	0x02165D48	GAME_BEACON_ACCESSOR_GetThanksCount	thumb	8	src/game/ov010/game_beacon_accessor.c	no
+ov010	0x02165D40	GAME_BEACON_ACCESSOR_GetThankedCount	thumb	8	src/game/ov010/game_beacon_accessor.c	no
+ov010	0x02165D48	GAME_BEACON_ACCESSOR_GetPassByCount	thumb	8	src/game/ov010/game_beacon_accessor.c	no
 ov010	0x02165D50	GAME_BEACON_ACCESSOR_GetGreeting	thumb	26	src/game/ov010/game_beacon_accessor.c	no
 ov010	0x02165D6C	GAME_BEACON_ACCESSOR_GetThanksName	thumb	30	src/game/ov010/game_beacon_accessor.c	no
 ov010	0x02165D8C	GAME_BEACON_ACCESSOR_GetFreeText	thumb	30	src/game/ov010/game_beacon_accessor.c	no
@@ -15378,8 +15378,8 @@ ov021	0x021AFBC4	SCRCMD_BufferSignedEntryName	thumb	40	src/game/ov021/scrcmd_wor
 ov021	0x021AFBEC	SCRCMD_BufferByteEntryCommon	thumb	42	src/game/ov021/scrcmd_wordset_warp.c	no
 ov021	0x021AFC18	SCRCMD_BufferMapEntryNameA	thumb	16	src/game/ov021/scrcmd_wordset_warp.c	no
 ov021	0x021AFC28	SCRCMD_BufferMapEntryNameB	thumb	16	src/game/ov021/scrcmd_wordset_warp.c	no
-ov021	0x021AFC38	SCRCMD_BufferBeaconThanksCount	thumb	78	src/game/ov021/scrcmd_wordset_warp.c	no
-ov021	0x021AFC88	SCRCMD_BufferBeaconGreetCount	thumb	78	src/game/ov021/scrcmd_wordset_warp.c	no
+ov021	0x021AFC38	SCRCMD_BufferBeaconPassByCount	thumb	78	src/game/ov021/scrcmd_wordset_warp.c	no
+ov021	0x021AFC88	SCRCMD_BufferBeaconThankedCount	thumb	78	src/game/ov021/scrcmd_wordset_warp.c	no
 ov021	0x021AFCD8	SCRCMD_WarpToPosition	thumb	108	src/game/ov021/scrcmd_wordset_warp.c	no
 ov021	0x021AFD44	SCRCMD_WarpToPositionPlain	thumb	104	src/game/ov021/scrcmd_wordset_warp.c	no
 ov021	0x021AFDAC	SCRCMD_WarpToPositionEvent	thumb	182	src/game/ov021/scrcmd_wordset_warp.c	no

@@ -12,7 +12,7 @@
  * symbols:
  *   GAME_DATA_GetSaveControlWork  0x02012EC0  thumb
  *   MISC_GetFromSave  0x0200C0E8  thumb
- *   MISC_GetGreetCount  0x0200C1C4  thumb
+ *   MISC_GetThankedCount  0x0200C1C4  thumb
  */
 #include "../include/Obj17731.h"
 
@@ -25,7 +25,7 @@ struct Big;
 extern void *GAME_DATA_GetSaveControlWork(struct Big *p);
 extern void *MISC_GetFromSave(void *sys);
 struct Blk34;
-extern u32 MISC_GetGreetCount(struct Blk34 *p);
+extern u32 MISC_GetThankedCount(struct Blk34 *p);
 
 int EVENT_RESEARCH_RADAR_GetReportNumberB(int a0)
 {
@@ -38,6 +38,6 @@ a0 = ((struct Obj17731 *)a0)->f8;
 loc_02167300:
     sys = MISC_GetFromSave(big);
 loc_02167304:
-    a0 = MISC_GetGreetCount(sys);
+    a0 = MISC_GetThankedCount(sys);
 loc_02167308:
     return a0;}

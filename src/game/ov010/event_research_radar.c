@@ -55,8 +55,8 @@
  *   GAME_DATA_GetSaveControlWork  0x02012EC0  thumb
  *   MISC_GetFromSave  0x0200C0E8  thumb
  *   MISC_GetResearchRank  0x0200C224  thumb
- *   MISC_GetThanksCount  0x0200C1DC  thumb
- *   MISC_GetGreetCount  0x0200C1C4  thumb
+ *   MISC_GetPassByCount  0x0200C1DC  thumb
+ *   MISC_GetThankedCount  0x0200C1C4  thumb
  */
 #include "symbol_map_shared_types.h"
 #include "../version.h"
@@ -440,7 +440,7 @@ int EVENT_RESEARCH_RADAR_GetReportNumberA(ResearchReportWork *work)
 
     gameDataSave = GAME_DATA_GetSaveControlWork(work->gameData);
     block = MISC_GetFromSave(gameDataSave);
-    result = MISC_GetThanksCount(block);
+    result = MISC_GetPassByCount(block);
     return result;
 }
 
@@ -453,7 +453,7 @@ int EVENT_RESEARCH_RADAR_GetReportNumberB(ResearchReportWork *work)
 
     gameDataSave = GAME_DATA_GetSaveControlWork(work->gameData);
     block = MISC_GetFromSave(gameDataSave);
-    result = MISC_GetGreetCount(block);
+    result = MISC_GetThankedCount(block);
     return result;
 }
 

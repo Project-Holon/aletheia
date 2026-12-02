@@ -22,10 +22,10 @@ typedef struct GameBeaconInfo {
     u8  area;                   /* 0x02 */
     u8  infoVersion : 7;        /* 0x03 */
     u8  sex : 1;
-    u32 thanksCount : 17;       /* 0x04 */
+    u32 passByCount : 17;       /* 0x04: people passed by (MISC_GetPassByCount) */
     u32 zoneId : 10;
     u32 language : 5;
-    u32 passCount : 17;         /* 0x08 */
+    u32 thankedCount : 17;      /* 0x08: times thanked (MISC_GetThankedCount) */
     u32 serialNo : 5;           /* bumped on every send */
     u32 townmapRootZoneId : 10;
     u32 pmVersion : 6;          /* 0x0C */

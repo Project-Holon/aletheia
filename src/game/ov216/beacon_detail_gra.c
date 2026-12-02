@@ -182,8 +182,8 @@
  *   WORDSET_SetSlotFromMsgE7 0x0201F048 thumb
  *   GAME_BEACON_ACCESSOR_GetArea 0x02165C5C thumb ov010
  *   WORDSET_SetSlotFromKeyedMessage 0x0201F094 thumb
- *   GAME_BEACON_ACCESSOR_GetPassCount 0x02165D40 thumb ov010
- *   GAME_BEACON_ACCESSOR_GetThanksCount 0x02165D48 thumb ov010
+ *   GAME_BEACON_ACCESSOR_GetThankedCount 0x02165D40 thumb ov010
+ *   GAME_BEACON_ACCESSOR_GetPassByCount 0x02165D48 thumb ov010
  *   PMS_DRAW_IsActive 0x0202DCC4 thumb
  *   PMS_DRAW_Clear 0x0202DC9C thumb
  *   GAME_BEACON_ACCESSOR_GetDetailsPms 0x02165C90 thumb ov010
@@ -1440,8 +1440,8 @@ void BEACON_DETAIL_GRA_SetupSlot(char *p,void *record,u16 unused,u8 slot)
     WORDSET_SetSlotFromKeyedMessage(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,1,value,GAME_BEACON_ACCESSOR_GetArea(record));
     BEACON_DETAIL_GRA_PrintMsg((u8 *)p,8);
     BEACON_DETAIL_GRA_DrawWindowRecord((char *)p,(void **)(&((struct BeaconDetailGraEntry *)q)->winB),((struct BeaconDetailGraWork *)p)->textBuf2,0,0,28,4,0);
-    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,0,GAME_BEACON_ACCESSOR_GetPassCount(record),5,1,PM_LANG_HALF_WIDTH_DIGITS);
-    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,1,GAME_BEACON_ACCESSOR_GetThanksCount(record),5,1,PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,0,GAME_BEACON_ACCESSOR_GetThankedCount(record),5,1,PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,1,GAME_BEACON_ACCESSOR_GetPassByCount(record),5,1,PM_LANG_HALF_WIDTH_DIGITS);
     BEACON_DETAIL_GRA_PrintMsg((u8 *)p,10);
     BEACON_DETAIL_GRA_DrawWindowRecord((char *)p,(void **)(&((struct BeaconDetailGraEntry *)q)->winC),((struct BeaconDetailGraWork *)p)->textBuf2,PM_LANG_JA(21,18),0,PM_LANG_JA(6,9),4,0);
     if(PMS_DRAW_IsActive(*(struct PmsDraw * *)&((struct BeaconDetailGraWork *)p)->pmsDraw,slot)!=0) PMS_DRAW_Clear((struct PmsDraw *)(*(struct PmsDraw * *)&((struct BeaconDetailGraWork *)p)->pmsDraw),slot,1);

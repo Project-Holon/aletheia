@@ -1,5 +1,5 @@
 /*
- * function: GAME_BEACON_ACCESSOR_GetThanksCount
+ * function: GAME_BEACON_ACCESSOR_GetPassByCount
  * packet: pkt_ov010_02165D48
  * address: 0x02165D48
  * region: ov010
@@ -12,4 +12,4 @@
  */
 typedef unsigned int u32;
 struct S {u32 a;u32 value:17;u32 rest:15;};
-u32 GAME_BEACON_ACCESSOR_GetThanksCount(const struct S *p) { return p->value; }
+u32 GAME_BEACON_ACCESSOR_GetPassByCount(const struct S *p) { return p->value; }

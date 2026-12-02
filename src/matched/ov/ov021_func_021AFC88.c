@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_BufferBeaconGreetCount
+ * function: SCRCMD_BufferBeaconThankedCount
  * address:  0x021AFC88
  * packet:   pkt_ov021_021AFC88
  * region:   ov021
@@ -15,7 +15,7 @@
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   MISC_GetBlock  0x0200C0F0  thumb
  *   SCRIPT_WORK_GetWordSet  0x02158F74  thumb  ov010
- *   MISC_GetGreetCount  0x0200C1C4  thumb
+ *   MISC_GetThankedCount  0x0200C1C4  thumb
  *   WORDSET_SetSlotNumber  0x0201EFA4  thumb
  */
 
@@ -35,10 +35,10 @@ extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *MISC_GetBlock(void *sys);
 struct WordSet;
 extern void *SCRIPT_WORK_GetWordSet(void *p);
-extern u32 MISC_GetGreetCount(struct Blk34 *p);
+extern u32 MISC_GetThankedCount(struct Blk34 *p);
 extern void WORDSET_SetSlotNumber(struct WordSet *p, u32 i, u32 a, u32 b, u32 c, u32 d);
 
-int SCRCMD_BufferBeaconGreetCount(Ctx *a0, int a1)
+int SCRCMD_BufferBeaconThankedCount(Ctx *a0, int a1)
 {
     void *t = SCRCMD_WORK_GetScriptWork((void *)a1);
     void *h;
@@ -51,6 +51,6 @@ int SCRCMD_BufferBeaconGreetCount(Ctx *a0, int a1)
     p = a0->cur;
     b = *p;
     a0->cur = p + 1;
-    WORDSET_SetSlotNumber((struct WordSet *)r, b, MISC_GetGreetCount(h), 9, 1, 1);
+    WORDSET_SetSlotNumber((struct WordSet *)r, b, MISC_GetThankedCount(h), 9, 1, 1);
     return 0;
 }

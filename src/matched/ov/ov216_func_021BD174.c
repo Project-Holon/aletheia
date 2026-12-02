@@ -29,8 +29,8 @@
  *   WORDSET_SetSlotFromMsgE7 0x0201F048 thumb
  *   GAME_BEACON_ACCESSOR_GetArea 0x02165C5C thumb ov010
  *   WORDSET_SetSlotFromKeyedMessage 0x0201F094 thumb
- *   GAME_BEACON_ACCESSOR_GetPassCount 0x02165D40 thumb ov010
- *   GAME_BEACON_ACCESSOR_GetThanksCount 0x02165D48 thumb ov010
+ *   GAME_BEACON_ACCESSOR_GetThankedCount 0x02165D40 thumb ov010
+ *   GAME_BEACON_ACCESSOR_GetPassByCount 0x02165D48 thumb ov010
  *   PMS_DRAW_IsActive 0x0202DCC4 thumb
  *   PMS_DRAW_Clear 0x0202DC9C thumb
  *   GAME_BEACON_ACCESSOR_GetDetailsPms 0x02165C90 thumb ov010
@@ -72,8 +72,8 @@ extern u8 GAME_BEACON_ACCESSOR_GetNation(const u8 *p);
 extern void WORDSET_SetSlotFromMsgE7(struct WordSet *,u32,u32);
 extern u8 GAME_BEACON_ACCESSOR_GetArea(const u8 *p);
 extern void WORDSET_SetSlotFromKeyedMessage(struct WordSet *,u32,u32,u32);
-extern u32 GAME_BEACON_ACCESSOR_GetPassCount(const struct S *p);
-extern u32 GAME_BEACON_ACCESSOR_GetThanksCount(const struct S *p);
+extern u32 GAME_BEACON_ACCESSOR_GetThankedCount(const struct S *p);
+extern u32 GAME_BEACON_ACCESSOR_GetPassByCount(const struct S *p);
 extern u32 PMS_DRAW_IsActive(const struct Obj0202DCC4 *,u32);
 extern void PMS_DRAW_Clear(struct Obj0202DC98 *,int,u32);
 extern void GAME_BEACON_ACCESSOR_GetDetailsPms(const struct R *p, struct Quad *q);
@@ -119,8 +119,8 @@ void BEACON_DETAIL_GRA_SetupSlot(char *p,void *record,u16 unused,u8 slot)
     WORDSET_SetSlotFromKeyedMessage(*(struct WordSet * *)&((struct Obj00051 *)p)->f138,1,value,GAME_BEACON_ACCESSOR_GetArea(record));
     BEACON_DETAIL_GRA_PrintMsg((u8 *)p,8);
     BEACON_DETAIL_GRA_DrawWindowRecord((char *)p,(void **)(q+80),*(int *)&((struct Obj00051 *)p)->f140,0,0,28,4,0);
-    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct Obj00051 *)p)->f138,0,GAME_BEACON_ACCESSOR_GetPassCount(record),5,1,1);
-    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct Obj00051 *)p)->f138,1,GAME_BEACON_ACCESSOR_GetThanksCount(record),5,1,1);
+    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct Obj00051 *)p)->f138,0,GAME_BEACON_ACCESSOR_GetThankedCount(record),5,1,1);
+    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct Obj00051 *)p)->f138,1,GAME_BEACON_ACCESSOR_GetPassByCount(record),5,1,1);
     BEACON_DETAIL_GRA_PrintMsg((u8 *)p,10);
     BEACON_DETAIL_GRA_DrawWindowRecord((char *)p,(void **)(q+96),*(int *)&((struct Obj00051 *)p)->f140,21,0,6,4,0);
     if(PMS_DRAW_IsActive(*(struct Obj0202DCC4 * *)&((struct Obj00051 *)p)->f158,slot)!=0) PMS_DRAW_Clear(*(struct Obj0202DC98 * *)&((struct Obj00051 *)p)->f158,slot,1);

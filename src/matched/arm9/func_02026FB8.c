@@ -14,8 +14,8 @@
  *   MISC_GetBlock  0x0200C0F0  thumb
  *   func_0200864C  0x0200864C  thumb
  *   func_02008650  0x02008650  thumb
- *   MISC_GetGreetCount  0x0200C1C4  thumb
- *   MISC_GetThanksCount  0x0200C1DC  thumb
+ *   MISC_GetThankedCount  0x0200C1C4  thumb
+ *   MISC_GetPassByCount  0x0200C1DC  thumb
  *   GAME_BEACON_Work     0x02146940  data
  */
 
@@ -48,8 +48,8 @@ extern int GAME_DATA_GetPlayTime(int p0);
 extern void *MISC_GetBlock(void *a);
 extern u16 func_0200864C(const struct PlayTime *p);
 extern u8 func_02008650(const struct PlayTime *p);
-extern u32 MISC_GetGreetCount(struct Blk34 *p);
-extern u32 MISC_GetThanksCount(struct Blk34 *p);
+extern u32 MISC_GetThankedCount(struct Blk34 *p);
+extern u32 MISC_GetPassByCount(struct Blk34 *p);
 
 void GAME_BEACON_RequestSend(Obj *o)
 {
@@ -61,8 +61,8 @@ void GAME_BEACON_RequestSend(Obj *o)
     a = MISC_GetBlock(a);
     o->f0c = func_0200864C(b);
     o->f0chi = func_02008650(b);
-    o->f08 = MISC_GetGreetCount(a);
-    o->f04 = MISC_GetThanksCount(a);
+    o->f08 = MISC_GetThankedCount(a);
+    o->f04 = MISC_GetPassByCount(a);
     o->f08b = o->f08b + 1;
     o->f5c = 0;
     o->f5e = 1;
