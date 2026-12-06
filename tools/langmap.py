@@ -78,7 +78,9 @@ def read(path):
     for y in ys:
         typ = y['info'] & 15
         if y['name'] and (y['info'] >> 4) == 1 and 0 < y['shndx'] < 0xFF00 and typ in (1, 2):
-            out[y['name']] = (y['value'] & ~1, y['size'], 'func' if typ == 2 else 'data')
+            # the low bit is the Thumb bit of a function only: data can start at an odd address
+            out[y['name']] = (y['value'] & ~1 if typ == 2 else y['value'], y['size'],
+                              'func' if typ == 2 else 'data')
     return d, secs, out
 
 
@@ -129,9 +131,9 @@ def labels(path):
 
 def reloc_names(path):
     """({address: set of symbol names} of what the absolute relocations of a link point at,
-    the set of addresses of the relocated words)."""
+    {address of a relocated word: the symbol name it points at})."""
     d, secs, ys = gamelink.read_elf(path)
-    out, at = {}, set()
+    out, at = {}, {}
     for r in secs:
         if r['type'] != 4 or not r['ent']:
             continue
@@ -142,7 +144,7 @@ def reloc_names(path):
                 continue
             v, = struct.unpack_from('<I', d, tgt['off'] + off - tgt['addr'])
             out.setdefault(v & ~1, set()).add(ys[info >> 8]['name'])
-            at.add(off)
+            at[off] = ys[info >> 8]['name']
     return out, at
 
 
@@ -155,24 +157,31 @@ def word_at(img, a):
     return None
 
 
-def place_in_blocks(blink, bpath, tlink, tpath):
-    """{name: (target address, how)} of the English data objects the target link has no object
-    for but holds inside one of its raw blocks.  Evidence, in rounds until nothing changes:
-      label    a label of the same name in the target (placed from the target's code)
-      ptr      a relocated word at one offset of an English function or object and of its
-               target place (one size in both links, or an object placed here) that points
-               into the English object: the target word, less the same offset into it (a
-               literal pool of matched code, a pointer table)
+def place_in_blocks(blink, bpath, tlink, tpath, demoted=frozenset()):
+    """({name: (target address, how, room)}, names to demote) for the English data objects the
+    target link has no object for (or whose target object of that name is demoted) but holds in
+    its raw data.  Evidence, in rounds until nothing changes:
+      label    a label of the same name in the target, or of the name of an English label at
+               the object's start (placed from the target's code)
+      ptr      a word at one offset of an English function or object and of its target place
+               (one size in both links, or an object placed here) that points into the English
+               object: the target word, less the same offset into it (a literal pool of matched
+               code, a pointer table)
       follows  an object right after a placed one (English addresses) that nothing points at
                but through the name of that object or of the placed objects right before it
                that move with it (a field or an element of one array), moved the same
-    A place that sticks out of its target block, or that two rules give differently, is dropped.
-    The result also gives the room of each place: the bytes up to the next placed or target
-    object, or to the end of its block.  An object longer in English than its room changed size."""
-    eng, tgt = blink[2], tlink[2]
+    A place that sticks out of its target data, or that two rules give differently, is dropped.
+    The room of a place is the bytes up to the next placed object or kept object of the target,
+    or to the end of its free area (raw blocks, demoted objects, objects English has no name
+    for).  An object of the target link whose English name only comes from its position (no
+    relocation or label confirms it) and whose start lies in the reach of another object's place
+    (its English size, cut at the next place, confirmed object or function) is to be demoted:
+    the caller runs again without its name."""
+    eng = blink[2]
+    tgt = {n: v for n, v in tlink[2].items() if n not in demoted}
     miss = {n: (a, s) for n, (a, s, k) in eng.items() if k == 'data' and s and n not in tgt}
     if not miss:
-        return {}
+        return {}, set()
     # the raw blocks (datagen names one dg_<English start>, with another size than the English
     # object there), each widened back over the link's gap bytes to the symbol before it (German
     # ov110: the first list starts 4 bytes before the block)
@@ -180,18 +189,36 @@ def place_in_blocks(blink, bpath, tlink, tpath):
     for n, (a, s, k) in eng.items():
         by_addr.setdefault(a, set()).add(s)
     _d, _s, ys = gamelink.read_elf(tpath)
-    sized = sorted(((y['value'] & ~1), (y['value'] & ~1) + y['size']) for y in ys
-                   if y['size'] and (y['info'] & 15) in (1, 2) and 0 < y['shndx'] < 0xFF00)
+    named = sorted((y['value'] & ~((y['info'] & 15) == 2), (y['value'] & ~((y['info'] & 15) == 2)) + y['size'],
+                    y['name']) for y in ys if y['size'] and (y['info'] & 15) in (1, 2) and 0 < y['shndx'] < 0xFF00)
+    sized = [(b, e) for b, e, _n in named]
     blocks = []         # the widened raw blocks
-    for n, (a, s, k) in tgt.items():
+    block_names = set()
+    for n, (a, s, k) in tlink[2].items():
         m = re.fullmatch(r'dg_([0-9A-F]{8})', n)
         if k != 'data' or not m or not by_addr.get(int(m.group(1), 16)) or s in by_addr[int(m.group(1), 16)]:
             continue
         blocks.append((max([e for b, e in sized if e <= a], default=a), a + s))
+        block_names.add(n)
     blocks.sort()
-    # a place lies in a raw block or in any data object of the target (a raw word object that
-    # holds a label, as White's dgw_ words)
-    hosts = sorted(blocks + [(a, a + s) for n, (a, s, k) in tgt.items() if k == 'data' and s])
+    # free areas: raw blocks, demoted objects and data objects English has no name for (White's
+    # dgw_ words), merged where they touch
+    free = sorted(blocks + [(a, a + s) for n, (a, s, k) in tlink[2].items()
+                            if k == 'data' and s and (n in demoted or n not in eng)])
+    areas = []
+    for a, b in free:
+        if areas and a <= areas[-1][1]:
+            areas[-1][1] = max(areas[-1][1], b)
+        else:
+            areas.append([a, b])
+    astarts = [x[0] for x in areas]
+
+    def area_of(ta):
+        i = bisect.bisect_right(astarts, ta) - 1
+        return areas[i] if i >= 0 and areas[i][0] <= ta < areas[i][1] else None
+
+    # a place lies in a free area or in any data object of the target
+    hosts = sorted([tuple(x) for x in areas] + [(a, a + s) for n, (a, s, k) in tlink[2].items() if k == 'data' and s])
     hstarts = [h[0] for h in hosts]
     widest = max([b - a for a, b in hosts], default=0)
 
@@ -232,23 +259,85 @@ def place_in_blocks(blink, bpath, tlink, tpath):
         place[n] = (ta, how)
         return True
 
-    for n in miss:
-        if n in lab:
-            put(n, lab[n], 'label')
+    # the object's own name, or an English label at its start, as a label of the target
+    elab = {}
+    for nm, a in labels(bpath).items():
+        elab.setdefault(a, []).append(nm)
+    for n, (a, _s) in miss.items():
+        for nm in [n] + sorted(elab.get(a, [])):
+            if nm in lab:
+                put(n, lab[nm], 'label')
     refs, relocated = reloc_names(bpath)
+    _trefs, trelocated = reloc_names(tpath)
+    english_names = (set(eng) | set(nm for v in elab.values() for nm in v)) - block_names
     # functions (their literal pools) and data of one size in both links
     seeds = [(n, a, s, tgt[n][0]) for n, (a, s, k) in eng.items()
              if n in tgt and tgt[n][1] == s and s >= 4 and '__v' not in n]
+    # confirmed: one word of a function or object of both links names it in both, at the same
+    # offset into it, or a label English has at its start is at its start in the target too.
+    # A relocation of the target alone confirms nothing: the target link names the objects of a
+    # data area it lays out by content after their position (arm9 0x0209F8A0 in white_es:
+    # dg_0209F8EF + 0x10 for the word English points at dg_0209F93F with)
+    confirmed = set()
+    for n, ea, es, ta in seeds:
+        for off in range((-ea) & 3, es - 3, 4):
+            nm = relocated.get(ea + off)
+            if nm is None or nm not in tgt or nm not in eng or trelocated.get(ta + off) != nm:
+                continue
+            e, v = word_at(blink, ea + off), word_at(tlink, ta + off)
+            if e is not None and v is not None and (e & ~1) - eng[nm][0] == (v & ~1) - tgt[nm][0]:
+                confirmed.add(nm)
+    for nm, (a, s, k) in tgt.items():
+        if nm in eng and any(lab.get(x) == a for x in elab.get(eng[nm][0], ())):
+            confirmed.add(nm)
+    # the English data objects the target keeps by name, by English address
+    kept = sorted((a, a + s, n) for n, (a, s, k) in eng.items()
+                  if k == 'data' and s and n in tgt and a < 0x02800000)
+    kstarts = [o[0] for o in kept]
+    demote = set()
     changed = True
     while changed:
         changed = False
-        for n, ea, es, ta in seeds + [(n, miss[n][0], miss[n][1], place[n][0]) for n in list(place)]:
+        work = [(n, ea, es, ta, eng[n][2]) for n, ea, es, ta in seeds]
+        # a placed object is read up to the next place or kept object of the target only
+        stops = sorted(set([p[0] for p in place.values()] +
+                           [b for b, e, nm in named if area_of(b) is None and (nm in tgt or nm not in eng)]))
+
+        def reach(ta, size):
+            i = bisect.bisect_right(stops, ta)
+            return min(size, (stops[i] - ta) if i < len(stops) else size)
+
+        work += [(n, miss[n][0], reach(place[n][0], miss[n][1]), place[n][0], 'raw') for n in list(place)]
+        for n, ea, es, ta, kind in work:
             for off in range((-ea) & 3, es - 3, 4):
-                if ea + off not in relocated:
-                    continue
                 e = word_at(blink, ea + off)
                 hit = e is not None and eobj_at(e & ~1)
+                if not hit and e is not None and kind == 'data' and ea + off in relocated:
+                    # a pointer table's word into an object the target keeps by name: a target
+                    # word elsewhere shows the name only came from the object's position
+                    i = bisect.bisect_right(kstarts, e & ~1) - 1
+                    if i >= 0 and kept[i][0] <= (e & ~1) < kept[i][1] and kept[i][2] not in confirmed:
+                        x = kept[i]
+                        v = word_at(tlink, ta + off)
+                        if v is not None and trelocated.get(ta + off) not in (None, relocated[ea + off]) \
+                                and (v & ~1) != tgt[x[2]][0] + (e & ~1) - x[0]:
+                            demote.add(x[2])
                 if not hit:
+                    continue
+                # in the target link the word is relocated to the same name or to one English
+                # does not have (a label, a raw block), or it is the cartridge's own raw word (a
+                # data object's word into a raw block).  A function's relocated word needs a
+                # relocated word in the target: its literal pool can hold other words in another
+                # order (ov110 PMS_INPUT_SEARCH), or a number.  A word raw in both links (the
+                # data-mode link keeps the pools of pms_word.c raw) pairs as it stands; two
+                # different pairs drop the place
+                tn = trelocated.get(ta + off)
+                if ea + off in relocated:
+                    if tn is None and kind == 'func':
+                        continue
+                    if tn is not None and tn != relocated[ea + off] and tn in english_names and kind == 'func':
+                        continue
+                elif tn is not None:
                     continue
                 v = word_at(tlink, ta + off)
                 if v is None:
@@ -272,15 +361,28 @@ def place_in_blocks(blink, bpath, tlink, tpath):
     # the room of each placed object: up to the next placed object or object of the target, or
     # the end of its block
     place = {n: p for n, p in place.items() if n not in bad}
-    tstarts = sorted(set([p[0] for p in place.values()] + [b for _a, b in blocks] +
-                         [b for b, e in sized if not any(lo <= b < hi for lo, hi in blocks)]))
+    # target objects whose English name only comes from their position, in the way of a place
+    # a place reaches over its English size, but not past the next place, confirmed object or
+    # function (its size in the target can be smaller)
+    stops = sorted(set([p[0] for p in place.values()] +
+                       [b for b, e, nm in named if nm in confirmed or nm not in tgt or tgt[nm][2] != 'data']))
+    for n, (ta, how) in place.items():
+        i = bisect.bisect_right(stops, ta)
+        reach = min(ta + miss[n][1], stops[i] if i < len(stops) else ta + miss[n][1])
+        for b, e, nm in named:
+            if ta <= b < reach and nm != n and nm in tgt and tgt[nm][2] == 'data' and nm in eng \
+                    and nm not in confirmed and area_of(b) is None:
+                demote.add(nm)
+    tstarts = sorted(set([p[0] for p in place.values()] +
+                         [b for b, e, nm in named if area_of(b) is None]))
     out = {}
     for n, (ta, how) in place.items():
         i = bisect.bisect_right(tstarts, ta)
-        end = block_of(ta, 1)[1]
+        ar = area_of(ta)
+        end = ar[1] if ar else block_of(ta, 1)[1]
         room = min(end, tstarts[i] if i < len(tstarts) else end) - ta
         out[n] = (ta, how, room)
-    return out
+    return out, demote
 
 
 def regions():
@@ -377,17 +479,20 @@ def main(argv):
                 continue
             links[g] = got
             d, secs, ts = got
-            inblock = place_in_blocks(blinks[g], os.path.join(ROOT, 'build', 'gamelink_data', g, 'ov.elf'),
-                                      got, os.path.join(ROOT, 'build', 'gamelink_data', '%s_%s' % (g, t), 'ov.elf'))
+            demoted = set()
+            while True:
+                inblock, dem = place_in_blocks(blinks[g], os.path.join(ROOT, 'build', 'gamelink_data', g, 'ov.elf'),
+                                               got, os.path.join(ROOT, 'build', 'gamelink_data', '%s_%s' % (g, t), 'ov.elf'),
+                                               frozenset(demoted))
+                if dem <= demoted:
+                    break
+                demoted |= dem
+            ts = {n: v for n, v in ts.items() if n not in demoted}
             objs[g] = []
             # with every object of the blocks placed, the room of a place is its size in the target
             complete = all(n in inblock for n, (_a, s, k) in black[g].items()
                            if k == 'data' and s and n not in ts)
             for name, (ba, bsz, kind) in sorted(black[g].items(), key=lambda kv: kv[1][0]):
-                if name in inblock and inblock[name][2] < bsz and not complete:
-                    # less room than the English size, and the region's blocks are not all placed:
-                    # the size in the target is not known
-                    del inblock[name]
                 if name in inblock:
                     # the row stops at the room; a room other than the English size (a list of
                     # another length, or padding) is listed with the size-changed objects

@@ -33,7 +33,7 @@ black_fr	arm9_main	WORDSET_SetSlotFromMsg117	func	0x0201EF4C	0x0201EEDC	16	8
 black_fr	arm9_main	WORDSET_SetSlotFromMsg11B	func	0x0201F124	0x0201F0AC	16	8
 black_fr	arm9_main	dg_0209F7CC	data	0x0209F7CC	0x0209F744	100	92
 black_fr	arm9_main	dg_0209F9FE	data	0x0209F9FE	0x0209F96E	31	35
-black_fr	arm9_main	dg_0209FA1D	data	0x0209FA1C	0x0209F990	23	19
+black_fr	arm9_main	dg_0209FA1D	data	0x0209FA1D	0x0209F991	23	19
 black_fr	ov010	SCRCMD_MUSICAL_BufferString	func	0x0215D884	0x0215D804	600	584
 black_fr	ov010	GAME_BEACON_ACCESSOR_RegisterRecordWords	func	0x02165FCC	0x02165F3C	406	408
 black_fr	ov010	PDC_CreateArgs	func	0x021B6100	0x021B6080	0	2
@@ -111,7 +111,7 @@ white_fr	arm9_main	WORDSET_SetSlotFromMsg11B	func	0x0201F124	0x0201F0C8	16	8
 white_fr	arm9_main	GAME_BEACON_ReceiveInfo	func	0x02026A60	0x020269FC	412	408
 white_fr	arm9_main	dg_0209F7CC	data	0x0209F7CC	0x0209F75C	100	92
 white_fr	arm9_main	dg_0209F9FE	data	0x0209F9FE	0x0209F986	31	35
-white_fr	arm9_main	dg_0209FA1D	data	0x0209FA1C	0x0209F9A8	23	19
+white_fr	arm9_main	dg_0209FA1D	data	0x0209FA1D	0x0209F9A9	23	19
 white_fr	ov010	SCRCMD_MUSICAL_BufferString	func	0x0215D884	0x0215D824	600	584
 white_fr	ov010	GAME_BEACON_ACCESSOR_RegisterRecordWords	func	0x02165FCC	0x02165F5C	406	408
 white_fr	ov010	PDC_CreateArgs	func	0x021B6100	0x021B60A0	0	2
@@ -530,7 +530,7 @@ black_es	arm9_main	WORDSET_SetSlotFromMsg11B	func	0x0201F124	0x0201F0FC	16	8
 black_es	arm9_main	dg_0209F7CC	data	0x0209F7CC	0x0209F78C	100	76
 black_es	arm9_main	dg_0209F8C2	data	0x0209F8C2	0x0209F89A	13	29
 black_es	arm9_main	dg_0209F9FE	data	0x0209F9FE	0x0209F9A6	31	35
-black_es	arm9_main	dg_0209FA1D	data	0x0209FA1C	0x0209F9C8	23	19
+black_es	arm9_main	dg_0209FA1D	data	0x0209FA1D	0x0209F9C9	23	19
 black_es	ov010	SCRCMD_MUSICAL_BufferString	func	0x0215D884	0x0215D844	600	584
 black_es	ov010	GAME_BEACON_ACCESSOR_RegisterRecordWords	func	0x02165FCC	0x02165F7C	406	408
 black_es	ov010	PDC_CreateArgs	func	0x021B6100	0x021B60C0	0	2
@@ -600,7 +600,7 @@ white_es	arm9_main	GAME_BEACON_ReceiveInfo	func	0x02026A60	0x02026A4C	412	408
 white_es	arm9_main	dg_0209F7CC	data	0x0209F7CC	0x0209F7A4	100	76
 white_es	arm9_main	dg_0209F8C2	data	0x0209F8C2	0x0209F8B2	13	29
 white_es	arm9_main	dg_0209F9FE	data	0x0209F9FE	0x0209F9BE	31	35
-white_es	arm9_main	dg_0209FA1D	data	0x0209FA1C	0x0209F9E0	23	19
+white_es	arm9_main	dg_0209FA1D	data	0x0209FA1D	0x0209F9E1	23	19
 white_es	ov010	SCRCMD_MUSICAL_BufferString	func	0x0215D884	0x0215D844	600	584
 white_es	ov010	GAME_BEACON_ACCESSOR_RegisterRecordWords	func	0x02165FCC	0x02165F7C	406	408
 white_es	ov010	PDC_CreateArgs	func	0x021B6100	0x021B60C0	0	2
