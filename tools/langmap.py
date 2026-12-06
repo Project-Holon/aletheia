@@ -34,7 +34,10 @@ Output (addresses, sizes and offsets only, no game bytes):
                                         and into data with no object of the same name)
   layout/langmap/size_changed.tsv       the objects of every target whose size differs from
                                         English, with both addresses: a port takes those from
-                                        the target's ROM instead of remapping the English ones
+                                        the target's ROM instead of remapping the English ones.
+                                        An object placed inside a raw block has the bytes up to
+                                        the next object as its target size (its row stops
+                                        there): the word lists of ov110, or padding
   layout/langmap/size_changed_ptrs.tsv  the pointer words of the size-changed data objects in
                                         the target: offset in the target object and the address
                                         the word holds in the target (from the link's
@@ -125,9 +128,10 @@ def labels(path):
 
 
 def reloc_names(path):
-    """{address: set of symbol names} of what the absolute relocations of a link point at."""
+    """({address: set of symbol names} of what the absolute relocations of a link point at,
+    the set of addresses of the relocated words)."""
     d, secs, ys = gamelink.read_elf(path)
-    out = {}
+    out, at = {}, set()
     for r in secs:
         if r['type'] != 4 or not r['ent']:
             continue
@@ -138,7 +142,8 @@ def reloc_names(path):
                 continue
             v, = struct.unpack_from('<I', d, tgt['off'] + off - tgt['addr'])
             out.setdefault(v & ~1, set()).add(ys[info >> 8]['name'])
-    return out
+            at.add(off)
+    return out, at
 
 
 def word_at(img, a):
@@ -154,24 +159,52 @@ def place_in_blocks(blink, bpath, tlink, tpath):
     """{name: (target address, how)} of the English data objects the target link has no object
     for but holds inside one of its raw blocks.  Evidence, in rounds until nothing changes:
       label    a label of the same name in the target (placed from the target's code)
-      ptr      a pointer word at one offset of an English object and of its target place (an
-               object of one size in both links, or one placed here) that points into the
-               English object: the target word, less the same offset into it
+      ptr      a relocated word at one offset of an English function or object and of its
+               target place (one size in both links, or an object placed here) that points
+               into the English object: the target word, less the same offset into it (a
+               literal pool of matched code, a pointer table)
       follows  an object right after a placed one (English addresses) that nothing points at
                but through the name of that object or of the placed objects right before it
                that move with it (a field or an element of one array), moved the same
-    A place that sticks out of its target block or overlaps another placed object is dropped."""
+    A place that sticks out of its target block, or that two rules give differently, is dropped.
+    The result also gives the room of each place: the bytes up to the next placed or target
+    object, or to the end of its block.  An object longer in English than its room changed size."""
     eng, tgt = blink[2], tlink[2]
     miss = {n: (a, s) for n, (a, s, k) in eng.items() if k == 'data' and s and n not in tgt}
     if not miss:
         return {}
-    blocks = sorted((a, a + s) for n, (a, s, k) in tgt.items() if k == 'data' and s)
+    # the raw blocks (datagen names one dg_<English start>, with another size than the English
+    # object there), each widened back over the link's gap bytes to the symbol before it (German
+    # ov110: the first list starts 4 bytes before the block)
+    by_addr = {}
+    for n, (a, s, k) in eng.items():
+        by_addr.setdefault(a, set()).add(s)
+    _d, _s, ys = gamelink.read_elf(tpath)
+    sized = sorted(((y['value'] & ~1), (y['value'] & ~1) + y['size']) for y in ys
+                   if y['size'] and (y['info'] & 15) in (1, 2) and 0 < y['shndx'] < 0xFF00)
+    blocks = []         # the widened raw blocks
+    for n, (a, s, k) in tgt.items():
+        m = re.fullmatch(r'dg_([0-9A-F]{8})', n)
+        if k != 'data' or not m or not by_addr.get(int(m.group(1), 16)) or s in by_addr[int(m.group(1), 16)]:
+            continue
+        blocks.append((max([e for b, e in sized if e <= a], default=a), a + s))
+    blocks.sort()
+    # a place lies in a raw block or in any data object of the target (a raw word object that
+    # holds a label, as White's dgw_ words)
+    hosts = sorted(blocks + [(a, a + s) for n, (a, s, k) in tgt.items() if k == 'data' and s])
+    hstarts = [h[0] for h in hosts]
+    widest = max([b - a for a, b in hosts], default=0)
 
     def block_of(ta, size):
-        i = bisect.bisect_right(blocks, (ta, 0xFFFFFFFF)) - 1
-        if i >= 0 and blocks[i][0] <= ta and ta + size <= blocks[i][1]:
-            return blocks[i]
-        return None
+        """The largest host that holds [ta, ta + size), or None."""
+        best = None
+        for j in range(bisect.bisect_right(hstarts, ta) - 1, -1, -1):
+            a, b = hosts[j]
+            if ta - a > widest:
+                break
+            if a <= ta and ta + size <= b and (best is None or b - a > best[1] - best[0]):
+                best = hosts[j]
+        return best
 
     lab = labels(tpath)
     eobjs = sorted((a, a + s, n) for n, (a, s) in miss.items())
@@ -193,7 +226,7 @@ def place_in_blocks(blink, bpath, tlink, tpath):
                 bad.add(n)
                 del place[n]
             return False
-        if block_of(ta, miss[n][1]) is None:
+        if block_of(ta, 1) is None:
             bad.add(n)
             return False
         place[n] = (ta, how)
@@ -202,14 +235,17 @@ def place_in_blocks(blink, bpath, tlink, tpath):
     for n in miss:
         if n in lab:
             put(n, lab[n], 'label')
-    refs = None
+    refs, relocated = reloc_names(bpath)
+    # functions (their literal pools) and data of one size in both links
     seeds = [(n, a, s, tgt[n][0]) for n, (a, s, k) in eng.items()
-             if k == 'data' and n in tgt and tgt[n][1] == s and s >= 4]
+             if n in tgt and tgt[n][1] == s and s >= 4 and '__v' not in n]
     changed = True
     while changed:
         changed = False
         for n, ea, es, ta in seeds + [(n, miss[n][0], miss[n][1], place[n][0]) for n in list(place)]:
             for off in range((-ea) & 3, es - 3, 4):
+                if ea + off not in relocated:
+                    continue
                 e = word_at(blink, ea + off)
                 hit = e is not None and eobj_at(e & ~1)
                 if not hit:
@@ -219,8 +255,6 @@ def place_in_blocks(blink, bpath, tlink, tpath):
                     continue
                 changed |= put(hit[2], (v & ~1) - ((e & ~1) - hit[0]), 'ptr')
         seeds = []
-        if refs is None:
-            refs = reloc_names(bpath)
         for a, b, n in eobjs:
             prev = eobj_at(a - 1)
             if n in place or n in bad or prev is None or prev[2] not in place:
@@ -235,12 +269,18 @@ def place_in_blocks(blink, bpath, tlink, tpath):
             if names - chain:
                 continue
             changed |= put(n, place[prev[2]][0] + a - prev[0], 'follows')
-    # no two placed objects share target bytes
-    spans = sorted((ta, ta + miss[n][1], n) for n, (ta, _h) in place.items())
-    for x, y in zip(spans, spans[1:]):
-        if x[1] > y[0]:
-            bad |= {x[2], y[2]}
-    return {n: p for n, p in place.items() if n not in bad}
+    # the room of each placed object: up to the next placed object or object of the target, or
+    # the end of its block
+    place = {n: p for n, p in place.items() if n not in bad}
+    tstarts = sorted(set([p[0] for p in place.values()] + [b for _a, b in blocks] +
+                         [b for b, e in sized if not any(lo <= b < hi for lo, hi in blocks)]))
+    out = {}
+    for n, (ta, how) in place.items():
+        i = bisect.bisect_right(tstarts, ta)
+        end = block_of(ta, 1)[1]
+        room = min(end, tstarts[i] if i < len(tstarts) else end) - ta
+        out[n] = (ta, how, room)
+    return out
 
 
 def regions():
@@ -340,17 +380,35 @@ def main(argv):
             inblock = place_in_blocks(blinks[g], os.path.join(ROOT, 'build', 'gamelink_data', g, 'ov.elf'),
                                       got, os.path.join(ROOT, 'build', 'gamelink_data', '%s_%s' % (g, t), 'ov.elf'))
             objs[g] = []
+            # with every object of the blocks placed, the room of a place is its size in the target
+            complete = all(n in inblock for n, (_a, s, k) in black[g].items()
+                           if k == 'data' and s and n not in ts)
             for name, (ba, bsz, kind) in sorted(black[g].items(), key=lambda kv: kv[1][0]):
+                if name in inblock and inblock[name][2] < bsz and not complete:
+                    # less room than the English size, and the region's blocks are not all placed:
+                    # the size in the target is not known
+                    del inblock[name]
                 if name in inblock:
-                    ta, tsz, how = inblock[name][0], bsz, inblock[name][1]
-                elif name not in ts:
+                    # the row stops at the room; a room other than the English size (a list of
+                    # another length, or padding) is listed with the size-changed objects
+                    ta, how, room = inblock[name]
+                    if room != bsz and complete:
+                        changed.append('%s\t%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d' % (t, g, name, kind, ba, ta, bsz, room))
+                    rows.append('%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d\t%s' % (g, name, kind, ba, ta, bsz, room, how))
+                    if ba < 0x02800000:
+                        own = is_own(g, ba, ext)
+                        objs[g].append((ba, ta, min(bsz, room), name, own))
+                        if own:
+                            owner[name] = g
+                            owned.append((ba, ba + min(bsz, room), ta, g))
+                    continue
+                if name not in ts:
                     if kind == 'data' and bsz:
                         notmapped.append('%s\t%s\t%s\t0x%08X\t%d' % (t, g, name, ba, bsz))
                         holes.setdefault(g, []).append(ba)
                     continue
-                else:
-                    ta, tsz, _k = ts[name]
-                    how = 'object'
+                ta, tsz, _k = ts[name]
+                how = 'object'
                 rows.append('%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d\t%s' % (g, name, kind, ba, ta, bsz, tsz, how))
                 if bsz != tsz:
                     changed.append('%s\t%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d' % (t, g, name, kind, ba, ta, bsz, tsz))
