@@ -5,6 +5,10 @@ one build (English layout) on every European cartridge.
 For each target, every global function and data object of every region is looked up by name in
 the target's own passing data-mode link (build/gamelink_data/<region>_<target>/ov.elf) and in
 Black's (build/gamelink_data/<region>/ov.elf).  Run it after `romlink.py --relink` of the targets.
+An English object the target link holds only inside a raw block (a file whose data differs per
+language, datagen VOLATILE_RUNS) is placed from the block's labels, the pointer words that reach
+it and the relocations of its neighbours (place_in_blocks).  A run never spans an object with no
+place.
 
 Output (addresses, sizes and offsets only, no game bytes):
   layout/langmap/<target>.tsv           region, english_start, english_end, target_start, owner: runs
@@ -110,18 +114,150 @@ def relocated_words(d, secs, lo, hi):
     return sorted(out)
 
 
+def labels(path):
+    """{name: address} of the global labels (no type, no size) of a link: in a target whose
+    objects of a file differ (datagen VOLATILE_RUNS) the file's data is one raw block, and the
+    names the code uses are labels inside it, placed from the target's own literal pools (the
+    exact link checks them)."""
+    _d, _s, ys = gamelink.read_elf(path)
+    return {y['name']: y['value'] for y in ys
+            if y['name'] and (y['info'] >> 4) == 1 and (y['info'] & 15) == 0 and 0 < y['shndx'] < 0xFF00}
+
+
+def reloc_names(path):
+    """{address: set of symbol names} of what the absolute relocations of a link point at."""
+    d, secs, ys = gamelink.read_elf(path)
+    out = {}
+    for r in secs:
+        if r['type'] != 4 or not r['ent']:
+            continue
+        tgt = secs[r['info']]
+        for k in range(r['size'] // r['ent']):
+            off, info, _add = struct.unpack_from('<III', d, r['off'] + k * r['ent'])
+            if info & 255 != R_ARM_ABS32 or not (tgt['addr'] <= off < tgt['addr'] + tgt['size']):
+                continue
+            v, = struct.unpack_from('<I', d, tgt['off'] + off - tgt['addr'])
+            out.setdefault(v & ~1, set()).add(ys[info >> 8]['name'])
+    return out
+
+
+def word_at(img, a):
+    """The 32-bit word at address a of a linked image, or None."""
+    d, secs = img[0], img[1]
+    for s in secs:
+        if s['type'] == 1 and s['addr'] <= a and a + 4 <= s['addr'] + s['size']:
+            return struct.unpack_from('<I', d, s['off'] + a - s['addr'])[0]
+    return None
+
+
+def place_in_blocks(blink, bpath, tlink, tpath):
+    """{name: (target address, how)} of the English data objects the target link has no object
+    for but holds inside one of its raw blocks.  Evidence, in rounds until nothing changes:
+      label    a label of the same name in the target (placed from the target's code)
+      ptr      a pointer word at one offset of an English object and of its target place (an
+               object of one size in both links, or one placed here) that points into the
+               English object: the target word, less the same offset into it
+      follows  an object right after a placed one (English addresses) that nothing points at
+               but through the name of that object or of the placed objects right before it
+               that move with it (a field or an element of one array), moved the same
+    A place that sticks out of its target block or overlaps another placed object is dropped."""
+    eng, tgt = blink[2], tlink[2]
+    miss = {n: (a, s) for n, (a, s, k) in eng.items() if k == 'data' and s and n not in tgt}
+    if not miss:
+        return {}
+    blocks = sorted((a, a + s) for n, (a, s, k) in tgt.items() if k == 'data' and s)
+
+    def block_of(ta, size):
+        i = bisect.bisect_right(blocks, (ta, 0xFFFFFFFF)) - 1
+        if i >= 0 and blocks[i][0] <= ta and ta + size <= blocks[i][1]:
+            return blocks[i]
+        return None
+
+    lab = labels(tpath)
+    eobjs = sorted((a, a + s, n) for n, (a, s) in miss.items())
+    estarts = [o[0] for o in eobjs]
+
+    def eobj_at(ea):
+        i = bisect.bisect_right(estarts, ea) - 1
+        if i >= 0 and eobjs[i][0] <= ea < eobjs[i][1]:
+            return eobjs[i]
+        return None
+
+    place, bad = {}, set()
+
+    def put(n, ta, how):
+        if n in bad:
+            return False
+        if n in place:
+            if place[n][0] != ta:
+                bad.add(n)
+                del place[n]
+            return False
+        if block_of(ta, miss[n][1]) is None:
+            bad.add(n)
+            return False
+        place[n] = (ta, how)
+        return True
+
+    for n in miss:
+        if n in lab:
+            put(n, lab[n], 'label')
+    refs = None
+    seeds = [(n, a, s, tgt[n][0]) for n, (a, s, k) in eng.items()
+             if k == 'data' and n in tgt and tgt[n][1] == s and s >= 4]
+    changed = True
+    while changed:
+        changed = False
+        for n, ea, es, ta in seeds + [(n, miss[n][0], miss[n][1], place[n][0]) for n in list(place)]:
+            for off in range((-ea) & 3, es - 3, 4):
+                e = word_at(blink, ea + off)
+                hit = e is not None and eobj_at(e & ~1)
+                if not hit:
+                    continue
+                v = word_at(tlink, ta + off)
+                if v is None:
+                    continue
+                changed |= put(hit[2], (v & ~1) - ((e & ~1) - hit[0]), 'ptr')
+        seeds = []
+        if refs is None:
+            refs = reloc_names(bpath)
+        for a, b, n in eobjs:
+            prev = eobj_at(a - 1)
+            if n in place or n in bad or prev is None or prev[2] not in place:
+                continue
+            # the placed objects right before it that move together (an array cut into pieces)
+            chain, c = set(), prev
+            shift = place[prev[2]][0] - prev[0]
+            while c is not None and c[2] in place and place[c[2]][0] - c[0] == shift:
+                chain.add(c[2])
+                c = eobj_at(c[0] - 1)
+            names = set().union(*[refs.get(x, set()) for x in range(a, b)])
+            if names - chain:
+                continue
+            changed |= put(n, place[prev[2]][0] + a - prev[0], 'follows')
+    # no two placed objects share target bytes
+    spans = sorted((ta, ta + miss[n][1], n) for n, (ta, _h) in place.items())
+    for x, y in zip(spans, spans[1:]):
+        if x[1] > y[0]:
+            bad |= {x[2], y[2]}
+    return {n: p for n, p in place.items() if n not in bad}
+
+
 def regions():
     base = os.path.join(ROOT, 'build', 'gamelink_data')
     return sorted(g for g in os.listdir(base) if re.match(r'^(arm9_main|ov\d{3})$', g)
                   and os.path.exists(os.path.join(base, g, 'ov.elf')))
 
 
-def runs_of(objs):
-    """Runs of consecutive objects (sorted by English address) with one shift."""
+def runs_of(objs, holes=()):
+    """Runs of consecutive objects (sorted by English address) with one shift.  A run never
+    spans an English address of `holes` (the start of an object with no place in the target)."""
+    holes = sorted(holes)
     out = []
     cur = None
     for ea, ta, es in sorted(objs):
-        if cur and ta - ea == cur[2] - cur[0] and ea >= cur[1]:
+        if cur and ta - ea == cur[2] - cur[0] and ea >= cur[1] and \
+                bisect.bisect_left(holes, ea) == bisect.bisect_left(holes, cur[1]):
             cur[1] = max(cur[1], ea + es)
             continue
         if cur:
@@ -186,13 +322,14 @@ def main(argv):
     notmapped = ['target\tregion\tname\tenglish_addr\tenglish_size']
     pairs_out = ['target\tregion\tenglish_value\ttarget_value']
     for t in targets:
-        rows = ['region\tname\tkind\tenglish_addr\ttarget_addr\tenglish_size\ttarget_size']
+        rows = ['region\tname\tkind\tenglish_addr\ttarget_addr\tenglish_size\ttarget_size\thow']
         runs = ['region\tenglish_start\tenglish_end\ttarget_start\towner']
         missing = []
         links = {}
         objs = {}           # region -> [(ea, ta, size, name, own)]
         owner = {}          # name -> the region whose own object it is
         owned = []          # (ea, ea + size, ta, region) of every region's own objects
+        holes = {}          # region -> English starts of its objects with no place
         for g in regs:
             got = read(os.path.join(ROOT, 'build', 'gamelink_data', '%s_%s' % (g, t), 'ov.elf'))
             if got is None:
@@ -200,14 +337,21 @@ def main(argv):
                 continue
             links[g] = got
             d, secs, ts = got
+            inblock = place_in_blocks(blinks[g], os.path.join(ROOT, 'build', 'gamelink_data', g, 'ov.elf'),
+                                      got, os.path.join(ROOT, 'build', 'gamelink_data', '%s_%s' % (g, t), 'ov.elf'))
             objs[g] = []
             for name, (ba, bsz, kind) in sorted(black[g].items(), key=lambda kv: kv[1][0]):
-                if name not in ts:
+                if name in inblock:
+                    ta, tsz, how = inblock[name][0], bsz, inblock[name][1]
+                elif name not in ts:
                     if kind == 'data' and bsz:
                         notmapped.append('%s\t%s\t%s\t0x%08X\t%d' % (t, g, name, ba, bsz))
+                        holes.setdefault(g, []).append(ba)
                     continue
-                ta, tsz, _k = ts[name]
-                rows.append('%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d' % (g, name, kind, ba, ta, bsz, tsz))
+                else:
+                    ta, tsz, _k = ts[name]
+                    how = 'object'
+                rows.append('%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d\t%s' % (g, name, kind, ba, ta, bsz, tsz, how))
                 if bsz != tsz:
                     changed.append('%s\t%s\t%s\t%s\t0x%08X\t0x%08X\t%d\t%d' % (t, g, name, kind, ba, ta, bsz, tsz))
                     if kind == 'data':
@@ -234,7 +378,8 @@ def main(argv):
                     best = owned[j]
             return best
 
-        own_runs = {g: runs_of([(ea, ta, sz) for ea, ta, sz, _n, o in objs[g] if o]) for g in links}
+        own_runs = {g: runs_of([(ea, ta, sz) for ea, ta, sz, _n, o in objs[g] if o], holes.get(g, ()))
+                    for g in links}
 
         def owner_run(region, ea, delta):
             """The run of region's own rows that holds English address ea with that shift."""
