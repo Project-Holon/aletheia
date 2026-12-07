@@ -1259,6 +1259,21 @@ void BTLV_EFFECT_CreatePartyBallBar(const BtlvPartyBallBarParam *param)
  */
 void BTLV_EFFECT_DeletePartyBallBar(u32 i)
 {
+#ifndef __MWERKS__
+    /* the trainer intros of ov093 btlv_scu.c delete the foe's bar without waiting for its
+     * slide-in task, which then runs on the freed bar (docs/ORIGINAL_BUGS.tsv) */
+    if (gBtlvEff->partyBallBar[i]->active) {
+        int k;
+
+        for (k = 0; k < BTLV_EFFECT_TASK_MAX; k++) {
+            if (gBtlvEff->taskHandle[k] != 0 && gBtlvEff->taskCallback[k] == BTLV_B_GAUGE_PartyBallBarTaskDeleted
+                && ((BtlvPartyBallTaskArg *)TCBL_GetOwnedWork(gBtlvEff->taskHandle[k]))->bar == gBtlvEff->partyBallBar[i]) {
+                BTLV_EFFECT_DeleteTask(gBtlvEff->taskHandle[k]);
+                break;
+            }
+        }
+    }
+#endif
     BTLV_B_GAUGE_DeletePartyBallBar(gBtlvEff->partyBallBar[i]);
 }
 
