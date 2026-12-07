@@ -525,6 +525,15 @@ void BTLV_SCD_CancelMenus(BtlvAuxView *view)
     BTLV_SCD_ClearTasks(view);
 }
 
+#ifdef __MWERKS__
+#define BTLV_SCD_IS_POS_FAINTED(mon) BTL_POKEPARAM_IsFainted(mon)
+#else
+/* a position with no Pokemon (one Pokemon in a double, triple or rotation battle) has no
+ * param: the DS reads its hp at address 0x10; the host takes it as fainted
+ * (docs/ORIGINAL_BUGS.tsv) */
+#define BTLV_SCD_IS_POS_FAINTED(mon) ((mon) == 0 || BTL_POKEPARAM_IsFainted(mon))
+#endif
+
 /*
  * Open step of the action menu: collects the party status balls of both
  * sides and the first Pokemon names, then shows the action screen.
@@ -584,7 +593,7 @@ int BTLV_SCD_OpenActionMenuStep(int *state, BtlvAuxView *view)
             case 2:
                 slot = BTL_MAIN_GetSlotFromViewPos(view->mainModule, 6);
                 mon = (struct BtlPokeParam *)BTL_SIDE_GetPokeAtPos((struct BtlMain *const *)view->pokeCon, slot);
-                if (BTL_POKEPARAM_IsFainted(mon) == 0) {
+                if (BTLV_SCD_IS_POS_FAINTED(mon) == 0) {
                     info.species[2] = BTL_POKEPARAM_GetSpecies(mon);
                     info.monLabel[2] = POKE_TOOL_GetPartyValue(BTL_POKEPARAM_GetDisplayMon(mon), 111, 0);
                     info.monValue[2] = BTL_POKEPARAM_GetValue(mon, 18);
@@ -592,14 +601,14 @@ int BTLV_SCD_OpenActionMenuStep(int *state, BtlvAuxView *view)
             case 1: case 3:
                 slot = BTL_MAIN_GetSlotFromViewPos(view->mainModule, 2);
                 mon = (struct BtlPokeParam *)BTL_SIDE_GetPokeAtPos((struct BtlMain *const *)view->pokeCon, slot);
-                if (BTL_POKEPARAM_IsFainted(mon) == 0) {
+                if (BTLV_SCD_IS_POS_FAINTED(mon) == 0) {
                     info.species[0] = BTL_POKEPARAM_GetSpecies(mon);
                     info.monLabel[0] = POKE_TOOL_GetPartyValue(BTL_POKEPARAM_GetDisplayMon(mon), 111, 0);
                     info.monValue[0] = BTL_POKEPARAM_GetValue(mon, 18);
                 }
                 slot = BTL_MAIN_GetSlotFromViewPos(view->mainModule, 4);
                 mon = (struct BtlPokeParam *)BTL_SIDE_GetPokeAtPos((struct BtlMain *const *)view->pokeCon, slot);
-                if (BTL_POKEPARAM_IsFainted(mon) == 0) {
+                if (BTLV_SCD_IS_POS_FAINTED(mon) == 0) {
                     info.species[1] = BTL_POKEPARAM_GetSpecies(mon);
                     info.monLabel[1] = POKE_TOOL_GetPartyValue(BTL_POKEPARAM_GetDisplayMon(mon), 111, 0);
                     info.monValue[1] = BTL_POKEPARAM_GetValue(mon, 18);
