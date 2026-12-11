@@ -849,7 +849,13 @@ u32 FLD_BTL_INST_TOOL_BuildBattleMon(BattleMon *out, u32 memberId, u32 otId, u32
         if (data.evMask & (1 << i))
             evStatCount++;
     }
+#ifdef __MWERKS__
     evPerStat = 510 / evStatCount;
+#else
+    /* a/2/1/4 records 29, 44, 64 and 425 have evMask 0; the DS's runtime divide returns the
+     * dividend for 0, and no stat is then given it (docs/ORIGINAL_BUGS.tsv) */
+    evPerStat = evStatCount == 0 ? 510 : 510 / evStatCount;
+#endif
     if (evPerStat > 255)
         evPerStat = 255;
     for (evStatCount = 0; evStatCount < 6; evStatCount++) {
