@@ -1182,7 +1182,13 @@ void IRC_COMPATIBLE_MENU_UpdateFloater(IrcFloater *floater)
     startX = floater->startX;
     diffX = floater->endX - startX;
     magnitudeX = diffX < 0 ? -diffX : diffX;
+#ifdef __MWERKS__
     sign = (s8)(diffX / magnitudeX);
+#else
+    /* IRC_COMPATIBLE_MENU_ResetFloaterPath gives endX == startX one time in 184; the DS's runtime
+     * divide returns the dividend (0) for 0 (docs/ORIGINAL_BUGS.tsv) */
+    sign = (s8)(magnitudeX == 0 ? diffX : diffX / magnitudeX);
+#endif
     if (diffX < 0) diffX = -diffX;
     position[0] = startX + sign * (((u32)diffX * floater->step) / floater->duration);
     startY = floater->startY;

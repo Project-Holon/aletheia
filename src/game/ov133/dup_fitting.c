@@ -2688,7 +2688,13 @@ void DUP_FITTING_StepPoseRotate(struct DupFittingWork *work,u16 a,int delta,u16 
     work->touchCont=0;
     work->touchTrg=0;
     CLACT_SetActorDrawEnable(work->actorC,1);
+#ifdef __MWERKS__
     step=delta / duration;
+#else
+    /* DUP_FITTING_UpdatePose passes duration animSlot*15, 0 for slot 0; the DS's runtime divide
+     * returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+    step=duration==0 ? delta : delta / duration;
+#endif
     index=((u16)((int)((unsigned)a-(unsigned)step*work->animStep+65536)%65536)>>4)*2;
     work->cursorX=(unsigned)((float)(72*FX_SinCosTable_[index]+0x80000)/4096.0f);
     work->cursorY=(unsigned)((float)(48*FX_SinCosTable_[index+1]+0x50000)/4096.0f);

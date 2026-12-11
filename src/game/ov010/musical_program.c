@@ -194,7 +194,14 @@ void MUSICAL_PROGRAM_SplitBonus(u32 heapId, MusicalShowProgram *program, Musical
         }
     }
     for (i = 0; i < 4; i++)
+#ifdef __MWERKS__
         program->sharePerProp[i] = program->categoryBonus[i] / propsInCategory[i];
+#else
+        /* a category no performer wears a prop of: the DS's runtime divide returns the dividend for 0,
+         * and the share is then given for 0 props (docs/ORIGINAL_BUGS.tsv) */
+        program->sharePerProp[i] = propsInCategory[i] == 0 ? program->categoryBonus[i]
+                                                           : program->categoryBonus[i] / propsInCategory[i];
+#endif
     for (i = 0; i < 4; i++) {
         MusicalPerformer *performer = stage->performers[i];
         for (j = 0; j < 4; j++) {

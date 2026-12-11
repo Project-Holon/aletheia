@@ -521,7 +521,13 @@ void BGWINFRM_EmptyStub(void)
 
 u8 BGWINFRM_ScaleRatio(u32 a, u32 b, u32 c)
 {
+#ifdef __MWERKS__
     u8 res = (a * c) / b;
+#else
+    /* the battle party list's exp bar passes 0 for a level 100 Pokemon (ov198 B_PLIST_MAIN_DrawExpBar);
+     * the DS's runtime divide returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+    u8 res = b == 0 ? a * c : (a * c) / b;
+#endif
 
     if (res != 0 || a == 0) {
         return res;

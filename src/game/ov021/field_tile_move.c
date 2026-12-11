@@ -262,7 +262,13 @@ void FIELD_TILE_MOVE_SpinTick(TileSpinWork *work)
     int interval = FIELD_TILE_MOVE_GetSpinInterval(work);
 
     work->frameCount = work->frameCount + 1;
+#ifdef __MWERKS__
     if (work->frameCount % interval == 0) {
+#else
+    /* the first tick runs before FIELD_TILE_MOVE_SpinSelectEntry, with no entry and interval 0;
+     * the DS's runtime divide gives remainder 0 for 0 (docs/ORIGINAL_BUGS.tsv) */
+    if (interval == 0 || work->frameCount % interval == 0) {
+#endif
         work->dir = (work->dir + 1) % 4;
         FLDMMDL_ClearStatusBit(work->mmdl, MMDL_STABIT_PAUSE_DIR);
         FLDMMDL_SetDirDispCheckPause(work->mmdl, work->dir);

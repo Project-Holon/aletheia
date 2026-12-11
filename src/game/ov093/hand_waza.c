@@ -4327,7 +4327,13 @@ void HAND_WAZA_GyroBallCalcPower(struct BtlEventFactor *factor, struct BtlServer
         targetPoke = BTL_SERVER_FLOW_GetPokeParam(flow, (u8)BTL_EVENT_GetVar(BTL_EVAR_DEFENDER_ID));
         userSpeed = BTL_SERVER_FLOW_CalcPokeSpeedWrapper(flow, userPoke, 0);
         targetSpeed = BTL_SERVER_FLOW_CalcPokeSpeedWrapper(flow, targetPoke, 0);
+#ifdef __MWERKS__
         power = targetSpeed * 25 / userSpeed + 1;
+#else
+        /* a paralysed user with speed 3 or less has speed 0 (BTL_SERVER_FLOW_CalcPokeSpeed);
+         * the DS's runtime divide returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+        power = (userSpeed == 0 ? targetSpeed * 25 : targetSpeed * 25 / userSpeed) + 1;
+#endif
         if (power > 0x96)
             power = 0x96;
         BTL_EVENT_OverwriteVar(BTL_EVAR_BASE_POWER, power);
@@ -9521,7 +9527,13 @@ void HAND_WAZA_ElectroBallSetPowerBySpeed(struct BtlEventFactor *factor, struct 
         targetPoke = BTL_SERVER_FLOW_GetPokeParam(flow, (u8)BTL_EVENT_GetVar(BTL_EVAR_DEFENDER_ID));
         userSpeed = BTL_SERVER_FLOW_CalcPokeSpeedWrapper(flow, userPoke, 0);
         targetSpeed = BTL_SERVER_FLOW_CalcPokeSpeedWrapper(flow, targetPoke, 0);
+#ifdef __MWERKS__
         speedRatio = userSpeed / targetSpeed;
+#else
+        /* a paralysed target with speed 3 or less has speed 0 (BTL_SERVER_FLOW_CalcPokeSpeed);
+         * the DS's runtime divide returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+        speedRatio = targetSpeed == 0 ? userSpeed : userSpeed / targetSpeed;
+#endif
         if (speedRatio >= 4)
             basePower = 150;
         else if (speedRatio >= 3)
