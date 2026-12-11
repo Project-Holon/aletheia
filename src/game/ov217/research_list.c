@@ -2230,7 +2230,14 @@ void RESEARCH_LIST_StepScrollAnim(struct ResearchTop *list)
     int base = list->animStart;
     int n = list->animFrame + 1;
     list->animFrame = n;
+#ifdef __MWERKS__
     RESEARCH_LIST_SetScrollValue(list, base + (list->animTargetSigned - base) * n / list->animFrames);
+#else
+    /* RESEARCH_LIST_ComputeOpenScroll asks for 0 frames when no scroll is needed (and the /3 of a short
+     * distance gives 0); the DS's runtime divide returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+    RESEARCH_LIST_SetScrollValue(list, base + (list->animFrames == 0 ? (list->animTargetSigned - base) * n
+                                                                     : (list->animTargetSigned - base) * n / list->animFrames));
+#endif
 }
 
 int RESEARCH_LIST_IsScrollAnimDone(struct ResearchTop *list)

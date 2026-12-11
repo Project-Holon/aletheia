@@ -967,10 +967,25 @@ int SCRIPT_COMMAND_CmdCompareScores(int unused, ScriptCommandMsg *ctx)
         a->end.x = base + (dir[k] << 18);
         a->end.y = a->start.y;
         a->end.z = a->start.z;
+#ifdef __MWERKS__
         a->duration = (int)(ABS(dir[k]) * x) / (int)maxabs;
         a->step.x = (int)(a->end.x - a->start.x) / a->duration;
         a->step.y = (int)(a->end.y - a->start.y) / a->duration;
         a->step.z = (int)(a->end.z - a->start.z) / a->duration;
+#else
+        /* the actor with the top score has dir 0, so duration 0 (and maxabs is 0 when every dir is 0);
+         * the DS's runtime divide returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+        a->duration = maxabs == 0 ? (int)(ABS(dir[k]) * x) : (int)(ABS(dir[k]) * x) / (int)maxabs;
+        if (a->duration == 0) {
+            a->step.x = (int)(a->end.x - a->start.x);
+            a->step.y = (int)(a->end.y - a->start.y);
+            a->step.z = (int)(a->end.z - a->start.z);
+        } else {
+            a->step.x = (int)(a->end.x - a->start.x) / a->duration;
+            a->step.y = (int)(a->end.y - a->start.y) / a->duration;
+            a->step.z = (int)(a->end.z - a->start.z) / a->duration;
+        }
+#endif
         a->node = STA_ACT_SCRIPT_AddTask((char *)o, SCRIPT_COMMAND_TaskActorMove, ((struct TaskData *)a), 10);
         if (a->duration != 0) {
             ScriptShakeTask *b = GFL_HEAP_Alloc(o->heapId, sizeof(ScriptShakeTask), 0, d_021FDD00, 0x54B);
