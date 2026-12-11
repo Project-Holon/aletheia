@@ -11226,7 +11226,13 @@ void BTL_SERVER_FLOW_CalcPartyExpShares(BtlServerFlow *flow, struct BtlSideSlot 
     if (BTL_POKEPARAM_IsFainted(BTL_SIDE_GetPokeByIdThunk(flow->pokeCon, (u32)BTL_POKEPARAM_GetFoughtPokeId(defeatedPoke, (u8) j))) == 0)
       cnt2++;
   }
+#ifdef __MWERKS__
   share = scale / cnt2;
+#else
+  /* every Pokemon that fought it has fainted: the DS divide by 0 returns with no trap, and the
+   * loop below gives the share to no one (docs/ORIGINAL_BUGS.tsv) */
+  share = cnt2 != 0 ? scale / cnt2 : 0;
+#endif
   if (share == 0)
     share = 1;
   for (i3 = 0; i3 < n; i3++)
