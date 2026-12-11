@@ -612,6 +612,14 @@ static inline int FxMulRound(int a, int b)
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
+#ifdef __MWERKS__
+#define FIELD_CAMERA_REFINE_DIV(n, d) ((n) / (d))
+#else
+/* a one-degree step of the rounded unit vector can round to no change in x or z (yaw near a
+ * quarter turn); the DS's runtime divide returns the dividend for 0 (docs/ORIGINAL_BUGS.tsv) */
+#define FIELD_CAMERA_REFINE_DIV(n, d) ((d) == 0 ? (n) : (n) / (d))
+#endif
+
 /*
  * Refines two 16-bit angles (yaw, pitch) toward a target vector: builds the unit
  * direction for the current angles and for yaw +/- one degree (0xb6), then nudges each
@@ -644,57 +652,57 @@ void FIELD_CAMERA_RefineAngles(VecFx32 *vec, u16 yaw, u16 pitch, u16 *outYaw, u1
     if (yaw < 0x4000) {
         if (cur.x < vec->x && cur.z > vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw - (u16)(0xb6 * (vec->x - cur.x) / (minus.x - cur.x));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->x - cur.x), (minus.x - cur.x));
             } else {
-                yaw = yaw - (u16)(0xb6 * (cur.z - vec->z) / (cur.z - minus.z));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.z - vec->z), (cur.z - minus.z));
             }
         } else if (cur.x > vec->x && cur.z < vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw + (u16)(0xb6 * (cur.x - vec->x) / (cur.x - plus.x));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.x - vec->x), (cur.x - plus.x));
             } else {
-                yaw = yaw + (u16)(0xb6 * (vec->z - cur.z) / (plus.z - cur.z));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->z - cur.z), (plus.z - cur.z));
             }
         }
     } else if (yaw < 0x8000) {
         if (cur.x > vec->x && cur.z > vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw - (u16)(0xb6 * (cur.x - vec->x) / (cur.x - minus.x));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.x - vec->x), (cur.x - minus.x));
             } else {
-                yaw = yaw - (u16)(0xb6 * (cur.z - vec->z) / (cur.z - minus.z));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.z - vec->z), (cur.z - minus.z));
             }
         } else if (cur.x < vec->x && cur.z < vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw + (u16)(0xb6 * (vec->x - cur.x) / (plus.x - cur.x));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->x - cur.x), (plus.x - cur.x));
             } else {
-                yaw = yaw + (u16)(0xb6 * (vec->z - cur.z) / (plus.z - cur.z));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->z - cur.z), (plus.z - cur.z));
             }
         }
     } else if (yaw < 0xC000) {
         if (cur.x > vec->x && cur.z < vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw - (u16)(0xb6 * (cur.x - vec->x) / (cur.x - minus.x));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.x - vec->x), (cur.x - minus.x));
             } else {
-                yaw = yaw - (u16)(0xb6 * (vec->z - cur.z) / (minus.z - cur.z));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->z - cur.z), (minus.z - cur.z));
             }
         } else if (cur.x < vec->x && cur.z > vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw + (u16)(0xb6 * (vec->x - cur.x) / (plus.x - cur.x));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->x - cur.x), (plus.x - cur.x));
             } else {
-                yaw = yaw + (u16)(0xb6 * (cur.z - vec->z) / (cur.z - plus.z));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.z - vec->z), (cur.z - plus.z));
             }
         }
     } else {
         if (cur.x < vec->x && cur.z < vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw - (u16)(0xb6 * (vec->x - cur.x) / (minus.x - cur.x));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->x - cur.x), (minus.x - cur.x));
             } else {
-                yaw = yaw - (u16)(0xb6 * (vec->z - cur.z) / (minus.z - cur.z));
+                yaw = yaw - (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (vec->z - cur.z), (minus.z - cur.z));
             }
         } else if (cur.x > vec->x && cur.z > vec->z) {
             if (ABS(cur.x - vec->x) >= ABS(cur.z - vec->z)) {
-                yaw = yaw + (u16)(0xb6 * (cur.x - vec->x) / (cur.x - plus.x));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.x - vec->x), (cur.x - plus.x));
             } else {
-                yaw = yaw + (u16)(0xb6 * (cur.z - vec->z) / (cur.z - plus.z));
+                yaw = yaw + (u16)FIELD_CAMERA_REFINE_DIV(0xb6 * (cur.z - vec->z), (cur.z - plus.z));
             }
         }
     }
