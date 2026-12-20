@@ -12,8 +12,8 @@
  * status:   EXACT
  * function: FIELD_STATUS_Delete, FIELD_STATUS_GetMapMode, FIELD_STATUS_SetMapMode, FIELD_STATUS_SetFieldInitFlag,
  *           FIELD_STATUS_GetFieldInitFlag, FIELD_STATUS_SetContinueFlag, FIELD_STATUS_GetContinueFlag, FIELD_STATUS_SetFlashActive,
- *           FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetProcAction,
- *           FIELD_STATUS_GetProcAction, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag
+ *           FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetPendingScript,
+ *           FIELD_STATUS_GetPendingScript, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag
  *
  * symbols:
  *   ENV_SetResourceSet  0x020307B0  arm
@@ -112,12 +112,12 @@ u16 FIELD_STATUS_GetMapEffectMask(struct Sub02014444Obj *o)
     return o->f08;
 }
 
-void FIELD_STATUS_SetProcAction(struct Sub02014444Obj *o, u16 v)
+void FIELD_STATUS_SetPendingScript(struct Sub02014444Obj *o, u16 v)
 {
     o->f12 = v;
 }
 
-u16 FIELD_STATUS_GetProcAction(struct Sub02014444Obj *o)
+u16 FIELD_STATUS_GetPendingScript(struct Sub02014444Obj *o)
 {
     return o->f12;
 }

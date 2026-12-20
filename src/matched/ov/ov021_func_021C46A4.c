@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_SAVEANIME_Start
+ * function: SCRCMD_StartDiveWarp
  * address:  0x021C46A4
  * packet:   pkt_ov021_021C46A4
  * region:   ov021
@@ -34,7 +34,7 @@ extern void *FLDEFF_RIPPLE_CreateZoneStartWarpTask(void *a, u32 b);
 extern void *FLDEFF_RIPPLE_CreateSpecialLocationWarpTask(void *a, u32 b, u32 c);
 extern void SCRIPT_SYS_CallEvent(void *a, void *b);
 
-int SCRCMD_SAVEANIME_Start(void *a, void *b)
+int SCRCMD_StartDiveWarp(void *a, void *b)
 {
     u32 t;
     void *y;

@@ -1,5 +1,5 @@
 /*
- * function: SYMBOL_MAP_ScrCmdSetSubscreenMode
+ * function: SYMBOL_MAP_ScrCmdChangeWeather
  * address:  0x02166F1C
  * packet:   pkt_ov010_02166F1C
  * region:   ov010
@@ -41,7 +41,7 @@ extern void WEATHER_RequestChangeNoFade(int a, int b);
 extern void WEATHER_RequestChange(int a, int b);
 extern void GAME_DATA_SetWeatherId(struct BigObj *p, u8 v);
 
-int SYMBOL_MAP_ScrCmdSetSubscreenMode(void *a, void *b)
+int SYMBOL_MAP_ScrCmdChangeWeather(void *a, void *b)
 {
     void *s4;
     void *s0;

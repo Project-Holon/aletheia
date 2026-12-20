@@ -1,7 +1,7 @@
 /*
  * file:     script_work_cmd.c
  * unit:     yes
- * function: SCRIPT_WORK_CompareValues, SCRIPT_WORK_CmdCompareRegs, SCRIPT_WORK_CmdCompareRegConst, SCRIPT_WORK_CmdCompareWorkConst, SCRIPT_WORK_CmdCompareWorks, SCRIPT_WORK_CmdPushConst, SCRIPT_WORK_CmdPushWorkValue, SCRIPT_WORK_CmdPopToWork, SCRIPT_WORK_CmdPopDiscard, SCRIPT_WORK_CmdAdd, SCRIPT_WORK_CmdSub, SCRIPT_WORK_CmdMul, SCRIPT_WORK_CmdDiv, SCRIPT_WORK_CmdPushEventFlag, SCRIPT_WORK_CmdCompareStack, SCRIPT_WORK_CmdChangeScript, SCRIPT_WORK_WaitChildScript, SCRIPT_WORK_CmdCallScript, SCRIPT_WORK_CmdEnd, SCRIPT_WORK_CmdJump, SCRIPT_WORK_CmdIfJump, SCRIPT_WORK_CmdIfCall, SCRIPT_WORK_CmdSetProcAction, SCRIPT_WORK_CmdGetContinueFlag, SCRIPT_WORK_CmdSetEventFlag, SCRIPT_WORK_CmdResetEventFlag, SCRIPT_WORK_CmdCheckEventFlag, SCRIPT_WORK_CmdAddWork, SCRIPT_WORK_CmdSubWork, SCRIPT_WORK_CmdMulWork, SCRIPT_WORK_CmdDivWork, SCRIPT_WORK_CmdModWork, SCRIPT_WORK_CmdAndWork, SCRIPT_WORK_CmdOrWork, SCRIPT_WORK_CmdLoadWorkConst, SCRIPT_WORK_CmdCopyWork, SCRIPT_WORK_CmdLoadWorkValue, SCRIPT_WORK_CmdCallFieldCommand, SCRIPT_WORK_CmdPopAllBgm, SCRIPT_WORK_CmdCallScriptEvent, SCRIPT_WORK_WaitKeyDecide, SCRIPT_WORK_CmdWaitKeyDecide, SCRIPT_WORK_WaitKeyAny, SCRIPT_WORK_CmdWaitKeyAny, SCRIPT_WORK_WaitReportSave, SCRIPT_WORK_CmdReportSave, SCRIPT_WORK_ReadWorkPointer, SCRIPT_WORK_ReadWorkValue, SCRIPT_WORK_GetPlayerZoneId
+ * function: SCRIPT_WORK_CompareValues, SCRIPT_WORK_CmdCompareRegs, SCRIPT_WORK_CmdCompareRegConst, SCRIPT_WORK_CmdCompareWorkConst, SCRIPT_WORK_CmdCompareWorks, SCRIPT_WORK_CmdPushConst, SCRIPT_WORK_CmdPushWorkValue, SCRIPT_WORK_CmdPopToWork, SCRIPT_WORK_CmdPopDiscard, SCRIPT_WORK_CmdAdd, SCRIPT_WORK_CmdSub, SCRIPT_WORK_CmdMul, SCRIPT_WORK_CmdDiv, SCRIPT_WORK_CmdPushEventFlag, SCRIPT_WORK_CmdCompareStack, SCRIPT_WORK_CmdChangeScript, SCRIPT_WORK_WaitChildScript, SCRIPT_WORK_CmdCallScript, SCRIPT_WORK_CmdEnd, SCRIPT_WORK_CmdJump, SCRIPT_WORK_CmdIfJump, SCRIPT_WORK_CmdIfCall, SCRIPT_WORK_CmdSetPendingScript, SCRIPT_WORK_CmdGetContinueFlag, SCRIPT_WORK_CmdSetEventFlag, SCRIPT_WORK_CmdResetEventFlag, SCRIPT_WORK_CmdCheckEventFlag, SCRIPT_WORK_CmdAddWork, SCRIPT_WORK_CmdSubWork, SCRIPT_WORK_CmdMulWork, SCRIPT_WORK_CmdDivWork, SCRIPT_WORK_CmdModWork, SCRIPT_WORK_CmdAndWork, SCRIPT_WORK_CmdOrWork, SCRIPT_WORK_CmdLoadWorkConst, SCRIPT_WORK_CmdCopyWork, SCRIPT_WORK_CmdLoadWorkValue, SCRIPT_WORK_CmdCallFieldCommand, SCRIPT_WORK_CmdPopAllBgm, SCRIPT_WORK_CmdCallScriptEvent, SCRIPT_WORK_WaitKeyDecide, SCRIPT_WORK_CmdWaitKeyDecide, SCRIPT_WORK_WaitKeyAny, SCRIPT_WORK_CmdWaitKeyAny, SCRIPT_WORK_WaitReportSave, SCRIPT_WORK_CmdReportSave, SCRIPT_WORK_ReadWorkPointer, SCRIPT_WORK_ReadWorkValue, SCRIPT_WORK_GetPlayerZoneId
  * address:  0x0215932C
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -36,7 +36,7 @@
  *   VM_Jump  0x020113B0  thumb
  *   d_021705DC     0x021705DC  data  ov010
  *   GAME_DATA_GetMoveModelSys   0x02012B38  thumb
- *   FIELD_STATUS_SetProcAction   0x02014474  thumb
+ *   FIELD_STATUS_SetPendingScript   0x02014474  thumb
  *   FIELD_STATUS_GetContinueFlag  0x02014460  thumb
  *   ZONEDATA_SetEventFlag  0x02014314  thumb
  *   ZONEDATA_ResetEventFlag  0x0201433C  thumb
@@ -405,10 +405,10 @@ int SCRIPT_WORK_CmdIfCall(ScriptVm *vm)
  * The record's arm9 handle and the caller's second argument are the two
  * operands of the arm9 pair call.
  */
-int SCRIPT_WORK_CmdSetProcAction(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRIPT_WORK_CmdSetPendingScript(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
-    u16 action = VM_ReadU16(vm);
-    FIELD_STATUS_SetProcAction((void *)(GAME_DATA_GetMoveModelSys(SCRCMD_WORK_GetGameData(cmdWork))), action);
+    u16 scriptId = VM_ReadU16(vm);
+    FIELD_STATUS_SetPendingScript((void *)(GAME_DATA_GetMoveModelSys(SCRCMD_WORK_GetGameData(cmdWork))), scriptId);
     return 0;
 }
 

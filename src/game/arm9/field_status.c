@@ -1,7 +1,7 @@
 /*
  * file:     field_status.c
  * unit:     yes
- * function: FIELD_STATUS_Create, FIELD_STATUS_Delete, FIELD_STATUS_GetMapMode, FIELD_STATUS_SetMapMode, FIELD_STATUS_SetFieldInitFlag, FIELD_STATUS_GetFieldInitFlag, FIELD_STATUS_SetContinueFlag, FIELD_STATUS_GetContinueFlag, FIELD_STATUS_SetFlashActive, FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetProcAction, FIELD_STATUS_GetProcAction, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag, FIELD_STATUS_FieldCloseEvent, FIELD_STATUS_CreateFieldCloseEvent, FIELD_STATUS_FieldCloseNoSoundWaitEvent, FIELD_STATUS_CreateFieldCloseNoSoundWaitEvent, FIELD_STATUS_FieldOpenEvent, FIELD_STATUS_CreateFieldOpenEvent, FIELD_STATUS_CreateFieldOpenNoNotifyEvent, FIELD_STATUS_SubProcEvent, FIELD_STATUS_SubProcNoFadeEvent, FIELD_STATUS_CreateSubProcEvent, FIELD_STATUS_CreateSubProcNoFadeEvent, FIELD_STATUS_SubProcCallbackEvent, FIELD_STATUS_SubProcNoFadeCallbackEvent, FIELD_STATUS_CreateSubProcCallbackEvent, FIELD_STATUS_CreateSubProcNoFadeCallbackEvent, FIELD_STATUS_SubProcListEvent, FIELD_STATUS_CreateSubProcListEvent
+ * function: FIELD_STATUS_Create, FIELD_STATUS_Delete, FIELD_STATUS_GetMapMode, FIELD_STATUS_SetMapMode, FIELD_STATUS_SetFieldInitFlag, FIELD_STATUS_GetFieldInitFlag, FIELD_STATUS_SetContinueFlag, FIELD_STATUS_GetContinueFlag, FIELD_STATUS_SetFlashActive, FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetPendingScript, FIELD_STATUS_GetPendingScript, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag, FIELD_STATUS_FieldCloseEvent, FIELD_STATUS_CreateFieldCloseEvent, FIELD_STATUS_FieldCloseNoSoundWaitEvent, FIELD_STATUS_CreateFieldCloseNoSoundWaitEvent, FIELD_STATUS_FieldOpenEvent, FIELD_STATUS_CreateFieldOpenEvent, FIELD_STATUS_CreateFieldOpenNoNotifyEvent, FIELD_STATUS_SubProcEvent, FIELD_STATUS_SubProcNoFadeEvent, FIELD_STATUS_CreateSubProcEvent, FIELD_STATUS_CreateSubProcNoFadeEvent, FIELD_STATUS_SubProcCallbackEvent, FIELD_STATUS_SubProcNoFadeCallbackEvent, FIELD_STATUS_CreateSubProcCallbackEvent, FIELD_STATUS_CreateSubProcNoFadeCallbackEvent, FIELD_STATUS_SubProcListEvent, FIELD_STATUS_CreateSubProcListEvent
  * address:  0x02014428
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -59,7 +59,7 @@ struct FieldStatus {
     u16 mapEffectMask;      /* 0x08 */
     u8  pad0A[7];
     u8  seasonDispFlag;     /* 0x11 */
-    u16 procAction;         /* 0x12 */
+    u16 pendingScript;         /* 0x12 */
 };
 
 /* Work of the close-field and open-field events. */
@@ -157,9 +157,9 @@ void FIELD_STATUS_SetMapEffectMask(struct FieldStatus *fs, u32 mapEffectMask);
 
 u16 FIELD_STATUS_GetMapEffectMask(struct FieldStatus *fs);
 
-void FIELD_STATUS_SetProcAction(struct FieldStatus *fs, u16 procAction);
+void FIELD_STATUS_SetPendingScript(struct FieldStatus *fs, u16 pendingScript);
 
-u16 FIELD_STATUS_GetProcAction(struct FieldStatus *fs);
+u16 FIELD_STATUS_GetPendingScript(struct FieldStatus *fs);
 
 u8 FIELD_STATUS_SwapSeasonDispFlag(struct FieldStatus *fs, u8 seasonDispFlag);
 
@@ -215,7 +215,7 @@ struct FieldStatus *FIELD_STATUS_Create(int heapId)
 {
     struct FieldStatus *fs = GFL_HEAP_Alloc(heapId, 0x14, 1, sFieldStatusFile, 0x33);
 
-    fs->procAction = 0;
+    fs->pendingScript = 0;
     return fs;
 }
 
@@ -223,8 +223,8 @@ struct FieldStatus *FIELD_STATUS_Create(int heapId)
  * A whole translation unit, matched as one byte range.
  *
  *           FIELD_STATUS_GetFieldInitFlag, FIELD_STATUS_SetContinueFlag, FIELD_STATUS_GetContinueFlag, FIELD_STATUS_SetFlashActive,
- *           FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetProcAction,
- *           FIELD_STATUS_GetProcAction, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag
+ *           FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetPendingScript,
+ *           FIELD_STATUS_GetPendingScript, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag
  *
  * alias: FIELD_STATUS_Delete is a tail-call trampoline for the SDK's
  * ENV_SetResourceSet, forwarding up to three register arguments
@@ -302,14 +302,14 @@ u16 FIELD_STATUS_GetMapEffectMask(struct FieldStatus *fs)
     return fs->mapEffectMask;
 }
 
-void FIELD_STATUS_SetProcAction(struct FieldStatus *fs, u16 procAction)
+void FIELD_STATUS_SetPendingScript(struct FieldStatus *fs, u16 pendingScript)
 {
-    fs->procAction = procAction;
+    fs->pendingScript = pendingScript;
 }
 
-u16 FIELD_STATUS_GetProcAction(struct FieldStatus *fs)
+u16 FIELD_STATUS_GetPendingScript(struct FieldStatus *fs)
 {
-    return fs->procAction;
+    return fs->pendingScript;
 }
 
 u8 FIELD_STATUS_SwapSeasonDispFlag(struct FieldStatus *fs, u8 seasonDispFlag)

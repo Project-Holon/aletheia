@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_player_events.c
  * unit:     yes
- * function: SCRCMD_PLAYER_GRID_EVENT_WaitHop, SCRCMD_PLAYER_GRID_EVENT_StartHop, SCRCMD_PLAYER_GRID_EVENT_WaitJump, SCRCMD_PLAYER_GRID_EVENT_StartJump, SCRCMD_IAIGIRI_StartOnPlayer, SCRCMD_SAVEANIME_Start, RAIL_SLIPDOWN_StartAtPlayer, RAIL_SLIPDOWN_Start, RAIL_SLIPDOWN_UpdateTask
+ * function: SCRCMD_PLAYER_GRID_EVENT_WaitHop, SCRCMD_PLAYER_GRID_EVENT_StartHop, SCRCMD_PLAYER_GRID_EVENT_WaitJump, SCRCMD_PLAYER_GRID_EVENT_StartJump, SCRCMD_IAIGIRI_StartOnPlayer, SCRCMD_StartDiveWarp, RAIL_SLIPDOWN_StartAtPlayer, RAIL_SLIPDOWN_Start, RAIL_SLIPDOWN_UpdateTask
  * address:  0x021C457C
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -122,7 +122,7 @@ u32 SCRCMD_PLAYER_GRID_EVENT_StartJump(struct ScriptVm *vm, void *scriptWork);
 
 int SCRCMD_IAIGIRI_StartOnPlayer(void *vm, void *scriptWork);
 
-int SCRCMD_SAVEANIME_Start(void *vm, void *scriptWork);
+int SCRCMD_StartDiveWarp(void *vm, void *scriptWork);
 
 struct GameEvent *RAIL_SLIPDOWN_StartAtPlayer(struct GameSystem *a, struct FieldMap *b, u32 c);
 
@@ -221,28 +221,29 @@ int SCRCMD_IAIGIRI_StartOnPlayer(void *vm, void *scriptWork)
 }
 
 /*
- * Script command: starts a saved animation chosen by the type SCRIPT_WORK_ReadWorkValue
- * returns. The shared SCRIPT_SYS_CallEvent call is written out in every arm and
+ * Script command: the dive warp (to the Abyssal Ruins and back up), with the
+ * ripple effect; the kind SCRIPT_WORK_ReadWorkValue returns picks the warp.
+ * The shared SCRIPT_SYS_CallEvent call is written out in every arm and
  * cross-jumped by the compiler; a result local merged after the if chain
  * spills the script object instead of scriptWork.
  */
-int SCRCMD_SAVEANIME_Start(void *vm, void *scriptWork)
+int SCRCMD_StartDiveWarp(void *vm, void *scriptWork)
 {
-    u32 type;
+    u32 kind;
     void *fieldMap;
-    void *saveAnimeArg;
+    void *gameSystem;
     void *scriptObj;
 
-    saveAnimeArg = SCRCMD_WORK_GetGameSystem(scriptWork);
-    fieldMap = GAMESYSTEM_GetFieldMap(saveAnimeArg);
+    gameSystem = SCRCMD_WORK_GetGameSystem(scriptWork);
+    fieldMap = GAMESYSTEM_GetFieldMap(gameSystem);
     scriptObj = SCRCMD_WORK_GetScriptWork(scriptWork);
-    type = SCRIPT_WORK_ReadWorkValue(vm, scriptWork);
-    if (type == 0)
-        SCRIPT_SYS_CallEvent(scriptObj, FLDEFF_RIPPLE_CreateZoneStartWarpTask(saveAnimeArg, (struct FieldMap *)fieldMap));
-    else if (type == 1)
-        SCRIPT_SYS_CallEvent(scriptObj, FLDEFF_RIPPLE_CreateSpecialLocationWarpTask(saveAnimeArg, (struct FieldMap *)fieldMap, 0));
+    kind = SCRIPT_WORK_ReadWorkValue(vm, scriptWork);
+    if (kind == 0)
+        SCRIPT_SYS_CallEvent(scriptObj, FLDEFF_RIPPLE_CreateZoneStartWarpTask(gameSystem, (struct FieldMap *)fieldMap));
+    else if (kind == 1)
+        SCRIPT_SYS_CallEvent(scriptObj, FLDEFF_RIPPLE_CreateSpecialLocationWarpTask(gameSystem, (struct FieldMap *)fieldMap, 0));
     else
-        SCRIPT_SYS_CallEvent(scriptObj, FLDEFF_RIPPLE_CreateSpecialLocationWarpTask(saveAnimeArg, (struct FieldMap *)fieldMap, 1));
+        SCRIPT_SYS_CallEvent(scriptObj, FLDEFF_RIPPLE_CreateSpecialLocationWarpTask(gameSystem, (struct FieldMap *)fieldMap, 1));
     return 1;
 }
 

@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_StartFld3dCiByVar
+ * function: SCRCMD_StartFld3dCiPartyPoke
  * address:  0x021C8170
  * packet:   pkt_ov021_021C8170
  * region:   ov021
@@ -29,7 +29,7 @@ extern void *SCRCMD_WORK_GetScriptWork(void *p);
 extern int FLD3D_CI_StartPartyMemberSequence(int a, int b, int c);
 extern void SCRIPT_SYS_CallEvent(void *vm, void *task);
 
-int SCRCMD_StartFld3dCiByVar(int a, int b)
+int SCRCMD_StartFld3dCiPartyPoke(int a, int b)
 {
     void *r7;
     int r5, v;

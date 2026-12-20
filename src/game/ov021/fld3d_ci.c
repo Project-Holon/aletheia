@@ -1,7 +1,7 @@
 /*
  * file:     fld3d_ci.c
  * unit:     yes
- * function: FLD3D_CI_Create, FLD3D_CI_Delete, FLD3D_CI_SetupEffectUnit, FLD3D_CI_DrawEffect, FLD3D_CI_StartSequence, FLD3D_CI_StartPokemonSequence, FLD3D_CI_StartPartyMemberSequence, FLD3D_CI_StartNameSequence, FLD3D_CI_EventMain, FLD3D_CI_UpdateStartDelays, FLD3D_CI_UpdateTrackA, FLD3D_CI_UpdateTrackB, FLD3D_CI_SetupSequence, FLD3D_CI_EndSequence, FLD3D_CI_StartTrack, FLD3D_CI_FollowTargetCallback, FLD3D_CI_LoadSequence, FLD3D_CI_FreeSequence, FLD3D_CI_StartScreenCapture, FLD3D_CI_CaptureTask, FLD3D_CI_SaveLayerPriorities, FLD3D_CI_SaveVisiblePlanes, FLD3D_CI_RestoreLayerPriorities, FLD3D_CI_RestoreVisiblePlanes, FLD3D_CI_PokemonExtraTask, FLD3D_CI_PokemonFinishStep, FLD3D_CI_LoadPokemonIconTexture, FLD3D_CI_FadeOutTask, FLD3D_CI_FadeInTask, FLD3D_CI_FadeInAltTask, FLD3D_CI_IsAltFadeSequence, FLD3D_CI_LoadNameTexture, FLD3D_CI_NameFinishStep, FLD3D_CI_NameExtraTask, FLD3D_CI_GetTexDataOffset, FLD3D_CI_GetPlttDataOffset, FLD3D_CI_FindTexture, FLD3D_CI_FindPalette, FLD3D_CI_CopyName, FLD3D_CI_DrawMessageTexture, FLD3D_CI_StartMessageSequence, FLD3D_CI_DarkenCapturedScreen, FLD3D_CI_InitEventWork, FLD3D_CI_PlayCueSound, FLD3D_CI_DisplayRestoreTask
+ * function: FLD3D_CI_Create, FLD3D_CI_Delete, FLD3D_CI_SetupEffectUnit, FLD3D_CI_DrawEffect, FLD3D_CI_StartSequence, FLD3D_CI_StartPokemonSequence, FLD3D_CI_StartPartyMemberSequence, FLD3D_CI_StartNameSequence, FLD3D_CI_EventMain, FLD3D_CI_UpdateStartDelays, FLD3D_CI_UpdateTrackA, FLD3D_CI_UpdateTrackB, FLD3D_CI_SetupSequence, FLD3D_CI_EndSequence, FLD3D_CI_StartTrack, FLD3D_CI_FollowTargetCallback, FLD3D_CI_LoadSequence, FLD3D_CI_FreeSequence, FLD3D_CI_StartScreenCapture, FLD3D_CI_CaptureTask, FLD3D_CI_SaveLayerPriorities, FLD3D_CI_SaveVisiblePlanes, FLD3D_CI_RestoreLayerPriorities, FLD3D_CI_RestoreVisiblePlanes, FLD3D_CI_PokemonExtraTask, FLD3D_CI_PokemonFinishStep, FLD3D_CI_LoadPokemonIconTexture, FLD3D_CI_FadeOutTask, FLD3D_CI_FadeInTask, FLD3D_CI_FadeInAltTask, FLD3D_CI_IsAltFadeSequence, FLD3D_CI_LoadNameTexture, FLD3D_CI_NameFinishStep, FLD3D_CI_NameExtraTask, FLD3D_CI_GetTexDataOffset, FLD3D_CI_GetPlttDataOffset, FLD3D_CI_FindTexture, FLD3D_CI_FindPalette, FLD3D_CI_CopyName, FLD3D_CI_DrawMessageTexture, FLD3D_CI_StartObjFlyAwaySequence, FLD3D_CI_DarkenCapturedScreen, FLD3D_CI_InitEventWork, FLD3D_CI_PlayCueSound, FLD3D_CI_DisplayRestoreTask
  * address:  0x021C1AF4
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -462,7 +462,7 @@ void FLD3D_CI_DrawMessageTexture(void *playerStatus, Fld3dCi *ci, const char *te
 void FLD3D_CI_DrawMessageTexture(void *playerStatus, Fld3dCi *ci, const char *texName, const char *plttName, u32 msgId, u32 centered);
 #endif
 
-void *FLD3D_CI_StartMessageSequence(void *gameSystem, Fld3dCi *ci, u32 nameMsgId);
+void *FLD3D_CI_StartObjFlyAwaySequence(void *gameSystem, Fld3dCi *ci, u32 objId);
 
 void FLD3D_CI_DarkenCapturedScreen(u32 unused);
 
@@ -1636,14 +1636,17 @@ void FLD3D_CI_DrawMessageTexture(void *playerStatus, Fld3dCi *ci, const char *te
 }
 
 /*
- * Starts the name cut-in 0x11 with its name message id (EXACT*: pad).
+ * Starts cut-in 0x11, where a person flies away. The argument is the person's
+ * object id: it shares its place in the argument union with the name message
+ * id, and the sequence's start step reads it back as arg.pokemon.species and
+ * deletes that object (EXACT*: pad).
  */
-void *FLD3D_CI_StartMessageSequence(void *gameSystem, Fld3dCi *ci, u32 nameMsgId)
+void *FLD3D_CI_StartObjFlyAwaySequence(void *gameSystem, Fld3dCi *ci, u32 objId)
 {
     void *event = FLD3D_CI_StartSequence(gameSystem, ci, 0x11);
     if (event == 0)
         return 0;
-    ci->arg.icon.nameMsgId = nameMsgId;
+    ci->arg.icon.nameMsgId = objId;
     return event;
 }
 

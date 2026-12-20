@@ -29,8 +29,8 @@
     "FIELD_STATUS_IsFlashActive",
     "FIELD_STATUS_SetMapEffectMask",
     "FIELD_STATUS_GetMapEffectMask",
-    "FIELD_STATUS_SetProcAction",
-    "FIELD_STATUS_GetProcAction",
+    "FIELD_STATUS_SetPendingScript",
+    "FIELD_STATUS_GetPendingScript",
     "FIELD_STATUS_SwapSeasonDispFlag",
     "FIELD_STATUS_GetSeasonDispFlag"
    ],

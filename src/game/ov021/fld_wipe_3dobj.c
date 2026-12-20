@@ -1,7 +1,7 @@
 /*
  * file:     fld_wipe_3dobj.c
  * unit:     yes
- * function: FLD_WIPE_3DOBJ_Create, FLD_WIPE_3DOBJ_Delete, FLD_WIPE_3DOBJ_Draw, SCRCMD_StartFld3dCi, SCRCMD_StartFld3dCiByVar, SCRCMD_RunFld3dCiMain, SCRCMD_StartFld3dCiByTable, FLD_WIPE_3DOBJ_CreateMapChangeEvent, FLD_WIPE_3DOBJ_MapChangeEventMain, FLD_WIPE_3DOBJ_FadeOutEventMain
+ * function: FLD_WIPE_3DOBJ_Create, FLD_WIPE_3DOBJ_Delete, FLD_WIPE_3DOBJ_Draw, SCRCMD_StartFld3dCi, SCRCMD_StartFld3dCiPartyPoke, SCRCMD_StartFld3dCiObjFlyAway, SCRCMD_StartFld3dCiByTable, FLD_WIPE_3DOBJ_CreateMapChangeEvent, FLD_WIPE_3DOBJ_MapChangeEventMain, FLD_WIPE_3DOBJ_FadeOutEventMain
  * address:  0x021C8018
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -51,7 +51,7 @@
  *   SCRIPT_SYS_CallEvent  0x0215897C  thumb  ov010
  *   SCRIPT_WORK_ReadWorkValue  0x02159B10  thumb  ov010
  *   FLD3D_CI_StartPartyMemberSequence  0x021C1D68  thumb  ov021
- *   FLD3D_CI_StartMessageSequence  0x021C30B8  thumb  ov021
+ *   FLD3D_CI_StartObjFlyAwaySequence  0x021C30B8  thumb  ov021
  *   gFld3dCiKeyTable     0x021DAAE0  data  a2
  *   gFld3dCiIdTable     0x021DAAE2  data  a2
  *   GAME_EVENT_Create  0x020122C0  thumb
@@ -271,9 +271,9 @@ void FLD_WIPE_3DOBJ_Draw(FldWipe3dObj *obj, int size, int alpha);
 
 int SCRCMD_StartFld3dCi(ScriptVm *vm, ScrCmdWork *work);
 
-int SCRCMD_StartFld3dCiByVar(ScriptVm *vm, ScrCmdWork *work);
+int SCRCMD_StartFld3dCiPartyPoke(ScriptVm *vm, ScrCmdWork *work);
 
-int SCRCMD_RunFld3dCiMain(ScriptVm *vm, ScrCmdWork *work);
+int SCRCMD_StartFld3dCiObjFlyAway(ScriptVm *vm, ScrCmdWork *work);
 
 int SCRCMD_StartFld3dCiByTable(ScriptVm *vm, ScrCmdWork *work);
 
@@ -350,38 +350,38 @@ int SCRCMD_StartFld3dCi(ScriptVm *vm, ScrCmdWork *work)
     return 1;
 }
 
-/* Script command: start the FLD3D_CI sequence whose id is read from a script value. */
-int SCRCMD_StartFld3dCiByVar(ScriptVm *vm, ScrCmdWork *work)
+/* Script command: show the cut-in of the party Pokemon at the place a script value gives (the one before a field move). */
+int SCRCMD_StartFld3dCiPartyPoke(ScriptVm *vm, ScrCmdWork *work)
 {
     Fld3dCi *ci;
-    int ciId;
+    int partyPos;
     GameSystem *gameSystem;
     ScriptSystem *scriptSys;
     GameEvent *event;
     gameSystem = SCRCMD_WORK_GetGameSystem((struct ScrcmdWork *)work);
     ci = FIELDMAP_GetFld3dCi(GAMESYSTEM_GetFieldMap(gameSystem));
-    ciId = SCRIPT_WORK_ReadWorkValue(vm, (struct ScrcmdWork *)work);
+    partyPos = SCRIPT_WORK_ReadWorkValue(vm, (struct ScrcmdWork *)work);
     scriptSys = (struct ScriptSystem *)SCRCMD_WORK_GetScriptWork((struct ScrcmdWork *)work);
-    event = FLD3D_CI_StartPartyMemberSequence(gameSystem, ci, (unsigned char)ciId);
+    event = FLD3D_CI_StartPartyMemberSequence(gameSystem, ci, (unsigned char)partyPos);
     if (event) {
         SCRIPT_SYS_CallEvent(scriptSys, event);
     }
     return 1;
 }
 
-/* Script command: run the FLD3D_CI main function with a script value. */
-int SCRCMD_RunFld3dCiMain(ScriptVm *vm, ScrCmdWork *work)
+/* Script command: the person whose object id a script value gives flies away and is removed (cut-in 0x11). */
+int SCRCMD_StartFld3dCiObjFlyAway(ScriptVm *vm, ScrCmdWork *work)
 {
     Fld3dCi *ci;
-    int value;
+    int objId;
     GameSystem *gameSystem;
     ScriptSystem *scriptSys;
     GameEvent *event;
     gameSystem = SCRCMD_WORK_GetGameSystem((struct ScrcmdWork *)work);
     ci = FIELDMAP_GetFld3dCi(GAMESYSTEM_GetFieldMap(gameSystem));
-    value = (int)SCRIPT_WORK_ReadWorkValue(vm, (struct ScrcmdWork *)work);
+    objId = (int)SCRIPT_WORK_ReadWorkValue(vm, (struct ScrcmdWork *)work);
     scriptSys = (struct ScriptSystem *)SCRCMD_WORK_GetScriptWork((struct ScrcmdWork *)work);
-    event = FLD3D_CI_StartMessageSequence(gameSystem, ci, value);
+    event = FLD3D_CI_StartObjFlyAwaySequence(gameSystem, ci, objId);
     if (event) {
         SCRIPT_SYS_CallEvent(scriptSys, event);
     }

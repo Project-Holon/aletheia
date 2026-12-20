@@ -903,7 +903,7 @@ src/game/ov010/script_sys.c	155	SCRCMD_WORK_Delete	pointee,ret	s32 (void*)	void 
 src/game/ov010/script_sys.c	156	VM_Delete	ret,unproto	s32 (?)	void (struct ScriptVm*)	src/game/arm9/vm.c
 src/game/ov010/script_sys.c	159	ZONEDATA_GetMsgArcId	ret,width	u16 (u16)	u32 (u32)	src/game/arm9/zonedata.c
 src/game/ov010/script_sys.c	160	ARC_UTIL_LoadMember	ret,width	void* (s32, s32, s32, s32)	s32 (s32, s32, s32, u16)	src/game/arm9/arc_util.c
-src/game/ov010/script_work_cmd.c	124	FIELD_STATUS_SetProcAction	pointee,ptrint	void (struct MoveModelSys*, void*)	void (struct FieldStatus*, u16)	src/game/arm9/field_status.c
+src/game/ov010/script_work_cmd.c	124	FIELD_STATUS_SetPendingScript	pointee,ptrint	void (struct MoveModelSys*, void*)	void (struct FieldStatus*, u16)	src/game/arm9/field_status.c
 src/game/ov010/script_work_cmd.c	138	RECORD_AddOne	pointee	u32 (struct TrainerRecord*, s32)	u32 (struct RecordBlock*, s32)	src/game/arm9/record.c
 src/game/ov010/script_work_cmd.c	160	SCRIPT_SYS_AddScript	pointee,width	s32 (struct ScriptWork*, s32, s32)	s32 (void*, u16, u16)	src/game/ov010/script_sys.c
 src/game/ov010/script_work_cmd.c	162	SCRIPT_SYS_RunScriptNow	width	void (void*, void*, s32, s32)	void (void*, void*, u16, s32)	src/game/ov010/script_sys.c

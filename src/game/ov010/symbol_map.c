@@ -1,7 +1,7 @@
 /*
  * file:     symbol_map.c
  * unit:     yes
- * function: SYMBOL_MAP_FindGridIndex, SYMBOL_MAP_GetCellTileId, SYMBOL_MAP_GetNeighborCellId, SYMBOL_MAP_GetSelection, SYMBOL_MAP_GetSelectionGrid, SYMBOL_MAP_CreateLinkRecord, SYMBOL_MAP_GetSelectedCellTile, SYMBOL_MAP_GetSelectedNeighborCell, SYMBOL_MAP_IsHomeCell, SYMBOL_MAP_IsBlankCell, SYMBOL_MAP_IsPlainCell, SYMBOL_MAP_GetEventStateEntryValue, SYMBOL_MAP_CreateRecordTask, SYMBOL_MAP_DeleteLinkRecord, SYMBOL_MAP_RecordTaskMain, SYMBOL_MAP_GetLastResult, SYMBOL_MAP_StoreResult, SYMBOL_MAP_ScrCmdGetEventStateValue, SYMBOL_MAP_ScrCmdStartRecordTask, SYMBOL_MAP_GetSyncBlockItem, SYMBOL_MAP_GetSyncBlockHeader, SYMBOL_MAP_CreatePickerTask, SYMBOL_MAP_PickerTaskMain, SYMBOL_MAP_ScrCmdGetSyncBlockItem, SYMBOL_MAP_ScrCmdGetSyncBlockHeader, SYMBOL_MAP_ScrCmdStartPicker, SYMBOL_MAP_UpdateBg2Scale, SYMBOL_MAP_StartBg2Scale, SYMBOL_MAP_StopBg2Scale, SYMBOL_MAP_PokeEventTaskMain, SYMBOL_MAP_CreatePokeEventTask, SYMBOL_MAP_ResolveZoneId, SYMBOL_MAP_CheckEventFlag, SYMBOL_MAP_ScrCmdStartPmsInput, SYMBOL_MAP_PmsInputTaskMain, SYMBOL_MAP_ScrCmdSetSubscreenMode
+ * function: SYMBOL_MAP_FindGridIndex, SYMBOL_MAP_GetCellTileId, SYMBOL_MAP_GetNeighborCellId, SYMBOL_MAP_GetSelection, SYMBOL_MAP_GetSelectionGrid, SYMBOL_MAP_CreateLinkRecord, SYMBOL_MAP_GetSelectedCellTile, SYMBOL_MAP_GetSelectedNeighborCell, SYMBOL_MAP_IsHomeCell, SYMBOL_MAP_IsBlankCell, SYMBOL_MAP_IsPlainCell, SYMBOL_MAP_GetEventStateEntryValue, SYMBOL_MAP_CreateRecordTask, SYMBOL_MAP_DeleteLinkRecord, SYMBOL_MAP_RecordTaskMain, SYMBOL_MAP_GetLastResult, SYMBOL_MAP_StoreResult, SYMBOL_MAP_ScrCmdGetEventStateValue, SYMBOL_MAP_ScrCmdStartRecordTask, SYMBOL_MAP_GetSyncBlockItem, SYMBOL_MAP_GetSyncBlockHeader, SYMBOL_MAP_CreatePickerTask, SYMBOL_MAP_PickerTaskMain, SYMBOL_MAP_ScrCmdGetSyncBlockItem, SYMBOL_MAP_ScrCmdGetSyncBlockHeader, SYMBOL_MAP_ScrCmdStartPicker, SYMBOL_MAP_UpdateBg2Scale, SYMBOL_MAP_StartBg2Scale, SYMBOL_MAP_StopBg2Scale, SYMBOL_MAP_PokeEventTaskMain, SYMBOL_MAP_CreatePokeEventTask, SYMBOL_MAP_ResolveZoneId, SYMBOL_MAP_CheckEventFlag, SYMBOL_MAP_ScrCmdStartPmsInput, SYMBOL_MAP_PmsInputTaskMain, SYMBOL_MAP_ScrCmdChangeWeather
  * address:  0x0216630C
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -431,7 +431,7 @@ int SYMBOL_MAP_ScrCmdStartPmsInput(void *vm, void *work);
 
 int SYMBOL_MAP_PmsInputTaskMain(struct GameEvent *task, int *state, void *eventWork);
 
-int SYMBOL_MAP_ScrCmdSetSubscreenMode(void *vm, void *work);
+int SYMBOL_MAP_ScrCmdChangeWeather(void *vm, void *work);
 
 extern u8 *g_SymbolMapGridTable[];
 
@@ -1334,30 +1334,31 @@ int SYMBOL_MAP_PmsInputTaskMain(struct GameEvent *task, int *state, void *eventW
 }
 
 /*
- * Script command: reads a sub-screen id (0xFFFF = default) and an enable
- * flag, calls one of two field map functions and sets the sub-screen mode.
+ * Script command: changes the field weather. Reads the weather id (0xFFFF = the
+ * zone's own weather) and a flag: nonzero changes it at once, zero fades it in.
+ * The id is also stored in the game data.
  */
-int SYMBOL_MAP_ScrCmdSetSubscreenMode(void *vm, void *work)
+int SYMBOL_MAP_ScrCmdChangeWeather(void *vm, void *work)
 {
     void *gameSystem;
     void *gameData;
     void *fieldMap;
-    struct WeatherSys *fieldState;
-    int modeId;
-    int enable;
+    struct WeatherSys *weather;
+    int weatherId;
+    int atOnce;
     SCRCMD_WORK_GetScriptWork(work);
     gameSystem = SCRCMD_WORK_GetGameSystem(work);
     gameData = SCRCMD_WORK_GetGameData(work);
     fieldMap = GAMESYSTEM_GetFieldMap(gameSystem);
-    fieldState = FIELDMAP_GetWeather(fieldMap);
-    modeId = SCRIPT_WORK_ReadWorkValue(vm, work);
-    enable = SCRIPT_WORK_ReadWorkValue(vm, work);
-    if (modeId == 0xFFFF)
-        modeId = WEATHER_GetZoneWeatherId(gameSystem, FIELDMAP_GetZoneId(fieldMap));
-    if (enable != 0)
-        WEATHER_RequestChangeNoFade((struct WeatherSys *)fieldState, modeId);
+    weather = FIELDMAP_GetWeather(fieldMap);
+    weatherId = SCRIPT_WORK_ReadWorkValue(vm, work);
+    atOnce = SCRIPT_WORK_ReadWorkValue(vm, work);
+    if (weatherId == 0xFFFF)
+        weatherId = WEATHER_GetZoneWeatherId(gameSystem, FIELDMAP_GetZoneId(fieldMap));
+    if (atOnce != 0)
+        WEATHER_RequestChangeNoFade((struct WeatherSys *)weather, weatherId);
     else
-        WEATHER_RequestChange((struct WeatherSys *)fieldState, modeId);
-    GAME_DATA_SetWeatherId(gameData, modeId & 0xff);
+        WEATHER_RequestChange((struct WeatherSys *)weather, weatherId);
+    GAME_DATA_SetWeatherId(gameData, weatherId & 0xff);
     return 0;
 }

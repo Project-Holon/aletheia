@@ -1,5 +1,5 @@
 /*
- * function: FLD3D_CI_StartMessageSequence
+ * function: FLD3D_CI_StartObjFlyAwaySequence
  * address:  0x021C30B8
  * packet:   pkt_ov021_021C30B8
  * region:   ov021
@@ -21,7 +21,7 @@ typedef unsigned int u32;
 
 extern int FLD3D_CI_StartSequence(int a, char *b, int c);
 
-int FLD3D_CI_StartMessageSequence(void *a, u8 *b, u32 c)
+int FLD3D_CI_StartObjFlyAwaySequence(void *a, u8 *b, u32 c)
 {
     int r = FLD3D_CI_StartSequence((int)a, (char *)b, 0x11);
 

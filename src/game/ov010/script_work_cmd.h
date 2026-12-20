@@ -32,7 +32,7 @@ int SCRIPT_WORK_CmdEnd(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRIPT_WORK_CmdJump(ScriptVm *vm);
 int SCRIPT_WORK_CmdIfJump(ScriptVm *vm);
 int SCRIPT_WORK_CmdIfCall(ScriptVm *vm);
-int SCRIPT_WORK_CmdSetProcAction(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRIPT_WORK_CmdSetPendingScript(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRIPT_WORK_CmdGetContinueFlag(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRIPT_WORK_CmdSetEventFlag(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRIPT_WORK_CmdResetEventFlag(ScriptVm *vm, ScrcmdWork *cmdWork);

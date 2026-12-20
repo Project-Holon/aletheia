@@ -104,7 +104,7 @@
  *   FIELD_PLAYER_GetStepPhase  0x021A308C  thumb
  *   FLDMMDL_GetPosPtr  0x0216D888  thumb  ov010
  *   GAME_DATA_GetMoveModelSys  0x02012B38  thumb
- *   FIELD_STATUS_GetProcAction  0x02014478  thumb
+ *   FIELD_STATUS_GetPendingScript  0x02014478  thumb
  *   FIELD_PLAYER_GetNowAttribute  0x021A30C8  thumb
  *   FIELD_PLAYER_GetGridHopLanded  0x021A3584  thumb
  *   FIELD_SUBSCREEN_GetCGear  0x021A1358  thumb  ov021
@@ -114,7 +114,7 @@
  *   C_GEAR_StopRingtone  0x021F2AD4  thumb  ov029
  *   GAME_DATA_GetTrainerRecord  0x02012F2C  thumb
  *   RECORD_AddOne  0x02008DF0  thumb
- *   FIELD_STATUS_SetProcAction  0x02014474  thumb
+ *   FIELD_STATUS_SetPendingScript  0x02014474  thumb
  *   SCRIPT_SYS_CreateSceneChangeEvent  0x02158B00  thumb  ov010
  *   FIELDMAP_GetG3dMapper  0x02188C98  thumb
  *   MAP_ATTR_GetAt  0x021AB0D4  thumb
@@ -1034,7 +1034,7 @@ void FIELD_EVENT_CHECK_InitInput(FieldEventInput *input, void *gameSystem, Field
     playerMmdl = FIELD_PLAYER_GetMmdl(input->player);
     input->facingDir = FLDMMDL_GetDirDisp(playerMmdl);
     input->playerPos = (VecFx32 *)FLDMMDL_GetPosPtr(playerMmdl);
-    input->pendingScriptId = FIELD_STATUS_GetProcAction(GAME_DATA_GetMoveModelSys(input->gameData));
+    input->pendingScriptId = FIELD_STATUS_GetPendingScript(GAME_DATA_GetMoveModelSys(input->gameData));
     input->tileAttr = FIELD_PLAYER_GetNowAttribute(input->player);
 
     if (input->moveState == 3 || input->moveState == 0) {
@@ -1097,7 +1097,7 @@ struct GameEvent *FIELD_EVENT_CHECK_StartPendingScript(FieldEventInput *input)
     struct GameEvent *r;
 
     if (input->pendingScriptId != 0) {
-        FIELD_STATUS_SetProcAction(GAME_DATA_GetMoveModelSys(input->gameData), 0);
+        FIELD_STATUS_SetPendingScript(GAME_DATA_GetMoveModelSys(input->gameData), 0);
         return SCRIPT_SYS_CreateScriptEventSimple(input->gameSystem, input->pendingScriptId, 0, input->heapId);
     }
     r = SCRIPT_SYS_CreateSceneChangeEvent(input->gameSystem, input->heapId);

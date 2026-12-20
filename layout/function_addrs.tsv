@@ -1591,8 +1591,8 @@ arm9	0x02014464	FIELD_STATUS_SetFlashActive	thumb	4	src/game/arm9/field_status.c
 arm9	0x02014468	FIELD_STATUS_IsFlashActive	thumb	4	src/game/arm9/field_status.c	no
 arm9	0x0201446C	FIELD_STATUS_SetMapEffectMask	thumb	4	src/game/arm9/field_status.c	no
 arm9	0x02014470	FIELD_STATUS_GetMapEffectMask	thumb	4	src/game/arm9/field_status.c	no
-arm9	0x02014474	FIELD_STATUS_SetProcAction	thumb	4	src/game/arm9/field_status.c	no
-arm9	0x02014478	FIELD_STATUS_GetProcAction	thumb	4	src/game/arm9/field_status.c	no
+arm9	0x02014474	FIELD_STATUS_SetPendingScript	thumb	4	src/game/arm9/field_status.c	no
+arm9	0x02014478	FIELD_STATUS_GetPendingScript	thumb	4	src/game/arm9/field_status.c	no
 arm9	0x0201447C	FIELD_STATUS_SwapSeasonDispFlag	thumb	8	src/game/arm9/field_status.c	no
 arm9	0x02014484	FIELD_STATUS_GetSeasonDispFlag	thumb	4	src/game/arm9/field_status.c	no
 arm9	0x02014488	FIELD_STATUS_FieldCloseEvent	thumb	82	src/game/arm9/field_status.c	no
@@ -8835,7 +8835,7 @@ ov010	0x02159644	SCRIPT_WORK_CmdEnd	thumb	20	src/game/ov010/script_work_cmd.c	no
 ov010	0x02159658	SCRIPT_WORK_CmdJump	thumb	24	src/game/ov010/script_work_cmd.c	no
 ov010	0x02159670	SCRIPT_WORK_CmdIfJump	thumb	68	src/game/ov010/script_work_cmd.c	no
 ov010	0x021596B4	SCRIPT_WORK_CmdIfCall	thumb	52	src/game/ov010/script_work_cmd.c	no
-ov010	0x021596E8	SCRIPT_WORK_CmdSetProcAction	thumb	30	src/game/ov010/script_work_cmd.c	no
+ov010	0x021596E8	SCRIPT_WORK_CmdSetPendingScript	thumb	30	src/game/ov010/script_work_cmd.c	no
 ov010	0x02159708	SCRIPT_WORK_CmdGetContinueFlag	thumb	30	src/game/ov010/script_work_cmd.c	no
 ov010	0x02159728	SCRIPT_WORK_CmdSetEventFlag	thumb	38	src/game/ov010/script_work_cmd.c	no
 ov010	0x02159750	SCRIPT_WORK_CmdResetEventFlag	thumb	38	src/game/ov010/script_work_cmd.c	no
@@ -9698,7 +9698,7 @@ ov010	0x02166C7C	SYMBOL_MAP_ResolveZoneId	thumb	84	src/game/ov010/symbol_map.c	n
 ov010	0x02166CD0	SYMBOL_MAP_CheckEventFlag	thumb	96	src/game/ov010/symbol_map.c	no
 ov010	0x02166D30	SYMBOL_MAP_ScrCmdStartPmsInput	thumb	288	src/game/ov010/symbol_map.c	no
 ov010	0x02166E50	SYMBOL_MAP_PmsInputTaskMain	thumb	204	src/game/ov010/symbol_map.c	no
-ov010	0x02166F1C	SYMBOL_MAP_ScrCmdSetSubscreenMode	thumb	128	src/game/ov010/symbol_map.c	no
+ov010	0x02166F1C	SYMBOL_MAP_ScrCmdChangeWeather	thumb	128	src/game/ov010/symbol_map.c	no
 ov010	0x02166F9C	EVENT_RESEARCH_RADAR_TopTaskMain	thumb	168	src/game/ov010/event_research_radar.c	no
 ov010	0x02167044	EVENT_RESEARCH_RADAR_CreateTopTask	thumb	60	src/game/ov010/event_research_radar.c	no
 ov010	0x02167080	EVENT_RESEARCH_RADAR_ReportTaskMain	thumb	120	src/game/ov010/event_research_radar.c	no
@@ -16360,7 +16360,7 @@ ov021	0x021C2EDC	FLD3D_CI_FindTexture	thumb	54	src/game/ov021/fld3d_ci.c	no
 ov021	0x021C2F14	FLD3D_CI_FindPalette	thumb	58	src/game/ov021/fld3d_ci.c	no
 ov021	0x021C2F50	FLD3D_CI_CopyName	thumb	50	src/game/ov021/fld3d_ci.c	no
 ov021	0x021C2F84	FLD3D_CI_DrawMessageTexture	thumb	308	src/game/ov021/fld3d_ci.c	no
-ov021	0x021C30B8	FLD3D_CI_StartMessageSequence	thumb	26	src/game/ov021/fld3d_ci.c	no
+ov021	0x021C30B8	FLD3D_CI_StartObjFlyAwaySequence	thumb	26	src/game/ov021/fld3d_ci.c	no
 ov021	0x021C30D4	FLD3D_CI_DarkenCapturedScreen	thumb	104	src/game/ov021/fld3d_ci.c	no
 ov021	0x021C313C	FLD3D_CI_InitEventWork	thumb	26	src/game/ov021/fld3d_ci.c	no
 ov021	0x021C3158	FLD3D_CI_PlayCueSound	thumb	64	src/game/ov021/fld3d_ci.c	no
@@ -16438,7 +16438,7 @@ ov021	0x021C459C	SCRCMD_PLAYER_GRID_EVENT_StartHop	thumb	108	src/game/ov021/scrc
 ov021	0x021C4608	SCRCMD_PLAYER_GRID_EVENT_WaitJump	thumb	32	src/game/ov021/scrcmd_player_events.c	no
 ov021	0x021C4628	SCRCMD_PLAYER_GRID_EVENT_StartJump	thumb	80	src/game/ov021/scrcmd_player_events.c	no
 ov021	0x021C4678	SCRCMD_IAIGIRI_StartOnPlayer	thumb	42	src/game/ov021/scrcmd_player_events.c	no
-ov021	0x021C46A4	SCRCMD_SAVEANIME_Start	thumb	84	src/game/ov021/scrcmd_player_events.c	no
+ov021	0x021C46A4	SCRCMD_StartDiveWarp	thumb	84	src/game/ov021/scrcmd_player_events.c	no
 ov021	0x021C46F8	RAIL_SLIPDOWN_StartAtPlayer	thumb	84	src/game/ov021/scrcmd_player_events.c	no
 ov021	0x021C474C	RAIL_SLIPDOWN_Start	thumb	60	src/game/ov021/scrcmd_player_events.c	no
 ov021	0x021C4788	RAIL_SLIPDOWN_UpdateTask	thumb	44	src/game/ov021/scrcmd_player_events.c	no
@@ -16646,8 +16646,8 @@ ov021	0x021C8018	FLD_WIPE_3DOBJ_Create	thumb	60	src/game/ov021/fld_wipe_3dobj.c	
 ov021	0x021C8054	FLD_WIPE_3DOBJ_Delete	thumb	34	src/game/ov021/fld_wipe_3dobj.c	no
 ov021	0x021C8078	FLD_WIPE_3DOBJ_Draw	thumb	180	src/game/ov021/fld_wipe_3dobj.c	no
 ov021	0x021C812C	SCRCMD_StartFld3dCi	thumb	66	src/game/ov021/fld_wipe_3dobj.c	no
-ov021	0x021C8170	SCRCMD_StartFld3dCiByVar	thumb	68	src/game/ov021/fld_wipe_3dobj.c	no
-ov021	0x021C81B4	SCRCMD_RunFld3dCiMain	thumb	66	src/game/ov021/fld_wipe_3dobj.c	no
+ov021	0x021C8170	SCRCMD_StartFld3dCiPartyPoke	thumb	68	src/game/ov021/fld_wipe_3dobj.c	no
+ov021	0x021C81B4	SCRCMD_StartFld3dCiObjFlyAway	thumb	66	src/game/ov021/fld_wipe_3dobj.c	no
 ov021	0x021C81F8	SCRCMD_StartFld3dCiByTable	thumb	112	src/game/ov021/fld_wipe_3dobj.c	no
 ov021	0x021C8268	FLD_WIPE_3DOBJ_CreateMapChangeEvent	thumb	92	src/game/ov021/fld_wipe_3dobj.c	no
 ov021	0x021C82C4	FLD_WIPE_3DOBJ_MapChangeEventMain	thumb	776	src/game/ov021/fld_wipe_3dobj.c	no

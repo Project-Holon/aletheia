@@ -52,7 +52,7 @@ int FLD3D_CI_FindTexture(Fld3dCiTexBlock *texBlock, const char *name);
 int FLD3D_CI_FindPalette(Fld3dCiTexBlock *texBlock, const char *name);
 void FLD3D_CI_CopyName(char *dst, const char *src);
 void FLD3D_CI_DrawMessageTexture(void *playerStatus, Fld3dCi *ci, const char *texName, const char *plttName, u32 msgId, u32 centered);
-void *FLD3D_CI_StartMessageSequence(void *gameSystem, Fld3dCi *ci, u32 nameMsgId);
+void *FLD3D_CI_StartObjFlyAwaySequence(void *gameSystem, Fld3dCi *ci, u32 objId);
 void FLD3D_CI_DarkenCapturedScreen(u32 unused);
 void FLD3D_CI_InitEventWork(Fld3dCi *ci, Fld3dCiEventWork *work);
 void FLD3D_CI_PlayCueSound(Fld3dCi *ci);

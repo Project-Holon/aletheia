@@ -49,7 +49,7 @@ u32 SYMBOL_MAP_ResolveZoneId(void *gameData, u32 zoneId);
 int SYMBOL_MAP_CheckEventFlag(void *gameData, u32 flagId);
 int SYMBOL_MAP_ScrCmdStartPmsInput(void *vm, void *work);
 int SYMBOL_MAP_PmsInputTaskMain(struct GameEvent *task, int *state, void *eventWork);
-int SYMBOL_MAP_ScrCmdSetSubscreenMode(void *vm, void *work);
+int SYMBOL_MAP_ScrCmdChangeWeather(void *vm, void *work);
 /* END mkheaders: generated region */
 
 #endif

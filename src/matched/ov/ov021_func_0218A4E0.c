@@ -27,7 +27,7 @@
  *   FLDMMDL_GetDirDisp  0x0216D5F8  thumb  ov010
  *   FLDMMDL_GetPosPtr  0x0216D888  thumb  ov010
  *   GAME_DATA_GetMoveModelSys  0x02012B38  thumb
- *   FIELD_STATUS_GetProcAction  0x02014478  thumb
+ *   FIELD_STATUS_GetPendingScript  0x02014478  thumb
  *   FIELD_PLAYER_GetNowAttribute  0x021A30C8  thumb
  *   FIELD_PLAYER_GetGridHopLanded  0x021A3584  thumb
  *   KEY_GetTrg  0x020362DC  arm  arm9
@@ -92,7 +92,7 @@ extern void *FIELD_PLAYER_GetMmdl(u8 *p);
 extern u16 FLDMMDL_GetDirDisp(void *p);
 extern void *FLDMMDL_GetPosPtr(void *p);
 extern void *GAME_DATA_GetMoveModelSys(const struct BigObj *p);
-extern u16 FIELD_STATUS_GetProcAction(struct Sub02014444Obj *o);
+extern u16 FIELD_STATUS_GetPendingScript(struct Sub02014444Obj *o);
 extern u32 FIELD_PLAYER_GetNowAttribute(void **ctx);
 extern int FIELD_PLAYER_GetGridHopLanded(void *v);
 
@@ -125,7 +125,7 @@ void FIELD_EVENT_CHECK_InitInput(struct FieldInput *p, void *sys, struct Obj0002
     obj = FIELD_PLAYER_GetMmdl(p->f18);
     p->f24 = FLDMMDL_GetDirDisp(obj);
     p->f34 = (u32)FLDMMDL_GetPosPtr(obj);
-    p->f26 = FIELD_STATUS_GetProcAction(GAME_DATA_GetMoveModelSys(p->f8));
+    p->f26 = FIELD_STATUS_GetPendingScript(GAME_DATA_GetMoveModelSys(p->f8));
     p->f38 = FIELD_PLAYER_GetNowAttribute(p->f18);
 
     if (p->f1C == 3 || p->f1C == 0) {
