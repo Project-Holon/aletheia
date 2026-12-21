@@ -8981,15 +8981,17 @@ int *HAND_WAZA_AddMetronome(int *handlerCount)
 
 
 
-/* Metronome: pick a random move other than the previous one and use it. */
+/* Metronome: pick a random move that is not on the Metronome exclusion list and use it. */
 void HAND_WAZA_MetronomePickMove(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
-    u32 previousMove;
+    u32 excludedCount;
+    u16 *excludedMoves;
     u16 moveId;
     int slot;
 
     if (pokeId == BTL_EVENT_GetVar(WAZAVAR_POKE_ID)) {
-        moveId = BTL_CALC_PickRandomMoveExcluding((u16 *)BTL_ID_GetMetronomeExcludedMoves((s32 *)(&previousMove)), (u16)previousMove);
+        excludedMoves = (u16 *)BTL_ID_GetMetronomeExcludedMoves((s32 *)(&excludedCount));
+        moveId = BTL_CALC_PickRandomMoveExcluding(excludedMoves, (u16)excludedCount);
         slot = BTL_SERVER_FLOW_DecideMoveTarget(flow, pokeId, moveId);
         BTL_EVENT_OverwriteVar(WAZAVAR_MOVE_ID, moveId);
         BTL_EVENT_OverwriteVar(WAZAVAR_MOVE_SLOT, slot);

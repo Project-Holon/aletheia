@@ -206,6 +206,7 @@ void WF2DMAP_SCRDRAW_DrawTilesClipped(void *surface,int layer,uptr charRes,s16 x
 void WF2DMAP_SCRDRAW_DrawTilesWrapped(void *surface, u8 layer, u8 x, u8 y, u8 w, u8 h, void *tiles, u8 sx, u8 sy, int width, int height)
 {
     s16 out[2];
+    char *src;
     int ox, oy;
     s8 hh, n;
     unsigned mode;
@@ -243,9 +244,8 @@ void WF2DMAP_SCRDRAW_DrawTilesWrapped(void *surface, u8 layer, u8 x, u8 y, u8 w,
                 cw = cw - m;
             }
             tx = ccs / 32;
-            BG_SYS_DrawTileEx(layer, ccx, y, m, n,
-                WF2DMAP_SCRDRAW_GetTileSource(tiles, tx, ty, mode, width, height, (u16 *)out),
-                ox, oy, (u8)out[0], (u8)out[1]);
+            src = WF2DMAP_SCRDRAW_GetTileSource(tiles, tx, ty, mode, width, height, (u16 *)out);
+            BG_SYS_DrawTileEx(layer, ccx, y, m, n, src, ox, oy, (u8)out[0], (u8)out[1]);
             ccs = ccs + m;
             ccx = ccx + m;
         }
