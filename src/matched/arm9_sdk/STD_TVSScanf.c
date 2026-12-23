@@ -41,14 +41,14 @@ extern void STDi_FillBitset(u32 *bitset, u32 a, u32 b);
 extern void MIi_CpuClear32(u32 data, void *destp, u32 size);
 
 enum {
-    flag_plus = 0x0002,
-    flag_minus = 0x0008,
-    flag_l1 = 0x0020,
-    flag_h1 = 0x0040,
-    flag_l2 = 0x0080,
-    flag_h2 = 0x0100,
-    flag_unsigned = 0x1000,
-    flag_ignored = 0x2000
+    SCAN_PLUS = 0x0002,
+    SCAN_NEGATIVE = 0x0008,
+    SCAN_LONG = 0x0020,
+    SCAN_SHORT = 0x0040,
+    SCAN_LONGLONG = 0x0080,
+    SCAN_CHAR = 0x0100,
+    SCAN_UNSIGNED = 0x1000,
+    SCAN_SKIP = 0x2000
 };
 
 #define SET_BIT(set, n) ((set)[(u32)(n) >> 5] |= (1 << ((u32)(n) & 31)))
@@ -86,7 +86,7 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
 
             c = *++fmt;
             if (c == '*') {
-                flag |= flag_ignored;
+                flag |= SCAN_SKIP;
                 c = *++fmt;
             }
             while ((c >= '0') && (c <= '9')) {
@@ -97,16 +97,16 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
             case 'h':
                 c = *++fmt;
                 if (c != 'h')
-                    flag |= flag_h1;
+                    flag |= SCAN_SHORT;
                 else
-                    flag |= flag_h2, c = *++fmt;
+                    flag |= SCAN_CHAR, c = *++fmt;
                 break;
             case 'l':
                 c = *++fmt;
                 if (c != 'l')
-                    flag |= flag_l1;
+                    flag |= SCAN_LONG;
                 else
-                    flag |= flag_l2, c = *++fmt;
+                    flag |= SCAN_LONGLONG, c = *++fmt;
                 break;
             }
 
@@ -121,17 +121,17 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
                 radix = 8;
                 goto get_integer;
             case 'u':
-                flag |= flag_unsigned;
+                flag |= SCAN_UNSIGNED;
                 radix = 10;
                 goto get_integer;
             case 'X':
             case 'x':
             case 'p':
-                flag |= flag_unsigned;
+                flag |= SCAN_UNSIGNED;
                 radix = 16;
                 goto get_integer;
             case 'n':
-                if (!(flag & flag_ignored))
+                if (!(flag & SCAN_SKIP))
                     --stored;
                 ++fmt;
                 val = (u64)(s64)(src - src_base);
@@ -144,9 +144,9 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
                     c = *++src;
                 for (;;) {
                     if (c == '+')
-                        flag |= flag_plus;
+                        flag |= SCAN_PLUS;
                     else if (c == '-')
-                        flag |= flag_minus;
+                        flag |= SCAN_NEGATIVE;
                     else
                         break;
                     c = *++src;
@@ -186,18 +186,18 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
                     if (digit == 0)
                         goto end;
                 }
-                if (flag & flag_minus)
+                if (flag & SCAN_NEGATIVE)
                     val = (u64)(-(s64)val);
                 matched = 1;
 
             store_integer:
-                if (!(flag & flag_ignored)) {
+                if (!(flag & SCAN_SKIP)) {
                     ++stored;
-                    if (flag & flag_h2)
+                    if (flag & SCAN_CHAR)
                         *va_arg(vlist, u8 *) = (u8)val;
-                    else if (flag & flag_h1)
+                    else if (flag & SCAN_SHORT)
                         *va_arg(vlist, u16 *) = (u16)val;
-                    else if (flag & flag_l2)
+                    else if (flag & SCAN_LONGLONG)
                         *va_arg(vlist, u64 *) = val;
                     else
                         *va_arg(vlist, u32 *) = (u32)val;
@@ -209,7 +209,7 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
                 {
                     char *dst = 0, *dst_bak = 0;
                     ++fmt;
-                    if (!(flag & flag_ignored))
+                    if (!(flag & SCAN_SKIP))
                         dst_bak = dst = va_arg(vlist, char *);
                     if (c == 's') {
                         char ch = *src;
@@ -299,7 +299,7 @@ int STD_TVSScanf(const char *src, const char *fmt, va_list vlist)
                     }
 
                     matched = 1;
-                    if (!(flag & flag_ignored)) {
+                    if (!(flag & SCAN_SKIP)) {
                         dst = va_arg(vlist, char *);
                         ++stored;
                     }
