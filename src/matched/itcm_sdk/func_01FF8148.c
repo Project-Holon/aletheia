@@ -8,32 +8,33 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
- * sdk:      OS_IrqHandler_ThreadSwitch, sdk/TwlSDK/lib/ARM9-TS/Rom/libos.TWL.HYB.a
- *           member os_irqhandler.o (352 bytes, .itcm).  The original is
- *           hand-written `asm` at the path the .o line table names,
- *           sdk/TwlSDK/build/libraries/os/common/src/os_irqHandler.c:140 (the
- *           sibling os_irqTable.c is shipped in this SDK tree, os_irqHandler.c
- *           is not), so this is too.  DWARF agrees on the shape: the DIE at
- *           0xbea carries no children at all -- no DW_TAG_formal_parameter and
- *           no DW_TAG_variable -- so the arity is void, and the 88 decodedline
- *           rows cover exactly the 88 code words 0x00..0x14C, lines 145..303,
- *           none of the four literal words.  The four pool relocations are
- *           R_ARM_ABS32 to OSi_IrqThreadQueue, OSi_ThreadInfo, CP_SaveContext
- *           and CPi_RestoreContext.  Tail-called by name from the EXACT
- *           sibling OS_IrqHandler, whose pool literal is an R_ARM_ABS32 to
- *           0x01FF8148.
+ * sdk:      OS_IrqHandler_ThreadSwitch
  *
- * Two assembler facts pin three spellings in the body.  mwccarm 1.1p1's inline
- * assembler has no conditional byte or halfword transfer at all (`ldrhne`,
- * `ldrbne`, `strhne` are all "unknown assembler instruction mnemonic", while
- * the word forms `ldrne`/`cmpne` assemble), so +0x7C is the one instruction
- * written as its encoding -- `dcd 0x11D106B4`, LDRHNE r0, [r1, #0x64], the
- * same device func_020911F0 uses for a whole ARM veneer.  And `blx rN` is
- * 0xE12FFF3N while `bx rN` is 0xE12FFF1N, so +0xC0 -- the function-pointer
- * dispatch the SDK reaches with lr preset by `mov lr, pc` -- is `bx r3`.
+ * OS_IrqHandler sets lr to this function before it jumps to an interrupt
+ * handler, so it runs when each handler returns. First it wakes every thread
+ * waiting in OSi_IrqThreadQueue (state 1, links cleared), empties the queue
+ * and sets the reschedule flag (the halfword at OSi_ThreadInfo+0). Then, if
+ * that flag is set, it clears it and walks the thread list (OSi_ThreadInfo+8,
+ * next link at +0x68) to the first thread in state 1. When that thread is not
+ * the current one (OSi_ThreadInfo+4), it calls the switch callback at +0xC if
+ * there is one, saves the current thread's context (CP_SaveContext, spsr, the
+ * user registers and sp) and loads the new thread's context (CPi_RestoreContext)
+ * before it returns from the interrupt.
+ *
+ * The library's debug info lists no parameters and no locals. The body is an
+ * asm function taken from the ROM listing: it changes CPU mode with msr and
+ * stores user-mode registers with stm ^, which C cannot express.
+ *
+ * Two assembler facts fix three spellings in the body. The mwccarm 1.1p1 inline
+ * assembler has no conditional byte or halfword transfer (`ldrhne`, `ldrbne`
+ * and `strhne` are all "unknown assembler instruction mnemonic", while the
+ * word forms `ldrne`/`cmpne` assemble), so +0x7C is written as its encoding:
+ * `dcd 0x11D106B4`, LDRHNE r0, [r1, #0x64]. And `blx rN` is 0xE12FFF3N while
+ * `bx rN` is 0xE12FFF1N, so +0xC0, the callback call with lr set by
+ * `mov lr, pc`, is `bx r3`.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/OS_IrqHandler_ThreadSwitch.c \
+ *   python tools/match.py one --src src/matched/itcm_sdk/func_01FF8148.c \
  *       --func OS_IrqHandler_ThreadSwitch --addr 0x01FF8148 --cc 1.1p1 --arm \
  *       --region arm9_autoload0_ITCM
  * symbols:
@@ -56,8 +57,8 @@ asm void OS_IrqHandler_ThreadSwitch(void)
     ldr     ip, [ip]
     mov     r2, #1
     cmp     ip, #0
-    beq     @afterQueue
-@queueLoop:
+    beq     @check_flag
+@wake_waiter:
     str     r2, [ip, #0x64]
     str     r3, [ip, #0x78]
     str     r3, [ip, #0x7c]
@@ -65,14 +66,14 @@ asm void OS_IrqHandler_ThreadSwitch(void)
     str     r3, [ip, #0x80]
     mov     ip, r0
     cmp     ip, #0
-    bne     @queueLoop
+    bne     @wake_waiter
     ldr     ip, =OSi_IrqThreadQueue
     str     r3, [ip]
     str     r3, [ip, #4]
     ldr     ip, =OSi_ThreadInfo
     mov     r1, #1
     strh    r1, [ip]
-@afterQueue:
+@check_flag:
     ldr     ip, =OSi_ThreadInfo
     ldrh    r1, [ip]
     cmp     r1, #0
@@ -83,30 +84,30 @@ asm void OS_IrqHandler_ThreadSwitch(void)
     msr     cpsr_c, r3
     add     r2, ip, #8
     ldr     r1, [r2]
-@findThread:
+@find_ready:
     cmp     r1, #0
     dcd     0x11D106B4
     cmpne   r0, #1
     ldrne   r1, [r1, #0x68]
-    bne     @findThread
+    bne     @find_ready
     cmp     r1, #0
-    bne     @switch
-@irqRet:
+    bne     @have_ready
+@no_switch:
     mov     r3, #0x92
     msr     cpsr_c, r3
     ldr     pc, [sp], #4
-@switch:
+@have_ready:
     ldr     r0, [ip, #4]
     cmp     r1, r0
-    beq     @irqRet
+    beq     @no_switch
     ldr     r3, [ip, #0xc]
     cmp     r3, #0
-    beq     @setRunning
+    beq     @save_current
     stmfd   sp!, {r0, r1, ip}
     mov     lr, pc
     bx      r3
     ldmfd   sp!, {r0, r1, ip}
-@setRunning:
+@save_current:
     str     r1, [ip, #4]
     mrs     r2, spsr
     str     r2, [r0, #0]!

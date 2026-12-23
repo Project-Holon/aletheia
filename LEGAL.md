@@ -26,6 +26,13 @@ extracted archives, no converted assets, no disassembly listings, no vendor
 SDK or compiler. Building requires the user's own legally obtained ROM dump;
 the tools read it and derive everything locally.
 
+## SDK code
+
+The SDK code in the game is decompiled from the binary like the rest. Matching
+uses the original compiler, the SDK headers and the debug names in the SDK
+libraries, installed locally and never committed. In December 2026, some SDK
+functions were rewritten from the binary.
+
 ## Companion project
 
 The native port, eidos (https://github.com/Project-Holon/eidos), is original code

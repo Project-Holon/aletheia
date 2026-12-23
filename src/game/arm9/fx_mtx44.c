@@ -80,6 +80,13 @@ asm void MTX_Copy44To43_(MtxFx44 *pSrc, MtxFx43 *pDst)
 
 #define FX32_SHIFT 12
 
+/*
+ * sdk:      MTX_Concat44
+ *
+ * ab = a * b for 4x4 fixed-point matrices; a temporary takes the product when
+ * ab is b.  Elements go in the image's snake order, and the b column shared by
+ * two neighbouring rows is held in locals (see src/matched/arm9_sdk/MTX_Concat44.c).
+ */
 void MTX_Concat44(const MtxFx44 *a, const MtxFx44 *b, MtxFx44 *ab)
 {
     MtxFx44 tmp;

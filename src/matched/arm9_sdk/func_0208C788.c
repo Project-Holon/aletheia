@@ -9,7 +9,13 @@
  * isa:      arm
  * status:   EXACT
  *
- * sdk:      PMi_DeleteList (libspi.TWL.HYB.a pm.o)
+ * sdk:      PMi_DeleteList
+ *
+ * Unlinks one callback entry from a singly linked power callback list.
+ * A null list pointer returns at once. Interrupts stay off while the walk
+ * runs. The entry found at the head moves the head on; any other entry is
+ * skipped by its predecessor. Written from the ROM listing; the first
+ * draft compiled exact.
  *
  * symbols:
  *   OS_DisableInterrupts           0x02087988  arm

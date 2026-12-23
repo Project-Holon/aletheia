@@ -9,11 +9,18 @@
  * isa:      arm
  * status:   EXACT
  *
- * TwlSDK libfs fs_archive.o (.comment stamp 4.0.0.1024, dsi/1.1p1).
- * Queues a command on the archive of a file handle (or ends it as cancelled
- * while the archive is unloading), lets FSi_NextCommand start the archive
- * when this handle is first in line, then runs it synchronously when
- * blocking, else starts the next command asynchronously.
+ * sdk:      FSi_SendCommand
+ * Marks a file handle busy with a new command (plus the blocking bit when
+ * asked) and appends it to its archive's list, or ends it as cancelled
+ * while the archive is unloading. FSi_NextCommand starts the archive when
+ * this handle is now first and the archive is idle. A blocking call runs
+ * the command and returns whether it succeeded. Otherwise the next command
+ * starts asynchronously and the call returns 1.
+ *
+ * Written from the ROM listing. The interrupt state is declared at the top
+ * with the other locals. Declared inside the critical block it took the
+ * register of the "first" flag. The error and next stores sit around the
+ * status store so the blocking OR is stored last, as in the image.
  *
  * symbols:
  *   OS_DisableInterrupts         0x02087988  arm

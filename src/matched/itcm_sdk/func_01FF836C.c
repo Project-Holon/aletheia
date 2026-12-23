@@ -8,39 +8,20 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
+ * sdk:      OSi_VerifyStaticSegments
  *
- * SDK: OSi_VerifyStaticSegments, TwlSDK/lib/ARM9-TS/Rom/libos.TWL.HYB.a
- * (os_reset.o), definition at build/libraries/os/common/src/os_reset.c:339.
- * The Rom object is ARM and is byte-identical to this 168-byte extent: its
- * .itcm section for OSi_VerifyStaticSegments is 0xA8 bytes, its
- * DW_AT_decl_line is 339, and the relocation-free code is
- * e92d40f8 e24dd020 e59f7094 e3a04001 e5d7001c ... a4: 0x02ffe000.
+ * When bit 0 of byte 0x1C of the TWL ROM header copy (0x02FFE000) is set, it
+ * checks four static segments against their HMAC-SHA1 digests in the header
+ * through OSi_VerifyStaticSegmentHash: the segments whose address/size pairs
+ * sit at header +0x28, +0x38, +0x1C8 and +0x1D8, against the digests at
+ * +0x3A0, +0x314, +0x350 and +0x364. The first segment skips its first 0x4000
+ * bytes. If any check fails it spins forever.
  *
- * Built with SDK_OS_RESET_COMPACT, so the HMAC-SHA1 is a call out to
- * OSi_VerifyStaticSegmentHash (0x01FF82A8) rather than the inline
- * SVC_HMACSHA1 sequence.  DWARF decl_file/line inside the subprogram:
- * result 341 (r4), i 345 (r0), table 356 (fbreg 16), compareDigests 357
- * (fbreg 0), address 381, size 382, and a 0x8-byte `struct Segment` with
- * `address` at +0 and `size` at +4 -- the shape the ldm {r0,r1} at +0x74
- * loads.  Decoded line map over this extent:
- *   +0x00 340  result = TRUE
- *   +0x0c 341  header = (const CARDRomHeaderTWL *)HW_TWL_ROM_HEADER_BUF
- *   +0x08 343  if (((const u8 *)header)[0x1C] & 1)
- *   +0x1c-0x28 358-361  table[0..3] = &ntr.main_ram_address,
- *                            &ntr.sub_ram_address, &main_ltd_ram_address,
- *                            &sub_ltd_ram_address  (0x28, 0x38, 0x1C8,
- *                            0x1D8)
- *   +0x2c-0x38 362-365  compareDigests[0..3] = &((const u8*)header)[0x3A0],
- *                            sub_static_digest 0x314,
- *                            main_ltd_static_digest 0x350,
- *                            sub_ltd_static_digest 0x364
- *   +0x5c 366  for (i = 0; i < SEGMENT_TOTAL; ++i)
- *   +0x64 381  address = table[i]->address
- *   +0x70 383  if (i == 0)
- *   +0x78 385  address += 0x4000
- *   +0x7c 386  size -= 0x4000
- *   +0x80 394  result &= OSi_VerifyStaticSegmentHash(address, size, ...)
- *   +0x94 399  while (result == FALSE) -- the fail-stop spin
+ * Written from the ROM listing. The library's debug info names the locals
+ * result, header, compareDigests, table, i, size and address, and an 8-byte struct
+ * Segment with address at +0 and size at +4 (the ldm {r0, r1} loads the pair).
+ * Declaring table before compareDigests puts it at sp+0x10 above the digests
+ * at sp+0, as in the image; the final spin is a loop that tests result == 0.
  *
  * symbols:
  *   OSi_VerifyStaticSegmentHash    0x01FF82A8  thumb
@@ -52,6 +33,14 @@ typedef unsigned int u32;
 typedef int BOOL;
 
 extern BOOL OSi_VerifyStaticSegmentHash(const u8 *src, u32 len, const void *digest);
+
+/* the TWL ROM header copy in main memory */
+#define OS_TWL_HEADER_ADDR  0x02FFE000
+
+typedef struct Segment {
+    u32 address;
+    u32 size;
+} Segment;
 
 void OSi_VerifyStaticSegments(void)
 {

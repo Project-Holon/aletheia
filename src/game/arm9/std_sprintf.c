@@ -10,7 +10,16 @@
  * isa:      arm
  * status:   EXACT
  *
- * Merged by tools/restructure.py from the src/matched files of these functions.
+ * Bounded printf for the SDK: STD_TVSNPrintf formats into a buffer of a
+ * given size and returns the full length. STD_TSPrintf and STD_TSNPrintf
+ * are its variadic wrappers. The three string_* helpers write through a
+ * small cursor record that counts the room left.
+ *
+ * Merged by tools/restructure.py from the src/matched files of these
+ * functions. The helpers and the formatter were written from the ROM
+ * listing, with parameter, local and field names from the debug info of
+ * the library objects; see src/matched/arm9_sdk/STD_TVSNPrintf.c for the
+ * points that set the formatter's bytes.
  *
  * symbols:
  *   _ll_udiv           0x0209C00C  arm
@@ -90,18 +99,21 @@ int STD_TSNPrintf(char *dst, int n, const char *fmt, ...)
     return r;
 }
 
-enum {
-    flag_blank = 0x001,
-    flag_plus = 0x002,
-    flag_sharp = 0x004,
-    flag_minus = 0x008,
-    flag_zero = 0x010,
-    flag_l1 = 0x020,
-    flag_h1 = 0x040,
-    flag_l2 = 0x080,
-    flag_h2 = 0x100,
-    flag_unsigned = 0x1000
-};
+/* Conversion options gathered between '%' and the conversion letter. */
+#define OPT_SPACE        0x0001 /* ' ': a blank before a non-negative number */
+#define OPT_SIGN         0x0002 /* '+': always print the sign */
+#define OPT_RADIX_PREFIX 0x0004 /* %p: "0x" before hex digits, "0" before octal */
+#define OPT_LEFT         0x0008 /* '-': pad on the right */
+#define OPT_ZEROS        0x0010 /* '0': pad numbers with zeros */
+#define OPT_LONG         0x0020 /* l */
+#define OPT_SHORT        0x0040 /* h */
+#define OPT_LONGLONG     0x0080 /* ll */
+#define OPT_CHAR         0x0100 /* hh */
+#define OPT_UNSIGNED     0x1000 /* o u x X p */
+
+/* Added to a hex digit of 10 to 15 to give its letter. */
+#define HEX_LOWER 0x57 /* 'a' to 'f' */
+#define HEX_UPPER 0x37 /* 'A' to 'F' */
 
 int STD_TVSNPrintf(char *dst, unsigned long len, const char *fmt, va_list vlist)
 {

@@ -9,9 +9,21 @@
  * isa:      arm
  * status:   EXACT
  *
- * TwlSDK libstd std_sprintf.o (tools/sdkobj.py: .comment stamp 4.0.0.1024,
- * the dsi/1.1p1 front end).  Parameter, local and field names from the
- * member's DWARF.
+ * Formats fmt and its arguments into dst, a buffer of len bytes, and returns
+ * the length the whole result would have. Output past the buffer is counted
+ * but not written, and the result is always NUL-terminated when len is not 0.
+ * Knows the flags ' ', '+', '-', '0', a width and a precision (both may be
+ * '*'), the sizes h, hh, l and ll, and the conversions d i o u x X p c s %.
+ * A Shift-JIS lead byte is copied together with the byte after it.
+ *
+ * Written from the ROM listing. Parameter, local and struct field names come
+ * from the debug info of the library object. Points that set the bytes:
+ * - The walk uses a local copy s of fmt (the debug info has one). Walking
+ *   fmt itself lets the compiler reuse the loop test's byte at the top of
+ *   the body.
+ * - p_start is taken after width is cleared.
+ * - The sign test reads the upper word, and the negation is ~val + 1.
+ * - n_prefix is cleared before the zero-pad checks.
  *
  * symbols:
  *   string_put_char    0x0208D708  arm
@@ -24,10 +36,6 @@ typedef char *va_list;
 #define __va_size(t) ((sizeof(t) + 3) & ~3)
 #define va_arg(ap, t) (*(t *)((ap += __va_size(t)) - __va_size(t)))
 
-typedef unsigned long long u64;
-typedef unsigned long u32;
-typedef long long s64;
-
 struct dst_string_tag {
     unsigned long len;
     char *cur;
@@ -38,18 +46,21 @@ extern void string_put_char(struct dst_string_tag *p, char c);
 extern void string_fill_char(struct dst_string_tag *p, char c, int n);
 extern void string_put_string(struct dst_string_tag *p, const char *s, int n);
 
-enum {
-    flag_blank = 0x001,
-    flag_plus = 0x002,
-    flag_sharp = 0x004,
-    flag_minus = 0x008,
-    flag_zero = 0x010,
-    flag_l1 = 0x020,
-    flag_h1 = 0x040,
-    flag_l2 = 0x080,
-    flag_h2 = 0x100,
-    flag_unsigned = 0x1000
-};
+/* Conversion options gathered between '%' and the conversion letter. */
+#define OPT_SPACE        0x0001 /* ' ': a blank before a non-negative number */
+#define OPT_SIGN         0x0002 /* '+': always print the sign */
+#define OPT_RADIX_PREFIX 0x0004 /* %p: "0x" before hex digits, "0" before octal */
+#define OPT_LEFT         0x0008 /* '-': pad on the right */
+#define OPT_ZEROS        0x0010 /* '0': pad numbers with zeros */
+#define OPT_LONG         0x0020 /* l */
+#define OPT_SHORT        0x0040 /* h */
+#define OPT_LONGLONG     0x0080 /* ll */
+#define OPT_CHAR         0x0100 /* hh */
+#define OPT_UNSIGNED     0x1000 /* o u x X p */
+
+/* Added to a hex digit of 10 to 15 to give its letter. */
+#define HEX_LOWER 0x57 /* 'a' to 'f' */
+#define HEX_UPPER 0x37 /* 'A' to 'F' */
 
 int STD_TVSNPrintf(char *dst, unsigned long len, const char *fmt, va_list vlist)
 {

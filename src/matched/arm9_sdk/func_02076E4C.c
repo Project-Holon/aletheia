@@ -8,10 +8,18 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
- * notes:    CARDi_cache_buf is a 512-byte static in card_rom.o .bss with sh_addralign 32;
- *            declaring that alignment keeps n as a real copy at the compare.
+ * notes:    reads one 512-byte ROM page per pass. A whole page that starts the
+ *            request, lands on a word-aligned buffer and fits the length goes
+ *            straight to the caller; anything else goes through CARDi_cache_buf,
+ *            whose page number lives in CARDiEnableCacheInvalidationDC so a
+ *            later call can reuse it. Each page is pulled word by word from
+ *            MCD1 while MCCNT1 stays busy, then the card ID is read for the
+ *            pulled-out check. Matched from the disassembly: the out pointer is
+ *            declared before the page number so the two land in r5 and r6.
+ *            CARDi_cache_buf is 32-byte aligned in the image; without that
+ *            attribute on its declaration the compare against it differs.
  *
- * sdk:      CARDi_ReadRomWithCPU (libcard.TWL.HYB.a card_rom.o)
+ * sdk:      CARDi_ReadRomWithCPU
  *
  * symbols:
  *   CARDi_StartRomPageTransfer  0x02076C88  arm
@@ -43,10 +51,8 @@ extern u32 CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(u32 id);
 
 #define CARD_ROM_PAGE_SIZE 512
-#define MATH_ROUNDDOWN(x, align) ((x) & ~((align) - 1))
-#define MATH_MIN(a, b) (((a) <= (b)) ? (a) : (b))
-#define REG_MI_MCCNT1_RDY_MASK 0x00800000
-#define REG_MI_MCCNT1_START_MASK 0x80000000
+#define CARD_CTRL_WORD_READY 0x00800000
+#define CARD_CTRL_BUSY 0x80000000
 
 int CARDi_ReadRomWithCPU(void *userdata, void *buffer, u32 offset, u32 length)
 {

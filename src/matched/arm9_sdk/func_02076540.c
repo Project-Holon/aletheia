@@ -8,10 +8,15 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
- * notes:    CARDi_backup_cache_page_buf is a 256-byte static in card_backup.o .bss with
- *            sh_addralign 32; declaring that alignment settles the r4-r7 colouring.
+ * notes:    Splits a backup stream request into page-buffer, sector or
+ *            subsector chunks and runs one card request per chunk, with a
+ *            verify request after each verify write and a cancel check.
+ *            Matched from the ROM listing. The page buffer is declared
+ *            32-byte aligned, which settles the r4-r7 colouring; both failed
+ *            requests leave the loop with break, which gives the popeq then
+ *            branch shape after the verify request.
  *
- * sdk:      CARDi_RequestStreamCommandCore (libcard.TWL.HYB.a card_backup.o, static)
+ * sdk:      CARDi_RequestStreamCommandCore
  *
  * symbols:
  *   OSi_ReferSymbol  0x02004EB0  arm
@@ -111,7 +116,7 @@ typedef struct CARDiCommon
 #define CARD_REQUEST_MODE_SEND_VERIFY   2
 #define CARD_REQUEST_MODE_SPECIAL       3
 
-#define CARD_STAT_CANCEL                0x40
+#define CARD_FLAG_CANCEL_ASKED          0x40
 #define CARD_RESULT_CANCELED            7
 
 extern const char cardi_backup_assert[22];

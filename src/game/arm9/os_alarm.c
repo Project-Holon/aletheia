@@ -118,6 +118,11 @@ void OS_CreateAlarm(OSAlarm *alarm)
     alarm->tag = 0;
 }
 
+/*
+ * sdk:      OSi_InsertAlarm
+ * Puts the alarm into the queue sorted by fire time. A periodic alarm fires
+ * at the first period step after now. The head alarm sets the timer.
+ */
 void OSi_InsertAlarm(OSAlarm *alarm, OSTick fire)
 {
     OSAlarm *p;

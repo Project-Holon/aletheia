@@ -9,7 +9,12 @@
  * isa:      arm
  * status:   EXACT
  *
- * sdk:      PXIi_HandlerRecvFifoNotEmpty (libpxi.TWL.HYB.a pxi_fifo.o)
+ * sdk:      PXIi_HandlerRecvFifoNotEmpty
+ *
+ * Drains the receive FIFO from the IRQ. Each word carries a tag. Tag 0 is
+ * skipped. A tag with a callback goes to it. A tag without one is sent back
+ * with the error bit set, unless that bit was already set.
+ * Written from the ROM listing. It matched as plain C.
  *
  * symbols:
  *   OS_DisableInterrupts           0x02087988  arm

@@ -16,13 +16,16 @@
 
 typedef unsigned int u32;
 
-/* hand-written in the original: SDK inline-asm stm fill loop (os_reset.o) */
+typedef unsigned int u32;
+
+/* Stores the word data at destp, size bytes, one word per pass. */
+/* hand-written in the original: a conditional stmltia fill loop that keeps r0 and r3 for its caller */
 asm void OSi_CpuClear32(u32 data, void *destp, u32 size)
 {
-    add ip, r1, r2
-_loop:
-    cmp r1, ip
+    add     ip, r1, r2
+@fill:
+    cmp     r1, ip
     stmltia r1!, {r0}
-    blt _loop
-    bx lr
+    blt     @fill
+    bx      lr
 }

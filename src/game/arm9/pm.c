@@ -881,7 +881,10 @@ void PMi_InsertList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info, int prio
 }
 
 /*
- * sdk:      PMi_DeleteList (libspi.TWL.HYB.a pm.o)
+ * sdk:      PMi_DeleteList
+ *
+ * Unlinks one callback entry from a power callback list with interrupts
+ * off. Written from the ROM listing.
  */
 void PMi_DeleteList(PMGenCallbackInfo **listp, PMGenCallbackInfo *info)
 {

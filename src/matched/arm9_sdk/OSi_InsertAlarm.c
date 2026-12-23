@@ -9,10 +9,15 @@
  * isa:      arm
  * status:   EXACT
  *
- * TwlSDK libos os_alarm.o (.comment stamp 4.0.0.1024, dsi/1.1p1).  Static
- * in the vendor object.  The object's .bss holds OSi_UseAlarm (u16) at +0 and
- * OSi_AlarmQueue {head, tail} at +4, addressed section-relative from one pool
- * word (OsAlarmBss).
+ * Puts an alarm into the alarm queue, which is kept sorted by fire time.
+ * A periodic alarm gets its fire time from its start tick: the first
+ * multiple of the period after the current tick. The alarm goes before
+ * the first queued alarm that fires later, or at the tail. When it lands
+ * at the head the hardware timer is set for it. The queue sits in .bss
+ * after a u16 flag, reached from one pool word (OsAlarmBss).
+ * The listing stores the tail twice when the queue was empty, so the C
+ * keeps both stores. Written from the ROM listing. It matched as first
+ * written.
  *
  * symbols:
  *   g_02151340    0x02151340  data
@@ -51,7 +56,6 @@ typedef struct OsAlarmBss {
 } OsAlarmBss;
 
 extern OsAlarmBss g_02151340;
-#define OSi_AlarmQueue (g_02151340.OSi_AlarmQueue)
 
 extern OSTick OS_GetTick(void);
 extern void OSi_SetTimer(OSAlarm *alarm);

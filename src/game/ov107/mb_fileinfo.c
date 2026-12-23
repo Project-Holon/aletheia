@@ -471,6 +471,12 @@ void MBi_MakeDownloadFileInfo(MbDownloadFileInfoHeader *mbdlFileInfop, const voi
     MI_CpuCopy8((const char *)buf + 0x160, (char *)mbdlFileInfop + 0x3c, 0x88);
 }
 
+/*
+ * sdk:      MBi_SetSegmentInfo
+ *
+ * Fills one segment record from the ROM header and stops the system on a
+ * range the child cannot load. Decompiled from the ROM listing.
+ */
 void MBi_SetSegmentInfo(const RomHeader *hdr, SegType *list, MbSegmentInfo *seg, u32 *child_recv)
 {
     switch (*list) {
@@ -528,6 +534,13 @@ void MBi_SetSegmentInfo(const RomHeader *hdr, SegType *list, MbSegmentInfo *seg,
     }
 }
 
+/*
+ * sdk:      MBi_MakeBlockInfoTable
+ *
+ * Fills the block table of a download file: segment start offsets, the
+ * first block of each segment and the total block count. Decompiled from
+ * the ROM listing.
+ */
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *table, MbDownloadFileInfoHeader *mdfi)
 {
     u16 *head = table->seg_head_blockno;

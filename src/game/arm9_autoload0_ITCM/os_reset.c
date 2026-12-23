@@ -23,7 +23,13 @@
 #include "../types.h"
 #include "../sdk_ioreg.h"
 
-/* hand-written in the original: Thumb hash loop with hand register use, one SDK line-table row per instruction */
+/*
+ * Computes the HMAC-SHA1 of len bytes at src with the BIOS SHA-1 calls
+ * (swi 0x24 init, 0x25 update, 0x26 final) and the 64-byte key that follows
+ * the code, then compares the result with digest (swi 0x28). Returns TRUE
+ * when they are equal.
+ */
+/* hand-written in the original: Thumb code built on swi calls, with its key in the code section */
 asm BOOL OSi_VerifyStaticSegmentHash(const u8 *src, u32 len, const void *digest)
 {
     PUSH    {R3, R4, R5, R6, R7, LR}
@@ -124,39 +130,29 @@ asm void OSi_CpuClear32(u32 data, void *destp, u32 size);
 void OSi_ReadCardRom32(u32 src, void *dst, int len);
 
 /*
- * SDK: OSi_VerifyStaticSegments, TwlSDK/lib/ARM9-TS/Rom/libos.TWL.HYB.a
- * (os_reset.o), definition at build/libraries/os/common/src/os_reset.c:339.
- * The Rom object is ARM and is byte-identical to this 168-byte extent: its
- * .itcm section for OSi_VerifyStaticSegments is 0xA8 bytes, its
- * DW_AT_decl_line is 339, and the relocation-free code is
- * e92d40f8 e24dd020 e59f7094 e3a04001 e5d7001c ... a4: 0x02ffe000.
+ * sdk:      OSi_VerifyStaticSegments
  *
- * Built with SDK_OS_RESET_COMPACT, so the HMAC-SHA1 is a call out to
- * OSi_VerifyStaticSegmentHash (0x01FF82A8) rather than the inline
- * SVC_HMACSHA1 sequence.  DWARF decl_file/line inside the subprogram:
- * result 341 (r4), i 345 (r0), table 356 (fbreg 16), compareDigests 357
- * (fbreg 0), address 381, size 382, and a 0x8-byte `struct Segment` with
- * `address` at +0 and `size` at +4 -- the shape the ldm {r0,r1} at +0x74
- * loads.  Decoded line map over this extent:
- *   +0x00 340  result = TRUE
- *   +0x0c 341  header = (const CARDRomHeaderTWL *)HW_TWL_ROM_HEADER_BUF
- *   +0x08 343  if (((const u8 *)header)[0x1C] & 1)
- *   +0x1c-0x28 358-361  table[0..3] = &ntr.main_ram_address,
- *                            &ntr.sub_ram_address, &main_ltd_ram_address,
- *                            &sub_ltd_ram_address  (0x28, 0x38, 0x1C8,
- *                            0x1D8)
- *   +0x2c-0x38 362-365  compareDigests[0..3] = &((const u8*)header)[0x3A0],
- *                            sub_static_digest 0x314,
- *                            main_ltd_static_digest 0x350,
- *                            sub_ltd_static_digest 0x364
- *   +0x5c 366  for (i = 0; i < SEGMENT_TOTAL; ++i)
- *   +0x64 381  address = table[i]->address
- *   +0x70 383  if (i == 0)
- *   +0x78 385  address += 0x4000
- *   +0x7c 386  size -= 0x4000
- *   +0x80 394  result &= OSi_VerifyStaticSegmentHash(address, size, ...)
- *   +0x94 399  while (result == FALSE) -- the fail-stop spin
+ * When bit 0 of byte 0x1C of the TWL ROM header copy (0x02FFE000) is set, it
+ * checks four static segments against their HMAC-SHA1 digests in the header
+ * through OSi_VerifyStaticSegmentHash: the segments whose address/size pairs
+ * sit at header +0x28, +0x38, +0x1C8 and +0x1D8, against the digests at
+ * +0x3A0, +0x314, +0x350 and +0x364. The first segment skips its first 0x4000
+ * bytes. If any check fails it spins forever.
+ *
+ * Written from the ROM listing. The library's debug info names the locals
+ * result, header, compareDigests, table, i, size and address, and an 8-byte struct
+ * Segment with address at +0 and size at +4 (the ldm {r0, r1} loads the pair).
+ * Declaring table before compareDigests puts it at sp+0x10 above the digests
+ * at sp+0, as in the image; the final spin is a loop that tests result == 0.
  */
+/* the TWL ROM header copy in main memory */
+#define OS_TWL_HEADER_ADDR  0x02FFE000
+
+typedef struct Segment {
+    u32 address;
+    u32 size;
+} Segment;
+
 void OSi_VerifyStaticSegments(void)
 {
     u8 *header = (u8 *)OS_TWL_HEADER_ADDR;
@@ -206,170 +202,153 @@ void OSi_DoResetSystem(void)
     OSi_DoBoot();
 }
 
-#define HW_REG_BASE                  0x04000000
+/* Addresses the boot and reload code uses, named here from what the code does with them. */
+#define IO_BASE                 0x04000000
+#define IME_OFFSET              0x208
+#define DTCM_BASE               0x02FE0000
+#define DTCM_IRQ_SLOT_LOW       0x3FC0
+#define DTCM_IRQ_SLOT_HIGH      0x3C
+#define MAIN_EXCP_VECTOR        0x02FFFD9C
+#define BIOS_EXCP_AREA          0x02FFFD80
+#define BOOT_REGS_AREA          0x02FFFF80
+#define SYS_HALF_FF98           0x02FFFF98
+#define SYS_AREA_FF9C           0x02FFFF9C
+#define SYNC_COUNT_THIS         0x02FFFC24
+#define SYNC_COUNT_OTHER        0x02FFFC26
+#define SYNC_STEP               0x02FFFC28
+#define ROM_OFFSET_WORD         0x02FFFC2C
+#define ROM_HEADER_COPY         0x02FFFE00
+#define TWL_ROM_HEADER_COPY     0x02FFE000
 
-#define REG_IME_OFFSET               0x208
+/* Data cache clean loop: 32-byte lines, 0x400 bytes of index per way, way field in bits 30-31. */
+#define DCACHE_LINE             32
+#define DCACHE_INDEX_END        0x400
+#define DCACHE_WAY_STEP         0x40000000
 
-#define OSi_HW_DTCM                  0x02FE0000
-
-#define HW_DTCM_SYSRV_OFS_INTR_VECTOR 0x3c
-
-
-#define HW_EXCP_VECTOR_MAIN           0x02FFFD9C
-
-#define HW_BIOS_EXCP_STACK_MAIN       0x02FFFD80
-
-#define HW_PXI_SIGNAL_PARAM_ARM9      0x02FFFF80
-
-#define HW_WM_RSSI_POOL               0x02FFFF98
-
-#define HW_COMPONENT_PARAM            0x02FFFF9C
-
-#define HW_ROM_HEADER_BUF             0x02FFFE00
-
-#define TRUE 1
-
-#define FALSE 0
-
-#define HW_BOOT_SYNC_PHASE        0x02FFFC28
-
-#define HW_BOOT_SHAKEHAND_9       0x02FFFC24
-
-#define HW_BOOT_SHAKEHAND_7       0x02FFFC26
-
-#define HW_ROM_BASE_OFFSET_BUF    0x02FFFC2C
-
-#define HW_TWL_ROM_HEADER_BUF     0x02FFE000
-
-#define HW_CACHE_LINE_SIZE        32
-
-#define HW_DCACHE_SIZE            0x1000
-
-#define HW_C7_CACHE_SET_NO_SHIFT  30
-
-/* hand-written in the original: boot jump with mcr p15 and no stack, one SDK line-table row per instruction */
+/*
+ * OSi_DoBoot turns interrupts off, clears the DTCM interrupt handler slot,
+ * waits for the other processor's sync value 1 on REG_SUBPINTF, answers it,
+ * clears the shared boot areas (keeping the main exception vector word), waits
+ * for the sync value to leave 1, then loads r0-r10 from the boot register area
+ * and jumps to the entry address in the ROM header copy (+0x24) with lr set
+ * to the same address.
+ */
+/* hand-written in the original: boot jump that runs with no stack and calls its fill helper by bl */
 asm void OSi_DoBoot(void)
 {
-    mov     r12, #HW_REG_BASE
-    str     r12, [r12, #REG_IME_OFFSET]
-
-    ldr     r1, =OSi_HW_DTCM
-    add     r1, r1, #0x3fc0
-    add     r1, r1, #HW_DTCM_SYSRV_OFS_INTR_VECTOR
+    mov     r12, #IO_BASE
+    str     r12, [r12, #IME_OFFSET]
+    ldr     r1, =DTCM_BASE
+    add     r1, r1, #DTCM_IRQ_SLOT_LOW
+    add     r1, r1, #DTCM_IRQ_SLOT_HIGH
     mov     r0, #0
     str     r0, [r1]
-
     ldr     r1, =REG_SUBPINTF_ADDR
-@1:
+@wait_other_ready:
     ldrh    r0, [r1]
-    and     r0, r0, #0x000f
-    cmp     r0, #0x0001
-    bne     @1
-    mov     r0, #0x0100
+    and     r0, r0, #0xF
+    cmp     r0, #1
+    bne     @wait_other_ready
+    mov     r0, #0x100
     strh    r0, [r1]
-
     mov     r0, #0
-    ldr     r3, =HW_EXCP_VECTOR_MAIN
+    ldr     r3, =MAIN_EXCP_VECTOR
     ldr     r4, [r3]
-
-    ldr     r1, =HW_BIOS_EXCP_STACK_MAIN
+    ldr     r1, =BIOS_EXCP_AREA
     mov     r2, #0x80
     bl      OSi_CpuClear32
-
     str     r4, [r3]
-
-    ldr     r1, =HW_PXI_SIGNAL_PARAM_ARM9
+    ldr     r1, =BOOT_REGS_AREA
     mov     r2, #0x18
     bl      OSi_CpuClear32
-
-    ldr     r1, =HW_WM_RSSI_POOL
+    ldr     r1, =SYS_HALF_FF98
     strh    r0, [r1]
-
-    ldr     r1, =HW_COMPONENT_PARAM
+    ldr     r1, =SYS_AREA_FF9C
     mov     r2, #0x64
     bl      OSi_CpuClear32
-
     ldr     r1, =REG_SUBPINTF_ADDR
-@2:
+@wait_other_done:
     ldrh    r0, [r1]
-    and     r0, r0, #0x000f
-    cmp     r0, #0x0001
-    beq     @2
+    and     r0, r0, #0xF
+    cmp     r0, #1
+    beq     @wait_other_done
     mov     r0, #0
     strh    r0, [r1]
-
-    ldr     r3, =HW_ROM_HEADER_BUF
+    ldr     r3, =ROM_HEADER_COPY
     ldr     r12, [r3, #0x24]
     mov     lr, r12
-
-    ldr     r11, =HW_PXI_SIGNAL_PARAM_ARM9
+    ldr     r11, =BOOT_REGS_AREA
     ldmia   r11, {r0-r10}
     mov     r11, #0
-
     bx      r12
 }
 
-/* hand-written in the original: SDK inline-asm stm fill loop (os_reset.o) */
+/* Stores the word data at destp, size bytes, one word per pass. */
+/* hand-written in the original: a conditional stmltia fill loop that keeps r0 and r3 for its caller */
 asm void OSi_CpuClear32(u32 data, void *destp, u32 size)
 {
-    add ip, r1, r2
-_loop:
-    cmp r1, ip
+    add     ip, r1, r2
+@fill:
+    cmp     r1, ip
     stmltia r1!, {r0}
-    blt _loop
-    bx lr
+    blt     @fill
+    bx      lr
 }
 
 /*
- * sdk:      OSi_ReloadRomData, sdk/TwlSDK/lib/ARM9-TS/Rom/libos.TWL.HYB.a
- *           member os_reset.o (448 bytes, .itcm), declared
- *           `static asm void OSi_ReloadRomData(BOOL ontwl)` at
- *           sdk/TwlSDK/build/libraries/os/common/src/os_reset.c:678 -- the
- *           original is inline assembly, so this is too.  DWARF agrees: no
- *           locals at all, the sole formal `ontwl` is BOOL=int at fbreg+8,
- *           and the 106 decoded line rows cover exactly the 106 code words
- *           0x00..0x1A4 of os_reset.c:680..824, none of the six literal
- *           words.  The .o matches the game in 443 of 448 bytes; the five
- *           differences are the low byte of the five `bl` PC24 fields.
- * hand-written in the original: ldm/stm and mcr p15 sequence, one SDK line-table row per instruction
+ * sdk:      OSi_ReloadRomData
+ *
+ * Reads the static code back from the card before a reset boot. With ontwl
+ * set it first runs a sync step with the other processor (step value 1, then
+ * bump this side's counter until the other side's counter moves). It reads
+ * the ROM header again when the ROM offset is at least 0x8000 (offset 0 when
+ * ontwl is set), then the two static segments from the header copy
+ * (ROM offset +0x20/+0x30, load address +0x28/+0x38, size +0x2C/+0x3C). The
+ * first segment is clipped so it starts no lower than ROM offset 0x8000. With
+ * ontwl set it also reads the two extended static segments of the TWL header
+ * copy (+0x1C0 and +0x1D0), skipping their first 0x4000 bytes, with the same
+ * clip. It then cleans the whole data cache by index, invalidates both caches,
+ * drains the write buffer and, with ontwl set, runs a second sync step (step
+ * value 2).
+ *
+ * The library's debug info gives one parameter, ontwl (int), and no locals.
+ * The body is an asm function taken from the ROM listing: it is cache
+ * maintenance through mcr p15 and keeps the ROM offset on the stack between
+ * conditional bl calls, which C does not give.
+ * hand-written in the original: cache maintenance through mcr p15 with conditional bl reads
  */
 asm void OSi_ReloadRomData(BOOL ontwl)
 {
     stmfd   sp!, {r4, lr}
     mov     r4, r0
-
-@shakeHand01:
     cmp     r4, #0
-    beq     @shakeHand01_end
-    ldr     r0, =HW_BOOT_SYNC_PHASE
+    beq     @sync1_done
+    ldr     r0, =SYNC_STEP
     mov     r1, #1
     strh    r1, [r0]
-    ldr     r0, =HW_BOOT_SHAKEHAND_9
-    ldr     r1, =HW_BOOT_SHAKEHAND_7
+    ldr     r0, =SYNC_COUNT_THIS
+    ldr     r1, =SYNC_COUNT_OTHER
     ldrh    r2, [r1]
     ldrh    r3, [r0]
-@shakeHand01_loop:
+@sync1_wait:
     add     r3, r3, #1
     strh    r3, [r0]
     ldrh    r12, [r1]
     cmp     r2, r12
-    beq     @shakeHand01_loop
+    beq     @sync1_wait
     add     r3, r3, #1
     strh    r3, [r0]
-@shakeHand01_end:
-
+@sync1_done:
     cmp     r4, #0
     movne   r0, #0
-    ldreq   r0, =HW_ROM_BASE_OFFSET_BUF
+    ldreq   r0, =ROM_OFFSET_WORD
     ldreq   r0, [r0]
     stmfd   sp!, {r0}
     cmp     r0, #0x8000
-    ldrcs   r1, =HW_ROM_HEADER_BUF
+    ldrcs   r1, =ROM_HEADER_COPY
     movcs   r2, #0x160
     blcs    OSi_ReadCardRom32
-
-@loadStatic:
-    ldr     r12, =HW_ROM_HEADER_BUF
+    ldr     r12, =ROM_HEADER_COPY
     ldr     r0, [r12, #0x20]
     ldr     r1, [r12, #0x28]
     ldr     r2, [r12, #0x2c]
@@ -381,8 +360,7 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     addlt   r2, r2, r3
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
-
-    ldr     r12, =HW_ROM_HEADER_BUF
+    ldr     r12, =ROM_HEADER_COPY
     ldr     r0, [r12, #0x30]
     ldr     r1, [r12, #0x38]
     ldr     r2, [r12, #0x3c]
@@ -391,11 +369,9 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
     ldmfd   sp!, {r0}
-
-@loadLtdStatic:
     cmp     r4, #0
-    beq     @loadLtdStatic_end
-    ldr     r12, =HW_TWL_ROM_HEADER_BUF
+    beq     @ext_done
+    ldr     r12, =TWL_ROM_HEADER_COPY
     ldr     r0, [r12, #0x1c0]
     ldr     r1, [r12, #0x1c8]
     ldr     r2, [r12, #0x1cc]
@@ -408,8 +384,7 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     addlt   r2, r2, r3
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
-
-    ldr     r12, =HW_TWL_ROM_HEADER_BUF
+    ldr     r12, =TWL_ROM_HEADER_COPY
     ldr     r0, [r12, #0x1d0]
     ldr     r1, [r12, #0x1d8]
     ldr     r2, [r12, #0x1dc]
@@ -422,47 +397,68 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     addlt   r2, r2, r3
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
-@loadLtdStatic_end:
-
-@arrangeCache:
+@ext_done:
     mov     r1, #0
-@arrangeCache_loop01:
+@clean_way:
     mov     r0, #0
-@arrangeCache_loop02:
+@clean_line:
     orr     r2, r1, r0
     mcr     p15, 0, r2, c7, c10, 2
-    add     r0, r0, #HW_CACHE_LINE_SIZE
-    cmp     r0, #(HW_DCACHE_SIZE / 4)
-    blt     @arrangeCache_loop02
-    adds    r1, r1, #(1 << HW_C7_CACHE_SET_NO_SHIFT)
-    bne     @arrangeCache_loop01
-
+    add     r0, r0, #DCACHE_LINE
+    cmp     r0, #DCACHE_INDEX_END
+    blt     @clean_line
+    adds    r1, r1, #DCACHE_WAY_STEP
+    bne     @clean_way
     mov     r0, #0
     mcr     p15, 0, r0, c7, c6, 0
     mcr     p15, 0, r0, c7, c5, 0
     mcr     p15, 0, r0, c7, c10, 4
-
     cmp     r4, #0
-    beq     @shakeHand02_end
+    beq     @sync2_done
     mov     r3, #2
-    ldr     r0, =HW_BOOT_SYNC_PHASE
+    ldr     r0, =SYNC_STEP
     strh    r3, [r0]
-    ldr     r0, =HW_BOOT_SHAKEHAND_9
-    ldr     r1, =HW_BOOT_SHAKEHAND_7
+    ldr     r0, =SYNC_COUNT_THIS
+    ldr     r1, =SYNC_COUNT_OTHER
     ldrh    r2, [r1]
     ldrh    r3, [r0]
-@shakeHand02_loop:
+@sync2_wait:
     add     r3, r3, #1
     strh    r3, [r0]
     ldrh    r12, [r1]
     cmp     r2, r12
-    beq     @shakeHand02_loop
+    beq     @sync2_wait
     add     r3, r3, #1
     strh    r3, [r0]
-@shakeHand02_end:
-
+@sync2_done:
     ldmfd   sp!, {r4, pc}
 }
+
+/*
+ * sdk:      OSi_ReadCardRom32
+ *
+ * Reads card ROM into dst with the CPU, one 32-bit word at a time. It starts
+ * at the 512-byte page that holds src, so the first words land at negative
+ * offsets from dst; only words whose offset is inside [0, len) are stored.
+ * The command control word is the ROM header copy's normal-command word
+ * (+0x60) with bits 24-26 cleared and 0xA1000000 set. Per page it sends
+ * command 0xB7 with the page address big-endian, starts the transfer and
+ * takes a word from the data port each time the data-ready bit is set, until
+ * the busy bit clears.
+ *
+ * Written from the ROM listing. The library's debug info names the locals
+ * ctrl_start, pos, ctrl and data. The compiler bases every command byte store
+ * on 0x040001A1, the byte it writes 0x80 to, which is why the stores show odd
+ * offsets.
+ */
+/* card data word read port */
+#define OS_CARD_DATA_PORT       0x04100010
+/* normal-command card control word in the ROM header copy (+0x60) */
+#define OS_HEADER_CARD_CTRL     0x02FFFE60
+
+#define OS_CARD_PAGE_SIZE       0x200
+#define OS_CARD_CNT1_BUSY       0x80000000
+#define OS_CARD_CNT1_DATA_READY 0x00800000
 
 void OSi_ReadCardRom32(u32 src, void *dst, int len)
 {

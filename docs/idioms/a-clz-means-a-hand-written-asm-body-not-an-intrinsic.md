@@ -29,11 +29,10 @@ their own literal loop: no clz, sometimes not even a `bics`.
 So do not spend the budget on intrinsic spellings. Two things decide it
 instead:
 
-- The SDK writes `asm` functions when it wants an instruction, and
-  `sdk/TwlSDK/build/libraries/os/common/src/os_spinLock.c:833` is
-  `asm s32 OS_GetLockID(void)` with a literal `clz r2, r1` in the body (with an
-  `#else` ARM7 shift loop beside it). Two `clz` sites in one library file is a
-  hand-asm habit, not an optimizer.
+- The SDK writes `asm` functions when it wants an instruction: the image's
+  OS_GetLockID (0x02084EB8) has a literal `clz r2, r1` at +0x08 and the
+  spin-lock code has a second one at 0x02084ED8. Two `clz` sites in one
+  library is a hand-asm habit, not an optimizer.
 - Metrowerks tracks inline-asm lines exactly. In `os_context.c` the
   `--dwarf=decodedline` entries for `asm BOOL OS_LoadContext` land on
   164, 165, 169, 173, 174, 175, 181, 187, 191, 193, 194, 195, 199, 206, which

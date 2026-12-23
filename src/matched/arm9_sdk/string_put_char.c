@@ -8,6 +8,12 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
+ *
+ * Writes one character at the cursor while there is room left, and
+ * always moves the cursor by one so the full length is still counted.
+ *
+ * Written from the ROM listing. Field and local names come from the debug
+ * info of the library object.
  */
 
 struct dst_string_tag {

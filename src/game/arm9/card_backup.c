@@ -51,29 +51,8 @@
 #define CARD_REQUEST_MODE_SEND          1
 #define CARD_REQUEST_MODE_SEND_VERIFY   2
 #define CARD_REQUEST_MODE_SPECIAL       3
-#define CARD_STAT_CANCEL                0x40
+#define CARD_FLAG_CANCEL_ASKED          0x40
 #define CARD_RESULT_CANCELED            7
-#define CARD_BACKUP_TYPE_DEVICE_SHIFT  0
-#define CARD_BACKUP_TYPE_DEVICE_MASK   0xFF
-#define CARD_BACKUP_TYPE_DEVICE_EEPROM 1
-#define CARD_BACKUP_TYPE_DEVICE_FLASH  2
-#define CARD_BACKUP_TYPE_DEVICE_FRAM   3
-#define CARD_BACKUP_TYPE_SIZEBIT_SHIFT 8
-#define CARD_BACKUP_TYPE_SIZEBIT_MASK  0xFF
-#define CARD_BACKUP_TYPE_VENDER_SHIFT  16
-#define CARD_BACKUP_TYPE_VENDER_MASK   0xFF
-#define CARD_BACKUP_CAPS_AVAILABLE       0x003F
-#define CARD_BACKUP_CAPS_READ            0x0040
-#define CARD_BACKUP_CAPS_WRITE           0x0080
-#define CARD_BACKUP_CAPS_PROGRAM         0x0100
-#define CARD_BACKUP_CAPS_VERIFY          0x0200
-#define CARD_BACKUP_CAPS_ERASE_PAGE      0x0400
-#define CARD_BACKUP_CAPS_ERASE_SECTOR    0x0800
-#define CARD_BACKUP_CAPS_ERASE_CHIP      0x1000
-#define CARD_BACKUP_CAPS_READ_STATUS     0x2000
-#define CARD_BACKUP_CAPS_WRITE_STATUS    0x4000
-#define CARD_BACKUP_CAPS_ERASE_SUBSECTOR 0x8000
-#define CARD_RESULT_UNSUPPORTED 3
 #include "../types.h"
 
 #include "../sdk_os.h"
@@ -174,10 +153,17 @@ BOOL CARDi_Request(CARDiCommon *p, int req_type, int retry_count)
 extern u8 CARDi_backup_cache_page_buf[256] __attribute__((aligned(32)));
 
 /*
- * notes:    CARDi_backup_cache_page_buf is a 256-byte static in card_backup.o .bss with
- *            sh_addralign 32; declaring that alignment settles the r4-r7 colouring.
+ * Splits a backup stream request into chunks and runs one card request per
+ * chunk: 256 bytes (the page buffer) by default, the sector size for a sector
+ * erase, the subsector size for a subsector erase. Reads land in the page
+ * buffer and are copied out; writes are copied in and flushed first; a verify
+ * write sends a second verify request. A cancel flag ends the loop early.
  *
- * sdk:      CARDi_RequestStreamCommandCore (libcard.TWL.HYB.a card_backup.o, static)
+ * Matched from the ROM listing. The page buffer is declared 32-byte aligned,
+ * which settles the r4-r7 colouring; both failed requests leave the loop with
+ * break, which gives the popeq then branch shape after the verify request.
+ *
+ * sdk:      CARDi_RequestStreamCommandCore
  */
 void CARDi_RequestStreamCommandCore(CARDiCommon *p)
 {
@@ -256,6 +242,55 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *p)
     } while (p->len != 0);
 }
 
+/* Fields of a backup type word: device in bits 0-7, log2 of the size in
+ * bits 8-15, chip maker in bits 16-23. */
+#define BKTYPE_DEVICE(t)  ((t) & 0xFF)
+#define BKTYPE_SIZELOG(t) (((t) >> 8) & 0xFF)
+#define BKTYPE_MAKER(t)   (((t) >> 16) & 0xFF)
+
+#define BKDEV_EEPROM 1
+#define BKDEV_FLASH  2
+#define BKDEV_FRAM   3
+
+/* Bits of spec.caps.  BKCAP_ALWAYS is what every type starts with. */
+#define BKCAP_ALWAYS        0x203F
+#define BKCAP_READ          0x0040
+#define BKCAP_WRITE         0x0080
+#define BKCAP_PROGRAM       0x0100
+#define BKCAP_VERIFY        0x0200
+#define BKCAP_ERASE_PAGE    0x0400
+#define BKCAP_ERASE_SECTOR  0x0800
+#define BKCAP_ERASE_CHIP    0x1000
+#define BKCAP_WRITE_STATUS  0x4000
+#define BKCAP_ERASE_SUBSECT 0x8000
+
+/* Result code for a type the library cannot drive. */
+#define BKRESULT_UNSUPPORTED 3
+
+/*
+ * CARDi_IdentifyBackupCore2 (static)
+ *
+ * Fills the command block's backup spec from a backup type word: total,
+ * sector, subsector and page sizes, address width, program, write and erase
+ * timings, the initial status byte and the capability bits.  EEPROM, flash
+ * and FRAM sizes it knows get their values; any other type clears the type
+ * and total size and sets the result to unsupported.  Type 0 (no backup)
+ * only clears the spec.
+ *
+ * Written from the ROM listing.  Notes from matching:
+ *  - the capability ORs are two statements where the image has two orr
+ *    instructions (0x140 then 0x4200, 0x480 then 0x5000); one folded
+ *    constant is split by the encoder into 0x340/0x4000 and 0x1480/0x4000.
+ *  - the work sits inside if (type != CARD_BACKUP_TYPE_NOT_USE) and the
+ *    unsupported path ends in its own return, so the type 0 path is the
+ *    function's exit block.  When the unsupported path is the exit block
+ *    (no return, or an early return guard for type 0) the post-colouring
+ *    scheduler skips it and the pool load of cardi_common lands one slot
+ *    early.
+ *  - local names and types (int vender, int device, unsigned long size)
+ *    follow the library object's debug info; the types do not change the
+ *    bytes.
+ */
 static void CARDi_IdentifyBackupCore2(CARDBackupType type)
 {
     CARDiCommandArg *cmd = cardi_common.cmd;

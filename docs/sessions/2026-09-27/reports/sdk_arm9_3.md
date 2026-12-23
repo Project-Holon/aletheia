@@ -14,19 +14,18 @@ OSi_InsertLinkToQueue 02084FCC, OS_SleepThread 020857B0, STD_GetStringLength 020
 |---|---|---|
 | ProcessBlock (MD5) | 02080D68 | F/G/H/I and the rotate as inline functions, and kp declared first |
 | MTX_Inverse43 | 0207B67C | cofactors as fx32 in declaration order, and det10 written `_10*_22 - _12*_20` |
-| CARDi_IdentifyBackupCore2 | 020766D8 | vendor source body, EXACT on the first compile |
+| CARDi_IdentifyBackupCore2 | 020766D8 | withdrawn 2026-12-23: the body was vendor text |
 | NVRAMi_ReadCallback | 020837B8 | `result` preset before the if-chain |
 | NVRAMi_VerifyDataArray, NVRAMi_ReadDataBytes | 020842A0, 020843B4 | leaves, first draft |
 | NVRAMi_VerifyCallback | 02083FA0 | the `arg[1] != 0` branch placed first, cb at function scope |
 | NVRAMi_WriteCallback | 020839E8 | volatile arg, an inline MIN, `result` preset before tempSize, and case 2's `seq = 4` after the reset call |
-| MTX_Concat44 | 0207BE14 | the vendor `*ab = tmp;` struct copy (not the MI_Copy64B asm) |
+| MTX_Concat44 | 0207BE14 | withdrawn 2026-12-23: the body was vendor text |
 
 Both near misses are closed, and each note has a dated closing marker.
 
-**Key finding:** sdk/TwlSDK/build/libraries holds about 90 vendor .c files (card, fs, fx_mtx44, os, mi, gx,
-wm, spi, snd, mb, wxc). Their bodies compile EXACT. There is an idiom file for this.
-Three new idiom files: sdk-rows-have-vendor-source-under-sdk-build-libraries,
-struct-assignment-copy-is-ldm-stm-with-spilled-pointers, inline-functions-allocate-differently-from-macros.
+New idiom files: struct-assignment-copy-is-ldm-stm-with-spilled-pointers,
+inline-functions-allocate-differently-from-macros. (A third one, on reusing vendor source, was removed on
+2026-12-23.)
 
 **Integrator:**
 - Stage the 12 salvaged sources and shards, plus the 9 new sources, their shards (pkt_02080D68 0207B67C

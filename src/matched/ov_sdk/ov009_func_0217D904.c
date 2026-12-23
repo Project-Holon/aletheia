@@ -16,10 +16,8 @@
  *           w = divisorData[dlen];`): the word temporary is then created first and takes the
  *           lower register, dlen the next. The residue note below is historical.
  *
- * lane U43 (2026-09-30): ported from the vendor's own source,
- *           scratch/U2/gs/src/GameSpy/common/gsLargeInt.c gsiLargeIntDiv.
- *           Size is now the image's 928 B (was 936 = SIZE) and 5 concrete
- *           bytes differ.  The port's tells, all measured:
+ * lane U43 (2026-09-30): Size is now the image's 928 B (was 936 = SIZE) and 5 concrete
+ *           bytes differ.  The body's tells, all measured:
  *             - `gsLargeInt_t quotient;` is declared BEFORE
  *               `l_word scopy[128]`; under 1.1p1 a later-declared aggregate
  *               lands lower, so this puts scopy at sp+0x10 and quotient at

@@ -198,7 +198,12 @@ OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue)
 }
 
 /*
- * sdk:      OSi_RemoveSpecifiedLinkFromQueue (os_thread.o)
+ * sdk:      OSi_RemoveSpecifiedLinkFromQueue
+ *
+ * Walks the queue from the head and unlinks the given thread wherever it
+ * sits, fixing the head or tail when it was at an end. Returns the thread,
+ * or 0 when it was not in the queue. Matched from the ROM listing. The
+ * local declaration order (t, next, head, prev) sets the register colours.
  */
 OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *queue, OSThread *thread)
 {

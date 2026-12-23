@@ -8,23 +8,18 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
- * sdk:      SCFGi_SwitchCpuSpeed, sdk/TwlSDK/lib/ARM9-TS/Rom/libscfg.TWL.HYB.a
- *           member scfg_proc.o (48 bytes, .itcm), declared
- *           `asm void SCFGi_SwitchCpuSpeed(SCFGCpuSpeed cpuSpeed)` at
- *           sdk/TwlSDK/build/libraries/scfg/ARM9.TWL/src/scfg_proc.c:74 -- the
- *           original is inline assembly, so this is too, and the constants
- *           below are the SDK's own (REG_CLK_ADDR and
- *           REG_SCFG_CLK_CPUSPD_MASK are 0x04004004 and 1, the pair crt0.FLX.c
- *           also drives with ldrh/strh).  DWARF agrees: no locals at all, the
- *           sole formal `cpuSpeed` is a 4-byte enum (SCFG_CPU_SPEED_1X=0,
- *           SCFG_CPU_SPEED_2X=1) at fbreg+0, and the four decoded line rows
- *           cover exactly the four code words 0x00..0x0C of scfg_proc.c:77..83,
- *           none of the literal word at 0x2C.  A C body cannot reach these
- *           bytes: mwccarm 1.1p1 -O4,p deletes an empty delay loop outright
- *           (measured: `u32 wait = (cpuSpeed ? 20 : 10); while (wait >= 4)
- *           wait -= 4;` compiles to 32 bytes with the loop gone, and -O2 keeps
- *           it but as `sub; cmp r0, #4; bcs`, three instructions where the
- *           image has the folded two).
+ * sdk:      SCFGi_SwitchCpuSpeed
+ *
+ * Sets the CPU speed bit (bit 0) of the SCFG clock register to cpuSpeed, then
+ * waits a short time in a count-down loop: 10 for 1x speed, 20 for 2x speed,
+ * four per pass. The library's debug info shows one 4-byte enum parameter,
+ * cpuSpeed, and no locals.
+ *
+ * The body is an asm function taken from the ROM listing. A C body cannot give
+ * these bytes: mwccarm 1.1p1 -O4,p removes an empty delay loop (measured:
+ * `u32 wait = (cpuSpeed ? 20 : 10); while (wait >= 4) wait -= 4;` gives 32
+ * bytes with no loop), and -O2 keeps the loop as `sub; cmp r0, #4; bcs`, three
+ * instructions where the image has two (`subs; bcs`).
  */
 
 typedef unsigned int u32;
@@ -35,28 +30,27 @@ typedef enum
     SCFG_CPU_SPEED_2X = 1
 } SCFGCpuSpeed;
 
-#define REG_CLK_ADDR                 0x04004004
-#define REG_SCFG_CLK_CPUSPD_MASK     1
+/* SCFG clock register; bit 0 selects the CPU speed. */
+#define SCFG_CLK_REG      0x04004004
+#define CPU_SPEED_BIT     1
 
-#define SCFGi_SWITCH_CPU_WAIT        10
-#define SCFGi_SWITCH_CPU_WAIT2       (SCFGi_SWITCH_CPU_WAIT * 2)
+/* Delay counts after the switch, for 1x and 2x speed. */
+#define SPEED_WAIT_1X     10
+#define SPEED_WAIT_2X     20
 
-/* hand-written in the original: SDK SCFGi_SwitchCpuSpeed is declared asm in scfg_proc.c; the empty delay loop is deleted by mwccarm */
+/* hand-written in the original: the delay loop is a two-instruction subs/bcs count-down that mwccarm drops from C */
 asm void SCFGi_SwitchCpuSpeed(SCFGCpuSpeed cpuSpeed)
 {
-    ldr     r2, =REG_CLK_ADDR
+    ldr     r2, =SCFG_CLK_REG
     ldrh    r1, [r2]
-
-    bic     r1, r1, #REG_SCFG_CLK_CPUSPD_MASK
+    bic     r1, r1, #CPU_SPEED_BIT
     orr     r1, r0, r1
     strh    r1, [r2]
-
     cmp     r0, #SCFG_CPU_SPEED_1X
-    moveq   r0, #SCFGi_SWITCH_CPU_WAIT
-    movne   r0, #SCFGi_SWITCH_CPU_WAIT2
-
-@switch_cpu_wait:
+    moveq   r0, #SPEED_WAIT_1X
+    movne   r0, #SPEED_WAIT_2X
+@delay:
     subs    r0, r0, #4
-    bcs     @switch_cpu_wait
+    bcs     @delay
     bx      lr
 }

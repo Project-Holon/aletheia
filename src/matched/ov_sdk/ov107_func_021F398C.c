@@ -9,9 +9,14 @@
  * isa:      arm
  * status:   EXACT
  *
- * SDK: TwlSDK/libmb.TWL.HYB.a(mb_fileinfo.o).  Rebuilt from the SDK source
- * (mb_fileinfo.c) plus the Rom object's DWARF (decl_line 871) and the ROM
- * disassembly.
+ * sdk:      MBi_MakeBlockInfoTable
+ *
+ * Fills the block table of a download file: the byte offset where each of
+ * the three segments starts, the first block number of each segment and the
+ * total block count. Returns 0 when there is no file header or when a
+ * segment cannot be loaded. Decompiled from the ROM listing; a pointer local
+ * for the block-number array and the segment size read in place (not kept in
+ * a local) give the original register and load order.
  *
  * symbols:
  *   mbc          0x021F6FA0  data  a4

@@ -8,6 +8,12 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
+ *
+ * Copies n characters of s to the cursor, as many as fit in the room
+ * left, and moves the cursor by n. Does nothing when n is 0 or less.
+ *
+ * Written from the ROM listing. Field and local names come from the debug
+ * info of the library object.
  */
 
 struct dst_string_tag {

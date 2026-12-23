@@ -10,12 +10,20 @@
  * isa:      arm
  * status:   EXACT
  *
- * TwlSDK libfx fx_mtx44.o (.comment stamp 4.0.0.1024, dsi/1.1p1).  Body as
- * in the vendor source (sdk/TwlSDK/build/libraries/fx).  The copy-back of the
- * temporary is a plain struct assignment `*ab = tmp`: the compiler's own
- * 64-byte block copy (four ldm!/stm! pairs with both pointers spilled), and
- * the extra register pressure it brings is what spills the b elements early
- * in the rows.
+ * ab = a * b for 4x4 matrices in 20.12 fixed point.  When ab is the same
+ * matrix as b, the product is built in a stack temporary and copied to ab at
+ * the end (`*ab = tmp`, four ldm!/stm! pairs with both pointers spilled).
+ *
+ * Matched from the ROM listing.  The image computes the sixteen elements in a
+ * snake order, (0,0) (0,1) (0,3) (0,2), then (1,2) (1,1) (1,3) (1,0), and so
+ * on, and keeps the b column it just used when the row changes: column 2
+ * between rows 0 and 1 and between rows 2 and 3, column 0 between rows 1
+ * and 2.  So the source holds a row of a in four locals, and b values in
+ * locals only for those three shared columns; every other b element is read
+ * in its expression.  With b locals for every column the reused locals tie
+ * the scheduler and the function comes out 88 bytes short; with every
+ * element written out in full the shared loads are not reused and it comes
+ * out 56 bytes long.
  */
 
 typedef long s32;

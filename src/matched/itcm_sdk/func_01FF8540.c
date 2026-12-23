@@ -8,16 +8,25 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
- * sdk:      OSi_ReloadRomData, sdk/TwlSDK/lib/ARM9-TS/Rom/libos.TWL.HYB.a
- *           member os_reset.o (448 bytes, .itcm), declared
- *           `static asm void OSi_ReloadRomData(BOOL ontwl)` at
- *           sdk/TwlSDK/build/libraries/os/common/src/os_reset.c:678 -- the
- *           original is inline assembly, so this is too.  DWARF agrees: no
- *           locals at all, the sole formal `ontwl` is BOOL=int at fbreg+8,
- *           and the 106 decoded line rows cover exactly the 106 code words
- *           0x00..0x1A4 of os_reset.c:680..824, none of the six literal
- *           words.  The .o matches the game in 443 of 448 bytes; the five
- *           differences are the low byte of the five `bl` PC24 fields.
+ * sdk:      OSi_ReloadRomData
+ *
+ * Reads the static code back from the card before a reset boot. With ontwl
+ * set it first runs a sync step with the other processor (step value 1, then
+ * bump this side's counter until the other side's counter moves). It reads
+ * the ROM header again when the ROM offset is at least 0x8000 (offset 0 when
+ * ontwl is set), then the two static segments from the header copy
+ * (ROM offset +0x20/+0x30, load address +0x28/+0x38, size +0x2C/+0x3C). The
+ * first segment is clipped so it starts no lower than ROM offset 0x8000. With
+ * ontwl set it also reads the two extended static segments of the TWL header
+ * copy (+0x1C0 and +0x1D0), skipping their first 0x4000 bytes, with the same
+ * clip. It then cleans the whole data cache by index, invalidates both caches,
+ * drains the write buffer and, with ontwl set, runs a second sync step (step
+ * value 2).
+ *
+ * The library's debug info gives one parameter, ontwl (int), and no locals.
+ * The body is an asm function taken from the ROM listing: it is cache
+ * maintenance through mcr p15 and keeps the ROM offset on the stack between
+ * conditional bl calls, which C does not give.
  * symbols:
  *   OSi_ReadCardRom32    0x01FF8700  arm
  */
@@ -27,19 +36,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int BOOL;
 
-#define TRUE 1
-#define FALSE 0
+/* Addresses the reload code uses, named here from what the code does with them. */
+#define SYNC_COUNT_THIS         0x02FFFC24
+#define SYNC_COUNT_OTHER        0x02FFFC26
+#define SYNC_STEP               0x02FFFC28
+#define ROM_OFFSET_WORD         0x02FFFC2C
+#define ROM_HEADER_COPY         0x02FFFE00
+#define TWL_ROM_HEADER_COPY     0x02FFE000
 
-#define HW_BOOT_SYNC_PHASE        0x02FFFC28
-#define HW_BOOT_SHAKEHAND_9       0x02FFFC24
-#define HW_BOOT_SHAKEHAND_7       0x02FFFC26
-#define HW_ROM_BASE_OFFSET_BUF    0x02FFFC2C
-#define HW_ROM_HEADER_BUF         0x02FFFE00
-#define HW_TWL_ROM_HEADER_BUF     0x02FFE000
-
-#define HW_CACHE_LINE_SIZE        32
-#define HW_DCACHE_SIZE            0x1000
-#define HW_C7_CACHE_SET_NO_SHIFT  30
+/* Data cache clean loop: 32-byte lines, 0x400 bytes of index per way, way field in bits 30-31. */
+#define DCACHE_LINE             32
+#define DCACHE_INDEX_END        0x400
+#define DCACHE_WAY_STEP         0x40000000
 
 extern void OSi_ReadCardRom32(u32 src, void *dst, int len);
 
@@ -47,39 +55,34 @@ asm void OSi_ReloadRomData(BOOL ontwl)
 {
     stmfd   sp!, {r4, lr}
     mov     r4, r0
-
-@shakeHand01:
     cmp     r4, #0
-    beq     @shakeHand01_end
-    ldr     r0, =HW_BOOT_SYNC_PHASE
+    beq     @sync1_done
+    ldr     r0, =SYNC_STEP
     mov     r1, #1
     strh    r1, [r0]
-    ldr     r0, =HW_BOOT_SHAKEHAND_9
-    ldr     r1, =HW_BOOT_SHAKEHAND_7
+    ldr     r0, =SYNC_COUNT_THIS
+    ldr     r1, =SYNC_COUNT_OTHER
     ldrh    r2, [r1]
     ldrh    r3, [r0]
-@shakeHand01_loop:
+@sync1_wait:
     add     r3, r3, #1
     strh    r3, [r0]
     ldrh    r12, [r1]
     cmp     r2, r12
-    beq     @shakeHand01_loop
+    beq     @sync1_wait
     add     r3, r3, #1
     strh    r3, [r0]
-@shakeHand01_end:
-
+@sync1_done:
     cmp     r4, #0
     movne   r0, #0
-    ldreq   r0, =HW_ROM_BASE_OFFSET_BUF
+    ldreq   r0, =ROM_OFFSET_WORD
     ldreq   r0, [r0]
     stmfd   sp!, {r0}
     cmp     r0, #0x8000
-    ldrcs   r1, =HW_ROM_HEADER_BUF
+    ldrcs   r1, =ROM_HEADER_COPY
     movcs   r2, #0x160
     blcs    OSi_ReadCardRom32
-
-@loadStatic:
-    ldr     r12, =HW_ROM_HEADER_BUF
+    ldr     r12, =ROM_HEADER_COPY
     ldr     r0, [r12, #0x20]
     ldr     r1, [r12, #0x28]
     ldr     r2, [r12, #0x2c]
@@ -91,8 +94,7 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     addlt   r2, r2, r3
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
-
-    ldr     r12, =HW_ROM_HEADER_BUF
+    ldr     r12, =ROM_HEADER_COPY
     ldr     r0, [r12, #0x30]
     ldr     r1, [r12, #0x38]
     ldr     r2, [r12, #0x3c]
@@ -101,11 +103,9 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
     ldmfd   sp!, {r0}
-
-@loadLtdStatic:
     cmp     r4, #0
-    beq     @loadLtdStatic_end
-    ldr     r12, =HW_TWL_ROM_HEADER_BUF
+    beq     @ext_done
+    ldr     r12, =TWL_ROM_HEADER_COPY
     ldr     r0, [r12, #0x1c0]
     ldr     r1, [r12, #0x1c8]
     ldr     r2, [r12, #0x1cc]
@@ -118,8 +118,7 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     addlt   r2, r2, r3
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
-
-    ldr     r12, =HW_TWL_ROM_HEADER_BUF
+    ldr     r12, =TWL_ROM_HEADER_COPY
     ldr     r0, [r12, #0x1d0]
     ldr     r1, [r12, #0x1d8]
     ldr     r2, [r12, #0x1dc]
@@ -132,44 +131,39 @@ asm void OSi_ReloadRomData(BOOL ontwl)
     addlt   r2, r2, r3
     cmp     r2, #0
     blgt    OSi_ReadCardRom32
-@loadLtdStatic_end:
-
-@arrangeCache:
+@ext_done:
     mov     r1, #0
-@arrangeCache_loop01:
+@clean_way:
     mov     r0, #0
-@arrangeCache_loop02:
+@clean_line:
     orr     r2, r1, r0
     mcr     p15, 0, r2, c7, c10, 2
-    add     r0, r0, #HW_CACHE_LINE_SIZE
-    cmp     r0, #(HW_DCACHE_SIZE / 4)
-    blt     @arrangeCache_loop02
-    adds    r1, r1, #(1 << HW_C7_CACHE_SET_NO_SHIFT)
-    bne     @arrangeCache_loop01
-
+    add     r0, r0, #DCACHE_LINE
+    cmp     r0, #DCACHE_INDEX_END
+    blt     @clean_line
+    adds    r1, r1, #DCACHE_WAY_STEP
+    bne     @clean_way
     mov     r0, #0
     mcr     p15, 0, r0, c7, c6, 0
     mcr     p15, 0, r0, c7, c5, 0
     mcr     p15, 0, r0, c7, c10, 4
-
     cmp     r4, #0
-    beq     @shakeHand02_end
+    beq     @sync2_done
     mov     r3, #2
-    ldr     r0, =HW_BOOT_SYNC_PHASE
+    ldr     r0, =SYNC_STEP
     strh    r3, [r0]
-    ldr     r0, =HW_BOOT_SHAKEHAND_9
-    ldr     r1, =HW_BOOT_SHAKEHAND_7
+    ldr     r0, =SYNC_COUNT_THIS
+    ldr     r1, =SYNC_COUNT_OTHER
     ldrh    r2, [r1]
     ldrh    r3, [r0]
-@shakeHand02_loop:
+@sync2_wait:
     add     r3, r3, #1
     strh    r3, [r0]
     ldrh    r12, [r1]
     cmp     r2, r12
-    beq     @shakeHand02_loop
+    beq     @sync2_wait
     add     r3, r3, #1
     strh    r3, [r0]
-@shakeHand02_end:
-
+@sync2_done:
     ldmfd   sp!, {r4, pc}
 }

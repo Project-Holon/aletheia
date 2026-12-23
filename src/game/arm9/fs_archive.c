@@ -572,6 +572,13 @@ static inline BOOL FS_IsBusy(volatile const FSFile *file)
     return (file->stat & FS_FILE_STATUS_BUSY) ? 1 : 0;
 }
 
+/*
+ * sdk:      FSi_SendCommand
+ * Queues a command on the file's archive and runs it now when blocking.
+ * Written from the ROM listing, matched as C. The interrupt state is
+ * declared with the other locals at the top, and the blocking bit is
+ * stored after the error and next fields.
+ */
 BOOL FSi_SendCommand(FSFile *file, u32 command, BOOL blocking)
 {
     FSArchive *arc = file->arc;
@@ -712,24 +719,36 @@ extern char current_dir_path[260];    /* current_dir_path */
 extern const char fsi_str_slash[]; /* "/" */
 
 
-static inline BOOL FSi_IsSlash(u32 c)
+/*
+ * sdk:      FS_NormalizePath
+ *
+ * Splits a path into its archive and a clean relative path. "name:" picks an
+ * archive by name, a leading slash means the root of the current archive and
+ * anything else starts from the current directory. "." parts are dropped,
+ * ".." removes the last name, and both slash kinds become "/". Matched from
+ * the ROM listing.
+ */
+/* A path separator: forward or back slash. */
+static inline BOOL fs_IsSeparator(u8 c)
 {
-    return (c == '/') || (c == '\\');
+    return c == '/' || c == '\\';
 }
 
-static inline BOOL STD_IsSjisLeadByte(u32 c)
+/* First byte of a two-byte Shift-JIS code: 0x81-0x9F or 0xE0-0xFC. */
+static inline BOOL fs_IsSjisFirst(u8 c)
 {
-    return ((c ^ 0x20) - 0xA1) < 0x3C;
+    return (u32)((c ^ 0x20) - 0xA1) < 0x3C;
 }
 
-static inline BOOL STD_IsSjisTrailByte(int c)
+/* Second byte of a two-byte Shift-JIS code: 0x40-0xFC except 0x7F. */
+static inline BOOL fs_IsSjisSecond(char c)
 {
-    return (c != 0x7F) && ((u8)(c - 0x40) <= 0xBC);
+    return c != 0x7F && (u8)(c - 0x40) <= 0xBC;
 }
 
-static inline BOOL STD_IsSjisCharacter(const char *s)
+static inline BOOL fs_IsSjisPair(const char *s)
 {
-    return STD_IsSjisLeadByte((u8)s[0]) && STD_IsSjisTrailByte(s[1]);
+    return fs_IsSjisFirst((u8)s[0]) && fs_IsSjisSecond(s[1]);
 }
 
 FSArchive *FS_NormalizePath(const char *path, u32 *baseid, char *relpath)

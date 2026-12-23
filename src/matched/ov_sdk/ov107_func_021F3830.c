@@ -9,14 +9,20 @@
  * isa:      arm
  * status:   EXACT
  *
- * sdk:      MBi_SetSegmentInfo (TwlSDK/libmb.TWL.HYB.a(mb_fileinfo.o)).
- *           Transcribed from the vendor source, which this tree ships:
- *           sdk/TwlSDK/build/libraries/mb/common/src/mb_fileinfo.c:725.
- *           The three locals of the ARM7STATIC arm are declared
- *           `int reload_flag; int error_flag; u32 load_last_addr;` and
- *           initialised by one chained statement `reload_flag = error_flag = 0;`
- *           -- separate initialisers (or the reverse declaration order) put the
- *           zero in r4/r2 the other way round and cost 3 bytes at +0x0080.
+ * sdk:      MBi_SetSegmentInfo
+ *
+ * Fills one segment record of the multiboot download info from the ROM
+ * header. The main segment must lie in main RAM below 0x022C0000. The sub
+ * segment may sit in main RAM below 0x023FE800 or in 0x03040000-0x03057000.
+ * When it cannot be received in place, it is received at the child buffer
+ * address and that address moves past it. A bad range calls OS_Terminate.
+ * The third segment is the fixed 0x160-byte header copy.
+ *
+ * Decompiled from the ROM listing. Every arm stores the size first, then
+ * the addresses. In the sub and third arms that order lets the load address
+ * and size go out as one stmib pair, as in the ROM. The sub arm computes the
+ * end address once, after both flags are cleared in one statement (the ROM
+ * sets one register to zero and copies it to the other).
  *
  * symbols:
  *   OS_Terminate  0x02088234  arm

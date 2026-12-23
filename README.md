@@ -124,6 +124,8 @@ Join the [Project Holon Discord](https://discord.gg/5s46T9XbZm) for reverse engi
 
 Development of this project is assisted by Anthropic's Claude (via Claude Code); tooling and documentation are produced with its help under human direction and review.
 
+The GameSpy network code in overlay 9 was checked against the open GameSpy SDK source published at [nitrocaster/GameSpy](https://github.com/nitrocaster/GameSpy).
+
 ## License and Legal
 
 Tooling, layout definitions, and documentation are licensed under the MIT License (`LICENSE`).
