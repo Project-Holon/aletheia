@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_CheckWifiListFlags
+ * function: SCRCMD_CheckDreamWorldAccount
  * address:  0x021D1670
  * packet:   pkt_ov021_021D1670
  * region:   ov021
@@ -38,7 +38,7 @@ struct Sub02009210Obj;
 extern u8 func_020092EC(const struct Sub02009210Obj *obj);
 extern u8 func_020092D8(const struct Sub02009210Obj *obj);
 
-int SCRCMD_CheckWifiListFlags(u32 a, u32 b)
+int SCRCMD_CheckDreamWorldAccount(u32 a, u32 b)
 {
     void *r7;
     u32 r6;

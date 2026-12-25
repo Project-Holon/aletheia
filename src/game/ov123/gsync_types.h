@@ -50,11 +50,11 @@ typedef struct GsyncStateWork {
     int entryId;                /* 0x07C, id of the current received-list entry */
     int errorCode;              /* 0x080, error code shown by GSYNC_STATE_StateErrorMessage */
     u8 pad_084[32];
-    u8 wantExtraSave;           /* 0x0A4, extra save block requested */
-    u8 wantMusicalSave;         /* 0x0A5, musical save requested */
-    u8 wantRecordSave;          /* 0x0A6, trainer record save requested */
-    u8 downloadKind;            /* 0x0A7, 0 extra save, 1 musical save, 2 record save */
-    u8 downloadFlags;           /* 0x0A8, bit0 musical, bit1 extra, bit2 record */
+    u8 wantMusical;             /* 0x0A4, a musical to fetch (MUSICAL_E, extra save 6) */
+    u8 wantCgearSkin;           /* 0x0A5, a C-Gear skin to fetch (CGEAR_E, extra save 4) */
+    u8 wantZukanSkin;           /* 0x0A6, a Pokedex skin to fetch (ZUKAN_E, extra save 7) */
+    u8 downloadKind;            /* 0x0A7, 0 C-Gear skin, 1 musical, 2 Pokedex skin */
+    u8 downloadFlags;           /* 0x0A8, bit0 C-Gear skin, bit1 musical, bit2 Pokedex skin */
     u8 hasListEntry;            /* 0x0A9, GSYNC_STATE_HasListEntry result */
     u8 monStored;               /* 0x0AA, set by GSYNC_STATE_StateStoreReceivedMon */
     u8 saveInProgress;          /* 0x0AB, set while a save is running */
@@ -122,9 +122,9 @@ typedef struct GsyncWireList {
     u8 pad_050[4];
     u16 listFlags;              /* 0x054, received-list header flags */
     u8 pad_056;
-    u8 wantExtraSave;           /* 0x057 */
-    u8 wantMusicalSave;         /* 0x058 */
-    u8 wantRecordSave;          /* 0x059 */
+    u8 wantMusical;             /* 0x057, number of the musical, 0 for none */
+    u8 wantCgearSkin;           /* 0x058, number of the C-Gear skin, 0 for none */
+    u8 wantZukanSkin;           /* 0x059, number of the Pokedex skin, 0 for none */
     u8 saveMode;                /* 0x05A */
     u8 skipUpdate;              /* 0x05B, nonzero: the list changes nothing */
     u16 iconSpecies[20];        /* 0x05C */

@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_SetWifiFriendNameWord
+ * function: SCRCMD_SetDreamWorldDecorNameWord
  * address:  0x021D179C
  * packet:   pkt_ov021_021D179C
  * region:   ov021
@@ -50,7 +50,7 @@ struct WordSet;
 extern void WORDSET_SetSlotTag(struct WordSet *p, u32 i, const void *src, u32 n, u32 f, u32 c);
 extern void STRBUF_Delete(struct U16Vec *vec);
 
-int SCRCMD_SetWifiFriendNameWord(u32 a, u32 b)
+int SCRCMD_SetDreamWorldDecorNameWord(u32 a, u32 b)
 {
     void *r6 = SCRCMD_WORK_GetScriptWork((void *)b);
     void *r7;

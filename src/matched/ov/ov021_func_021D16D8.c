@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_WifiListOperation
+ * function: SCRCMD_DreamWorldDecorOperation
  * address:  0x021D16D8
  * packet:   pkt_ov021_021D16D8
  * region:   ov021
@@ -45,7 +45,7 @@ extern u32 func_02009418(const struct Sub02009210Obj *obj);
 extern void func_02009428(struct Sub02009210Obj *obj, int value);
 extern void func_020093F0(struct Sub02009210Obj *obj, int value);
 
-int SCRCMD_WifiListOperation(u32 a, u32 b)
+int SCRCMD_DreamWorldDecorOperation(u32 a, u32 b)
 {
     void *r6;
     u32 r7;

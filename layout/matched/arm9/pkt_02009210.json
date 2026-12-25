@@ -117,8 +117,8 @@
    "status": "EXACT",
    "functions": [
     "GAME_SYNC_GetBlock",
-    "GAME_SYNC_GetBlockSize",
-    "GAME_SYNC_ClearBlock"
+    "WIFI_HISTORY_GetBlockSize",
+    "WIFI_HISTORY_ClearBlock"
    ],
    "addresses": [
     "0x02009448",

@@ -52,7 +52,7 @@
    "functions": [
     "MUSICAL_DIST_SAVE_GetPayload",
     "MUSICAL_DIST_SAVE_GetPayloadSize",
-    "MUSICAL_DIST_SAVE_GetBlockSize",
+    "CGEAR_SKIN_SAVE_GetSize",
     "MUSICAL_DIST_SAVE_NoOp",
     "MUSICAL_DIST_SAVE_IsFooterSet",
     "ZUKAN_SAVE_IsInvalidSpecies"

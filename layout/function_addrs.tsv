@@ -520,8 +520,8 @@ arm9	0x020093F0	BLOCK20_SAVEDATA_SetProgress	thumb	40	src/game/arm9/block20_save
 arm9	0x02009418	BLOCK20_SAVEDATA_GetFlag	thumb	16	src/game/arm9/block20_savedata.c	no
 arm9	0x02009428	BLOCK20_SAVEDATA_SetFlag	thumb	32	src/game/arm9/block20_savedata.c	no
 arm9	0x02009448	GAME_SYNC_GetBlock	thumb	12	src/game/arm9/game_sync.c	no
-arm9	0x02009454	GAME_SYNC_GetBlockSize	thumb	8	src/game/arm9/game_sync.c	no
-arm9	0x0200945C	GAME_SYNC_ClearBlock	thumb	20	src/game/arm9/game_sync.c	no
+arm9	0x02009454	WIFI_HISTORY_GetBlockSize	thumb	8	src/game/arm9/game_sync.c	no
+arm9	0x0200945C	WIFI_HISTORY_ClearBlock	thumb	20	src/game/arm9/game_sync.c	no
 arm9	0x02009470	WIFI_HISTORY_GetBlock	thumb	12	src/game/arm9/wifi_history.c	no
 arm9	0x0200947C	WIFI_HISTORY_InitLanguageRegion	thumb	32	src/game/arm9/wifi_history.c	no
 arm9	0x0200949C	WIFI_HISTORY_GetCountryRegionState	thumb	60	src/game/arm9/wifi_history.c	no
@@ -864,7 +864,7 @@ arm9	0x0200C5C8	MUSICAL_DIST_SAVE_CreateFromData	thumb	48	src/game/arm9/musical_
 arm9	0x0200C5F8	MUSICAL_DIST_SAVE_ProcessApply	thumb	224	src/game/arm9/musical_dist_save.c	no
 arm9	0x0200C6D8	MUSICAL_DIST_SAVE_GetPayload	thumb	4	src/game/arm9/musical_dist_save.c	no
 arm9	0x0200C6DC	MUSICAL_DIST_SAVE_GetPayloadSize	thumb	6	src/game/arm9/musical_dist_save.c	no
-arm9	0x0200C6E4	MUSICAL_DIST_SAVE_GetBlockSize	thumb	6	src/game/arm9/musical_dist_save.c	no
+arm9	0x0200C6E4	CGEAR_SKIN_SAVE_GetSize	thumb	6	src/game/arm9/musical_dist_save.c	no
 arm9	0x0200C6EC	MUSICAL_DIST_SAVE_NoOp	thumb	2	src/game/arm9/musical_dist_save.c	no
 arm9	0x0200C6F0	MUSICAL_DIST_SAVE_IsFooterSet	thumb	48	src/game/arm9/musical_dist_save.c	no
 arm9	0x0200C720	ZUKAN_SAVE_IsInvalidSpecies	thumb	24	src/game/arm9/zukan_save.c	no
@@ -17048,9 +17048,9 @@ ov021	0x021D1418	FIELD_SAVEANIME_HideWindow	thumb	24	src/game/ov021/field_savean
 ov021	0x021D1430	FIELD_SAVEANIME_DrawFrame	thumb	88	src/game/ov021/field_saveanime.c	no
 ov021	0x021D1488	FIELD_SAVEANIME_AnimTask	thumb	60	src/game/ov021/field_saveanime.c	no
 ov021	0x021D14C4	FIELD_G3D_MAPPER_GetTilePlane	thumb	428	src/game/ov021/field_g3d_tile_plane.c	no
-ov021	0x021D1670	SCRCMD_CheckWifiListFlags	thumb	104	src/game/ov021/scrcmd_misc.c	no
-ov021	0x021D16D8	SCRCMD_WifiListOperation	thumb	196	src/game/ov021/scrcmd_misc.c	no
-ov021	0x021D179C	SCRCMD_SetWifiFriendNameWord	thumb	142	src/game/ov021/scrcmd_misc.c	no
+ov021	0x021D1670	SCRCMD_CheckDreamWorldAccount	thumb	104	src/game/ov021/scrcmd_misc.c	no
+ov021	0x021D16D8	SCRCMD_DreamWorldDecorOperation	thumb	196	src/game/ov021/scrcmd_misc.c	no
+ov021	0x021D179C	SCRCMD_SetDreamWorldDecorNameWord	thumb	142	src/game/ov021/scrcmd_misc.c	no
 ov021	0x021D182C	SCRCMD_MMDL_ICA_CreateProc	thumb	88	src/game/ov021/scrcmd_misc.c	no
 ov021	0x021D1884	SCRCMD_MMDL_ICA_EndProc	thumb	16	src/game/ov021/scrcmd_misc.c	no
 ov021	0x021D1894	SCRCMD_MMDL_ICA_Start	thumb	76	src/game/ov021/scrcmd_misc.c	no

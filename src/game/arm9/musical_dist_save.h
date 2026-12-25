@@ -20,7 +20,7 @@ struct MusicalDist *MUSICAL_DIST_SAVE_CreateFromData(void *game_sys, const void 
 u32 MUSICAL_DIST_SAVE_ProcessApply(struct MusicalDist *dist);
 void *MUSICAL_DIST_SAVE_GetPayload(struct MusicalDist *dist);
 u32 MUSICAL_DIST_SAVE_GetPayloadSize(struct MusicalDist *dist);
-u32 MUSICAL_DIST_SAVE_GetBlockSize(void);
+u32 CGEAR_SKIN_SAVE_GetSize(void);
 void MUSICAL_DIST_SAVE_NoOp(void);
 u32 MUSICAL_DIST_SAVE_IsFooterSet(struct BlockImage *image);
 /* END mkheaders: generated region */

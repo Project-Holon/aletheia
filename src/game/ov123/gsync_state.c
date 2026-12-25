@@ -63,10 +63,10 @@
  *   SAVE_CONTROL_DeleteExtraSaveBuffered 0x0200734C thumb
  *   ZUKAN_SKIN_SAVE_SetValidFlag 0x0200E8E0 thumb
  *   MUSICAL_DIST_SAVE_ProcessApply 0x0200C5F8 thumb
- *   gGsyncExtraSaveName 0x021DAB88 data a1
+ *   gGsyncCgearSkinName 0x021DAB88 data a1
  *   gGsyncMusicalSaveName 0x021DAB90 data a1
- *   gGsyncRecordSaveName 0x021DAB9C data a1
- *   MUSICAL_DIST_SAVE_GetBlockSize 0x0200C6E4 thumb
+ *   gGsyncZukanSkinName 0x021DAB9C data a1
+ *   CGEAR_SKIN_SAVE_GetSize 0x0200C6E4 thumb
  *   BLOCK20_SAVEDATA_GetRecord 0x02009390 thumb
  *   BLOCK20_SAVEDATA_SetRecord 0x020093A8 thumb
  *   BLOCK20_SAVEDATA_SetProgress 0x020093F0 thumb
@@ -642,11 +642,11 @@ extern const GsyncMessageIdTable gGsyncMessageIds;
 
 extern const char gGsyncStateAllocSource[];
 
-extern const char gGsyncExtraSaveName[];
+extern const char gGsyncCgearSkinName[];
 
 extern const char gGsyncMusicalSaveName[];
 
-extern const char gGsyncRecordSaveName[];
+extern const char gGsyncZukanSkinName[];
 
 extern char ov114_id[];
 
@@ -953,7 +953,7 @@ void GSYNC_STATE_StateCleanupDownload(GsyncStateWork *state)
     GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateErrorMessage, PM_SRC_LINE(0x31d, 0x304));
 }
 
-void GSYNC_STATE_StateFreeReceivedMon(GsyncStateWork *state) { state->wantMusicalSave=0; GFL_HEAP_Free(state->iconBuffer); state->netDone=0; state->iconBuffer=0; GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateCleanupDownload,PM_SRC_LINE(0x328, 0x30f)); }
+void GSYNC_STATE_StateFreeReceivedMon(GsyncStateWork *state) { state->wantCgearSkin=0; GFL_HEAP_Free(state->iconBuffer); state->netDone=0; state->iconBuffer=0; GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateCleanupDownload,PM_SRC_LINE(0x328, 0x30f)); }
 
 void GSYNC_STATE_StateExtraSaveMain(GsyncStateWork *state)
 {
@@ -989,7 +989,7 @@ void GSYNC_STATE_StateExtraSaveLoadStart(GsyncStateWork *state)
     GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateExtraSaveMain,PM_SRC_LINE(0x355, 0x33c));
 }
 
-void GSYNC_STATE_StateFreeExtraSaveBuffer(GsyncStateWork *state) { state->wantRecordSave=0; GFL_HEAP_Free(state->extraSaveBuffer); state->netDone=0; state->extraSaveBuffer=0; GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateCleanupDownload,PM_SRC_LINE(0x360, 0x347)); }
+void GSYNC_STATE_StateFreeExtraSaveBuffer(GsyncStateWork *state) { state->wantZukanSkin=0; GFL_HEAP_Free(state->extraSaveBuffer); state->netDone=0; state->extraSaveBuffer=0; GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateCleanupDownload,PM_SRC_LINE(0x360, 0x347)); }
 
 void GSYNC_STATE_StateExtraSaveMainSecond(GsyncStateWork *state) { struct SaveControl *saveControl; saveControl=GAME_DATA_GetSaveControl((struct GameData *)(state->saveData)); if(GAME_DATA_PartSaveMain((struct GameData *)(state->saveData),7)==2) { SAVE_CONTROL_DeleteExtraSaveBuffered(saveControl,7); GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateFreeExtraSaveBuffer,PM_SRC_LINE(0x36a, 0x351)); } }
 
@@ -1024,7 +1024,7 @@ void GSYNC_STATE_StateMusicalSaveCreate(GsyncStateWork *state,int dataSize)
     u8 *downloadData;
     int wordCount;
     u16 checksum;
-    state->wantExtraSave=0;
+    state->wantMusical=0;
     downloadData=(u8 *)GSYNC_DOWNLOAD_GetFileBuffer((GsyncDownloadWork *)((char *)(state->downloadWork)));
     wordCount=dataSize/2;
     if(dataSize>0x1fc0e) {
@@ -1129,7 +1129,7 @@ void GSYNC_STATE_StateSetFileAttribute(GsyncStateWork *state)
         }
         switch (state->downloadKind) {
         case 0:
-            if (GSYNC_DOWNLOAD_SetAttr((GsyncDownloadWork *)((*(void * *)&state->downloadWork)), (void *)gGsyncExtraSaveName, state->wantMusicalSave)) {
+            if (GSYNC_DOWNLOAD_SetAttr((GsyncDownloadWork *)((*(void * *)&state->downloadWork)), (void *)gGsyncCgearSkinName, state->wantCgearSkin)) {
                 GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateRequestFileList, PM_SRC_LINE(0x42b, 0x412));
                 return;
             }
@@ -1137,7 +1137,7 @@ void GSYNC_STATE_StateSetFileAttribute(GsyncStateWork *state)
             GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateErrorMessage, PM_SRC_LINE(0x42f, 0x416));
             return;
         case 1:
-            if (GSYNC_DOWNLOAD_SetAttr((GsyncDownloadWork *)((*(void * *)&state->downloadWork)), (void *)gGsyncMusicalSaveName, state->wantExtraSave)) {
+            if (GSYNC_DOWNLOAD_SetAttr((GsyncDownloadWork *)((*(void * *)&state->downloadWork)), (void *)gGsyncMusicalSaveName, state->wantMusical)) {
                 GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateRequestFileList, PM_SRC_LINE(0x434, 0x41b));
                 return;
             }
@@ -1145,7 +1145,7 @@ void GSYNC_STATE_StateSetFileAttribute(GsyncStateWork *state)
             GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateErrorMessage, PM_SRC_LINE(0x438, 0x41f));
             return;
         case 2:
-            if (GSYNC_DOWNLOAD_SetAttr((GsyncDownloadWork *)((*(void * *)&state->downloadWork)), (void *)gGsyncRecordSaveName, state->wantRecordSave)) {
+            if (GSYNC_DOWNLOAD_SetAttr((GsyncDownloadWork *)((*(void * *)&state->downloadWork)), (void *)gGsyncZukanSkinName, state->wantZukanSkin)) {
                 GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateRequestFileList, PM_SRC_LINE(0x43d, 0x424));
                 return;
             }
@@ -1159,7 +1159,7 @@ void GSYNC_STATE_StateSetFileAttribute(GsyncStateWork *state)
 void GSYNC_STATE_StateInitDownload(GsyncStateWork *state)
 {
     switch (state->downloadKind) {
-    case 0: (*(void * *)&state->downloadWork) = GSYNC_DOWNLOAD_AllocWork(state->heapId, MUSICAL_DIST_SAVE_GetBlockSize() + 4); break;
+    case 0: (*(void * *)&state->downloadWork) = GSYNC_DOWNLOAD_AllocWork(state->heapId, CGEAR_SKIN_SAVE_GetSize() + 4); break;
     case 1: (*(void * *)&state->downloadWork) = GSYNC_DOWNLOAD_AllocWork(state->heapId, 0x20000); break;
     case 2: (*(void * *)&state->downloadWork) = GSYNC_DOWNLOAD_AllocWork(state->heapId, ZUKAN_SKIN_SAVE_GetSize() + 4); break;
     }
@@ -1173,17 +1173,17 @@ void GSYNC_STATE_StateInitDownload(GsyncStateWork *state)
 
 void GSYNC_STATE_StateSelectNextDownload(GsyncStateWork *state)
 {
-    if (state->wantMusicalSave) {
+    if (state->wantCgearSkin) {
         state->downloadKind = 0;
         GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateInitDownload, PM_SRC_LINE(0x465, 0x44c));
         return;
     }
-    if (state->wantExtraSave) {
+    if (state->wantMusical) {
         state->downloadKind = 1;
         GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateInitDownload, PM_SRC_LINE(0x46a, 0x451));
         return;
     }
-    if (state->wantRecordSave) {
+    if (state->wantZukanSkin) {
         state->downloadKind = 2;
         GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateInitDownload, PM_SRC_LINE(0x46f, 0x456));
         return;
@@ -1261,13 +1261,13 @@ void GSYNC_STATE_PrepareReceivedList(GsyncStateWork *state, void *saveSystem, Gs
     if (statusWord == BLOCK20_SAVEDATA_GetSavedValue(saveSystem)) goto unchanged;
     {
         state->entryId = statusWord;
-        state->wantExtraSave = list->wantExtraSave;
-        state->wantMusicalSave = list->wantMusicalSave;
-        state->wantRecordSave = list->wantRecordSave;
+        state->wantMusical = list->wantMusical;
+        state->wantCgearSkin = list->wantCgearSkin;
+        state->wantZukanSkin = list->wantZukanSkin;
         state->messageArg = list->listFlags;
-        if (state->wantMusicalSave) state->downloadFlags |= 1;
-        if (state->wantExtraSave) state->downloadFlags |= 2;
-        if (state->wantRecordSave) state->downloadFlags |= 4;
+        if (state->wantCgearSkin) state->downloadFlags |= 1;
+        if (state->wantMusical) state->downloadFlags |= 2;
+        if (state->wantZukanSkin) state->downloadFlags |= 4;
         for (slotIndex = 0; slotIndex < 10; slotIndex++) {
             if (*(u16 *)((u8 *)list+slotIndex*8+4) == 0) break;
             GSYNC_DISP_SetIconRecord(state->displayWork, slotIndex+20, *(u16 *)((u8 *)list+slotIndex*8+4), ((u8 *)list)[slotIndex*8+8], ((u8 *)list)[slotIndex*8+9]);

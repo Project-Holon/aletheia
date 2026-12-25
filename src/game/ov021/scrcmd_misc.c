@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_misc.c
  * unit:     yes
- * function: SCRCMD_CheckWifiListFlags, SCRCMD_WifiListOperation, SCRCMD_SetWifiFriendNameWord, SCRCMD_MMDL_ICA_CreateProc, SCRCMD_MMDL_ICA_EndProc, SCRCMD_MMDL_ICA_Start, SCRCMD_MMDL_ICA_IsDone, SCRCMD_MMDL_ICA_Update, SCRCMD_MMDL_ICA_Nop, SCRCMD_MMDL_ICA_ApplyFrame, SCRCMD_CreateMmdlIcaProc, SCRCMD_EndMmdlIcaProc, SCRCMD_StartMmdlIcaAnime, SCRCMD_MMDL_ICA_WaitTask, SCRCMD_WaitMmdlIcaAnime, SCRCMD_SUBSCREEN_ChangeModeTask, SCRCMD_ChangeSubscreenMode, SCRCMD_ResetSubscreenMode, SCRCMD_SUBSCREEN_ResetModeTask, EVENT_PERAP_RECORD_Create, EVENT_PERAP_RECORD_Main, EVENT_PERAP_RECORD_OnRecorded, EVENT_PERAP_RECORD_PauseMmdls, EVENT_PERAP_RECORD_ResumeMmdls, EVENT_PERAP_RECORD_CreatePokeIcon, EVENT_PERAP_RECORD_DeletePokeIcon, EVENT_PERAP_RECORD_HopPokeIcon, EVENT_PERAP_RECORD_SetupWindow, EVENT_PERAP_RECORD_Cleanup, SCRCMD_CheckPmsWordPair, FIELD_SOUND_SYSTEM_FindSlotSound, FIELD_SOUND_SYSTEM_IsSlotSoundTracked, SCRCMD_ShowStepMilestoneMessage, FLDEFF_RIPPLE_WarpToZoneStartTask, FLDEFF_RIPPLE_WarpToSpecialLocationTask, FLDEFF_RIPPLE_CreateZoneStartWarpTask, FLDEFF_RIPPLE_CreateSpecialLocationWarpTask, SCRCMD_GetBirthdayMessageIds, SCRCMD_ShowPokeIconWindow, SCRCMD_POKE_ICON_InitWindow, SCRCMD_POKE_ICON_ShowWindow, SCRCMD_POKE_ICON_CreateIcon, SCRCMD_POKE_ICON_DeleteIcon, SCRCMD_POKE_ICON_Task, SCRCMD_CheckBeaconTrainerKey, FIELD_CheckPlayerPositionFree, FIELD_SUBSCREEN_CreateAnimTask, FIELD_SUBSCREEN_AnimTask, SCRCMD_ShowOrClearInfoWindow, SCRCMD_AddTrainerRecordValue, SCRCMD_GetTrainerRecordValue, SCRCMD_GetNpcGreetingMessage, SCRCMD_GREETING_AdjustMessageIdByMisc, SCRCMD_GREETING_AdjustMessageIdByRandom, FIELD_CAMERA_CreateShakeTask, FIELD_CAMERA_ShakeTask, SCRCMD_StartSwapNpcEvent, SCRCMD_StartArcPlayerEffect, SCRCMD_StartArcEffect, SCRCMD_ShowArcModelAt, SCRCMD_WaitArcEffectEnd, SCRCMD_WaitArcEffectPeak
+ * function: SCRCMD_CheckDreamWorldAccount, SCRCMD_DreamWorldDecorOperation, SCRCMD_SetDreamWorldDecorNameWord, SCRCMD_MMDL_ICA_CreateProc, SCRCMD_MMDL_ICA_EndProc, SCRCMD_MMDL_ICA_Start, SCRCMD_MMDL_ICA_IsDone, SCRCMD_MMDL_ICA_Update, SCRCMD_MMDL_ICA_Nop, SCRCMD_MMDL_ICA_ApplyFrame, SCRCMD_CreateMmdlIcaProc, SCRCMD_EndMmdlIcaProc, SCRCMD_StartMmdlIcaAnime, SCRCMD_MMDL_ICA_WaitTask, SCRCMD_WaitMmdlIcaAnime, SCRCMD_SUBSCREEN_ChangeModeTask, SCRCMD_ChangeSubscreenMode, SCRCMD_ResetSubscreenMode, SCRCMD_SUBSCREEN_ResetModeTask, EVENT_PERAP_RECORD_Create, EVENT_PERAP_RECORD_Main, EVENT_PERAP_RECORD_OnRecorded, EVENT_PERAP_RECORD_PauseMmdls, EVENT_PERAP_RECORD_ResumeMmdls, EVENT_PERAP_RECORD_CreatePokeIcon, EVENT_PERAP_RECORD_DeletePokeIcon, EVENT_PERAP_RECORD_HopPokeIcon, EVENT_PERAP_RECORD_SetupWindow, EVENT_PERAP_RECORD_Cleanup, SCRCMD_CheckPmsWordPair, FIELD_SOUND_SYSTEM_FindSlotSound, FIELD_SOUND_SYSTEM_IsSlotSoundTracked, SCRCMD_ShowStepMilestoneMessage, FLDEFF_RIPPLE_WarpToZoneStartTask, FLDEFF_RIPPLE_WarpToSpecialLocationTask, FLDEFF_RIPPLE_CreateZoneStartWarpTask, FLDEFF_RIPPLE_CreateSpecialLocationWarpTask, SCRCMD_GetBirthdayMessageIds, SCRCMD_ShowPokeIconWindow, SCRCMD_POKE_ICON_InitWindow, SCRCMD_POKE_ICON_ShowWindow, SCRCMD_POKE_ICON_CreateIcon, SCRCMD_POKE_ICON_DeleteIcon, SCRCMD_POKE_ICON_Task, SCRCMD_CheckBeaconTrainerKey, FIELD_CheckPlayerPositionFree, FIELD_SUBSCREEN_CreateAnimTask, FIELD_SUBSCREEN_AnimTask, SCRCMD_ShowOrClearInfoWindow, SCRCMD_AddTrainerRecordValue, SCRCMD_GetTrainerRecordValue, SCRCMD_GetNpcGreetingMessage, SCRCMD_GREETING_AdjustMessageIdByMisc, SCRCMD_GREETING_AdjustMessageIdByRandom, FIELD_CAMERA_CreateShakeTask, FIELD_CAMERA_ShakeTask, SCRCMD_StartSwapNpcEvent, SCRCMD_StartArcPlayerEffect, SCRCMD_StartArcEffect, SCRCMD_ShowArcModelAt, SCRCMD_WaitArcEffectEnd, SCRCMD_WaitArcEffectPeak
  * address:  0x021D1670
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -290,7 +290,7 @@ typedef struct TcbList TcbList;
 
 typedef struct OccupyInfo OccupyInfo;
 
-typedef struct WifiListSave WifiListSave;
+typedef struct DreamWorldSave DreamWorldSave;
 
 typedef struct MiscSave MiscSave;
 
@@ -659,11 +659,11 @@ extern struct GameEvent * SP_POKE_GIMMICK_StartSwapNpc(struct GameSystem *, VecF
 
 
 
-int SCRCMD_CheckWifiListFlags(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_CheckDreamWorldAccount(ScriptVm *vm, ScrcmdWork *cmdWork);
 
-int SCRCMD_WifiListOperation(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_DreamWorldDecorOperation(ScriptVm *vm, ScrcmdWork *cmdWork);
 
-int SCRCMD_SetWifiFriendNameWord(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_SetDreamWorldDecorNameWord(ScriptVm *vm, ScrcmdWork *cmdWork);
 
 MmdlIcaWork *SCRCMD_MMDL_ICA_CreateProc(FieldMap *fieldMap, u16 mmdlId, VecFx32 *offset, u16 heapId);
 
@@ -819,12 +819,12 @@ extern const s16 FX_SinCosTable_[];
  *
  * Addresses are Black-image addresses.
  */
-int SCRCMD_CheckWifiListFlags(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_CheckDreamWorldAccount(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     GameData *gameData;
     u32 listKind;
     u16 *resultVar;
-    WifiListSave *wifiList;
+    DreamWorldSave *dreamWorld;
 
     SCRCMD_WORK_GetScriptWork(cmdWork);
     SCRCMD_WORK_GetGameSystem(cmdWork);
@@ -833,9 +833,9 @@ int SCRCMD_CheckWifiListFlags(ScriptVm *vm, ScrcmdWork *cmdWork)
     SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     resultVar = SCRIPT_WORK_ReadWorkPointer(vm, cmdWork);
-    wifiList = GAME_DATA_GetGameSync(gameData);
+    dreamWorld = GAME_DATA_GetGameSync(gameData);
     if (listKind == 0) {
-        if (BLOCK20_SAVEDATA_GetPending((struct CgearSaveBlock *)wifiList) == 1 && BLOCK20_SAVEDATA_GetMode((struct CgearSaveBlock *)wifiList) == 1) {
+        if (BLOCK20_SAVEDATA_GetPending((struct CgearSaveBlock *)dreamWorld) == 1 && BLOCK20_SAVEDATA_GetMode((struct CgearSaveBlock *)dreamWorld) == 1) {
             *resultVar = 1;
         } else {
             *resultVar = 0;
@@ -844,7 +844,7 @@ int SCRCMD_CheckWifiListFlags(ScriptVm *vm, ScrcmdWork *cmdWork)
     return 0;
 }
 
-int SCRCMD_WifiListOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_DreamWorldDecorOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     GameData *gameData;
     u32 operation;
@@ -852,7 +852,7 @@ int SCRCMD_WifiListOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
     u16 *resultVar;
     u8 i;
     u16 *entry;
-    WifiListSave *wifiList;
+    DreamWorldSave *dreamWorld;
 
     SCRCMD_WORK_GetScriptWork(cmdWork);
     SCRCMD_WORK_GetGameSystem(cmdWork);
@@ -861,12 +861,12 @@ int SCRCMD_WifiListOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
     operand = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     resultVar = SCRIPT_WORK_ReadWorkPointer(vm, cmdWork);
-    wifiList = GAME_DATA_GetGameSync(gameData);
+    dreamWorld = GAME_DATA_GetGameSync(gameData);
     switch (operation) {
     case 0:
         *resultVar = 1;
         for (i = 0; i < 5; i++) {
-            entry = (u16 *)BLOCK20_SAVEDATA_GetRecord((struct CgearSaveBlock *)wifiList, i);
+            entry = (u16 *)BLOCK20_SAVEDATA_GetRecord((struct CgearSaveBlock *)dreamWorld, i);
             if (entry == 0) {
                 *resultVar = 0;
             } else if (entry[0] == 0x7E || entry[0] == 0) {
@@ -875,30 +875,30 @@ int SCRCMD_WifiListOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
         }
         break;
     case 1:
-        if (BLOCK20_SAVEDATA_GetProgress((struct CgearSaveBlock *)wifiList) == 0x7F) {
+        if (BLOCK20_SAVEDATA_GetProgress((struct CgearSaveBlock *)dreamWorld) == 0x7F) {
             *resultVar = 0;
         } else {
             *resultVar = 1;
         }
         break;
     case 2:
-        if (BLOCK20_SAVEDATA_GetFlag((struct CgearSaveBlock *)wifiList) == 1) {
+        if (BLOCK20_SAVEDATA_GetFlag((struct CgearSaveBlock *)dreamWorld) == 1) {
             *resultVar = 1;
         } else {
             *resultVar = 0;
         }
         break;
     case 3:
-        BLOCK20_SAVEDATA_SetFlag((struct CgearSaveBlock *)wifiList, 0);
+        BLOCK20_SAVEDATA_SetFlag((struct CgearSaveBlock *)dreamWorld, 0);
         break;
     case 4:
-        BLOCK20_SAVEDATA_SetProgress((struct CgearSaveBlock *)wifiList, operand);
+        BLOCK20_SAVEDATA_SetProgress((struct CgearSaveBlock *)dreamWorld, operand);
         break;
     }
     return 0;
 }
 
-int SCRCMD_SetWifiFriendNameWord(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_SetDreamWorldDecorNameWord(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     struct ScriptWork *scriptWork = SCRCMD_WORK_GetScriptWork(cmdWork);
     GameData *gameData;
@@ -908,16 +908,16 @@ int SCRCMD_SetWifiFriendNameWord(ScriptVm *vm, ScrcmdWork *cmdWork)
     u32 entryIndex;
     u16 *entry;
     Strbuf *nameBuf;
-    WifiListSave *wifiList;
+    DreamWorldSave *dreamWorld;
 
     SCRCMD_WORK_GetGameSystem(cmdWork);
     gameData = SCRCMD_WORK_GetGameData(cmdWork);
     heapId = SCRCMD_WORK_GetHeapId(cmdWork);
     wordSet = SCRIPT_WORK_GetWordSet(scriptWork);
-    wifiList = GAME_DATA_GetGameSync(gameData);
+    dreamWorld = GAME_DATA_GetGameSync(gameData);
     wordSlot = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     entryIndex = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
-    entry = (u16 *)BLOCK20_SAVEDATA_GetRecord((struct CgearSaveBlock *)wifiList, entryIndex);
+    entry = (u16 *)BLOCK20_SAVEDATA_GetRecord((struct CgearSaveBlock *)dreamWorld, entryIndex);
     if (entry != 0 && entry[0] != 0x7E && entry[0] != 0) {
         nameBuf = STRBUF_Create(0xE, heapId);
         STRBUF_SetStringN(nameBuf, entry + 1, 0xD);

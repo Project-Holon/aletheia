@@ -20,9 +20,9 @@ typedef struct IcaAnime IcaAnime;
 #include "../arm9/mic.h"
 #include "../ov010/fld_btl_inst_tool_shared_types.h"
 
-int SCRCMD_CheckWifiListFlags(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_WifiListOperation(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_SetWifiFriendNameWord(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_CheckDreamWorldAccount(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_DreamWorldDecorOperation(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_SetDreamWorldDecorNameWord(ScriptVm *vm, ScrcmdWork *cmdWork);
 MmdlIcaWork *SCRCMD_MMDL_ICA_CreateProc(FieldMap *fieldMap, u16 mmdlId, VecFx32 *offset, u16 heapId);
 void SCRCMD_MMDL_ICA_EndProc(MmdlIcaWork *work);
 void SCRCMD_MMDL_ICA_Start(MmdlIcaWork *work, u32 animKind);

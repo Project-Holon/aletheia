@@ -1,7 +1,7 @@
 /*
  * file:     musical_dist_save.c
  * unit:     yes
- * function: MUSICAL_DIST_SAVE_Create, MUSICAL_DIST_SAVE_Delete, MUSICAL_DIST_SAVE_CreateFromData, MUSICAL_DIST_SAVE_ProcessApply, MUSICAL_DIST_SAVE_GetPayload, MUSICAL_DIST_SAVE_GetPayloadSize, MUSICAL_DIST_SAVE_GetBlockSize, MUSICAL_DIST_SAVE_NoOp, MUSICAL_DIST_SAVE_IsFooterSet
+ * function: MUSICAL_DIST_SAVE_Create, MUSICAL_DIST_SAVE_Delete, MUSICAL_DIST_SAVE_CreateFromData, MUSICAL_DIST_SAVE_ProcessApply, MUSICAL_DIST_SAVE_GetPayload, MUSICAL_DIST_SAVE_GetPayloadSize, CGEAR_SKIN_SAVE_GetSize, MUSICAL_DIST_SAVE_NoOp, MUSICAL_DIST_SAVE_IsFooterSet
  * address:  0x0200C52C
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -118,7 +118,7 @@ void *MUSICAL_DIST_SAVE_GetPayload(struct MusicalDist *dist);
 
 u32 MUSICAL_DIST_SAVE_GetPayloadSize(struct MusicalDist *dist);
 
-u32 MUSICAL_DIST_SAVE_GetBlockSize(void);
+u32 CGEAR_SKIN_SAVE_GetSize(void);
 
 void MUSICAL_DIST_SAVE_NoOp(void);
 
@@ -342,7 +342,8 @@ u32 MUSICAL_DIST_SAVE_GetPayloadSize(struct MusicalDist *dist)
     return dist->block_head->payload_size;
 }
 
-u32 MUSICAL_DIST_SAVE_GetBlockSize(void)
+/* The size of the C-Gear skin (extra save 4): 0x2600 bytes, checked by Game Sync with a CRC16. */
+u32 CGEAR_SKIN_SAVE_GetSize(void)
 {
     return 0x2600;
 }

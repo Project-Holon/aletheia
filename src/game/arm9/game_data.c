@@ -1776,7 +1776,7 @@ void *GAME_DATA_GetExternalWork(struct GameData *gd)
 
 /*
  * Unlabelled leaf: tail-calls GAME_SYNC_GetBlock(*p).  Filed as the witness for
- * ov021 SCRCMD_CheckWifiListFlags, SCRCMD_WifiListOperation and SCRCMD_SetWifiFriendNameWord.
+ * ov021 SCRCMD_CheckDreamWorldAccount, SCRCMD_DreamWorldDecorOperation and SCRCMD_SetDreamWorldDecorNameWord.
  */
 void *GAME_DATA_GetGameSync(struct GameData *gd)
 {

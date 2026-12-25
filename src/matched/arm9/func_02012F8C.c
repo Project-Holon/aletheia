@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * Unlabelled leaf: tail-calls func_02009448(*p).  Filed as the witness for
- * ov021 SCRCMD_CheckWifiListFlags, SCRCMD_WifiListOperation and SCRCMD_SetWifiFriendNameWord.
+ * ov021 SCRCMD_CheckDreamWorldAccount, SCRCMD_DreamWorldDecorOperation and SCRCMD_SetDreamWorldDecorNameWord.
  *
  * symbols:
  *   GAME_DATA_GetGameSync  0x02012F8C  thumb

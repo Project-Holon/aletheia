@@ -57,7 +57,7 @@ struct CgearSaveRecord {
 };
 
 /*
- * The save block with id 0x20, 0x1AA bytes:
+ * The Game Sync (Dream World) save block, id 0x23, 0x1AC bytes:
  *   +0x000  u32              a date stamp (0xDA010100 until set)
  *   +0x004  s32              a saved value, -1 until set
  *   +0x008  u8[0xDC]         one PokemonParam copied in and out whole
@@ -231,10 +231,11 @@ u8 BLOCK20_SAVEDATA_GetPanelState(const struct CGearSave *save)
  *           BLOCK20_SAVEDATA_GetProgress, BLOCK20_SAVEDATA_SetProgress, BLOCK20_SAVEDATA_GetFlag,
  *           BLOCK20_SAVEDATA_SetFlag
  *
- * alias: the head of the save block with id 0x20, 0x1AA bytes.  The file opens
+ * alias: the head of the Game Sync save block, id 0x23, 0x1AC bytes.  The file opens
  * the way every block file in this region does: a twelve byte thunk that is
- * `SAVE_CONTROL_GetBlock(sys, 0x20)`, a four byte function returning the block size, and
- * a constructor that clears exactly that size.  See
+ * `SAVE_CONTROL_GetBlock(sys, 0x20)`, which fetches the C-Gear save (block 0x20, 0x2C
+ * bytes), then the save table's size and constructor for block 0x23: a four byte
+ * function returning 0x1AC and a constructor that clears exactly that size.  See
  * docs/idioms/unlabelled-leaf-functions-hide-in-word-runs.md; only eight of
  * these twenty-eight functions carry a label.
  *

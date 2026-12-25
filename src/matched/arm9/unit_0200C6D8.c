@@ -11,7 +11,7 @@
  * lang:     c99
  * isa:      thumb
  * status:   EXACT
- * function: MUSICAL_DIST_SAVE_GetPayload, MUSICAL_DIST_SAVE_GetPayloadSize, MUSICAL_DIST_SAVE_GetBlockSize, MUSICAL_DIST_SAVE_NoOp,
+ * function: MUSICAL_DIST_SAVE_GetPayload, MUSICAL_DIST_SAVE_GetPayloadSize, CGEAR_SKIN_SAVE_GetSize, MUSICAL_DIST_SAVE_NoOp,
  *           MUSICAL_DIST_SAVE_IsFooterSet, ZUKAN_SAVE_IsInvalidSpecies
  *
  * 96 bytes, 0x0200C6D8..0x0200C738, 6 functions, none of which carries a
@@ -72,7 +72,7 @@ u32 MUSICAL_DIST_SAVE_GetPayloadSize(struct Blk2C *p)
     return *p->unk20;
 }
 
-u32 MUSICAL_DIST_SAVE_GetBlockSize(void)
+u32 CGEAR_SKIN_SAVE_GetSize(void)
 {
     return 0x2600;
 }

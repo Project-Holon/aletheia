@@ -26,7 +26,8 @@
  *   MI_CpuFill8    0x02082BCC  arm
  *   MI_CpuCopy8    0x02082D44  arm
  *
- * alias: the head of the save block with id 0x20, 0x1AC bytes.  The file opens
+ * alias: the head of the Game Sync save block, id 0x23, 0x1AC bytes (the thunk
+ * first fetches block 0x20, the C-Gear save).  The file opens
  * the way every block file in this region does: a twelve byte thunk that is
  * `SAVE_CONTROL_GetBlock(sys, 0x20)`, a four byte function returning the block size, and
  * a constructor that clears exactly that size.  See

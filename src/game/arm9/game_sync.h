@@ -5,13 +5,14 @@
 /* Public functions of game_sync.c, prototypes copied from their definitions. */
 
 struct GameSyncData;
+struct WifiHistoryBlock;
 struct SaveControl;
 
 #include "../types.h"
 
 struct GameSyncData *GAME_SYNC_GetBlock(struct SaveControl *saveControl);
-u32 GAME_SYNC_GetBlockSize(void);
-void GAME_SYNC_ClearBlock(struct GameSyncData *data);
+u32 WIFI_HISTORY_GetBlockSize(void);
+void WIFI_HISTORY_ClearBlock(struct WifiHistoryBlock *data);
 /* END mkheaders: generated region */
 
 #endif

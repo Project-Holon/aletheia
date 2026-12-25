@@ -8,7 +8,7 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   MUSICAL_DIST_SAVE_GetBlockSize 0x0200C6E4 thumb
+ *   CGEAR_SKIN_SAVE_GetSize 0x0200C6E4 thumb
  *   GSYNC_DOWNLOAD_AllocWork 0x021D5B10 thumb ov123
  *   GSYNC_DOWNLOAD_InitAsync 0x021D5BD4 thumb ov123
  *   GSYNC_STATE_ChangeState 0x021D6EE0 thumb ov123
@@ -19,7 +19,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
-extern u32 MUSICAL_DIST_SAVE_GetBlockSize(void);
+extern u32 CGEAR_SKIN_SAVE_GetSize(void);
 extern u32 func_0200E8B0(void);
 extern char *GSYNC_DOWNLOAD_AllocWork(int heap, int size);
 extern int GSYNC_DOWNLOAD_InitAsync(char *p);
@@ -29,7 +29,7 @@ extern void GSYNC_STATE_StateErrorMessage(char *p);
 void GSYNC_STATE_StateInitDownload(char *p)
 {
     switch (((struct Obj03271 *)p)->fA7) {
-    case 0: ((struct Obj03271 *)p)->f8 = GSYNC_DOWNLOAD_AllocWork(((struct Obj03271 *)p)->f0, MUSICAL_DIST_SAVE_GetBlockSize() + 4); break;
+    case 0: ((struct Obj03271 *)p)->f8 = GSYNC_DOWNLOAD_AllocWork(((struct Obj03271 *)p)->f0, CGEAR_SKIN_SAVE_GetSize() + 4); break;
     case 1: ((struct Obj03271 *)p)->f8 = GSYNC_DOWNLOAD_AllocWork(((struct Obj03271 *)p)->f0, 0x20000); break;
     case 2: ((struct Obj03271 *)p)->f8 = GSYNC_DOWNLOAD_AllocWork(((struct Obj03271 *)p)->f0, func_0200E8B0() + 4); break;
     }
