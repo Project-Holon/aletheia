@@ -67,7 +67,7 @@
  *   d_021F3334     0x021F3334  data  a4
  *   BG_SYS_GetBuf  0x0204162C  arm
  *   d_021F3354     0x021F3354  data  a4
- *   BLOCK20_SAVEDATA_SetPanelMark  0x020091AC  thumb
+ *   CGEAR_SAVE_SetPanelMark  0x020091AC  thumb
  *   d_021F332C     0x021F332C  data  a4
  *   ARC_UTIL_LoadPaletteBlockFromHandle  0x02049F78  arm
  *   DC_FlushRange  0x020862F0  arm
@@ -139,7 +139,7 @@
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   SAVE_CONTROL_LoadExtraSaveWithBuffer  0x020072CC  thumb
  *   GF_STANDARD_CalcCrc16  0x0203F1FC  arm
- *   BLOCK20_SAVEDATA_GetBlock  0x02009210  thumb
+ *   CGEAR_SAVE_GetBlock  0x02009210  thumb
  *   CGEAR_SAVE_GetGsyncId  0x0200910C  thumb
  *   MUSICAL_DIST_SAVE_IsFooterSet  0x0200C6F0  thumb
  *   BG_SYS_LoadTileData  0x02040B1C  arm
@@ -178,7 +178,7 @@
  *   WIPE_ResetBrightness  0x02022230  thumb
  *   CGEAR_SAVE_GetPanelValue 0x02009110 thumb
  *   CGEAR_SAVE_GetPanelFlag 0x02009134 thumb
- *   BLOCK20_SAVEDATA_TestPanelMark 0x02009160 thumb
+ *   CGEAR_SAVE_TestPanelMark 0x02009160 thumb
  *   gCGearFadeSteps     0x021F3224  data  a4
  *   GAME_EVENT_Create  0x020122C0  thumb
  *   GAME_EVENT_GetWork  0x020124E8  thumb
@@ -196,7 +196,7 @@
  *   GAME_EVENT_ChangeEvent  0x0201235C  thumb
  *   GFL_NET_GetRunState  0x0203CD98  arm
  *   TOUCHPANEL_GetTrg 0x02035c60 arm
- *   BLOCK20_SAVEDATA_InitPanelMarks  0x020091FC  thumb
+ *   CGEAR_SAVE_InitPanelMarks  0x020091FC  thumb
  *   ARC_TOOL_ReadHandleMember  0x0204932C  arm
  */
 #include "../version.h"
@@ -240,7 +240,7 @@ struct FieldMap;
 #include "../ov021/fieldmap.h"
 #include "../arm9/palanm.h"
 struct CGearSave;
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 #include "../arm9/arc_util.h"
 #include "../arm9/os_cache.h"
 #include "../arm9/gx_load2d.h"
@@ -268,7 +268,7 @@ extern void C_GEAR_TickIndicators(CGearWork *work);
 extern void C_GEAR_TickTabFrame(CGearWork *work);
 struct SaveControl;
 #include "../arm9/save_control.h"
-struct CgearSaveBlock;
+struct DreamWorldSave;
 struct BlockImage;
 #include "../arm9/musical_dist_save.h"
 struct TcbSystem;
@@ -1473,7 +1473,7 @@ int C_GEAR_FindCellOfKind(CGearWork *work, int kind, int *outX, int *outY)
     }
     if (found) {
         C_GEAR_TileToScreen(firstCol, firstRow, outX, outY);
-        BLOCK20_SAVEDATA_SetPanelMark((struct CGearSave *)work->hexMap, firstCol, firstRow, kind, 1, 0);
+        CGEAR_SAVE_SetPanelMark((struct CGearSave *)work->hexMap, firstCol, firstRow, kind, 1, 0);
         C_GEAR_DrawTile(work, firstCol, firstRow, kind);
         BG_SYS_PushTile(4);
         return 1;
@@ -2264,7 +2264,7 @@ int C_GEAR_LoadCustomBackground(CGearWork *work, struct GameSystem *gameSystem)
     saveSys = (struct SaveCtrl *)GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(gameSystem));
     if (SAVE_CONTROL_LoadExtraSaveWithBuffer((struct SaveControl *)saveSys, 4, 0x70, buf, 0x3000) == 1) {
         crc = GF_STANDARD_CalcCrc16(buf, 0x2600);
-        savedCrc = CGEAR_SAVE_GetGsyncId((struct CGearSave *)BLOCK20_SAVEDATA_GetBlock(saveSys));
+        savedCrc = CGEAR_SAVE_GetGsyncId(CGEAR_SAVE_GetBlock(saveSys));
         charBase = (u16)work->bgCharBlock;
         if (crc == savedCrc && MUSICAL_DIST_SAVE_IsFooterSet((struct BlockImage *)buf) != 0) {
             result = 1;
@@ -2633,15 +2633,15 @@ void C_GEAR_SetCellKind(CGearWork *work, struct HexMap *hexMap, int col, int row
         for (scanCol = 0; scanCol < 9; scanCol++) {
             if (kind == C_GEAR_GetCellKind(work, scanCol, scanRow)) {
                 if (C_GEAR_IsCellMarked(work, scanCol, scanRow) != 0) {
-                    BLOCK20_SAVEDATA_SetPanelMark((struct CGearSave *)hexMap, scanCol, scanRow, kind, 0, 1);
+                    CGEAR_SAVE_SetPanelMark((struct CGearSave *)hexMap, scanCol, scanRow, kind, 0, 1);
                     C_GEAR_DrawTile(work, scanCol, scanRow, kind);
                 } else if (C_GEAR_IsCellKind(work, scanCol, scanRow, kind) != 0) {
-                    BLOCK20_SAVEDATA_SetPanelMark((struct CGearSave *)hexMap, scanCol, scanRow, kind, 0, 0);
+                    CGEAR_SAVE_SetPanelMark((struct CGearSave *)hexMap, scanCol, scanRow, kind, 0, 0);
                 }
             }
         }
     }
-    BLOCK20_SAVEDATA_SetPanelMark((struct CGearSave *)hexMap, col, row, kind, 1, 0);
+    CGEAR_SAVE_SetPanelMark((struct CGearSave *)hexMap, col, row, kind, 1, 0);
     C_GEAR_DrawTile(work, col, row, kind);
     BG_SYS_PushTile(4);
     C_GEAR_UpdateTileMarkers(work);
@@ -2664,7 +2664,7 @@ int C_GEAR_IsCellMarked(const CGearWork *work, int col, int row)
 int C_GEAR_IsCellKind(const CGearWork *work, int col, int row, int kind)
 {
     if (work->commEnabled != 0)
-        return BLOCK20_SAVEDATA_TestPanelMark((struct CGearSave *)work->hexMap, col, row, kind);
+        return CGEAR_SAVE_TestPanelMark((struct CGearSave *)work->hexMap, col, row, kind);
     return 0;
 }
 
@@ -3001,7 +3001,7 @@ void C_GEAR_SetPowerState(CGearWork *work, int powerOn)
 /* Reads archive member (skinIndex + 0x19) into the buffer of the C-Gear save. */
 void C_GEAR_LoadSkinMember(struct HexMap *hexMap, struct ArcFile *arc, int skinIndex, int heapId)
 {
-    void *skinBuffer = BLOCK20_SAVEDATA_InitPanelMarks(hexMap);
+    void *skinBuffer = CGEAR_SAVE_InitPanelMarks(hexMap);
 
     ARC_TOOL_ReadHandleMember((struct ArcHandle *)arc, skinIndex + 0x19, skinBuffer);
 }

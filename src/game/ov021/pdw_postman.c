@@ -43,14 +43,14 @@
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb
  *   FIELD_MSGBG_DeleteCursor  0x021927B0  thumb  ov021
  *   GAME_DATA_GetMyItem  0x0201292C  thumb
- *   BLOCK20_SAVEDATA_GetEntryId  0x02009310  thumb
- *   BLOCK20_SAVEDATA_GetEntryValue  0x02009330  thumb
+ *   DREAM_WORLD_SAVE_GetEntryId  0x02009310  thumb
+ *   DREAM_WORLD_SAVE_GetEntryValue  0x02009330  thumb
  *   MYITEM_SAVEDATA_CanAddItem  0x02007E3C  thumb
  *   MYITEM_SAVEDATA_AddItem  0x02007E50  thumb
- *   BLOCK20_SAVEDATA_ClearEntry  0x02009364  thumb
+ *   DREAM_WORLD_SAVE_ClearEntry  0x02009364  thumb
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
- *   GAME_SYNC_GetBlock  0x02009448  thumb
+ *   DREAM_WORLD_SAVE_GetBlock  0x02009448  thumb
  *   GAME_EVENT_Create  0x020122C0  thumb
  *   GAME_EVENT_GetWork  0x020124E8  thumb
  *   GAMESYSTEM_GetFieldMap  0x0201210C  thumb
@@ -156,8 +156,8 @@ extern void FIELD_MSGBG_MsgWinPrintStr(FieldMsgWin *, int, u16, struct Strbuf *)
 #include "../arm9/key.h"
 #include "../arm9/gfl_use.h"
 #include "../arm9/game_data.h"
-struct CgearSaveBlock;
-#include "../arm9/block20_savedata.h"
+struct DreamWorldSave;
+#include "../arm9/dream_world_save.h"
 /* DS-original prototypes: the DS code was built against narrower or wider integer parameters than the header; the host build uses the header. */
 #ifdef __MWERKS__
 #define MYITEM_SAVEDATA_AddItem MYITEM_SAVEDATA_AddItem_header
@@ -172,7 +172,7 @@ extern int MYITEM_SAVEDATA_CanAddItem(struct MyItem *, u32, u32, u32);
 #endif
 extern struct GameData *GAMESYSTEM_GetGameData(const struct GameSystem *gameSystem);
 extern void *GAMESYSTEM_GetFieldMap(const struct GameSystem *gameSystem);
-struct GameSyncData;
+struct DreamWorldSave;
 #include "../arm9/game_sync.h"
 extern void *GAME_EVENT_GetWork(struct GameEvent *event);
 #include "../arm9/mystery_data.h"
@@ -314,8 +314,8 @@ PdwPostmanItem *PDW_POSTMAN_CreateReceivableList(struct GameData *gameData, u32 
     i = 0;
     count = 0;
     for (; i < PDW_POSTMAN_ITEM_MAX; i++) {
-        itemId = BLOCK20_SAVEDATA_GetEntryId((struct CgearSaveBlock *)save, i);
-        itemCount = BLOCK20_SAVEDATA_GetEntryValue((struct CgearSaveBlock *)save, i);
+        itemId = DREAM_WORLD_SAVE_GetEntryId((struct DreamWorldSave *)save, i);
+        itemCount = DREAM_WORLD_SAVE_GetEntryValue((struct DreamWorldSave *)save, i);
         if (itemId != 0 && MYITEM_SAVEDATA_CanAddItem(bag, itemId, itemCount, heapId) == 1) {
             items[count].itemId = itemId;
             items[count].count = itemCount;
@@ -333,11 +333,11 @@ void PDW_POSTMAN_ReceiveItems(struct GameData *gameData, int heapId, struct PdwP
     u32 i;
 
     for (i = 0; i < PDW_POSTMAN_ITEM_MAX; i++) {
-        int itemId = BLOCK20_SAVEDATA_GetEntryId((struct CgearSaveBlock *)save, i);
-        int count = BLOCK20_SAVEDATA_GetEntryValue((struct CgearSaveBlock *)save, i);
+        int itemId = DREAM_WORLD_SAVE_GetEntryId((struct DreamWorldSave *)save, i);
+        int count = DREAM_WORLD_SAVE_GetEntryValue((struct DreamWorldSave *)save, i);
         if (itemId != 0) {
             if (MYITEM_SAVEDATA_AddItem(bag, itemId, count, heapId) == 1)
-                BLOCK20_SAVEDATA_ClearEntry((struct CgearSaveBlock *)save, i);
+                DREAM_WORLD_SAVE_ClearEntry((struct DreamWorldSave *)save, i);
         }
     }
 }
@@ -358,8 +358,8 @@ int PDW_POSTMAN_CountUnreceivable(struct GameData *gameData, int heapId, struct 
     i = 0;
     count = 0;
     for (; i < PDW_POSTMAN_ITEM_MAX; i++) {
-        itemId = BLOCK20_SAVEDATA_GetEntryId((struct CgearSaveBlock *)save, i);
-        itemCount = BLOCK20_SAVEDATA_GetEntryValue((struct CgearSaveBlock *)save, i);
+        itemId = DREAM_WORLD_SAVE_GetEntryId((struct DreamWorldSave *)save, i);
+        itemCount = DREAM_WORLD_SAVE_GetEntryValue((struct DreamWorldSave *)save, i);
         if (itemId != 0) {
             if (MYITEM_SAVEDATA_CanAddItem(bag, itemId, itemCount, heapId) == 0)
                 count++;
@@ -381,8 +381,8 @@ u32 PDW_POSTMAN_GetUnreceivableItem(struct GameData *gameData, int heapId, struc
     i = 0;
     count = 0;
     for (; i < PDW_POSTMAN_ITEM_MAX; i++) {
-        itemId = BLOCK20_SAVEDATA_GetEntryId((struct CgearSaveBlock *)save, i);
-        itemCount = BLOCK20_SAVEDATA_GetEntryValue((struct CgearSaveBlock *)save, i);
+        itemId = DREAM_WORLD_SAVE_GetEntryId((struct DreamWorldSave *)save, i);
+        itemCount = DREAM_WORLD_SAVE_GetEntryValue((struct DreamWorldSave *)save, i);
         if (itemId != 0) {
             if (MYITEM_SAVEDATA_CanAddItem(bag, itemId, itemCount, heapId) == 0) {
                 if (count == index)
@@ -403,7 +403,7 @@ struct GameEvent *PDW_POSTMAN_CreateListEvent(struct GameSystem *gameSystem)
     PdwPostmanEventWork *work;
 
     gameData = GAMESYSTEM_GetGameData(gameSystem);
-    save = (struct PdwPostmanSave *)GAME_SYNC_GetBlock(GAME_DATA_GetSaveControl(gameData));
+    save = (struct PdwPostmanSave *)DREAM_WORLD_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData));
     event = GAME_EVENT_Create(gameSystem, 0, PDW_POSTMAN_ListEvent, sizeof(PdwPostmanEventWork));
     work = GAME_EVENT_GetWork(event);
     work->fieldMap = GAMESYSTEM_GetFieldMap(gameSystem);

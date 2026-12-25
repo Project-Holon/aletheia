@@ -29,7 +29,7 @@
  *   FIELDMAP_GetZoneId  0x02188C9C  thumb  ov021
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
- *   BLOCK20_SAVEDATA_GetBlock  0x02009210  thumb
+ *   CGEAR_SAVE_GetBlock  0x02009210  thumb
  *   CGEAR_SAVE_GetObtained  0x020090E0  thumb
  *   ZONEDATA_IsZone34  0x02013D20  thumb
  *   ZONEDATA_IsZone4BPair  0x02013D00  thumb
@@ -38,8 +38,8 @@
  *   FIELD_MSGBG_SetBlendThunk  0x02193060  thumb  ov021
  *   BG_SYS_ClearSlot  0x020414EC  arm
  *   FIELD_MSGBG_LoadWindowGraphics  0x021902A4  thumb  ov021
- *   BLOCK20_SAVEDATA_GetPanelState  0x02009208  thumb
- *   BLOCK20_SAVEDATA_SetPanelState  0x02009200  thumb
+ *   CGEAR_SAVE_GetPanelState  0x02009208  thumb
+ *   CGEAR_SAVE_SetPanelState  0x02009200  thumb
  *   GAMESYSTEM_IsAlwaysNetFlagSet  0x0201214C  thumb
  *   GAMESYSTEM_IsNetOffBySleep  0x02012204  thumb
  *   GAMESYSTEM_ClearNetOffBySleep  0x02012210  thumb
@@ -298,15 +298,15 @@ struct FieldMap;
 #include "../arm9/wipe.h"
 #include "../arm9/cgear_save.h"
 struct SaveControl;
-struct CgearSaveBlock;
+struct DreamWorldSave;
 /* DS-original prototypes: the DS code was built against narrower or wider integer parameters than the header; the host build uses the header. */
 #ifdef __MWERKS__
-#define BLOCK20_SAVEDATA_SetPanelState BLOCK20_SAVEDATA_SetPanelState_header
+#define CGEAR_SAVE_SetPanelState CGEAR_SAVE_SetPanelState_header
 #endif
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 #ifdef __MWERKS__
-#undef BLOCK20_SAVEDATA_SetPanelState
-extern void BLOCK20_SAVEDATA_SetPanelState(struct CGearSave *, u32);
+#undef CGEAR_SAVE_SetPanelState
+extern void CGEAR_SAVE_SetPanelState(struct CGearSave *, u32);
 #endif
 struct CGearSave;
 #include "../arm9/zonedata.h"
@@ -434,7 +434,7 @@ u32 FIELD_SUBSCREEN_ResolveMode(FieldSubscreen *work, u32 mode)
         zoneId = FIELDMAP_GetZoneId(work->fieldMap);
         if (ZONEDATA_IsZone34(zoneId) != 0 || ZONEDATA_IsZone4BPair(zoneId) != 0)
             return FIELD_SUBSCREEN_MODE_NO_CGEAR;
-        cgearSave = BLOCK20_SAVEDATA_GetBlock(GAME_DATA_GetSaveControl(gameData));
+        cgearSave = CGEAR_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData));
         if (CGEAR_SAVE_GetObtained(cgearSave) == 0)
             return FIELD_SUBSCREEN_MODE_NO_CGEAR;
     }
@@ -506,12 +506,12 @@ void FIELD_SUBSCREEN_InitCGear(FieldSubscreen *work)
     void *cgearSave;
     u32 cgearPowered, commState;
     gameSystem = FIELDMAP_GetGameSystem(work->fieldMap);
-    cgearSave = BLOCK20_SAVEDATA_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(gameSystem)));
+    cgearSave = CGEAR_SAVE_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(gameSystem)));
     GF_OVERLAY_Load((sptr)abs_id_1d);
-    cgearPowered = BLOCK20_SAVEDATA_GetPanelState(cgearSave);
+    cgearPowered = CGEAR_SAVE_GetPanelState(cgearSave);
     commState = GAMESYSTEM_IsAlwaysNetFlagSet(gameSystem);
     work->cgear = C_GEAR_Create(cgearSave, work, gameSystem, commState == 1 && cgearPowered == 0);
-    BLOCK20_SAVEDATA_SetPanelState(cgearSave, commState);
+    CGEAR_SAVE_SetPanelState(cgearSave, commState);
     if (GAMESYSTEM_IsNetOffBySleep(gameSystem) != 0)
         GAMESYSTEM_ClearNetOffBySleep(gameSystem);
 }
@@ -526,9 +526,9 @@ void FIELD_SUBSCREEN_InitCGearWithCallback(FieldSubscreen *work)
     cgearSaveBase = GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(gameSystem));
     GF_OVERLAY_Load((sptr)abs_id_1d);
     commState = GAMESYSTEM_IsAlwaysNetFlagSet(gameSystem);
-    cgearSave = BLOCK20_SAVEDATA_GetBlock(cgearSaveBase);
+    cgearSave = CGEAR_SAVE_GetBlock(cgearSaveBase);
     work->cgear = C_GEAR_Open(cgearSave, work, FIELDMAP_GetGameSystem(work->fieldMap), work->callback, work->callbackArg, commState);
-    BLOCK20_SAVEDATA_SetPanelState(cgearSave, commState);
+    CGEAR_SAVE_SetPanelState(cgearSave, commState);
     if (GAMESYSTEM_IsNetOffBySleep(gameSystem) != 0)
         GAMESYSTEM_ClearNetOffBySleep(gameSystem);
     work->mode = 0;
@@ -556,12 +556,12 @@ u32 FIELD_SUBSCREEN_UpdateCGear(FieldSubscreen *work, u32 active)
     void *gameSystem, *savedValue;
     if (active != 0) {
         gameSystem = FIELDMAP_GetGameSystem(work->fieldMap);
-        savedValue = BLOCK20_SAVEDATA_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData((void *)gameSystem)));
+        savedValue = CGEAR_SAVE_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData((void *)gameSystem)));
         if (GAMESYSTEM_IsNetOffBySleep((void *)gameSystem) != 0) {
             if (GAMESYSTEM_IsAlwaysNetFlagSet((void *)gameSystem) != 0) {
                 GAMESYSTEM_ClearNetOffBySleep((void *)gameSystem);
             } else if (C_GEAR_Restart((struct CGearWork *)work->cgear) != 0) {
-                BLOCK20_SAVEDATA_SetPanelState((void *)savedValue, 0);
+                CGEAR_SAVE_SetPanelState((void *)savedValue, 0);
                 GAMESYSTEM_ClearNetOffBySleep((void *)gameSystem);
             }
         }
@@ -599,7 +599,7 @@ void FIELD_SUBSCREEN_InitNoGear(FieldSubscreen *work)
     void *cgearSave;
 
     GF_OVERLAY_Load(FIELD_SUBSCREEN_OVERLAY_NO_GEAR);
-    cgearSave = BLOCK20_SAVEDATA_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(work->fieldMap))));
+    cgearSave = CGEAR_SAVE_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(work->fieldMap))));
     work->cgear = NO_GEAR_Create(cgearSave, work, FIELDMAP_GetGameSystem(work->fieldMap));
 }
 

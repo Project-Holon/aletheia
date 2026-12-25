@@ -852,8 +852,8 @@ src/game/ov010/scrcmd_musical.c	413	COMM_ENTRY_MENU_Delete	ret,unproto	s32 (?)	u
 src/game/ov010/scrcmd_musical.c	415	MUS_COMM_FUNC_CheckTimingSync	unproto	s32 (?)	s32 (char*, s32)	src/game/ov132/mus_comm_func.c
 src/game/ov010/scrcmd_musical.c	417	STA_NET_GetSlot3Done	unproto	s32 (?)	s32 (s32*)	src/game/ov132/sta_net.c
 src/game/ov010/scrcmd_musical.c	419	STA_NET_GetRecordsReceived	unproto	s32 (?)	s32 (s32*)	src/game/ov132/sta_net.c
-src/game/ov010/scrcmd_musical.c	422	GAME_SYNC_GetBlock	pointee,ret	struct WifiList* (void*)	struct GameSyncData* (struct SaveControl*)	src/game/arm9/game_sync.c
-src/game/ov010/scrcmd_musical.c	424	BLOCK20_SAVEDATA_CountEntries	pointee	u32 (struct WifiList*)	u32 (struct CgearSaveBlock*)	src/game/arm9/block20_savedata.c
+src/game/ov010/scrcmd_musical.c	422	DREAM_WORLD_SAVE_GetBlock	pointee,ret	struct WifiList* (void*)	struct DreamWorldSave* (struct SaveControl*)	src/game/arm9/game_sync.c
+src/game/ov010/scrcmd_musical.c	424	DREAM_WORLD_SAVE_CountEntries	pointee	u32 (struct WifiList*)	u32 (struct DreamWorldSave*)	src/game/arm9/dream_world_save.c
 src/game/ov010/scrcmd_musical.c	426	PDW_POSTMAN_CountUnreceivable	pointee	s32 (struct GameData*, s32, struct WifiList*)	s32 (struct GameData*, s32, struct PdwPostmanSave*)	src/game/ov021/pdw_postman.c
 src/game/ov010/scrcmd_musical.c	428	PDW_POSTMAN_CreateListEvent	ret	void* (struct GameSystem*)	struct GameEvent* (struct GameSystem*)	src/game/ov021/pdw_postman.c
 src/game/ov010/scrcmd_musical.c	430	PDW_POSTMAN_ReceiveItems	ptrint	void (struct GameData*, s32, s32)	void (struct GameData*, s32, struct PdwPostmanSave*)	src/game/ov021/pdw_postman.c
@@ -1531,7 +1531,7 @@ src/game/ov021/field_subscreen.c	206	ARC_TOOL_CreateHandle	ret,width	struct Arch
 src/game/ov021/field_subscreen.c	207	ARC_UTIL_UploadPaletteFromHandle	pointee,width	void (struct ArchiveHandle*, u32, u32, u32, u32, u32, u32)	void (void*, u32, u32, u32, u32, u32, u16)	src/game/arm9/arc_util.c
 src/game/ov021/field_subscreen.c	208	ARC_UTIL_UploadBgCharFromHandle	pointee,ret,width	void (struct ArchiveHandle*, u32, u32, u32, u32, u32, u32)	u32 (void*, u32, u32, u32, u32, u32, u16)	src/game/arm9/arc_util.c
 src/game/ov021/field_subscreen.c	209	ARC_UTIL_UploadBgPaletteAddFromHandle	pointee,ret,width	void (struct ArchiveHandle*, u32, u32, u32, u32, u32, u32, u32)	u32 (void*, u32, u32, u32, u32, u32, u32, u16)	src/game/arm9/arc_util.c
-src/game/ov021/field_subscreen.c	323	BLOCK20_SAVEDATA_SetPanelState	pointee,width	void (void*, u32)	void (struct CGearSave*, u8)	src/game/arm9/block20_savedata.c
+src/game/ov021/field_subscreen.c	323	CGEAR_SAVE_SetPanelState	pointee,width	void (void*, u32)	void (struct CGearSave*, u8)	src/game/arm9/dream_world_save.c
 src/game/ov021/field_task_manager.c	359	FLDMMDL_SetAcmd	width	void (struct Mmdl*, s32)	void (struct Mmdl*, u16)	src/game/ov010/fldmmdl.c
 src/game/ov021/field_task_manager.c	369	BUTTON_MAN_ScaleVec	pointee	void (VecFx32*, s32, VecFx32*)	void (struct Vec3*, s32, struct Vec3*)	src/game/arm9/button_man.c
 src/game/ov021/field_tile_move.c	137	FLDMMDL_MOVE_HitCheckMoveDir	ret	u32 (struct Mmdl*, u16)	void (struct Mmdl*, u16)	src/game/ov010/fldmmdl_move.c
@@ -1997,7 +1997,7 @@ src/game/ov029/c_gear.c	384	PALANM_Delete	pointee	u32 (struct PalAnmSlot*)	u32 (
 src/game/ov029/c_gear.c	385	TCB_Noop	count	void (struct FadeCtx*)	void ()	src/game/arm9/tcb_list.c
 src/game/ov029/c_gear.c	553	GAME_EVENT_Create	other	struct GameEvent* (struct GameSystem*, struct GameEvent*, void*, u32)	struct GameEvent* (struct GameSystem*, struct GameEvent*, @fnptr, u32)	src/game/arm9/game_event.c
 src/game/ov029/c_gear.c	556	EVENT_GSYNC_Entry	count,ret	struct GameEvent* (struct GameSystem*, void*)	void* (void*)	src/game/ov000/event_gsync.c
-src/game/ov029/c_gear.c	586	BLOCK20_SAVEDATA_InitPanelMarks	count,ret	void* (void*)	void ()	src/game/arm9/block20_savedata.c
+src/game/ov029/c_gear.c	586	CGEAR_SAVE_InitPanelMarks	count,ret	void* (void*)	void ()	src/game/arm9/dream_world_save.c
 src/game/ov031/union_subdisp.c	169	CLACT_CreateUnit	ret	struct ClactUnit* (s32, u8, u32)	struct Unit* (s32, u8, u32)	src/game/arm9/clact.c
 src/game/ov031/union_subdisp.c	177	CLACT_DeleteUnit	pointee	u32 (struct ClactUnit*)	u32 (struct Unit*)	src/game/arm9/clact.c
 src/game/ov031/union_subdisp.c	199	CLACT_CreateActor	pointee,ptrint,ret	struct ClactActor* (struct ClactUnit*, struct ClactRes*, struct ClactRes*, struct ClactRes*, struct UnionSubdispActorParam*, u16, u16)	struct Actor* (struct Unit*, u32, u32, u32, struct ActorInit*, u16, u16)	src/game/arm9/clact.c
@@ -4783,8 +4783,8 @@ src/game/ov175/wifibattlematch_net.c	1002	WIFIBATTLEMATCH_UTIL_PrintMessage	poin
 src/game/ov175/wifibattlematch_net.c	1003	WIFIBATTLEMATCH_UTIL_SetRequest	ptrint	void (u32, u32)	void (s32*, u32)	src/game/ov177/wifibattlematch_util.c
 src/game/ov175/wifibattlematch_net.c	1004	WIFIBATTLEMATCH_UTIL_GetBusy	pointee	s32 (s32*)	s32 (struct WifibattlematchUtilWork*)	src/game/ov177/wifibattlematch_util.c
 src/game/ov175/wifibattlematch_net.c	1006	GAME_DATA_GetSaveControl	pointee,ret	void* (struct Big*)	struct SaveControl* (struct GameData*)	src/game/arm9/game_data.c
-src/game/ov175/wifibattlematch_net.c	1007	GAME_SYNC_GetBlock	pointee,ret	struct Sub02009448Obj* (void*)	struct GameSyncData* (struct SaveControl*)	src/game/arm9/game_sync.c
-src/game/ov175/wifibattlematch_net.c	1008	BLOCK20_SAVEDATA_GetPending	pointee	u8 (struct Sub02009210Obj*)	u8 (struct CgearSaveBlock*)	src/game/arm9/block20_savedata.c
+src/game/ov175/wifibattlematch_net.c	1007	DREAM_WORLD_SAVE_GetBlock	pointee,ret	struct Sub02009448Obj* (void*)	struct DreamWorldSave* (struct SaveControl*)	src/game/arm9/game_sync.c
+src/game/ov175/wifibattlematch_net.c	1008	DREAM_WORLD_SAVE_GetPending	pointee	u8 (struct Sub02009210Obj*)	u8 (struct DreamWorldSave*)	src/game/arm9/dream_world_save.c
 src/game/ov175/wifibattlematch_net.c	1012	MSGDATA_AllocString	ret	void* (struct MsgBank*, u32)	struct Strbuf* (struct MsgBank*, u32)	src/game/arm9/msgdata.c
 src/game/ov175/wifibattlematch_net.c	1013	STRBUF_ToChars	pointee	void (struct U16Vec*, u16*, u32)	void (struct Strbuf*, u16*, u32)	src/game/arm9/strbuf.c
 src/game/ov175/wifibattlematch_net.c	1014	STRBUF_Delete	pointee	void (struct U16Vec*)	void (struct Strbuf*)	src/game/arm9/strbuf.c

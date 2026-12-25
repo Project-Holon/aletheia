@@ -38,8 +38,8 @@
  *   MI_CpuFill8      0x02082BCC  arm
  *   GAME_DATA_Create     0x020124F4  thumb
  *   GAME_DATA_GetSaveControl     0x02012EBC  thumb
- *   GAME_SYNC_GetBlock     0x02009448  thumb
- *   BLOCK20_SAVEDATA_GetPending  0x020092EC  thumb
+ *   DREAM_WORLD_SAVE_GetBlock     0x02009448  thumb
+ *   DREAM_WORLD_SAVE_GetPending  0x020092EC  thumb
  *   GFL_NET_ERR_ShowScreen 0x0200F7B8  thumb
  *   GFL_NET_GetRunState    0x0203CD98  arm
  *   ov115_id         0x00000073  data  a1
@@ -54,7 +54,7 @@
 
 struct Link;
 struct SaveControl;
-struct GameSyncData;
+struct DreamWorldSave;
 
 struct GameData;
 /* the 0x14-byte net_save.c task object */
@@ -80,8 +80,8 @@ struct Proc;
 #include "procsys.h"
 #include "mi_memory.h"
 #include "game_sync.h"
-struct CgearSaveBlock;
-#include "block20_savedata.h"
+struct DreamWorldSave;
+#include "dream_world_save.h"
 #include "net.h"
 
 void GFL_NET_SAVE_SetStep(struct NetSaveTask *task, void (*step)(struct NetSaveTask *task));
@@ -321,7 +321,7 @@ int GFL_NET_SAVE_InitWork(void *proc)
     work->heapId = 0x67;
     gameData = GAME_DATA_Create(0x67);
     work->gameData = gameData;
-    if (BLOCK20_SAVEDATA_GetPending((struct CgearSaveBlock *)(GAME_SYNC_GetBlock(GAME_DATA_GetSaveControl(gameData)))) != 0) {
+    if (DREAM_WORLD_SAVE_GetPending((struct DreamWorldSave *)(DREAM_WORLD_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData)))) != 0) {
         work->state = 1;
         work->skipFinalSave = 1;
     } else {

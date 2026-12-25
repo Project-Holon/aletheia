@@ -129,7 +129,7 @@
  *   POKE_TOOL_EncodePartyParam  0x02017D70  thumb
  *   POKE_PERSONAL_LoadFormTable 0x0201AF80 thumb
  *   ZUKAN_SAVE_IsNationalDexEnabled 0x0200CA38 thumb
- *   BLOCK20_SAVEDATA_TestBit 0x020092AC thumb
+ *   DREAM_WORLD_SAVE_TestBit 0x020092AC thumb
  *   BOX2_SEQ_SetSlotDrawPriorityB 0x021EC7B8 thumb
  *   BOX2_SEQ_GetSlotPos 0x021EC548 thumb
  *   BOX2_UI_IsTopBarMid 0x021EF4A4 thumb
@@ -385,7 +385,7 @@ struct DispVram;
 #include "../arm9/poke_tool.h"
 #include "../arm9/zukan_save.h"
 #include "../arm9/poke_personal.h"
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 #include "../arm9/file_util.h"
 #include "../arm9/touchpanel.h"
 #include "../ov010/namein_setup.h"
@@ -1785,7 +1785,7 @@ void BOX2_MAIN_DeleteFormTable(BoxTask *task)
     GFL_HEAP_Free((void *)task->work->formTable);
 }
 
-int BOX2_MAIN_GetBoxValue(char *task, u32 a) { u16 n;n=BOX2_MAIN_GetPartyValueAt((void ***)task,a,((BoxTask *)task)->curBox,5,0);return BLOCK20_SAVEDATA_TestBit(*(u8 * *)&((BoxTask *)task)->params->pickerBuffer,n); }
+int BOX2_MAIN_GetBoxValue(char *task, u32 a) { u16 n;n=BOX2_MAIN_GetPartyValueAt((void ***)task,a,((BoxTask *)task)->curBox,5,0);return DREAM_WORLD_SAVE_TestBit(*(u8 * *)&((BoxTask *)task)->params->pickerBuffer,n); }
 
 int BOX2_MAIN_WaitCursorMove(BoxTask *task)
 {

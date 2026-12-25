@@ -1,7 +1,7 @@
 /*
  * file:     game_sync.c
  * unit:     yes
- * function: GAME_SYNC_GetBlock, WIFI_HISTORY_GetBlockSize, WIFI_HISTORY_ClearBlock
+ * function: DREAM_WORLD_SAVE_GetBlock, WIFI_HISTORY_GetBlockSize, WIFI_HISTORY_ClearBlock
  * address:  0x02009448
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -21,12 +21,12 @@
 #define GAME_SYNC_BLOCK_ID 0x23
 
 /*
- * Two save blocks meet here.  GAME_SYNC_GetBlock fetches block 0x23, the Game Sync
- * (Dream World) block of 0x1AC bytes laid out in block20_savedata.c.  The size and the
+ * Two save blocks meet here.  DREAM_WORLD_SAVE_GetBlock fetches block 0x23, the Game Sync
+ * (Dream World) block of 0x1AC bytes laid out in dream_world_save.c.  The size and the
  * clear after it are the save table's functions for block 0x1D, the Wi-Fi history of
  * 0x1338 bytes laid out in wifi_history.c.
  */
-struct GameSyncData;
+struct DreamWorldSave;
 
 struct WifiHistoryBlock {
     u8 data[0x1338];
@@ -36,7 +36,7 @@ struct WifiHistoryBlock {
 
 #include "mi_memory.h"
 
-struct GameSyncData *GAME_SYNC_GetBlock(struct SaveControl *saveControl);
+struct DreamWorldSave *DREAM_WORLD_SAVE_GetBlock(struct SaveControl *saveControl);
 
 u32 WIFI_HISTORY_GetBlockSize(void);
 
@@ -72,7 +72,7 @@ static inline void MI_CpuClear32(void *dest, u32 size)
  *   python tools/match.py tu --src src/matched/unit_02009448.c \
  *       --addr 0x02009448 --thumb
  */
-struct GameSyncData *GAME_SYNC_GetBlock(struct SaveControl *saveControl)
+struct DreamWorldSave *DREAM_WORLD_SAVE_GetBlock(struct SaveControl *saveControl)
 {
     return SAVE_CONTROL_GetBlock(saveControl, GAME_SYNC_BLOCK_ID);
 }

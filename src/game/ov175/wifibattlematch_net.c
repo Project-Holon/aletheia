@@ -65,8 +65,8 @@
  *   WIFIBATTLEMATCH_UTIL_GetBusy 0x021E8844 thumb ov177
  *   WIFIBATTLEMATCH_UTIL_CommitRequest 0x021E8AB8 thumb ov177
  *   GAME_DATA_GetSaveControl 0x02012EBC thumb
- *   GAME_SYNC_GetBlock 0x02009448 thumb
- *   BLOCK20_SAVEDATA_GetPending 0x020092EC thumb
+ *   DREAM_WORLD_SAVE_GetBlock 0x02009448 thumb
+ *   DREAM_WORLD_SAVE_GetPending 0x020092EC thumb
  *   POKE_REGULATION_GetDataSize 0x0201A918 thumb
  *   MI_CpuCopy8 0x02082D44 arm
  *   STRBUF_GetEosChar 0x02045A98 arm
@@ -361,7 +361,7 @@
 #include "../arm9/fade.h"
 struct SaveControl;
 #include "../arm9/game_sync.h"
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 #include "../arm9/poke_regulation.h"
 #include "../arm9/strbuf.h"
 #include "../arm9/bmp_oam.h"

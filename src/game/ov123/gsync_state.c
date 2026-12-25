@@ -44,9 +44,9 @@
  *   GFL_USE_PushBgm  0x02005E64  thumb
  *   GFL_USE_CancelChangeAndPlayBgm  0x02005D90  thumb
  *   gGsyncStateAllocSource 0x021DAB78 data a1
- *   BLOCK20_SAVEDATA_GetPokemon 0x02009290 thumb
- *   BLOCK20_SAVEDATA_SetActive 0x020092F8 thumb
- *   BLOCK20_SAVEDATA_SetSavedValue 0x020093D4 thumb
+ *   DREAM_WORLD_SAVE_GetPokemon 0x02009290 thumb
+ *   DREAM_WORLD_SAVE_SetActive 0x020092F8 thumb
+ *   DREAM_WORLD_SAVE_SetSavedValue 0x020093D4 thumb
  *   NHTTP_RAP_GetResultCode 0x021B99DC thumb ov114
  *   NHTTP_RAP_PollConnection 0x021B9790 thumb ov114
  *   NHTTP_RAP_GetRecvBuffer 0x021B97F4 thumb ov114
@@ -54,7 +54,7 @@
  *   NHTTP_RAP_GetConnection 0x021B973C thumb ov114
  *   NHTTP_RAP_StartConnection 0x021B9748 thumb ov114
  *   NHTTP_AddPostDataRaw 0x021BE79C arm ov114
- *   BLOCK20_SAVEDATA_SetMode 0x020092D0 thumb
+ *   DREAM_WORLD_SAVE_SetMode 0x020092D0 thumb
  *   CGEAR_SAVE_SetGsyncState 0x020090F8 thumb
  *   GF_STANDARD_CalcCrc16 0x0203F1FC arm
  *   CGEAR_SAVE_SetGsyncId 0x02009108 thumb
@@ -67,11 +67,11 @@
  *   gGsyncMusicalSaveName 0x021DAB90 data a1
  *   gGsyncZukanSkinName 0x021DAB9C data a1
  *   CGEAR_SKIN_SAVE_GetSize 0x0200C6E4 thumb
- *   BLOCK20_SAVEDATA_GetRecord 0x02009390 thumb
- *   BLOCK20_SAVEDATA_SetRecord 0x020093A8 thumb
- *   BLOCK20_SAVEDATA_SetProgress 0x020093F0 thumb
+ *   DREAM_WORLD_SAVE_GetRecord 0x02009390 thumb
+ *   DREAM_WORLD_SAVE_SetRecord 0x020093A8 thumb
+ *   DREAM_WORLD_SAVE_SetProgress 0x020093F0 thumb
  *   GF_STANDARD_CompareBytes 0x0203EFC8 arm
- *   BLOCK20_SAVEDATA_SetEntry 0x02009348 thumb
+ *   DREAM_WORLD_SAVE_SetEntry 0x02009348 thumb
  *   TPOKE_DATA_Create 0x0202A128 thumb
  *   POKE_TOOL_GetPersonalParam 0x02019C90 thumb
  *   POKE_TOOL_FilterSpecies 0x02019D58 thumb
@@ -79,21 +79,21 @@
  *   SYMBOL_SAVE_GetBlock 0x0200E0B0 thumb
  *   SYMBOL_SAVE_WriteRecord 0x0200E1A8 thumb
  *   TPOKE_Delete 0x0202A170 thumb
- *   BLOCK20_SAVEDATA_GetSavedValue 0x020093D0 thumb
- *   BLOCK20_SAVEDATA_SetPending 0x020092E0 thumb
+ *   DREAM_WORLD_SAVE_GetSavedValue 0x020093D0 thumb
+ *   DREAM_WORLD_SAVE_SetPending 0x020092E0 thumb
  *   SAVE_CONTROL_GetWorkArea 0x020071D8 thumb
- *   BLOCK20_SAVEDATA_GetDateStamp 0x020093C8 thumb
+ *   DREAM_WORLD_SAVE_GetDateStamp 0x020093C8 thumb
  *   GF_STANDARD_GetCachedDate 0x0203F4E4 arm
  *   GF_STANDARD_GetDayOfYear 0x0203F540 arm
  *   GFL_NET_STATE_SetError 0x0203C9AC arm
  *   GFL_NET_STATE_SetErrorMode 0x0203C938 arm
- *   BLOCK20_SAVEDATA_GetProgress 0x020093D8 thumb
- *   BLOCK20_SAVEDATA_SetFlag 0x02009428 thumb
+ *   DREAM_WORLD_SAVE_GetProgress 0x020093D8 thumb
+ *   DREAM_WORLD_SAVE_SetFlag 0x02009428 thumb
  *   POKE_TOOL_CastToBoxParam 0x020185F0 thumb
- *   BLOCK20_SAVEDATA_SetPokemon 0x02009294 thumb
+ *   DREAM_WORLD_SAVE_SetPokemon 0x02009294 thumb
  *   NHTTP_RAP_Destroy  0x021B9838  thumb  ov114
  *   ov114_id 0x00000072 data
- *   BLOCK20_SAVEDATA_GetPending 0x020092EC thumb
+ *   DREAM_WORLD_SAVE_GetPending 0x020092EC thumb
  *   NHTTP_RAP_Create 0x021B9800 thumb ov114
  *   DWC_RAP_SetErrorCallback 0x02156DC4 thumb ov009
  *   gGsyncStateAssertTag 0x021DABA4 data a1
@@ -101,7 +101,7 @@
  *   DWC_RAPCOMMON_HandleNetError 0x02157170 thumb ov009
  *   GFL_NET_ERR_GetErrorLevel 0x0200FB24 thumb
  *   WIPE_SYS_Start 0x0202208C thumb
- *   GAME_SYNC_GetBlock 0x02009448 thumb
+ *   DREAM_WORLD_SAVE_GetBlock 0x02009448 thumb
  *   MUSICAL_DIST_SAVE_CreateFromData  0x0200C5C8  thumb  arm9
  *   POKE_TOOL_ClearPartyParam  0x02017528  thumb  arm9
  *   POKE_TOOL_GetBoxParam  0x020185F4  thumb  arm9
@@ -167,7 +167,7 @@
  *   POKE_TOOL_GetPartyParamSize  0x020173EC  thumb  arm9
  *   GAME_DATA_GetMyStatus  0x02012944  thumb  arm9
  *   BOX_SAVEDATA_FindFreeSlot  0x020076D0  thumb  arm9
- *   BLOCK20_SAVEDATA_GetBlock  0x02009210  thumb  arm9
+ *   CGEAR_SAVE_GetBlock  0x02009210  thumb  arm9
  *   BOX_SAVEDATA_SetPokemon  0x020075B0  thumb  arm9
  *   BOX_SAVEDATA_ClearPokemon  0x02007664  thumb  arm9
  *   BOX_SAVEDATA_AddPokemon  0x020074D8  thumb  arm9
@@ -176,9 +176,9 @@
  *   CONSOLE_STAMP_GetDailyClock  0x02008B14  thumb  arm9
  *   DAILY_CLOCK_HasAllowance  0x02008BD0  thumb  arm9
  *   RECORD_AddOne  0x02008DF0  thumb  arm9
- *   BLOCK20_SAVEDATA_GetBlockSize  0x02009228  thumb  arm9
- *   BLOCK20_SAVEDATA_CountEntries  0x02009370  thumb  arm9
- *   BLOCK20_SAVEDATA_SetDateStamp  0x020093CC  thumb  arm9
+ *   DREAM_WORLD_SAVE_GetBlockSize  0x02009228  thumb  arm9
+ *   DREAM_WORLD_SAVE_CountEntries  0x02009370  thumb  arm9
+ *   DREAM_WORLD_SAVE_SetDateStamp  0x020093CC  thumb  arm9
  *   ZUKAN_SKIN_SAVE_GetSize  0x0200E8B0  thumb  arm9
  */
 #include "../version.h"
@@ -275,15 +275,15 @@ struct _NHTTPRapSession;
 
 
 
-struct GameSyncData;
+struct DreamWorldSave;
 
 #include "../arm9/game_sync.h"
 
 #include "../arm9/box_savedata.h"
 
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 struct PokemonParam;
 
 
@@ -323,10 +323,10 @@ struct CGearSave;
 
 
 
-struct CgearSaveRecord;
+struct DreamWorldRecord;
 
 
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
 
 
@@ -826,7 +826,7 @@ void GSYNC_STATE_LoadReceivedMon(GsyncStateWork *state)
     void *monData;
     int monSize;
     int monValue;
-    saveSystem=GAME_SYNC_GetBlock(state->saveControl);
+    saveSystem=DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     if (state->receivedMon) {
         GFL_HEAP_Free(state->receivedMon);
         state->receivedMon=0;
@@ -834,7 +834,7 @@ void GSYNC_STATE_LoadReceivedMon(GsyncStateWork *state)
     if (BOX_SAVEDATA_FindFreeSlot(state->boxSave,&state->boxIndex,&state->slotIndex)) {
         monData=GFL_HEAP_Alloc(state->heapId,POKE_TOOL_GetPartyParamSize(),1,gGsyncStateAllocSource,PM_SRC_LINE(0x245, 0x23e));
         monSize=POKE_TOOL_GetPartyParamSize();
-        MI_CpuCopy8(BLOCK20_SAVEDATA_GetPokemon(saveSystem),monData,monSize);
+        MI_CpuCopy8(DREAM_WORLD_SAVE_GetPokemon(saveSystem),monData,monSize);
         if (state->messageArg) {
             monValue=POKE_TOOL_GetPartyValue(monData,158,0);
             if (monValue==100) state->messageArg=0;
@@ -848,15 +848,15 @@ void GSYNC_STATE_LoadReceivedMon(GsyncStateWork *state)
         }
         BOX_SAVEDATA_AddPokemon(state->boxSave,(struct BoxPokemon *)(POKE_TOOL_GetBoxParam(monData)));
         state->receivedMon=monData;
-        BLOCK20_SAVEDATA_SetActive(saveSystem,0);
-        BLOCK20_SAVEDATA_SetSavedValue(saveSystem,state->entryId);
+        DREAM_WORLD_SAVE_SetActive(saveSystem,0);
+        DREAM_WORLD_SAVE_SetSavedValue(saveSystem,state->entryId);
     }
 }
 
 void GSYNC_STATE_StateSaveFinishMessage(GsyncStateWork *state)
 {
     struct ClactAnimCommand animCallback;
-    GAME_SYNC_GetBlock(state->saveControl);
+    DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     if (GAME_DATA_SaveMain((*(void * *)&state->saveData))==2) {
         state->saveActive=0;
         state->saveInProgress=0;
@@ -882,7 +882,7 @@ void GSYNC_STATE_StatePollResponse(GsyncStateWork *state)
     if (GSYNC_STATE_HandleHttpError(state,NHTTP_RAP_GetResultCode(state->httpConnection))==0) {
         if (NHTTP_RAP_PollConnection(state->httpConnection)==0) {
             NHTTP_RAP_GetRecvBuffer(state->httpConnection);
-            GAME_SYNC_GetBlock(state->saveControl);
+            DREAM_WORLD_SAVE_GetBlock(state->saveControl);
             state->netDone=1;
             GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateSaveFinishMessage,PM_SRC_LINE(0x2ae, 0x2a7));
         }
@@ -922,20 +922,20 @@ void GSYNC_STATE_StateSaveStart(GsyncStateWork *state)
     int slotIndex;
     u8 *monHeader;
 #endif
-    saveSystem=GAME_SYNC_GetBlock(state->saveControl);
+    saveSystem=DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     state->saveInProgress=1;
     GSYNC_STATE_LoadReceivedMon(state);
     if(GSYNC_STATE_IsCommReady(state)==0) {
         GSYNC_STATE_StoreListEntries(saveSystem,(u8 *)(state->listBuffer));
         GSYNC_STATE_BuildMonEntries(state,saveSystem,(u8 *)(state->listBuffer));
         GSYNC_STATE_CopyMonRecord(saveSystem,(char *)(state->listBuffer));
-        BLOCK20_SAVEDATA_SetMode(saveSystem,*(u8 *)(state->listBuffer+0x5a));
+        DREAM_WORLD_SAVE_SetMode(saveSystem,*(u8 *)(state->listBuffer+0x5a));
     }
 #if LANGUAGE != LANGUAGE_JAPANESE
     else {
         monHeader=((GsyncConn *)state->connection)->recvList;
         GSYNC_STATE_BuildMonEntry(state,saveSystem,((GsyncMonHeader *)monHeader)->species,monHeader[7],monHeader[6],((GsyncMonHeader *)monHeader)->arg,GFL_USE_GetRandom(8));
-        for(slotIndex=0;slotIndex<20;slotIndex++) BLOCK20_SAVEDATA_SetEntry((struct CgearSaveBlock *)saveSystem,slotIndex,*(u16 *)(monHeader+8+slotIndex*2),monHeader[0x30+slotIndex]);
+        for(slotIndex=0;slotIndex<20;slotIndex++) DREAM_WORLD_SAVE_SetEntry((struct DreamWorldSave *)saveSystem,slotIndex,*(u16 *)(monHeader+8+slotIndex*2),monHeader[0x30+slotIndex]);
     }
 #endif
     state->saveActive=1;
@@ -960,7 +960,7 @@ void GSYNC_STATE_StateExtraSaveMain(GsyncStateWork *state)
     struct SaveControl *saveControl = GAME_DATA_GetSaveControl((struct GameData *)(state->saveData));
     if(GAME_DATA_PartSaveMain((struct GameData *)(state->saveData),4)==2) {
         SAVE_CONTROL_DeleteExtraSaveBuffered(saveControl,4);
-        CGEAR_SAVE_SetGsyncState((struct CGearSave *)BLOCK20_SAVEDATA_GetBlock((void *)saveControl),1);
+        CGEAR_SAVE_SetGsyncState(CGEAR_SAVE_GetBlock((void *)saveControl),1);
         GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateFreeReceivedMon,PM_SRC_LINE(0x333, 0x31a));
     }
 }
@@ -984,7 +984,7 @@ void GSYNC_STATE_StateExtraSaveLoadStart(GsyncStateWork *state)
     state->iconBuffer=buffer;
     SAVE_CONTROL_LoadExtraSaveWithBuffer(saveControl,4,state->heapId,buffer,0x3000);
     MI_CpuCopy8(downloadData,buffer,0x2600);
-    CGEAR_SAVE_SetGsyncId((struct CGearSave *)BLOCK20_SAVEDATA_GetBlock((void *)saveControl),checksum);
+    CGEAR_SAVE_SetGsyncId(CGEAR_SAVE_GetBlock((void *)saveControl),checksum);
     GAME_DATA_PartSaveStart((struct GameData *)state->saveData,4);
     GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateExtraSaveMain,PM_SRC_LINE(0x355, 0x33c));
 }
@@ -1199,18 +1199,18 @@ void GSYNC_STATE_CopyMonRecord(void *saveSystem, char *records)
     int changed = 0;
     int slotIndex;
     for (slotIndex = 0; slotIndex < 5; slotIndex++) {
-        if (GF_STANDARD_CompareBytes((const u8 *)BLOCK20_SAVEDATA_GetRecord(saveSystem, slotIndex), (const u8 *)(records + 0x98 + slotIndex * 26), 26)) {
+        if (GF_STANDARD_CompareBytes((const u8 *)DREAM_WORLD_SAVE_GetRecord(saveSystem, slotIndex), (const u8 *)(records + 0x98 + slotIndex * 26), 26)) {
             changed = 1;
             break;
         }
     }
     if (changed) {
-        for (slotIndex = 0; slotIndex < 5; slotIndex++) BLOCK20_SAVEDATA_SetRecord(saveSystem, slotIndex, records + 0x98 + slotIndex * 26);
-        BLOCK20_SAVEDATA_SetProgress(saveSystem, 127);
+        for (slotIndex = 0; slotIndex < 5; slotIndex++) DREAM_WORLD_SAVE_SetRecord(saveSystem, slotIndex, records + 0x98 + slotIndex * 26);
+        DREAM_WORLD_SAVE_SetProgress(saveSystem, 127);
     }
 }
 
-int GSYNC_STATE_StoreListEntries(void *saveSystem,u8 *listBuffer) { int slotIndex,found; u16 species; found=0; for(slotIndex=0;slotIndex<20;slotIndex++) { species=*(u16 *)(listBuffer+92+slotIndex*2); if(species!=0 && species<=626) { BLOCK20_SAVEDATA_SetEntry((struct CgearSaveBlock *)saveSystem,slotIndex,species,listBuffer[132+slotIndex]); found=1; } } return found; }
+int GSYNC_STATE_StoreListEntries(void *saveSystem,u8 *listBuffer) { int slotIndex,found; u16 species; found=0; for(slotIndex=0;slotIndex<20;slotIndex++) { species=*(u16 *)(listBuffer+92+slotIndex*2); if(species!=0 && species<=626) { DREAM_WORLD_SAVE_SetEntry((struct DreamWorldSave *)saveSystem,slotIndex,species,listBuffer[132+slotIndex]); found=1; } } return found; }
 
 int GSYNC_STATE_HasListEntry(void *saveSystem,GsyncWireList *list) { int slotIndex,found; u16 species; found=0; for(slotIndex=0;slotIndex<20;slotIndex++) { species=list->iconSpecies[slotIndex]; if(species!=0 && species<=626) found=1; } return found; }
 
@@ -1258,7 +1258,7 @@ void GSYNC_STATE_PrepareReceivedList(GsyncStateWork *state, void *saveSystem, Gs
     }
     if (list->skipUpdate != 0) goto unchanged;
     statusWord = list->statusWord;
-    if (statusWord == BLOCK20_SAVEDATA_GetSavedValue(saveSystem)) goto unchanged;
+    if (statusWord == DREAM_WORLD_SAVE_GetSavedValue(saveSystem)) goto unchanged;
     {
         state->entryId = statusWord;
         state->wantMusical = list->wantMusical;
@@ -1289,7 +1289,7 @@ int GSYNC_STATE_UpdateCurrentEntry(GsyncStateWork *state)
     int slotIndex, otherIndex;
     u8 *monHeader;
     void *saveSystem;
-    saveSystem = GAME_SYNC_GetBlock(state->saveControl);
+    saveSystem = DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     monHeader = ((GsyncConn *)state->connection)->recvList;
     GSYNC_STATE_BuildMonEntry(state, saveSystem, ((GsyncMonHeader *)monHeader)->species, monHeader[7], monHeader[6], ((GsyncMonHeader *)monHeader)->arg, GFL_USE_GetRandom(8));
     for (slotIndex = 0; slotIndex < 20; slotIndex++) {
@@ -1300,7 +1300,7 @@ int GSYNC_STATE_UpdateCurrentEntry(GsyncStateWork *state)
         }
     }
     for (slotIndex = 0; slotIndex < 20; slotIndex++)
-        BLOCK20_SAVEDATA_SetEntry((struct CgearSaveBlock *)saveSystem, slotIndex, *(u16 *)(monHeader + 8 + slotIndex * 2), monHeader[0x30 + slotIndex]);
+        DREAM_WORLD_SAVE_SetEntry((struct DreamWorldSave *)saveSystem, slotIndex, *(u16 *)(monHeader + 8 + slotIndex * 2), monHeader[0x30 + slotIndex]);
     return 1;
 }
 #else
@@ -1308,7 +1308,7 @@ int GSYNC_STATE_UpdateCurrentEntry(GsyncStateWork *state)
 {
     int slotIndex, otherIndex;
     char *list;
-    GAME_SYNC_GetBlock(state->saveControl);
+    DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     list = (char *)((GsyncConn *)state->connection)->recvList;
     for (slotIndex = 0; slotIndex < 20; slotIndex++) {
         for (otherIndex = slotIndex + 1; otherIndex < 20; otherIndex++) {
@@ -1331,7 +1331,7 @@ void GSYNC_STATE_StateReceiveList(GsyncStateWork *state)
         if (GSYNC_STATE_HandleHttpError(state,NHTTP_RAP_GetResultCode(state->httpConnection))) return;
         if (NHTTP_RAP_PollConnection(state->httpConnection)) return;
         response=(char *)NHTTP_RAP_GetRecvBuffer((struct _NHTTPRapSession *)(state->httpConnection));
-        saveSystem=GAME_SYNC_GetBlock(state->saveControl);
+        saveSystem=DREAM_WORLD_SAVE_GetBlock(state->saveControl);
         listData=response+0x80;
         listBuffer=GFL_HEAP_Alloc(state->heapId,0x11c,1,gGsyncStateAllocSource,PM_SRC_LINE(0x573, 0x556));
         (*(void * *)&state->listBuffer)=listBuffer;
@@ -1466,7 +1466,7 @@ void GSYNC_STATE_StateShowEmptyMessage(GsyncStateWork *state)
     GSYNC_DISP_CreateSlotActor((GsyncDispWork *)((u8 *)(state->displayWork)), 12);
     GSYNC_DISP_CreateSlotActor((GsyncDispWork *)((u8 *)(state->displayWork)), 6);
     GSYNC_DISP_CreateSlotActor((GsyncDispWork *)((u8 *)(state->displayWork)), 8);
-    if (BLOCK20_SAVEDATA_CountEntries((struct CgearSaveBlock *)GAME_SYNC_GetBlock(state->saveControl)))
+    if (DREAM_WORLD_SAVE_CountEntries((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(state->saveControl)))
         GSYNC_MESSAGE_PrintStreamId((GsyncMessageWork *)(state->messageWork), 21);
     else
         GSYNC_MESSAGE_PrintStreamId((GsyncMessageWork *)(state->messageWork), 10);
@@ -1484,7 +1484,7 @@ void GSYNC_STATE_StateWaitInputClearWindow(GsyncStateWork *state)
 {
     if (KEY_GetTrg() != 0 || TOUCHPANEL_GetTrg() != 0) {
         GSYNC_MESSAGE_ClearWindow((GsyncMessageWork *)(state->messageWork));
-        BLOCK20_SAVEDATA_SetPending((struct CgearSaveBlock *)GAME_SYNC_GetBlock(state->saveControl), 1);
+        DREAM_WORLD_SAVE_SetPending((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(state->saveControl), 1);
         state->responseValid = 1;
         GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateSendFinalRequest, PM_SRC_LINE(0x6a2, 0x685));
     }
@@ -1719,7 +1719,7 @@ void GSYNC_STATE_StateSendFinalRequest(GsyncStateWork *state)
         GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateWaitMessageThenPrintSecond,PM_SRC_LINE(0x85c, 0x827));
         return;
     }
-    rtcPacked=BLOCK20_SAVEDATA_GetDateStamp((struct CgearSaveBlock *)GAME_SYNC_GetBlock(state->saveControl));
+    rtcPacked=DREAM_WORLD_SAVE_GetDateStamp((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(state->saveControl));
     saved.year=(u8)(rtcPacked>>24);
     saved.month=(u8)(rtcPacked>>16);
     saved.day=(u8)(rtcPacked>>8);
@@ -1801,13 +1801,13 @@ void GSYNC_STATE_StateTrainerRecordSaveStart(GsyncStateWork *state)
 {
     void *saveSystem;
     struct GsyncRtcDate date;
-    saveSystem=GAME_SYNC_GetBlock(state->saveControl);
+    saveSystem=DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     state->monStored=0;
     GF_STANDARD_GetCachedDate((RTCDate *)&date);
-    BLOCK20_SAVEDATA_SetDateStamp(saveSystem, (date.year << 24) | ((date.month & 255) << 16) | ((date.day & 255) << 8) | date.week);
-    if (BLOCK20_SAVEDATA_GetProgress(saveSystem)!=127) {
-        BLOCK20_SAVEDATA_SetFlag(saveSystem,1);
-        BLOCK20_SAVEDATA_SetProgress(saveSystem,126);
+    DREAM_WORLD_SAVE_SetDateStamp(saveSystem, (date.year << 24) | ((date.month & 255) << 16) | ((date.day & 255) << 8) | date.week);
+    if (DREAM_WORLD_SAVE_GetProgress(saveSystem)!=127) {
+        DREAM_WORLD_SAVE_SetFlag(saveSystem,1);
+        DREAM_WORLD_SAVE_SetProgress(saveSystem,126);
     }
     state->progressPercent=50;
     RECORD_AddOne(GAME_DATA_GetTrainerRecord((*(void * *)&state->saveData)),119);
@@ -1820,7 +1820,7 @@ void GSYNC_STATE_StateReceiveRecordResponse(GsyncStateWork *state)
 {
     char *response;
     int resultCode;
-    GAME_SYNC_GetBlock(state->saveControl);
+    DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     GSYNC_DISP_UpdateParticles(state->displayWork);
     if (GSYNC_STATE_IsCommIdleWithTarget(state)) {
         if (state->waitTicks==0) {
@@ -1871,7 +1871,7 @@ void GSYNC_STATE_StateSendRecordRequest(GsyncStateWork *state)
 {
     int workAreaSize;
     void *workArea;
-    GAME_SYNC_GetBlock(state->saveControl);
+    DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     if (GSYNC_MESSAGE_UpdateStream((GsyncMessageWork *)(state->messageWork))) {
         state->waitTicks=0;
         if (GSYNC_STATE_IsConnectionAlive(state)) {
@@ -1927,7 +1927,7 @@ void GSYNC_STATE_StateStoreReceivedMon(GsyncStateWork *state)
     void *saveSystem;
     void *monData;
     void *boxMon;
-    saveSystem=GAME_SYNC_GetBlock(state->saveControl);
+    saveSystem=DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     if (state->receivedMon) {
         GFL_HEAP_Free(state->receivedMon);
         state->receivedMon=0;
@@ -1935,10 +1935,10 @@ void GSYNC_STATE_StateStoreReceivedMon(GsyncStateWork *state)
     boxMon=BOX_SAVEDATA_GetPokemon(state->boxSave,state->boxIndex,state->slotIndex);
     if (boxMon) {
         monData=POKE_TOOL_CreateFromBoxParam(boxMon,state->heapId);
-        BLOCK20_SAVEDATA_SetPokemon(saveSystem,monData);
+        DREAM_WORLD_SAVE_SetPokemon(saveSystem,monData);
         state->receivedMon=monData;
         BOX_SAVEDATA_ClearPokemon(state->boxSave,state->boxIndex,state->slotIndex);
-        BLOCK20_SAVEDATA_SetActive(saveSystem,1);
+        DREAM_WORLD_SAVE_SetActive(saveSystem,1);
         state->monStored=1;
     }
     GSYNC_DISP_CreateSlotActor((GsyncDispWork *)(state->displayWork),0);
@@ -1963,17 +1963,17 @@ void GSYNC_STATE_CommitReceivedMon(GsyncStateWork *state)
 {
     void *saveSystem;
     void *monData;
-    saveSystem=GAME_SYNC_GetBlock(state->saveControl);
+    saveSystem=DREAM_WORLD_SAVE_GetBlock(state->saveControl);
     if (state->receivedMonCopy) {
-        MI_CpuCopy8(state->receivedMonCopy,saveSystem,BLOCK20_SAVEDATA_GetBlockSize());
+        MI_CpuCopy8(state->receivedMonCopy,saveSystem,DREAM_WORLD_SAVE_GetBlockSize());
         GFL_HEAP_Free(state->receivedMonCopy);
         state->receivedMonCopy=0;
     }
     if (state->monStored) {
-        monData=BLOCK20_SAVEDATA_GetPokemon(saveSystem);
+        monData=DREAM_WORLD_SAVE_GetPokemon(saveSystem);
         BOX_SAVEDATA_SetPokemon(state->boxSave,state->boxIndex,state->slotIndex,POKE_TOOL_GetBoxParam(monData));
         POKE_TOOL_ClearPartyParam(monData);
-        BLOCK20_SAVEDATA_SetActive(saveSystem,0);
+        DREAM_WORLD_SAVE_SetActive(saveSystem,0);
         state->monStored=0;
     }
 }
@@ -2000,9 +2000,9 @@ int GSYNC_STATE_ProcInit(void *procSys,int unused,GsyncConn *connection)
         (state->boxSave)=(void *)GAME_DATA_GetBoxManager(connection->saveData);
         state->boxIndex=connection->boxIndex;
         state->slotIndex=connection->slotIndex;
-        state->responsePending=BLOCK20_SAVEDATA_GetPending((struct CgearSaveBlock *)GAME_SYNC_GetBlock(state->saveControl));
+        state->responsePending=DREAM_WORLD_SAVE_GetPending((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(state->saveControl));
         state->responseValid=state->responsePending;
-        GAME_SYNC_GetBlock(state->saveControl);
+        DREAM_WORLD_SAVE_GetBlock(state->saveControl);
         switch (connection->state) {
         case 0:
             if (!profileValue) GF_PANIC_Fail(PM_LANG_JA(gGsyncStateAssertTag, str_ja_021DAA24),PM_SRC_LINE(0, 0xa4d),PM_LANG_JA(gGsyncStateAssertTag, str_ja_021DAA68));

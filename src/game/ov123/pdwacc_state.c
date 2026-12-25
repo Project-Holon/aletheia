@@ -35,7 +35,7 @@
  *   NHTTP_RAP_StartConnection 0x021B9748 thumb ov114
  *   NHTTP_AddPostDataRaw 0x021BE79C arm ov114
  *   GAME_DATA_GetSaveControl 0x02012EBC thumb
- *   BLOCK20_SAVEDATA_SetPending 0x020092E0 thumb
+ *   DREAM_WORLD_SAVE_SetPending 0x020092E0 thumb
  *   SAVE_CONTROL_GetWorkArea 0x020071D8 thumb
  *   NHTTP_RAP_Destroy  0x021B9838  thumb  ov114
  *   ov114_id 0x00000072 data
@@ -45,7 +45,7 @@
  *   GFL_NET_ERR_GetErrorLevel 0x0200FB24 thumb
  *   WIPE_SYS_Start 0x0202208C thumb
  *   GFL_USE_FadeOutBgm 0x02005E30 thumb
- *   GAME_SYNC_GetBlock 0x02009448 thumb
+ *   DREAM_WORLD_SAVE_GetBlock 0x02009448 thumb
  *   WIPE_SetBrightnessFadeOut  0x0202223C  thumb  arm9
  *   APP_TASKMENU_CloseMenu  0x02027858  thumb  arm9
  *   APP_TASKMENU_UpdateMenu  0x02027974  thumb  arm9
@@ -112,7 +112,7 @@ struct _NHTTPRapSession;
 #include "../ov114/nhttp_rap.h"
 
 #include "../arm9/gfl_use.h"
-struct GameSyncData;
+struct DreamWorldSave;
 
 #include "../arm9/game_sync.h"
 
@@ -124,9 +124,9 @@ struct _NHTTPConnection;
 
 
 #include "../ov114/d_nhttp.h"
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 struct MyStatus;
 
 
@@ -269,7 +269,7 @@ void PDWACC_STATE_StateSaveStart(PdwaccProc *proc) { if(PDWACC_MESSAGE_UpdateStr
 
 void PDWACC_STATE_StateRestartTimeIcon(PdwaccProc *proc) { PDWACC_MESSAGE_PrintStream(proc->message,6); PDWACC_MESSAGE_RestartTimeIcon(proc->message); PDWACC_STATE_ChangeState(proc,PDWACC_STATE_StateSaveStart,0x112); }
 
-void PDWACC_STATE_StateWaitInputClearWindow(PdwaccProc *proc) { if(KEY_GetTrg()) { PDWACC_MESSAGE_ClearWindow(proc->message); BLOCK20_SAVEDATA_SetPending((struct CgearSaveBlock *)GAME_SYNC_GetBlock(proc->saveControl),1); PDWACC_STATE_ChangeState(proc,PDWACC_STATE_StateRestartTimeIcon,0x11a); } }
+void PDWACC_STATE_StateWaitInputClearWindow(PdwaccProc *proc) { if(KEY_GetTrg()) { PDWACC_MESSAGE_ClearWindow(proc->message); DREAM_WORLD_SAVE_SetPending((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(proc->saveControl),1); PDWACC_STATE_ChangeState(proc,PDWACC_STATE_StateRestartTimeIcon,0x11a); } }
 
 void PDWACC_STATE_StateWaitInputPrintNumbers(PdwaccProc *proc) { if(KEY_GetTrg()) { PDWACC_MESSAGE_PrintNumberWindows(proc->message,proc->profileId,proc->profileId); PDWACC_MESSAGE_PrintInWindow(proc->message,9); PDWACC_STATE_ChangeState(proc,PDWACC_STATE_StateWaitInputClearWindow,0x12a); } }
 

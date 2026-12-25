@@ -65,8 +65,8 @@
  *   WIFIBATTLEMATCH_UTIL_GetBusy 0x021E8844 thumb ov177
  *   WIFIBATTLEMATCH_UTIL_CommitRequest 0x021E8AB8 thumb ov177
  *   GAME_DATA_GetSaveControl 0x02012EBC thumb
- *   GAME_SYNC_GetBlock 0x02009448 thumb
- *   BLOCK20_SAVEDATA_GetPending 0x020092EC thumb
+ *   DREAM_WORLD_SAVE_GetBlock 0x02009448 thumb
+ *   DREAM_WORLD_SAVE_GetPending 0x020092EC thumb
  *   POKE_REGULATION_GetDataSize 0x0201A918 thumb
  *   MI_CpuCopy8 0x02082D44 arm
  *   STRBUF_GetEosChar 0x02045A98 arm
@@ -406,7 +406,7 @@
 #include "../arm9/fade.h"
 struct SaveControl;
 #include "../arm9/game_sync.h"
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 #include "../arm9/poke_regulation.h"
 #include "../arm9/strbuf.h"
 #include "../arm9/bmp_oam.h"
@@ -723,7 +723,7 @@ void WIFIBATTLEMATCH_NET_TaskStepRatingCheckPartyOnServer(WifibattlematchCallbac
     u32 result;
     switch (*state) {
     case 0:
-        if (BLOCK20_SAVEDATA_GetPending((const struct CgearSaveBlock *)GAME_SYNC_GetBlock((struct SaveControl *)(GAME_DATA_GetSaveControl(params->save->gameData))))) *state = 1;
+        if (DREAM_WORLD_SAVE_GetPending((const struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock((struct SaveControl *)(GAME_DATA_GetSaveControl(params->save->gameData))))) *state = 1;
         else *state = 6;
         break;
     case 1: WIFIBATTLEMATCH_UTIL_PrintMessage(task->util, task->msgBank, 41, 1); *state = 14; WIFIBATTLEMATCH_UTIL_SetRequest(sys, 2); break;
@@ -2355,7 +2355,7 @@ void WIFIBATTLEMATCH_NET_CompStepFetchRapPair(WifibattlematchCallback *sys, int 
     int result;
     switch(*state) {
     case 0:
-        if(BLOCK20_SAVEDATA_GetPending((const struct CgearSaveBlock *)GAME_SYNC_GetBlock((struct SaveControl *)(GAME_DATA_GetSaveControl(ctx->save->gameData))))) *state=1;
+        if(DREAM_WORLD_SAVE_GetPending((const struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock((struct SaveControl *)(GAME_DATA_GetSaveControl(ctx->save->gameData))))) *state=1;
         else *state=5;
         break;
     case 1: WIFIBATTLEMATCH_UTIL_PrintMessage(comp->textObj,comp->msgBank,0x36,2); *state=2; break;

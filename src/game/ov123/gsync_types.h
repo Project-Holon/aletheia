@@ -58,7 +58,7 @@ typedef struct GsyncStateWork {
     u8 hasListEntry;            /* 0x0A9, GSYNC_STATE_HasListEntry result */
     u8 monStored;               /* 0x0AA, set by GSYNC_STATE_StateStoreReceivedMon */
     u8 saveInProgress;          /* 0x0AB, set while a save is running */
-    u8 responsePending;         /* 0x0AC, response flag copied from BLOCK20_SAVEDATA_GetPending */
+    u8 responsePending;         /* 0x0AC, response flag copied from DREAM_WORLD_SAVE_GetPending */
     u8 saveActive;              /* 0x0AD, save must be cancelled on input */
     u8 netDone;                 /* 0x0AE, network step finished */
     u8 responseValid;           /* 0x0AF, last response was accepted */

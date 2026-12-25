@@ -60,7 +60,7 @@
  *   INTRUDE_COMM_CheckEntryAllowed  0x02158318  thumb  ov010
  *   DWCi_IsFold  0x02035390  arm
  *   UI_IsPowerConnected  0x020353B0  arm
- *   BLOCK20_SAVEDATA_GetBlockFromSys  0x0200921C  thumb
+ *   CGEAR_SAVE_GetBlockFromGameData  0x0200921C  thumb
  *   CGEAR_SAVE_GetObtained  0x020090E0  thumb
  *   GFL_NET_GetRunState     0x0203CD98  arm
  *   GAME_COMM_GetKind     0x02026454  thumb
@@ -187,9 +187,9 @@ extern void ISS_SYS_Update(void *issSystem); /* original prototype; the definiti
 #include "../ov010/intrude_comm_query.h"
 
 
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
-#include "block20_savedata.h"
+#include "dream_world_save.h"
 struct CGearSave;
 
 #include "cgear_save.h"
@@ -963,7 +963,7 @@ u32 GAMESYSTEM_CanStartAutoComm(struct GameSystem *gameSystem)
      && GAMESYSTEM_IsAlwaysNetFlagSet(gameSystem) == 1
      && INTRUDE_COMM_CheckEntryAllowed(gameSystem) == 1
      && !(DWCi_IsFold() == 1 && UI_IsPowerConnected() == 1)) {
-        if (CGEAR_SAVE_GetObtained((struct CGearSave *)BLOCK20_SAVEDATA_GetBlockFromSys(gameSystem->gameData)) != 0) {
+        if (CGEAR_SAVE_GetObtained(CGEAR_SAVE_GetBlockFromGameData(gameSystem->gameData)) != 0) {
             return 1;
         }
     }

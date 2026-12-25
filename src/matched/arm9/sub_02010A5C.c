@@ -15,8 +15,8 @@
  *   MI_CpuFill8  0x02082BCC  arm
  *   sub_020124F4   0x020124F4  thumb
  *   sub_02012EBC   0x02012EBC  thumb
- *   GAME_SYNC_GetBlock   0x02009448  thumb
- *   BLOCK20_SAVEDATA_GetPending   0x020092EC  thumb
+ *   DREAM_WORLD_SAVE_GetBlock   0x02009448  thumb
+ *   DREAM_WORLD_SAVE_GetPending   0x020092EC  thumb
  */
 #include "../include/Obj04833.h"
 
@@ -32,9 +32,9 @@ extern void *sub_020124F4(u16 heap);
 struct Big;
 struct Sub02009448Obj;
 extern void *sub_02012EBC(struct Big *p);
-extern struct Sub02009448Obj *GAME_SYNC_GetBlock(void *sys);
+extern struct Sub02009448Obj *DREAM_WORLD_SAVE_GetBlock(void *sys);
 struct Sub02009210Obj;
-extern u8 BLOCK20_SAVEDATA_GetPending(const struct Sub02009210Obj *obj);
+extern u8 DREAM_WORLD_SAVE_GetPending(const struct Sub02009210Obj *obj);
 
 int GFL_NET_SAVE_InitWork(void *a0)
 {
@@ -47,7 +47,7 @@ int GFL_NET_SAVE_InitWork(void *a0)
     ((struct Obj04833 *)p)->f1D0 = 0x67;
     sys = sub_020124F4(0x67);
     ((struct Obj04833 *)p)->f44 = sys;
-    if (BLOCK20_SAVEDATA_GetPending((const struct Sub02009210Obj *)GAME_SYNC_GetBlock(sub_02012EBC(sys))) != 0) {
+    if (DREAM_WORLD_SAVE_GetPending((const struct Sub02009210Obj *)DREAM_WORLD_SAVE_GetBlock(sub_02012EBC(sys))) != 0) {
         ((struct Obj04833 *)p)->f1D4 = 1;
         ((struct Obj04833 *)p)->f54 = 1;
     } else {

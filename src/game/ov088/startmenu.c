@@ -144,7 +144,7 @@
  *   SAVE_CONTROL_Get  0x020070A4  thumb
  *   SYSTEM_DATA_GetMyStatus  0x02008730  thumb
  *   MISC_GetBlock  0x0200C0F0  thumb
- *   BLOCK20_SAVEDATA_GetBlock  0x02009210  thumb
+ *   CGEAR_SAVE_GetBlock  0x02009210  thumb
  *   GAME_DATA_GetEventWorkFromSave  0x02012FE4  thumb
  *   gStartMenuStateTable     0x021BD63C  data  ov088  a4
  *   GAME_BEACON_RegisterClearCallback  0x020274C8  thumb
@@ -160,8 +160,8 @@
  *   ov199_id       0x000000C7  data
  *   ov016_id       0x00000010  data
  *   ov107_id       0x0000006B  data
- *   GAME_SYNC_GetBlock  0x02009448  thumb
- *   BLOCK20_SAVEDATA_GetPending  0x020092EC  thumb
+ *   DREAM_WORLD_SAVE_GetBlock  0x02009448  thumb
+ *   DREAM_WORLD_SAVE_GetPending  0x020092EC  thumb
  *   MISC_SetSlotState  0x0200C2F0  thumb
  *   GFL_NET_IsIdle  0x0203D210  arm
  *   WIPE_SYS_EndCheck  0x020221A4  thumb
@@ -670,16 +670,17 @@ extern struct SaveControl *SAVE_CONTROL_Get(void);
 extern struct MyStatus *SYSTEM_DATA_GetMyStatus(void *sys);
 struct MiscSave;
 extern struct MiscSave *MISC_GetBlock(struct SaveControl *save);
-struct CgearSaveBlock;
-extern struct CgearSaveBlock *BLOCK20_SAVEDATA_GetBlock(void *sys);
+struct DreamWorldSave;
+struct CGearSave;
+extern struct CGearSave *CGEAR_SAVE_GetBlock(void *sys);
 extern void *GAME_DATA_GetEventWorkFromSave(struct SaveControl *save);
 extern void GAME_BEACON_RegisterClearCallback(void);
 extern void STARTMENU_ReplaceWithBattleFlagProcNoSave(void);
 extern void STARTMENU_ReplaceWithBattleFlagProcWithSave(void);
 extern void *GFL_HEAP_Alloc(u32 heapId, u32 size, int clear, const char *site, u16 tag);
-struct GameSyncData;
-extern struct GameSyncData *GAME_SYNC_GetBlock(struct SaveControl *saveControl);
-extern u8 BLOCK20_SAVEDATA_GetPending(struct CgearSaveBlock *block);
+struct DreamWorldSave;
+extern struct DreamWorldSave *DREAM_WORLD_SAVE_GetBlock(struct SaveControl *saveControl);
+extern u8 DREAM_WORLD_SAVE_GetPending(struct DreamWorldSave *block);
 extern void MISC_SetSlotState(struct MiscSave *beacon, u32 slot, u8 state);
 extern u32 GFL_NET_IsIdle(void);
 extern u32 WIPE_SYS_EndCheck(void);
@@ -1484,7 +1485,7 @@ int STARTMENU_MenuInit(struct Proc *allocator)
     work->saveData = (void *)SAVE_CONTROL_Get();
     work->playerData = (void *)SYSTEM_DATA_GetMyStatus(work->saveData);
     work->unlockData = (void *)MISC_GetBlock(work->saveData);
-    work->connectData = (void *)BLOCK20_SAVEDATA_GetBlock(work->saveData);
+    work->connectData = (void *)CGEAR_SAVE_GetBlock(work->saveData);
     work->eventWork = (void *)GAME_DATA_GetEventWorkFromSave((struct SaveControl *)work->saveData);
     return 1;
 }
@@ -1555,7 +1556,7 @@ int STARTMENU_MenuExit(struct Proc *procCtx, int unusedArg1, int unusedArg2, Sta
 int STARTMENU_StateSetup(StartMenuWork *work)
 {
     unsigned short z;
-    if (BLOCK20_SAVEDATA_GetPending((struct CgearSaveBlock *)GAME_SYNC_GetBlock((void *)work->saveData)) == 1)
+    if (DREAM_WORLD_SAVE_GetPending((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock((void *)work->saveData)) == 1)
         MISC_SetSlotState((struct MiscSave *)work->unlockData, 2, 2);
     z = 0;
     BG_SYS_SetMainVisiblePlanes(0);

@@ -854,7 +854,7 @@ src/game/arm9/beacon_status.c	arm9	0		9
 src/game/arm9/bgm_info.c	arm9	0		9
 src/game/arm9/bgwinfrm.c	arm9	0		-1
 src/game/arm9/blink_palanm.c	arm9	0		1
-src/game/arm9/block20_savedata.c	arm9	0		0
+src/game/arm9/dream_world_save.c	arm9	0		0
 src/game/arm9/bmp.c	arm9	0		1
 src/game/arm9/bmp_cursor.c	arm9	0		1
 src/game/arm9/bmp_win.c	arm9	0		0

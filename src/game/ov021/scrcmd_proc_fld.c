@@ -186,7 +186,7 @@
  *   VM_End  0x02011290  thumb
  *   SCRIPT_SYS_SetNextEventFromWork  0x0215898C  thumb  ov010
  *   EVENT_GAMECLEAR_Create  0x0215F8A8  thumb  ov010
- *   BLOCK20_SAVEDATA_GetBlock  0x02009210  thumb
+ *   CGEAR_SAVE_GetBlock  0x02009210  thumb
  *   CGEAR_SAVE_SetObtained  0x020090D8  thumb
  *   FLD_BTL_INST_TOOL_CreateCommResetEvent  0x02168BBC  thumb  ov010
  *   FIELD_STATUS_CreateSubProcEvent  0x020146F8  thumb
@@ -528,9 +528,9 @@ struct ZukanSave;
 
 
 #include "../arm9/vm.h"
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 struct CGearSave;
 
 #include "../arm9/cgear_save.h"
@@ -2082,16 +2082,16 @@ int SCRCMD_PROC_FLD_SetGameClearEventAndEnd(struct ScriptVm *vm, struct ScrcmdWo
 
 int SCRCMD_PROC_FLD_ObtainCGearAndCallCommResetEvent(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
-    struct CgearSaveBlock *saveBlock;
+    struct CGearSave *saveBlock;
     u32 eventArg;
     void *scriptWork;
     void *gameSystem;
 
-    saveBlock = BLOCK20_SAVEDATA_GetBlock(GAME_DATA_GetSaveControl(SCRCMD_WORK_GetGameData(cmdWork)));
+    saveBlock = CGEAR_SAVE_GetBlock(GAME_DATA_GetSaveControl(SCRCMD_WORK_GetGameData(cmdWork)));
     eventArg = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     scriptWork = SCRCMD_WORK_GetScriptWork(cmdWork);
     gameSystem = SCRCMD_WORK_GetGameSystem(cmdWork);
-    CGEAR_SAVE_SetObtained((struct CGearSave *)saveBlock, 1);
+    CGEAR_SAVE_SetObtained(saveBlock, 1);
     SCRIPT_SYS_CallEvent(scriptWork, FLD_BTL_INST_TOOL_CreateCommResetEvent(gameSystem, (int)eventArg));
     return 1;
 }

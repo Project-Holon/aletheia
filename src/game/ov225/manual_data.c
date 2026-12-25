@@ -18,7 +18,7 @@
  *   gManualCommonTableAllocFile 0x021BBFF4 data ov225 a1
  *   GFL_HEAP_Free 0x020307B0 arm
  *   GAME_DATA_GetSaveControl 0x02012EBC thumb
- *   BLOCK20_SAVEDATA_GetBlock 0x02009210 thumb
+ *   CGEAR_SAVE_GetBlock 0x02009210 thumb
  *   CGEAR_SAVE_GetObtained 0x020090E0 thumb
  *   GAME_DATA_GetEventWork 0x0201296C thumb
  *   ZONEDATA_CheckEventFlag 0x020142E8 thumb
@@ -54,9 +54,9 @@ struct GameData;
 struct SaveControl;
 
 #include "../arm9/game_data.h"
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 struct CGearSave;
 
 #include "../arm9/cgear_save.h"
@@ -170,7 +170,7 @@ int MANUAL_COMMON_CheckUnlocked(void *unused,int kind,void *save)
     switch(kind) {
     case 0:result=1;break;
     case 1:
-        if(CGEAR_SAVE_GetObtained((struct CGearSave *)BLOCK20_SAVEDATA_GetBlock(GAME_DATA_GetSaveControl((struct GameData *)save)))!=0)result=1;
+        if(CGEAR_SAVE_GetObtained(CGEAR_SAVE_GetBlock(GAME_DATA_GetSaveControl((struct GameData *)save)))!=0)result=1;
         break;
     case 2:
         if(ZONEDATA_CheckEventFlag((void *)GAME_DATA_GetEventWork(save),2400)!=0)result=1;

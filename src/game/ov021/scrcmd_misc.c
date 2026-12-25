@@ -33,13 +33,13 @@
  *   SCRIPT_WORK_ReadWorkValue  0x02159B10  thumb  ov010
  *   SCRIPT_WORK_ReadWorkPointer  0x02159AE8  thumb  ov010
  *   GAME_DATA_GetGameSync  0x02012F8C  thumb
- *   BLOCK20_SAVEDATA_GetPending  0x020092EC  thumb
- *   BLOCK20_SAVEDATA_GetMode  0x020092D8  thumb
- *   BLOCK20_SAVEDATA_GetRecord  0x02009390  thumb
- *   BLOCK20_SAVEDATA_GetProgress  0x020093D8  thumb
- *   BLOCK20_SAVEDATA_GetFlag  0x02009418  thumb
- *   BLOCK20_SAVEDATA_SetFlag  0x02009428  thumb
- *   BLOCK20_SAVEDATA_SetProgress  0x020093F0  thumb
+ *   DREAM_WORLD_SAVE_GetPending  0x020092EC  thumb
+ *   DREAM_WORLD_SAVE_GetMode  0x020092D8  thumb
+ *   DREAM_WORLD_SAVE_GetRecord  0x02009390  thumb
+ *   DREAM_WORLD_SAVE_GetProgress  0x020093D8  thumb
+ *   DREAM_WORLD_SAVE_GetFlag  0x02009418  thumb
+ *   DREAM_WORLD_SAVE_SetFlag  0x02009428  thumb
+ *   DREAM_WORLD_SAVE_SetProgress  0x020093F0  thumb
  *   SCRCMD_WORK_GetHeapId  0x0215A5CC  thumb  ov010
  *   SCRIPT_WORK_GetWordSet  0x02158F74  thumb  ov010
  *   STRBUF_Create  0x020457B0  arm
@@ -373,11 +373,11 @@ typedef short s16_p07;
 #include "field_fog.h"
 
 
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
-#include "../arm9/block20_savedata.h"
+#include "../arm9/dream_world_save.h"
 
-struct CgearSaveRecord;
+struct DreamWorldRecord;
 
 
 
@@ -835,7 +835,7 @@ int SCRCMD_CheckDreamWorldAccount(ScriptVm *vm, ScrcmdWork *cmdWork)
     resultVar = SCRIPT_WORK_ReadWorkPointer(vm, cmdWork);
     dreamWorld = GAME_DATA_GetGameSync(gameData);
     if (listKind == 0) {
-        if (BLOCK20_SAVEDATA_GetPending((struct CgearSaveBlock *)dreamWorld) == 1 && BLOCK20_SAVEDATA_GetMode((struct CgearSaveBlock *)dreamWorld) == 1) {
+        if (DREAM_WORLD_SAVE_GetPending((struct DreamWorldSave *)dreamWorld) == 1 && DREAM_WORLD_SAVE_GetMode((struct DreamWorldSave *)dreamWorld) == 1) {
             *resultVar = 1;
         } else {
             *resultVar = 0;
@@ -866,7 +866,7 @@ int SCRCMD_DreamWorldDecorOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
     case 0:
         *resultVar = 1;
         for (i = 0; i < 5; i++) {
-            entry = (u16 *)BLOCK20_SAVEDATA_GetRecord((struct CgearSaveBlock *)dreamWorld, i);
+            entry = (u16 *)DREAM_WORLD_SAVE_GetRecord((struct DreamWorldSave *)dreamWorld, i);
             if (entry == 0) {
                 *resultVar = 0;
             } else if (entry[0] == 0x7E || entry[0] == 0) {
@@ -875,24 +875,24 @@ int SCRCMD_DreamWorldDecorOperation(ScriptVm *vm, ScrcmdWork *cmdWork)
         }
         break;
     case 1:
-        if (BLOCK20_SAVEDATA_GetProgress((struct CgearSaveBlock *)dreamWorld) == 0x7F) {
+        if (DREAM_WORLD_SAVE_GetProgress((struct DreamWorldSave *)dreamWorld) == 0x7F) {
             *resultVar = 0;
         } else {
             *resultVar = 1;
         }
         break;
     case 2:
-        if (BLOCK20_SAVEDATA_GetFlag((struct CgearSaveBlock *)dreamWorld) == 1) {
+        if (DREAM_WORLD_SAVE_GetFlag((struct DreamWorldSave *)dreamWorld) == 1) {
             *resultVar = 1;
         } else {
             *resultVar = 0;
         }
         break;
     case 3:
-        BLOCK20_SAVEDATA_SetFlag((struct CgearSaveBlock *)dreamWorld, 0);
+        DREAM_WORLD_SAVE_SetFlag((struct DreamWorldSave *)dreamWorld, 0);
         break;
     case 4:
-        BLOCK20_SAVEDATA_SetProgress((struct CgearSaveBlock *)dreamWorld, operand);
+        DREAM_WORLD_SAVE_SetProgress((struct DreamWorldSave *)dreamWorld, operand);
         break;
     }
     return 0;
@@ -917,7 +917,7 @@ int SCRCMD_SetDreamWorldDecorNameWord(ScriptVm *vm, ScrcmdWork *cmdWork)
     dreamWorld = GAME_DATA_GetGameSync(gameData);
     wordSlot = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     entryIndex = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
-    entry = (u16 *)BLOCK20_SAVEDATA_GetRecord((struct CgearSaveBlock *)dreamWorld, entryIndex);
+    entry = (u16 *)DREAM_WORLD_SAVE_GetRecord((struct DreamWorldSave *)dreamWorld, entryIndex);
     if (entry != 0 && entry[0] != 0x7E && entry[0] != 0) {
         nameBuf = STRBUF_Create(0xE, heapId);
         STRBUF_SetStringN(nameBuf, entry + 1, 0xD);

@@ -69,7 +69,7 @@
  *   MISC_GetBestScore  0x0200C184  thumb
  *   RECORD_GetTrialScore  0x02008EA0  thumb
  *   RECORD_GetTrialRank  0x02008E78  thumb
- *   BLOCK20_SAVEDATA_GetBlockFromSys  0x0200921C  thumb
+ *   CGEAR_SAVE_GetBlockFromGameData  0x0200921C  thumb
  *   CGEAR_SAVE_GetObtained  0x020090E0  thumb
  *   INTRUDE_GetPlaySeconds  0x0200BF94  thumb
  *   GAME_DATA_GetEventWork  0x0201296C  thumb
@@ -204,8 +204,8 @@ struct IntrudeSave;
 #include "../arm9/intrude.h"
 struct GPowerData;
 #include "../arm9/gpower.h"
-struct CgearSaveBlock;
-#include "../arm9/block20_savedata.h"
+struct DreamWorldSave;
+#include "../arm9/dream_world_save.h"
 struct CGearSave;
 #include "../arm9/cgear_save.h"
 struct EventWork;
@@ -610,7 +610,7 @@ void TRCARD_SYS_BuildProfile(TrainerCardProfile *out, void *save, int mode, int 
     out->badgeExtraCount = MISC_GetBestScore(badges);
     out->recordTopValue = RECORD_GetTrialScore(records);
     out->recordTopFlag = (u32)RECORD_GetTrialRank(records);
-    out->isGameCleared = (u32)CGEAR_SAVE_GetObtained((struct CGearSave *)BLOCK20_SAVEDATA_GetBlockFromSys(save));
+    out->isGameCleared = (u32)CGEAR_SAVE_GetObtained(CGEAR_SAVE_GetBlockFromGameData(save));
     if (INTRUDE_GetPlaySeconds((struct IntrudeSave *)INTRUDE_GetFromSave(playerSave)) != 0)
         out->hasBattleRecord = 1;
     if (out->recordSum8 != 0)

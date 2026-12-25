@@ -11,7 +11,7 @@
  * lang:     c99
  * isa:      thumb
  * status:   EXACT
- * function: GAME_SYNC_GetBlock, WIFI_HISTORY_GetBlockSize, WIFI_HISTORY_ClearBlock
+ * function: DREAM_WORLD_SAVE_GetBlock, WIFI_HISTORY_GetBlockSize, WIFI_HISTORY_ClearBlock
  *
  * symbols:
  *   SAVE_CONTROL_GetBlock    0x020071CC  thumb
@@ -55,7 +55,7 @@ struct Sub02009448Obj {
     u8 unk0000[0x1338];
 };
 
-struct Sub02009448Obj *GAME_SYNC_GetBlock(void *sys)
+struct Sub02009448Obj *DREAM_WORLD_SAVE_GetBlock(void *sys)
 {
     return SAVE_CONTROL_GetBlock(sys, BLOCK_ID);
 }

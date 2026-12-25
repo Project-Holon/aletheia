@@ -34,8 +34,8 @@
  *   GFL_USE_PushBgm  0x02005E64  thumb
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
- *   GAME_SYNC_GetBlock  0x02009448  thumb
- *   BLOCK20_SAVEDATA_GetActive  0x02009304  thumb
+ *   DREAM_WORLD_SAVE_GetBlock  0x02009448  thumb
+ *   DREAM_WORLD_SAVE_GetActive  0x02009304  thumb
  *   GAME_DATA_GetBoxManager  0x0201293C  thumb
  *   GAME_DATA_GetMyParty  0x02012934  thumb
  *   GAME_DATA_GetMyItem  0x0201292C  thumb
@@ -121,10 +121,10 @@ typedef struct GsyncEventWorkInit {
 #include "../arm9/mi_memory.h"
 #include "../arm9/gfl_use.h"
 #include "../arm9/game_data.h"
-struct GameSyncData;
+struct DreamWorldSave;
 #include "../arm9/game_sync.h"
-struct CgearSaveBlock;
-#include "../arm9/block20_savedata.h"
+struct DreamWorldSave;
+#include "../arm9/dream_world_save.h"
 #include "../arm9/box_savedata.h"
 #include "../arm9/system_data.h"
 #include "../arm9/net_err.h"
@@ -224,7 +224,7 @@ int EVENT_GSYNC_Main(struct GameEvent *event, int *seq, void *workPtr)
     case 13:
         return 1;
     case 16:
-        wifiFlag = BLOCK20_SAVEDATA_GetActive((struct CgearSaveBlock *)GAME_SYNC_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(gameSystem))));
+        wifiFlag = DREAM_WORLD_SAVE_GetActive((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(gameSystem))));
         if (BOX_SAVEDATA_CountNonEggPokemon((struct GameData *)GAME_DATA_GetBoxManager(GAMESYSTEM_GetGameData(gameSystem))) == 0 && wifiFlag == 0) {
             work->menuResult = 4;
             *seq = 19;
@@ -246,7 +246,7 @@ int EVENT_GSYNC_Main(struct GameEvent *event, int *seq, void *workPtr)
             if (work->login.result == 1) {
                 *seq = 10;
             } else {
-                if (BLOCK20_SAVEDATA_GetActive((struct CgearSaveBlock *)GAME_SYNC_GetBlock(work->saveControl)) == 0) {
+                if (DREAM_WORLD_SAVE_GetActive((struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(work->saveControl)) == 0) {
                     work->menuResult = 3;
                     *seq = 19;
                 } else {

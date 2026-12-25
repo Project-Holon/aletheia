@@ -112,8 +112,8 @@
  *   GAME_COMM_GetWork  0x02026474  thumb
  *   STA_NET_GetRecordsReceived  0x021FD910  thumb  ov132
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
- *   GAME_SYNC_GetBlock  0x02009448  thumb
- *   BLOCK20_SAVEDATA_CountEntries  0x02009370  thumb
+ *   DREAM_WORLD_SAVE_GetBlock  0x02009448  thumb
+ *   DREAM_WORLD_SAVE_CountEntries  0x02009370  thumb
  *   PDW_POSTMAN_CountUnreceivable  0x021B76F8  thumb  ov021
  *   PDW_POSTMAN_CreateListEvent  0x021B7794  thumb  ov021
  *   PDW_POSTMAN_ReceiveItems  0x021B76B4  thumb  ov021
@@ -141,7 +141,7 @@ struct Strbuf;
 
 struct BgmInfo;
 
-struct CgearSaveBlock;
+struct DreamWorldSave;
 
 typedef void (*SubProcCallback)(void *callbackArg);
 
@@ -330,7 +330,7 @@ struct CommEntryMenu;
 
 
 
-struct GameSyncData;
+struct DreamWorldSave;
 
 
                              
@@ -338,11 +338,11 @@ struct GameSyncData;
 
                                         
 #include "../arm9/game_sync.h"
-struct CgearSaveBlock;
-struct CgearSaveBlock;
+struct DreamWorldSave;
+struct DreamWorldSave;
 
-#include "../arm9/block20_savedata.h"
-struct CgearSaveBlock;
+#include "../arm9/dream_world_save.h"
+struct DreamWorldSave;
 
 #include "../ov021/pdw_postman.h"
 #include "../ov132/mus_comm_func.h"
@@ -1401,7 +1401,7 @@ int SCRCMD_MUSICAL_WaitSessionFinish(ScriptVm *vm, void *scriptWork)
 
 /*
  * Script command with a six-way sub-command switch over an ov021 service
- * (0x021B76B4..0x021B7794) on the wifi list GAME_SYNC_GetBlock returns;
+ * (0x021B76B4..0x021B7794) on the wifi list DREAM_WORLD_SAVE_GetBlock returns;
  * sub-commands 0, 1 and 4 write a halfword result through the result
  * variable, 5 formats a value into the word set.
  */
@@ -1412,7 +1412,7 @@ int SCRCMD_MUSICAL_WifiListCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork)
     u16 key;
     struct GameSystem *gameSys;
     struct GameData *gameData;
-    struct CgearSaveBlock *wifiList;
+    struct DreamWorldSave *wifiList;
     u32 limit;
     void *postEvent;
     struct WordSet *wordSet;
@@ -1422,14 +1422,14 @@ int SCRCMD_MUSICAL_WifiListCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork)
     key = SCRCMD_WORK_GetHeapId(scriptWork);
     gameSys = SCRCMD_WORK_GetGameSystem(scriptWork);
     gameData = SCRCMD_WORK_GetGameData(scriptWork);
-    wifiList = (struct CgearSaveBlock *)GAME_SYNC_GetBlock(GAME_DATA_GetSaveControl(gameData));
-    limit = (int)BLOCK20_SAVEDATA_CountEntries(wifiList);
+    wifiList = (struct DreamWorldSave *)DREAM_WORLD_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData));
+    limit = (int)DREAM_WORLD_SAVE_CountEntries(wifiList);
     if (GAMESYSTEM_GetFieldMap(gameSys) == 0 && cmd != 0) {
         return 0;
     }
     switch (cmd) {
     case 0:
-        *resultVar = (int)BLOCK20_SAVEDATA_CountEntries(wifiList) > 0 ? 1 : 0;
+        *resultVar = (int)DREAM_WORLD_SAVE_CountEntries(wifiList) > 0 ? 1 : 0;
         break;
     case 1:
         if (PDW_POSTMAN_CountUnreceivable(gameData, key, (struct PdwPostmanSave *)wifiList) < limit) {

@@ -110,7 +110,7 @@
  *   PLAYTIME_SetStampNow  0x02008658  thumb
  *   TRADE_HISTORY_GetFromSave  0x02009EC8  thumb
  *   TRCARD_SIGN_GetFromSave  0x020089C0  thumb
- *   GAME_SYNC_GetBlock  0x02009448  thumb
+ *   DREAM_WORLD_SAVE_GetBlock  0x02009448  thumb
  *   PERAPVOICE_GetFromSave  0x02007B44  thumb
  *   SAVE_CONTROL_StartSave  0x02007150  thumb
  *   SAVE_CONTROL_MainSave  0x02007168  thumb
@@ -733,7 +733,7 @@ struct TradeHistory;
 struct TrainerCardSignature;
 
 #include "trcard_sign.h"
-struct GameSyncData;
+struct DreamWorldSave;
 
 #include "game_sync.h"
 struct PerapVoice;
@@ -1775,12 +1775,12 @@ void *GAME_DATA_GetExternalWork(struct GameData *gd)
 }
 
 /*
- * Unlabelled leaf: tail-calls GAME_SYNC_GetBlock(*p).  Filed as the witness for
+ * Unlabelled leaf: tail-calls DREAM_WORLD_SAVE_GetBlock(*p).  Filed as the witness for
  * ov021 SCRCMD_CheckDreamWorldAccount, SCRCMD_DreamWorldDecorOperation and SCRCMD_SetDreamWorldDecorNameWord.
  */
 void *GAME_DATA_GetGameSync(struct GameData *gd)
 {
-    return GAME_SYNC_GetBlock(gd->saveControl);
+    return DREAM_WORLD_SAVE_GetBlock(gd->saveControl);
 }
 
 /*
