@@ -55,7 +55,7 @@
  *   GF_FONT_SetTextColor  0x0201DD78  thumb
  *   MSGDATA_ReadString  0x02045CAC  arm
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb
- *   PRINTSYS_CountLines  0x0201D42C  thumb
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb
  *   PRINTSYS_Print  0x0201C7A4  thumb
  *   BUTTON_MAN_Delete  0x02051C6C  arm
  *   STRBUF_Create  0x020457B0  arm
@@ -655,7 +655,7 @@ void IRCBATTLEMENU_CreateButtonWindows(int count, u32 *msgIds, IrcBattleMenuWork
             x = 0;
         }
         if (centerY != 0) {
-            y = centerY[i] - (PRINTSYS_CountLines((struct Strbuf *)work->message, work->font) >> 1);
+            y = centerY[i] - (PRINTSYS_MeasureTextHeight((struct Strbuf *)work->message, work->font) >> 1);
         } else {
             y = 0;
         }

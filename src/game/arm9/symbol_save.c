@@ -1,7 +1,7 @@
 /*
  * file:     symbol_save.c
  * unit:     yes
- * function: SYMBOL_SAVE_UpdateChecksum, SYMBOL_SAVE_FinalizeChecksum, SYMBOL_SAVE_GetBlockSize, SYMBOL_SAVE_InitBlock, SYMBOL_SAVE_GetBlock, SYMBOL_SAVE_FindBand, SYMBOL_SAVE_FindFreeSlot, SYMBOL_SAVE_RemoveSlot, SYMBOL_SAVE_RemoveSlotAndFind, SYMBOL_SAVE_FindBandThunk, SYMBOL_SAVE_RemoveSlotAndCommit, SYMBOL_SAVE_WriteRecord, SYMBOL_SAVE_SetRank, SYMBOL_SAVE_FindRecord, SYMBOL_SAVE_GetBitBlockSize, SYMBOL_SAVE_InitBitBlock, SYMBOL_SAVE_GetBitBlock, SYMBOL_SAVE_GetQuestionnaireBits, SYMBOL_SAVE_ReadBitField, SYMBOL_SAVE_WriteBitField, SYMBOL_SAVE_SetBitDescriptor
+ * function: SYMBOL_SAVE_Encrypt, SYMBOL_SAVE_Decrypt, SYMBOL_SAVE_GetBlockSize, SYMBOL_SAVE_InitBlock, SYMBOL_SAVE_GetBlock, SYMBOL_SAVE_FindBand, SYMBOL_SAVE_FindFreeSlot, SYMBOL_SAVE_RemoveSlot, SYMBOL_SAVE_FindFreeSlotInBand, SYMBOL_SAVE_FindBandThunk, SYMBOL_SAVE_RemoveSlotAndCommit, SYMBOL_SAVE_WriteRecord, SYMBOL_SAVE_SetRank, SYMBOL_SAVE_FindRecord, SYMBOL_SAVE_GetBitBlockSize, SYMBOL_SAVE_InitBitBlock, SYMBOL_SAVE_GetBitBlock, SYMBOL_SAVE_GetQuestionnaireBits, SYMBOL_SAVE_ReadBitField, SYMBOL_SAVE_WriteBitField, SYMBOL_SAVE_SetBitDescriptor
  * address:  0x0200E024
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -39,7 +39,7 @@ typedef enum { BAND_FIRST = 0, BAND_COUNT = 4 } BandIdx;
 
 struct BandRange { u16 first; u16 limit; };
 
-/* Symbol save block, 0x850 bytes (SYMBOL_SAVE_UpdateChecksum refreshes its checksum). */
+/* Symbol save block, 0x850 bytes (SYMBOL_SAVE_Encrypt refreshes its checksum). */
 struct SymbolSave {
     u32 records[530];
     u8  kind2Count;
@@ -82,9 +82,9 @@ struct SaveControl;
 
 #include "../ov010/questionnaire.h"
 
-void SYMBOL_SAVE_UpdateChecksum(struct SymbolSave *save);
+void SYMBOL_SAVE_Encrypt(struct SymbolSave *save);
 
-void SYMBOL_SAVE_FinalizeChecksum(struct SymbolSave *save);
+void SYMBOL_SAVE_Decrypt(struct SymbolSave *save);
 
 u32 SYMBOL_SAVE_GetBlockSize(void);
 
@@ -98,7 +98,7 @@ u32 SYMBOL_SAVE_FindFreeSlot(const struct SymbolRec *records, int band);
 
 void SYMBOL_SAVE_RemoveSlot(u32 *records, u32 index);
 
-u32 SYMBOL_SAVE_RemoveSlotAndFind(struct SymbolSave *save, u32 band);
+u32 SYMBOL_SAVE_FindFreeSlotInBand(struct SymbolSave *save, u32 band);
 
 unsigned int SYMBOL_SAVE_FindBandThunk(unsigned int value);
 
@@ -142,10 +142,10 @@ extern char  sFileName_symbol_save[];
  * GF_STANDARD_XorCrypt writes it back with the +0x84E halfword as the high word.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SYMBOL_SAVE_UpdateChecksum.c \
- *       --func SYMBOL_SAVE_UpdateChecksum --addr 0x0200E024 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/SYMBOL_SAVE_Encrypt.c \
+ *       --func SYMBOL_SAVE_Encrypt --addr 0x0200E024 --cc 1.1p1 --thumb
  */
-void SYMBOL_SAVE_UpdateChecksum(struct SymbolSave *save)
+void SYMBOL_SAVE_Encrypt(struct SymbolSave *save)
 {
     u32 seedHigh = _RANDOM32;
     u32 seedLow = _RANDOM32;
@@ -160,7 +160,7 @@ void SYMBOL_SAVE_UpdateChecksum(struct SymbolSave *save)
                   (save->seed << 16));
 }
 
-void SYMBOL_SAVE_FinalizeChecksum(struct SymbolSave *save)
+void SYMBOL_SAVE_Decrypt(struct SymbolSave *save)
 {
     GF_STANDARD_XorCryptEx(save, 0x84c,
         save->checksum + (save->seed << 16));
@@ -186,7 +186,7 @@ u32 SYMBOL_SAVE_GetBlockSize(void)
 void SYMBOL_SAVE_InitBlock(struct SymbolSave *save)
 {
     MI_CpuFill8(save, 0, 0x850);
-    SYMBOL_SAVE_UpdateChecksum(save);
+    SYMBOL_SAVE_Encrypt(save);
 }
 
 /*
@@ -280,20 +280,20 @@ void SYMBOL_SAVE_RemoveSlot(u32 *records, u32 index)
 }
 
 /*
- * Runs SYMBOL_SAVE_FinalizeChecksum, then SYMBOL_SAVE_FindFreeSlot, then the initialiser, returning
+ * Runs SYMBOL_SAVE_Decrypt, then SYMBOL_SAVE_FindFreeSlot, then the initialiser, returning
  * the middle result.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SYMBOL_SAVE_RemoveSlotAndFind.c \
- *       --func SYMBOL_SAVE_RemoveSlotAndFind --addr 0x0200E164 --thumb --cc 1.1p1
+ *   python tools/match.py one --src src/matched/SYMBOL_SAVE_FindFreeSlotInBand.c \
+ *       --func SYMBOL_SAVE_FindFreeSlotInBand --addr 0x0200E164 --thumb --cc 1.1p1
  */
-u32 SYMBOL_SAVE_RemoveSlotAndFind(struct SymbolSave *save, u32 band)
+u32 SYMBOL_SAVE_FindFreeSlotInBand(struct SymbolSave *save, u32 band)
 {
-    SYMBOL_SAVE_FinalizeChecksum(save);
+    SYMBOL_SAVE_Decrypt(save);
     {
         u32 found = SYMBOL_SAVE_FindFreeSlot((const struct SymbolRec *)save->records, (int)band);
 
-        SYMBOL_SAVE_UpdateChecksum(save);
+        SYMBOL_SAVE_Encrypt(save);
         return found;
     }
 }
@@ -307,7 +307,7 @@ unsigned int SYMBOL_SAVE_FindBandThunk(unsigned int value)
 }
 
 /*
- * Runs SYMBOL_SAVE_FinalizeChecksum, then SYMBOL_SAVE_RemoveSlot, then the initialiser.
+ * Runs SYMBOL_SAVE_Decrypt, then SYMBOL_SAVE_RemoveSlot, then the initialiser.
  *
  * Verified with:
  *   python tools/match.py one --src src/matched/SYMBOL_SAVE_RemoveSlotAndCommit.c \
@@ -315,15 +315,15 @@ unsigned int SYMBOL_SAVE_FindBandThunk(unsigned int value)
  */
 void SYMBOL_SAVE_RemoveSlotAndCommit(struct SymbolSave *save, u32 index)
 {
-    SYMBOL_SAVE_FinalizeChecksum(save);
+    SYMBOL_SAVE_Decrypt(save);
     SYMBOL_SAVE_RemoveSlot(save->records, index);
-    SYMBOL_SAVE_UpdateChecksum(save);
+    SYMBOL_SAVE_Encrypt(save);
 }
 
 /*
  * The record writer of the same two-field table object SYMBOL_SAVE_RemoveSlot walks:
  * it appends (or overwrites) one 32-bit packed record in the ring at
- * obj[slot] and then runs the checksum refresh at SYMBOL_SAVE_UpdateChecksum.
+ * obj[slot] and then runs the checksum refresh at SYMBOL_SAVE_Encrypt.
  *
  * The record is six unsigned bitfields in one u32, laid out 11 / 10 / 2 /
  * 6 / 3 from bit 0; the pool masks 0xFFFFF800, 0xFFE007FF, 0xFF9FFFFF,
@@ -357,7 +357,7 @@ void SYMBOL_SAVE_WriteRecord(struct SymbolSave *save, u16 id, u16 param, u8 flag
     u32 bandLimit, bandFirst, freeSlot;
     u32 band;
 
-    SYMBOL_SAVE_FinalizeChecksum(save);
+    SYMBOL_SAVE_Decrypt(save);
     band = kind;
     bandFirst = sSymbolBandRanges[band].first;
     bandLimit = sSymbolBandRanges[band].limit;
@@ -381,7 +381,7 @@ void SYMBOL_SAVE_WriteRecord(struct SymbolSave *save, u16 id, u16 param, u8 flag
     } else if (band == 3) {
         SYMBOL_SAVE_SetRank(save, (u16)freeSlot);
     }
-    SYMBOL_SAVE_UpdateChecksum(save);
+    SYMBOL_SAVE_Encrypt(save);
 }
 
 /*
@@ -426,7 +426,7 @@ u32 SYMBOL_SAVE_FindRecord(struct SaveControl *saveData, u32 *keyWord, u32 heapI
     save = GFL_HEAP_Alloc(heapId, 0x850, 1, sFileName_symbol_save, 0x1ac);
     for (slotIndex = 0; slotIndex < 2; slotIndex++) {
         if (SAVE_CONTROL_ReadRecordFromFlash(saveData, 0x3d, slotIndex, save, 0x850) == 1) {
-            SYMBOL_SAVE_FinalizeChecksum(save);
+            SYMBOL_SAVE_Decrypt(save);
             for (recordIndex = 0; recordIndex < 530; recordIndex++) {
                 if (matchMode == 1) {
                     if (keyRecord->id != ((struct SymbolRec *)save->records)[recordIndex].id) continue;

@@ -44,7 +44,7 @@
  *   FIELD_GROUND_ANIME_CreateBuildModel  0x021A8214  thumb  ov021
  *   FIELD_GROUND_ANIME_MainA  0x021A7CE8  thumb  ov021
  *   FIELD_GROUND_ANIME_HasBuildModel  0x021A8268  thumb  ov021
- *   EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange  0x02162370  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_IsRecordEntranceType  0x02162370  thumb  ov010
  *   FIELDMAP_GetCamera  0x02188C58  thumb  ov021
  *   FIELDMAP_GetTaskManager  0x02188D38  thumb  ov021
  *   FIELDMAP_GetZoneId  0x02188C9C  thumb  ov021
@@ -962,7 +962,7 @@ void FIELD_GROUND_ANIME_SetupStepsA(GroundAnimeWork *w)
             w->steps[8] = 8;
             return;
         }
-    } else if (EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(args->enterEntranceParam) != 0) {
+    } else if (EVENT_FIELD_PROCLINK_IsRecordEntranceType(args->enterEntranceParam) != 0) {
         w->steps[0] = 0;
         w->steps[1] = 1;
         w->steps[2] = 4;
@@ -1119,7 +1119,7 @@ void *FIELD_GROUND_ANIME_CreateB(GroundAnimeArgs *args)
     FIELD_GROUND_ANIME_GetEntryPosByMapKind(args->fieldMap, &work->entryPos);
     FIELD_GROUND_ANIME_CreateBuildModel(work);
     FIELD_GROUND_ANIME_SetupStepsB(work);
-    if (EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(args->exitEntranceParam) != 0) {
+    if (EVENT_FIELD_PROCLINK_IsRecordEntranceType(args->exitEntranceParam) != 0) {
         work->chainSteps = 1;
     } else {
         work->chainSteps = 0;

@@ -18,7 +18,7 @@
  *   FIELD_GROUND_ANIME_GetEntryPosByMapKind  0x021A811C  thumb  ov021
  *   FIELD_GROUND_ANIME_CreateBuildModel  0x021A8214  thumb  ov021
  *   FIELD_GROUND_ANIME_SetupStepsB  0x021A7EB4  thumb  ov021
- *   EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange  0x02162370  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_IsRecordEntranceType  0x02162370  thumb  ov010
  *   FIELD_GROUND_ANIME_MainB  0x021A7F38  thumb  ov021
  */
 
@@ -62,7 +62,7 @@ extern void *ENTRANCE_CAMERA_Create(void *p);
 extern int FIELD_GROUND_ANIME_GetEntryPosByMapKind(u32 a, u32 b);
 extern void FIELD_GROUND_ANIME_CreateBuildModel(Work *w);
 extern void FIELD_GROUND_ANIME_SetupStepsB(u8 *p);
-extern int EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(int a);
+extern int EVENT_FIELD_PROCLINK_IsRecordEntranceType(int a);
 extern int FIELD_GROUND_ANIME_MainB(void *task, int *state, struct Work *w);
 
 void *FIELD_GROUND_ANIME_CreateB(Args *a)
@@ -85,7 +85,7 @@ void *FIELD_GROUND_ANIME_CreateB(Args *a)
     FIELD_GROUND_ANIME_GetEntryPosByMapKind((u32)a->f0C, (u32)((u8 *)w + 0x1C));
     FIELD_GROUND_ANIME_CreateBuildModel(w);
     FIELD_GROUND_ANIME_SetupStepsB((u8 *)w);
-    if (EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange((int)a->f10) != 0) {
+    if (EVENT_FIELD_PROCLINK_IsRecordEntranceType((int)a->f10) != 0) {
         w->f38 = 1;
     } else {
         w->f38 = 0;

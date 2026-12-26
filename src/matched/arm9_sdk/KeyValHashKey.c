@@ -10,12 +10,12 @@
  * status:   EXACT
  *
  * symbols:
- *   SPL_EMITTER_FreeResourceList 0x020524C8 arm
+ *   SPL_EMITTER_DeleteAll 0x020524C8 arm
  */
 
-extern void SPL_EMITTER_FreeResourceList(void *p);
+extern void SPL_EMITTER_DeleteAll(void *p);
 
 void PARTICLE_KillAllEffects(void **p)
 {
-    SPL_EMITTER_FreeResourceList(*p);
+    SPL_EMITTER_DeleteAll(*p);
 }

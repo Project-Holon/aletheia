@@ -1,7 +1,7 @@
 /*
  * file:     spl_emitter.c
  * unit:     yes
- * function: SPL_EMITTER_FreeResourceList, SPL_EMITTER_FreeResource, SPL_EMITTER_AllocResourceEx, SPL_EMITTER_AllocResource, SPL_EMITTER_FreeNodeHeap, SPL_EMITTER_FreeTexNode, SPL_EMITTER_AllocPlttVramDefault, SPL_EMITTER_AllocTexVramDefault, SPL_EMITTER_AllocPlttVramList, SPL_EMITTER_AllocTexVramList, SPL_EMITTER_FreeNodeToHeap, SPL_EMITTER_AllocNodeFromHeap, SPL_EMITTER_AllocPlttVram, SPL_EMITTER_AllocTexVram, SPL_EMITTER_UpdateSubC, SPL_EMITTER_UpdateSubX, SPL_EMITTER_UpdateSubB, SPL_EMITTER_UpdateParticles, SPL_EMITTER_SetupResource, SPL_EMITTER_Noop, SPL_EMITTER_SetTextureParam, SPL_EMITTER_UpdateFrameMainEx, SPL_EMITTER_UpdateFrameMain, SPL_EMITTER_UpdateFrameA68Ex, SPL_EMITTER_UpdateFrameA68, SPL_EMITTER_UpdateParticleMotionEx, SPL_EMITTER_UpdateParticleMotion, SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_UpdateFrame, SPL_EMITTER_SetRotMtx, SPL_EMITTER_CalcRotMtx, SPLUtil_DrawXZPlane, SPLUtil_DrawXYPlane, SPLEmitter_EmitChildren, SPLEmitter_EmitParticles, SPLUtil_TiltCoordinates, SPLEmitter_ComputeOrthogonalAxes, SPLAnim_ChildAlpha, SPLAnim_ChildScale, SPLAnim_Texture, SPLAnim_Alpha, SPLAnim_Color, SPLAnim_Scale, SPL_EMITTER_LerpVec, SPL_EMITTER_InterpTarget, SPL_EMITTER_BuildFrame, SPL_EMITTER_AddScaledVec, SPL_EMITTER_UpdateNode, SPL_EMITTER_AddVec, SPLList_Erase, SPLList_PopFront, SPLList_PushFront
+ * function: SPL_EMITTER_DeleteAll, SPL_EMITTER_DeleteEmitter, SPL_EMITTER_CreateEmitterWithCallback, SPL_EMITTER_CreateEmitter, SPL_EMITTER_DrawAll, SPL_EMITTER_UpdateAll, SPL_EMITTER_AllocPlttVramDefault, SPL_EMITTER_AllocTexVramDefault, SPL_EMITTER_AllocPlttVramList, SPL_EMITTER_AllocTexVramList, SPL_EMITTER_LoadResources, SPL_EMITTER_CreateManager, SPL_EMITTER_AllocPlttVram, SPL_EMITTER_AllocTexVram, SPL_EMITTER_DrawEmitter, SPL_EMITTER_DrawChildParticles, SPL_EMITTER_DrawParticles, SPL_EMITTER_UpdateParticles, SPL_EMITTER_SetupResource, SPL_EMITTER_Noop, SPL_EMITTER_SetTextureParam, SPL_EMITTER_UpdateFrameMainEx, SPL_EMITTER_UpdateFrameMain, SPL_EMITTER_UpdateFrameA68Ex, SPL_EMITTER_UpdateFrameA68, SPL_EMITTER_DrawChildDirectionalBillboard, SPL_EMITTER_DrawDirectionalBillboard, SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_UpdateFrame, SPL_EMITTER_SetRotMtx, SPL_EMITTER_CalcRotMtx, SPLUtil_DrawXZPlane, SPLUtil_DrawXYPlane, SPLEmitter_EmitChildren, SPLEmitter_EmitParticles, SPLUtil_TiltCoordinates, SPLEmitter_ComputeOrthogonalAxes, SPLAnim_ChildAlpha, SPLAnim_ChildScale, SPLAnim_Texture, SPLAnim_Alpha, SPLAnim_Color, SPLAnim_Scale, SPL_EMITTER_LerpVec, SPL_EMITTER_InterpTarget, SPL_EMITTER_BuildFrame, SPL_EMITTER_AddScaledVec, SPL_EMITTER_UpdateNode, SPL_EMITTER_AddVec, SPLList_Erase, SPLList_PopFront, SPLList_PushFront
  * address:  0x020524C8
  * region:   arm9
  * compiler: dsi/../1.2/sp2
@@ -15,9 +15,9 @@
  * Own object (particle library code after button_man.c): EXACT only with the
  * NITRO ../1.2/sp2 and ../1.2/base builds; DIFF with 1.1p1 and dsi/1.2 (the
  * builds of button_man.c), ../2.0/sp2, ../1.2/sp3 and -proc arm7tdmi.
- * Stand-ins left: fn = (Fn)SPL_EMITTER_UpdateParticleMotion and (Fn)SPL_EMITTER_UpdateParticleMotionEx (handlers stored
- * in a rig row table); SPL_EMITTER_FreeResourceList, SPL_EMITTER_FreeResource, SPL_EMITTER_AllocResourceEx,
- * SPL_EMITTER_AllocResource, SPL_EMITTER_FreeNodeHeap and SPL_EMITTER_FreeTexNode still use char * offsets and
+ * Stand-ins left: fn = (Fn)SPL_EMITTER_DrawDirectionalBillboard and (Fn)SPL_EMITTER_DrawChildDirectionalBillboard (handlers stored
+ * in a rig row table); SPL_EMITTER_DeleteAll, SPL_EMITTER_DeleteEmitter, SPL_EMITTER_CreateEmitterWithCallback,
+ * SPL_EMITTER_CreateEmitter, SPL_EMITTER_DrawAll and SPL_EMITTER_UpdateAll still use char * offsets and
  * the VramHeapHead/VramFreeList views of the rig object.
  *
  * symbols:
@@ -1184,17 +1184,17 @@ void SPL_EMITTER_CalcRotMtx(s32 sn, s32 cs, MtxFx43 *m);
 void SPL_EMITTER_SetRotMtx(s32 sn, s32 cs, MtxFx43 *m);
 void SPL_EMITTER_UpdateFrame(struct RigObject *obj, struct RenderNode *s);
 void SPL_EMITTER_UpdateFrameEx(struct RigObject *obj, struct RenderNode *s);
-void SPL_EMITTER_UpdateParticleMotion(SPLManager *mgr, SPLParticle *ptcl);
-void SPL_EMITTER_UpdateParticleMotionEx(SPLManager *mgr, SPLParticle *ptcl);
+void SPL_EMITTER_DrawDirectionalBillboard(SPLManager *mgr, SPLParticle *ptcl);
+void SPL_EMITTER_DrawChildDirectionalBillboard(SPLManager *mgr, SPLParticle *ptcl);
 #ifndef __MWERKS__
-static void SPL_EMITTER_UpdateParticleMotionRow(struct RigObject *o, struct RenderNode *n)
+static void SPL_EMITTER_DrawDirectionalBillboardRow(struct RigObject *o, struct RenderNode *n)
 {
-    SPL_EMITTER_UpdateParticleMotion((SPLManager *)o, (SPLParticle *)n);
+    SPL_EMITTER_DrawDirectionalBillboard((SPLManager *)o, (SPLParticle *)n);
 }
 
-static void SPL_EMITTER_UpdateParticleMotionExRow(struct RigObject *o, struct RenderNode *n)
+static void SPL_EMITTER_DrawChildDirectionalBillboardRow(struct RigObject *o, struct RenderNode *n)
 {
-    SPL_EMITTER_UpdateParticleMotionEx((SPLManager *)o, (SPLParticle *)n);
+    SPL_EMITTER_DrawChildDirectionalBillboard((SPLManager *)o, (SPLParticle *)n);
 }
 #endif
 void SPL_EMITTER_UpdateFrameA68(struct RigObject *obj, struct RenderNode *s);
@@ -1205,23 +1205,23 @@ void SPL_EMITTER_SetTextureParam(SPLTexture *tex);
 void SPL_EMITTER_Noop(SPLTexture *tex);
 void SPL_EMITTER_SetupResource(volatile struct ResourceSetup *o, struct SplEmitterCfg *cfg, const VecFx32 *pos);
 void SPL_EMITTER_UpdateParticles(SPLManager *mgr, SPLEmitter *emtr);
-void SPL_EMITTER_UpdateSubB(struct RigObject *o);
-void SPL_EMITTER_UpdateSubX(struct RigObject *o);
-void SPL_EMITTER_UpdateSubC(struct RigObject *o);
+void SPL_EMITTER_DrawParticles(struct RigObject *o);
+void SPL_EMITTER_DrawChildParticles(struct RigObject *o);
+void SPL_EMITTER_DrawEmitter(struct RigObject *o);
 int SPL_EMITTER_AllocTexVram(u32 szByte, u32 is4x4comp);
 int SPL_EMITTER_AllocPlttVram(u32 szByte, u32 is4pltt);
-struct VramNodeHeap *SPL_EMITTER_AllocNodeFromHeap(AllocFn alloc, u16 n1, u16 n2, u16 limitA, u16 limitB, u16 maxResIndex);
-void SPL_EMITTER_FreeNodeToHeap(struct VramTexHeap *h, struct VramHeapHeader *d);
+struct VramNodeHeap *SPL_EMITTER_CreateManager(AllocFn alloc, u16 n1, u16 n2, u16 limitA, u16 limitB, u16 maxResIndex);
+void SPL_EMITTER_LoadResources(struct VramTexHeap *h, struct VramHeapHeader *d);
 int SPL_EMITTER_AllocTexVramList(struct RigObject *o, AllocTex alloc);
 int SPL_EMITTER_AllocPlttVramList(struct RigObject *o, AllocTex alloc);
 void SPL_EMITTER_AllocTexVramDefault(struct RigObject *rigObject);
 void SPL_EMITTER_AllocPlttVramDefault(struct RigObject *rigObject);
-void SPL_EMITTER_FreeTexNode(struct VramFreeList *h);
-void SPL_EMITTER_FreeNodeHeap(struct VramHeapHead *h, u32 a);
-struct SPLEmitter *SPL_EMITTER_AllocResource(char *p, int b, const VecFx32 *c);
-struct SPLEmitter *SPL_EMITTER_AllocResourceEx(char *p, int b, void (*fn)(void *));
-void SPL_EMITTER_FreeResource(char *p, char *q);
-void SPL_EMITTER_FreeResourceList(void *p);
+void SPL_EMITTER_UpdateAll(struct VramFreeList *h);
+void SPL_EMITTER_DrawAll(struct VramHeapHead *h, u32 a);
+struct SPLEmitter *SPL_EMITTER_CreateEmitter(char *p, int b, const VecFx32 *c);
+struct SPLEmitter *SPL_EMITTER_CreateEmitterWithCallback(char *p, int b, void (*fn)(void *));
+void SPL_EMITTER_DeleteEmitter(char *p, char *q);
+void SPL_EMITTER_DeleteAll(void *p);
 extern const VecFx16 g_020A7FEC;
 extern const fx16 FX_SinCosTable_[];
 extern u32 g_02146A8C;
@@ -2502,7 +2502,7 @@ void SPL_EMITTER_UpdateFrame(struct RigObject *obj, struct RenderNode *s)
 #define GX_RGB(r, g, b) ((GXRgb)(((r) << GX_RGB_R_SHIFT) | ((g) << GX_RGB_G_SHIFT) | ((b) << GX_RGB_B_SHIFT)))
 
 /*
- * Handler row of the rig dispatch (SPL_EMITTER_UpdateSubX / SPL_EMITTER_UpdateSubB pool rows;
+ * Handler row of the rig dispatch (SPL_EMITTER_DrawChildParticles / SPL_EMITTER_DrawParticles pool rows;
  * docs/families/cluster_02052F58.h): a Z-rotation billboard.  Same top as
  * SPL_EMITTER_UpdateFrameMain (POLYGON_ATTR, the three-way scale switch), then instead of
  * the basis hooks it transforms the particle position by the current matrix
@@ -2696,7 +2696,7 @@ static inline BOOL SPLDraw_Setup(const SPLParticle *ptcl, const SPLManager *mgr)
 }
 
 /*
- * SPLDraw_DirectionalBillboard: the parent-particle twin of SPL_EMITTER_UpdateParticleMotionEx,
+ * SPLDraw_DirectionalBillboard: the parent-particle twin of SPL_EMITTER_DrawChildDirectionalBillboard,
  * ending in SPLUtil_DrawXYPlane with the emitter texture tiling and the
  * resource header polygonX/polygonY offsets.
  *
@@ -2707,7 +2707,7 @@ static inline BOOL SPLDraw_Setup(const SPLParticle *ptcl, const SPLManager *mgr)
  * from sdk/TwlSDK/include; only the callees are pinned to Black addresses.
  * It compiled EXACT at the cluster pin unchanged, closing docs/notes/pkt_02055498.c.txt (286 out after two lanes).
  */
-void SPL_EMITTER_UpdateParticleMotion(SPLManager *mgr, SPLParticle *ptcl)
+void SPL_EMITTER_DrawDirectionalBillboard(SPLManager *mgr, SPLParticle *ptcl)
 {
     VecFx32 vel_dir;
     VecFx32 trs;
@@ -2861,9 +2861,9 @@ void SPL_EMITTER_UpdateParticleMotion(SPLManager *mgr, SPLParticle *ptcl)
  * (SPL; docs/families/cluster_02052F58.h), lib/spl/src/spl_draw.c SPLDraw_Child_DirectionalBillboard, with the
  * lib/spl/include/spl_*.h structs, and the SDK G3/MTX/VEC inlines written out
  * from sdk/TwlSDK/include; only the callees are pinned to Black addresses.
- * It compiled EXACT at the cluster pin unchanged, closing docs/notes/SPL_EMITTER_UpdateParticleMotionEx.c.txt (286 out after two lanes).
+ * It compiled EXACT at the cluster pin unchanged, closing docs/notes/SPL_EMITTER_DrawChildDirectionalBillboard.c.txt (286 out after two lanes).
  */
-void SPL_EMITTER_UpdateParticleMotionEx(SPLManager *mgr, SPLParticle *ptcl)
+void SPL_EMITTER_DrawChildDirectionalBillboard(SPLManager *mgr, SPLParticle *ptcl)
 {
     VecFx32 vel_dir;
     VecFx32 trs;
@@ -3319,8 +3319,8 @@ extern u32 (*const func_02053E1C_Hooks[])(s32, s32, void *);
 extern u32 (*const func_02053E1C_Hooks2[])(s32, s32, s32, s32);
 
 /*
- * Handler row 0 of the rig render-list dispatch (SPL_EMITTER_UpdateSubX /
- * SPL_EMITTER_UpdateSubB pool rows; docs/families/cluster_02052F58.h).  Same skeleton
+ * Handler row 0 of the rig render-list dispatch (SPL_EMITTER_DrawChildParticles /
+ * SPL_EMITTER_DrawParticles pool rows; docs/families/cluster_02052F58.h).  Same skeleton
  * as SPL_EMITTER_UpdateFrameMain, transcribed from it with five differences read off the
  * listing:
  *   - the basis hook is selected by RigDescriptorHw->hw bits 9..10 (SubHwFlags.sel2, as in
@@ -3871,7 +3871,7 @@ void SPL_EMITTER_UpdateParticles(SPLManager *mgr, SPLEmitter *emtr)
 }
 
 /*
- * The sibling of SPL_EMITTER_UpdateSubX in the same file: the same per-frame dispatch
+ * The sibling of SPL_EMITTER_DrawChildParticles in the same file: the same per-frame dispatch
  * over a render list, but on the block's OTHER list (+0x08 rather than +0x14)
  * and with a disjoint handler set.  Unconditionally calls SPL_EMITTER_SetTextureParam on the
  * 0x14-byte row the descriptor's byte at +0x47 selects, picks the per-node
@@ -3896,19 +3896,19 @@ void SPL_EMITTER_UpdateParticles(SPLManager *mgr, SPLEmitter *emtr)
  * end emits under -proc arm946e.
  *
  * 236 bytes, ZERO concrete mismatches.  Three of seven relocation sites are
- * ABS32 pool words at +0x00D4/D8/E8 naming SPL_EMITTER_UpdateFrame, SPL_EMITTER_UpdateParticleMotion and
+ * ABS32 pool words at +0x00D4/D8/E8 naming SPL_EMITTER_UpdateFrame, SPL_EMITTER_DrawDirectionalBillboard and
  * SPL_EMITTER_Noop, and this function's own pool at 0x02053200 is the only place
  * in the image those three words appear.  SPL_EMITTER_UpdateFrameA68 and SPL_EMITTER_UpdateFrameMain
  * already resolve `matched x1`; filing any one of the remaining three
- * promotes this file toward EXACT with no change to the C.  SPL_EMITTER_UpdateParticleMotion and
+ * promotes this file toward EXACT with no change to the C.  SPL_EMITTER_DrawDirectionalBillboard and
  * SPL_EMITTER_UpdateFrame are unfiled 3D-rig rows (docs/FRONTEND-PINS.md); SPL_EMITTER_Noop
  * is an unlabelled leaf four bytes below SPL_EMITTER_SetTextureParam.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/SPL_EMITTER_UpdateSubB.c \
- *       --func SPL_EMITTER_UpdateSubB --addr 0x0205312C --cc ../1.2/sp2 --arm
+ *   python tools/match.py one --src src/pending/SPL_EMITTER_DrawParticles.c \
+ *       --func SPL_EMITTER_DrawParticles --addr 0x0205312C --cc ../1.2/sp2 --arm
  */
-void SPL_EMITTER_UpdateSubB(struct RigObject *o)
+void SPL_EMITTER_DrawParticles(struct RigObject *o)
 {
     struct RigRenderList *b = o->renderList;
     struct RigDescriptor *d = b->subList->desc;
@@ -3924,9 +3924,9 @@ void SPL_EMITTER_UpdateSubB(struct RigObject *o)
         break;
     case 1:
 #ifdef __MWERKS__
-        fn = (Fn)SPL_EMITTER_UpdateParticleMotion; /* stand-in: the row is an SPLManager * SPLParticle handler */
+        fn = (Fn)SPL_EMITTER_DrawDirectionalBillboard; /* stand-in: the row is an SPLManager * SPLParticle handler */
 #else
-        fn = SPL_EMITTER_UpdateParticleMotionRow;
+        fn = SPL_EMITTER_DrawDirectionalBillboardRow;
 #endif
         break;
     case 2:
@@ -3970,7 +3970,7 @@ void SPL_EMITTER_UpdateSubB(struct RigObject *o)
  *
  * COMPILER PIN: ../1.2/sp2, on two tells at once, both documented in
  * docs/FRONTEND-PINS.md and both already carried by this region's
- * pkt_020526A8 family (SPL_EMITTER_AllocResourceEx.c, SPL_EMITTER_AllocResource.c, SPL_EMITTER_AllocPlttVramDefault.c):
+ * pkt_020526A8 family (SPL_EMITTER_CreateEmitterWithCallback.c, SPL_EMITTER_CreateEmitter.c, SPL_EMITTER_AllocPlttVramDefault.c):
  *   - the interworking conflict, `blx r4` at 0x02053100 (`34 ff 2f e1`)
  *     beside the ARMv4T-style return `pop {r4, r5, r6, r7, lr}` / `bx lr` at
  *     0x02053114/0x02053118 (`f0 40 bd e8` / `1e ff 2f e1`); under
@@ -3984,7 +3984,7 @@ void SPL_EMITTER_UpdateSubB(struct RigObject *o)
  * ZERO concrete mismatches.
  *
  * Three of the five relocation sites are ABS32 pool words at +0x00D8/DC/E4
- * naming SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_UpdateParticleMotionEx and SPL_EMITTER_UpdateFrameMainEx.  Each is an unfiled
+ * naming SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_DrawChildDirectionalBillboard and SPL_EMITTER_UpdateFrameMainEx.  Each is an unfiled
  * 3D-rig row (see docs/FRONTEND-PINS.md, "The 3D rig unit"), so neither the
  * `matched` class nor `literal` has a witness: this function's own pool at
  * 0x0205311C is the only place in the image those words appear, and the
@@ -3995,10 +3995,10 @@ void SPL_EMITTER_UpdateSubB(struct RigObject *o)
  * resolves `matched x1`.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/SPL_EMITTER_UpdateSubX.c \
- *       --func SPL_EMITTER_UpdateSubX --addr 0x02053044 --cc ../1.2/sp2 --arm
+ *   python tools/match.py one --src src/pending/SPL_EMITTER_DrawChildParticles.c \
+ *       --func SPL_EMITTER_DrawChildParticles --addr 0x02053044 --cc ../1.2/sp2 --arm
  */
-void SPL_EMITTER_UpdateSubX(struct RigObject *o)
+void SPL_EMITTER_DrawChildParticles(struct RigObject *o)
 {
     struct RigRenderList *b = o->renderList;
     struct RigSubList *s = b->subList;
@@ -4016,9 +4016,9 @@ void SPL_EMITTER_UpdateSubX(struct RigObject *o)
         break;
     case 1:
 #ifdef __MWERKS__
-        fn = (Fn)SPL_EMITTER_UpdateParticleMotionEx; /* stand-in: the row is an SPLManager * SPLParticle handler */
+        fn = (Fn)SPL_EMITTER_DrawChildDirectionalBillboard; /* stand-in: the row is an SPLManager * SPLParticle handler */
 #else
-        fn = SPL_EMITTER_UpdateParticleMotionExRow;
+        fn = SPL_EMITTER_DrawChildDirectionalBillboardRow;
 #endif
         break;
     case 2:
@@ -4061,23 +4061,23 @@ void SPL_EMITTER_UpdateSubX(struct RigObject *o)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/SPL_EMITTER_UpdateSubC.c \
- *       --func SPL_EMITTER_UpdateSubC --addr 0x02052FC8 --arm --cc ../1.2/sp2
+ *   python tools/match.py one --src src/pending/SPL_EMITTER_DrawEmitter.c \
+ *       --func SPL_EMITTER_DrawEmitter --addr 0x02052FC8 --arm --cc ../1.2/sp2
  */
-void SPL_EMITTER_UpdateSubC(struct RigObject *o)
+void SPL_EMITTER_DrawEmitter(struct RigObject *o)
 {
     struct RigDescriptor *v = o->renderList->subList->desc;
 
     if (v->flags.z.b21) {
-        SPL_EMITTER_UpdateSubX(o);
+        SPL_EMITTER_DrawChildParticles(o);
         if (v->flags.z.b22)
             return;
-        SPL_EMITTER_UpdateSubB(o);
+        SPL_EMITTER_DrawParticles(o);
         return;
     }
     if (v->flags.z.b22 == 0)
-        SPL_EMITTER_UpdateSubB(o);
-    SPL_EMITTER_UpdateSubX(o);
+        SPL_EMITTER_DrawParticles(o);
+    SPL_EMITTER_DrawChildParticles(o);
 }
 
 extern u32 (*NNS_GfdDefaultFuncAllocPlttVram)(u32 a, u32 b, u32 c);
@@ -4116,7 +4116,7 @@ int SPL_EMITTER_AllocTexVram(u32 szByte, u32 is4x4comp)
  * dead `push {r3}`.  Under 1.1p1 the 16-bit mask also folds into a shift pair
  * (`lsl r0,r0,#0x10; lsr r0,r0,#0xd`) where the image ANDs with a pooled
  * 0xffff; ../1.2/sp2 reproduces all of it.  Measured, same packet as
- * src/matched/SPL_EMITTER_AllocResourceEx.c (pinned for the frame tell).
+ * src/matched/SPL_EMITTER_CreateEmitterWithCallback.c (pinned for the frame tell).
  *
  * Evidence recorded in docs/notes/pkt_020526A8.c.txt.
  *
@@ -4157,7 +4157,7 @@ int SPL_EMITTER_AllocPlttVram(u32 szByte, u32 is4pltt)
  * Closed by indexing: `&p[i]` over a 0x9c-byte element type rather than a
  * hand-advanced `char *` (8 bytes out, a p/i register swap, otherwise).
  */
-struct VramNodeHeap *SPL_EMITTER_AllocNodeFromHeap(AllocFn alloc, u16 n1, u16 n2, u16 limitA, u16 limitB, u16 maxResIndex)
+struct VramNodeHeap *SPL_EMITTER_CreateManager(AllocFn alloc, u16 n1, u16 n2, u16 limitA, u16 limitB, u16 maxResIndex)
 {
     struct VramNodeHeap *h;
     struct VramNodeBlob9C *p;
@@ -4220,7 +4220,7 @@ struct VramNodeHeap *SPL_EMITTER_AllocNodeFromHeap(AllocFn alloc, u16 n1, u16 n2
  * tests reading the same fields (separate u32 locals give a r4/r5/r6
  * register cycle, 22 bytes out).
  */
-void SPL_EMITTER_FreeNodeToHeap(struct VramTexHeap *h, struct VramHeapHeader *d)
+void SPL_EMITTER_LoadResources(struct VramTexHeap *h, struct VramHeapHeader *d)
 {
     u32 off;
     int i;
@@ -4437,11 +4437,11 @@ void SPL_EMITTER_AllocPlttVramDefault(struct RigObject *rigObject)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeTexNode.c \
- *       --func SPL_EMITTER_FreeTexNode --addr 0x02052770 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_UpdateAll.c \
+ *       --func SPL_EMITTER_UpdateAll --addr 0x02052770 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
-void SPL_EMITTER_FreeTexNode(struct VramFreeList *h)
+void SPL_EMITTER_UpdateAll(struct VramFreeList *h)
 {
     struct VramFreeNode *n = h->list;
 
@@ -4505,11 +4505,11 @@ void SPL_EMITTER_FreeTexNode(struct VramFreeList *h)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeNodeHeap.c \
- *       --func SPL_EMITTER_FreeNodeHeap --addr 0x020526A8 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DrawAll.c \
+ *       --func SPL_EMITTER_DrawAll --addr 0x020526A8 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
-void SPL_EMITTER_FreeNodeHeap(struct VramHeapHead *h, u32 a)
+void SPL_EMITTER_DrawAll(struct VramHeapHead *h, u32 a)
 {
     struct VramHeapNode *n;
 
@@ -4522,7 +4522,7 @@ void SPL_EMITTER_FreeNodeHeap(struct VramHeapHead *h, u32 a)
         while (n != 0) {
             h->cur = n;
             if (n->hidden == 0)
-                SPL_EMITTER_UpdateSubC((struct RigObject *)h);
+                SPL_EMITTER_DrawEmitter((struct RigObject *)h);
             n = n->next;
         }
     } else {
@@ -4530,7 +4530,7 @@ void SPL_EMITTER_FreeNodeHeap(struct VramHeapHead *h, u32 a)
         while (n != 0) {
             h->cur = n;
             if (n->hidden == 0)
-                SPL_EMITTER_UpdateSubC((struct RigObject *)h);
+                SPL_EMITTER_DrawEmitter((struct RigObject *)h);
             n = n->prev;
         }
     }
@@ -4552,11 +4552,11 @@ void SPL_EMITTER_FreeNodeHeap(struct VramHeapHead *h, u32 a)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_AllocResource.c \
- *       --func SPL_EMITTER_AllocResource --addr 0x02052634 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_CreateEmitter.c \
+ *       --func SPL_EMITTER_CreateEmitter --addr 0x02052634 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
-struct SPLEmitter *SPL_EMITTER_AllocResource(char *p, int b, const VecFx32 *c)
+struct SPLEmitter *SPL_EMITTER_CreateEmitter(char *p, int b, const VecFx32 *c)
 {
     void *r = 0;
 
@@ -4572,7 +4572,7 @@ struct SPLEmitter *SPL_EMITTER_AllocResource(char *p, int b, const VecFx32 *c)
 
 /*
  * Promote-first callee of src/pending/PARTICLE_StartEffectWithCallback.c (parks lane 2).
- * Same shape as its neighbour SPL_EMITTER_AllocResource with two extra steps: the
+ * Same shape as its neighbour SPL_EMITTER_CreateEmitter with two extra steps: the
  * loader takes the address of a twelve-byte zeroed scratch block as its
  * third argument, and a non-null third parameter is called back with the
  * popped node before SPLList_PushFront runs.
@@ -4584,11 +4584,11 @@ struct SPLEmitter *SPL_EMITTER_AllocResource(char *p, int b, const VecFx32 *c)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_AllocResourceEx.c \
- *       --func SPL_EMITTER_AllocResourceEx --addr 0x020525A0 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_CreateEmitterWithCallback.c \
+ *       --func SPL_EMITTER_CreateEmitterWithCallback --addr 0x020525A0 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
-struct SPLEmitter *SPL_EMITTER_AllocResourceEx(char *p, int b, void (*fn)(void *))
+struct SPLEmitter *SPL_EMITTER_CreateEmitterWithCallback(char *p, int b, void (*fn)(void *))
 {
     void *r = 0;
 
@@ -4616,7 +4616,7 @@ struct SPLEmitter *SPL_EMITTER_AllocResourceEx(char *p, int b, void (*fn)(void *
  * body, one live range per iteration).  Then q is unlinked from p+4 and pushed
  * onto p+0x10.
  *
- * Called from SPL_EMITTER_FreeResourceList next door, which drains p+4 through this routine.
+ * Called from SPL_EMITTER_DeleteAll next door, which drains p+4 through this routine.
  *
  * Built by the 1.2 front end (`sub sp,sp,#4` alignment word and a
  * `pop {...,lr}; bx lr` epilogue), the packet-wide pin for this cluster.
@@ -4624,11 +4624,11 @@ struct SPLEmitter *SPL_EMITTER_AllocResourceEx(char *p, int b, void (*fn)(void *
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeResource.c \
- *       --func SPL_EMITTER_FreeResource --addr 0x0205250C --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DeleteEmitter.c \
+ *       --func SPL_EMITTER_DeleteEmitter --addr 0x0205250C --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
-void SPL_EMITTER_FreeResource(char *p, char *q)
+void SPL_EMITTER_DeleteEmitter(char *p, char *q)
 {
     void *n;
 
@@ -4654,7 +4654,7 @@ void SPL_EMITTER_FreeResource(char *p, char *q)
 
 /*
  * Drain the singly-linked list hanging off p+4: for each node, cache its
- * `next` pointer (the first word) BEFORE handing the node to SPL_EMITTER_FreeResource,
+ * `next` pointer (the first word) BEFORE handing the node to SPL_EMITTER_DeleteEmitter,
  * which tears the node down.  The cached-next shape is what produces the
  * `ldr r4,[r1]` above the call and the `mov r1,r4; cmp r4,#0` pair below it.
  *
@@ -4665,17 +4665,17 @@ void SPL_EMITTER_FreeResource(char *p, char *q)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeResourceList.c \
- *       --func SPL_EMITTER_FreeResourceList --addr 0x020524C8 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DeleteAll.c \
+ *       --func SPL_EMITTER_DeleteAll --addr 0x020524C8 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
-void SPL_EMITTER_FreeResourceList(void *p)
+void SPL_EMITTER_DeleteAll(void *p)
 {
     void *n = ((SPLManager *)p)->activeEmitters.first;
 
     while (n != 0) {
         void *next = ((SPLEmitter *)n)->next;
-        SPL_EMITTER_FreeResource(p, n);
+        SPL_EMITTER_DeleteEmitter(p, n);
         n = next;
     }
 }

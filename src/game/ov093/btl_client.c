@@ -1403,7 +1403,7 @@ void BTL_CLIENT_SetRequestParam(BtlClient *client, struct BtlServer *v) {
 void *BTL_CLIENT_GetNetChannel(BtlClient *client) { return client->netChannel; }
 
 /*
- * Leaf with no calls and no pool; 4 instructions, 8 bytes: push {r3, lr}; ldr r1, [r0, #0x28]; blx r1; pop {r3, pc}.
+ * No pool; 4 instructions, 8 bytes: push {r3, lr}; ldr r1, [r0, #0x28]; blx r1; pop {r3, pc}.
  */
 int BTL_CLIENT_RunTick(BtlClient *client) { return client->tickFn(client); }
 
@@ -1800,7 +1800,7 @@ void BTL_CLIENT_SetSubFn(BtlClient *client, BtlClientSubFn q) { client->subFn=q;
 /* 021CE160  the receiver pointer is also the FIRST argument: the image keeps
  * r0 = p, puts p+0xd4 in r1 and the slot from [p+0xd0] in r2. */
 /*
- * Leaf with no calls and no pool; 8 instructions, 16 bytes: push {r3, lr}; adds r2, r0, #0; adds r2, #0xd0; adds r1, r0, #0; ldr r2, [r2]; adds r1, #0xd4; blx r2; pop {r3, pc}.
+ * No pool; 8 instructions, 16 bytes: push {r3, lr}; adds r2, r0, #0; adds r2, #0xd0; adds r1, r0, #0; ldr r2, [r2]; adds r1, #0xd4; blx r2; pop {r3, pc}.
  */
 u32 BTL_CLIENT_RunSubFn(BtlClient *client)
 {

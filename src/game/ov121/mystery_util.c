@@ -84,7 +84,7 @@
  *   MYSTERY_UTIL_CopyBmpList 0x021DA4A8 thumb ov121
  *   MYSTERY_UTIL_TransferWindowList 0x021DA318 thumb ov121
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb  arm9
- *   PRINTSYS_CountLines  0x0201D42C  thumb  arm9
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb  arm9
  *   BMP_MENULIST_ResetCursorTile  0x02020CF8  thumb  arm9
  *   GFL_USE_GetMainTaskList  0x020056BC  thumb  arm9
  *   BMP_MENULIST_GetAttr  0x02020350  thumb  arm9
@@ -680,13 +680,13 @@ void MYSTERY_UTIL_AlignText(u32 mode, const MysteryUtilTextPos *in, const void *
         x = (u32)BMP_GetWidth((struct Bmp *)bitmap) / 2;
         y = (u32)BMP_GetHeight((struct Bmp *)bitmap) / 2;
         x -= PRINTSYS_MeasureWidestLine(obj, a, 0) / 2;
-        y -= PRINTSYS_CountLines(obj, a) / 2;
+        y -= PRINTSYS_MeasureTextHeight(obj, a) / 2;
         out->x = x + in->x;
         out->y = y + in->y;
         return;
     case 2:
         y = (u32)BMP_GetHeight((struct Bmp *)bitmap) / 2;
-        y -= PRINTSYS_CountLines(obj, a) / 2;
+        y -= PRINTSYS_MeasureTextHeight(obj, a) / 2;
         out->x = in->x;
         out->y = y + in->y;
         return;
@@ -1235,13 +1235,13 @@ void MYSTERY_UTIL_BuildPaletteRow(MysteryUtilActorPair *p,struct GfFont *a,int *
         x=BMP_GetWidth((struct Bmp *)((MysteryUtilActorPair *)p)->bmp)/2;
         y=BMP_GetHeight((struct Bmp *)((MysteryUtilActorPair *)p)->bmp)/2;
         x-=PRINTSYS_MeasureWidestLine(((MysteryUtilActorPair *)p)->textBuf,a,0)/2;
-        y-=PRINTSYS_CountLines(((MysteryUtilActorPair *)p)->textBuf,a)/2;
+        y-=PRINTSYS_MeasureTextHeight(((MysteryUtilActorPair *)p)->textBuf,a)/2;
         out[0]=x+((MysteryUtilActorPair *)p)->posX;
         out[1]=y+((MysteryUtilActorPair *)p)->posY;
         break;
     case 2:
         x=BMP_GetHeight((struct Bmp *)((MysteryUtilActorPair *)p)->bmp)/2;
-        x-=PRINTSYS_CountLines(((MysteryUtilActorPair *)p)->textBuf,a)/2;
+        x-=PRINTSYS_MeasureTextHeight(((MysteryUtilActorPair *)p)->textBuf,a)/2;
         out[0]=((MysteryUtilActorPair *)p)->posX;
         out[1]=x+((MysteryUtilActorPair *)p)->posY;
         break;

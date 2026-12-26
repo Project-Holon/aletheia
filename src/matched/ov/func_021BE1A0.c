@@ -10,7 +10,7 @@
  * status:   EXACT*
  * 
  * Promoted from src/pending/: the blocker this file named is filed.
- * EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange (0x02162370) is a matched manifest entry, so the `matched`
+ * EVENT_FIELD_PROCLINK_IsRecordEntranceType (0x02162370) is a matched manifest entry, so the `matched`
  * class attests the bl site here and every concrete byte plus every
  * relocation field reproduces.
  *
@@ -18,7 +18,7 @@
  *
  * symbols:
  *   ENTRANCE_CAMERA_GetRequest  0x021BE180  thumb  ov021
- *   EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange  0x02162370  thumb
+ *   EVENT_FIELD_PROCLINK_IsRecordEntranceType  0x02162370  thumb
  * Addresses are Black-image addresses.
  */
 #include "../include/Obj18255.h"
@@ -28,11 +28,11 @@ typedef unsigned short u16;
 typedef unsigned int   u32;
 typedef signed short   s16;
 typedef signed char    s8;
-extern u32 EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(u32);
+extern u32 EVENT_FIELD_PROCLINK_IsRecordEntranceType(u32);
 extern u8 *ENTRANCE_CAMERA_GetRequest(u8 *p);
 
 int ENTRANCE_CAMERA_HasRecord(u32 a)
 {
-return EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(((struct Obj18255 *)((u8 *)(ENTRANCE_CAMERA_GetRequest((u8 *)a))))->f0);
+return EVENT_FIELD_PROCLINK_IsRecordEntranceType(((struct Obj18255 *)((u8 *)(ENTRANCE_CAMERA_GetRequest((u8 *)a))))->f0);
 }
 

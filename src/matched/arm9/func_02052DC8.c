@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_AllocNodeFromHeap
+ * function: SPL_EMITTER_CreateManager
  * address:  0x02052DC8
  * packet:   pkt_020528D0
  * region:   arm9
@@ -69,7 +69,7 @@ struct List;
 struct Node;
 extern void SPLList_PushFront(volatile struct List *list, volatile struct Node *node);
 
-struct Head *SPL_EMITTER_AllocNodeFromHeap(AllocFn alloc, u16 n1, u16 n2, u16 a3, u16 a4, u16 a5)
+struct Head *SPL_EMITTER_CreateManager(AllocFn alloc, u16 n1, u16 n2, u16 a3, u16 a4, u16 a5)
 {
     struct Head *h;
     struct Node9C *p;

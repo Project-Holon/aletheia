@@ -56,7 +56,7 @@ void EVENT_FIELD_PROCLINK_ClearReturnDefaultSlot(EventSlots *slots);
 void EVENT_FIELD_PROCLINK_ClearReturnSlot(EventSlots *slots, unsigned index);
 void EVENT_FIELD_PROCLINK_ClearReturnResultSlotSub(EventSlots *slots, unsigned index);
 void EVENT_FIELD_PROCLINK_ClearReturnPendingSlot(EventSlots *slots);
-int EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(int value);
+int EVENT_FIELD_PROCLINK_IsRecordEntranceType(int value);
 /* END mkheaders: generated region */
 
 #endif

@@ -148,7 +148,7 @@
  *   BTL_SICKCONT_MakeKind1Value  0x021E89D4  thumb  ov093
  *   gLeechSeedHandlers     0x021F250C  data   ov093  a4
  *   gPayDayHandlers     0x021F247C  data   ov093  a4
- *   BTL_SERVER_FLOW_TryAddMainCounter  0x021C83E8  thumb  ov093
+ *   BTL_SERVER_FLOW_TryAddBonusMoney  0x021C83E8  thumb  ov093
  *   BTL_POKEPARAM_IsFainted  0x021D5B68  thumb  ov093
  *   gRageHandlers     0x021F2C78  data   ov093  a4
  *   gAquaRingHandlers     0x021F2514  data   ov093  a4
@@ -3753,7 +3753,7 @@ void HAND_WAZA_PayDayScatterCoins(struct BtlEventFactor *factor, struct BtlServe
 
     if (pokeId == BTL_EVENT_GetVar(BTL_EVAR_ATTACKER_ID)) {
         level = BTL_POKEPARAM_GetValue(BTL_SERVER_FLOW_GetPokeParam(flow, pokeId), BTL_VALUE_LEVEL);
-        if (BTL_SERVER_FLOW_TryAddMainCounter(flow, level * 5, pokeId) != 0) {
+        if (BTL_SERVER_FLOW_TryAddBonusMoney(flow, level * 5, pokeId) != 0) {
             message = BTL_SERVER_FLOW_AllocCmdRecord(flow, HANDEX_KIND_MESSAGE, pokeId);
             BTL_SERVER_FLOW_InitMsgRecord(&message->message, BTL_STRTYPE_STD, 0x7a);
             BTL_SERVER_FLOW_CommitCmdRecord(flow, message);
@@ -4290,7 +4290,7 @@ void HAND_WAZA_TripleKickRaisePower(struct BtlEventFactor *factor, struct BtlSer
 
 /* 021E278C  Triple Kick, multi-hit count event: check accuracy for every hit */
 /*
- * Leaf with no calls and no pool; 10 instructions, 24 bytes: push {r4, lr}; movs r0, #3; adds r4, r2, #0; bl BTL_EVENT_GetVar; cmp r4, r0; bne loc_021E27A2; movs r0, #0x42; movs r1, #1; bl BTL_EVENT_OverwriteVar; pop {r4, pc}.
+ * No pool; 10 instructions, 24 bytes: push {r4, lr}; movs r0, #3; adds r4, r2, #0; bl BTL_EVENT_GetVar; cmp r4, r0; bne loc_021E27A2; movs r0, #0x42; movs r1, #1; bl BTL_EVENT_OverwriteVar; pop {r4, pc}.
  */
 void HAND_WAZA_TripleKickCheckEachHit(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
@@ -6219,7 +6219,7 @@ int *HAND_WAZA_GetFeintHandlers(int *handlerCount)
 
 /*
  * Feint, event 0x2e: the move ignores protection (sets the shared flag).
- * Leaf with no calls and no pool; 10 instructions, 24 bytes.
+ * No pool; 10 instructions, 24 bytes.
  */
 void HAND_WAZA_FeintSetBypassFlag(int unused, int unused2, int pokeId)
 {

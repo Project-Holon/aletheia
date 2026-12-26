@@ -141,7 +141,7 @@
  *   BMP_WIN_GetWidth 0x02045738 arm
  *   BMP_WIN_GetHeight 0x02045740 arm
  *   PRINTSYS_MeasureWidestLine 0x0201D304 thumb
- *   PRINTSYS_CountLines 0x0201D42C thumb
+ *   PRINTSYS_MeasureTextHeight 0x0201D42C thumb
  *   PRINTSYS_PrintQueColor 0x0201C724 thumb
  *   WORDSET_SetSlotMyStatus 0x0201F02C thumb
  *   MSGDATA_AllocString 0x02045EC0 arm
@@ -1058,7 +1058,7 @@ void IRC_COMPATIBLE_TOUCH_TEST_PrintMessageCentered(IrcWindow *win, IrcTextSyste
     x = BMP_WIN_GetWidth(win->bmpWin) * 4;
     y = BMP_WIN_GetHeight(win->bmpWin) * 4;
     x -= (u16)(PRINTSYS_MeasureWidestLine(win->strBuf, font, 0) >> 1);
-    y -= (u16)(PRINTSYS_CountLines(win->strBuf, font) >> 1);
+    y -= (u16)(PRINTSYS_MeasureTextHeight(win->strBuf, font) >> 1);
     PRINTSYS_QUE_Clear(printQueue);
     PRINTSYS_PrintQueColor(printQueue, BMP_WIN_GetBmp(win->printWin), (s16)x, (s16)y, win->strBuf, font, 0x3dc4);
     win->printPending = 1;

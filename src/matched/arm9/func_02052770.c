@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_FreeTexNode
+ * function: SPL_EMITTER_UpdateAll
  * address:  0x02052770
  * packet:   pkt_020526A8
  * region:   arm9
@@ -58,8 +58,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeTexNode.c \
- *       --func SPL_EMITTER_FreeTexNode --addr 0x02052770 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_UpdateAll.c \
+ *       --func SPL_EMITTER_UpdateAll --addr 0x02052770 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
 #include "../include/Obj16203.h"
@@ -117,7 +117,7 @@ extern void SPL_EMITTER_UpdateParticles(struct SPLManager *mgr, struct SPLEmitte
 extern struct Node *SPLList_Erase(struct List *list, struct Node *node);
 extern void SPLList_PushFront(volatile struct List *list, volatile struct Node *node);
 
-void SPL_EMITTER_FreeTexNode(struct Head *h)
+void SPL_EMITTER_UpdateAll(struct Head *h)
 {
     struct Node *n = h->list;
 

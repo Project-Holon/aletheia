@@ -24,7 +24,7 @@
  *   PROCSYS_Create  0x02031324  arm
  *   func_02034AC4  0x02034AC4  arm
  *   func_02034A5C  0x02034A5C  arm
- *   GFL_USE_LoadWaveArcSet  0x02005A98  thumb
+ *   GFL_USE_LoadSeqSet  0x02005A98  thumb
  *   PM_VOICE_Prepare  0x020069D4  thumb
  *   ov194_id       0x000000C2  data
  *   ov204_id       0x000000CC  data
@@ -52,7 +52,7 @@ extern int *NAMEIN_SETUP_CreateArgs(unsigned short a0, int a1, short a2, short a
 extern void *PROCSYS_Create(int a0);
 extern int func_02034AC4(signed int id);
 extern void func_02034A5C(int handle);
-extern struct Sub02005A98Hdr *GFL_USE_LoadWaveArcSet(const u32 *a0, u32 a1);
+extern struct Sub02005A98Hdr *GFL_USE_LoadSeqSet(const u32 *a0, u32 a1);
 extern int PM_VOICE_Prepare(int a0, int a1, int a2, int a3, int a5, int a6, int a7, int a8);
 extern u8 ov194_id[];
 extern u8 ov204_id[];
@@ -95,7 +95,7 @@ int STARTMENU_NewGameIntroInit(struct Proc *a0)
         buf[n1 + i] = gIntroWaveArcIds[i];
     func_02034A5C((int)ov204_id);
 
-    ((struct Obj00964 *)w)->f34 = (u32)GFL_USE_LoadWaveArcSet(buf, n1 + n2);
+    ((struct Obj00964 *)w)->f34 = (u32)GFL_USE_LoadSeqSet(buf, n1 + n2);
     r = PM_VOICE_Prepare(0x23c, 0, 0x40, 0, 0, 0, 0, 0);
     ((struct Obj00964 *)w)->f50 = r;
     ((struct Obj00964 *)w)->f10 = ((struct Obj00964 *)w)->f54;

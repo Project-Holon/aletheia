@@ -10,24 +10,24 @@
  * status:   EXACT
  *
  * Reads the byte at +0x848 of the shared state under its lock
- * (SYMBOL_SAVE_FinalizeChecksum / SYMBOL_SAVE_UpdateChecksum).
+ * (SYMBOL_SAVE_Decrypt / SYMBOL_SAVE_Encrypt).
  *
  * symbols:
- *   SYMBOL_SAVE_FinalizeChecksum  0x0200E06C  thumb
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Decrypt  0x0200E06C  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  */
 
 typedef unsigned char u8;
 
-extern void SYMBOL_SAVE_FinalizeChecksum(char *p);
-extern void SYMBOL_SAVE_UpdateChecksum(void *p);
+extern void SYMBOL_SAVE_Decrypt(char *p);
+extern void SYMBOL_SAVE_Encrypt(void *p);
 
 u8 SYMBOL_MAP_GetGroup(u8 *p)
 {
     u8 v;
 
-    SYMBOL_SAVE_FinalizeChecksum((char *)p);
+    SYMBOL_SAVE_Decrypt((char *)p);
     v = p[0x848];
-    SYMBOL_SAVE_UpdateChecksum(p);
+    SYMBOL_SAVE_Encrypt(p);
     return v;
 }

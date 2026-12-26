@@ -89,7 +89,7 @@
  *   TALKMSGWIN_DeleteFrameWindow  0x02194A48  thumb  ov021
  *   TALKMSGWIN_ClearWindowFrame  0x02194A34  thumb  ov021
  *   TALKMSGWIN_SetupPlainWindow  0x021947E8  thumb  ov021
- *   PRINTSYS_CountLines  0x0201D42C  thumb  arm9
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb  arm9
  *   STRBUF_GetLength  0x020458F8  arm
  *   STRBUF_Copy  0x02045838  arm
  *   BMP_WIN_Create  0x020450F0  arm
@@ -1634,7 +1634,7 @@ void FIELD_MSGBG_GetStrSizeChars(FieldMsgBg *msgBg, struct Strbuf *str, u8 *widt
 {
     u32 marginX = 2, marginY = 0;
     u32 widthChars = PRINTSYS_MeasureWidestLine(str, msgBg->font, 0) + marginX;
-    u32 heightChars = PRINTSYS_CountLines(str, msgBg->font) + marginY;
+    u32 heightChars = PRINTSYS_MeasureTextHeight(str, msgBg->font) + marginY;
     u32 pixels = widthChars;
     widthChars >>= 3;
     if (pixels & 7) widthChars++;
@@ -1931,7 +1931,7 @@ int FIELD_MSGBG_PrintTwoLines(struct Bmp *bmp, struct GfFont *font, struct Strbu
         return 1;
     PRINTSYS_Print(bmp, 1, 1, lineStr, font);
     y = 1;
-    y += PRINTSYS_CountLines(lineStr, font) + 1;
+    y += PRINTSYS_MeasureTextHeight(lineStr, font) + 1;
     if (PRINTSYS_CopyLine(str, lineStr, ++*line) == 0)
         return 1;
     PRINTSYS_Print(bmp, 1, y, lineStr, font);
@@ -2128,7 +2128,7 @@ u32 FIELD_MSGBG_GetStrHeightChars(FieldMsgBg *msgBg, struct Strbuf *str, u32 mar
     struct Strbuf *lineStr;
     u32 lines;
 
-    height = margin * 2 + PRINTSYS_CountLines(str, msgBg->font);
+    height = margin * 2 + PRINTSYS_MeasureTextHeight(str, msgBg->font);
     lineStr = STRBUF_Clone(str, msgBg->heapId);
     lines = 0;
     if (PRINTSYS_CopyLine(str, lineStr, 0) == 1) {

@@ -1,5 +1,5 @@
 /*
- * function: SYMBOL_SAVE_FinalizeChecksum
+ * function: SYMBOL_SAVE_Decrypt
  * address:  0x0200E06C
  * packet:   pkt_0200E024
  * region:   arm9
@@ -15,7 +15,7 @@
 #include "../include/Obj00318.h"
 
 extern void GF_STANDARD_XorCryptEx(void *p, unsigned int size, unsigned int seed);
-void SYMBOL_SAVE_FinalizeChecksum(char *p)
+void SYMBOL_SAVE_Decrypt(char *p)
 {
     GF_STANDARD_XorCryptEx(p, 0x84c,
         ((struct Obj00318 *)p)->f84C + (((struct Obj00318 *)p)->f84E << 16));

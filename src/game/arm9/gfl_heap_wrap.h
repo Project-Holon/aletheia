@@ -10,7 +10,7 @@ void GFL_HEAP_DeleteChecked(u32 heapId);
 void *GFL_HEAP_Alloc(u32 heapId, u32 size, int clear, const char *site, u16 tag);
 u32 GFL_HEAP_Free(void *block);
 void GFL_HEAP_InitAllocatorChecked(void *block, u32 heapId, s32 newSize);
-void GFL_HEAP_CheckAllocator(void *block, u32 size);
+void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size);
 u32 GFL_HEAP_GetHeapHead(u32 heapId);
 u32 GFL_HEAP_GetHeapHeadChecked(u32 heapId);
 void GFL_HEAP_StampAllocSite(void *payload, const char *site, u16 tag);

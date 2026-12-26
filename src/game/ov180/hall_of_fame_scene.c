@@ -38,9 +38,9 @@
  *   GF_FONT_Delete 0x0201D83C thumb
  *   MSGDATA_Delete 0x02045C04 arm
  *   gHallOfFameWaveArcIds 0x021B8018 data a4
- *   GFL_USE_LoadWaveArcSet 0x02005A98 thumb
+ *   GFL_USE_LoadSeqSet 0x02005A98 thumb
  *   GFL_USE_CancelChangeAndPlayBgm 0x02005D90 thumb
- *   GFL_USE_ReleaseWaveArcSet 0x02005B04 thumb
+ *   GFL_USE_ReleaseSeqSet 0x02005B04 thumb
  *   POKEPARTY_GetCount 0x0201AA18 thumb
  *   POKEPARTY_GetMember 0x0201AB28 thumb
  *   POKE_TOOL_DecodePartyParam 0x02017D30 thumb
@@ -363,13 +363,13 @@ void HALL_OF_FAME_ExitText(HallOfFameWork *work)
 
 void HALL_OF_FAME_StartBgm(HallOfFameWork *work)
 {
-    work->waveArcSet = GFL_USE_LoadWaveArcSet(gHallOfFameWaveArcIds, 1);
+    work->waveArcSet = GFL_USE_LoadSeqSet(gHallOfFameWaveArcIds, 1);
     GFL_USE_CancelChangeAndPlayBgm(1015, 65535);
 }
 
 void HALL_OF_FAME_ReleaseWaveArc(HallOfFameWork *work)
 {
-    GFL_USE_ReleaseWaveArcSet(work->waveArcSet);
+    GFL_USE_ReleaseSeqSet(work->waveArcSet);
 }
 
 void HALL_OF_FAME_CollectPartyMons(HallOfFameWork *work)

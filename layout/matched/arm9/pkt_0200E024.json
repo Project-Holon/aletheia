@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "SYMBOL_SAVE_UpdateChecksum",
+   "name": "SYMBOL_SAVE_Encrypt",
    "address": "0x0200E024",
    "kind": "game",
    "region": "arm9",
@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SYMBOL_SAVE_FinalizeChecksum",
+   "name": "SYMBOL_SAVE_Decrypt",
    "address": "0x0200E06C",
    "kind": "game",
    "region": "arm9",
@@ -43,7 +43,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "SYMBOL_SAVE_RemoveSlotAndFind",
+   "name": "SYMBOL_SAVE_FindFreeSlotInBand",
    "address": "0x0200E164",
    "kind": "game",
    "region": "arm9",

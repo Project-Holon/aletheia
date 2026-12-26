@@ -14,7 +14,7 @@
  *   func_02055B80_Verts  0x020A1B38  data
  * status:   EXACT
  *
- * Handler row of the rig dispatch (SPL_EMITTER_UpdateSubX / SPL_EMITTER_UpdateSubB pool rows;
+ * Handler row of the rig dispatch (SPL_EMITTER_DrawChildParticles / SPL_EMITTER_DrawParticles pool rows;
  * docs/families/cluster_02052F58.h): a Z-rotation billboard.  Same top as
  * SPL_EMITTER_UpdateFrameMain (POLYGON_ATTR, the three-way scale switch), then instead of
  * the basis hooks it transforms the particle position by the current matrix

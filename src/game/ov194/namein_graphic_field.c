@@ -57,7 +57,7 @@
  *   d_021F555C 0x021F555C data a4
  *   NAMEIN_GRAPHIC_GetGridCell 0x021F4DA4 thumb ov194
  *   NAMEIN_GRAPHIC_IsPointInRect 0x021F4450 thumb ov194
- *   PRINTSYS_CountLines 0x0201D42C thumb
+ *   PRINTSYS_MeasureTextHeight 0x0201D42C thumb
  *   NAMEIN_GRAPHIC_GetGridHeight 0x021F4DA0 thumb ov194
  *   NAMEIN_GRAPHIC_GetGridWidth 0x021F4D9C thumb ov194
  *   d_021F5544 0x021F5544 data a4
@@ -576,7 +576,7 @@ void NAMEIN_GRAPHIC_DrawCellTips(char *p,char *target,void *window,void *font,u1
      x=box.x+(box.z-box.x)/2-24;
      y=box.y+(box.w-box.y)/2-40;
      x-=(u16)(PRINTSYS_MeasureWidestLine(text,font,0)/2);
-     y-=(u16)(PRINTSYS_CountLines(text,font)/2);
+     y-=(u16)(PRINTSYS_MeasureTextHeight(text,font)/2);
      PRINTSYS_PrintQue(window,BMP_WIN_GetBmp(((NameinGraphicTipTarget *)target)->bmp),(short)(x-1),(short)y,text,font);
      ((NameinGraphicTipTarget *)target)->dirty=1;
     }

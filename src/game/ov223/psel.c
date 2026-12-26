@@ -134,7 +134,7 @@
  *   BMP_WIN_GetBgLayer 0x02045730 arm
  *   MSGDATA_AllocString 0x02045EC0 arm
  *   PRINTSYS_MeasureWidestLine 0x0201D304 thumb
- *   PRINTSYS_CountLines 0x0201D42C thumb
+ *   PRINTSYS_MeasureTextHeight 0x0201D42C thumb
  *   BMP_GetWidth 0x020437DC arm
  *   BMP_GetHeight 0x020437E4 arm
  *   MSG_SPEED_GetWait 0x02012FFC thumb
@@ -1200,7 +1200,7 @@ void PSEL_SetMode(char *p, int idx)
         STRBUF_Delete((struct Strbuf *)(((struct PselWork *)p)->strbuf));
     ((struct PselWork *)p)->strbuf = MSGDATA_AllocString(((struct PselWork *)p)->msgBank, idx);
     w = (u16)PRINTSYS_MeasureWidestLine((struct Strbuf *)(((struct PselWork *)p)->strbuf), ((struct PselWork *)p)->font, 0);
-    h = (u16)PRINTSYS_CountLines((struct Strbuf *)(((struct PselWork *)p)->strbuf), ((struct PselWork *)p)->font);
+    h = (u16)PRINTSYS_MeasureTextHeight((struct Strbuf *)(((struct PselWork *)p)->strbuf), ((struct PselWork *)p)->font);
     W = BMP_GetWidth(BMP_WIN_GetBmp((struct BmpWin *)desc));
     H = BMP_GetHeight(BMP_WIN_GetBmp((struct BmpWin *)desc));
     if (W > w)
@@ -1288,7 +1288,7 @@ void PSEL_PrintSubWindow(char *p, int idx)
     WORDSET_Delete(words);
     BMP_Clear((struct Bmp *)BMP_WIN_GetBmp((struct BmpWin *)desc), 0);
     PRINTSYS_MeasureWidestLine((struct Strbuf *)buf, ((struct PselWork *)p)->font, 0);
-    height = PRINTSYS_CountLines((struct Strbuf *)buf, ((struct PselWork *)p)->font);
+    height = PRINTSYS_MeasureTextHeight((struct Strbuf *)buf, ((struct PselWork *)p)->font);
     BMP_GetWidth(BMP_WIN_GetBmp((struct BmpWin *)desc));
     h = BMP_GetHeight(BMP_WIN_GetBmp((struct BmpWin *)desc));
     if (h > height)
@@ -1312,7 +1312,7 @@ void PSEL_ClearWin2(char *p)
     struct StrObj *text = (struct StrObj *)MSGDATA_AllocString(*(struct MsgBank * *)&((struct PselWork *)p)->msgBank, 12);
     u16 width = PRINTSYS_MeasureWidestLine((struct Strbuf *)text, *(struct GfFont **)&((struct PselWork *)p)->font, 0);
     u16 x = 0;
-    u16 height = PRINTSYS_CountLines((struct Strbuf *)text, ((struct PselWork *)p)->font);
+    u16 height = PRINTSYS_MeasureTextHeight((struct Strbuf *)text, ((struct PselWork *)p)->font);
     unsigned w = BMP_GetWidth(BMP_WIN_GetBmp((struct BmpWin *)(*(struct Descriptor * *)&((struct PselWork *)p)->windows[0])));
     unsigned h = BMP_GetHeight(BMP_WIN_GetBmp((struct BmpWin *)(*(struct Descriptor * *)&((struct PselWork *)p)->windows[0])));
     u16 y = 0;

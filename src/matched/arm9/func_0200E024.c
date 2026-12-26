@@ -1,5 +1,5 @@
 /*
- * function: SYMBOL_SAVE_UpdateChecksum
+ * function: SYMBOL_SAVE_Encrypt
  * address:  0x0200E024
  * packet:   pkt_0200E024
  * region:   arm9
@@ -26,8 +26,8 @@
  * GF_STANDARD_XorCrypt writes it back with the +0x84E halfword as the high word.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SYMBOL_SAVE_UpdateChecksum.c \
- *       --func SYMBOL_SAVE_UpdateChecksum --addr 0x0200E024 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/SYMBOL_SAVE_Encrypt.c \
+ *       --func SYMBOL_SAVE_Encrypt --addr 0x0200E024 --cc 1.1p1 --thumb
  */
 #include "../include/Obj00318.h"
 
@@ -40,7 +40,7 @@ extern void GF_STANDARD_XorCrypt(u16 *p, u32 size, u32 seed);
 
 #define unk_02FFFC3C (*(volatile u32 *)0x02FFFC3C)
 
-void SYMBOL_SAVE_UpdateChecksum(void *obj)
+void SYMBOL_SAVE_Encrypt(void *obj)
 {
     u32 a = unk_02FFFC3C;
     u32 b = unk_02FFFC3C;

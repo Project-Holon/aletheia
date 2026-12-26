@@ -55,7 +55,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_UpdateParticleMotionEx",
+   "name": "SPL_EMITTER_DrawChildDirectionalBillboard",
    "address": "0x02054DB8",
    "kind": "game",
    "region": "arm9",
@@ -67,7 +67,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_UpdateParticleMotion",
+   "name": "SPL_EMITTER_DrawDirectionalBillboard",
    "address": "0x02055498",
    "kind": "game",
    "region": "arm9",

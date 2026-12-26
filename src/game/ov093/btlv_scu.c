@@ -230,7 +230,7 @@
  *   BTL_MSG_BuildBallStatusRefresh  0x021EF7AC  thumb
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb  arm9
  *   PRINTSYS_CopyLine  0x0201D37C  thumb  arm9
- *   PRINTSYS_InitCallerSuppliedArray  0x0201D33C  thumb  arm9
+ *   PRINTSYS_MeasureLineWidths  0x0201D33C  thumb  arm9
  */
 /* The original callers declare these with other argument or return widths than the headers do. */
 /* The original callers declare these with other argument or return widths than the headers do. */
@@ -3019,7 +3019,7 @@ void BTLV_SCU_DrawNamePlate(BtlvScuNamePlate *plate)
     MIi_CpuCopy32(plate->scu->nameGfx->pixels + plate->sideIdx * 0x900, pixels, size);
     GF_FONT_SetTextColor(1, 2, 0);
     BTL_MSG_FormatArgs(scu->wordBuf0, 0x67, 2, plate->pokeId, plate->speciesId);
-    if ((u8)PRINTSYS_InitCallerSuppliedArray((struct Strbuf *)scu->wordBuf0, scu->fontSub, 0, widths, 2) > 1) {
+    if ((u8)PRINTSYS_MeasureLineWidths((struct Strbuf *)scu->wordBuf0, scu->fontSub, 0, widths, 2) > 1) {
         width = widths[0];
         edge = width + BTLV_SCU_NAME_PLATE_NAME_GAP;
         right = 0x84 - widths[1];

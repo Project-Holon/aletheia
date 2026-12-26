@@ -1,5 +1,5 @@
 /*
- * function: PRINTSYS_CountLines
+ * function: PRINTSYS_MeasureTextHeight
  * address:  0x0201D42C
  * packet:   pkt_0201CEE0
  * region:   arm9
@@ -18,8 +18,8 @@
  * increment carries the halfword truncation pair.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PRINTSYS_CountLines.c
- *       --func PRINTSYS_CountLines --addr 0x0201D42C --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PRINTSYS_MeasureTextHeight.c
+ *       --func PRINTSYS_MeasureTextHeight --addr 0x0201D42C --cc 1.1p1 --thumb
  */
 
 typedef unsigned short u16;
@@ -37,7 +37,7 @@ extern u16 *STRBUF_GetChars(struct U16Vec *vec);
 struct Font;
 extern u32 GF_FONT_GetLineHeight(struct Font *p);
 
-u32 PRINTSYS_CountLines(struct StrObj *s, void *font)
+u32 PRINTSYS_MeasureTextHeight(struct StrObj *s, void *font)
 {
     u16 *p;
     u16 c;

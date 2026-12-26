@@ -205,7 +205,7 @@
  *   MYSTERY_UTIL_SetTaskHandler 0x021DA8B0 thumb ov121
  *   MYSTERY_UTIL_MarkTaskDone 0x021DA8B8 thumb ov121
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb  arm9
- *   PRINTSYS_CountLines  0x0201D42C  thumb  arm9
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb  arm9
  *   _u32_div_f                   0x0209C2B0  arm
  */
 #include "mystery_net_types.h"
@@ -1451,7 +1451,7 @@ void MYSTERY_ALBUM_SetupEntry(MysteryAlbumEntry *out,const MysteryAlbumCard *src
         WORDSET_CopyTaggedText(p->wordSet,text,other);
         x=40;
         x-=(s16)(PRINTSYS_MeasureWidestLine(text,p->font,0)/2);
-        y=8-(s16)(PRINTSYS_CountLines(text,p->font)/2);
+        y=8-(s16)(PRINTSYS_MeasureTextHeight(text,p->font)/2);
         PRINTSYS_Print(out->bmp,x,y,text,p->font);
         STRBUF_Delete(text);
         STRBUF_Delete(other);

@@ -270,7 +270,7 @@
  *   PROCSYS_Create  0x02031324  arm
  *   GF_OVERLAY_Load  0x02034AC4  arm
  *   GF_OVERLAY_Unload  0x02034A5C  arm
- *   GFL_USE_LoadWaveArcSet  0x02005A98  thumb
+ *   GFL_USE_LoadSeqSet  0x02005A98  thumb
  *   PM_VOICE_Prepare  0x020069D4  thumb
  *   ov194_id       0x000000C2  data
  *   ov204_id       0x000000CC  data
@@ -283,7 +283,7 @@
  *   PROCSYS_Push  0x02031348  arm
  *   gIntroProcData     0x021BFD24  data  ov204  a4
  *   gNameInProcData     0x021F5580  data  ov194  a4
- *   GFL_USE_ReleaseWaveArcSet  0x02005B04  thumb
+ *   GFL_USE_ReleaseSeqSet  0x02005B04  thumb
  *   MYSTATUS_Copy  0x02008494  thumb
  *   SYSTEM_DATA_GetConfig  0x0200873C  thumb
  *   CONFIG_Copy  0x02008314  thumb
@@ -2877,7 +2877,7 @@ int STARTMENU_NewGameIntroInit(struct Proc *proc)
         waveArcIds[nameInCount + i] = gIntroWaveArcIds[i];
     GF_OVERLAY_Unload((sptr)ov204_id);
 
-    work->waveArcSet = (struct WaveArcSet *)GFL_USE_LoadWaveArcSet(waveArcIds, nameInCount + introCount);
+    work->waveArcSet = (struct WaveArcSet *)GFL_USE_LoadSeqSet(waveArcIds, nameInCount + introCount);
     voiceHandle = PM_VOICE_Prepare(0x23c, 0, 0x40, 0, 0, 0, 0, 0);
     work->voiceHandle = voiceHandle;
     work->introParam.myStatus = work->myStatus;
@@ -2947,7 +2947,7 @@ int STARTMENU_NewGameIntroEnd(struct Proc *proc, int *seq, void *procWork, NewGa
     void *ov228Work;
     void *gameSystemWork;
     LocationPos pos = {0, 0, 0};
-    GFL_USE_ReleaseWaveArcSet((struct SndWaveSetHeader *)work->waveArcSet);
+    GFL_USE_ReleaseSeqSet((struct SndWaveSetHeader *)work->waveArcSet);
     SAVE_CONTROL_INTR_Delete(work->saveIntr);
     MYSTATUS_Copy(work->myStatus, SYSTEM_DATA_GetMyStatus(saveControl));
     CONFIG_Copy(work->config, SYSTEM_DATA_GetConfig(saveControl));

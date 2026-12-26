@@ -1,7 +1,7 @@
 /*
  * file:     printsys.c
  * unit:     yes
- * function: PRINTSYS_Init, PRINTSYS_QUE_Create, PRINTSYS_QUE_CreateEx, PRINTSYS_QUE_Delete, PRINTSYS_QUE_SetForceQueue, PRINTSYS_QUE_SetLimitTick, PRINTSYS_QUE_Main, PRINTSYS_QUE_IsFinished, PRINTSYS_QUE_IsExistTarget, PRINTSYS_QUE_Clear, PRINTSYS_PrintQue, PRINTSYS_PrintQueColor, PRINTSYS_SubmitJob, PRINTSYS_Print, PRINTSYS_PrintColor, PRINTSYS_SetupJob, PRINTSYS_SetJobColor, PRINTSYS_RunJob, PRINTSYS_PrintStep, PRINTSYS_PutGlyph4bpp, PRINTSYS_PutGlyph8bpp, PRINTSYS_ProcGeneralTag, PRINTSYS_ProcColorTag, PRINTSYS_PrintStream, PRINTSYS_PrintStreamCallBack, PRINTSYS_SplitWait, PRINTSYS_PrintStreamStop, PRINTSYS_PrintStreamRun, PRINTSYS_PrintStreamGetState, PRINTSYS_PrintStreamGetWaitKind, PRINTSYS_PrintStreamReleasePause, PRINTSYS_PrintStreamDelete, PRINTSYS_PrintStreamShortWait, PRINTSYS_PrintStreamSetSpeed, PRINTSYS_PrintStreamResetSpeed, PRINTSYS_PrintStreamIsOverrideSpeed, PRINTSYS_Task, PRINTSYS_Apply, PRINTSYS_MeasureTextWidth, PRINTSYS_CountLine, PRINTSYS_MeasureWidestLine, PRINTSYS_InitCallerSuppliedArray, PRINTSYS_CopyLine, PRINTSYS_CountLines, PRINTSYS_CountControlTag, PRINTSYS_SearchIndex, PRINTSYS_MeasureText, PRINTSYS_GetTagChar, PRINTSYS_IsWordSlotTag, PRINTSYS_GetTagGroup, PRINTSYS_AppendTag, PRINTSYS_GetTagKind, PRINTSYS_GetTagParam, PRINTSYS_SkipTag, PRINTSYS_GetAlignedSize, PRINTSYS_GetAllocSize, PRINTSYS_GetQueueFreeSpace, PRINTSYS_EnqueuePrint, PRINTSYS_Copy, PRINTSYS_GetNextRecord
+ * function: PRINTSYS_Init, PRINTSYS_QUE_Create, PRINTSYS_QUE_CreateEx, PRINTSYS_QUE_Delete, PRINTSYS_QUE_SetForceQueue, PRINTSYS_QUE_SetLimitTick, PRINTSYS_QUE_Main, PRINTSYS_QUE_IsFinished, PRINTSYS_QUE_IsExistTarget, PRINTSYS_QUE_Clear, PRINTSYS_PrintQue, PRINTSYS_PrintQueColor, PRINTSYS_SubmitJob, PRINTSYS_Print, PRINTSYS_PrintColor, PRINTSYS_SetupJob, PRINTSYS_SetJobColor, PRINTSYS_RunJob, PRINTSYS_PrintStep, PRINTSYS_PutGlyph4bpp, PRINTSYS_PutGlyph8bpp, PRINTSYS_ProcGeneralTag, PRINTSYS_ProcColorTag, PRINTSYS_PrintStream, PRINTSYS_PrintStreamCallBack, PRINTSYS_SplitWait, PRINTSYS_PrintStreamStop, PRINTSYS_PrintStreamRun, PRINTSYS_PrintStreamGetState, PRINTSYS_PrintStreamGetWaitKind, PRINTSYS_PrintStreamReleasePause, PRINTSYS_PrintStreamDelete, PRINTSYS_PrintStreamShortWait, PRINTSYS_PrintStreamSetSpeed, PRINTSYS_PrintStreamResetSpeed, PRINTSYS_PrintStreamIsOverrideSpeed, PRINTSYS_Task, PRINTSYS_Apply, PRINTSYS_MeasureTextWidth, PRINTSYS_CountLine, PRINTSYS_MeasureWidestLine, PRINTSYS_MeasureLineWidths, PRINTSYS_CopyLine, PRINTSYS_MeasureTextHeight, PRINTSYS_CountControlTag, PRINTSYS_SearchIndex, PRINTSYS_MeasureText, PRINTSYS_GetTagChar, PRINTSYS_IsWordSlotTag, PRINTSYS_GetTagGroup, PRINTSYS_AppendTag, PRINTSYS_GetTagKind, PRINTSYS_GetTagParam, PRINTSYS_SkipTag, PRINTSYS_GetAlignedSize, PRINTSYS_GetAllocSize, PRINTSYS_GetQueueFreeSpace, PRINTSYS_EnqueuePrint, PRINTSYS_Copy, PRINTSYS_GetNextRecord
  * address:  0x0201C41C
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -1367,11 +1367,11 @@ u32 PRINTSYS_CountLine(struct Strbuf *text);
 
 u32 PRINTSYS_MeasureWidestLine(struct Strbuf *text, struct GfFont *font, u32 spacing);
 
-u32 PRINTSYS_InitCallerSuppliedArray(struct Strbuf *text, struct GfFont *font, u32 spacing, u32 *widths, u32 maxLines);
+u32 PRINTSYS_MeasureLineWidths(struct Strbuf *text, struct GfFont *font, u32 spacing, u32 *widths, u32 maxLines);
 
 u32 PRINTSYS_CopyLine(struct Strbuf *src, struct Strbuf *dst, u32 lineNumber);
 
-u32 PRINTSYS_CountLines(struct Strbuf *text, struct GfFont *font);
+u32 PRINTSYS_MeasureTextHeight(struct Strbuf *text, struct GfFont *font);
 
 u32 PRINTSYS_CountControlTag(struct Strbuf *text);
 
@@ -1832,10 +1832,10 @@ u32 PRINTSYS_MeasureWidestLine(struct Strbuf *text, struct GfFont *font, u32 spa
  * address is taken.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PRINTSYS_InitCallerSuppliedArray.c
- *       --func PRINTSYS_InitCallerSuppliedArray --addr 0x0201D33C --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PRINTSYS_MeasureLineWidths.c
+ *       --func PRINTSYS_MeasureLineWidths --addr 0x0201D33C --cc 1.1p1 --thumb
  */
-u32 PRINTSYS_InitCallerSuppliedArray(struct Strbuf *text, struct GfFont *font, u32 spacing, u32 *widths, u32 maxLines)
+u32 PRINTSYS_MeasureLineWidths(struct Strbuf *text, struct GfFont *font, u32 spacing, u32 *widths, u32 maxLines)
 {
     u16 *cursor;
     u32 lineIndex;
@@ -1915,10 +1915,10 @@ u32 PRINTSYS_CopyLine(struct Strbuf *src, struct Strbuf *dst, u32 lineNumber)
  * increment carries the halfword truncation pair.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PRINTSYS_CountLines.c
- *       --func PRINTSYS_CountLines --addr 0x0201D42C --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PRINTSYS_MeasureTextHeight.c
+ *       --func PRINTSYS_MeasureTextHeight --addr 0x0201D42C --cc 1.1p1 --thumb
  */
-u32 PRINTSYS_CountLines(struct Strbuf *text, struct GfFont *font)
+u32 PRINTSYS_MeasureTextHeight(struct Strbuf *text, struct GfFont *font)
 {
     u16 *cursor;
     u16 code;

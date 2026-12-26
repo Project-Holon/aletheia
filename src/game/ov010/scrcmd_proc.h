@@ -9,11 +9,11 @@ struct ScrcmdWork;
 struct PokemonParam;
 struct PokemonSpec;
 struct BagCloseData;
-struct GtsCallbackData;
+struct MailBoxCallbackData;
 struct RelearnCallbackData;
 typedef struct PokemonSpec PokemonSpec;
 typedef struct BagCloseData BagCloseData;
-typedef struct GtsCallbackData GtsCallbackData;
+typedef struct MailBoxCallbackData MailBoxCallbackData;
 typedef struct RelearnCallbackData RelearnCallbackData;
 
 #include "../types.h"
@@ -66,8 +66,8 @@ int SCRCMD_PROC_WaitOverlayProc(struct ScriptVm *vm, void *arg);
 int SCRCMD_PROC_FreeScriptUserWork(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 void SCRCMD_PROC_OnBagClosed(void *closeDataArg);
 int SCRCMD_PROC_CallBagScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
-void SCRCMD_PROC_OnGtsNegotiationDone(void * callbackDataArg);
-int SCRCMD_PROC_CallGtsNegotiation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
+void SCRCMD_PROC_OnMailBoxDone(void * callbackDataArg);
+int SCRCMD_PROC_CallMailBox(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 void SCRCMD_PROC_OnMoveRelearnDone(void *callbackDataArg);
 int SCRCMD_PROC_CallMoveRelearn(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_PROC_CallPlayerProfile(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);

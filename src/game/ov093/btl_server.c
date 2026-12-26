@@ -1,7 +1,7 @@
 /*
  * file:     btl_server.c
  * unit:     yes
- * function: BTL_SERVER_Create, BTL_SERVER_SetClientAdapter, BTL_SERVER_CreateClientAdapter, BTL_SERVER_SetClientWithoutAdapter, BTL_SERVER_Restart, BTL_SERVER_Delete, BTL_SERVER_Update, BTL_SERVER_GetEscapedClients, BTL_SERVER_SetHandler, BTL_SERVER_GotoSelectCommands, BTL_SERVER_StepStart, BTL_SERVER_StepSelectCommands, BTL_SERVER_GetRecordInitArg, BTL_SERVER_StepShiftPrompt, BTL_SERVER_StepRequestPokeChange, BTL_SERVER_CheckShiftPromptNeeded, BTL_SERVER_GetShiftPromptMon, BTL_SERVER_StepRequestPokeReplace, BTL_SERVER_StepSendRecording, BTL_SERVER_StepSelectEnding, BTL_SERVER_StepWaitEnd, BTL_SERVER_StepSendWildWin, BTL_SERVER_StepSendWildLoseOrDraw, BTL_SERVER_StepSendCommResult, BTL_SERVER_StepSendTrainerResult, BTL_SERVER_StepSendSubwayResult, BTL_SERVER_LoadRecorderReplies, BTL_SERVER_NoOp, BTL_SERVER_CompareFlowOutput, BTL_SERVER_SendSkipPacket, BTL_SERVER_SendActionPacket, BTL_SERVER_BuildActionPacket, BTL_SERVER_CollectReplies, BTL_SERVER_SendCommand, BTL_SERVER_SendCommandData, BTL_SERVER_SendCommandDataToClient, BTL_SERVER_AreRepliesReady, BTL_SERVER_ClearReplies, BTL_SERVER_ResetClientCommands, BTL_SERVER_ClearClient, BTL_SERVER_IsClientSlotUsed, BTL_SERVER_SetClientAdapterSlot, BTL_SERVER_SetClientParty, BTL_SERVER_GetClientChecked, BTL_SERVER_GetClientIfUsed, BTL_SERVER_IsClientUsed, BTL_SERVER_GetActionTableValue, BTL_SERVER_GetActionTableEntry, BTL_SERVER_NotifyLevelUp, BTL_SERVER_NotifyCapture, BTL_SERVER_AddMainCounter, BTL_SERVER_FinishMainCounter, BTL_SERVER_ClearPokeChangeRequests, BTL_SERVER_AddPokeChangeRequest, BTL_SERVER_GetFlow
+ * function: BTL_SERVER_Create, BTL_SERVER_SetClientAdapter, BTL_SERVER_CreateClientAdapter, BTL_SERVER_SetClientWithoutAdapter, BTL_SERVER_Restart, BTL_SERVER_Delete, BTL_SERVER_Update, BTL_SERVER_GetEscapedClients, BTL_SERVER_SetHandler, BTL_SERVER_GotoSelectCommands, BTL_SERVER_StepStart, BTL_SERVER_StepSelectCommands, BTL_SERVER_GetRecordInitArg, BTL_SERVER_StepShiftPrompt, BTL_SERVER_StepRequestPokeChange, BTL_SERVER_CheckShiftPromptNeeded, BTL_SERVER_GetShiftPromptMon, BTL_SERVER_StepRequestPokeReplace, BTL_SERVER_StepSendRecording, BTL_SERVER_StepSelectEnding, BTL_SERVER_StepWaitEnd, BTL_SERVER_StepSendWildWin, BTL_SERVER_StepSendWildLoseOrDraw, BTL_SERVER_StepSendCommResult, BTL_SERVER_StepSendTrainerResult, BTL_SERVER_StepSendSubwayResult, BTL_SERVER_LoadRecorderReplies, BTL_SERVER_NoOp, BTL_SERVER_CompareFlowOutput, BTL_SERVER_SendSkipPacket, BTL_SERVER_SendActionPacket, BTL_SERVER_BuildActionPacket, BTL_SERVER_CollectReplies, BTL_SERVER_SendCommand, BTL_SERVER_SendCommandData, BTL_SERVER_SendCommandDataToClient, BTL_SERVER_AreRepliesReady, BTL_SERVER_ClearReplies, BTL_SERVER_ResetClientCommands, BTL_SERVER_ClearClient, BTL_SERVER_IsClientSlotUsed, BTL_SERVER_SetClientAdapterSlot, BTL_SERVER_SetClientParty, BTL_SERVER_GetClientChecked, BTL_SERVER_GetClientIfUsed, BTL_SERVER_IsClientUsed, BTL_SERVER_GetActionTableValue, BTL_SERVER_GetActionTableEntry, BTL_SERVER_NotifyLevelUp, BTL_SERVER_NotifyCapture, BTL_SERVER_AddBonusMoney, BTL_SERVER_SetDoubleMoney, BTL_SERVER_ClearPokeChangeRequests, BTL_SERVER_AddPokeChangeRequest, BTL_SERVER_GetFlow
  * address:  0x021BA9C8
  * region:   ov093
  * compiler: dsi/1.1p1
@@ -166,8 +166,8 @@ void BTL_SERVER_SendCommandData(BtlServer *server, int command, const void *data
 void BTL_SERVER_ClearClient(BtlServerClient *client);
 void BTL_SERVER_SetClientAdapterSlot(BtlServerClient *client, int clientId, void *adapter, int adapterBorrowed);
 union BtlAction BTL_SERVER_GetActionTableEntry(BtlServerActionTable *table, u8 row, u8 column);
-void BTL_SERVER_AddMainCounter(BtlServer *server, int amount);
-void BTL_SERVER_FinishMainCounter(BtlServer *server);
+void BTL_SERVER_AddBonusMoney(BtlServer *server, int amount);
+void BTL_SERVER_SetDoubleMoney(BtlServer *server);
 void BTL_SERVER_AddPokeChangeRequest(BtlServer *server, u32 clientId);
 struct BtlServerFlow;
 extern u8 gBtlServerFileName[];
@@ -1055,7 +1055,7 @@ void BTL_SERVER_NotifyCapture(BtlServer *server, u32 *pokeParam) {
     BTL_MAIN_TrainerRecordAdd(server->main,0x54);
 }
 
-void BTL_SERVER_AddMainCounter(BtlServer *server, int amount)
+void BTL_SERVER_AddBonusMoney(BtlServer *server, int amount)
 {
     BTL_MAIN_AddBonusMoney(server->main, amount);
 }
@@ -1067,7 +1067,7 @@ void BTL_SERVER_AddMainCounter(BtlServer *server, int amount)
  * UNBLOCKED: BTL_MAIN_SetDoubleMoney is now an EXACT entry in layout/matched/ov093;
  * the call site resolves as matched, verdict promoted to EXACT.
  */
-void BTL_SERVER_FinishMainCounter(BtlServer *server)
+void BTL_SERVER_SetDoubleMoney(BtlServer *server)
 {
     BTL_MAIN_SetDoubleMoney(server->main);
 }

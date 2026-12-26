@@ -34,7 +34,7 @@
  *   BMP_Clear 0x02043B5C arm
  *   MSGDATA_ReadString 0x02045CAC arm
  *   PRINTSYS_MeasureWidestLine 0x0201D304 thumb
- *   PRINTSYS_CountLines 0x0201D42C thumb
+ *   PRINTSYS_MeasureTextHeight 0x0201D42C thumb
  *   PRINTSYS_PrintColor 0x0201C7D0 thumb
  *   BMP_WIN_TransferChars 0x02045334 arm
  *   BMP_WIN_MakeScreen 0x02045374 arm
@@ -464,7 +464,7 @@ void INTRUDE_COMM_VIEW_BuildRowList(int count, int *values, IntrudeCommView *p, 
 #else
         if (xs) x = xs[i] - (PRINTSYS_MeasureWidestLine(p->textBuf, p->font, 0) >> 1);
         else x = 0;
-        if (ys) y = ys[i] - (PRINTSYS_CountLines(p->textBuf, p->font) >> 1);
+        if (ys) y = ys[i] - (PRINTSYS_MeasureTextHeight(p->textBuf, p->font) >> 1);
         else y = 0;
         PRINTSYS_PrintColor(BMP_WIN_GetBmp(p->rows[i]), x, y, p->textBuf, p->font, 0x39e3);
 #endif
@@ -500,7 +500,7 @@ void INTRUDE_COMM_VIEW_RebuildRow(int i, IntrudeCommView *p, Row *row, const int
     x = 0;
     BMP_Clear(BMP_WIN_GetBmp(p->rows[i]), 0);
     if (xs) x = xs[i] - (PRINTSYS_MeasureWidestLine(((IntrudeCommView *)p)->textBuf, (struct GfFont *)(((IntrudeCommView *)p)->font), 0) >> 1);
-    if (ys) y = ys[i] - (PRINTSYS_CountLines(((IntrudeCommView *)p)->textBuf, ((IntrudeCommView *)p)->font) >> 1);
+    if (ys) y = ys[i] - (PRINTSYS_MeasureTextHeight(((IntrudeCommView *)p)->textBuf, ((IntrudeCommView *)p)->font) >> 1);
     else y = 0;
     PRINTSYS_PrintColor(BMP_WIN_GetBmp(p->rows[i]), x, y, ((IntrudeCommView *)p)->textBuf, ((IntrudeCommView *)p)->font, 0x39e3);
 #endif

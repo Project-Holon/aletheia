@@ -21,7 +21,7 @@
  *   sDefaultCameraTarget     0x020A1584  data
  *   sDefaultCameraUp     0x020A1578  data
  *   sSystemEngineIds     0x020A15A8  data
- *   SPL_EMITTER_AllocNodeFromHeap  0x02052DC8  arm
+ *   SPL_EMITTER_CreateManager  0x02052DC8  arm
  *   MI_CpuFill8    0x02082BCC  arm
  *   PARTICLE_KillAllEffects  0x02051620  arm
  *   NNS_GfdLoadVramManager  0x0206168C  arm
@@ -34,7 +34,7 @@
  *   G3D_SYSTEM_GetPlttManagerMode  0x02046C10  arm
  *   NNS_GfdSaveVramManager  0x0206164C  arm
  *   NNSi_GfdGetVramManagerWork  0x02061808  arm
- *   SPL_EMITTER_FreeNodeToHeap  0x02052A50  arm
+ *   SPL_EMITTER_LoadResources  0x02052A50  arm
  *   TCB_AddTask  0x02030DA8  arm
  *   PARTICLE_AllocTexVramOffset  0x02051A3C  arm
  *   PARTICLE_AllocTexVramTracked  0x02051A54  arm
@@ -54,18 +54,18 @@
  *   G3D_SYSTEM_SetLookAt   0x02046B40  arm
  *   G3D_SYSTEM_ApplyLookAt   0x020479D8  arm
  *   G3D_CAMERA_Reset   0x02048AD0  arm
- *   SPL_EMITTER_FreeNodeHeap   0x020526A8  arm
+ *   SPL_EMITTER_DrawAll   0x020526A8  arm
  *   NNS_G3dGlbBaseTrans   0x0206A9DC  arm
  *   NNS_G3dGlbBaseScale   0x0206AA0C  arm
  *   NNS_G3dGeFlushBuffer   0x0206DB80  arm
  *   MI_Copy36B      0x02082B60  arm
  *   MTX_Identity33_ 0x0207ADC4  arm
- *   SPL_EMITTER_FreeResourceList 0x020524C8 arm
- *   SPL_EMITTER_FreeResource  0x0205250C  arm
+ *   SPL_EMITTER_DeleteAll 0x020524C8 arm
+ *   SPL_EMITTER_DeleteEmitter  0x0205250C  arm
  *   G3D_CAMERA_Create  0x02048A24  arm
- *   SPL_EMITTER_AllocResourceEx  0x020525A0  arm
- *   SPL_EMITTER_AllocResource  0x02052634  arm
- *   SPL_EMITTER_FreeTexNode  0x02052770  arm
+ *   SPL_EMITTER_CreateEmitterWithCallback  0x020525A0  arm
+ *   SPL_EMITTER_CreateEmitter  0x02052634  arm
+ *   SPL_EMITTER_UpdateAll  0x02052770  arm
  *   d_02146A88  0x02146A88  data
  *   SPL_EMITTER_LerpVec  0x02057EF8  arm
  *   SPL_EMITTER_InterpTarget  0x02057F8C  arm
@@ -101,12 +101,12 @@ struct ParticleCamera;   /* camera object made by G3D_CAMERA_Create, opaque */
 struct TaskNode;         /* one-shot task node, opaque */
 
 #ifdef __MWERKS__
-#define SPL_EMITTER_FreeTexNode SPL_EMITTER_FreeTexNode_header
+#define SPL_EMITTER_UpdateAll SPL_EMITTER_FreeTexNode_header
 #endif
 #include "spl_emitter.h"
 #ifdef __MWERKS__
-#undef SPL_EMITTER_FreeTexNode
-extern int SPL_EMITTER_FreeTexNode(struct VramNodeHeap *engine); /* original prototype; the definition differs in pointer type, return type */
+#undef SPL_EMITTER_UpdateAll
+extern int SPL_EMITTER_UpdateAll(struct VramNodeHeap *engine); /* original prototype; the definition differs in pointer type, return type */
 #endif
 struct SPLEmitter;
 struct ParticleSys;
@@ -192,7 +192,7 @@ struct VramHeapHeader;
 struct VramTexHeap;
 
 #ifdef __MWERKS__
-extern void SPL_EMITTER_FreeNodeToHeap(struct VramTexHeap *h, struct VramHeapHeader *d);
+extern void SPL_EMITTER_LoadResources(struct VramTexHeap *h, struct VramHeapHeader *d);
 #else
 #include "spl_emitter.h"
 #endif
@@ -400,7 +400,7 @@ struct ParticleSys *PARTICLE_CreateSystemDefault(void *workBuf, u32 workSize, u3
  * line 285), clear it, copy the three default vectors in as struct
  * assignments, clear flag bit 0, wire the work-buffer span fields from (workBuf, workSize), publish
  * the emitter in its slot, optionally build the 3D block (a2 == 1), and store
- * SPL_EMITTER_AllocNodeFromHeap's handle at +0.
+ * SPL_EMITTER_CreateManager's handle at +0.
  *
  * WHAT CLOSED IT (docs/notes/pkt_02050C30.c.txt: size-exact at 392 with 37
  * bytes out inside the final argument setup, permuter exhausted): the
@@ -445,7 +445,7 @@ struct ParticleSys *PARTICLE_CreateSystem(void *workBuf, u32 workSize, u32 withC
     if (withCamera == 1)
         PARTICLE_InitCamera(sys, 0, 0x2000, 0, 0, 0, heapId);
 
-    sys->engine = SPL_EMITTER_AllocNodeFromHeap(sSystemEngineIds[i], 0x18, 0xc8, (u16)limitA, (u16)limitB, (u16)maxResIndex);
+    sys->engine = SPL_EMITTER_CreateManager(sSystemEngineIds[i], 0x18, 0xc8, (u16)limitA, (u16)limitB, (u16)maxResIndex);
     return sys;
 }
 
@@ -820,7 +820,7 @@ void PARTICLE_SetupSystem(struct ParticleSys *sys, void *block, u32 applyNow, st
     }
     engine = sys->engine;
     sys->resourceBlock = block;
-    SPL_EMITTER_FreeNodeToHeap((struct VramTexHeap *)engine, block);
+    SPL_EMITTER_LoadResources((struct VramTexHeap *)engine, block);
     if (applyNow == 1) {
         PARTICLE_ApplyLoadHandlers(sys);
         return;
@@ -919,7 +919,7 @@ void PARTICLE_ApplyLoadHandlersTask(struct TcbTask *task, void *arg)
  * 0x24 bytes), copy the model vector 0x020A159C into a local, build an
  * identity 3x3, zero a vector for NNS_G3dGlbBaseTrans, copy the 3x3 to the
  * 0x02148C08 scratch, clear bits 0xa4 of word 63 of 0x02148B4C and hand the
- * model vector to NNS_G3dGlbBaseScale; then the shared call SPL_EMITTER_FreeNodeHeap and, when
+ * model vector to NNS_G3dGlbBaseScale; then the shared call SPL_EMITTER_DrawAll and, when
  * the block is still there, the teardown.
  *
  * WHAT CLOSED IT (docs/notes/pkt_02051414.c.txt had it at 152 bytes out,
@@ -932,7 +932,7 @@ void PARTICLE_ApplyLoadHandlersTask(struct TcbTask *task, void *arg)
  * the same locals in the if-block without initialisers all stay at 152 out.
  *
  * sDefaultViewVec resolves through sole-ref/self (its only pool word is inside
- * this function; the ROM word equals the relocation), SPL_EMITTER_FreeNodeHeap through
+ * this function; the ROM word equals the relocation), SPL_EMITTER_DrawAll through
  * sole-ref/code.
  */
 void PARTICLE_DrawSystem(struct ParticleSys *sys)
@@ -957,7 +957,7 @@ void PARTICLE_DrawSystem(struct ParticleSys *sys)
         G3D_SYSTEM_ApplyLookAt();
         NNS_G3dGeFlushBuffer();
     }
-    SPL_EMITTER_FreeNodeHeap((struct VramHeapHead *)sys->engine, (uptr)g_renderStateDrawParams);
+    SPL_EMITTER_DrawAll((struct VramHeapHead *)sys->engine, (uptr)g_renderStateDrawParams);
     if (sys->camera == 0)
         return;
     G3D_SYSTEM_SetProjection((struct G3dProjection *)(&savedState));
@@ -984,10 +984,10 @@ void PARTICLE_DrawSystem(struct ParticleSys *sys)
 int PARTICLE_UpdateSystem(struct ParticleSys *sys)
 {
 #ifdef __MWERKS__
-    return SPL_EMITTER_FreeTexNode(sys->engine);
+    return SPL_EMITTER_UpdateAll(sys->engine);
 #else
     /* the definition returns void; the DS caller returns whatever r0 holds */
-    SPL_EMITTER_FreeTexNode((struct VramFreeList *)sys->engine);
+    SPL_EMITTER_UpdateAll((struct VramFreeList *)sys->engine);
     return 0;
 #endif
 }
@@ -1057,7 +1057,7 @@ int PARTICLE_UpdateAllSystems(void)
 
 /*
  * Promoted by parks lane 2: the callee 0x02052634 was filed first as an
- * EXACT entry (src/matched/SPL_EMITTER_AllocResource.c, shard pkt_0205250C) and this
+ * EXACT entry (src/matched/SPL_EMITTER_CreateEmitter.c, shard pkt_0205250C) and this
  * file's call site now resolves through the `matched` class.  No change to
  * the C was needed.
  *
@@ -1067,14 +1067,14 @@ int PARTICLE_UpdateAllSystems(void)
  */
 struct SPLEmitter *PARTICLE_StartEffect(struct ParticleSys *sys, int resId, const Vec3 *arg)
 {
-    struct SPLEmitter *effect = SPL_EMITTER_AllocResource((char *)sys->engine, resId, arg);
+    struct SPLEmitter *effect = SPL_EMITTER_CreateEmitter((char *)sys->engine, resId, arg);
     sys->activeEffect = effect;
     return effect;
 }
 
 /*
  * Promoted by parks lane 2: the callee 0x020525A0 was filed first as an
- * EXACT entry (src/matched/SPL_EMITTER_AllocResourceEx.c, shard pkt_0205250C) and this
+ * EXACT entry (src/matched/SPL_EMITTER_CreateEmitterWithCallback.c, shard pkt_0205250C) and this
  * file's call site now resolves through the `matched` class.  No change to
  * the C was needed.
  *
@@ -1091,7 +1091,7 @@ struct SPLEmitter *PARTICLE_StartEffectWithCallback(struct ParticleSys *sys, int
     if (sys->engine->effectCount >= 0x18)
         return (struct SPLEmitter *)-1;
     g_pParticleMan->callbackArg = (uptr)userArg;
-    effect = SPL_EMITTER_AllocResourceEx((char *)sys->engine, resId, callback);
+    effect = SPL_EMITTER_CreateEmitterWithCallback((char *)sys->engine, resId, callback);
     g_pParticleMan->callbackArg = 0;
     sys->activeEffect = effect;
     return effect;
@@ -1107,17 +1107,17 @@ int PARTICLE_GetEffectCount(struct ParticleSys *sys)
 
 void PARTICLE_KillAllEffects(struct ParticleSys *sys)
 {
-    SPL_EMITTER_FreeResourceList(sys->engine);
+    SPL_EMITTER_DeleteAll(sys->engine);
 }
 
 /*
- * Dereference the first argument and tail-call SPL_EMITTER_FreeResource with the loaded
+ * Dereference the first argument and tail-call SPL_EMITTER_DeleteEmitter with the loaded
  * pointer.  Unlabelled ARM leaf in the ARM9 listing; matched so its overlay
  * callers get a `matched` witness.
  */
 void PARTICLE_KillEffect(struct ParticleSys *sys, struct SPLEmitter *effect)
 {
-    SPL_EMITTER_FreeResource((char *)sys->engine, (char *)effect);
+    SPL_EMITTER_DeleteEmitter((char *)sys->engine, (char *)effect);
 }
 
 /*

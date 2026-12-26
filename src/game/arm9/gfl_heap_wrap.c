@@ -1,7 +1,7 @@
 /*
  * file:     gfl_heap_wrap.c
  * unit:     yes
- * function: GFL_HEAP_DeleteChecked, GFL_HEAP_Alloc, GFL_HEAP_Free, GFL_HEAP_InitAllocatorChecked, GFL_HEAP_CheckAllocator, GFL_HEAP_GetHeapHead, GFL_HEAP_GetHeapHeadChecked, GFL_HEAP_StampAllocSite, GFL_HEAP_ReadAllocSiteName, GFL_HEAP_ReportOutOfMemory, GFL_HEAP_AuditAlloc, GFL_HEAP_AuditFree, GFL_HEAP_NotifyAlloc, GFL_HEAP_NotifyFree, GFL_HEAP_DumpIfLive, GFL_HEAP_WalkBlocksCallback, GFL_HEAP_DumpReport, GFL_HEAP_InitSystemHeapChecked, GFL_HEAP_AllocSystemChecked, GFL_HEAP_FreeSystemChecked
+ * function: GFL_HEAP_DeleteChecked, GFL_HEAP_Alloc, GFL_HEAP_Free, GFL_HEAP_InitAllocatorChecked, GFL_HEAP_ResizeMemoryChecked, GFL_HEAP_GetHeapHead, GFL_HEAP_GetHeapHeadChecked, GFL_HEAP_StampAllocSite, GFL_HEAP_ReadAllocSiteName, GFL_HEAP_ReportOutOfMemory, GFL_HEAP_AuditAlloc, GFL_HEAP_AuditFree, GFL_HEAP_NotifyAlloc, GFL_HEAP_NotifyFree, GFL_HEAP_DumpIfLive, GFL_HEAP_WalkBlocksCallback, GFL_HEAP_DumpReport, GFL_HEAP_InitSystemHeapChecked, GFL_HEAP_AllocSystemChecked, GFL_HEAP_FreeSystemChecked
  * address:  0x020306F0
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -107,7 +107,7 @@ u32 GFL_HEAP_Free(void *block);
 
 void GFL_HEAP_InitAllocatorChecked(void *block, u32 heapId, s32 newSize);
 
-void GFL_HEAP_CheckAllocator(void *block, u32 size);
+void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size);
 
 u32 GFL_HEAP_GetHeapHead(u32 heapId);
 
@@ -319,7 +319,7 @@ void GFL_HEAP_InitAllocatorChecked(void *block, u32 heapId, s32 newSize)
  * A heap-state assertion, guarded on the result of GFL_HEAP_ResizeMemory and then
  * dispatched on the heap-layer state word returned by GFL_HEAP_GetLastError.
  *
- *   void GFL_HEAP_CheckAllocator(void *p, u32 size)
+ *   void GFL_HEAP_ResizeMemoryChecked(void *p, u32 size)
  *
  * Neither call takes an argument. The dispatch is the ARM form of the
  * dense switch: `cmp r0, #5` then `addls pc, pc, r0, lsl #2`, so the table
@@ -337,10 +337,10 @@ void GFL_HEAP_InitAllocatorChecked(void *block, u32 heapId, s32 newSize)
  * stripped down to the same call.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/GFL_HEAP_CheckAllocator.c \
- *       --func GFL_HEAP_CheckAllocator --addr 0x020307E0 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/pending/GFL_HEAP_ResizeMemoryChecked.c \
+ *       --func GFL_HEAP_ResizeMemoryChecked --addr 0x020307E0 --cc 1.1p1 --arm
  */
-void GFL_HEAP_CheckAllocator(void *block, u32 size)
+void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size)
 {
     if (GFL_HEAP_ResizeMemory(block, size) != 0) {
         return;

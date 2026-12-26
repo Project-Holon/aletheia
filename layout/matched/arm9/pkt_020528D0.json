@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_FreeNodeToHeap",
+   "name": "SPL_EMITTER_LoadResources",
    "address": "0x02052A50",
    "kind": "game",
    "region": "arm9",
@@ -43,7 +43,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_AllocNodeFromHeap",
+   "name": "SPL_EMITTER_CreateManager",
    "address": "0x02052DC8",
    "kind": "game",
    "region": "arm9",

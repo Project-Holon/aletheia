@@ -43,7 +43,7 @@
  *   BMP_Clear  0x02043B5C  arm
  *   GF_FONT_SetTextColor  0x0201DD78  thumb
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb
- *   PRINTSYS_CountLines  0x0201D42C  thumb
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb
  *   PRINTSYS_Print  0x0201C7A4  thumb
  *   BMP_WIN_TransferChars  0x02045334  arm
  *   BMP_WIN_MakeScreen  0x02045374  arm
@@ -668,7 +668,7 @@ void GSYNC_MENU_CreateButtonWindows(int count, u32 *messageIds, GsyncMenuWork *w
         else
             textX = 0;
         if (centerY != 0)
-            textY = centerY[defIndex] - PRINTSYS_CountLines(work->msgBuf, work->font) / 2;
+            textY = centerY[defIndex] - PRINTSYS_MeasureTextHeight(work->msgBuf, work->font) / 2;
         else
             textY = 0;
         PRINTSYS_Print(BMP_WIN_GetBmp(work->buttonWins[defIndex]), (short)textX, (short)textY, work->msgBuf, work->font);

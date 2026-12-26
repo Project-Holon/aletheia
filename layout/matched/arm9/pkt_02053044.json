@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "SPL_EMITTER_UpdateSubX",
+   "name": "SPL_EMITTER_DrawChildParticles",
    "address": "0x02053044",
    "kind": "game",
    "region": "arm9",
@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_UpdateSubB",
+   "name": "SPL_EMITTER_DrawParticles",
    "address": "0x0205312C",
    "kind": "game",
    "region": "arm9",

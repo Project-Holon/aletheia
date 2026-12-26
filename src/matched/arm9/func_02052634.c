@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_AllocResource
+ * function: SPL_EMITTER_CreateEmitter
  * address:  0x02052634
  * packet:   pkt_0205250C
  * region:   arm9
@@ -29,8 +29,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_AllocResource.c \
- *       --func SPL_EMITTER_AllocResource --addr 0x02052634 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_CreateEmitter.c \
+ *       --func SPL_EMITTER_CreateEmitter --addr 0x02052634 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
 #include "../include/Obj00077.h"
@@ -47,7 +47,7 @@ struct Vec3;
 extern void SPL_EMITTER_SetupResource(volatile struct Obj *o, struct Cfg *cfg, const struct Vec3 *pos);
 extern void SPLList_PushFront(volatile struct List *list, volatile struct Node *node);
 
-int SPL_EMITTER_AllocResource(char *p, int b, int c)
+int SPL_EMITTER_CreateEmitter(char *p, int b, int c)
 {
     void *r = 0;
 

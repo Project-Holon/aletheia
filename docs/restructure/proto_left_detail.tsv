@@ -300,10 +300,10 @@ src/game/arm9/nns_snd_strm.c	74	PM_DeletePreSleepCallback	pointee	void (void*)	v
 src/game/arm9/nns_snd_strm.c	75	PM_DeletePostSleepCallback	pointee	void (void*)	void (struct PMiGenCallbackInfo*)	src/game/arm9/pm.c
 src/game/arm9/os_interrupt.c	50	OSi_EnterNDmaCallback_ltdmain	ptrint	void (u32, @fnptr, void*)	void (u32, u32, u32)	src/game/twl/os_interrupt.c
 src/game/arm9/os_printf.c	25	STD_TVSNPrintf	other	s32 (char*, u32, char*, void*)	s32 (char*, u32, char*, va_list)	src/game/arm9/std_sprintf.c
-src/game/arm9/particle.c	177	SPL_EMITTER_AllocNodeFromHeap	ptrint,ret,width	struct ParticleEngine* (u32, u32, u32, u32, u32, u32)	struct VramNodeHeap* (@fnptr, u16, u16, u16, u16, u16)	src/game/arm9/spl_emitter.c
+src/game/arm9/particle.c	177	SPL_EMITTER_CreateManager	ptrint,ret,width	struct ParticleEngine* (u32, u32, u32, u32, u32, u32)	struct VramNodeHeap* (@fnptr, u16, u16, u16, u16, u16)	src/game/arm9/spl_emitter.c
 src/game/arm9/particle.c	249	NNS_G3dGlbBaseTrans	pointee	void (struct Vec3*)	void (VecFx32*)	src/game/arm9/nns_g3d_glb.c
 src/game/arm9/particle.c	251	NNS_G3dGlbBaseScale	pointee	void (struct Vec3*)	void (VecFx32*)	src/game/arm9/nns_g3d_glb.c
-src/game/arm9/particle.c	259	SPL_EMITTER_FreeTexNode	pointee,ret	s32 (struct ParticleEngine*)	void (struct VramFreeList*)	src/game/arm9/spl_emitter.c
+src/game/arm9/particle.c	259	SPL_EMITTER_UpdateAll	pointee,ret	s32 (struct ParticleEngine*)	void (struct VramFreeList*)	src/game/arm9/spl_emitter.c
 src/game/arm9/particle.c	1297	NNSi_GfdDefaultAllocTexVram	count,ret	s32 (s32, s32, s32)	u32 (u32, u32)	src/game/arm9/nns_gfd_vram_manager.c
 src/game/arm9/playtime.c	42	RTC_GetDate	pointee,ret	void (struct RTCDate*)	s32 (RTCDate*)	src/game/arm9/external.c
 src/game/arm9/playtime.c	44	RTC_GetTime	pointee,ret	void (struct RTCTime*)	s32 (RTCTime*)	src/game/arm9/external.c
@@ -2868,8 +2868,8 @@ src/game/ov093/btl_server_flow.c	1814	BTL_SERVER_GetClientIfUsed	pointee,ret	u8*
 src/game/ov093/btl_server_flow.c	1815	BTL_SERVER_IsClientUsed	pointee	s32 (u8*, u8)	s32 (struct BtlServer*, u8)	src/game/ov093/btl_server.c
 src/game/ov093/btl_server_flow.c	1816	BTL_SERVER_GetActionTableValue	pointee	u8 (u8*, u8)	u8 (struct BtlServerActionTable*, u8)	src/game/ov093/btl_server.c
 src/game/ov093/btl_server_flow.c	1817	BTL_SERVER_GetActionTableEntry	pointee	Action (u8*, u8, u8)	Action (struct BtlServerActionTable*, u8, u8)	src/game/ov093/btl_server.c
-src/game/ov093/btl_server_flow.c	1818	BTL_SERVER_AddMainCounter	pointee	void (s32*, s32)	void (struct BtlServer*, s32)	src/game/ov093/btl_server.c
-src/game/ov093/btl_server_flow.c	1819	BTL_SERVER_FinishMainCounter	pointee	void (s32*)	void (struct BtlServer*)	src/game/ov093/btl_server.c
+src/game/ov093/btl_server_flow.c	1818	BTL_SERVER_AddBonusMoney	pointee	void (s32*, s32)	void (struct BtlServer*, s32)	src/game/ov093/btl_server.c
+src/game/ov093/btl_server_flow.c	1819	BTL_SERVER_SetDoubleMoney	pointee	void (s32*)	void (struct BtlServer*)	src/game/ov093/btl_server.c
 src/game/ov093/btl_server_flow.c	1820	BTL_SERVER_ClearPokeChangeRequests	pointee	void (u8*)	void (struct BtlServer*)	src/game/ov093/btl_server.c
 src/game/ov093/btl_server_flow.c	1821	BTL_SERVER_AddPokeChangeRequest	pointee	void (u8*, u32)	void (struct BtlServer*, u32)	src/game/ov093/btl_server.c
 src/game/ov093/btl_server_flow.c	2403	BTL_SERVER_CMD_Push	pointee	void (void*, u32, ...)	void (struct BtlServerCmdQueue*, u32, ...)	src/game/ov093/btl_server_cmd.c
@@ -2940,7 +2940,7 @@ src/game/ov093/hand_item.c	301	WAZA_TOOL_GetDamageType	width	s32 (s32)	s32 (u16)
 src/game/ov093/hand_item.c	896	BTL_SERVER_FLOW_GetPokeParam	pointee,ret	struct BtlPokeParam* (struct BtlServerFlow*, s32)	void* (s32*, s32)	src/game/ov093/btl_server_flow.c
 src/game/ov093/hand_item.c	905	BTL_SERVER_FLOW_AppendMsgRecordArg	pointee	void (void*, u32)	void (struct S_p12*, u32)	src/game/ov093/btl_server_flow.c
 src/game/ov093/hand_item.c	933	BTL_SERVER_FLOW_IsActionCounterSet	pointee	u32 (struct BtlServerFlow*)	u32 (u8*)	src/game/ov093/btl_server_flow.c
-src/game/ov093/hand_item_types.h	350	BTL_SERVER_FLOW_TryFinishMainCounter	pointee	void (struct BtlServerFlow*, s32)	void (u8*, s32)	src/game/ov093/btl_server_flow.c
+src/game/ov093/hand_item_types.h	350	BTL_SERVER_FLOW_TrySetDoubleMoney	pointee	void (struct BtlServerFlow*, s32)	void (u8*, s32)	src/game/ov093/btl_server_flow.c
 src/game/ov093/hand_item_types.h	352	HAND_COMMON_EventTrySetFlagIfAttacker	ptrint	s32 (struct BtlEventFactor*, struct BtlServerFlow*, s32)	s32 (s32, s32, s32)	src/game/ov093/hand_common.c
 src/game/ov093/hand_item_types.h	354	BTL_SICKCONT_MakeKind1Index15	ret	union SickCont ()	s32 ()	src/game/ov093/btl_sickcont.c
 src/game/ov093/hand_item_types.h	356	BTL_CALC_MakeDefaultSickCont	ret	union SickCont (s32)	union BtlSickCont (s32)	src/game/ov093/btl_calc.c
@@ -3812,7 +3812,7 @@ src/game/ov121/mystery_album.c	462	BMP_WIN_MakeScreen	pointee	void (void*)	void 
 src/game/ov121/mystery_album.c	466	BMP_WIN_Delete	pointee	u32 (void*)	u32 (struct BmpWin*)	src/game/arm9/bmp_win.c
 src/game/ov121/mystery_album.c	468	STRBUF_Delete	pointee	void (void*)	void (struct Strbuf*)	src/game/arm9/strbuf.c
 src/game/ov121/mystery_album.c	472	PRINTSYS_MeasureWidestLine	pointee,ptrint	u32 (void*, u32, u32)	u32 (struct Strbuf*, struct GfFont*, u32)	src/game/arm9/printsys.c
-src/game/ov121/mystery_album.c	474	PRINTSYS_CountLines	pointee	u32 (void*, void*)	u32 (struct Strbuf*, struct GfFont*)	src/game/arm9/printsys.c
+src/game/ov121/mystery_album.c	474	PRINTSYS_MeasureTextHeight	pointee	u32 (void*, void*)	u32 (struct Strbuf*, struct GfFont*)	src/game/arm9/printsys.c
 src/game/ov121/mystery_album.c	478	BMP_Delete	pointee	void (void*)	void (struct Bmp*)	src/game/arm9/bmp.c
 src/game/ov121/mystery_album.c	480	BMP_CopyPixels	pointee	void (void*, void*)	void (struct Bmp*, struct Bmp*)	src/game/arm9/bmp.c
 src/game/ov121/mystery_album.c	482	MSGDATA_AllocString	pointee,ret	void* (void*, u32)	struct Strbuf* (struct MsgBank*, u32)	src/game/arm9/msgdata.c

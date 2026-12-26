@@ -1,5 +1,5 @@
 /*
- * function: BTL_SERVER_FinishMainCounter
+ * function: BTL_SERVER_SetDoubleMoney
  * address:  0x021BB914
  * packet:   pkt_021BB914
  * region:   ov093
@@ -23,7 +23,7 @@
 
 void BTL_MAIN_SetDoubleMoney(unsigned char *p);
 
-void BTL_SERVER_FinishMainCounter(int *p)
+void BTL_SERVER_SetDoubleMoney(int *p)
 {
     BTL_MAIN_SetDoubleMoney((unsigned char *)p[3]);
 }

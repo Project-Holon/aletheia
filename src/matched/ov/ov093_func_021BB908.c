@@ -1,5 +1,5 @@
 /*
- * function: BTL_SERVER_AddMainCounter
+ * function: BTL_SERVER_AddBonusMoney
  * address:  0x021BB908
  * packet:   pkt_021BB908
  * region:   ov093
@@ -23,7 +23,7 @@
 
 void BTL_MAIN_AddBonusMoney(void *p, int add);
 
-void BTL_SERVER_AddMainCounter(int *p, int add)
+void BTL_SERVER_AddBonusMoney(int *p, int add)
 {
     BTL_MAIN_AddBonusMoney((void *)p[3], add);
 }

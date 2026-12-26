@@ -71,7 +71,7 @@
  *   BMP_GetWidth 0x020437DC arm
  *   BMP_GetHeight 0x020437E4 arm
  *   PRINTSYS_MeasureWidestLine 0x0201D304 thumb
- *   PRINTSYS_CountLines 0x0201D42C thumb
+ *   PRINTSYS_MeasureTextHeight 0x0201D42C thumb
  *   BG_SYS_MarkTileDirty 0x02041B6C arm
  *   CLACT_SetActorAutoAnim 0x0204B92C arm
  *   CLACT_SetActorDrawEnable 0x0204B3DC arm
@@ -644,7 +644,7 @@ void BR_UTIL_AlignText(int mode,BrPair *base,const void *bmp,void *text,void *fo
     case 1:
         x=(unsigned)BMP_GetWidth(bmp)>>1;y=(unsigned)BMP_GetHeight(bmp)>>1;
         x-=PRINTSYS_MeasureWidestLine(text,font,0)>>1;
-        y-=PRINTSYS_CountLines(text,font)>>1;
+        y-=PRINTSYS_MeasureTextHeight(text,font)>>1;
         out->x=x+base->x;out->y=y+base->y;break;
     }
 }

@@ -11,16 +11,16 @@
  *
  * symbols:
  *   sSymbolBandRanges     0x0209DE90  data
- *   SYMBOL_SAVE_FinalizeChecksum  0x0200E06C  thumb
+ *   SYMBOL_SAVE_Decrypt  0x0200E06C  thumb
  *   SYMBOL_SAVE_FindFreeSlot  0x0200E0E8  thumb
  *   SYMBOL_SAVE_RemoveSlot  0x0200E124  thumb
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  *   SYMBOL_SAVE_SetRank  0x0200E27C  thumb
  *   g_0200E278_Off 0x00000848  data
  *
  * The record writer of the same two-field table object SYMBOL_SAVE_RemoveSlot walks:
  * it appends (or overwrites) one 32-bit packed record in the ring at
- * obj[slot] and then runs the checksum refresh at SYMBOL_SAVE_UpdateChecksum.
+ * obj[slot] and then runs the checksum refresh at SYMBOL_SAVE_Encrypt.
  *
  * The record is six unsigned bitfields in one u32, laid out 11 / 10 / 2 /
  * 6 / 3 from bit 0; the pool masks 0xFFFFF800, 0xFFE007FF, 0xFF9FFFFF,
@@ -66,10 +66,10 @@ struct Entry {
 extern struct Rec sSymbolBandRanges[];
 
 struct Slot;
-extern void SYMBOL_SAVE_FinalizeChecksum(char *p);
+extern void SYMBOL_SAVE_Decrypt(char *p);
 extern u32 SYMBOL_SAVE_FindFreeSlot(const struct Slot *obj, int idx);
 extern void SYMBOL_SAVE_RemoveSlot(u32 *obj, u32 idx);
-extern void SYMBOL_SAVE_UpdateChecksum(void *p);
+extern void SYMBOL_SAVE_Encrypt(void *p);
 extern void SYMBOL_SAVE_SetRank(u8 *obj, int idx);
 
 void SYMBOL_SAVE_WriteRecord(void *p, u16 a1, u16 a2, u8 a3, u8 a4, u8 a5, u32 kind)
@@ -78,7 +78,7 @@ void SYMBOL_SAVE_WriteRecord(void *p, u16 a1, u16 a2, u8 a3, u8 a4, u8 a5, u32 k
     u32 lim, cap, slot;
     u32 k;
 
-    SYMBOL_SAVE_FinalizeChecksum(p);
+    SYMBOL_SAVE_Decrypt(p);
     k = kind;
     cap = sSymbolBandRanges[k].a;
     lim = sSymbolBandRanges[k].b;
@@ -102,5 +102,5 @@ void SYMBOL_SAVE_WriteRecord(void *p, u16 a1, u16 a2, u8 a3, u8 a4, u8 a5, u32 k
     } else if (k == 3) {
         SYMBOL_SAVE_SetRank(p, (u16)slot);
     }
-    SYMBOL_SAVE_UpdateChecksum(p);
+    SYMBOL_SAVE_Encrypt(p);
 }

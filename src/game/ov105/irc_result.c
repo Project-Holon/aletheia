@@ -131,7 +131,7 @@
  *   GF_FONT_InitTextColor  0x0201DD60  thumb  arm9
  *   BG_SYS_Update  0x020419E4  arm  arm9
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb  arm9
- *   PRINTSYS_CountLines  0x0201D42C  thumb  arm9
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb  arm9
  *   MSGDATA_CreateFromArchive  0x02045B38  arm  arm9
  *   IRC_RANKING_IsEntryNew  0x0200A9A4  thumb  arm9
  *   IRC_RANKING_AddEntry  0x0200AA68  thumb  arm9
@@ -625,7 +625,7 @@ void IRC_RESULT_PrintCenteredMessage(IrcTextWindow *win,IrcTextSystem *text,int 
  MSGDATA_ReadString(messages,msgId,win->buffer);
  x=BMP_WIN_GetWidth(win->window)*4; y=BMP_WIN_GetHeight(win->window)*4;
  x-= (u16)(PRINTSYS_MeasureWidestLine(win->buffer,font,0)/2);
- y-= (u16)(PRINTSYS_CountLines(win->buffer,font)/2);
+ y-= (u16)(PRINTSYS_MeasureTextHeight(win->buffer,font)/2);
  PRINTSYS_PrintQueColor(printQueue,BMP_WIN_GetBmp(win->printTarget),(s16)x,(s16)y,win->buffer,font,15812);
  win->isPrinting=1;
 }

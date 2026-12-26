@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_FreeResourceList
+ * function: SPL_EMITTER_DeleteAll
  * address:  0x020524C8
  * packet:   pkt_02052274
  * region:   arm9
@@ -10,10 +10,10 @@
  * status:   EXACT
  *
  * symbols:
- *   SPL_EMITTER_FreeResource  0x0205250C  arm
+ *   SPL_EMITTER_DeleteEmitter  0x0205250C  arm
  *
  * Drain the singly-linked list hanging off p+4: for each node, cache its
- * `next` pointer (the first word) BEFORE handing the node to SPL_EMITTER_FreeResource,
+ * `next` pointer (the first word) BEFORE handing the node to SPL_EMITTER_DeleteEmitter,
  * which tears the node down.  The cached-next shape is what produces the
  * `ldr r4,[r1]` above the call and the `mov r1,r4; cmp r4,#0` pair below it.
  *
@@ -24,22 +24,22 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeResourceList.c \
- *       --func SPL_EMITTER_FreeResourceList --addr 0x020524C8 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DeleteAll.c \
+ *       --func SPL_EMITTER_DeleteAll --addr 0x020524C8 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
 #include "../include/Obj16201.h"
 #include "../include/Obj16202.h"
 
-extern void SPL_EMITTER_FreeResource(char *p, char *q);
+extern void SPL_EMITTER_DeleteEmitter(char *p, char *q);
 
-void SPL_EMITTER_FreeResourceList(void *p)
+void SPL_EMITTER_DeleteAll(void *p)
 {
     void *n = ((struct Obj16201 *)p)->f4;
 
     while (n != 0) {
         void *next = ((struct Obj16202 *)n)->f0;
-        SPL_EMITTER_FreeResource(p, n);
+        SPL_EMITTER_DeleteEmitter(p, n);
         n = next;
     }
 }

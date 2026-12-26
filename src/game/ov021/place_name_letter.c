@@ -29,7 +29,7 @@
  *   BMP_OAM_UploadChars  0x020257D0  thumb
  *   BMP_OAM_SetEnabled  0x02025774  thumb
  *   PRINTSYS_MeasureWidestLine  0x0201D304  thumb
- *   PRINTSYS_CountLines  0x0201D42C  thumb
+ *   PRINTSYS_MeasureTextHeight  0x0201D42C  thumb
  *   BMP_OAM_Create  0x020255A0  thumb  arm9
  *   BMP_OAM_Delete  0x0202570C  thumb  arm9
  *   BMP_OAM_SetPos  0x0202590C  thumb  arm9
@@ -518,6 +518,6 @@ void PLACE_NAME_LETTER_MeasureChar(GfFont *font, u16 ch, u32 heapId, u8 *width, 
     strbuf = STRBUF_Create(2, heapId);
     STRBUF_SetStringN(strbuf, chars, 2);
     *width = PRINTSYS_MeasureWidestLine(strbuf, font, 0);
-    *height = PRINTSYS_CountLines(strbuf, font);
+    *height = PRINTSYS_MeasureTextHeight(strbuf, font);
     STRBUF_Delete(strbuf);
 }

@@ -67,7 +67,7 @@
    "status": "EXACT"
   },
   {
-   "name": "PRINTSYS_InitCallerSuppliedArray",
+   "name": "PRINTSYS_MeasureLineWidths",
    "address": "0x0201D33C",
    "kind": "game",
    "region": "arm9",
@@ -91,7 +91,7 @@
    "status": "EXACT"
   },
   {
-   "name": "PRINTSYS_CountLines",
+   "name": "PRINTSYS_MeasureTextHeight",
    "address": "0x0201D42C",
    "kind": "game",
    "region": "arm9",

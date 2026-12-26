@@ -21,8 +21,8 @@
  *   func_0207D918        0x0207D918  arm
  * status:   EXACT
  *
- * Handler row 0 of the rig render-list dispatch (SPL_EMITTER_UpdateSubX /
- * SPL_EMITTER_UpdateSubB pool rows; docs/families/cluster_02052F58.h).  Same skeleton
+ * Handler row 0 of the rig render-list dispatch (SPL_EMITTER_DrawChildParticles /
+ * SPL_EMITTER_DrawParticles pool rows; docs/families/cluster_02052F58.h).  Same skeleton
  * as SPL_EMITTER_UpdateFrameMain, transcribed from it with five differences read off the
  * listing:
  *   - the basis hook is selected by SubD->hw bits 9..10 (BfHw.sel2, as in

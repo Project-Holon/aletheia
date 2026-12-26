@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_FreeResourceList",
+   "name": "SPL_EMITTER_DeleteAll",
    "address": "0x020524C8",
    "kind": "game",
    "region": "arm9",

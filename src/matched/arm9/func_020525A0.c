@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_AllocResourceEx
+ * function: SPL_EMITTER_CreateEmitterWithCallback
  * address:  0x020525A0
  * packet:   pkt_0205250C
  * region:   arm9
@@ -15,7 +15,7 @@
  *   SPLList_PushFront   0x020583CC  arm
  *
  * Promote-first callee of src/pending/PARTICLE_StartEffectWithCallback.c (parks lane 2).
- * Same shape as its neighbour SPL_EMITTER_AllocResource with two extra steps: the
+ * Same shape as its neighbour SPL_EMITTER_CreateEmitter with two extra steps: the
  * loader takes the address of a twelve-byte zeroed scratch block as its
  * third argument, and a non-null third parameter is called back with the
  * popped node before SPLList_PushFront runs.
@@ -27,8 +27,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_AllocResourceEx.c \
- *       --func SPL_EMITTER_AllocResourceEx --addr 0x020525A0 --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_CreateEmitterWithCallback.c \
+ *       --func SPL_EMITTER_CreateEmitterWithCallback --addr 0x020525A0 --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
 #include "../include/Obj00077.h"
@@ -51,7 +51,7 @@ extern struct Node *SPLList_PopFront(struct List *list);
 extern void SPL_EMITTER_SetupResource(volatile struct Obj *o, struct Cfg *cfg, const struct Vec3 *pos);
 extern void SPLList_PushFront(volatile struct List *list, volatile struct Node *node);
 
-int SPL_EMITTER_AllocResourceEx(char *p, int b, void (*fn)(void *))
+int SPL_EMITTER_CreateEmitterWithCallback(char *p, int b, void (*fn)(void *))
 {
     void *r = 0;
 

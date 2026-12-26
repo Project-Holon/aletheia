@@ -28,7 +28,7 @@
  *   GFL_HEAP_Alloc      0x02030734  arm
  *   GFL_HEAP_Free      0x020307B0  arm
  *   GFL_HEAP_InitAllocatorChecked      0x020307C8  arm
- *   GFL_HEAP_CheckAllocator      0x020307E0  arm
+ *   GFL_HEAP_ResizeMemoryChecked      0x020307E0  arm
  *   GFL_HEAP_AllocSystemChecked      0x02030BBC  arm
  *   GFL_HEAP_FreeSystemChecked      0x02030BC8  arm
  *   ARC_TOOL_LoadMember      0x02048F60  arm
@@ -650,7 +650,7 @@ void G3D_SYSTEM_CutTexture(G3dResource *res)
     void         *file = res->file;
     NNSG3dResTex *tex = NNS_G3dGetTex(file);
 
-    GFL_HEAP_CheckAllocator(file, (u32)((u8 *)tex + tex->texInfo.ofsTex - (u8 *)file));
+    GFL_HEAP_ResizeMemoryChecked(file, (u32)((u8 *)tex + tex->texInfo.ofsTex - (u8 *)file));
 }
 
 /*

@@ -14,10 +14,10 @@
  *
  * symbols:
  *   SYMBOL_SAVE_FindBandThunk  0x0200E184  thumb
- *   SYMBOL_SAVE_RemoveSlotAndFind  0x0200E164  thumb
- *   SYMBOL_SAVE_FinalizeChecksum  0x0200E06C  thumb
+ *   SYMBOL_SAVE_FindFreeSlotInBand  0x0200E164  thumb
+ *   SYMBOL_SAVE_Decrypt  0x0200E06C  thumb
  *   SYMBOL_SAVE_SetRank  0x0200E27C  thumb
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  *   SYMBOL_SAVE_RemoveSlotAndCommit  0x0200E18C  thumb
  */
 #include "../arm9/game_beacon_types.h"
@@ -42,7 +42,7 @@ int SYMBOL_MAP_MoveRecordToPairedBand(u32 *save, u32 recordIndex);
  *
  * Moves a record of the symbol save to the paired band: maps the band of
  * the record (0..3, via the 0x0200E184 thunk) to the paired band (0 and 2,
- * 1 and 3), asks SYMBOL_SAVE_RemoveSlotAndFind for a free index in that band, and moves
+ * 1 and 3), asks SYMBOL_SAVE_FindFreeSlotInBand for a free index in that band, and moves
  * the word at save[recordIndex] there; band 3 also runs SYMBOL_SAVE_SetRank on
  * it. Returns 0 on failure.
  *
@@ -80,14 +80,14 @@ int SYMBOL_MAP_MoveRecordToPairedBand(u32 *save, u32 recordIndex)
     default:
         return 0;
     }
-    newIndex = SYMBOL_SAVE_RemoveSlotAndFind((struct SymbolSave *)save, targetBand);
+    newIndex = SYMBOL_SAVE_FindFreeSlotInBand((struct SymbolSave *)save, targetBand);
     if (newIndex == 0xFFFF)
         return 0;
-    SYMBOL_SAVE_FinalizeChecksum((struct SymbolSave *)save);
+    SYMBOL_SAVE_Decrypt((struct SymbolSave *)save);
     ((RecordWord *)save)[newIndex] = ((RecordWord *)save)[recordIndex];
     if (targetBand == 3)
         SYMBOL_SAVE_SetRank((struct SymbolSave *)save, (u16)newIndex);
-    SYMBOL_SAVE_UpdateChecksum((struct SymbolSave *)save);
+    SYMBOL_SAVE_Encrypt((struct SymbolSave *)save);
     SYMBOL_SAVE_RemoveSlotAndCommit((struct SymbolSave *)save, recordIndex);
     return 1;
 }

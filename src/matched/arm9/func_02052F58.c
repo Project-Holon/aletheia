@@ -22,7 +22,7 @@
  * dead `push {r3}`.  Under 1.1p1 the 16-bit mask also folds into a shift pair
  * (`lsl r0,r0,#0x10; lsr r0,r0,#0xd`) where the image ANDs with a pooled
  * 0xffff; ../1.2/sp2 reproduces all of it.  Measured, same packet as
- * src/matched/SPL_EMITTER_AllocResourceEx.c (pinned for the frame tell).
+ * src/matched/SPL_EMITTER_CreateEmitterWithCallback.c (pinned for the frame tell).
  *
  * Evidence recorded in docs/notes/pkt_020526A8.c.txt.
  *

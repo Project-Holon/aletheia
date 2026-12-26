@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_proc.c
  * unit:     yes
- * function: SCRCMD_PROC_LookupTableValue, SCRCMD_PROC_GetPartyMember, SCRCMD_PROC_GetPartyMemberParam, SCRCMD_PROC_CheckMonKnowsMove, SCRCMD_PROC_GetMonPairedParams, SCRCMD_PROC_HealParty, SCRCMD_PROC_GetMonEvTotal, SCRCMD_PROC_CheckMonHpNotFullOrEgg, SCRCMD_PROC_CheckMonIsEgg, SCRCMD_PROC_GetMonFriendship, SCRCMD_PROC_ChangeMonFriendship, SCRCMD_PROC_GetMonSpeciesOrEgg, SCRCMD_PROC_GetMonForm, SCRCMD_PROC_FindFirstPartyIndex, SCRCMD_PROC_GetPartyCount, SCRCMD_PROC_CountPartyMonsOfSpecies, SCRCMD_PROC_GetBoxMonCount, SCRCMD_PROC_FindPartyMonBySpecies, SCRCMD_PROC_CheckPartyMonKnowsMove, SCRCMD_PROC_FindPartyMonWithMove, SCRCMD_PROC_AddMonToPartySimple, SCRCMD_PROC_AddMonToPartyDetailed, SCRCMD_PROC_CountMonMoves, SCRCMD_PROC_GetMonMove, SCRCMD_PROC_SetMonMove, SCRCMD_PROC_CheckMonIsPlayerOwned, SCRCMD_PROC_ChangeMonForm, SCRCMD_PROC_SetRotomFormMove, SCRCMD_PROC_GetRelearnableMoveCount, SCRCMD_PROC_CheckMonParamMatchesTable, SCRCMD_PROC_GetMonTripleParams, SCRCMD_PROC_SetMonParamChecked, SCRCMD_PROC_GetMonParamIfListed, SCRCMD_PROC_AddMonToBoxSimple, SCRCMD_PROC_AddMonToBoxDetailed, SCRCMD_PROC_AddEggToParty, SCRCMD_PROC_CreateMonFromSpec, SCRCMD_PROC_AddMonToBox, SCRCMD_PROC_AddMonToParty, SCRCMD_PROC_AddMoney, SCRCMD_PROC_SubMoney, SCRCMD_PROC_CheckMoneyAtLeast, SCRCMD_PROC_CallFieldOpenEvent, SCRCMD_PROC_CallFieldCloseEvent, SCRCMD_PROC_StartOverlayProc, SCRCMD_PROC_WaitOverlayProc, SCRCMD_PROC_FreeScriptUserWork, SCRCMD_PROC_OnBagClosed, SCRCMD_PROC_CallBagScreen, SCRCMD_PROC_OnGtsNegotiationDone, SCRCMD_PROC_CallGtsNegotiation, SCRCMD_PROC_OnMoveRelearnDone, SCRCMD_PROC_CallMoveRelearn, SCRCMD_PROC_CallPlayerProfile, SCRCMD_PROC_CallSubEvent, SCRCMD_PROC_CallValueScreen, SCRCMD_PROC_CallModeScreen, SCRCMD_PROC_CallWordScreen, SCRCMD_PROC_WaitNothing, SCRCMD_PROC_CallWifiBattleMatch, SCRCMD_PROC_CallMenuProc, SCRCMD_PROC_Ov037InitFromVars, SCRCMD_PROC_Ov037SetValueA, SCRCMD_PROC_Ov037SetValueB, SCRCMD_PROC_Ov037ReadEightVars, SCRCMD_PROC_Ov037Finish, SCRCMD_PROC_CheckDaycareHasEgg, SCRCMD_PROC_ReceiveDaycareEgg, SCRCMD_PROC_DeclineDaycareEgg, SCRCMD_PROC_CallDaycarePartyMenu, SCRCMD_PROC_DepositDaycareMon, SCRCMD_PROC_WithdrawDaycareMon, SCRCMD_PROC_GetDaycareMonCount, SCRCMD_PROC_GetDaycareCompatibility, SCRCMD_PROC_GetDaycareMonSpecies, SCRCMD_PROC_GetDaycareMonForm, SCRCMD_PROC_GetDaycareMonGender, SCRCMD_PROC_GetDaycareSlotLevel, SCRCMD_PROC_GetDaycareSlotLevelsGrown, SCRCMD_PROC_GetDaycareSlotPrice, SCRCMD_PROC_GetDaycareMonGenderKindIfFirst, SCRCMD_PROC_GetDaycareGenderKind
+ * function: SCRCMD_PROC_LookupTableValue, SCRCMD_PROC_GetPartyMember, SCRCMD_PROC_GetPartyMemberParam, SCRCMD_PROC_CheckMonKnowsMove, SCRCMD_PROC_GetMonPairedParams, SCRCMD_PROC_HealParty, SCRCMD_PROC_GetMonEvTotal, SCRCMD_PROC_CheckMonHpNotFullOrEgg, SCRCMD_PROC_CheckMonIsEgg, SCRCMD_PROC_GetMonFriendship, SCRCMD_PROC_ChangeMonFriendship, SCRCMD_PROC_GetMonSpeciesOrEgg, SCRCMD_PROC_GetMonForm, SCRCMD_PROC_FindFirstPartyIndex, SCRCMD_PROC_GetPartyCount, SCRCMD_PROC_CountPartyMonsOfSpecies, SCRCMD_PROC_GetBoxMonCount, SCRCMD_PROC_FindPartyMonBySpecies, SCRCMD_PROC_CheckPartyMonKnowsMove, SCRCMD_PROC_FindPartyMonWithMove, SCRCMD_PROC_AddMonToPartySimple, SCRCMD_PROC_AddMonToPartyDetailed, SCRCMD_PROC_CountMonMoves, SCRCMD_PROC_GetMonMove, SCRCMD_PROC_SetMonMove, SCRCMD_PROC_CheckMonIsPlayerOwned, SCRCMD_PROC_ChangeMonForm, SCRCMD_PROC_SetRotomFormMove, SCRCMD_PROC_GetRelearnableMoveCount, SCRCMD_PROC_CheckMonParamMatchesTable, SCRCMD_PROC_GetMonTripleParams, SCRCMD_PROC_SetMonParamChecked, SCRCMD_PROC_GetMonParamIfListed, SCRCMD_PROC_AddMonToBoxSimple, SCRCMD_PROC_AddMonToBoxDetailed, SCRCMD_PROC_AddEggToParty, SCRCMD_PROC_CreateMonFromSpec, SCRCMD_PROC_AddMonToBox, SCRCMD_PROC_AddMonToParty, SCRCMD_PROC_AddMoney, SCRCMD_PROC_SubMoney, SCRCMD_PROC_CheckMoneyAtLeast, SCRCMD_PROC_CallFieldOpenEvent, SCRCMD_PROC_CallFieldCloseEvent, SCRCMD_PROC_StartOverlayProc, SCRCMD_PROC_WaitOverlayProc, SCRCMD_PROC_FreeScriptUserWork, SCRCMD_PROC_OnBagClosed, SCRCMD_PROC_CallBagScreen, SCRCMD_PROC_OnMailBoxDone, SCRCMD_PROC_CallMailBox, SCRCMD_PROC_OnMoveRelearnDone, SCRCMD_PROC_CallMoveRelearn, SCRCMD_PROC_CallPlayerProfile, SCRCMD_PROC_CallSubEvent, SCRCMD_PROC_CallValueScreen, SCRCMD_PROC_CallModeScreen, SCRCMD_PROC_CallWordScreen, SCRCMD_PROC_WaitNothing, SCRCMD_PROC_CallWifiBattleMatch, SCRCMD_PROC_CallMenuProc, SCRCMD_PROC_Ov037InitFromVars, SCRCMD_PROC_Ov037SetValueA, SCRCMD_PROC_Ov037SetValueB, SCRCMD_PROC_Ov037ReadEightVars, SCRCMD_PROC_Ov037Finish, SCRCMD_PROC_CheckDaycareHasEgg, SCRCMD_PROC_ReceiveDaycareEgg, SCRCMD_PROC_DeclineDaycareEgg, SCRCMD_PROC_CallDaycarePartyMenu, SCRCMD_PROC_DepositDaycareMon, SCRCMD_PROC_WithdrawDaycareMon, SCRCMD_PROC_GetDaycareMonCount, SCRCMD_PROC_GetDaycareCompatibility, SCRCMD_PROC_GetDaycareMonSpecies, SCRCMD_PROC_GetDaycareMonForm, SCRCMD_PROC_GetDaycareMonGender, SCRCMD_PROC_GetDaycareSlotLevel, SCRCMD_PROC_GetDaycareSlotLevelsGrown, SCRCMD_PROC_GetDaycareSlotPrice, SCRCMD_PROC_GetDaycareMonGenderKindIfFirst, SCRCMD_PROC_GetDaycareGenderKind
  * address:  0x0215B488
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -222,15 +222,15 @@ typedef struct BagResultVars { u16 *selectedVar; u16 *itemVar; } BagResultVars;
 
 typedef struct BagCloseData { BagParam *bagParam; BagResultVars *resultVars; } BagCloseData;
 
-typedef struct GtsParam {
+typedef struct MailBoxParam {
     void *gameData;     /* 0x00 */
     u32 result;         /* 0x04, written by the overlay */
-} GtsParam;
+} MailBoxParam;
 
-typedef struct GtsCallbackData {
-    GtsParam *param;
+typedef struct MailBoxCallbackData {
+    MailBoxParam *param;
     u16 *resultVar;
-} GtsCallbackData;
+} MailBoxCallbackData;
 
 typedef struct MoveRelearnParam {
     void *mon;          /* 0x00 */
@@ -564,9 +564,9 @@ void SCRCMD_PROC_OnBagClosed(void *closeDataArg);
 
 int SCRCMD_PROC_CallBagScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 
-void SCRCMD_PROC_OnGtsNegotiationDone(void * callbackDataArg);
+void SCRCMD_PROC_OnMailBoxDone(void * callbackDataArg);
 
-int SCRCMD_PROC_CallGtsNegotiation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
+int SCRCMD_PROC_CallMailBox(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 
 void SCRCMD_PROC_OnMoveRelearnDone(void *callbackDataArg);
 
@@ -1883,13 +1883,13 @@ int SCRCMD_PROC_CallBagScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 }
 
 /*
- * Unlabelled Thumb leaf (callback of SCRCMD_PROC_CallGtsNegotiation): stores whether the
+ * Unlabelled Thumb leaf (callback of SCRCMD_PROC_CallMailBox): stores whether the
  * first record's word at +4 equals 1 into the halfword the second record
  * points to, then frees the first record's first word.
  */
-void SCRCMD_PROC_OnGtsNegotiationDone(void * callbackDataArg)
+void SCRCMD_PROC_OnMailBoxDone(void * callbackDataArg)
 {
-    GtsCallbackData * callbackData = (GtsCallbackData *)callbackDataArg;
+    MailBoxCallbackData * callbackData = (MailBoxCallbackData *)callbackDataArg;
     if (callbackData->param->result == 1)
         *callbackData->resultVar = 1;
     else
@@ -1900,30 +1900,30 @@ void SCRCMD_PROC_OnGtsNegotiationDone(void * callbackDataArg)
 /*
  * Script command: allocates two 8-byte records (a work holding the
  * system's word, then a hand-off holding the work and one script word),
- * launches overlay 0x88 over them with the SCRCMD_PROC_OnGtsNegotiationDone callback and
+ * launches the mail box (overlay 136, mb_seq.c) over them with the SCRCMD_PROC_OnMailBoxDone callback and
  * parks the result in the script's slot.
  *
- * 2026-10-05 (wave D9): EXACT. gMbSeqProcData resolves once its symbols line carries the ov136 token (the overlay the function loads); SCRCMD_PROC_OnGtsNegotiationDone has its own witness.
+ * 2026-10-05 (wave D9): EXACT. gMbSeqProcData resolves once its symbols line carries the ov136 token (the overlay the function loads); SCRCMD_PROC_OnMailBoxDone has its own witness.
  */
-int SCRCMD_PROC_CallGtsNegotiation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
+int SCRCMD_PROC_CallMailBox(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
     void *eventSlot;
     void *gameSystem;
     void *gameData;
     void *fieldMap;
-    u32 *gtsParam;
+    u32 *mailParam;
     u32 *callbackData;
 
     eventSlot = SCRCMD_WORK_GetScriptWork(cmdWork);
     gameSystem = SCRCMD_WORK_GetGameSystem(cmdWork);
     gameData = GAMESYSTEM_GetGameData(gameSystem);
     fieldMap = GAMESYSTEM_GetFieldMap(gameSystem);
-    gtsParam = GFL_HEAP_Alloc(4, 8, 0, sAllocSiteScrcmdProc, 0x14F);
+    mailParam = GFL_HEAP_Alloc(4, 8, 0, sAllocSiteScrcmdProc, 0x14F);
     callbackData = GFL_HEAP_Alloc(4, 8, 0, sAllocSiteScrcmdProc, 0x150);
-    gtsParam[0] = (uptr)gameData;
-    callbackData[0] = (uptr)gtsParam;
+    mailParam[0] = (uptr)gameData;
+    callbackData[0] = (uptr)mailParam;
     callbackData[1] = (uptr)SCRIPT_WORK_ReadWorkPointer(vm, cmdWork);
-    SCRIPT_SYS_CallEvent(eventSlot, FIELD_STATUS_CreateSubProcNoFadeCallbackEvent(gameSystem, fieldMap, (uptr)ov136_id, (void *)gMbSeqProcData, gtsParam, SCRCMD_PROC_OnGtsNegotiationDone, callbackData));
+    SCRIPT_SYS_CallEvent(eventSlot, FIELD_STATUS_CreateSubProcNoFadeCallbackEvent(gameSystem, fieldMap, (uptr)ov136_id, (void *)gMbSeqProcData, mailParam, SCRCMD_PROC_OnMailBoxDone, callbackData));
     return 1;
 }
 

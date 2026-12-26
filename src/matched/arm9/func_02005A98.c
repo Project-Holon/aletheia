@@ -1,5 +1,5 @@
 /*
- * function: GFL_USE_LoadWaveArcSet
+ * function: GFL_USE_LoadSeqSet
  * address:  0x02005A98
  * packet:   pkt_02005A98
  * region:   arm9
@@ -33,8 +33,8 @@
  * skid test is `bls`.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/GFL_USE_LoadWaveArcSet.c \
- *       --func GFL_USE_LoadWaveArcSet --addr 0x02005A98 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/pending/GFL_USE_LoadSeqSet.c \
+ *       --func GFL_USE_LoadSeqSet --addr 0x02005A98 --cc 1.1p1 --thumb
  */
 
 typedef unsigned short u16;
@@ -73,7 +73,7 @@ extern u32   NNS_SndArcLoadSeq(u32 a, u32 b);
 struct S;
 extern int   NNS_SndHeapSaveState(struct S *a);
 
-struct Sub02005A98Hdr *GFL_USE_LoadWaveArcSet(const u32 *a0, u32 a1)
+struct Sub02005A98Hdr *GFL_USE_LoadSeqSet(const u32 *a0, u32 a1)
 {
     struct Sub02005A98Slot *slot;
     struct Sub02005A98Hdr *p;

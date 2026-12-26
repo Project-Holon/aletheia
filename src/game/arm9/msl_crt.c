@@ -1,7 +1,7 @@
 /*
  * file:     msl_crt.c
  * unit:     yes
- * function: MSL_C_LIB_EmptyStub, MSL_C_LIB_TwlCall1, MSL_C_LIB_TwlCall3, MSL_C_LIB_TwlCall2, MSL_C_LIB_TwlCall5, MSL_C_LIB_SetTwlFlag, MSL_C_LIB_LockRegisterDestructor, nan, MSL_C_LIB_AllocAllFromHeap, MSL_C_LIB_FreeToHeap, MSL_C_LIB_PrependResourceSet, MSL_C_LIB_AllocFromHeap, CRT_Free, MSL_C_LIB_ReallocResource, MSL_C_LIB_Calloc, MSL_C_LIB_FlushAllGated, MSL_C_LIB_FlushAll, abs, MSL_C_LIB_NopBufferHookA, MSL_C_LIB_NopBufferHookB
+ * function: MSL_C_LIB_EmptyStub, MSL_C_LIB_TwlCall1, MSL_C_LIB_TwlCall3, MSL_C_LIB_TwlCall2, MSL_C_LIB_TwlCall5, MSL_C_LIB_SetTwlFlag, MSL_C_LIB_LockRegisterDestructor, nan, MSL_C_LIB_AllocAllFromHeap, MSL_C_LIB_FreeToHeap, MSL_C_LIB_GetHeapBlockSize, MSL_C_LIB_AllocFromHeap, CRT_Free, MSL_C_LIB_ReallocResource, MSL_C_LIB_Calloc, MSL_C_LIB_FlushAllGated, MSL_C_LIB_FlushAll, abs, MSL_C_LIB_NopBufferHookA, MSL_C_LIB_NopBufferHookB
  * address:  0x020911D4
  * region:   arm9
  * compiler: dsi/1.2
@@ -82,7 +82,7 @@ void *MSL_C_LIB_AllocAllFromHeap(u32 size);
 
 void MSL_C_LIB_FreeToHeap(void *ptr);
 
-u32 MSL_C_LIB_PrependResourceSet(void *resSet);
+u32 MSL_C_LIB_GetHeapBlockSize(void *resSet);
 
 void *MSL_C_LIB_AllocFromHeap(u32 size);
 
@@ -267,9 +267,10 @@ void MSL_C_LIB_FreeToHeap(void *ptr)
 }
 
 /*
- * note:     env_system.o ENV_PrependResourceSet; target named OS_ReferentSize by libmatch.
+ * The usable size of a block from the default heap: OS_ReferentSize on
+ * heap 0, which reads the block header in front of the pointer.
  */
-u32 MSL_C_LIB_PrependResourceSet(void *resSet)
+u32 MSL_C_LIB_GetHeapBlockSize(void *resSet)
 {
     return OS_ReferentSize(0, resSet);
 }
@@ -289,7 +290,7 @@ void CRT_Free(void *ptr)
 }
 
 /*
- *           callees CRT_Free and MSL_C_LIB_PrependResourceSet have no witness
+ *           callees CRT_Free and MSL_C_LIB_GetHeapBlockSize have no witness
  *           outside 020913FC..0209146C (the only branches to them are
  *           the three sites inside this file), so those call sites stay
  *           wildcarded.  No C change is possible; the file becomes
@@ -307,7 +308,7 @@ void *MSL_C_LIB_ReallocResource(void *resSet, u32 size)
         CRT_Free(resSet);
         return 0;
     }
-    n = MSL_C_LIB_PrependResourceSet(resSet);
+    n = MSL_C_LIB_GetHeapBlockSize(resSet);
     p = MSL_C_LIB_AllocFromHeap(size);
     if (p != 0) {
         if (n >= size)

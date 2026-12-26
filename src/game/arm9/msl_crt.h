@@ -16,7 +16,7 @@ u32 MSL_C_LIB_LockRegisterDestructor(u32 arg);
 double nan(const char *tagp);
 void *MSL_C_LIB_AllocAllFromHeap(u32 size);
 void MSL_C_LIB_FreeToHeap(void *ptr);
-u32 MSL_C_LIB_PrependResourceSet(void *resSet);
+u32 MSL_C_LIB_GetHeapBlockSize(void *resSet);
 void *MSL_C_LIB_AllocFromHeap(u32 size);
 void CRT_Free(void *ptr);
 void *MSL_C_LIB_ReallocResource(void *resSet, u32 size);

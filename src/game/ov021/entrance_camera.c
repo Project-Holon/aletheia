@@ -37,7 +37,7 @@
  *   FIELD_CAMERA_SetTarget  0x0218EC90  thumb  ov021
  *   FIELD_CAMERA_Main  0x0218E104  thumb  ov021
  *   FIELD_CAMERA_ResumeTargetTrace  0x0218EC60  thumb  ov021
- *   EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange  0x02162370  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_IsRecordEntranceType  0x02162370  thumb  ov010
  */
 #include "entrance_camera_types.h"
 
@@ -485,10 +485,10 @@ int ENTRANCE_CAMERA_GetEntranceType(EntranceCamera *work)
     return ENTRANCE_CAMERA_GetRequest(work)->entranceType;
 }
 
-/* Nonzero when the entrance type has an archive record (EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange tests the type). */
+/* Nonzero when the entrance type has an archive record (EVENT_FIELD_PROCLINK_IsRecordEntranceType tests the type). */
 int ENTRANCE_CAMERA_HasRecord(EntranceCamera *work)
 {
-    return EVENT_FIELD_PROCLINK_IsSlotIndexOutOfRange(ENTRANCE_CAMERA_GetRequest(work)->entranceType);
+    return EVENT_FIELD_PROCLINK_IsRecordEntranceType(ENTRANCE_CAMERA_GetRequest(work)->entranceType);
 }
 
 /* Returns 1 when the camera aims at the entrance position, 0 when it aims at the player. */

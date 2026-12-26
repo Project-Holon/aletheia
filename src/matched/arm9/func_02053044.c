@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_UpdateSubX
+ * function: SPL_EMITTER_DrawChildParticles
  * address:  0x02053044
  * packet:   pkt_02053044
  * region:   arm9
@@ -13,7 +13,7 @@
  *   SPL_EMITTER_SetTextureParam  0x02053D30  arm
  *   SPL_EMITTER_UpdateFrameMainEx  0x02053E1C  arm
  *   SPL_EMITTER_UpdateFrameA68Ex  0x02054718  arm
- *   SPL_EMITTER_UpdateParticleMotionEx  0x02054DB8  arm
+ *   SPL_EMITTER_DrawChildDirectionalBillboard  0x02054DB8  arm
  *   SPL_EMITTER_UpdateFrameEx  0x02055B80  arm
  *
  * Per-frame dispatch for one render list.  Reads the object's block at +0x40,
@@ -29,7 +29,7 @@
  *
  * COMPILER PIN: ../1.2/sp2, on two tells at once, both documented in
  * docs/FRONTEND-PINS.md and both already carried by this region's
- * pkt_020526A8 family (SPL_EMITTER_AllocResourceEx.c, SPL_EMITTER_AllocResource.c, SPL_EMITTER_AllocPlttVramDefault.c):
+ * pkt_020526A8 family (SPL_EMITTER_CreateEmitterWithCallback.c, SPL_EMITTER_CreateEmitter.c, SPL_EMITTER_AllocPlttVramDefault.c):
  *   - the interworking conflict, `blx r4` at 0x02053100 (`34 ff 2f e1`)
  *     beside the ARMv4T-style return `pop {r4, r5, r6, r7, lr}` / `bx lr` at
  *     0x02053114/0x02053118 (`f0 40 bd e8` / `1e ff 2f e1`); under
@@ -44,7 +44,7 @@
  *
  * BLOCKER: capped at MATCH for lack of an outside witness, not for codegen.
  * Three of the five relocation sites are ABS32 pool words at +0x00D8/DC/E4
- * naming SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_UpdateParticleMotionEx and SPL_EMITTER_UpdateFrameMainEx.  Each is an unfiled
+ * naming SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_DrawChildDirectionalBillboard and SPL_EMITTER_UpdateFrameMainEx.  Each is an unfiled
  * 3D-rig row (see docs/FRONTEND-PINS.md, "The 3D rig unit"), so neither the
  * `matched` class nor `literal` has a witness: this function's own pool at
  * 0x0205311C is the only place in the image those words appear, and the
@@ -55,8 +55,8 @@
  * resolves `matched x1`.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/SPL_EMITTER_UpdateSubX.c \
- *       --func SPL_EMITTER_UpdateSubX --addr 0x02053044 --cc ../1.2/sp2 --arm
+ *   python tools/match.py one --src src/pending/SPL_EMITTER_DrawChildParticles.c \
+ *       --func SPL_EMITTER_DrawChildParticles --addr 0x02053044 --cc ../1.2/sp2 --arm
  */
 
 typedef unsigned char u8;
@@ -100,10 +100,10 @@ struct SPLTexture;
 extern void SPL_EMITTER_SetTextureParam(struct SPLTexture *tex);
 extern void SPL_EMITTER_UpdateFrameMainEx(struct Obj *obj, struct S *s);
 extern void SPL_EMITTER_UpdateFrameA68Ex(struct Obj *obj, struct S *s);
-extern void SPL_EMITTER_UpdateParticleMotionEx(struct SPLManager *mgr, struct SPLParticle *ptcl);
+extern void SPL_EMITTER_DrawChildDirectionalBillboard(struct SPLManager *mgr, struct SPLParticle *ptcl);
 extern void SPL_EMITTER_UpdateFrameEx(struct Obj *obj, struct S *s);
 
-void SPL_EMITTER_UpdateSubX(struct Obj *o)
+void SPL_EMITTER_DrawChildParticles(struct Obj *o)
 {
     struct Blk *b = o->f40;
     struct Sub *s = b->f20;
@@ -120,7 +120,7 @@ void SPL_EMITTER_UpdateSubX(struct Obj *o)
         fn = (Fn)SPL_EMITTER_UpdateFrameEx;
         break;
     case 1:
-        fn = (Fn)SPL_EMITTER_UpdateParticleMotionEx;
+        fn = (Fn)SPL_EMITTER_DrawChildDirectionalBillboard;
         break;
     case 2:
         fn = (Fn)SPL_EMITTER_UpdateFrameA68Ex;

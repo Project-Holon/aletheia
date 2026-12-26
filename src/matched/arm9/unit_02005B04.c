@@ -11,7 +11,7 @@
  * lang:     c99
  * isa:      thumb
  * status:   EXACT
- * function: GFL_USE_ReleaseWaveArcSet
+ * function: GFL_USE_ReleaseSeqSet
  *
  * symbols:
  *   _SndStack  0x020AA1AC  data
@@ -41,7 +41,7 @@ extern void GFL_USE_BeginSndSlot(u32 v);
 extern void GFL_USE_EndSndSlot(void);
 extern void NNS_SndHeapLoadState(u32 *a, u32 b);
 
-void GFL_USE_ReleaseWaveArcSet(const u32 *arg)
+void GFL_USE_ReleaseSeqSet(const u32 *arg)
 {
     u32 v = arg[1];
 

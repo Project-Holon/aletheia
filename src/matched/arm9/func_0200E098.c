@@ -17,17 +17,17 @@
  *
  * symbols:
  *   MI_CpuFill8  0x02082BCC  arm
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  */
 
 typedef unsigned char u8;
 typedef unsigned int  u32;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 size);
-extern void SYMBOL_SAVE_UpdateChecksum(void *obj);
+extern void SYMBOL_SAVE_Encrypt(void *obj);
 
 void SYMBOL_SAVE_InitBlock(u8 *p)
 {
     MI_CpuFill8(p, 0, 0x850);
-    SYMBOL_SAVE_UpdateChecksum(p);
+    SYMBOL_SAVE_Encrypt(p);
 }

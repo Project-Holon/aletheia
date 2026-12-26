@@ -15,9 +15,9 @@
  *
  * symbols:
  *   MI_CpuFill8    0x02082BCC  arm
- *   SYMBOL_SAVE_FinalizeChecksum  0x0200E06C  thumb
+ *   SYMBOL_SAVE_Decrypt  0x0200E06C  thumb
  *   MI_CpuCopy8    0x02082D44  arm
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  */
 
 typedef unsigned char u8;
@@ -31,8 +31,8 @@ typedef struct Entry32 {
 
 extern void MI_CpuFill8(void *dst, u8 val, u32 size);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
-extern void SYMBOL_SAVE_FinalizeChecksum(char *p);
-extern void SYMBOL_SAVE_UpdateChecksum(void *p);
+extern void SYMBOL_SAVE_Decrypt(char *p);
+extern void SYMBOL_SAVE_Encrypt(void *p);
 
 u8 SYMBOL_MAP_CopyEntryRange(Entry32 *list, Entry32 *out, u32 cap, u32 start, int count)
 {
@@ -40,9 +40,9 @@ u8 SYMBOL_MAP_CopyEntryRange(Entry32 *list, Entry32 *out, u32 cap, u32 start, in
 
     i = 0;
     MI_CpuFill8(out, 0, cap * 4);
-    SYMBOL_SAVE_FinalizeChecksum((char *)list);
+    SYMBOL_SAVE_Decrypt((char *)list);
     MI_CpuCopy8(&list[start], out, count * 4);
-    SYMBOL_SAVE_UpdateChecksum(list);
+    SYMBOL_SAVE_Encrypt(list);
     for (i = 0; i < count; i++) {
         if (out[i].id == 0)
             break;

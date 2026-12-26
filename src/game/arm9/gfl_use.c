@@ -1,7 +1,7 @@
 /*
  * file:     gfl_use.c
  * unit:     yes
- * function: NitroMain, GFL_USE_IsNetQuiet, GFL_USE_HBlankHandler, GFL_USE_VBlankHandler, GFL_USE_PostIrqUpdate, GFL_USE_InitGameSystems, GFL_USE_UpdateFrameSubsystems, GFL_USE_ApplySoundModeFromConfig, GFL_USE_InitSdk, GFL_USE_PollPowerExit, GFL_USE_DoVramTransfer, GFL_USE_CtrdgDummyInit, GFL_USE_OnPreExit, GFL_USE_InitSystem, GFL_USE_PollFrameInput, GFL_USE_NoOpFrameHook, GFL_USE_RunHBlankTasks, GFL_USE_AddHBlankTask, GFL_USE_CallVBlankHook, GFL_USE_SetVBlankHook, GFL_USE_ClearVBlankHook, GFL_USE_RunMainTasks, GFL_USE_AddMainTask, GFL_USE_GetMainTaskList, GFL_USE_InitRandomState, GFL_USE_InitRandom, GFL_USE_GetRandom, GFL_USE_GetRandomBelow, GFL_USE_GetArcPath, GFL_USE_WaitInputReady, GFL_USE_MuteSound, GFL_USE_UnmuteSound, GFL_USE_SetSleepVolumeHooks, GFL_USE_IsMuteHookActive, GFL_USE_SetSndStackHeap, GFL_USE_InitSndSlot, GFL_USE_BeginSndSlot, GFL_USE_EndSndSlot, GFL_USE_InitSndStack, GFL_USE_GetCurrentBgmId, GFL_USE_GetSndStackDepth, GFL_USE_GetCurrentSndHandle, GFL_USE_LoadBgmData, GFL_USE_SaveSeqBankState, GFL_USE_FinishBgmLoad, GFL_USE_UnloadBgmData, GFL_USE_PushSndSlot, GFL_USE_PopSndSlot, GFL_USE_LoadWaveArcSet, GFL_USE_ReleaseWaveArcSet, GFL_USE_InitSound, GFL_USE_ResetSound, GFL_USE_UpdateSound, GFL_USE_ClearSndHeap, GFL_USE_SetStereoOutput, GFL_USE_GetBgmHandle, GFL_USE_GetBgmNo, GFL_USE_GetTargetBgmNo, GFL_USE_IsLoaderBusy, GFL_USE_IsCardIrqEnabled, GFL_USE_SetPlayersAudible, GFL_USE_SetPlayerVolumes, GFL_USE_IsSeqStartAllowed, GFL_USE_SetSeqStartFilter, GFL_USE_StopBgm, GFL_USE_CancelChangeAndStopBgm, GFL_USE_PlayBgm, GFL_USE_CancelChangeAndPlayBgm, GFL_USE_ChangeBgm, GFL_USE_PlayFanfare, GFL_USE_SetBgmPaused, GFL_USE_FadeInBgmFull, GFL_USE_FadeInBgm, GFL_USE_FadeOutBgm, GFL_USE_IsBgmFading, GFL_USE_PushBgm, GFL_USE_PopBgm, GFL_USE_SetBgmAudibleTracks, GFL_USE_SetBgmTrackParams, GFL_USE_SetBgmTrackVolume, GFL_USE_IsBgmPlaying, GFL_USE_CancelChangeDefaultFade, GFL_USE_BeginBgmChange, GFL_USE_CancelBgmChange, GFL_USE_FlushBgmChange, GFL_USE_UpdateBgmChange, GFL_USE_InitSeSlots, GFL_USE_GetSeHandle, GFL_USE_GetSeSlot, GFL_USE_PlaySeInSlot, GFL_USE_PlaySe, GFL_USE_PlaySeDefaultVolume, GFL_USE_PlaySeWithVolume, GFL_USE_StopSeSlot, GFL_USE_StopAllSe, GFL_USE_IsSeSlotBusy, GFL_USE_IsAnySeBusy, GFL_USE_IsSeqPlaying, GFL_USE_SetSeSlotParams, GFL_USE_SetSeSlotVolume, GFL_USE_LoaderThreadSeqBank, GFL_USE_LoaderThreadWaves, GFL_USE_StartLoaderThread, GFL_USE_StopLoaderThread, GFL_USE_IsLoaderDone, GFL_USE_StepBgmLoad, GFL_USE_InstallBgmBuffers, GFL_USE_ReplaceWaveData, GFL_USE_StartSeq, GFL_USE_StopSeqAndUnload, GFL_USE_ClearPreloadedBgmBuffers
+ * function: NitroMain, GFL_USE_IsNetQuiet, GFL_USE_HBlankHandler, GFL_USE_VBlankHandler, GFL_USE_PostIrqUpdate, GFL_USE_InitGameSystems, GFL_USE_UpdateFrameSubsystems, GFL_USE_ApplySoundModeFromConfig, GFL_USE_InitSdk, GFL_USE_PollPowerExit, GFL_USE_DoVramTransfer, GFL_USE_CtrdgDummyInit, GFL_USE_OnPreExit, GFL_USE_InitSystem, GFL_USE_PollFrameInput, GFL_USE_NoOpFrameHook, GFL_USE_RunHBlankTasks, GFL_USE_AddHBlankTask, GFL_USE_CallVBlankHook, GFL_USE_SetVBlankHook, GFL_USE_ClearVBlankHook, GFL_USE_RunMainTasks, GFL_USE_AddMainTask, GFL_USE_GetMainTaskList, GFL_USE_InitRandomState, GFL_USE_InitRandom, GFL_USE_GetRandom, GFL_USE_GetRandomBelow, GFL_USE_GetArcPath, GFL_USE_WaitInputReady, GFL_USE_MuteSound, GFL_USE_UnmuteSound, GFL_USE_SetSleepVolumeHooks, GFL_USE_IsMuteHookActive, GFL_USE_SetSndStackHeap, GFL_USE_InitSndSlot, GFL_USE_BeginSndSlot, GFL_USE_EndSndSlot, GFL_USE_InitSndStack, GFL_USE_GetCurrentBgmId, GFL_USE_GetSndStackDepth, GFL_USE_GetCurrentSndHandle, GFL_USE_LoadBgmData, GFL_USE_SaveSeqBankState, GFL_USE_FinishBgmLoad, GFL_USE_UnloadBgmData, GFL_USE_PushSndSlot, GFL_USE_PopSndSlot, GFL_USE_LoadSeqSet, GFL_USE_ReleaseSeqSet, GFL_USE_InitSound, GFL_USE_ResetSound, GFL_USE_UpdateSound, GFL_USE_ClearSndHeap, GFL_USE_SetStereoOutput, GFL_USE_GetBgmHandle, GFL_USE_GetBgmNo, GFL_USE_GetTargetBgmNo, GFL_USE_IsLoaderBusy, GFL_USE_IsCardIrqEnabled, GFL_USE_SetPlayersAudible, GFL_USE_SetPlayerVolumes, GFL_USE_IsSeqStartAllowed, GFL_USE_SetSeqStartFilter, GFL_USE_StopBgm, GFL_USE_CancelChangeAndStopBgm, GFL_USE_PlayBgm, GFL_USE_CancelChangeAndPlayBgm, GFL_USE_ChangeBgm, GFL_USE_PlayFanfare, GFL_USE_SetBgmPaused, GFL_USE_FadeInBgmFull, GFL_USE_FadeInBgm, GFL_USE_FadeOutBgm, GFL_USE_IsBgmFading, GFL_USE_PushBgm, GFL_USE_PopBgm, GFL_USE_SetBgmAudibleTracks, GFL_USE_SetBgmTrackParams, GFL_USE_SetBgmTrackVolume, GFL_USE_IsBgmPlaying, GFL_USE_CancelChangeDefaultFade, GFL_USE_BeginBgmChange, GFL_USE_CancelBgmChange, GFL_USE_FlushBgmChange, GFL_USE_UpdateBgmChange, GFL_USE_InitSeSlots, GFL_USE_GetSeHandle, GFL_USE_GetSeSlot, GFL_USE_PlaySeInSlot, GFL_USE_PlaySe, GFL_USE_PlaySeDefaultVolume, GFL_USE_PlaySeWithVolume, GFL_USE_StopSeSlot, GFL_USE_StopAllSe, GFL_USE_IsSeSlotBusy, GFL_USE_IsAnySeBusy, GFL_USE_IsSeqPlaying, GFL_USE_SetSeSlotParams, GFL_USE_SetSeSlotVolume, GFL_USE_LoaderThreadSeqBank, GFL_USE_LoaderThreadWaves, GFL_USE_StartLoaderThread, GFL_USE_StopLoaderThread, GFL_USE_IsLoaderDone, GFL_USE_StepBgmLoad, GFL_USE_InstallBgmBuffers, GFL_USE_ReplaceWaveData, GFL_USE_StartSeq, GFL_USE_StopSeqAndUnload, GFL_USE_ClearPreloadedBgmBuffers
  * address:  0x02005124
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -427,8 +427,8 @@ int GFL_USE_FinishBgmLoad(u32 bgmId);
 void GFL_USE_UnloadBgmData(void);
 int GFL_USE_PushSndSlot(void);
 int GFL_USE_PopSndSlot(void);
-struct SndWaveSetHeader *GFL_USE_LoadWaveArcSet(const u32 *waveArcIds, u32 count);
-void GFL_USE_ReleaseWaveArcSet(const struct SndWaveSetHeader *header);
+struct SndWaveSetHeader *GFL_USE_LoadSeqSet(const u32 *waveArcIds, u32 count);
+void GFL_USE_ReleaseSeqSet(const struct SndWaveSetHeader *header);
 void GFL_USE_InitSound(void);
 void GFL_USE_ResetSound(int clearHeap);
 extern OSThread _WorkerThread;
@@ -1277,7 +1277,7 @@ int GFL_USE_IsMuteHookActive(void)
  *           GFL_USE_LoadBgmData, GFL_USE_SaveSeqBankState, GFL_USE_FinishBgmLoad, GFL_USE_UnloadBgmData,
  *           GFL_USE_PushSndSlot
  *
- * The accessors of a six element table of 0x1C byte connection slots at
+ * The accessors of a six element table of 0x1C byte sound slots at
  * 0x020AA1B8 and of the one word "which slot is current" record at
  * 0x020AA1AC.  GFL_USE_GetCurrentSndHandle, which returns the address of the current
  * slot's payload, was already matched as a single function in
@@ -1468,7 +1468,7 @@ int GFL_USE_PushSndSlot(void)
  * Part of a translation unit, matched as one byte range.  Written from the
  * disassembly in asm/arm9/src/000_02004000.s.
  *
- * Pop one slot off the stack of connection slots that src/matched/
+ * Pop one slot off the stack of sound slots that src/matched/
  * unit_020057DC.c pushes onto.  It is its own byte range rather than part
  * of that unit for an evidence reason and not a source one: NNS_SndArcLoadSeqEx
  * is reached from exactly three `blx` sites image wide, 0x0200593A,
@@ -1509,19 +1509,20 @@ int GFL_USE_PopSndSlot(void)
  *           0x02074A6C's own shard is written.  All 100 concrete bytes and
  *           every other site are right.
  *
- * Push one connection slot onto the stack unit_02005A4C.c pops from: take
- * the current slot's field at +0xC as the saved status word, close the
- * current slot, allocate an 8-byte-plus header block, copy `a1` handles in,
- * stamp the count and the saved word, and finally reset the current index.
+ * Load a set of sequences into the sound heap as one unit: keep the current
+ * sound slot's heap state, close the slot, allocate an 8-byte header from the
+ * sound heap, load each sequence with NNS_SndArcLoadSeq, record the count and
+ * the kept state in the header, then open a new slot at the heap's new state.
+ * GFL_USE_ReleaseSeqSet takes the header and rolls the heap back.
  * The loop is a `for` rotated by the compiler (the entry test is on the
- * bound, the back edge on the counter), and `a1` is unsigned because the
+ * bound, the back edge on the counter), and `count` is unsigned because the
  * skid test is `bls`.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/GFL_USE_LoadWaveArcSet.c \
- *       --func GFL_USE_LoadWaveArcSet --addr 0x02005A98 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/pending/GFL_USE_LoadSeqSet.c \
+ *       --func GFL_USE_LoadSeqSet --addr 0x02005A98 --cc 1.1p1 --thumb
  */
-struct SndWaveSetHeader *GFL_USE_LoadWaveArcSet(const u32 *waveArcIds, u32 count)
+struct SndWaveSetHeader *GFL_USE_LoadSeqSet(const u32 *waveArcIds, u32 count)
 {
     struct SndSlot *slot;
     struct SndWaveSetHeader *header;
@@ -1546,12 +1547,13 @@ struct SndWaveSetHeader *GFL_USE_LoadWaveArcSet(const u32 *waveArcIds, u32 count
  * Part of a translation unit, matched as one byte range.  Written from the
  * disassembly in asm/arm9/src/000_02004000.s.
  *
- * Close the current connection slot with a status word taken from the
- * second word of the argument block.  Its own byte range because the
+ * Free a sequence set loaded by GFL_USE_LoadSeqSet: close the current sound
+ * slot, roll the sound heap back to the state kept in the set's header and
+ * open a slot at that state again.  Its own byte range because the
  * function immediately before it, 0x02005A98, cannot be attested: the only
  * `blx` to NNS_SndArcLoadSeq anywhere in the image is the one inside it.
  */
-void GFL_USE_ReleaseWaveArcSet(const struct SndWaveSetHeader *header)
+void GFL_USE_ReleaseSeqSet(const struct SndWaveSetHeader *header)
 {
     u32 savedState = header->savedState;
 
@@ -1565,10 +1567,11 @@ void GFL_USE_ReleaseWaveArcSet(const struct SndWaveSetHeader *header)
  *           of layout/layout.json, so `veneer_at()`'s `names_known_code()`
  *           refuses it and the `veneer` class cannot attest the call.
  *
- * Network bring-up: take a block out of the static buffer at 0x020AA9B4
- * (0x95AD0 bytes, a pool word and not a `movs`-able constant), publish the
- * handle at +0x10 of the connection-slot global and hand the pair to the
- * handler installer, then run the console-type-specific tail.  The function
+ * Sound start-up: initialise the sound library, make the sound heap in the
+ * static buffer at 0x020AA9B4 (0x95AD0 bytes, a pool word and not a
+ * `movs`-able constant), keep it at +0x10 of the sound state, open the sound
+ * archive on it, reset the sound state and, on a DSi, start the DSi sound
+ * extension.  The function
  * takes no arguments: its first call, NNS_SndInit (sound init), is
  * `void (void)` and reads neither r0 nor r1, so the r0/r1 the caller
  * GFL_USE_InitGameSystems leaves behind are dead

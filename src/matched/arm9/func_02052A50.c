@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_FreeNodeToHeap
+ * function: SPL_EMITTER_LoadResources
  * address:  0x02052A50
  * packet:   pkt_020528D0
  * region:   arm9
@@ -131,7 +131,7 @@ extern void SPL_EMITTER_BuildFrame(struct Obj *o, u8 *dst);
 extern void SPL_EMITTER_InterpTarget(struct A *a, struct S *s, int unused, struct C *c);
 extern void SPL_EMITTER_LerpVec(struct A *a, struct B *b);
 
-void SPL_EMITTER_FreeNodeToHeap(struct Head *h, struct Hdr *d)
+void SPL_EMITTER_LoadResources(struct Head *h, struct Hdr *d)
 {
     u32 off;
     int i;

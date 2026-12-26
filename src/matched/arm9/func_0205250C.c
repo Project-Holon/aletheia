@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_FreeResource
+ * function: SPL_EMITTER_DeleteEmitter
  * address:  0x0205250C
  * packet:   pkt_0205250C
  * region:   arm9
@@ -23,7 +23,7 @@
  * body, one live range per iteration).  Then q is unlinked from p+4 and pushed
  * onto p+0x10.
  *
- * Called from SPL_EMITTER_FreeResourceList next door, which drains p+4 through this routine.
+ * Called from SPL_EMITTER_DeleteAll next door, which drains p+4 through this routine.
  *
  * Built by the 1.2 front end (`sub sp,sp,#4` alignment word and a
  * `pop {...,lr}; bx lr` epilogue), the packet-wide pin for this cluster.
@@ -31,8 +31,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_FreeResource.c \
- *       --func SPL_EMITTER_FreeResource --addr 0x0205250C --cc ../1.2/sp2 --arm \
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DeleteEmitter.c \
+ *       --func SPL_EMITTER_DeleteEmitter --addr 0x0205250C --cc ../1.2/sp2 --arm \
  *       --flags "-O4,p -proc arm946e"
  */
 
@@ -44,7 +44,7 @@ struct List;
 struct Node;
 extern struct Node *SPLList_Erase(struct List *list, struct Node *node);
 
-void SPL_EMITTER_FreeResource(char *p, char *q)
+void SPL_EMITTER_DeleteEmitter(char *p, char *q)
 {
     void *n;
 

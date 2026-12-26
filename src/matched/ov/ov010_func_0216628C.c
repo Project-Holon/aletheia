@@ -11,7 +11,7 @@
  * closed 2026-10-05: the unlabelled leaves it calls are now matched files, so every relocation resolves.
  *
  * Maps the slot's kind (0..3, via the 0x0200E184 thunk) to a new kind,
- * asks SYMBOL_SAVE_RemoveSlotAndFind for a free slot, and moves the word at obj[slot]
+ * asks SYMBOL_SAVE_FindFreeSlotInBand for a free slot, and moves the word at obj[slot]
  * there; kind 3 also runs SYMBOL_SAVE_SetRank on it. Returns 0 on failure.
  *
  * 2026-10-05 (P25L5): all 128 bytes match. The word move is a one-word
@@ -29,10 +29,10 @@
  *
  * symbols:
  *   SYMBOL_SAVE_FindBandThunk  0x0200E184  thumb
- *   SYMBOL_SAVE_RemoveSlotAndFind  0x0200E164  thumb
- *   SYMBOL_SAVE_FinalizeChecksum  0x0200E06C  thumb
+ *   SYMBOL_SAVE_FindFreeSlotInBand  0x0200E164  thumb
+ *   SYMBOL_SAVE_Decrypt  0x0200E06C  thumb
  *   SYMBOL_SAVE_SetRank  0x0200E27C  thumb
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  *   SYMBOL_SAVE_RemoveSlotAndCommit  0x0200E18C  thumb
  */
 
@@ -45,10 +45,10 @@ typedef struct {
 } W;
 
 extern u32 SYMBOL_SAVE_FindBandThunk(u32 slot);
-extern u32 SYMBOL_SAVE_RemoveSlotAndFind(u32 *obj, u32 kind);
-extern void SYMBOL_SAVE_FinalizeChecksum(char *p);
+extern u32 SYMBOL_SAVE_FindFreeSlotInBand(u32 *obj, u32 kind);
+extern void SYMBOL_SAVE_Decrypt(char *p);
 extern void SYMBOL_SAVE_SetRank(u8 *obj, int idx);
-extern void SYMBOL_SAVE_UpdateChecksum(void *obj);
+extern void SYMBOL_SAVE_Encrypt(void *obj);
 extern void SYMBOL_SAVE_RemoveSlotAndCommit(u32 *obj, u32 slot);
 
 int SYMBOL_MAP_MoveRecordToPairedBand(u32 *obj, u32 slot)
@@ -72,14 +72,14 @@ int SYMBOL_MAP_MoveRecordToPairedBand(u32 *obj, u32 slot)
     default:
         return 0;
     }
-    dst = SYMBOL_SAVE_RemoveSlotAndFind(obj, kind);
+    dst = SYMBOL_SAVE_FindFreeSlotInBand(obj, kind);
     if (dst == 0xFFFF)
         return 0;
-    SYMBOL_SAVE_FinalizeChecksum((char *)obj);
+    SYMBOL_SAVE_Decrypt((char *)obj);
     ((W *)obj)[dst] = ((W *)obj)[slot];
     if (kind == 3)
         SYMBOL_SAVE_SetRank((u8 *)obj, (u16)dst);
-    SYMBOL_SAVE_UpdateChecksum(obj);
+    SYMBOL_SAVE_Encrypt(obj);
     SYMBOL_SAVE_RemoveSlotAndCommit(obj, slot);
     return 1;
 }

@@ -15,8 +15,8 @@
  * symbols:
  *   d_02171F5F  0x02171F5F  data  a1
  *   d_02171F3C 0x02171F3C data a1
- *   SYMBOL_SAVE_FinalizeChecksum  0x0200E06C  thumb
- *   SYMBOL_SAVE_UpdateChecksum  0x0200E024  thumb
+ *   SYMBOL_SAVE_Decrypt  0x0200E06C  thumb
+ *   SYMBOL_SAVE_Encrypt  0x0200E024  thumb
  *   MI_CpuFill8    0x02082BCC  arm
  *   MI_CpuCopy8    0x02082D44  arm
  *   GFL_HEAP_Alloc 0x02030734 arm
@@ -224,29 +224,29 @@ u8 QUESTIONNAIRE_GetAnswerMax(u32 i) { if (i > 29) return 0; return d_02171F3C[i
 
 /*
  * Reads the byte at +0x848 of the shared state under its lock
- * (SYMBOL_SAVE_FinalizeChecksum / SYMBOL_SAVE_UpdateChecksum).
+ * (SYMBOL_SAVE_Decrypt / SYMBOL_SAVE_Encrypt).
  */
 u8 SYMBOL_MAP_GetGroup(u8 *p)
 {
     u8 v;
 
-    SYMBOL_SAVE_FinalizeChecksum((struct SymbolSave *)p);
+    SYMBOL_SAVE_Decrypt((struct SymbolSave *)p);
     v = p[0x848];
-    SYMBOL_SAVE_UpdateChecksum((struct SymbolSave *)p);
+    SYMBOL_SAVE_Encrypt((struct SymbolSave *)p);
     return v;
 }
 
 /*
  * Reads the byte at +0x849 of the shared state under its lock
- * (SYMBOL_SAVE_FinalizeChecksum / SYMBOL_SAVE_UpdateChecksum).
+ * (SYMBOL_SAVE_Decrypt / SYMBOL_SAVE_Encrypt).
  */
 u8 SYMBOL_MAP_GetSymbolIndex(u8 *p)
 {
     u8 v;
 
-    SYMBOL_SAVE_FinalizeChecksum((struct SymbolSave *)p);
+    SYMBOL_SAVE_Decrypt((struct SymbolSave *)p);
     v = p[0x849];
-    SYMBOL_SAVE_UpdateChecksum((struct SymbolSave *)p);
+    SYMBOL_SAVE_Encrypt((struct SymbolSave *)p);
     return v;
 }
 
@@ -261,9 +261,9 @@ u8 SYMBOL_MAP_CopyEntryRange(Entry32 *list, Entry32 *out, u32 cap, u32 start, in
 
     i = 0;
     MI_CpuFill8(out, 0, cap * sizeof(*out));
-    SYMBOL_SAVE_FinalizeChecksum((struct SymbolSave *)list);
+    SYMBOL_SAVE_Decrypt((struct SymbolSave *)list);
     MI_CpuCopy8(&list[start], out, count * sizeof(*out));
-    SYMBOL_SAVE_UpdateChecksum((struct SymbolSave *)list);
+    SYMBOL_SAVE_Encrypt((struct SymbolSave *)list);
     for (i = 0; i < count; i++) {
         if (out[i].id == 0)
             break;
