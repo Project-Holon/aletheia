@@ -385,7 +385,7 @@ static inline void ApplyLineMaskRow(struct LineMask *mask, struct LineMaskHalf *
 }
 
 /*
- * Sentinel resolver for the dual-screen text cluster: 0xFFFF in the caller's
+ * Sentinel resolver for the screen wipe system: 0xFFFF in the caller's
  * value means "use the object's own default", which lives in the u16 at
  * +0x150, the same sentinel colour slot WIPE_SetBrightnessFadeOut and WIPE_SetMstBrightColor read.
  * Any other value passes through untouched.  Value and result are both u16:
@@ -1404,10 +1404,10 @@ void WIPE_SUB_BoxStart(struct WipePanel *panel, const struct WipeBoxParam *param
  * The task block keeps its phase at +0x0c and the sub-object it allocated
  * at +0x14.  Phase 1 polls WIPE_SUB_BoxStep and, once that answers 1, hands
  * the sub-object's +0x44 field to WIPE_SUB_RequestWindowEnd and advances; phase 2
- * frees the sub-object (GFL_HEAP_Free), clears the slot and advances;
- * phase 3 is the terminal phase and is the only one that answers 1, which
- * is how the caller learns the transition has finished.  Phase 0 and any
- * other value answer 0 and do nothing.
+ * frees the sub-object (GFL_HEAP_Free), clears the slot, advances and
+ * answers 1; phase 3 is the terminal phase and also answers 1, which is how
+ * the caller learns the transition has finished.  Phase 0 and any other
+ * value answer 0 and do nothing.
  *
  * THE LEVER, and it is shared with WIPE_SUB_FadeMain, WIPE_SUB_ShutterMain and
  * WIPE_SUB_BoxMain (all three sat at exactly two bytes out until it was
@@ -1696,21 +1696,21 @@ u32 WIPE_SUB_CircleStep(struct CircleWork *circle)
  * 0x0202384C, the next labelled function) runs 2 bytes past what the
  * compiler actually emits here, never a byte difference: EXACT*.
  *
- * Fixed-point vertical-band test: a0/128 (signed division, the classic
+ * One row of a circle wipe: radius/128 (signed division, the classic
  * sign-spread rounding-toward-zero idiom) is a limit compared against the
- * absolute difference of two row indices a2/a3. If the row distance
+ * distance |y - centerY| of the row from the centre. If the row distance
  * reaches or exceeds the limit, both outputs are zeroed and the function
  * returns immediately (void; the original never sets a return value on
  * either path). If the row distance is inside the limit, the function
  * computes
  * sqrt(round(limit'^2) - round(dist'^2)) where limit' = limit<<12 and
- * dist' = |a3-a2|<<12, each square taken in 64 bit through the compiler's
+ * dist' = |y-centerY|<<12, each square taken in 64 bit through the compiler's
  * signed multiply helper _ll_mul (contract r0:r1 * r2:r3 -> r0:r1, see
  * docs/idioms/consecutive-ll-udiv-calls-are-one-chained-64-bit-expression.md)
  * and each rounded by +0x800 before its own >>12 splice. FX_Sqrt of the
- * difference gives a radius r (already >>12'd back to a plain s32 by the
- * asrs after the call); *out0 = a1 - r (clamped to 0) and
- * *out1 = *out0 + 2*r (clamped to 0xff).
+ * difference gives the half width r of the row (already >>12'd back to a
+ * plain s32 by the asrs after the call); *left = centerX - r (clamped to 0)
+ * and *right = *left + 2*r (clamped to 0xff).
  */
 void WIPE_SUB_CalcCircleSpan(s32 radius, s32 centerX, s32 centerY, s32 y, s32 *left, s32 *right)
 {
@@ -1819,7 +1819,7 @@ void WIPE_SUB_ShutterStart(struct WipePanel *panel, struct ShutterDesc *desc)
 /*
  * The per-frame step of a wipe task, the third of the family's four
  * identical phase machines (WIPE_SUB_FadeMain, WIPE_SUB_BoxMain, this one and
- * WIPE_SUB_ShutterStart): the same switch over the task's +0x0c, the same
+ * WIPE_SUB_CircleMain): the same switch over the task's +0x0c, the same
  * sub-object slot at +0x14, the same terminal phase 3.
  *
  * The two far fields at +0x324 and +0x32c are past every Thumb immediate

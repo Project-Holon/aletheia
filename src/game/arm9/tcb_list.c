@@ -146,10 +146,10 @@ struct TcbTask *TCB_AllocTask(struct TcbSystem *sys)
 }
 
 /*
- * Push one frame onto the context's stack: fail if the stack is full,
- * otherwise point the frame at the context and at its inline buffer, clear
- * the three counters, and store the frame in the slot the decremented
- * depth names.
+ * Give a task back to the system: fail when no task is in use
+ * (usedCount == 0), otherwise point the task's links at the sentinel and its
+ * owner at the system, clear its priority, work and function, and push it
+ * on freeStack at the slot the decremented usedCount names.
  *
  * Filed as a unit, not a single function, because 0x02030C68 saves nothing
  * on entry: disasm.py only auto-labels a prologue that pushes lr, so it
@@ -160,8 +160,8 @@ struct TcbTask *TCB_AllocTask(struct TcbSystem *sys)
  * the integrator's, so this note is the report.
  *
  * The +8 store lands before the pair at +0 and +4 because that is the
- * source order: written ctx, cur, end the compiler emits the `stm` first
- * and the lone `str` last, six bytes apart.
+ * source order: written next, owner, prev the compiler emits the `stm`
+ * first and the lone `str` last, six bytes apart.
  *
  * Decompiled to unstick src/pending/TCB_DeleteTask.c (fan-in 196), which is
  * this function's only caller image-wide and so had no `label` witness.

@@ -604,8 +604,12 @@ int FIELDMAP_GetHeapSizeForMapType(int zoneId)
 
 /*
  * Root of the field input tree: builds the field input record on the stack
- * and runs the talk / step / menu / surf / script checks in order,
- * returning the first non-zero result.  The u16 local at sp+0x28 is the
+ * and runs the checks in order, returning the first event one gives: a
+ * pending script, the pleasure boat, trainer sight, position events and
+ * map connections, step events and wild encounters, a boulder push, the
+ * Entralink events, talking and examining, ledge jumps and front tiles,
+ * the shortcut and field menus, a lower screen request, the end of a
+ * G Power, and last the Entralink tile event.  The u16 local at sp+0x28 is the
  * out slot of FIELD_GetPlayerAreaZoneId; its address doubles as the base for the
  * in.heapId / in.zoneId loads, which is why `add r1, sp, #0x28` sits above the
  * beq after the INTRUDE_FindOfferSlotAt test.

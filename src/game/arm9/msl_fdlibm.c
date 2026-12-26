@@ -324,7 +324,7 @@ double cos(double x)
 }
 
 /*
- * MSL fabs(): the hi word of the double is cleared via `&x`, which is the
+ * MSL fabs(): the sign bit of the double's high word is cleared via `&x`, which is the
  * address-of-a-register-parameter idiom and produces `push {r0-r3}`; the
  * mask folds to `bic r1, r1, #0x80000000`.
  */

@@ -90,8 +90,8 @@ extern NNSiG3dTexMtxFunc gNNSiG3dTexMtxFuncTable[];
  * translation-weighted pair
  *   offsetS = (-origWidth << 11) - transS * origWidth
  *   offsetT = transT * origHeight + (-origHeight << 11)
- * and m30 = (p*offsetS - q*offsetT) >> 8 + origWidth << 15,
- * m31 = (bd*offsetS + r*offsetT) >> 8 + origHeight << 15.
+ * and m30 = (scaleSCos*offsetS - scaleSSin*offsetT) >> 8 + origWidth << 15,
+ * m31 = (scaleTSin*offsetS + scaleTCos*offsetT) >> 8 + origHeight << 15.
  * Not pinned: exact under both 1.1p1 and 2.0.
  */
 void NNSi_G3dTexMtxScaleRotTrans(TexMtx *pTexMtx, NNSG3dMatAnmResult *pMatAnm)

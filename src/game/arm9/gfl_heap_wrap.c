@@ -316,12 +316,13 @@ void GFL_HEAP_InitAllocatorChecked(void *block, u32 heapId, s32 newSize)
  * 0x02060CD0 -> 0x020302A4 -> this function: one EXACT entry for
  * 0x02060CD0 promotes all three.
  *
- * A heap-state assertion, guarded on the result of GFL_HEAP_ResizeMemory and then
- * dispatched on the heap-layer state word returned by GFL_HEAP_GetLastError.
+ * Resize a heap block and stop the game on a heap error: when
+ * GFL_HEAP_ResizeMemory(block, size) fails, dispatch on GFL_HEAP_GetLastError and
+ * call OS_Terminate for errors 1 to 3.
  *
- *   void GFL_HEAP_ResizeMemoryChecked(void *p, u32 size)
+ *   void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size)
  *
- * Neither call takes an argument. The dispatch is the ARM form of the
+ * GFL_HEAP_GetLastError takes no argument. The dispatch is the ARM form of the
  * dense switch: `cmp r0, #5` then `addls pc, pc, r0, lsl #2`, so the table
  * runs from case 0 to case 5 inclusive and the fall-through past the
  * `addls` is the default. Every case body here is one instruction, so the

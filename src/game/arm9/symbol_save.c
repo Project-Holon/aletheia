@@ -325,8 +325,8 @@ void SYMBOL_SAVE_RemoveSlotAndCommit(struct SymbolSave *save, u32 index)
  * it appends (or overwrites) one 32-bit packed record in the ring at
  * obj[slot] and then runs the checksum refresh at SYMBOL_SAVE_Encrypt.
  *
- * The record is six unsigned bitfields in one u32, laid out 11 / 10 / 2 /
- * 6 / 3 from bit 0; the pool masks 0xFFFFF800, 0xFFE007FF, 0xFF9FFFFF,
+ * The record is five unsigned bitfields in one u32 (id, param, flags,
+ * category, status), laid out 11 / 10 / 2 / 6 / 3 from bit 0; the pool masks 0xFFFFF800, 0xFFE007FF, 0xFF9FFFFF,
  * 0xE07FFFFF and 0x1FFFFFFF are the complement of each field in turn, which
  * is what a plain unsigned bitfield store compiles to.  The three `str
  * r2, [r0]` in the middle of the sequence are the statement boundaries: the

@@ -1118,8 +1118,9 @@ void BSUBWAY_WIFIDATA_SetTrainerBit(u8 *p, u8 a, u8 b, u32 *q) {
  * the stamp's last field a tag rather than part of the ordering.
  *
  * BSUBWAY_WIFIDATA_GetTrainerBit is the query half of the 0xB90-byte block: it answers
- * whether the (a, b) pair has already been recorded and whether the stamp it
- * is asked about is newer than the stored one.  Four things pin the source:
+ * whether the (a, b) pair has already been recorded.  When the stamp it is
+ * asked about is newer than the stored one, it first clears the stamp and the
+ * bitmap and answers 0.  Four things pin the source:
  *  - the result local is initialised to 1 before the guard, and the bit
  *    mask is built off the register holding that 1 (see
  *    docs/idioms/a-small-constant-is-rematerialised-off-a-zero-register-unless-an-argument-shares-it.md);

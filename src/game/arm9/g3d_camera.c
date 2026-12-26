@@ -132,14 +132,15 @@ void G3D_CAMERA_GetFarClipAlt(struct G3dCamera *l, u32 *out);
 void G3D_CAMERA_SetFarClipAlt(struct G3dCamera *l, u32 v);
 
 /*
- * g3d_light.c's accessor run, 0x02048AD0-0x02048BC4.  Seventeen functions,
+ * g3d_camera.c's accessor run, 0x02048AD0-0x02048BC4.  Seventeen functions,
  * fifteen of them `bx lr` leaves that save no lr and therefore carry no
  * disasm.py label of their own (see
  * docs/idioms/unlabelled-leaf-functions-hide-in-word-runs.md); the whole run
  * is one translation unit.
  *
- *   0x02048AD0  two-stage reset: the sibling at 0x02046858 over the object,
- *               then 0x02046B40 over the vector block at +0x20
+ *   0x02048AD0  G3D_CAMERA_Reset: sends the camera to the hardware, the
+ *               projection (G3D_SYSTEM_SetProjection, 0x02046858) and then
+ *               the view from +0x20 (G3D_SYSTEM_SetLookAt, 0x02046B40)
  *   0x02048AE8  read the vector at +0x20 out to the caller's VecFx32
  *   0x02048AFC  write it
  *   0x02048B0C  read the vector at +0x2C, 0x02048B20 writes it

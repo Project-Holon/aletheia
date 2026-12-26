@@ -851,9 +851,11 @@ int WORLDTRADE_SERVER_StartDataTransfer(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): state
- * 0x22 with the 0x022021F8/0x02008DF0 pair, state 0x2b with the four
- * middleware calls, state 0x2d alone, or a plain WORLDTRADE_CancelSave redraw.
+ * When DPW_TR_IsAsyncEnd reports the upload done, switch on the result of
+ * DPW_TR_GetAsyncResult (case value = result + 15): state 0x22 with the
+ * 0x022021F8/0x02008DF0 pair, state 0x2b with the four middleware calls,
+ * state 0x2d alone, or WORLDTRADE_CancelSave (cancel the save and show the
+ * network error).
  * The shape is settled and every concrete byte is reproduced; the site is
  * parked because TWO of its callees have no witness anywhere in the tree.
  * Both BLX sites resolve as "(arm, from name) has no witness outside
@@ -942,9 +944,10 @@ int WORLDTRADE_SERVER_StartUploadFinish(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): state 0x25
- * with the u16 at +0x36 cleared, state 0x2d with the index archived at
- * +0x38, or a plain WORLDTRADE_CancelSave redraw.
+ * Switch on the DPW_TR_GetAsyncResult result (case value = result + 15):
+ * state 0x25 with cooldownFrames (+0x36) cleared, state 0x2d with the
+ * result kept in err (+0x38), or WORLDTRADE_CancelSave, which cancels the
+ * save and shows the network error.
  * The shape is settled and every concrete byte is reproduced; the site is
  * parked because TWO of its callees have no witness anywhere in the tree.
  * Both BLX sites resolve as "(arm, from name) has no witness outside
@@ -1093,8 +1096,9 @@ int WORLDTRADE_SERVER_StartUploadFinishB(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): state 0x25
- * or a plain WORLDTRADE_CancelSave redraw.
+ * Switch on the DPW_TR_GetAsyncResult result (case value = result + 15):
+ * state 0x25, or WORLDTRADE_CancelSave, which cancels the save and shows
+ * the network error.
  * The shape is settled and every concrete byte is reproduced; the site is
  * parked because TWO of its callees have no witness anywhere in the tree.
  * Both BLX sites resolve as "(arm, from name) has no witness outside

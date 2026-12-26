@@ -213,9 +213,8 @@ u32 PROCSYS_MainInternal(ProcSys *sys)
 }
 
 /*
- * Frees the current process if present, then frees the ProcSys itself
- * (ENV_SetResourceSet is the heap free).  The same shutdown shape as
- * TCBL_Destroy and PROCSYS_FreeProcWork in the neighbouring packets.
+ * Frees the ProcSys with GFL_HEAP_Free.  A process still running at this
+ * point is a fault: the game halts (OS_Halt) rather than free it.
  */
 void PROCSYS_DeleteInternal(ProcSys *sys)
 {
@@ -305,7 +304,7 @@ void *PROCSYS_AllocProcWork(Proc *proc, u32 size, u32 heapId)
 }
 
 /*
- * Frees the process's work buffer (ENV_SetResourceSet is the heap free) and
+ * Frees the process's work buffer (GFL_HEAP_Free) and
  * clears the field.
  */
 void PROCSYS_FreeProcWork(Proc *proc)

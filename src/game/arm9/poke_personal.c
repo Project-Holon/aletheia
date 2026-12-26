@@ -84,10 +84,9 @@ void POKE_PERSONAL_OpenHandle(u32 heap)
 }
 
 /*
- * A three-parameter wrapper: calls POKE_PERSONAL_GetFormDataId(a, b) (0x0201AFD4, still
- * open) and threads its result through two handler calls keyed off a static
- * handle at 0x0214652C, then hands the third parameter off to a third
- * handler with a literal id of 0x3C.  Kept as its own file rather than
+ * Load the personal data of a species and form: POKE_PERSONAL_GetFormDataId(species,
+ * form) (0x0201AFD4) gives the member, the archive handle at 0x0214652C is
+ * sought to its offset, and 0x3C bytes are read into dst.  Kept as its own file rather than
  * merged with the neighbouring POKE_PERSONAL_LoadDataDirect/POKE_PERSONAL_Create
  * (src/matched/unit_0201ADD0.c) because both of those call POKE_PERSONAL_GetFormDataId as
  * well; one range holding all three calls has none of them attested and

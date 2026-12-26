@@ -4011,9 +4011,9 @@ void CLACT_UnlinkActor(struct Unit *unit, struct ClactActor *actor)
 }
 
 /*
- * Walk the circular list backwards from `head` and return the payload of
- * the first node whose key sorts strictly above `key`; if the walk comes
- * all the way round, the head's own payload is the answer.
+ * Walk the circular list forwards from `head` (cur = cur->next) and return
+ * the actor before the first one whose draw priority is strictly above
+ * `priority`; if the walk comes all the way round, head->prev is the answer.
  *
  * The list is circular, so the test is at the bottom and the loop is a
  * `do`/`while`: a `while` would have added an entry test the original does
@@ -4021,8 +4021,8 @@ void CLACT_UnlinkActor(struct Unit *unit, struct ClactActor *actor)
  * hit arm is two predicated instructions, `ldrhi` and `pophi`, so it never
  * reaches the shared tail.
  *
- * Its mirror image CLACT_FindActorAfter walks the same list forwards, returns the
- * node instead of the payload and inverts the condition.
+ * Its mirror image CLACT_FindActorAfter walks the same list backwards and
+ * inverts the condition.
  *
  * Verified with:
  *   python tools/match.py one --src src/matched/CLACT_FindActorBefore.c \
@@ -4043,14 +4043,14 @@ void *CLACT_FindActorBefore(struct ClactActor *head, u32 priority)
 }
 
 /*
- * The forward half of the pair that opens this packet: walk the circular
- * list through its `next` links and return the first node whose key does
- * not sort above `key`, falling back on the head's `prev` when the walk
+ * The backward half of the pair that opens this packet: walk the circular
+ * list through its `prev` links and return the first actor whose draw
+ * priority is not above `priority`, falling back on head->next when the walk
  * comes all the way round.
  *
- * Where CLACT_FindActorBefore returns a payload, this one returns the node itself,
- * which is the whole difference between `ldrhi r0, [r4, #4]` there and
- * `movls r0, r4` here.  The polarity is the other way round too: `ls`, the
+ * Where CLACT_FindActorBefore returns the actor before the hit (cur->prev),
+ * this one returns the hit itself, which is the whole difference between
+ * `ldrhi r0, [r4, #4]` there and `movls r0, r4` here.  The polarity is the other way round too: `ls`, the
  * complement of the sibling's `hi`.
  *
  * The two are separate translation units in the image, not one: each gets
@@ -4386,8 +4386,9 @@ void CLACT_ApplyActorResources(struct ClactActor *actor, const struct ActorReq *
 }
 
 /*
- * Measure entry `id`, writing the two halfwords of the answer through
- * `out`.  The sentinel id 0xFFFF means "nothing", and zeroes both.
+ * Write the position of surface `surface_idx` (CLACT_GetSurfacePos) through
+ * `out` as two halfwords.  The sentinel 0xFFFF means "no surface", and
+ * zeroes both.
  *
  * 0xFFFF costs a pool word because it is not an ARM rotated immediate
  * (docs/idioms/out-of-range-immediate-subtract-costs-a-pool-word.md is the
@@ -5621,17 +5622,18 @@ void *CLACT_AllocPaletteTable(u32 heapId, u32 count)
 }
 
 /*
- * Reconfigure one 0x18-byte entry of the holder's table: trim the surface
- * (the +0x08 byte count / +0x0c data word pair, a palette-shaped record) by
- * `head` 32-byte blocks from the front and to `tail` blocks, clamp it to the
+ * Upload the palette of one 0x18-byte entry of the holder's table: cut the
+ * palette data (the +0x08 byte count / +0x0c data word pair) by `first_color`
+ * 32-byte palettes (16 colours each) from the front and to `color_count`
+ * palettes, clamp it to the
  * layer limit, re-upload for one or both engines, then store the surviving
  * byte count into the entry's bits 0..30.  Sole caller: CLACT_RegisterPaletteEx.
  *
  * The C body is docs/notes/CLACT_TransferPaletteData.c.txt's (476 against 480 there),
  * closed in wave 10 by two levers:
- *  - THE MATERIALISED `lsl r0, r3, #5`.  The head block's offset is a named
- *    64-BIT local, `unsigned long long ofs = head * 32;`, used by the add and
- *    the sub, while the compare keeps the plain `head * 32` (which is why the
+ *  - THE MATERIALISED `lsl r0, r3, #5`.  The first palette's offset is a named
+ *    64-BIT local, `unsigned long long ofs = first_color * 32;`, used by the add and
+ *    the sub, while the compare keeps the plain `first_color * 32` (which is why the
  *    image re-folds `cmp r1, r3, lsl #5` beside the live r0).  A 32-bit local
  *    of any type (u32, int, long, pointer, enum) is copy-propagated and folded
  *    into both consumers (476 bytes); a u16/s16 local materialises the value

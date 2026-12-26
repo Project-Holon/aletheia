@@ -95,7 +95,7 @@ int MAP_MATRIX_Load(struct MapMatrix *matrix, int matrixId, u16 zoneId, int heap
 }
 
 /*
- * Thumb tail call into ENV_SetResourceSet (ARM, 0x020307B0): `ldr r3,
+ * Thumb tail call into GFL_HEAP_Free (ARM, 0x020307B0): `ldr r3,
  * [pc, #0]; bx r3` plus the pool word, the shape of the arm9 copy
  * VM_Delete.  Unlabelled in the listing (no prologue, called only from
  * arm9), so it is emitted as data words.

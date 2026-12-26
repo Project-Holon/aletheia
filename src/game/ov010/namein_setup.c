@@ -666,8 +666,9 @@ void NAMEIN_SETUP_SnapObjToGrid(LandEventWork *work)
 
 /*
  * Seven-state proc of a field event in ov010: animate the actor until it
- * lands on the grid, push the result screen with a fixed Param, then
- * settle the ov050 gimmick and drop the object back to the ground height.
+ * lands on the grid, shake the camera (FIELD_CAMERA_CreateShakeTask with a
+ * fixed parameter block), then stop the ov050 gimmick models and drop the
+ * player back to the ground height.
  * First draft; the 0x021F37xx callees are declared ov050, the only
  * overlay that labels all six.
  */

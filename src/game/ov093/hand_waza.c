@@ -6761,12 +6761,7 @@ u8 HAND_WAZA_CollectStatusedPokeIds(struct BtlParty *party, u8 startIndex, u8 li
 
 
 
-/*
- * Sibling of src/matched/BOX2_SEQ_StateBoxMenu.c and BOX2_SEQ_StateMoveMove.c.
- * The image computes r + 0x1E
- * separately for BOX2_MAIN_ChangeBoxFormPreserve and for the call after it; the (int) cast on
- * the first keeps the two expressions apart so they are not CSEd.
- */
+/* Memento's handler table: one handler. */
 BtlEventHandler *HAND_WAZA_AddMemento(int *handlerCount)
 {
     *handlerCount = 1;

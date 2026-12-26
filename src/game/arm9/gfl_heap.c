@@ -682,12 +682,13 @@ fail:
  * (8 of 9 relocations resolved, zero concrete byte differences). An EXACT
  * entry for 0x02061358 promotes this file unchanged.
  *
- * Initialise a block in the heap: the heap id is bit-15-flagged like
- * GFL_HEAP_AllocMemory's, and the low fifteen bits select the arena to store.
+ * Set up an NNS allocator on one of the game's heaps: the heap id is
+ * bit-15-flagged like GFL_HEAP_AllocMemory's (the flag is the direction), and
+ * the low fifteen bits select the heap.
  *
- *   u32 GFL_HEAP_InitAllocator(void *p, u32 heapId, s32 size)
+ *   u32 GFL_HEAP_InitAllocator(void *allocator, u32 heapIdAndDirection, s32 alignment)
  *
- * The length is normalised to positive and then re-signed by the heap's
+ * The alignment is normalised to positive and then re-signed by the heap's
  * direction flag, which is what the two conditional negations around the
  * `tst r1, #0x8000` are: `movs r5, r2` / `rsbmi r5, r5, #0` is abs() on a
  * named local (not the parameter -- the parameter stays in r2), and the
@@ -697,7 +698,7 @@ fail:
  *
  * The arena is passed straight from GFL_HEAP_GetHeap's return into r1 with no
  * local bound in between, so the call is the nested form
- * NNS_FndInitAllocatorForExpHeap(p, GFL_HEAP_GetHeap(heapId & 0x7fff), len).
+ * NNS_FndInitAllocatorForExpHeap(allocator, GFL_HEAP_GetHeap(heapId & 0x7fff), alignment).
  *
  * Verified with:
  *   python tools/match.py one --src src/pending/GFL_HEAP_InitAllocator.c \

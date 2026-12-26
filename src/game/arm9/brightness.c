@@ -220,12 +220,12 @@ void BRIGHTNESS_ChangeInit(struct BrightnessChange *p, u16 steps, s16 from, s16 
 }
 
 /*
- * Front end for BRIGHTNESS_ChangeInit: given a record pointer and a two-bit engine
- * mask, it arms the record once per selected engine. Each arm first sets
- * the hardware blend-brightness register for that engine to the starting
- * value through G2x_SetBlendBrightness_ (0x0207D658), then calls
- * BRIGHTNESS_ChangeInit with the shared step/from/to triple and the two stack
- * arguments (the starting value, and the engine bit itself as the tag).
+ * Front end for BRIGHTNESS_ChangeInit: given a two-bit engine mask, it arms
+ * g_brightnessMain and/or g_brightnessSub, one per selected engine. Each arm
+ * first sets that engine's blend-brightness register through
+ * G2x_SetBlendBrightness_ (0x0207D658), then calls BRIGHTNESS_ChangeInit with
+ * the shared steps/from/to triple and the two stack arguments (the plane
+ * mask, and the engine bit itself).
  *
  * The two pool words 0x04000050 and 0x04001050 are the main and sub
  * engine's BLDCNT/BLDY block; both arms are written out in full rather

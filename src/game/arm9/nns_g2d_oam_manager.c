@@ -230,8 +230,9 @@ void NNSi_G2dCpuLoadOamMain(void *src, u32 offset, u32 size)
 /*
  * The cell/OAM bank reset: nine MIi_CpuClear16 calls that blank all three
  * 0x540-byte bank records of g_02146BC8 -- the OAM mirror at +0x100 (0x400
- * bytes, fill 0xC0) and the two free-slot tables, slotsA at +0x000 (0x100
- * bytes) and slotsB at +0x500 (0x40 bytes), both filled with the 0xFFFF
+ * bytes, fill 0xC0) and the two reservation tables,
+ * attributeCache.reservationTable at +0x000 (0x100 bytes) and
+ * affineCache.reservationTable at +0x500 (0x40 bytes), both filled with the 0xFFFF
  * free sentinel that NNSi_G2dReserveOamManagerSpan tests for.
  *
  * COMPILER PIN, ../2.0/sp2, the cluster's "kept constants" tell.  The image
@@ -281,10 +282,10 @@ static inline u32 IsFree(u16 *tbl, u16 first, u16 last)
 
 /*
  * Reserves a span of OAM entries in bank g_02146BC8[which]: checks that
- * slotsA[first..last] are all free (0xFFFF), stamps them with the next
- * allocation id out of g_02146BC4, then does the same on the coarse
- * slotsB table at 1/4 granularity, fills the span record *s and returns 1
- * (0 as soon as either range is taken).
+ * attributeCache.reservationTable[first..last] are all free (0xFFFF), stamps
+ * them with the next allocation id out of g_02146BC4, then does the same on
+ * the coarse affineCache.reservationTable at 1/4 granularity, fills the span
+ * record *s and returns 1 (0 as soon as either range is taken).
  *
  * WHAT CLOSED IT (wave 10), from 165 bytes out: the body is two inline
  * helpers used twice each, IsFree(tbl, first, last) (a pointer walk from
@@ -296,7 +297,7 @@ static inline u32 IsFree(u16 *tbl, u16 first, u16 last)
  *    expression from IsFree's `&tbl[first]`, so the image recomputes the
  *    address (`add r1, r4, r7, lsl #1`) instead of carrying a CSE copy
  *    across the loop;
- *  - the coarse table base is bound to a local (`coarse = bank->slotsB`),
+ *  - the coarse table base is bound to a local (`coarse = bank->affineCache.reservationTable`),
  *    which becomes the image's in-place `add r4, r4, #0x500`.
  * ../2.0/sp2 as for the rest of the cluster.
  *

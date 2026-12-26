@@ -823,14 +823,10 @@ void MCSS_Main(McssSys *sys)
  * MCSS_CloseHandle is the release: if +0 is set it tears it down and clears
  * both fields.
  *
- * ENV_SetResourceSet_2 is not the same call site as
- * src/matched/unit_02014444.c's ENV_SetResourceSet: `layout/symbols_sdk.txt`
- * recovers three separate addresses for that SDK name (0x020307B0,
- * 0x02049238, 0x0204B084), one per statically linked object that pulled the
- * small library routine in, and this file only ever reaches the second one.
- * The two extern declarations therefore differ (three registers forwarded
- * there, one used here), which is a property of each call site, not a
- * disagreement about the routine.
+ * The release is ARC_TOOL_DeleteHandle (0x02049238).  layout/symbols_sdk.txt
+ * gives the guessed SDK name ENV_SetResourceSet to three unrelated game
+ * functions (GFL_HEAP_Free 0x020307B0, ARC_TOOL_DeleteHandle 0x02049238,
+ * CLACT_DeleteRenderer 0x0204B084); none of them is an SDK function.
  *
  * The one detail that pinned the source: the field at +0x40 is read with a
  * plain `ldr` (word reach, +124) and truncated to u16 afterwards rather than

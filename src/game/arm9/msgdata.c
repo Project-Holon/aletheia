@@ -573,13 +573,13 @@ void MSGDATA_LoadBank(struct MsgBankLoad *bank)
 }
 
 /*
- * Re-read the clamped index for the header at +0 and, if it moved, record
- * it at +0x1a and redraw through MSGDATA_LoadBank when the enable byte at +0x1b
- * says so.
+ * Re-read the clamped language index for the header at +0 and, if it moved,
+ * record it at +0x1a and, when the bank is resident (the byte at +0x1b),
+ * load the texts of the new language (MSGDATA_LoadBank).
  *
  * The two guards do not share an exit: the first `popeq` returns from the
- * comparison itself and the second `popne` from the enable test, which is
- * what a plain chain of early returns compiles to.  The enable byte is read
+ * comparison itself and the second `popne` from the resident test, which is
+ * what a plain chain of early returns compiles to.  The resident byte is read
  * one instruction before the store to +0x1a: both are separate fields of
  * the same struct, so the compiler is free to schedule the load first and
  * does.

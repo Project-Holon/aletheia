@@ -1464,9 +1464,9 @@ void GFL_NET_STATE_WifiFatal(void)
 }
 
 /*
- * Calls the virtual at +0xC of the object at *(net context + 0x340) with a
- * zero argument and reports through GFL_NET_STATE_ChangeStateDebug when it answers a negative
- * result.  The `mov r4, #0` local is what feeds both the call's r0 and the
+ * Calls the session's update hook (session->ops->update) with a zero
+ * argument and, when it answers a negative result, changes the state to
+ * GFL_NET_STATE_WifiError (through GFL_NET_STATE_ChangeStateDebug).  The `mov r4, #0` local is what feeds both the call's r0 and the
  * report's r2, hence its placement; the `popge` is the `>= 0` half of the
  * signed comparison.
  *

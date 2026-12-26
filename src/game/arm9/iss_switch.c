@@ -162,7 +162,7 @@ void *ISS_SWITCH_Alloc(u32 heapId)
 /*
  * An unlabelled leaf sitting inside ISS_SWITCH_Alloc's own literal pool
  * (docs/idioms/unlabelled-leaf-functions-hide-in-word-runs.md): a
- * pool-word-and-bx tail call into the ARM SDK function ENV_SetResourceSet
+ * pool-word-and-bx tail call into the ARM heap free GFL_HEAP_Free
  * (docs/idioms/a-veneer-call-is-an-ordinary-extern-at-the-veneer-address.md
  * covers the shape, though this is a genuine tail call rather than a
  * linker veneer). Reached only through ISS_SWITCH_Delete's own

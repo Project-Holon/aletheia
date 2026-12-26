@@ -2403,7 +2403,8 @@ int BSUBWAY_SCR_GetTrainNo(void *fieldMap)
 }
 
 /*
- * Builds a party list from the selected slots and runs the ov010 summary on it.
+ * Builds a party of the chosen members and makes the battle setup from it
+ * (FLD_BTL_INST_TOOL_CreateBtlSetup in ov010), then frees the party.
  *
  * Addresses are Black-image addresses.
  */

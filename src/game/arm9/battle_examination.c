@@ -181,11 +181,9 @@ void BATTLE_EXAMINATION_LoadDelivery(void *gameData, void *dst, u32 heap)
 /*
  * A whole translation unit, matched as one byte range.
  *
- * alias: BATTLE_EXAMINATION_RefreshMarker toggles one flag half of a caller object's field pair
- * addressed by the constant id 0x5c6: it looks the field up through
- * GF_STANDARD_SetupCalc, and if the stored halfword at +0x5c6 already equals the
- * looked-up value, rewrites the paired halfword at +0x5c2 with the constant
- * 0x7da and refreshes +0x5c6 with a second lookup.  GREETING_SAVEDATA_GetSize is an
+ * alias: BATTLE_EXAMINATION_RefreshMarker is a CRC-16 check: when the halfword at
+ * +0x5c6 equals GF_STANDARD_CalcCrc16 of the first 0x5c6 bytes, it writes 0x7da
+ * to the halfword at +0x5c2 and stores the new CRC at +0x5c6.  GREETING_SAVEDATA_GetSize is an
  * unlabelled getter returning the constant 0x28, sitting in what disasm.py
  * printed as trailing data after BATTLE_EXAMINATION_RefreshMarker because it carries no
  * register-saving prologue; see

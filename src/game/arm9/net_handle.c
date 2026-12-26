@@ -941,16 +941,18 @@ void GFL_NET_HANDLE_Main(void)
 }
 
 /*
- * net_handle.c: claim a connection slot for the message a2 (MAC copy,
- * id bytes, OS_GetMacAddress) when this machine owns the table, else mark
- * the table dirty.
+ * net_handle.c: take a negotiation message from netID.  On the own handle,
+ * mark the member record active (unless it already is), copy the peer MAC,
+ * the net id and the own MAC (OS_GetMacAddress), then set the link keys from
+ * the message's link flags and game kind.  On any other handle set
+ * handle->joinPhase = 1.
  *
  * The 11-byte residue of docs/notes/pkt_02039CD8.c.txt and
  * pkt_02039D94.c.txt (the in-use `strb` scheduled after the MI_CpuCopy8
  * argument setup, the `1` in r3) was the message parameter's pointee
- * qualifier: `const u8 *a2`.  With a2 const-qualified the store to p[0xd]
- * no longer has to be ordered against the reads of a2 that feed the call.
- * A top-level `u8 * const a2` does nothing.  `volatile` on the owner
+ * qualifier: `const ... *msg`.  With msg const-qualified the store to
+ * rec->active no longer has to be ordered against the reads of msg that feed
+ * the call.  A top-level `* const msg` does nothing.  `volatile` on the owner
  * record stays load-bearing (the zero arm's load order).
  *
  * Verified with:

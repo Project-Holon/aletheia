@@ -686,7 +686,8 @@ void WIH_DWC_ResetFilterState(void)
 }
 
 /*
- * wih_dwc.c: find the first of 16 slots whose ov014 state is 0x20 and whose
+ * wih_dwc.c: find the first of 16 slots whose beacon kind
+ * (NET_WHPIPE_GetEntryBeaconKind) is 0x20 and whose
  * GFL_NET_GetScanResult record COMM_PLAYER_SUPPORT_FindPeerRecord accepts against (key, own MAC address);
  * -1 when none, or when GFL_NET_GetRunState reports the layer inactive.  The guard
  * is a wrapping `if` (it branches forward over the whole body to the shared
@@ -704,7 +705,8 @@ void WIH_DWC_ResetFilterState(void)
  *           The MATCH is also starred: the listing extent runs to 0x02010888
  *           over three unlabelled leaves, filed as src/matched/unit_02010848.c.
  *
- * wih_dwc.c: find the first of 16 slots whose ov014 state is 0x20 and whose
+ * wih_dwc.c: find the first of 16 slots whose beacon kind
+ * (NET_WHPIPE_GetEntryBeaconKind) is 0x20 and whose
  * GFL_NET_GetScanResult record COMM_PLAYER_SUPPORT_FindPeerRecord accepts against (key, own MAC address);
  * -1 when none, or when GFL_NET_GetRunState reports the layer inactive.  The
  * closing lever over docs/notes/pkt_020107CC.c.txt was the wrapping `if`

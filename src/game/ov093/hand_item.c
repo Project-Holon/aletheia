@@ -497,7 +497,8 @@ void HAND_ITEM_DisablePokeFactors(struct BtlPokeParam *poke) { BTL_EVENT_Disable
 void HAND_ITEM_EnablePokeFactors(struct BtlPokeParam *poke) { if(!BTL_EVENT_EnablePokeFactors(BTL_POKEPARAM_GetPokeId(poke),BTL_EVENT_TYPE_ITEM)) HAND_ITEM_AddHeldItemFactor(poke); }
 
 /*
- * An item chance succeeds when the percent roll passes or the battle rule says so.
+ * An item chance succeeds when the percent roll passes.  The second test,
+ * BTL_SERVER_FLOW_QueryMainFlag(flow, 2), always answers 0 (BTL_MAIN_ReturnZero).
  * interface: 021C82B8 forwards r1=2 unchanged to 021B911C; r0 is consumed
  * after the call at 021DCFEA, requiring a result despite its legacy void extern.
  */

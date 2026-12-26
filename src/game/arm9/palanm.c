@@ -637,7 +637,7 @@ u16 *PALANM_GetTransWork(PaletteFade *p, int i)
  * animation sub-object at +0xC, mark the channel (PALANM_SetTransBit), run it
  * once (PALANM_ApplyFade, 0x10 for channels 0..3, 0x100 for 4..0xD) and
  * restore `col`. If any channel started, OR the mask into requestBits and, when the tick
- * is not registered yet (b_x), set b_x, requestFlag = 1, clear the latch and
+ * is not registered yet (taskActive), set taskActive, requestFlag = 1, clear forceStop and
  * register PALANM_FadeTask with TCB_AddTask at priority -2. Returns 1 when
  * a channel started.
  *
@@ -693,7 +693,7 @@ int PALANM_RequestFade(PaletteFade *p, u16 mask, u16 col, s16 step, u8 b, u8 c, 
  * animation sub-object at +0xC, mark the channel (PALANM_SetTransBit), run it
  * once (PALANM_ApplyFade, 0x10 for channels 0..3, 0x100 for 4..0xD) and
  * restore `col`. If any channel started, store the mask to requestBits and, when the tick
- * is not registered yet (b_x), set b_x, requestFlag = 1, clear the latch and
+ * is not registered yet (taskActive), set taskActive, requestFlag = 1, clear forceStop and
  * register PALANM_FadeTask with TCB_AddTask at priority -2. Returns 1 when
  * a channel started.
  *

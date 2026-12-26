@@ -1744,15 +1744,13 @@ void BG_SYS_DrawTile(u32 index, const void *src, u8 dx, u8 dy, u8 cw, u8 ch)
 
 /*
  * The ten-argument sibling of src/pending/BG_SYS_SetTileEntry.c: fan out on the
- * bit-depth byte at +0x1c of the 0x2c-byte slot behind 0x02146A44 and forward
- * the whole argument list, plus a trailing zero, to one of three blitters.
- * All three arms are byte-identical in their argument marshalling; only the
- * callee differs.
+ * layer type at +0x1c of the 0x2c-byte layer behind 0x02146A44 (0 tiles,
+ * 1 pixels, 2 extended tiles) and forward the whole argument list, plus a
+ * trailing zero, to one of three blitters.  All three arms are
+ * byte-identical in their argument marshalling; only the callee differs.
  *
- * The slot's sub-object pointer is spelled as byte arithmetic with the
- * constant added first and written out in every arm, for the reason recorded
- * in src/pending/BG_SYS_SetTileEntry.c: `&g_02146A44[index].tileOffset` contracts into
- * a single `mla` and loses twelve bytes.
+ * The layer's address is written out in every arm, not taken once before
+ * the test.
  *
  * Verified with:
  *   python tools/match.py one --src src/matched/BG_SYS_DrawTileEx.c \
@@ -1778,7 +1776,7 @@ void BG_SYS_DrawTileEx(u32 index, u8 dx, u8 dy, u8 cw, u8 ch, const void *src, u
 /*
  * The twin of src/matched/BG_SYS_DrawTileEx.c, differing only in the trailing
  * constant it appends to the blitter's argument list: 1 here, 0 there.  Fan
- * out on the bit-depth byte at +0x1c of the 0x2c-byte slot behind 0x02146A44
+ * out on the layer type at +0x1c of the 0x2c-byte layer behind 0x02146A44
  * and forward the whole argument list to one of three blitters.  All three
  * arms are byte-identical in their argument marshalling; only the callee
  * differs.  The pair reads as a "transparent" flag threaded through the two
@@ -2915,7 +2913,7 @@ void BG_SYS_BlitTilesEx(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
 
 /*
  * The third of the three tilemap blitters BG_SYS_SetTileEntry dispatches to on the
- * bit-depth byte at +0x1c of the 0x2c-byte slot.  Its two siblings are
+ * layer type at +0x1c of the 0x2c-byte layer.  Its two siblings are
  * src/matched/BG_SYS_BlitPixelsEx.c (8bpp pixel fill, tiled addressing, u8 buffer)
  * and src/matched/BG_SYS_BlitTileMapEx.c (text fill, linear addressing, u16 buffer);
  * this one is BG_SYS_BlitTileMapEx's three write modes over BG_SYS_BlitPixelsEx's tiled
@@ -3316,9 +3314,8 @@ void BG_SYS_SetAffineField(struct BgLayer *p, u32 op, u16 value)
 }
 
 /*
- * Apply one of three operations (set / add / subtract) to one of two
- * 32-bit scroll registers of the object, at +0x1c and +0x20, selected by
- * the opcode in r1.  Opcodes 0..2 are live case labels with empty bodies:
+ * Apply one of three operations (set / add / subtract) to one of the
+ * layer's two scale factors, scaleX and scaleY, selected by the opcode in r1.  Opcodes 0..2 are live case labels with empty bodies:
  * they are what makes the dispatch table start at zero and therefore what
  * makes it exist at all
  * (docs/idioms/empty-switch-arms-are-what-make-the-table.md).  Their table

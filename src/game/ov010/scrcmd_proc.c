@@ -2141,8 +2141,8 @@ int SCRCMD_PROC_CallModeScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 }
 
 /*
- * Script command: reads one word from the script stream, boxes it in a
- * 4-byte hand-off record and opens overlay 0xDF over it.
+ * Script command: reads one word from the script stream, stores it as the
+ * first word of a cleared 8-byte hand-off record and opens overlay 0xDF over it.
  *
  * 2026-10-05 (D9 lane 02): gPselProcData resolves with the ov223 token (the overlay it points into) on its data line; ov223_id resolves as an overlay id word.
  *

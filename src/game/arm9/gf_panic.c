@@ -184,8 +184,8 @@ void GF_PANIC_FailPrintf(const char *file, u32 line, const char *fmt, ...)
  *   - BG0CNT keeps only priority and mosaic and takes character base 4
  *     ((x & 0x43) | 0x10), then drops its priority to 0 (x & ~3), and BG0's
  *     scroll pair at 0x04000010 is zeroed as one 32-bit write;
- *   - the first two BG palette entries become white (0x7FFF) and the panic
- *     text colour (0x60E1);
+ *   - BG palette entry 1 becomes the text colour, white (0x7FFF), and
+ *     entry 2 the background (0x60E1);
  *   - a 0x20x8 4bpp character buffer is allocated, published at
  *     _DebugConsole.charBitmap, and cleared to pixel value 2.
  *

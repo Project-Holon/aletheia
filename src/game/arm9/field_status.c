@@ -226,8 +226,8 @@ struct FieldStatus *FIELD_STATUS_Create(int heapId)
  *           FIELD_STATUS_IsFlashActive, FIELD_STATUS_SetMapEffectMask, FIELD_STATUS_GetMapEffectMask, FIELD_STATUS_SetPendingScript,
  *           FIELD_STATUS_GetPendingScript, FIELD_STATUS_SwapSeasonDispFlag, FIELD_STATUS_GetSeasonDispFlag
  *
- * alias: FIELD_STATUS_Delete is a tail-call trampoline for the SDK's
- * ENV_SetResourceSet, forwarding up to three register arguments
+ * alias: FIELD_STATUS_Delete is a tail-call trampoline for the heap free
+ * GFL_HEAP_Free, forwarding up to three register arguments
  * (docs/idioms/tail-call-is-a-pool-word-and-bx.md). Everything after it is
  * fourteen accessors on one small object: a u32 field at +0, three u8 fields
  * at +4/+5/+6 (the last pair, FIELD_STATUS_SetFlashActive/FIELD_STATUS_IsFlashActive, are the only two

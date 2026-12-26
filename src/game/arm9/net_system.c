@@ -1812,9 +1812,9 @@ void GFL_NET_SYSTEM_ProcessParentRecv(void)
 }
 
 /*
- * n slots of 0x10 bytes at g+0x4c, each prepared by GFL_NET_RING_BUFF_EndChange and then
- * offered to GFL_NET_SYSTEM_ProcessRecvRing up to four times, with the record at g+0x11c and
- * the frame returned by GFL_NET_GetChildSendSize handed to each call.
+ * n receive rings of 0x10 bytes at g+0x4c, each prepared by GFL_NET_RING_BUFF_EndChange and
+ * then offered to GFL_NET_SYSTEM_ProcessRecvRing up to four times, with the scratch buffer
+ * recvScratchBuf (g+0x11c) and the size from GFL_NET_GetChildSendSize handed to each call.
  *
  * Three spellings are load-bearing.  The global is re-read through
  * _pNetSys itself in every statement (mwcc keeps its address in `sb` and

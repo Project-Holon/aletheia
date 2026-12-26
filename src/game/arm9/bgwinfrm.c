@@ -164,8 +164,9 @@ void BGWINFRM_Delete(struct BgWinFrmWork *wk)
 /*
  * Initialises one 16-byte window record: allocates w*h*2 bytes of tile
  * storage from the debug allocator on the manager's own heap id, then
- * writes the two 6-bit size bitfields, the bg index, the scroll pair, the
- * dirty bit and the default clip box (0, 0x20, 0, 0x18).  Same struct BgWinFrame
+ * writes the two 6-bit size bitfields, the bg index, the position pair, the
+ * move flag (0), the hidden flag (1) and the default clip box (0, 0x20, 0,
+ * 0x18).  Same struct BgWinFrame
  * as src/matched/BGWINFRM_SetFrameData.c and src/matched/BGWINFRM_UpdateMove.c.
  *
  * The __FILE__ pool word 0x020A7790 spells "bgwinfrm.c"

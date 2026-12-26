@@ -390,7 +390,7 @@ void G3D_UTIL_RemoveUnit(G3dUtil *util, u32 unitIdx)
  * source:
  *
  *   0  a plain archive member by id            (G3D_SYSTEM_CreateResourceArc)
- *   1  the same id through the second table    (G3D_SYSTEM_CreateResourcePath)
+ *   1  a file by archive path                   (G3D_SYSTEM_CreateResourcePath)
  *   2  a heap-allocated node wrapping a member read by archive id
  *   3  the same, with the member read by path
  *

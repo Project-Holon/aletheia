@@ -546,13 +546,10 @@ void BMP_WIN_ClearScreen(struct BmpWin *win)
  *   +0x0a  u16  BMP_WIN_GetCharOffset get
  *   +0x0c  void *  BMP_WIN_GetBmp get
  *
- * BMP_WIN_GetBmp is the heap-handle getter of this family: the pointer it
- * returns at +0xc is what BMP_WIN_TransferChars feeds to BMP_GetPixels before the
- * allocation call at 0x02040B1C, so +0xc is the descriptor's heap /
- * owning-context handle rather than a payload pointer. It carries the
- * largest fan-in of the whole bank (1149 branch references image-wide),
- * which is consistent with every user of a descriptor reaching for its
- * heap handle.
+ * BMP_WIN_GetBmp returns the window's bitmap (struct Bmp) at +0xc, the
+ * same field BMP_WIN_TransferChars hands to BMP_GetPixels.  It carries the
+ * largest fan-in of the whole bank (1149 branch references image-wide):
+ * every drawing into a window starts from its bitmap.
  *
  * Only BMP_WIN_GetBgLayer, BMP_WIN_GetWidth, BMP_WIN_GetHeight, BMP_WIN_GetDispWidth,
  * BMP_WIN_GetDispHeight, BMP_WIN_GetPosX, BMP_WIN_GetPosY, BMP_WIN_GetCharOffset, BMP_WIN_GetBmp,

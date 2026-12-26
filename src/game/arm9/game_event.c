@@ -180,9 +180,9 @@ void GAME_EVENT_ChangeEvent(struct GameEvent *now, struct GameEvent *next)
 }
 
 /*
- * Publish the object through the caller's out parameter and tail-call the
- * setter on its +0x10 member, which stores `out` (still in r1) as that
- * context's current event at +0x18.  Eight bytes of code and the pool word the
+ * Make `child` the current event with `parent` as its parent: store parent
+ * in child->parent, then tail-call GAMESYSTEM_SetEvent(parent->gameSystem,
+ * child), which stores child (still in r1) as the current event at +0x18.  Eight bytes of code and the pool word the
  * tail call needs (docs/idioms/tail-call-is-a-pool-word-and-bx.md); the
  * pool word carries the Thumb bit, so the target is Thumb code and the
  * transfer is a plain `bx`.

@@ -164,7 +164,7 @@ extern const u8         gTopBitMasks[];
 
 /*
  * gf_font.c's constructor: allocates the 0x94-byte font object, opens the
- * resource handle for `a0`, records the archive id at +0x54, then hands the
+ * archive archiveId, records the member id (fileId) at +0x54, then hands the
  * object to GF_FONT_LoadResource (metrics and buffers) and GF_FONT_SetFormat (the format
  * selector).  A null allocation returns straight out, which is why both calls
  * sit inside the one guard.
@@ -381,9 +381,10 @@ void GF_FONT_InitPreloadedGlyphs(struct GfFont *font, u32 tilesWide, u32 tilesHi
 }
 
 /*
- * gf_font.c's format-1 hook installer: clears +0xC, plants the shared measure
- * hook GF_FONT_ReadStreamedGlyph at +4, and picks one of four glyph decoders for +8 on the
- * 2x2 cross of the two flags (a == 1 selects the first pair, b == 1 the first
+ * gf_font.c's format-1 hook installer: clears +0xC, plants the shared glyph
+ * reader GF_FONT_ReadStreamedGlyph (reads and decodes one glyph) at +4, and
+ * picks one of four glyph decoders for +8 on the 2x2 cross of tilesWide and
+ * tilesHigh (tilesWide == 1 selects the first pair, tilesHigh == 1 the first
  * of each pair).  src/matched/GF_FONT_DecodeGlyph8x8.c is the (1,1) decoder.
  *
  * Promoted 2026-09-21.  The file was parked at MATCH with the last pool word
@@ -879,15 +880,16 @@ static inline u8 ReadBits(struct BitReader *reader, u8 count)
 
 /*
  * gf_font.c's format-1 glyph decoder, one of the four hooks GF_FONT_InitStreamedGlyphs
- * installs at font->decodeGlyph (src/pending/GF_FONT_InitStreamedGlyphs.c): the one for format 1
- * with b == 1.
+ * installs at font->decodeGlyph (src/pending/GF_FONT_InitStreamedGlyphs.c): the one for
+ * tilesWide == 1 and tilesHigh == 1.
  *
  * Sixteen 4-pixel groups of a compressed 2bpp 8x8 glyph.  Every even group is
  * a whole literal byte (read_bits of 8 bits) and every odd one is `n` bits
  * wide; each group's byte then indexes the 256-entry 2bpp->4bpp expansion
  * table at 0x02146588 that GF_FONT_SetTextColor rebuilds (src/matched/GF_FONT_SetTextColor.c),
- * so the sixteen halfwords written to dst are the glyph in 4bpp.  `n` is the
- * caller's bit depth and is a runtime value, which is why the even and odd
+ * so the sixteen halfwords written to dst are the glyph in 4bpp.  `n`
+ * (lastGroupBits, from font->lastGroupBits) is the number of bits in the last
+ * group of a row and is a runtime value, which is why the even and odd
  * reads are the same inlined reader with a constant and a variable count.
  *
  * The reader is the source of GF_FONT_ReadBits (src/matched/GF_FONT_ReadBits.c), the
@@ -1026,7 +1028,7 @@ u8 GF_FONT_ReadBits(struct BitReader *reader, u8 count)
  * halfwords written to dst are the glyph in 4bpp.  They differ only in how
  * many halfwords they write and in what shape.
  *
- * `n` is the caller's bit depth and is a runtime value: every second (or third)
+ * `n` (lastGroupBits) is the number of bits in the last group of a row and is a runtime value: every second (or third)
  * group is read at that variable width while the rest are whole literal bytes,
  * which is why the argument alternates between `movs r1, #8` and the
  * `lsls`/`lsrs #24` re-materialisation of `(u8)n`.  The parameter must stay
@@ -1095,7 +1097,7 @@ void GF_FONT_DecodeGlyph8x16(const u8 *src, u32 lastGroupBits, u16 *dst)
  * halfwords written to dst are the glyph in 4bpp.  They differ only in how
  * many halfwords they write and in what shape.
  *
- * `n` is the caller's bit depth and is a runtime value: every second (or third)
+ * `n` (lastGroupBits) is the number of bits in the last group of a row and is a runtime value: every second (or third)
  * group is read at that variable width while the rest are whole literal bytes,
  * which is why the argument alternates between `movs r1, #8` and the
  * `lsls`/`lsrs #24` re-materialisation of `(u8)n`.  The parameter must stay
@@ -1205,7 +1207,7 @@ void GF_FONT_DecodeGlyph16x8(const u8 *src, u32 lastGroupBits, u16 *dst)
  * halfwords written to dst are the glyph in 4bpp.  They differ only in how
  * many halfwords they write and in what shape.
  *
- * `n` is the caller's bit depth and is a runtime value: every second (or third)
+ * `n` (lastGroupBits) is the number of bits in the last group of a row and is a runtime value: every second (or third)
  * group is read at that variable width while the rest are whole literal bytes,
  * which is why the argument alternates between `movs r1, #8` and the
  * `lsls`/`lsrs #24` re-materialisation of `(u8)n`.  The parameter must stay

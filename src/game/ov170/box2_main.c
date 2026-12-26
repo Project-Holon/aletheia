@@ -3040,9 +3040,11 @@ int BOX2_MAIN_PushPartyScene(BoxTask *task)
 }
 
 /*
- * Clamp p[0x16] to 0x1e below the limit of the p+0xc object's
- *   byte 0xf, then hand the object to the SDK.  The callee argument is the
- *   re-read expression, not the local, which is why the image re-loads it.
+ * Back from the party summary: unless a Pokemon is held (handMode != 0),
+ *   put the cursor on the position the summary ended on (pos, +0x1E when
+ *   the cursor was in the party), then free the summary's parameters with
+ *   GFL_HEAP_Free.  The free's argument is the re-read field, not the
+ *   local, which is why the image re-loads it.
  */
 int BOX2_MAIN_PushPartySceneB(BoxTask *task)
 {

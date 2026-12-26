@@ -362,11 +362,11 @@ struct PmsDraw *PMS_DRAW_Create(struct Unit *clunit, u32 drawType, struct PrintQ
 }
 
 /*
- * Picks the selected entry of the 0x28-byte element array hung off +0xc:
- * the selection at +0x28 is primed to 1, then every element whose +0x18
- * bit 0 is set is offered to PMS_DRAW_UpdateElem along with the two cursor
- * words at +8 and +0x2c; the first one that answers non-zero resets the
- * selection to 0.  The count at +0x30 is a signed char and is re-read at
+ * Steps every active element of the 0x28-byte element array hung off +0xc:
+ * printEnd at +0x28 is primed to 1, then every element whose +0x18 bit 0
+ * (active) is set goes to PMS_DRAW_UpdateElem along with printQue (+8) and
+ * followBgScroll (+0x2c); any element that still prints (non-zero answer)
+ * resets printEnd to 0.  The count at +0x30 is a signed char and is re-read at
  * the top of every iteration (the call may change it), which is what
  * keeps the `adds r0, r5, #0x30; ldrb` pair inside the loop -- 0x30 is
  * past the Thumb `ldrb` immediate reach of +31.
@@ -621,10 +621,10 @@ u32 PMS_DRAW_GetDecoAnmIndex(u32 engine)
  * Builds the four handles of the pms_draw sub-object at +0x10 of its
  * owner: the three VRAM-bank queries of unit_0202DE9C are taken first
  * (off the engine word at +4), a 0x2b resource set is opened on the
- * caller's heap, and ENV_SetResourceSet / CLACT_RegisterCharacter / CLACT_RegisterCellAnim
+ * caller's heap, and CLACT_RegisterPaletteEx / CLACT_RegisterCharacter / CLACT_RegisterCellAnim
  * fill +8, +0xc and +0x10 before the set is closed again.
  *
- * The screen-size argument to ENV_SetResourceSet is `(u16)(a1 << 5)`, the
+ * The palette offset argument to CLACT_RegisterPaletteEx is `(u16)(plttOffset << 5)`, the
  * unequal shift pair lsls #0x15 / lsrs #0x10 -- a narrowing cast folded
  * with the shift, not an 11-bit bitfield.
  */

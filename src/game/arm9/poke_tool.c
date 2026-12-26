@@ -462,8 +462,9 @@ struct PokemonParam *POKE_TOOL_CreateEx(u16 species, u16 level, u64 otId, u32 iv
  * (id 0x9E) and OT id (id 0x07) -- all three through the block-lock getter
  * POKE_TOOL_GetBoxValue, and species and level truncated to u16 at the assignment,
  * which is what the two `lsls #0x10 / lsrs #0x10` pairs at +0x18 and +0x26
- * are -- builds a fresh record with POKE_TOOL_Create(species, level, otId, 0,
- * heap), releases the lock, copies the WHOLE 0x88-word record over the fresh
+ * are -- builds a fresh record with POKE_TOOL_Create(species, level, otId,
+ * heap) (otId is a u64, so its high word 0 is the fourth register), releases
+ * the lock, copies the whole 0x88-byte box part over the fresh
  * one, then zeroes the three party-area ids the clone must not inherit
  * (0x9D, 0xA0 current HP, 0xA1 max HP), attaches a fresh mail block and
  * recomputes the stats.
@@ -536,11 +537,11 @@ struct PokemonParam *POKE_TOOL_CreateFromBoxParam(struct PokemonParam *src, u16 
  * The two clears of the 0xDC byte record src/matched/unit_02017D30.c and
  * src/matched/unit_02018D10.c work on: POKE_TOOL_ClearPartyParam wipes the whole of it and
  * re-masks both areas, POKE_TOOL_ClearBoxParam wipes only the first 0x88 bytes and
- * re-masks the 0x80 byte one.  The masking calls are what say the record's
- * seed word and checksum halfword survive a clear in the caller's copy: the
- * value handed to POKE_CRYPTO_XorBlock is read back out of the object *after*
- * MIi_CpuClearFast has zeroed it, so both areas are masked with zero and the
- * call is the identity.
+ * re-masks the 0x80 byte one.  The seed handed to POKE_CRYPTO_XorBlock is
+ * read back out of the object *after* MIi_CpuClearFast has zeroed it, so both
+ * areas are masked from seed 0.  That is not the identity: the first random
+ * halfword from seed 0 is 0, but the ones after it are not, so a cleared
+ * record holds the zero seed's mask from its second halfword on.
  *
  * The range stops at 0x0201756C.  That function and its twin at 0x02017600
  * are five argument entry points to eight argument workers, passing
@@ -1435,14 +1436,14 @@ void POKE_TOOL_PushMove(struct PokemonParam *pp, u16 move)
     POKE_TOOL_PushBoxMove(&pp->box, move);
 }
 
-/* Three parallel 4-entry channel tables.  They are three separate locals, NOT
+/* Three parallel 4-entry tables: the moves, their PP and their PP Ups.  They are three separate locals, NOT
  * one 16-byte struct: as a struct mwcc folds the member offset into the store
  * (`add r1, sp, #8 / adds r1, r1, r2 / strh r0, [r1, #8]`, three instructions
  * per element) where three arrays let it hoist `add r7, sp, #0x10` out of the
  * loop and emit `lsls r1, r4, #1 / strh r0, [r7, r1]`.  Declaration order
- * a, b, c (later declarator at the lower stack address) is what puts them at
+ * moves, pps, ppUps (later declarator at the lower stack address) is what puts them at
  * sp+0x10 / sp+0xc / sp+8.  The fourth entry of each table is filled from a
- * different source: a[3] the parameter, b[3] a lookup, c[3] zero. */
+ * different source: moves[3] the parameter, pps[3] a lookup, ppUps[3] zero. */
 /*
  * EXACT*: the listing extent runs 10 bytes past the body to 0x02018196
  * because the follower there is unlabelled -- 0x02018196 is two bytes of

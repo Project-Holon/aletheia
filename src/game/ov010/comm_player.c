@@ -223,8 +223,8 @@ u8 QUESTIONNAIRE_GetAnswerBitOffset(u32 id)
 u8 QUESTIONNAIRE_GetAnswerMax(u32 i) { if (i > 29) return 0; return d_02171F3C[i]; }
 
 /*
- * Reads the byte at +0x848 of the shared state under its lock
- * (SYMBOL_SAVE_Decrypt / SYMBOL_SAVE_Encrypt).
+ * Reads the byte at +0x848 of the symbol encounter save: decrypts the block
+ * (SYMBOL_SAVE_Decrypt), reads, and encrypts it again (SYMBOL_SAVE_Encrypt).
  */
 u8 SYMBOL_MAP_GetGroup(u8 *p)
 {
@@ -237,8 +237,8 @@ u8 SYMBOL_MAP_GetGroup(u8 *p)
 }
 
 /*
- * Reads the byte at +0x849 of the shared state under its lock
- * (SYMBOL_SAVE_Decrypt / SYMBOL_SAVE_Encrypt).
+ * Reads the byte at +0x849 of the symbol encounter save: decrypts the block
+ * (SYMBOL_SAVE_Decrypt), reads, and encrypts it again (SYMBOL_SAVE_Encrypt).
  */
 u8 SYMBOL_MAP_GetSymbolIndex(u8 *p)
 {
@@ -252,7 +252,8 @@ u8 SYMBOL_MAP_GetSymbolIndex(u8 *p)
 
 /*
  * Copies `count` 4-byte entries starting at index `start` out of the
- * shared list under its lock into a cleared buffer of `cap` entries, and
+ * symbol encounter save (decrypted for the copy, encrypted again after)
+ * into a cleared buffer of `cap` entries, and
  * answers how many leading entries are in use (non-zero 11-bit id).
  */
 u8 SYMBOL_MAP_CopyEntryRange(Entry32 *list, Entry32 *out, u32 cap, u32 start, int count)

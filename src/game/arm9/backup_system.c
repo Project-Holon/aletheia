@@ -578,16 +578,17 @@ void BACKUP_SYSTEM_InitLinkedSave(BackupSaveData *main_sv, BackupSaveData *link_
 
 /*
  * Drive a two-copy save through BACKUP_SYSTEM_SaveSeqMain (the write state machine),
- * one step per call, on the state byte at q+0x1E: open a generation on `p`
- * (BACKUP_SYSTEM_InitSaveSeq), write `p`, copy its generation word to *q->link_count and open one
- * on `q`, write `q` (on failure also report it against `p` when p's two
- * area words differ), finish `p` if its two area words differ, then finish
- * `q`, answering 3 when p's result byte says so.  Both objects are the same
- * save-record type (both go to BACKUP_SYSTEM_SaveSeqMain and BACKUP_SYSTEM_EndSave).
+ * one step per call, on main_sv->link_seq: open a generation on link_sv
+ * (BACKUP_SYSTEM_InitSaveSeq), write link_sv, copy its generation word to
+ * *main_sv->link_count and open one on main_sv, write main_sv (on failure also
+ * report it against link_sv when link_sv's two area words differ), finish
+ * link_sv if its two area words differ, then finish main_sv, answering 3 when
+ * link_sv's result byte says so.  Both objects are the same save-record type
+ * (both go to BACKUP_SYSTEM_SaveSeqMain and BACKUP_SYSTEM_EndSave).
  * Wave 11, 2026-09-23.
  *
  * The one lever the 2026-09-21 lanes named and did not reach: case 4 is
- * written with the UNEQUAL test first and the bare `q->link_seq++` in the `else`
+ * written with the UNEQUAL test first and the bare `main_sv->link_seq++` in the `else`
  * (docs/idioms/the-fall-through-arm-is-the-source-order.md).  That moves the
  * `state = s + 1` block out of line (0x02031D78) and lets case 1's
  * `state++; break;` share case 4's `b 0x02031C70`.  All four BACKUP_SYSTEM_SaveSeqMain
@@ -787,13 +788,13 @@ SaveFooter *BACKUP_SYSTEM_GetFooter(BackupSaveData *sv, u8 *buf)
 }
 
 /*
- * backup_system.c.  Verifies one copy of a backup area and returns 0 when both
- * words of its footer agree with the descriptor, 1 when the running check
- * disagrees, 2 when the length or the sequence number disagrees.
+ * backup_system.c.  Verifies one copy of a backup area and returns 0 when its
+ * footer agrees with the descriptor, 1 when the CRC disagrees, 2 when the
+ * length or the magic number disagrees.  The save count is not compared.
  *
  * The footer descriptor comes from BACKUP_SYSTEM_GetFooter(p, buf) (src/matched/
  * BACKUP_SYSTEM_GetFooter.c): it is `buf + p->data_size - 0x10`.  Word +4 and word +8 of that
- * footer are compared against p->data_size and p->unkC, and the halfword at +0xE is
+ * footer are compared against sv->data_size and sv->magic_id, and the halfword at +0xE is
  * compared against BACKUP_SYSTEM_CalcCrcTableCrc(p, buf), the CRC16 of the area (the packet's
  * only SDK call).  Only 0x02031F9C calls this function anywhere in the image,
  * which is why that file was parked at MATCH until this one landed; it can now
@@ -864,9 +865,9 @@ void BACKUP_SYSTEM_SetSaveCount(BackupSaveData *sv, u32 save_count)
  *
  * backup_system.c.  Fills the two-word record descriptor `out` for one of the
  * two copies of a backup area: word 0 is the verification answer from
- * 0x02031EF8 (0 both words of the footer agree, 1 the running check disagrees,
- * 2 the length or the sequence number disagrees), word 1 is the first word of
- * that footer, reached through 0x02031EE8, buf + (p->data_size - 0x10).
+ * 0x02031EF8 (0 the footer agrees, 1 the CRC disagrees, 2 the length or the
+ * magic number disagrees), word 1 is the footer's first word, the save count,
+ * reached through 0x02031EE8, buf + (sv->data_size - 0x10).
  *
  * Verified with:
  *   python tools/match.py one --src src/matched/BACKUP_SYSTEM_GetFooterInfo.c \
@@ -1077,9 +1078,9 @@ int BACKUP_SYSTEM_LoadDoubleCopy(BackupSaveData *sv, u32 heap_id, u32 mode, u32 
 
 /*
  * backup_system.c.  The one-copy load: read copy 1 of the save area into the
- * staging buffer self->svwk (FLASH_ACCESS_Read at BACKUP_SYSTEM_GetAreaAddr(self, 1)); on a
- * read failure clear the marks (BACKUP_SYSTEM_FillBlockAreas(self, 1)), zero the buffer and
- * answer 0.  Otherwise check the footer (BACKUP_SYSTEM_GetFooterInfo; with mode == 1 a
+ * staging buffer sv->svwk (FLASH_ACCESS_Read at BACKUP_SYSTEM_GetAreaAddr(sv, 1)); on a
+ * read failure set every mark to 1 (BACKUP_SYSTEM_FillBlockAreas(sv, 1)), zero the buffer
+ * and answer 0.  Otherwise check the footer (BACKUP_SYSTEM_GetFooterInfo; with mode == 1 a
  * generation other than arg3 counts as bad), answer 3 or 0 for a bad footer,
  * then walk every record checking its stored CRC against the footer's CRC
  * table and recomputing it (MATH_CalcCRC16CCITT over svsys's inline table),
@@ -1301,12 +1302,14 @@ void BACKUP_SYSTEM_CalcDiffSize(BackupSaveData *sv, u32 *diff_size, u32 *total_s
 }
 
 /*
- * backup_system.c.  One resumable step of a record copy: read the record out of
- * Flash into the 0x38 scratch area 0x100 bytes at a time and hand each
- * chunk to 0x0203EFC8, stopping either when the record is exhausted (answer
- * 2) or when the running byte budget in *pb crosses 0x800 (answer 0, with
- * the remaining length and the progress written back through *pa and *pc so
- * the caller can call again).  A read or write failure answers 1.
+ * backup_system.c.  One resumable step of a record compare: read the record
+ * out of Flash into sv->compare_buf 0x100 bytes at a time and compare each
+ * chunk with the record in the staging buffer (GF_STANDARD_CompareBytes),
+ * stopping either when the record is exhausted (answer 2) or when the running
+ * byte budget in *budget crosses 0x800 (answer 0, *yield set, with the
+ * remaining length and the progress written back through *rest and
+ * *done_size so the caller can call again).  A failed read or a chunk that
+ * differs answers 1.
  *
  * The seven arguments mean the last three arrive on the stack; the compiler
  * keeps the sixth in its own incoming slot and reloads it, which is why
@@ -1436,10 +1439,10 @@ int BACKUP_SYSTEM_WriteCrcTable(BackupSaveData *sv, u32 area)
 }
 
 /*
- * The backup_system.c save-write state machine, one step per call, on the
- * state byte at +0x18 (docs/families/backup_system.h's unk18).  States:
+ * The backup_system.c save-write state machine, one step per call, on
+ * sv->write_seq (+0x18).  States:
  *   0-1   pump every not-yet-resident record through BACKUP_SYSTEM_CompareRecordStep (the
- *         resumable Flash copy; `done` is its yield flag), refreshing each
+ *         resumable Flash copy; `yield` is its yield flag), refreshing each
  *         record's counter with BACKUP_SYSTEM_IncRecordCount; a 0 answer without the yield
  *         flag raises the backup_system.c line 0x72A assertion
  *   2-4   for every marked record, start its write (BACKUP_SYSTEM_WriteRecord) and poll
@@ -1448,12 +1451,12 @@ int BACKUP_SYSTEM_WriteCrcTable(BackupSaveData *sv, u32 area)
  *   5-6   the trailing block (BACKUP_SYSTEM_WriteCrcTable), 7-8 the footer (BACKUP_SYSTEM_WriteFooterBody,
  *         returns 1 when committed), 9-10 the footer's last byte
  *         (BACKUP_SYSTEM_WriteFooterLastByte); state 10 then either restarts at state 2 for the
- *         second copy (BACKUP_SYSTEM_SwapBlockAreas swaps the 1/2 marks, *out = 1) or
+ *         second copy (BACKUP_SYSTEM_SwapBlockAreas swaps the 1/2 marks, *pass_done = 1) or
  *         finishes (BACKUP_SYSTEM_ClearBlockAreas) and answers 2
  *   11    answers 2
  * A failed poll answers 3, or 2 once the first copy has been written (+0x19).
  * Wave 11, 2026-09-23 -- first transcription, EXACT after one declaration
- * swap (`st` before `done`: later declaration, lower address).  The constants
+ * swap (later declaration, lower address).  The constants
  * 0/1/2/3 live in callee-saved registers across the whole switch, which is
  * dsi/1.1p1's own habit (../2.0/sp2 is 957 bytes out).
  */
@@ -1646,8 +1649,9 @@ u32 BACKUP_SYSTEM_EraseFooter(BackupSaveData *sv, u32 area)
 }
 
 /*
- * backup_system.c.  Bumps the halfword counter that sits at the head of one of
- * the records inside the staging buffer and answers the new value.  The
+ * backup_system.c.  Bumps the halfword counter that follows one of the
+ * records inside the staging buffer (at offset + size) and answers the new
+ * value.  The
  * closing `ldrh` is not a redundant reload: reloading the halfword is one
  * instruction where truncating the incremented value in a register would
  * be two, so the compiler reads the store back rather than masking.

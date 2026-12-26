@@ -115,11 +115,11 @@ u32 MISC_SAVEDATA_GetTallyValue(u8 *tally, u32 fieldId, u32 index)
 
 /*
  * Two tells on the source, both four bytes each.  The base has to be taken as
- * a pointer (`p = a0 + 0x3c` then `p[off]`) rather than as one subscript
- * `a0[off + 0x3c]`: the original adds the 0x3c to the object pointer and then
- * indexes off against that, not the other way round.  And the guard is
- * written `a3 + v`, not `v + a3`: the add is commutative but this front end
- * keeps the source order in the encoding, and `v + a3` emits `adds r1, r2,
+ * a pointer (`base = tally + 0x3c` then `base[offset]`) rather than as one subscript
+ * `tally[offset + 0x3c]`: the original adds the 0x3c to the object pointer and then
+ * indexes offset against that, not the other way round.  And the guard is
+ * written `delta + value`, not `value + delta`: the add is commutative but this front end
+ * keeps the source order in the encoding, and `value + delta` emits `adds r1, r2,
  * r4` where the original has `adds r1, r4, r2`.  The fourth parameter is
  * signed (the guard is `ble`, not `bls`).
  */

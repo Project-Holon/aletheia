@@ -9439,9 +9439,9 @@ void BTL_SERVER_FLOW_InitMsgRecord(BtlStrParam *record, int kind, int stringId)
 
 /*
  * Named by the parked ov093 files (HAND_ITEM_DestinyKnot_Infatuate / HAND_ITEM_RockyHelmetDamageReaction /
- * HAND_WAZA_SimpleBeamSetAbility).  Appends `val` to the record at p: the count in bits 8..14
- * of the +2 halfword (max 7 entries) is incremented and `val` stored at
- * p + 4 + idx*4.  The 7-bit unsigned bitfield is what makes the count
+ * HAND_WAZA_SimpleBeamSetAbility).  Appends `arg` to the message record: the count in bits 8..14
+ * of the +2 halfword (at most 8 arguments) is incremented and `arg` stored at
+ * args[idx], +4 + idx*4.  The 7-bit unsigned bitfield is what makes the count
  * unsigned (`bhs`, not `bge`) and produces the lsl/lsr extraction pair.
  */
 void BTL_SERVER_FLOW_AppendMsgRecordArg(BtlStrParam *message, u32 arg)

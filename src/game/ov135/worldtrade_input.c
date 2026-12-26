@@ -659,18 +659,19 @@ extern u8 g_02203216[];
 extern u8 g_02203217[];
 
 /*
- * Redraw the text windows of layout `mode` (0..6): clear and refresh the
- * first n windows of the window table, and when the second brightness
- * byte read by BGWINFRM_GetPos is 0x10 reset the two BG2 screen blocks
- * (BG_SYS_SetTileEntry) and commit them; then refresh window 14 (and 15 for
- * layout 6) and schedule the +0x50 screen.
+ * Close the windows of layout `mode` (0..6): clear, transfer and delete the
+ * first n windows of the window table (layouts 1 and 2 only delete them),
+ * and in layouts 0, 4, 5 and 6, when window frame 0 is at x == 0x10
+ * (BGWINFRM_GetPos), set two BG2 tile entries (BG_SYS_SetTileEntry) and push
+ * them.  Then delete the message window (and the title window in layout 6)
+ * and free the layer's tiles (BG_SYS_FreeTiles).
  */
 void WORLDTRADE_INPUT_MenuFinish(WorldtradeMenu *p, int mode)
 {
-    s8 bright[2];
+    s8 pos[2];
     int i = 0;
 
-    BGWINFRM_GetPos(p->mgr, 0, &bright[1], &bright[0]);
+    BGWINFRM_GetPos(p->mgr, 0, &pos[1], &pos[0]);
     switch (mode) {
     case 4:
         for (i = 0; i < WTMENU_GRID_WINS; i++) {
@@ -678,7 +679,7 @@ void WORLDTRADE_INPUT_MenuFinish(WorldtradeMenu *p, int mode)
             BMP_WIN_TransferChars(p->wins[i]);
             BMP_WIN_Delete(p->wins[i]);
         }
-        if (bright[1] == 0x10) {
+        if (pos[1] == 0x10) {
             BG_SYS_SetTileEntry(2, 5, 0x10, 1, 1, 0xF, 0x10);
             BG_SYS_SetTileEntry(2, 6, 0x11, 1, 0xF, 0xF, 0x10);
             BG_SYS_PushTile(2);
@@ -691,7 +692,7 @@ void WORLDTRADE_INPUT_MenuFinish(WorldtradeMenu *p, int mode)
             BMP_WIN_TransferChars(p->wins[i]);
             BMP_WIN_Delete(p->wins[i]);
         }
-        if (bright[1] == 0x10) {
+        if (pos[1] == 0x10) {
             BG_SYS_SetTileEntry(2, 5, 0x10, 1, 1, 0xF, 0x10);
             BG_SYS_SetTileEntry(2, 6, 0x11, 1, 0xF, 0xF, 0x10);
             BG_SYS_PushTile(2);
@@ -704,7 +705,7 @@ void WORLDTRADE_INPUT_MenuFinish(WorldtradeMenu *p, int mode)
             BMP_WIN_TransferChars(p->wins[i]);
             BMP_WIN_Delete(p->wins[i]);
         }
-        if (bright[1] == 0x10) {
+        if (pos[1] == 0x10) {
             BG_SYS_SetTileEntry(2, 5, 0x10, 1, 1, 0xF, 0x10);
             BG_SYS_SetTileEntry(2, 6, 0x11, 1, 0xF, 0xF, 0x10);
             BG_SYS_PushTile(2);
@@ -717,7 +718,7 @@ void WORLDTRADE_INPUT_MenuFinish(WorldtradeMenu *p, int mode)
             BMP_WIN_TransferChars(p->wins[i]);
             BMP_WIN_Delete(p->wins[i]);
         }
-        if (bright[1] == 0x10) {
+        if (pos[1] == 0x10) {
             BG_SYS_SetTileEntry(2, 5, 0x10, 1, 1, 0xF, 0x10);
             BG_SYS_SetTileEntry(2, 6, 0x11, 1, 0xF, 0xF, 0x10);
             BG_SYS_PushTile(2);

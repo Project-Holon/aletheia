@@ -82,9 +82,9 @@ void STRBUF_AppendChar(struct Strbuf *strbuf, u16 ch);
 extern struct StrbufStatics sStrbufStatics;
 
 /*
- * Setter for the allocator family's global u16 stamp at 0x020A7E7C: the
- * value every object of this family copies into its own +0x8 field when
- * it is constructed (STRBUF_Create) or reset (STRBUF_Clear). Those two
+ * Setter for the end-of-string character at 0x020A7E7C: the value every
+ * Strbuf gets as its end mark in chars[0] (+0x8) when it is constructed
+ * (STRBUF_Create) or emptied (STRBUF_Clear). Those two
  * functions are its readers, and their literal pools at 0x02045804 and
  * 0x02045834 are the outside witnesses for this file's own pool word,
  * which is why the three are kept in separate files rather than folded
@@ -112,27 +112,20 @@ void STRBUF_SetEosChar(u16 eosChar)
  *   GFL_HEAP_Alloc(heapId, size, clear, site, tag)
  *
  * The fifth argument is a u16 passed on the stack, which the callee reads
- * back with a halfword load at [sp, #0x18]; here it is 100. It looks like
- * a __LINE__-style debug tag, but that is not established: the fourth
- * argument, which would be the matching __FILE__, is 0x020A7E80, and that
- * address is above the arm9 static image end (0x020A6800, from
- * layout/layout.json), so it is BSS, not a string constant in a packed
- * string area. Whatever the pair means, it is not the literal
- * __FILE__/__LINE__ shape of
- * docs/idioms/file-string-is-an-abs32-into-the-string-area.md, and it is
- * deliberately not written as such here.
+ * back with a halfword load at [sp, #0x18]; here it is 100, the line tag.
+ * The fourth argument, 0x020A7E80, is the file name: the bytes there in the
+ * arm9 image spell "strbuf.c".
  *
- * The allocation size, 2 * capacity + 0xa, is what pins the object
- * layout: a 0xa-byte header followed by capacity u16 entries.
+ * The allocation size, 2 * capacity + 0xa, is an 8-byte header followed by
+ * capacity + 1 u16 characters (one more for the end mark).
  *
  *   +0x00  u16  capacity
- *   +0x02  u16  used
+ *   +0x02  u16  length
  *   +0x04  u32  magic, 0xECD2F8B6 while live
- *   +0x08  u16  stamp, copied from g_020A7E7C
- *   +0x0a  u16  entries[capacity]
+ *   +0x08  u16  chars[], chars[0] set to the end-of-string character
  *
  * The zero that becomes the allocator's third argument is the same
- * register that later stores `used = 0`, so the two share one `mov
+ * register that later stores `length = 0`, so the two share one `mov
  * r4, #0`; writing the third argument as a named local instead splits
  * them.
  *
@@ -415,14 +408,14 @@ void STRBUF_SetStringN(struct Strbuf *strbuf, const u16 *srcChars, u32 charCount
 }
 
 /*
- * Append n halfwords to a counted buffer: the count is the halfword at +2,
- * the current length is the halfword at +0, the data starts at +8, and the
- * whole thing is halfword-indexed, which is why the copy size is `n * 2`.
+ * Replace the contents of a Strbuf with n characters: the capacity is the
+ * halfword at +0, the length the halfword at +2, the characters start at +8,
+ * and the whole thing is halfword-indexed, which is why the copy size is `n * 2`.
  * A null count and an over-long count are both refused, each as its own
  * predicated early return on the entry compare (`movs` for the first, a
  * `pophi` for the unsigned second).
  *
- * The stored count is one less than n, and it is computed from the incoming
+ * The stored length is one less than n (n counts the end mark), and it is computed from the incoming
  * value rather than by re-reading the field, so it is a subtraction on r4.
  *
  * Verified with:

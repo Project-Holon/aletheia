@@ -25,7 +25,7 @@ struct GraphTableGroup {
 
 /* Table of three groups at offset 0x38 of the research graph object, 0x280 bytes. */
 struct GraphTable {
-    u8 header[4];                       /* table header, never read by this overlay, see open_items */
+    u8 header[4];                       /* table header: header[0] is the title group */
     struct GraphTableGroup groups[3];
 };
 

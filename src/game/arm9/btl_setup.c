@@ -296,9 +296,10 @@ int BTL_SETUP_CheckStatusFlag(struct BattleSetupParam *param, int mask)
 }
 
 /*
- * btl_setup.c.  The per-battle settings copier: two timer fields in seconds,
- * a name block, a three-way flag decision, and a pass over the four +0x24
- * slots binding each to the caller's third argument.
+ * btl_setup.c.  Applies a regulation to the battle setup: the two time limits
+ * in seconds, the Wonder Launcher settings (REGULATION_GetShooterSettings), a
+ * three-way flag decision, and a pass over the four parties that resets
+ * nicknames (with the caller's third argument) and adjusts levels.
  *
  * This closes the near miss in docs/notes/pkt_02013160.c.txt, which compiled
  * 162 bytes against 172 with 77 concrete bytes out.  Three findings, in
@@ -520,14 +521,14 @@ void BTL_SETUP_SetPlayerParty(struct BattleSetupParam *param, struct GameData *g
 
 /*
  * btl_setup.c.  The shared setup-object initialiser every builder of the
- * family calls with (o, a1, sub): reset the flag and slot fields, read the
- * per-battle values out of the game-data object a1, and copy the 0x10-byte
- * sub-block a2 to +8.
+ * family calls with (param, gd, sit): reset the flag and slot fields, read
+ * the per-battle values out of the game data gd, and copy the 0x10-byte
+ * field situation sit to +8.
  *
  * Two facts closed it (docs/notes/pkt_02013360.c.txt had it at 266 bytes
  * out, every line phase-shifted from the head):
  *  - 0x02082D44 is MI_CpuCopy8 (layout/symbols_sdk.txt), whose order is
- *    (src, dst, size): the image computes o + 8 into r1 and a2 into r0.
+ *    (src, dst, size): the image computes param + 8 into r1 and sit into r0.
  *    With that order the whole body is byte-exact and only the head differs.
  *  - The first loop counter is initialised at its declaration, ahead of the
  *    store run.  That puts the constant 0 (shared by the zero stores and the

@@ -358,8 +358,8 @@ u32 ARC_TOOL_SeekMember(struct ArcHandle *arc, u32 memberIdx, u32 skip, u32 size
 /*
  * "Read one archive sub-file into a caller-supplied buffer", the defaulting
  * wrapper around ARC_TOOL_ReadMemberRangeImpl.  ARC_TOOL_ReadMemberRangeImpl takes five arguments
- * (dst, archive id, member, mode, size_out); this entry point supplies zero
- * for the last two, which is why the body is a single `mov r3, #0` doing
+ * (dst, archive id, member, offset, size); this entry point supplies zero
+ * for the last two (offset 0, size 0 = the whole member), which is why the body is a single `mov r3, #0` doing
  * double duty: the same zero reaches r3 (the fourth argument) and the one
  * word of outgoing stack area (the fifth).  The `push {r3, lr}` is the home
  * slot for that stack argument, not a saved register.
@@ -385,8 +385,8 @@ void ARC_TOOL_ReadMember(void *dst, u32 archiveID, u32 memberIdx)
 /*
  * "Load one archive sub-file into a fresh heap block", the defaulting wrapper
  * around ARC_TOOL_LoadMemberRangeImpl.  Same shape as ARC_TOOL_ReadMember one entry above: the
- * callee takes (archive id, member, heap, mode, size_out) and this entry
- * point supplies zero for the last two, so one `mov r3, #0` feeds both r3 and
+ * callee takes (archive id, member, heap, offset, size) and this entry
+ * point supplies zero for the last two (the whole member), so one `mov r3, #0` feeds both r3 and
  * the single outgoing stack word, and `push {r3, lr}` is that word's home
  * slot rather than a saved register.
  *

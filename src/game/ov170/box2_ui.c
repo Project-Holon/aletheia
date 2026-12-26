@@ -414,8 +414,9 @@ void BOX2_UI_RefreshBoxHeader(BoxTask *task)
 }
 
 /*
- * Scan six 0x2d-spaced panel rows for the (row+1)*0x22 key and clear
- *   both shorts when nothing matched.  The key must be written as an
+ * Look through the six actors 0x2D to 0x32 for the one whose y position
+ *   is (row+1)*0x22, leaving its position in *outX / *outY, and clear both
+ *   when none matched.  The key must be written as an
  *   ASSIGNMENT TO THE PARAMETER,
  *       row = (row + 1) * 0x22;
  *   then tested as `if (row == outY[0])`.  A separate `int k = ...` local

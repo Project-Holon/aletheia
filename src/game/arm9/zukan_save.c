@@ -188,7 +188,7 @@ u32 ZUKAN_SAVE_IsInvalidSpecies(u32 species)
 /*
  * Leaf bitset setter.  Guard chain (language > 8, language == 6, species > 0x1ED all bail),
  * then a 7-wide row/column flattening into a u16 index, then a read-modify-
- * write of one bit in the 0x320-byte bitset that follows *p.  The 0x1ED bound
+ * write of one bit in languageFlags, the 0x1B0-byte bitset at +0x320.  The 0x1ED bound
  * needs a pool word because it is not encodable as a Thumb movs immediate.
  *
  * The index shift is `asrs` because the u16 index promotes to signed int

@@ -406,7 +406,7 @@ struct GameData *GAME_DATA_Create(u16 heapId)
 
 /*
  * note:     wave 16: promoted.  0x0215E334 and 0x02159BBC are unlabelled ov010
- *           ENV_SetResourceSet thunks matched in src/matched/FIELD_ENCOUNT_ST_Delete.c and
+ *           GFL_HEAP_Free thunks matched in src/matched/FIELD_ENCOUNT_ST_Delete.c and
  *           MAP_MATRIX_Delete.c (`matched, overlay`); 0x021647D8, 0x0216CCB0 and
  *           0x021623BC resolve as sole-ref/code (overlay).
  * A destructor: fifteen pointer fields of one big object handed to fifteen

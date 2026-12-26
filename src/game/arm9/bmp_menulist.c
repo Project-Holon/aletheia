@@ -493,9 +493,9 @@ void BMP_MENULIST_PrintItem(struct BmpMenuList *menu, struct Strbuf *text, u32 x
  *   python tools/match.py one --src src/matched/BMP_MENULIST_DrawItems.c \
  *       --func BMP_MENULIST_DrawItems --addr 0x0202055C --thumb
  *
- * Redraw n + 1 rows of the menu list from item `row`, starting at window
- * row `col`.  When flag is set and row > 0 the window is first scrolled by
- * one row: the band is cleared with BMP_FillRect, the item above is
+ * Redraw numRows + 1 rows of the menu list from `item`, starting at window
+ * row `winRow`.  When scrollFirst is set and item > 0 the window is first
+ * scrolled by one row: the band is cleared with BMP_FillRect, the item above is
  * redrawn and BMP_MENULIST_ShiftWindow moves the pixels.  Every item goes through the
  * optional per-item hook at +0x08 (obj, item value, y) and then
  * BMP_MENULIST_PrintItem at x = itemX, or sepX for a separator (value -3).
@@ -718,17 +718,18 @@ void BMP_MENULIST_ScrollRows(struct BmpMenuList *menu, u16 numRows, u32 fromBott
  *   python tools/match.py one --src src/matched/BMP_MENULIST_MoveCursor.c \
  *       --func BMP_MENULIST_MoveCursor --addr 0x02020970 --thumb
  *
- * Move the menu cursor count steps in direction dir (BMP_MENULIST_StepCursor does one
+ * Move the menu cursor `steps` steps in direction dir (BMP_MENULIST_StepCursor does one
  * step and answers 0 = no move, 1 = cursor moved inside the window, 2 = the
- * list scrolled), then, if notify, redraw what changed.  Closed in wave 13
+ * list scrolled; a step that lands on a separator goes on to the next row),
+ * then, if redraw, redraw what changed.  Closed in wave 13
  * after the 2026-09-21 note (docs/notes/BMP_MENULIST_MoveCursor.c.txt) left it at 34
  * bytes out.  What closed it, in order of weight:
  *   - ALL THREE SCALAR PARAMETERS ARE NARROW (u8 here; u16 compiles the
- *     same).  u8 count is what gives the guard its `cmp r0,#0 / bls` with
- *     the reload from the home slot (u32 count gives `cmp #1 / blo` or folds
- *     onto r2); u8/u16 notify and dir are what schedule the three home
+ *     same).  u8 steps is what gives the guard its `cmp r0,#0 / bls` with
+ *     the reload from the home slot (u32 steps gives `cmp #1 / blo` or folds
+ *     onto r2); u8/u16 redraw and dir are what schedule the three home
  *     stores ahead of the obj copy.
- *   - the guard is `i < count` with i already 0, around a do/while;
+ *   - the guard is `i < steps` with i already 0, around a do/while;
  *   - a skipped row (item value -3) re-runs the step WITHOUT advancing i:
  *     a goto to the top of the body, not a continue (continue reaches the
  *     condition);

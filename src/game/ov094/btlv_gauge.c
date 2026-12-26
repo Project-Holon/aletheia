@@ -1797,8 +1797,9 @@ int BTLV_GAUGE_CalcBarPixels(int value, int maxValue, int scale)
 }
 
 /*
- * Shows or hides the number and bar actors of a slot. On layouts 2 and 3 only one
- * of the two shows, chosen by the alternate display flag.
+ * Shows or hides the number and bar actors of a slot. When shown on layouts 2
+ * and 3, the even slots (slotIdx & 1 == 0) show only one of the two, chosen by
+ * the alternate display flag; the odd slots show both.
  * Lever: the flag word at 0x440 is a bitfield struct (bit 4 read as
  * lsls #27 / lsrs #31); a plain u32 with `(f >> 4) & 1` gives lsrs/ands
  * and a different register assignment.

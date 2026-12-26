@@ -110,7 +110,7 @@ extern FuncPtr g_wipePatternHandlers[];
 extern char  g_wipeSourceFile[];
 
 /*
- * The setup entry point of the dual-screen window/text cluster whose object
+ * The setup entry point of the screen wipe system whose object
  * lives at 0x021467A4, the same fixed object WIPE_SUB_ClearSys zero-fills in five
  * sub-ranges (0x00/0x14, 0x14/0x30, 0x44/0x30, 0x74/0x18, 0x8C/0xC0) and the
  * one WIPE_SetBrightnessFadeOut/WIPE_SetMstBrightColor read the sentinel colour out of at +0x150.
@@ -119,10 +119,11 @@ extern char  g_wipeSourceFile[];
  * same eleven-argument builder WIPE_SYS_InitPanel: sub-object +0x14 with the
  * second argument and mode 0, sub-object +0x44 with the third argument and
  * mode 1, both sharing the buffers at +0x8C and +0x74 and the object the
- * fifth call returned.  It then publishes the two sub-objects through the
- * slots at +0x04 and +0x08, and for each of the two delegate pointers at
- * +0x0C and +0x10 that is non-null it runs WIPE_SUB_RequestBrightnessReset on the matching
- * sub-object and sets the byte flag at +0x14E / +0x14F.
+ * fifth call returned.  It then starts the two panels through
+ * WIPE_SYS_MainPanel (mainActive at +0x04, subActive at +0x08), and for each
+ * screen in use (mainUsed at +0x0C, subUsed at +0x10) it runs
+ * WIPE_SUB_RequestBrightnessReset on that screen's panel and sets
+ * mainResetPending / subResetPending (+0x14E / +0x14F).
  *
  * Graduated in wave 20B.  It was parked at MATCH only because five of its
  * callees had no branch reference anywhere in the image except the ones in
@@ -178,9 +179,9 @@ void WIPE_SYS_Start(void *divisionMode, u32 mainPattern, u32 subPattern, u16 col
 }
 
 /*
- * Per-frame poll for the dual-screen text cluster at 0x021467A4: while the
- * cluster is live (the u16 at +0x14C non-zero) it steps both sub-objects and,
- * when the stepper reports 1, runs the completion handler on the cluster.
+ * Per-frame poll for the screen wipe system at 0x021467A4: while the
+ * wipe is active (the u16 at +0x14C non-zero) it steps both screens' panels and,
+ * when the stepper reports 1, runs the completion handler (WIPE_SYS_Finish).
  *
  * The +0x14C read costs its own pool word because 0x14C is far past the
  * ldrh immediate reach; it is g_wipeSys + 0x140 with a +0xC displacement,
@@ -210,7 +211,7 @@ void WIPE_SYS_Main(void)
 }
 
 /*
- * "Is the dual-screen text cluster idle?", the image's most-called predicate
+ * "Is the screen wipe finished?", the image's most-called predicate
  * on this object (fan-in 111, mostly from overlay script code): it reports 1
  * when the live counter at +0x14C is zero.  It is a leaf that saves no lr, so
  * disasm.py never labels it and it prints as an anonymous run between two
@@ -235,7 +236,7 @@ u32 WIPE_SYS_EndCheck(void)
 }
 
 /*
- * Shutdown of the dual-screen text cluster, the counterpart of WIPE_SYS_Start.
+ * Shutdown of the screen wipe system, the counterpart of WIPE_SYS_Start.
  * It drops both entries of the callback block at +0x74, forces each live screen
  * into state 2, unpublishes both sub-objects through the same WIPE_SYS_MainPanel
  * slot writer the setup used, clears the live counter and the two delegate
@@ -398,15 +399,15 @@ void WIPE_SetBrightness(u32 which, int brightness)
 }
 
 /*
- * Teardown for the dual-screen text cluster, run by WIPE_SYS_Main once both
- * screen slots have gone null.  It clears the live flag at +0x14C, latches the
- * value WIPE_SUB_GetEndColor returns into the sentinel colour slot at +0x150, and for
- * each of the two delegates at +0x0C and +0x10 runs the per-screen finaliser
- * WIPE_SUB_ApplyEndBrightness on the matching sub-object.
+ * End of a screen wipe, run by WIPE_SYS_Main once both screens' wipes have
+ * finished.  It clears the active flag at +0x14C, stores the colour
+ * WIPE_SUB_GetEndColor returns at +0x150, and for each screen in use
+ * (mainUsed at +0x0C, subUsed at +0x10) runs WIPE_SUB_ApplyEndBrightness on
+ * its panel.
  *
- * Two notes on the original's shape.  Both delegate arms retest the *same*
- * field, +0x3C, which is the top sub-object's task handle at 0x14 + 0x28; the
- * bottom arm does not use its own +0x6C.  That is the image's behaviour, not a
+ * Two notes on the original's shape.  Both arms test the *same* field, +0x3C,
+ * mainPanel.fadeOut (0x14 + 0x28); the sub screen arm does not use
+ * subPanel.fadeOut at +0x6C.  That is the image's behaviour, not a
  * transcription slip, and it is reproduced literally.  Both flag writes also go
  * through the global rather than the incoming pointer, which the encoding
  * distinguishes: the pointer form would reuse r5, the global form spends a
@@ -442,7 +443,7 @@ void WIPE_SYS_Finish(struct WipeSys *p)
 }
 
 /*
- * One poll step of the dual-screen cluster.  The mode word at +0x00 (the one
+ * One poll step of the screen wipe system.  The mode word at +0x00 (the one
  * WIPE_SYS_SetDivision wrote) selects which of the two screen slots gets pumped:
  * mode 0 pumps both, mode 1 prefers the top slot and falls back to the bottom
  * one, mode 2 the mirror of that.  It reports 1 only once both slots have gone
@@ -508,7 +509,7 @@ u32 WIPE_SYS_CallPattern(void *p)
 static void WIPE_SYS_SetDivisionFlags(struct WipeSys *p, u32 kind, u32 a, u32 b);
 
 /*
- * Mode decoder for the dual-screen text cluster: a five-case dense switch on
+ * Mode decoder for the screen wipe system: a five-case dense switch on
  * the mode index that fills the five leading words of the object with one of
  * five fixed (kind, flagA, flagB) triples.  The writer at 0x02022424 is an
  * unlabelled leaf static in the same translation unit (no lr save, so
@@ -626,19 +627,20 @@ void WIPE_HBlankSlotsTask(struct TcbTask * taskArg, void * pArg)
 }
 
 /*
- * Arms one entry of the two-slot callback block at +0x74 of the dual-screen
- * text cluster: the exact inverse of WIPE_ClearHBlankSlot.  It publishes the
- * context pointer at ctx[idx], the handler at fn[idx] (falling back to the
- * do-nothing WIPE_DummyHBlank when the caller passes none, the same convention
- * WIPE_InitHBlankSlots uses), and marks the slot live with arg[idx] = 1.  Before
- * any of that, if BOTH user words are still zero the block was idle, so it
- * registers the dispatcher WIPE_HBlankSlotsTask as a task through GFL_USE_AddHBlankTask and
- * parks the handle at g_wipeSys.hblankTask -- the same handle WIPE_ClearHBlankSlot
- * releases once both words go back to zero.
+ * Arms one of the two h-blank slots at +0x74 of the screen wipe system
+ * (struct WipeHBlankSlots): the exact inverse of WIPE_ClearHBlankSlot.  It
+ * stores the context pointer at work[idx], the handler at func[idx] (falling
+ * back to the do-nothing WIPE_DummyHBlank when the caller passes none, the
+ * same convention WIPE_InitHBlankSlots uses), and marks the slot live with
+ * active[idx] = 1.  Before any of that, if BOTH active flags are still zero
+ * no slot was in use, so it registers the dispatcher WIPE_HBlankSlotsTask as
+ * an h-blank task through GFL_USE_AddHBlankTask and keeps the handle at
+ * g_wipeSys.hblankTask -- the same handle WIPE_ClearHBlankSlot releases once
+ * both flags go back to zero.
  *
- * Data flow checked against both neighbours: WIPE_ClearHBlankSlot clears arg[idx]
- * first and only then tests both words, this function tests both words first
- * and only then writes, so the handle is created exactly once per
+ * Data flow checked against both neighbours: WIPE_ClearHBlankSlot clears active[idx]
+ * first and only then tests both flags, this function tests both words first
+ * and only then writes, so the task is created exactly once per
  * idle-to-live transition and released exactly once per live-to-idle one.
  *
  * Addresses are Black-image addresses.
@@ -661,21 +663,21 @@ void WIPE_SetHBlankSlot(struct WipeHBlankSlots *p, void *ctx, Handler fn, u32 id
 }
 
 /*
- * Drops one entry of the two-slot callback block WIPE_InitHBlankSlots arms (the
- * 0x18-byte object at +0x74 of the dual-screen cluster): three parallel
- * two-element arrays, ctx[] at +0x00, fn[] at +0x08 and arg[] at +0x10.
- * WIPE_SYS_ExeEnd calls it once per slot during shutdown.
+ * Drops one of the two h-blank slots WIPE_InitHBlankSlots sets up (the
+ * 0x18-byte struct WipeHBlankSlots at +0x74 of the screen wipe system): three
+ * parallel two-element arrays, work[] at +0x00, func[] at +0x08 and active[]
+ * at +0x10.  WIPE_SYS_ExeEnd calls it once per slot during shutdown.
  *
- * It clears this slot's user word FIRST, and only then checks whether both
- * user words have gone to zero; when they have and the vblank/task handle at
- * g_wipeSys.hblankTask is still live, it releases that handle through
+ * It clears this slot's active flag FIRST, and only then checks whether both
+ * flags have gone to zero; when they have and the h-blank task at
+ * g_wipeSys.hblankTask is still live, it releases that task through
  * TCB_DeleteTask and nulls it.  The slot's handler is then re-armed with the
  * do-nothing WIPE_DummyHBlank rather than a null, the same convention
  * WIPE_InitHBlankSlots uses, and the context pointer cleared last.
  *
- * Shape notes.  The zero written to arg[idx] and the zero written back to
- * +0x54 are one value kept in r6 across the call, which is what makes them
- * one named local rather than two literal zeroes; the final ctx[idx] = 0
+ * Shape notes.  The zero written to active[idx] and the zero written back to
+ * g_wipeSys.hblankTask are one value kept in r6 across the call, which is what makes them
+ * one named local rather than two literal zeroes; the final work[idx] = 0
  * uses a fresh `movs r0, #0` after the call instead, so it must be written
  * as a plain constant.  The two `adds r0, r5, r4` recomputations of
  * &slot[idx] on either side of the guard are the compiler's own
