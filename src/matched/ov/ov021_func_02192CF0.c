@@ -13,7 +13,7 @@
  *
  * symbols:
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BG_SYS_SetTileEntry  0x02041300  arm
  *   BG_SYS_PushTile  0x020409B4  arm
  *   FIELD_MSGBG_LoadWindowGraphicsAll  0x02192FA4  thumb  ov021
@@ -36,7 +36,7 @@ extern const B32 d_021D3EF8;
 struct BgTemplate;
 extern void BG_SYS_InitBgLayer(unsigned int bgId, const struct BgTemplate *tmpl, unsigned int type);
 typedef unsigned int   u32;
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 extern void BG_SYS_SetTileEntry(int, int, int, int, int, int, int);
 extern void BG_SYS_PushTile(u32 index);
 extern void FIELD_MSGBG_LoadWindowGraphicsAll(int, int);
@@ -56,7 +56,7 @@ void FIELD_MSGBG_InitBgTwoLayer(char *p, int flag)
     ((struct Obj01031 *)p)->f4 = 2;
     tmp2 = d_021D3EF8;
     BG_SYS_InitBgLayer(((struct Obj01031 *)p)->f4 & 0xff, (const struct BgTemplate *)(&tmp2), 0);
-    BG_SYS_Init(((struct Obj01031 *)p)->f2, 0, 1, 0);
+    BG_SYS_FillTiles(((struct Obj01031 *)p)->f2, 0, 1, 0);
     BG_SYS_SetTileEntry(((struct Obj01031 *)p)->f2 & 0xff, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_SetTileEntry(((struct Obj01031 *)p)->f4 & 0xff, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(((struct Obj01031 *)p)->f2 & 0xff);

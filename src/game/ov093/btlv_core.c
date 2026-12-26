@@ -140,7 +140,7 @@
  *   ov196_id 0x000000C4 data
  *   ov198_id 0x000000C6 data
  *   BTL_MAIN_GetMyItem 0x021B90E8 thumb ov093
- *   BTL_MAIN_GetMapMatrix 0x021B90F0 thumb ov093
+ *   BTL_MAIN_GetBagCursor 0x021B90F0 thumb ov093
  *   BTL_MAIN_GetRegulationRules 0x021BA1E4 thumb ov093
  *   BTL_MAIN_CheckSetupStatusFlag 0x021BA1A8 thumb ov093
  *   BTL_SIDE_CountLivingOfClient 0x021B9B04 thumb ov093
@@ -1607,7 +1607,7 @@ void BTLV_CORE_StartBagMenu(struct BtlvCore *core, int isComm, u8 pointCounter, 
     int flag;
     if (core->subStep) return;
     core->bag.myItem = BTL_MAIN_GetMyItem((struct BtlMain *)core->context);
-    core->bag.myItemSave = (struct MyItemSave *)BTL_MAIN_GetMapMatrix((struct BtlMain *)core->context);
+    core->bag.myItemSave = (struct MyItemSave *)BTL_MAIN_GetBagCursor((struct BtlMain *)core->context);
     core->bag.isComm = isComm;
     core->bag.fontMain = core->fontMain;
     core->bag.heapId = core->heapId;

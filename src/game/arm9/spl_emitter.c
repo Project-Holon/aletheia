@@ -1,7 +1,7 @@
 /*
  * file:     spl_emitter.c
  * unit:     yes
- * function: SPL_EMITTER_DeleteAll, SPL_EMITTER_DeleteEmitter, SPL_EMITTER_CreateEmitterWithCallback, SPL_EMITTER_CreateEmitter, SPL_EMITTER_DrawAll, SPL_EMITTER_UpdateAll, SPL_EMITTER_AllocPlttVramDefault, SPL_EMITTER_AllocTexVramDefault, SPL_EMITTER_AllocPlttVramList, SPL_EMITTER_AllocTexVramList, SPL_EMITTER_LoadResources, SPL_EMITTER_CreateManager, SPL_EMITTER_AllocPlttVram, SPL_EMITTER_AllocTexVram, SPL_EMITTER_DrawEmitter, SPL_EMITTER_DrawChildParticles, SPL_EMITTER_DrawParticles, SPL_EMITTER_UpdateParticles, SPL_EMITTER_SetupResource, SPL_EMITTER_Noop, SPL_EMITTER_SetTextureParam, SPL_EMITTER_UpdateFrameMainEx, SPL_EMITTER_UpdateFrameMain, SPL_EMITTER_UpdateFrameA68Ex, SPL_EMITTER_UpdateFrameA68, SPL_EMITTER_DrawChildDirectionalBillboard, SPL_EMITTER_DrawDirectionalBillboard, SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_UpdateFrame, SPL_EMITTER_SetRotMtx, SPL_EMITTER_CalcRotMtx, SPLUtil_DrawXZPlane, SPLUtil_DrawXYPlane, SPLEmitter_EmitChildren, SPLEmitter_EmitParticles, SPLUtil_TiltCoordinates, SPLEmitter_ComputeOrthogonalAxes, SPLAnim_ChildAlpha, SPLAnim_ChildScale, SPLAnim_Texture, SPLAnim_Alpha, SPLAnim_Color, SPLAnim_Scale, SPL_EMITTER_LerpVec, SPL_EMITTER_InterpTarget, SPL_EMITTER_BuildFrame, SPL_EMITTER_AddScaledVec, SPL_EMITTER_UpdateNode, SPL_EMITTER_AddVec, SPLList_Erase, SPLList_PopFront, SPLList_PushFront
+ * function: SPL_EMITTER_DeleteAll, SPL_EMITTER_DeleteEmitter, SPL_EMITTER_CreateEmitterWithCallback, SPL_EMITTER_CreateEmitter, SPL_EMITTER_DrawAll, SPL_EMITTER_UpdateAll, SPL_EMITTER_AllocPlttVramDefault, SPL_EMITTER_AllocTexVramDefault, SPL_EMITTER_AllocPlttVramList, SPL_EMITTER_AllocTexVramList, SPL_EMITTER_LoadResources, SPL_EMITTER_CreateManager, SPL_EMITTER_AllocPlttVram, SPL_EMITTER_AllocTexVram, SPL_EMITTER_DrawEmitter, SPL_EMITTER_DrawChildParticles, SPL_EMITTER_DrawParticles, SPL_EMITTER_UpdateParticles, SPL_EMITTER_SetupResource, SPL_EMITTER_Noop, SPL_EMITTER_SetTextureParam, SPL_EMITTER_DrawChildDirectionalPolygon, SPL_EMITTER_DrawDirectionalPolygon, SPL_EMITTER_DrawChildPolygon, SPL_EMITTER_DrawPolygon, SPL_EMITTER_DrawChildDirectionalBillboard, SPL_EMITTER_DrawDirectionalBillboard, SPL_EMITTER_DrawChildBillboard, SPL_EMITTER_DrawBillboard, SPL_EMITTER_SetRotMtx, SPL_EMITTER_CalcRotMtx, SPLUtil_DrawXZPlane, SPLUtil_DrawXYPlane, SPLEmitter_EmitChildren, SPLEmitter_EmitParticles, SPLUtil_TiltCoordinates, SPLEmitter_ComputeOrthogonalAxes, SPLAnim_ChildAlpha, SPLAnim_ChildScale, SPLAnim_Texture, SPLAnim_Alpha, SPLAnim_Color, SPLAnim_Scale, SPL_EMITTER_LerpVec, SPL_EMITTER_InterpTarget, SPL_EMITTER_BuildFrame, SPL_EMITTER_AddScaledVec, SPL_EMITTER_UpdateNode, SPL_EMITTER_AddVec, SPLList_Erase, SPLList_PopFront, SPLList_PushFront
  * address:  0x020524C8
  * region:   arm9
  * compiler: dsi/../1.2/sp2
@@ -1182,8 +1182,8 @@ void SPLUtil_DrawXYPlane(s32 s, s32 t, s32 x, s32 y);
 void SPLUtil_DrawXZPlane(s32 s, s32 t, s32 x, s32 z);
 void SPL_EMITTER_CalcRotMtx(s32 sn, s32 cs, MtxFx43 *m);
 void SPL_EMITTER_SetRotMtx(s32 sn, s32 cs, MtxFx43 *m);
-void SPL_EMITTER_UpdateFrame(struct RigObject *obj, struct RenderNode *s);
-void SPL_EMITTER_UpdateFrameEx(struct RigObject *obj, struct RenderNode *s);
+void SPL_EMITTER_DrawBillboard(struct RigObject *obj, struct RenderNode *s);
+void SPL_EMITTER_DrawChildBillboard(struct RigObject *obj, struct RenderNode *s);
 void SPL_EMITTER_DrawDirectionalBillboard(SPLManager *mgr, SPLParticle *ptcl);
 void SPL_EMITTER_DrawChildDirectionalBillboard(SPLManager *mgr, SPLParticle *ptcl);
 #ifndef __MWERKS__
@@ -1197,10 +1197,10 @@ static void SPL_EMITTER_DrawChildDirectionalBillboardRow(struct RigObject *o, st
     SPL_EMITTER_DrawChildDirectionalBillboard((SPLManager *)o, (SPLParticle *)n);
 }
 #endif
-void SPL_EMITTER_UpdateFrameA68(struct RigObject *obj, struct RenderNode *s);
-void SPL_EMITTER_UpdateFrameA68Ex(struct RigObject *obj, struct RenderNode *s);
-void SPL_EMITTER_UpdateFrameMain(struct RigObject *obj, struct RenderNode *s);
-void SPL_EMITTER_UpdateFrameMainEx(struct RigObject *obj, struct RenderNode *s);
+void SPL_EMITTER_DrawPolygon(struct RigObject *obj, struct RenderNode *s);
+void SPL_EMITTER_DrawChildPolygon(struct RigObject *obj, struct RenderNode *s);
+void SPL_EMITTER_DrawDirectionalPolygon(struct RigObject *obj, struct RenderNode *s);
+void SPL_EMITTER_DrawChildDirectionalPolygon(struct RigObject *obj, struct RenderNode *s);
 void SPL_EMITTER_SetTextureParam(SPLTexture *tex);
 void SPL_EMITTER_Noop(SPLTexture *tex);
 void SPL_EMITTER_SetupResource(volatile struct ResourceSetup *o, struct SplEmitterCfg *cfg, const VecFx32 *pos);
@@ -2315,7 +2315,7 @@ void SPLUtil_DrawXZPlane(s32 s, s32 t, s32 x, s32 z)
  * off-diagonals d-e and d+e, with the translation row left zero.
  *
  * Returns void, NOT u32: the sibling table rows are declared
- * `u32 (*const [])(s32, s32, void *)` in src/matched/SPL_EMITTER_UpdateFrameA68Ex.c, but a
+ * `u32 (*const [])(s32, s32, void *)` in src/matched/SPL_EMITTER_DrawChildPolygon.c, but a
  * `return 0` here costs the extra `mov r0, r4` and makes the function 176
  * bytes against 172.  The table is a mixed-prototype table.
  *
@@ -2384,7 +2384,7 @@ void SPL_EMITTER_SetRotMtx(s32 sn, s32 cs, MtxFx43 *m)
     m->a[11] = 0;
 }
 
-void SPL_EMITTER_UpdateFrame(struct RigObject *obj, struct RenderNode *s)
+void SPL_EMITTER_DrawBillboard(struct RigObject *obj, struct RenderNode *s)
 {
     struct RigTransformFrame f;
     struct RigDescriptor *p;
@@ -2504,7 +2504,7 @@ void SPL_EMITTER_UpdateFrame(struct RigObject *obj, struct RenderNode *s)
 /*
  * Handler row of the rig dispatch (SPL_EMITTER_DrawChildParticles / SPL_EMITTER_DrawParticles pool rows;
  * docs/families/cluster_02052F58.h): a Z-rotation billboard.  Same top as
- * SPL_EMITTER_UpdateFrameMain (POLYGON_ATTR, the three-way scale switch), then instead of
+ * SPL_EMITTER_DrawDirectionalPolygon (POLYGON_ATTR, the three-way scale switch), then instead of
  * the basis hooks it transforms the particle position by the current matrix
  * (MTX_MultVec43), reads sin/cos from the Verts table at
  * s->rotation >> 4, fills a 4x3 matrix ROW-major { cs*x, sn*x, 0 ; -sn*y, cs*y, 0 ;
@@ -2524,10 +2524,10 @@ void SPL_EMITTER_UpdateFrame(struct RigObject *obj, struct RenderNode *s)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_UpdateFrameEx.c \
- *       --func SPL_EMITTER_UpdateFrameEx --addr 0x02055B80 --arm --cc ../1.2/sp2
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DrawChildBillboard.c \
+ *       --func SPL_EMITTER_DrawChildBillboard --addr 0x02055B80 --arm --cc ../1.2/sp2
  */
-void SPL_EMITTER_UpdateFrameEx(struct RigObject *obj, struct RenderNode *s)
+void SPL_EMITTER_DrawChildBillboard(struct RigObject *obj, struct RenderNode *s)
 {
     struct RigTransformFrame f;
     struct RigDescriptor *p;
@@ -3015,19 +3015,19 @@ extern u32 (*const func_02054A68_Hooks2[])(s32, s32, s32, s32);
  * register `blx rN` these bytes contain.  EXACT at 848/848 under
  * `compiler: ../1.2/sp2`, `flags: -O4,p -proc arm946e`.
  *
- * Twin of SPL_EMITTER_UpdateFrameA68Ex: the prologue, the frames and the arm bodies are
+ * Twin of SPL_EMITTER_DrawChildPolygon: the prologue, the frames and the arm bodies are
  * byte-identical; it differs in the hook selector (bits 17..18 of
  * RigDescriptor.flags rather than the u16 at RigSubList+0x14), in the MTX_Concat43 argument
  * order, and in a four-argument final hook.
  *
- * The same four source shapes that close SPL_EMITTER_UpdateFrameA68Ex close this row; see
+ * The same four source shapes that close SPL_EMITTER_DrawChildPolygon close this row; see
  * its header for the measurements (the 0x040004A4 `|` chain order, the
  * `(s64)a * res->aspectAndDelay` operand order, `x` before `y` in case 0, and the three
  * 0x04000470 stores through locals loaded in reverse field order).
  *
  * Addresses are Black-image addresses.
  */
-void SPL_EMITTER_UpdateFrameA68(struct RigObject *obj, struct RenderNode *s)
+void SPL_EMITTER_DrawPolygon(struct RigObject *obj, struct RenderNode *s)
 {
     struct RigTransformFrameA68 f;
     struct RigDescriptor *p;
@@ -3112,7 +3112,7 @@ extern u32 (*const func_02054718_Hooks[])(s32, s32, void *);
 
 extern u32 (*const func_02054718_Hooks2[])(s32, s32, s32, s32);
 
-void SPL_EMITTER_UpdateFrameA68Ex(struct RigObject *obj, struct RenderNode *s)
+void SPL_EMITTER_DrawChildPolygon(struct RigObject *obj, struct RenderNode *s)
 {
     struct RigTransformFrameA68 f;
     struct RigDescriptor *p;
@@ -3198,7 +3198,7 @@ extern u32 (*const func_0205429C_Hooks[])(s32, s32, void *);
 
 extern u32 (*const func_0205429C_Hooks2[])(s32, s32, s32, s32);
 
-void SPL_EMITTER_UpdateFrameMain(struct RigObject *obj, struct RenderNode *s)
+void SPL_EMITTER_DrawDirectionalPolygon(struct RigObject *obj, struct RenderNode *s)
 {
     struct RigTransformFrameMain f;
     struct RigDescriptor *p;
@@ -3321,14 +3321,14 @@ extern u32 (*const func_02053E1C_Hooks2[])(s32, s32, s32, s32);
 /*
  * Handler row 0 of the rig render-list dispatch (SPL_EMITTER_DrawChildParticles /
  * SPL_EMITTER_DrawParticles pool rows; docs/families/cluster_02052F58.h).  Same skeleton
- * as SPL_EMITTER_UpdateFrameMain, transcribed from it with five differences read off the
+ * as SPL_EMITTER_DrawDirectionalPolygon, transcribed from it with five differences read off the
  * listing:
  *   - the basis hook is selected by RigDescriptorHw->hw bits 9..10 (SubHwFlags.sel2, as in
- *     SPL_EMITTER_UpdateFrameA68Ex), not RigDescriptor->flags bits 17..18;
+ *     SPL_EMITTER_DrawChildPolygon), not RigDescriptor->flags bits 17..18;
  *   - the direction/negated-position choice is RigDescriptorHw->selFlags bit 6 (SubSelFlags.sel),
  *     not RigDescriptor->flags28 bit 31;
  *   - the scale concat is MTX_Concat43(m2, m3, m1) -- operands the other way
- *     round from SPL_EMITTER_UpdateFrameMain's (m3, m2, m1); the only 2 bytes the straight
+ *     round from SPL_EMITTER_DrawDirectionalPolygon's (m3, m2, m1); the only 2 bytes the straight
  *     transcription had wrong;
  *   - the quad-emitter hook is RigDescriptorHw->hw bit 11 (SubHwFlags.sel1);
  *   - its arguments are RigRenderList +0x7c/+0x7e and two literal zeros.
@@ -3336,10 +3336,10 @@ extern u32 (*const func_02053E1C_Hooks2[])(s32, s32, s32, s32);
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_UpdateFrameMainEx.c \
- *       --func SPL_EMITTER_UpdateFrameMainEx --addr 0x02053E1C --arm --cc ../1.2/sp2
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DrawChildDirectionalPolygon.c \
+ *       --func SPL_EMITTER_DrawChildDirectionalPolygon --addr 0x02053E1C --arm --cc ../1.2/sp2
  */
-void SPL_EMITTER_UpdateFrameMainEx(struct RigObject *obj, struct RenderNode *s)
+void SPL_EMITTER_DrawChildDirectionalPolygon(struct RigObject *obj, struct RenderNode *s)
 {
     struct RigTransformFrameMain f;
     struct RigDescriptor *p;
@@ -3879,7 +3879,7 @@ void SPL_EMITTER_UpdateParticles(SPLManager *mgr, SPLEmitter *emtr)
  * `lsr #30` pair), and picks a SECOND per-node function from bit 11 of the
  * same word (`lsl #20` / `lsrs #31`, materialised as the `ldrne`/`ldreq`
  * pair at 0x020531B8/0x020531BC), then walks the list calling both.
- * Cases 3 and 4 share SPL_EMITTER_UpdateFrameMain, exactly as cases 3/4 do in the sibling.
+ * Cases 3 and 4 share SPL_EMITTER_DrawDirectionalPolygon, exactly as cases 3/4 do in the sibling.
  *
  * The descriptor's first word is READ TWICE, once for the switch field and
  * once for the bit-11 test (`ldr r0, [r5]` at 0x02053158 and again at
@@ -3896,12 +3896,12 @@ void SPL_EMITTER_UpdateParticles(SPLManager *mgr, SPLEmitter *emtr)
  * end emits under -proc arm946e.
  *
  * 236 bytes, ZERO concrete mismatches.  Three of seven relocation sites are
- * ABS32 pool words at +0x00D4/D8/E8 naming SPL_EMITTER_UpdateFrame, SPL_EMITTER_DrawDirectionalBillboard and
+ * ABS32 pool words at +0x00D4/D8/E8 naming SPL_EMITTER_DrawBillboard, SPL_EMITTER_DrawDirectionalBillboard and
  * SPL_EMITTER_Noop, and this function's own pool at 0x02053200 is the only place
- * in the image those three words appear.  SPL_EMITTER_UpdateFrameA68 and SPL_EMITTER_UpdateFrameMain
+ * in the image those three words appear.  SPL_EMITTER_DrawPolygon and SPL_EMITTER_DrawDirectionalPolygon
  * already resolve `matched x1`; filing any one of the remaining three
  * promotes this file toward EXACT with no change to the C.  SPL_EMITTER_DrawDirectionalBillboard and
- * SPL_EMITTER_UpdateFrame are unfiled 3D-rig rows (docs/FRONTEND-PINS.md); SPL_EMITTER_Noop
+ * SPL_EMITTER_DrawBillboard are unfiled 3D-rig rows (docs/FRONTEND-PINS.md); SPL_EMITTER_Noop
  * is an unlabelled leaf four bytes below SPL_EMITTER_SetTextureParam.
  *
  * Verified with:
@@ -3920,7 +3920,7 @@ void SPL_EMITTER_DrawParticles(struct RigObject *o)
 
     switch (d->flags.d.kind) {
     case 0:
-        fn = SPL_EMITTER_UpdateFrame;
+        fn = SPL_EMITTER_DrawBillboard;
         break;
     case 1:
 #ifdef __MWERKS__
@@ -3930,13 +3930,13 @@ void SPL_EMITTER_DrawParticles(struct RigObject *o)
 #endif
         break;
     case 2:
-        fn = SPL_EMITTER_UpdateFrameA68;
+        fn = SPL_EMITTER_DrawPolygon;
         break;
     case 3:
-        fn = SPL_EMITTER_UpdateFrameMain;
+        fn = SPL_EMITTER_DrawDirectionalPolygon;
         break;
     case 4:
-        fn = SPL_EMITTER_UpdateFrameMain;
+        fn = SPL_EMITTER_DrawDirectionalPolygon;
         break;
     }
 
@@ -3964,7 +3964,7 @@ void SPL_EMITTER_DrawParticles(struct RigObject *o)
  * descriptor's halfword (bits 8..9, spelled as the shift pair `lsl #23` /
  * `lsr #30`), and walks the singly linked list at block+0x14 calling it.
  *
- * Cases 3 and 4 share SPL_EMITTER_UpdateFrameMainEx, and the `cmp r0, #4` says the switch has
+ * Cases 3 and 4 share SPL_EMITTER_DrawChildDirectionalPolygon, and the `cmp r0, #4` says the switch has
  * exactly five arms, none of them empty; a sixth arm makes the table one entry
  * longer and shifts every branch.
  *
@@ -3984,14 +3984,14 @@ void SPL_EMITTER_DrawParticles(struct RigObject *o)
  * ZERO concrete mismatches.
  *
  * Three of the five relocation sites are ABS32 pool words at +0x00D8/DC/E4
- * naming SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_DrawChildDirectionalBillboard and SPL_EMITTER_UpdateFrameMainEx.  Each is an unfiled
+ * naming SPL_EMITTER_DrawChildBillboard, SPL_EMITTER_DrawChildDirectionalBillboard and SPL_EMITTER_DrawChildDirectionalPolygon.  Each is an unfiled
  * 3D-rig row (see docs/FRONTEND-PINS.md, "The 3D rig unit"), so neither the
  * `matched` class nor `literal` has a witness: this function's own pool at
  * 0x0205311C is the only place in the image those words appear, and the
  * sibling at 0x0205312C carries a DISJOINT handler set (0x02055FD4,
  * 0x02055498, 0x02054A68, 0x0205429C), so it cannot attest them either.
- * Filing any one of the three (SPL_EMITTER_UpdateFrameEx is the highest-value) promotes
- * this file toward EXACT with no change to the C.  SPL_EMITTER_UpdateFrameA68Ex already
+ * Filing any one of the three (SPL_EMITTER_DrawChildBillboard is the highest-value) promotes
+ * this file toward EXACT with no change to the C.  SPL_EMITTER_DrawChildPolygon already
  * resolves `matched x1`.
  *
  * Verified with:
@@ -4012,7 +4012,7 @@ void SPL_EMITTER_DrawChildParticles(struct RigObject *o)
 
     switch (s->hw->hw.kind) {
     case 0:
-        fn = SPL_EMITTER_UpdateFrameEx;
+        fn = SPL_EMITTER_DrawChildBillboard;
         break;
     case 1:
 #ifdef __MWERKS__
@@ -4022,13 +4022,13 @@ void SPL_EMITTER_DrawChildParticles(struct RigObject *o)
 #endif
         break;
     case 2:
-        fn = SPL_EMITTER_UpdateFrameA68Ex;
+        fn = SPL_EMITTER_DrawChildPolygon;
         break;
     case 3:
-        fn = SPL_EMITTER_UpdateFrameMainEx;
+        fn = SPL_EMITTER_DrawChildDirectionalPolygon;
         break;
     case 4:
-        fn = SPL_EMITTER_UpdateFrameMainEx;
+        fn = SPL_EMITTER_DrawChildDirectionalPolygon;
         break;
     }
 

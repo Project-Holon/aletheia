@@ -51,7 +51,7 @@
  *   GAME_DATA_GetSeason  0x02012984  thumb
  *   FIELD_G3D_MAPPER_Create  0x0218C9E8  thumb
  *   GFL_USE_AddMainTask  0x020056A0  thumb
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   FIELD_TASK_MANAGER_Create  0x021C6D10  thumb
  *   FLD_VREQ_Create  0x021D317C  thumb
@@ -72,7 +72,7 @@
  *   FIELD_NOGRID_MAPPER_Create  0x021BB1F4  thumb  ov021
  *   FIELD_PALACE_SYS_Create  0x021D33A8  thumb  ov021
  *   FIELD_G3D_MAPPER_GetBuildModel  0x0218DC6C  thumb  ov021
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   FIELD_PALACE_SYS_GetPalTable  0x021D33F8  thumb  ov021
  *   FIELD_BUILDMODEL_LoadArea  0x0218B8AC  thumb  ov021
  *   FIELD_G3DOBJ_SetPalTable  0x021C6534  thumb  ov021
@@ -868,7 +868,7 @@ int FIELDMAP_SeqInitSystem(struct GameSystem *gameSystem, FieldMap *fieldMap)
     FIELDMAP_CreateG3dResources(fieldMap);
     fieldMap->g3dMapper = FIELD_G3D_MAPPER_Create(fieldMap->heapId, GAME_DATA_GetSeason(fieldMap->gameData));
     fieldMap->vblankTcb = (struct TcbTask *)GFL_USE_AddMainTask(FIELDMAP_VBlankTask, fieldMap, 0);
-    fieldMap->tcblWork = GFL_HEAP_Alloc(heapId, TCB_GetTaskOffset(0x20), 0, sFieldMapSourceName, 0x26B);
+    fieldMap->tcblWork = GFL_HEAP_Alloc(heapId, TCB_GetSystemSize(0x20), 0, sFieldMapSourceName, 0x26B);
     fieldMap->tcblSys = TCB_Init(0x20, fieldMap->tcblWork);
     fieldMap->taskManager = FIELD_TASK_MANAGER_Create(0xA, fieldMap->heapId);
     fieldMap->vreq = FLD_VREQ_Create(fieldMap->heapId);
@@ -901,7 +901,7 @@ int FIELDMAP_SeqCreateSubsystems(struct GameSystem *gameSystem, FieldMap *fieldM
         fieldMap->nogridMapper = FIELD_NOGRID_MAPPER_Create((u32)fieldMap->heapId, fieldMap->camera, fieldMap->sceneArea, fieldMap->sceneAreaLoader);
         fieldMap->palaceSys = FIELD_PALACE_SYS_Create(fieldMap->heapId, gameSystem, fieldMap, fieldMap->zoneId);
         buildModel = FIELD_G3D_MAPPER_GetBuildModel(fieldMap->g3dMapper);
-        FIELDMAP_SetupMapperParam(fieldMap->zoneId, fieldMap->areaData, &fieldMap->mapperParam, GAME_DATA_GetFieldWork(fieldMap->gameData));
+        FIELDMAP_SetupMapperParam(fieldMap->zoneId, fieldMap->areaData, &fieldMap->mapperParam, GAME_DATA_GetMapMatrix(fieldMap->gameData));
         GAMESYSTEM_GetGameComm(fieldMap->gameSystem);
         palTable = FIELD_PALACE_SYS_GetPalTable(fieldMap->palaceSys);
         FIELD_BUILDMODEL_LoadArea(buildModel, (s32)fieldMap->zoneId, fieldMap->areaData, palTable);
@@ -1694,7 +1694,7 @@ u32 FIELDMAP_CheckZoneBoundary(FieldMap *fieldMap)
     int zoneId;
 
     location = &fieldMap->location;
-    mapMatrix = GAME_DATA_GetFieldWork(fieldMap->gameData);
+    mapMatrix = GAME_DATA_GetMapMatrix(fieldMap->gameData);
     ZONEDATA_GetLocationVec((Location *)location, &pos);
     if (MAP_MATRIX_IsInRangeByPos(mapMatrix, pos.x, pos.z) == 1) {
         zoneId = MAP_MATRIX_GetZoneIdByPos(mapMatrix, pos.x, pos.z);
@@ -1717,7 +1717,7 @@ void FIELDMAP_ChangeZone(FieldMap *fieldMap)
     gameData = GAMESYSTEM_GetGameData(fieldMap->gameSystem);
     eventData = GAME_DATA_GetEventData(gameData);
     mmdlSys = fieldMap->mmdlSys;
-    mapMatrix = GAME_DATA_GetFieldWork(fieldMap->gameData);
+    mapMatrix = GAME_DATA_GetMapMatrix(fieldMap->gameData);
     GFL_NET_SetDeviceModeIfRunning(2);
     EFFECT_ENCOUNT_Reset(fieldMap->encount);
     ZONEDATA_GetLocationVec((Location *)location, &pos);

@@ -24,7 +24,7 @@
  *   PALANM_LoadArcPaletteToSlotAt 0x020215EC thumb
  *   PALANM_CopyToSlot 0x020215BC thumb
  *   BG_SYS_SetTileEntry 0x02041300 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   ARC_UTIL_UploadBgPaletteFromArchive 0x0204989C arm
  *   BMP_WIN_Create 0x020450F0 arm
  *   BMP_WIN_GetBmp 0x02045770 arm
@@ -615,7 +615,7 @@ void BTLV_SCU_SetupDisplay(BtlvScu *scu)
     zero = 0;
     PALANM_CopyToSlot(BTLV_EFFECT_GetPalanm(), &zero, 0, 0, 2);
     BG_SYS_SetTileEntry(1, 0, 0, 0, 0x20, 0x20, 0x11);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     frameTile = BTLV_SCU_LoadArcTiles(scu, 0xb, 0x59, 1);
     scu->msgTile = BTLV_SCU_LoadArcTiles(scu, 0xb, 0xd5, 3);
     ARC_UTIL_UploadBgPaletteFromArchive(0xb, 0xd7, 2, 0, 0, 0, scu->heapId);

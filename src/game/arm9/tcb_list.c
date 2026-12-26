@@ -1,7 +1,7 @@
 /*
  * file:     tcb_list.c
  * unit:     yes
- * function: TCB_BuildFreeStack, TCB_AllocTask, TCB_FreeTask, TCB_GetTaskOffset, TCB_Init, TCB_Reset, TCB_Main, TCB_Noop, TCB_AddTask, TCB_InsertTask, TCB_DeleteTask
+ * function: TCB_BuildFreeStack, TCB_AllocTask, TCB_FreeTask, TCB_GetSystemSize, TCB_Init, TCB_Reset, TCB_Main, TCB_Noop, TCB_AddTask, TCB_InsertTask, TCB_DeleteTask
  * address:  0x02030BD4
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -50,7 +50,7 @@ struct TcbTask *TCB_AllocTask(struct TcbSystem *sys);
 
 u32 TCB_FreeTask(struct TcbSystem *sys, struct TcbTask *task);
 
-u32 TCB_GetTaskOffset(u32 idx);
+u32 TCB_GetSystemSize(u32 idx);
 
 struct TcbSystem *TCB_Init(u32 capacity, struct TcbSystem *sys);
 
@@ -191,10 +191,10 @@ u32 TCB_FreeTask(struct TcbSystem *sys, struct TcbTask *task)
  * element. No relocations.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/TCB_GetTaskOffset.c \
- *       --func TCB_GetTaskOffset --addr 0x02030CB0 --cc 1.1p1
+ *   python tools/match.py one --src src/matched/TCB_GetSystemSize.c \
+ *       --func TCB_GetSystemSize --addr 0x02030CB0 --cc 1.1p1
  */
-u32 TCB_GetTaskOffset(u32 idx)
+u32 TCB_GetSystemSize(u32 idx)
 {
     return (idx << 5) + 0x38;
 }

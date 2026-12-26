@@ -758,7 +758,7 @@
     "method": "reclass"
    },
    "020773D0": {
-    "name": "CARDi_GetRomCacheBuffer",
+    "name": "CARDi_GetOwnSignature",
     "size": 8,
     "lib": "libcard.TWL.HYB.a",
     "member": "card_rom.o|card_pullout.o",

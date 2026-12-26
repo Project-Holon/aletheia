@@ -1,5 +1,5 @@
 /*
- * function: CARDi_GetRomCacheBuffer
+ * function: CARDi_GetOwnSignature
  * address:  0x020773D0
  * packet:   pkt_020773D0
  * region:   arm9
@@ -18,7 +18,7 @@
 
 extern char g_0215086C[];
 
-void *CARDi_GetRomCacheBuffer(void)
+void *CARDi_GetOwnSignature(void)
 {
     return g_0215086C;
 }

@@ -1,7 +1,7 @@
 /*
  * file:     trcard_sys.c
  * unit:     yes
- * function: TRCARD_SYS_RunChildProc, TRCARD_SYS_Init, TRCARD_SYS_InitMinimal, TRCARD_SYS_Main, TRCARD_SYS_Exit, TRCARD_SYS_ExitMinimal, TRCARD_SYS_StateChooseScreen, TRCARD_SYS_StateStartCardProc, TRCARD_SYS_StateWaitCardProc, TRCARD_SYS_StateStartEditProc, TRCARD_SYS_StateWaitEditProc, TRCARD_SYS_StateStartBadgeProc, TRCARD_SYS_StateWaitBadgeProc, TRCARD_SYS_SumCappedRecords, TRCARD_SYS_BuildProfile, TRCARD_SYS_CreateViewWork, TRCARD_SYS_CreateEditWork, TRCARD_SYS_CountStars, TRCARD_SYS_ScrCmdSetRecordFlag36, TRCARD_SYS_ScrCmdStartFieldProc, TRCARD_SYS_ScrCmdRunScriptTask, TRCARD_SYS_SetRecordFlag36
+ * function: TRCARD_SYS_RunChildProc, TRCARD_SYS_Init, TRCARD_SYS_InitMinimal, TRCARD_SYS_Main, TRCARD_SYS_Exit, TRCARD_SYS_ExitMinimal, TRCARD_SYS_StateChooseScreen, TRCARD_SYS_StateStartCardProc, TRCARD_SYS_StateWaitCardProc, TRCARD_SYS_StateStartEditProc, TRCARD_SYS_StateWaitEditProc, TRCARD_SYS_StateStartBadgeProc, TRCARD_SYS_StateWaitBadgeProc, TRCARD_SYS_SumCappedRecords, TRCARD_SYS_BuildProfile, TRCARD_SYS_CreateViewWork, TRCARD_SYS_CreateEditWork, TRCARD_SYS_CountStars, TRCARD_SYS_ScrCmdSetTimeEffectPending, TRCARD_SYS_ScrCmdStartFieldProc, TRCARD_SYS_ScrCmdRunScriptTask, TRCARD_SYS_SetTimeEffectPending
  * address:  0x0216F088
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -235,10 +235,10 @@ void TRCARD_SYS_BuildProfile(TrainerCardProfile *out, void *save, int mode, int 
 ViewWork *TRCARD_SYS_CreateViewWork(void *cardData, u32 heapId, void *profile);
 EditWork *TRCARD_SYS_CreateEditWork(void *cardData, u8 *profile, u32 heapId);
 int TRCARD_SYS_CountStars(void *save);
-int TRCARD_SYS_ScrCmdSetRecordFlag36(void *unused, void *scriptCtx);
+int TRCARD_SYS_ScrCmdSetTimeEffectPending(void *unused, void *scriptCtx);
 int TRCARD_SYS_ScrCmdStartFieldProc(void *unused, void *scriptCtx);
 int TRCARD_SYS_ScrCmdRunScriptTask(void *unused, void *scriptCtx);
-void TRCARD_SYS_SetRecordFlag36(void *gameSystem);
+void TRCARD_SYS_SetTimeEffectPending(void *gameSystem);
 extern char d_02172B64[];
 extern const struct ProcData d_021725FC;
 extern const struct ProcData gPmsInputProcData;
@@ -688,12 +688,12 @@ int TRCARD_SYS_CountStars(void *save)
     return n;
 }
 
-int TRCARD_SYS_ScrCmdSetRecordFlag36(void *unused, void *scriptCtx)
+int TRCARD_SYS_ScrCmdSetTimeEffectPending(void *unused, void *scriptCtx)
 {
     void *gameSystem;
 
     gameSystem = SCRCMD_WORK_GetGameSystem(scriptCtx);
-    TRCARD_SYS_SetRecordFlag36(gameSystem);
+    TRCARD_SYS_SetTimeEffectPending(gameSystem);
     return 0;
 }
 
@@ -723,7 +723,7 @@ int TRCARD_SYS_ScrCmdRunScriptTask(void *unused, void *scriptCtx)
  * Extent: two-byte zero alignment padding at 0216F916.
  * Interface: the call explicitly supplies r1=0x36 even though the leaf reads only r0.
  */
-void TRCARD_SYS_SetRecordFlag36(void *gameSystem)
+void TRCARD_SYS_SetTimeEffectPending(void *gameSystem)
 {
     *GIMMICK_WORK_GetWork((struct GimmickWork *)GAME_DATA_GetFieldSave(GAMESYSTEM_GetGameData(gameSystem)), 0x36) = 1;
 }

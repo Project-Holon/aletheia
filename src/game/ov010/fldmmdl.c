@@ -18,7 +18,7 @@
  *   GFL_HEAP_Free  0x020307B0  arm
  *   MI_CpuFill8    0x02082BCC  arm
  *   d_02172B48     0x02172B48  data  ov010  a1
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   ARC_TOOL_CreateHandle  0x020490F4  arm
  *   TCB_Noop  0x02030DA4  arm
@@ -367,7 +367,7 @@ void FLDMMDL_SetupSysProc(MmdlSys *sys, int heapId, void *gameData, void *fieldM
     sys->heapId = heapId;
     sys->gameData = gameData;
     sys->fieldMap = fieldMap;
-    tcbWork = GFL_HEAP_Alloc(heapId, TCB_GetTaskOffset(sys->mmdlMax), 0, d_02172B48, 0x109);
+    tcbWork = GFL_HEAP_Alloc(heapId, TCB_GetSystemSize(sys->mmdlMax), 0, d_02172B48, 0x109);
     mmdlMax = sys->mmdlMax;
     sys->tcbSysWork = tcbWork;
     sys->tcbSys = TCB_Init(mmdlMax, tcbWork);

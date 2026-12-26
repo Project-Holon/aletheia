@@ -19,7 +19,7 @@
  *   func_02049B68 0x02049B68 arm
  *   func_02049658 0x02049658 arm
  *   func_020498F4 0x020498F4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   func_02049740 0x02049740 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
  *   sResultDisplayConfig 0x021B8964 data ov105 a4
@@ -41,7 +41,7 @@ extern void *func_020490F4(unsigned int id, unsigned int heap);
 extern void func_02049B68(void *,int,int,int,int,int);
 extern void func_02049658(void *,int,int,int,int,int,int);
 extern void func_020498F4(void *,int,int,int,int,int,int);
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 extern void *func_02049740(void *,int,int,int,int,int);
 extern void ARC_TOOL_DeleteHandle(void *);
 extern const u8 sResultDisplayConfig[],sResultBackgroundTemplates[];
@@ -67,7 +67,7 @@ void IRC_RESULT_InitBackgrounds(void **p,int heap)
     func_020498F4(archive,4,6,0,0,0,heap);
     func_020498F4(archive,46,4,0,0,0,heap);
     func_020498F4(archive,14,1,0,0,0,heap);
-    BG_SYS_Init(5,0,1,0);
+    BG_SYS_FillTiles(5,0,1,0);
     *p=func_02049740(archive,49,5,0,0,heap);
     ARC_TOOL_DeleteHandle(archive);
 }

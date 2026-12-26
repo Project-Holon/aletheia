@@ -1,7 +1,7 @@
 /*
  * file:     billboard.c
  * unit:     yes
- * function: BILLBOARD_Create, BILLBOARD_Delete, BILLBOARD_SetFixedNormal, BILLBOARD_SetScale, BILLBOARD_SetDiffuse, BILLBOARD_SetAmbient, BILLBOARD_SetSpecular, BILLBOARD_SetEmission, BILLBOARD_SetPolyIdBase, BILLBOARD_SetQuadShape, BILLBOARD_SetImageOffset, BILLBOARD_GetImageSizeFromFlags, BILLBOARD_FindFreeImage, BILLBOARD_BindImageResource, BILLBOARD_SetImageFormat, BILLBOARD_AddImage, BILLBOARD_AddImageFromArchive, BILLBOARD_AddImageFromVramKeys, BILLBOARD_TrimImageResource, BILLBOARD_DeleteImage, BILLBOARD_ReleaseImageVramIfUsed, BILLBOARD_ReleaseImageVram, BILLBOARD_DeleteAllImages, BILLBOARD_GetImageVramAddr, BILLBOARD_GetImagePlttVramOffset, BILLBOARD_GetImageTexKey, BILLBOARD_SetImageTexAddr, BILLBOARD_GetImagePlttKey, BILLBOARD_CalcImageFrameRange, BILLBOARD_AddElem, BILLBOARD_FreeElem, BILLBOARD_GetElemId, BILLBOARD_SetElemId, BILLBOARD_SetElemPos, BILLBOARD_GetElemCell, BILLBOARD_SetElemCell, BILLBOARD_SetElemScale, BILLBOARD_SetElemAlpha, BILLBOARD_SetElemPolyId, BILLBOARD_GetElemVisible, BILLBOARD_SetElemVisible, BILLBOARD_GetElemFlipS, BILLBOARD_SetElemFlipS, BILLBOARD_SetElemFlipT, BILLBOARD_SetElemRotZ, BILLBOARD_Draw
+ * function: BILLBOARD_Create, BILLBOARD_Delete, BILLBOARD_SetFixedNormal, BILLBOARD_SetScale, BILLBOARD_SetDiffuse, BILLBOARD_SetAmbient, BILLBOARD_SetSpecular, BILLBOARD_SetEmission, BILLBOARD_SetPolyIdBase, BILLBOARD_SetQuadShape, BILLBOARD_SetImageOffset, BILLBOARD_GetImageSizeFromFlags, BILLBOARD_FindFreeImage, BILLBOARD_BindImageResource, BILLBOARD_SetImageFormat, BILLBOARD_AddImage, BILLBOARD_AddImageFromArchive, BILLBOARD_AddImageFromVramKeys, BILLBOARD_TrimImageResource, BILLBOARD_DeleteImage, BILLBOARD_ReleaseImageVramIfUsed, BILLBOARD_ReleaseImageVram, BILLBOARD_DeleteAllImages, BILLBOARD_GetImageVramAddr, BILLBOARD_GetImagePlttVramOffset, BILLBOARD_GetImageTexKey, BILLBOARD_SetImageTexAddr, BILLBOARD_GetImagePlttKey, BILLBOARD_CalcImageFrameRange, BILLBOARD_AddElem, BILLBOARD_FreeElem, BILLBOARD_GetElemImageIndex, BILLBOARD_SetElemImageIndex, BILLBOARD_SetElemPos, BILLBOARD_GetElemCell, BILLBOARD_SetElemCell, BILLBOARD_SetElemScale, BILLBOARD_SetElemAlpha, BILLBOARD_SetElemPolyId, BILLBOARD_GetElemVisible, BILLBOARD_SetElemVisible, BILLBOARD_GetElemFlipS, BILLBOARD_SetElemFlipS, BILLBOARD_SetElemFlipT, BILLBOARD_SetElemRotZ, BILLBOARD_Draw
  * address:  0x0204EBD4
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -472,9 +472,9 @@ s32 BILLBOARD_AddElem(struct BbBoard *board, u32 imageIndex, u16 scaleX, u16 sca
 
 void BILLBOARD_FreeElem(struct BbBoard *board, u32 elemIndex);
 
-void BILLBOARD_GetElemId(struct BbBoard *board, u32 elemIndex, u16 *outImageIndex);
+void BILLBOARD_GetElemImageIndex(struct BbBoard *board, u32 elemIndex, u16 *outImageIndex);
 
-void BILLBOARD_SetElemId(struct BbBoard *board, u32 elemIndex, u16 *imageIndex);
+void BILLBOARD_SetElemImageIndex(struct BbBoard *board, u32 elemIndex, u16 *imageIndex);
 
 void BILLBOARD_SetElemPos(struct BbBoard *board, int elemIndex, VecFx32 *pos);
 
@@ -888,7 +888,7 @@ void BILLBOARD_FreeElem(struct BbBoard *board, u32 elemIndex)
  * equal `lsl #0x12` / `lsr #0x12`, and the stride is spelled as byte
  * arithmetic so it comes out as `mul` rather than `mla`.
  */
-void BILLBOARD_GetElemId(struct BbBoard *board, u32 elemIndex, u16 *outImageIndex)
+void BILLBOARD_GetElemImageIndex(struct BbBoard *board, u32 elemIndex, u16 *outImageIndex)
 {
     *outImageIndex = ((struct BbElem *)((u8 *)board->elems + elemIndex * sizeof(struct BbElem)))->imageIndex;
 }
@@ -898,7 +898,7 @@ void BILLBOARD_GetElemId(struct BbBoard *board, u32 elemIndex, u16 *outImageInde
  * from the caller's u16. The compiler reuses the inverted mask it already
  * needed as `lsr #18` rather than materialising 0x3fff twice.
  */
-void BILLBOARD_SetElemId(struct BbBoard *board, u32 elemIndex, u16 *imageIndex)
+void BILLBOARD_SetElemImageIndex(struct BbBoard *board, u32 elemIndex, u16 *imageIndex)
 {
     u16 *packed = (u16 *)((u8 *)board->elems + elemIndex * sizeof(struct BbElem));
 

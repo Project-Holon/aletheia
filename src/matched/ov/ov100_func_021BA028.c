@@ -17,7 +17,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   CLACT_VBlankSystem 0x0204A648 arm
  *   gIrcBattleMatchVramBanks 0x021BB6F0 data a4
  *   gIrcBattleMatchDispConfig 0x021BB6B0 data a4
@@ -42,7 +42,7 @@ extern void BG_SYS_SetSubVisiblePlanes(u32 planes);
 extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type);
 extern void BG_SYS_SetTileEntry(int,int,int,int,u8,u8,u8);
 extern void BG_SYS_PushTile(u32 index);
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 void IRCBATTLEMATCH_SetupDisplay(char *a0) {
  BG_SYS_SetVramBanks((const struct DispVram *)gIrcBattleMatchVramBanks);BG_SYS_SetGraphicsMode((struct DispConfig *)gIrcBattleMatchDispConfig);
  BG_SYS_SetMainVisiblePlanes(0);BG_SYS_SetSubVisiblePlanes(0);
@@ -50,7 +50,7 @@ void IRCBATTLEMATCH_SetupDisplay(char *a0) {
  {struct BgTemplate t=gIrcBattleMatchBgTemplate1;BG_SYS_InitBgLayer(1,&t,0);BG_SYS_SetTileEntry(1,0,0,0,32,32,17);BG_SYS_PushTile(1);}
  {struct BgTemplate t=gIrcBattleMatchBgTemplate4;BG_SYS_InitBgLayer(4,&t,0);BG_SYS_SetTileEntry(4,0,0,0,32,32,17);}
  {struct BgTemplate t=gIrcBattleMatchBgTemplate5;BG_SYS_InitBgLayer(5,&t,0);BG_SYS_SetTileEntry(5,0,0,0,32,32,17);BG_SYS_PushTile(5);}
- {struct BgTemplate t=gIrcBattleMatchBgTemplate6;BG_SYS_InitBgLayer(6,&t,0);BG_SYS_Init(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,32,17);BG_SYS_PushTile(6);}
+ {struct BgTemplate t=gIrcBattleMatchBgTemplate6;BG_SYS_InitBgLayer(6,&t,0);BG_SYS_FillTiles(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,32,17);BG_SYS_PushTile(6);}
  {struct BgTemplate t=gIrcBattleMatchBgTemplate7;BG_SYS_InitBgLayer(7,&t,0);BG_SYS_SetTileEntry(7,0,0,0,32,32,17);BG_SYS_PushTile(7);}
 }
 extern void CLACT_VBlankSystem(void);

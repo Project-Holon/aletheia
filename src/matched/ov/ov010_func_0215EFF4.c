@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_SoftBoiledEventMain
+ * function: MOVE_POKEMON_RuinsFlashEventMain
  * address:  0x0215EFF4
  * packet:   pkt_ov010_0215EFF4
  * region:   ov010
@@ -39,7 +39,7 @@ extern void *SCRIPT_SYS_CallScriptEvent(void *a, u32 id, u32 b, u32 c, u32 d);
 extern int SCRIPT_WORK_SetParams(int a, int b, int c, int d, u16 e);
 extern int SCRIPT_SYS_ChangeScriptEvent(int a0, int a1, int a2, int a3);
 
-int MOVE_POKEMON_SoftBoiledEventMain(void *a, int *st, struct C *c)
+int MOVE_POKEMON_RuinsFlashEventMain(void *a, int *st, struct C *c)
 {
     u32 h;
     u32 x;

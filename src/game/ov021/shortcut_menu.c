@@ -19,7 +19,7 @@
  *   MI_CpuFill8  0x02082BCC  arm
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
  *   BG_SYS_FreeSlot  0x020414AC  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   CLACT_CreateUnit  0x0204B100  arm
  *   ARC_TOOL_CreateHandle  0x020490F4  arm
  *   ARC_UTIL_UploadPaletteFromHandleWhole  0x02049B68  arm
@@ -282,7 +282,7 @@ ShortcutMenu *SHORTCUT_MENU_Create(void *gameSystem, int mode, const u16 *savedS
     menu->savedState = savedState;
     BG_SYS_InitBgLayer(1, (const struct BgTemplate *)gShortcutMenuBgTemplate, 0);
     BG_SYS_FreeSlot(1);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     menu->actorBank = CLACT_CreateUnit(8, 0, heapId);
     tileBase = 0x80;
     resArchive = ARC_TOOL_CreateHandle(0x80, heapId);

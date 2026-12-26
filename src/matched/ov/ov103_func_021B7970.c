@@ -21,7 +21,7 @@
  *   func_02049658 0x02049658 arm
  *   func_020498F4 0x020498F4 arm
  *   IRC_COMPATIBLE_TOUCH_TEST_LoadGuideScreens 0x021B9060 thumb ov103
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   func_02049740 0x02049740 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
  *   func_0207D63C 0x0207D63C arm
@@ -48,7 +48,7 @@ extern void func_02049B68(void *, u32, u32, u32, u32, u16);
 extern u32 func_02049658(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u16 g);
 extern void func_020498F4(void *, u32, u32, u32, u32, u32, u16);
 extern void IRC_COMPATIBLE_TOUCH_TEST_LoadGuideScreens(int, u16);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern u32 func_02049740(void *, u32, u32, u32, u32, u16);
 extern void ARC_TOOL_DeleteHandle(void *);
 extern void func_0207D63C(int, int, int, int, int);
@@ -79,7 +79,7 @@ void IRC_COMPATIBLE_TOUCH_TEST_InitBackgrounds(u32 *p, u16 heap)
     func_020498F4(arc, 45, 4, 0, 0, 0, heap);
     func_020498F4(arc, 7, 2, 0, 0, 0, heap);
     IRC_COMPATIBLE_TOUCH_TEST_LoadGuideScreens(1, heap);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     p[0] = func_02049740(arc, 49, 5, 0, 0, heap);
     ARC_TOOL_DeleteHandle(arc);
     func_0207D63C(0x04000050, 5, 12, 13, 8);

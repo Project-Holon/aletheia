@@ -22,7 +22,7 @@
  *   MI_CpuFill8  0x02082BCC  arm
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
  *   BG_SYS_FreeSlot  0x020414AC  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   CLACT_CreateUnit  0x0204B100  arm
  *   func_020490F4  0x020490F4  arm
  *   func_02049B68  0x02049B68  arm
@@ -69,7 +69,7 @@ extern void MI_CpuFill8(void *p, int v, int n);
 struct BgTemplate;
 extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type);
 extern void BG_SYS_FreeSlot(int);
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 struct Bank;
 struct GfFont;
 struct MsgBank;
@@ -115,7 +115,7 @@ char *SHORTCUT_MENU_Create(void *a0, int mode, const u16 *a2, u16 a3, u16 heap)
     *(const u16 * *)&((struct Obj00960 *)p)->f7C = a2;
     BG_SYS_InitBgLayer(1, (const struct BgTemplate *)gShortcutMenuBgTemplate, 0);
     BG_SYS_FreeSlot(1);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     ((struct Obj00960 *)p)->f4C = (u32)CLACT_CreateUnit(8, 0, heap);
     x = 0x80;
     arc = func_020490F4(0x80, heap);

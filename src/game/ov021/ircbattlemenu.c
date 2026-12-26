@@ -32,7 +32,7 @@
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
  *   BG_SYS_FreeSlot  0x020414AC  arm
  *   BG_SYS_SetPlaneVisible  0x02040588  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   sBgTemplateMain0     0x021D40A0  data  ov021  a4
  *   sBgTemplateMain1     0x021D40C0  data  ov021  a4
  *   sBgTemplateSub0     0x021D40E0  data  ov021  a4
@@ -533,7 +533,7 @@ void IRCBATTLEMENU_InitBgLayers(IrcBattleMenuWork *work)
     subBg1 = sBgTemplateSub1;
     BG_SYS_InitBgLayer(5, &subBg1, 0);
     BG_SYS_SetPlaneVisible(5, 1);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(5);
     subBg2 = sBgTemplateSub2;

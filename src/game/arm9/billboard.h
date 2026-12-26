@@ -45,8 +45,8 @@ void BILLBOARD_GetImagePlttKey(struct BbBoard *board, int imageIndex, u32 *outPl
 void BILLBOARD_CalcImageFrameRange(struct BbBoard *board, u32 imageIndex, int frame, int *outOffset, int *outFrameSize, u8 useFrameIndex);
 s32 BILLBOARD_AddElem(struct BbBoard *board, u32 imageIndex, u16 scaleX, u16 scaleY, VecFx32 *pos, u8 alpha, u32 light, u32 facingMode);
 void BILLBOARD_FreeElem(struct BbBoard *board, u32 elemIndex);
-void BILLBOARD_GetElemId(struct BbBoard *board, u32 elemIndex, u16 *outImageIndex);
-void BILLBOARD_SetElemId(struct BbBoard *board, u32 elemIndex, u16 *imageIndex);
+void BILLBOARD_GetElemImageIndex(struct BbBoard *board, u32 elemIndex, u16 *outImageIndex);
+void BILLBOARD_SetElemImageIndex(struct BbBoard *board, u32 elemIndex, u16 *imageIndex);
 void BILLBOARD_SetElemPos(struct BbBoard *board, int elemIndex, VecFx32 *pos);
 void BILLBOARD_GetElemCell(struct BbBoard *board, int elemIndex, u16 *outCell);
 void BILLBOARD_SetElemCell(struct BbBoard *board, int elemIndex, u16 *cell);

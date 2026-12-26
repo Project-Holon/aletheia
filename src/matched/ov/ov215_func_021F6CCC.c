@@ -12,7 +12,7 @@
  *   MCSS_GetAnimCtrl 0x02015EE8 thumb
  *   NNS_G2dRestartMCAnimation 0x02064CBC arm
  *   MCSS_ResetAnmStopFlag 0x02015E4C thumb
- *   NNS_G2dSetCellAnimationParam 0x02063000 arm
+ *   NNS_G2dSetAnimCtrlCallBackFunctor 0x02063000 arm
  *   MCSS_TOOL_SetAnimeStopCallback 0x020173B4 thumb
  *   EGG_DEMO_VIEW_OnAnimStop 0x021F6D0C thumb ov215
  */
@@ -25,7 +25,7 @@ extern void *MCSS_GetAnimCtrl(void *);
 struct Obj;
 extern void NNS_G2dRestartMCAnimation(struct Obj *x);
 extern void MCSS_ResetAnmStopFlag(void *);
-extern void NNS_G2dSetCellAnimationParam(int p0, int p1, int p2, int p3);
+extern void NNS_G2dSetAnimCtrlCallBackFunctor(int p0, int p1, int p2, int p3);
 extern int MCSS_TOOL_SetAnimeStopCallback(int a0);
 extern int EGG_DEMO_VIEW_OnAnimStop(char *);
 void EGG_DEMO_VIEW_PlayAnim(char *p,unsigned flag,int enable)
@@ -36,7 +36,7 @@ void EGG_DEMO_VIEW_PlayAnim(char *p,unsigned flag,int enable)
     NNS_G2dRestartMCAnimation(obj);
     MCSS_ResetAnmStopFlag(((struct Obj06707 *)p)->f34);
     if(enable) {
-        NNS_G2dSetCellAnimationParam((int)obj,1,(int)p,(int)EGG_DEMO_VIEW_OnAnimStop);
+        NNS_G2dSetAnimCtrlCallBackFunctor((int)obj,1,(int)p,(int)EGG_DEMO_VIEW_OnAnimStop);
         ((struct Obj06707 *)p)->f38=0;
     } else MCSS_TOOL_SetAnimeStopCallback((int)(((struct Obj06707 *)p)->f34));
 }

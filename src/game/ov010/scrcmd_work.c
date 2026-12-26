@@ -98,7 +98,7 @@
  *   GAME_DATA_SetSpecialLocation  0x0201289C  thumb
  *   MAP_REPLACE_SetFlag  0x02159F28  thumb  ov010
  *   MAP_MATRIX_ApplyReplace  0x02159CC4  thumb  ov010
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   ZONEDATA_GetMatrixId  0x02013B44  thumb
  *   MAP_REPLACE_CheckFlag  0x02159F54  thumb  ov010
  *   POKE_TOOL_Create  0x020173F0  thumb
@@ -261,7 +261,7 @@ extern void GAME_DATA_SetWarpId(struct GameData *gameData, int warpId); /* origi
 #else
 extern void GAME_DATA_SetWarpId(struct GameData*, u16);
 #endif
-extern struct MapMatrix *GAME_DATA_GetFieldWork(struct GameData *gameData);
+extern struct MapMatrix *GAME_DATA_GetMapMatrix(struct GameData *gameData);
 extern u8 GAME_DATA_GetSeason(struct GameData *gameData);
 extern void *GAME_DATA_GetEventWork(struct GameData *gameData);
 extern void *GAME_DATA_GetBoxManager(struct GameData *gameData);
@@ -980,7 +980,7 @@ int SCRCMD_WORK_CmdSetMapReplaceFlag(struct ScriptVm *vm, ScrcmdWork *work)
     u16 zoneId;
     MAP_REPLACE_SetFlag(gameData, replaceId, enable);
     if (applyNow != 0) {
-        mapMatrix = GAME_DATA_GetFieldWork(gameData);
+        mapMatrix = GAME_DATA_GetMapMatrix(gameData);
         zoneId = GAME_DATA_GetPlayerZoneId(GAME_DATA_GetMyPlayerWork(gameData));
         matrixId = ZONEDATA_GetMatrixId(zoneId);
         heapId = SCRCMD_WORK_GetHeapId(work);

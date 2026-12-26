@@ -85,7 +85,7 @@
    "status": "EXACT"
   },
   {
-   "name": "APP_ENV_GetOwnerColorAndBirthMonth",
+   "name": "APP_ENV_GetOwnerBirthday",
    "address": "0x0202EB60",
    "kind": "game",
    "region": "arm9",

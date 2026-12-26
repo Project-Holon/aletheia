@@ -1,5 +1,5 @@
 /*
- * function: TRCARD_SYS_SetRecordFlag36
+ * function: TRCARD_SYS_SetTimeEffectPending
  * address: 0x0216F900
  * packet: pkt_ov010_0216F900
  * region: ov010
@@ -24,4 +24,4 @@ typedef signed int     s32;
 typedef unsigned int   u32;
 struct Rec94;
 extern s32 *GIMMICK_WORK_GetSaveArea(struct Rec94 *p, u32 b);
-void TRCARD_SYS_SetRecordFlag36(void *p) { *GIMMICK_WORK_GetSaveArea((struct Rec94 *)GAME_DATA_GetFieldSave(GAMESYSTEM_GetGameData(p)), 0x36) = 1; }
+void TRCARD_SYS_SetTimeEffectPending(void *p) { *GIMMICK_WORK_GetSaveArea((struct Rec94 *)GAME_DATA_GetFieldSave(GAMESYSTEM_GetGameData(p)), 0x36) = 1; }

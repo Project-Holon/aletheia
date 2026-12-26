@@ -187,7 +187,7 @@
  *   MISC_SetBestScore 0x0200C18C thumb
  *   ZUKAN_SAVE_GetFromGameData  0x0200CA1C  thumb
  *   RECORD_AddCounter  0x02008DAC  thumb
- *   SAVE_EVENT_StoreTodayDate  0x0202F27C  thumb
+ *   SAVE_EVENT_SetMetDateToday  0x0202F27C  thumb
  *   BOX_SAVEDATA_AddPokemon  0x020074D8  thumb
  *   POKE_TOOL_CreateFromBoxParam  0x0201747C  thumb
  *   ZUKAN_SAVE_RegisterCaught  0x0200CDE0  thumb
@@ -1526,7 +1526,7 @@ void MB_COMM_SYS_RegisterReceivedMons(MbCommSysWork *p)
     }
     for (i = 0; i < received; i++) {
         mon = MB_COMM_SYS_GetMon(p->net, i);
-        SAVE_EVENT_StoreTodayDate(mon);
+        SAVE_EVENT_SetMetDateToday(mon);
         added = BOX_SAVEDATA_AddPokemon(party, mon);
         mon = POKE_TOOL_CreateFromBoxParam(mon, p->heapId);
         ZUKAN_SAVE_RegisterCaught(dex, mon);

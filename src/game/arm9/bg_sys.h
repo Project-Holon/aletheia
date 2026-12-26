@@ -39,7 +39,7 @@ void BG_SYS_DecodeTileSource(u32 index, const void *src, u32 mode, u32 offset);
 void BG_SYS_LoadTileData(int index, const void *src, u32 size, u32 tile);
 u32 BG_SYS_CreateTileRun(u32 index, const void *src, u32 size);
 void BG_SYS_InitRun(u8 layer, u32 size, u32 offset, u32 heapId);
-void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 void BG_SYS_FreeTiles(u32 idx, u32 count, u32 tile);
 void BG_SYS_LoadPltt(u32 bgId, void *src, u16 size, u16 offset);
 void BG_SYS_LoadPlttEntry(u32 bgId, u32 color);

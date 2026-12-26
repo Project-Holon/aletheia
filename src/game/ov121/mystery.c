@@ -136,7 +136,7 @@
  *   MYSTERY_UTIL_CreateDetailWindow 0x021DA4DC thumb ov121
  *   BG_SYS_ClearSlot 0x020414EC arm
  *   MYSTERY_UTIL_DeleteDetailWindow 0x021DA698 thumb ov121
- *   MYSTERY_UTIL_SetVoice 0x021DA6D0 thumb ov121
+ *   MYSTERY_UTIL_UpdateDetailInput 0x021DA6D0 thumb ov121
  *   MYSTERY_UTIL_CreateWindowList 0x021DA1BC thumb ov121
  *   d_021DF544 0x021DF544 data a4
  *   MYSTERY_UTIL_ClearWindowList 0x021DA2A8 thumb ov121
@@ -1583,7 +1583,7 @@ void MYSTERY_DeleteCardMenu(MysteryWork *p) {
 }
 
 int MYSTERY_PollCardMenu(MysteryWork *p) {
- int n=MYSTERY_UTIL_SetVoice(p->msgDialog);
+ int n=MYSTERY_UTIL_UpdateDetailInput(p->msgDialog);
  MYSTERY_RotateActors(&p->clact);
  return n;
 }

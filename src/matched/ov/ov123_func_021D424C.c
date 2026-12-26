@@ -19,7 +19,7 @@
  *   BG_SYS_PushTile 0x020409B4 arm
  *   BG_SYS_SetPriority 0x0204047C arm
  *   func_02040588 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  */
 typedef unsigned char u8;
@@ -38,7 +38,7 @@ extern void BG_SYS_FreeSlot(u32);
 extern void BG_SYS_PushTile(u32);
 extern void BG_SYS_SetPriority(int, u16);
 extern void func_02040588(unsigned char which, unsigned char enable);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern void BG_SYS_SetTileEntry(u32, u32, u32, u32, u8, u8, u8);
 void GSYNC_MENU_InitBgLayers(char *a0)
 {
@@ -55,7 +55,7 @@ void GSYNC_MENU_InitBgLayers(char *a0)
     BG_SYS_PushTile(4);
     b[2] = d_021DA6D0;
     BG_SYS_InitBgLayer(5, &b[2], 0);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 32, 32, 17);
     BG_SYS_PushTile(5);
     func_02040588(5, 1);

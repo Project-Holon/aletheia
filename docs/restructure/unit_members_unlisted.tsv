@@ -8,7 +8,7 @@ arm9	0x0201088C	src/matched/arm9/unit_0201088C.c	1 listed, 4 defined	GFL_NET_SAV
 arm9	0x02011590	src/matched/arm9/unit_02011590.c	1 listed, 5 defined	ICA_ANIME_IncFrameNoLoop,ICA_ANIME_SetFrame,ICA_ANIME_GetFrameNum,ICA_ANIME_GetFrame
 arm9	0x02012F68	src/matched/arm9/unit_02012F68.c	1 listed, 2 defined	GAME_DATA_SetExternalWork
 arm9	0x0201C6FC	src/matched/arm9/unit_0201C6FC.c	1 listed, 2 defined	PRINTSYS_PrintQue,PRINTSYS_SubmitJob
-arm9	0x02020E60	src/matched/arm9/unit_02020E60.c	1 listed, 7 defined	FILE_UTIL_GetItemCount,FILE_UTIL_GetBankCount,FILE_UTIL_GetBaseIndex,FILE_UTIL_Create_0F14,FILE_UTIL_LoadArcMember,FILE_UTIL_CreateArcTool0F34
+arm9	0x02020E60	src/matched/arm9/unit_02020E60.c	1 listed, 7 defined	FILE_UTIL_GetItemGfxArchiveId,FILE_UTIL_GetBankCount,FILE_UTIL_GetBaseIndex,FILE_UTIL_Create_0F14,FILE_UTIL_LoadArcMember,FILE_UTIL_CreateArcTool0F34
 arm9	0x02020F08	src/matched/arm9/unit_02020F08.c	1 listed, 5 defined	FILE_UTIL_GetBankCount,FILE_UTIL_GetBaseIndex,FILE_UTIL_Create_0F14,FILE_UTIL_LoadArcMember
 arm9	0x020260E0	src/matched/arm9/unit_020260E0.c	1 listed, 3 defined	CURSOR_MOVE_SetCurrent,CURSOR_MOVE_GetState
 arm9	0x02026124	src/matched/arm9/unit_02026124.c	1 listed, 3 defined	CURSOR_MOVE_SetSkipBit,CURSOR_MOVE_GetEntry

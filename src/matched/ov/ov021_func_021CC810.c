@@ -20,7 +20,7 @@
  *   PARTY_SELECT_LIST_CreateMenu  0x021CCEFC  thumb  ov021
  *   FIELD_MSGBG_IsPrintQueFinished  0x0219049C  thumb  ov021
  *   PARTY_SELECT_LIST_GetMenuResult  0x021CCF54  thumb  ov021
- *   PARTY_SELECT_LIST_ProcessMenu  0x021CCF48  thumb  ov021
+ *   PARTY_SELECT_LIST_DeleteMenu  0x021CCF48  thumb  ov021
  *   PARTY_SELECT_LIST_HideParty  0x021CD1AC  thumb  ov021
  *   PARTY_SELECT_LIST_DeleteTextWindow  0x021CCFD8  thumb  ov021
  */
@@ -44,7 +44,7 @@ extern int PARTY_SELECT_LIST_IsTextDone(u8 *p);
 extern void PARTY_SELECT_LIST_CreateMenu(u8 *p);
 extern int FIELD_MSGBG_IsPrintQueFinished(u8 *p);
 extern u32 PARTY_SELECT_LIST_GetMenuResult(u8 *p);
-extern void PARTY_SELECT_LIST_ProcessMenu(u8 *p);
+extern void PARTY_SELECT_LIST_DeleteMenu(u8 *p);
 extern void PARTY_SELECT_LIST_HideParty(Obj *p);
 extern void PARTY_SELECT_LIST_DeleteTextWindow(u8 *p);
 
@@ -69,7 +69,7 @@ int PARTY_SELECT_LIST_Main(Obj *p)
             r = PARTY_SELECT_LIST_GetMenuResult((u8 *)p);
             if (r == -1)
                 break;
-            PARTY_SELECT_LIST_ProcessMenu((u8 *)p);
+            PARTY_SELECT_LIST_DeleteMenu((u8 *)p);
             PARTY_SELECT_LIST_HideParty(p);
             PARTY_SELECT_LIST_DeleteTextWindow((u8 *)p);
             switch (r) {

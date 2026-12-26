@@ -223,7 +223,7 @@
  *   ZONEDATA_IsZone34  0x02013D20  thumb
  *   GAME_DATA_GetSubscreenType  0x020129AC  thumb
  *   GAME_DATA_SetSubscreenType  0x020129B8  thumb
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   ZONEDATA_GetMatrixId  0x02013B44  thumb
  *   EVENTDATA_SYSTEM_Load  0x02162408  thumb  ov010
  *   MAP_MATRIX_Load  0x02159B94  thumb  ov010
@@ -2235,7 +2235,7 @@ void EVENT_MAPCHANGE_UpdateFieldStateForZone(GameSystem *gameSystem, u16 zoneId)
     }
 
     EVENTDATA_SYSTEM_Load(eventData, zoneId, GAME_DATA_GetSeason(gameData));
-    fieldWork = GAME_DATA_GetFieldWork(gameData);
+    fieldWork = GAME_DATA_GetMapMatrix(gameData);
     MAP_MATRIX_Load(fieldWork, ZONEDATA_GetMatrixId(zoneId), zoneId, 0x8001);
     MAP_MATRIX_ApplyReplace(fieldWork, gameSystem, 0x8001);
     EVENT_MAPCHANGE_SetMapEffectMask(gameData, zoneId);

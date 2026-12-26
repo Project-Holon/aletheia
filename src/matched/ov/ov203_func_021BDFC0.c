@@ -15,7 +15,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_FreeSlot 0x020414AC arm
  *   func_02040588 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   d_021BFB50 0x021BFB50 data a4
  *   d_021BFC24 0x021BFC24 data a4
  */
@@ -32,7 +32,7 @@ extern void BG_SYS_SetGraphicsMode(struct DispConfig *cfg);
 extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type);
 extern void BG_SYS_FreeSlot(unsigned char);
 extern void func_02040588(unsigned char, unsigned char);
-extern void BG_SYS_Init(unsigned, unsigned, unsigned, unsigned);
+extern void BG_SYS_FillTiles(unsigned, unsigned, unsigned, unsigned);
 void DEMO3D_GRAPHIC_InitBg(void *ctx, unsigned heap)
 {
     unsigned i = 0;
@@ -49,5 +49,5 @@ void DEMO3D_GRAPHIC_InitBg(void *ctx, unsigned heap)
         BG_SYS_FreeSlot(layer);
         func_02040588(layer, descriptor->enable);
     }
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
 }

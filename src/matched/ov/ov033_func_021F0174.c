@@ -17,7 +17,7 @@
  *   GAMESYSTEM_GetMyPlayerWork 0x020120F8 thumb
  *   GAME_DATA_GetPlayerPosition 0x02012AA0 thumb
  *   GAMESYSTEM_GetGameData 0x020120F4 thumb
- *   GAME_DATA_GetFieldWork 0x02012974 thumb
+ *   GAME_DATA_GetMapMatrix 0x02012974 thumb
  *   ZONEDATA_IsFieldMatrix 0x02013E7C thumb
  *   ZONEDATA_IsZoneGroup118To13C 0x02013D74 thumb
  *   GFL_USE_GetSeSlot 0x02006148 thumb
@@ -108,7 +108,7 @@ struct Vec12;
 extern u8 *GAMESYSTEM_GetMyPlayerWork(const struct Ctx *p);
 extern struct Vec12 *GAME_DATA_GetPlayerPosition(struct Rec44 *p);
 extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 extern int MAP_MATRIX_IsInRangeByPos(int a0, int a1, int a2);
 extern int MAP_MATRIX_GetZoneIdByPos(int a0, int a1, int a2);
 extern u32 ZONEDATA_IsFieldMatrix(u32 id);
@@ -173,7 +173,7 @@ void DOWSING_Update(W *p, int on)
     gx = (pos->x >> 4) / 4096;
     gy = (pos->y >> 4) / 4096;
     gz = (pos->z >> 4) / 4096;
-    map = GAME_DATA_GetFieldWork(GAMESYSTEM_GetGameData(obj));
+    map = GAME_DATA_GetMapMatrix(GAMESYSTEM_GetGameData(obj));
     zone = 0xFFFF;
     flag = 0;
     if (MAP_MATRIX_IsInRangeByPos((int)map, pos->x, pos->z) == 1) {

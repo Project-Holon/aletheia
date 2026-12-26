@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_StartSweetScent
+ * function: MOVE_POKEMON_CreateChatterEvent
  * address:  0x0215EF40
  * packet:   pkt_0215EF40
  * region:   ov010
@@ -26,7 +26,7 @@ typedef unsigned int u32;
 extern void GAME_BEACON_SEARCH_SetCountValue(void *a0);
 extern void EVENT_PERAP_RECORD_Create(int, int, unsigned);
 
-void MOVE_POKEMON_StartSweetScent(void *a0, void *a1)
+void MOVE_POKEMON_CreateChatterEvent(void *a0, void *a1)
 {
     GAME_BEACON_SEARCH_SetCountValue((void *)0x1C0);
     EVENT_PERAP_RECORD_Create(((struct Obj12044 *)a1)->f8, ((struct Obj12044 *)a1)->f10,

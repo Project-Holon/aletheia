@@ -17,7 +17,7 @@
  *   func_020498F4 0x020498F4 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BMP_MENUWORK_LoadCharAndPltt 0x0201F5BC thumb
  *   POKE_TOOL_GetIconPaletteArcId 0x0201BC3C thumb
  *   CLACT_RegisterPaletteCompressed 0x0204ACEC arm
@@ -96,7 +96,7 @@ extern unsigned int func_02049658(void *, u32, u32, u32, u32, u32, u16);
 extern void func_020498F4(void *, u32, u32, u32, u32, u32, u16);
 extern void ARC_TOOL_DeleteHandle(void *);
 extern void BG_SYS_PushTile(u32);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern void BMP_MENUWORK_LoadCharAndPltt(u32, u32, u32, u32, u16);
 extern int POKE_TOOL_GetIconPaletteArcId(void);
 extern int CLACT_RegisterPaletteCompressed(void *, u32, u32, u32, u16);
@@ -135,8 +135,8 @@ void MYSTERY_ALBUM_Setup(u8 *p, u16 heap)
     func_02049B68(arc, 5, 0, 480, 32, heap);
     func_02049B68(arc, 5, 4, 480, 32, heap);
     ARC_TOOL_DeleteHandle(arc);
-    BG_SYS_Init(1, 0, 1, 0);
-    BG_SYS_Init(2, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
+    BG_SYS_FillTiles(2, 0, 1, 0);
     BMP_MENUWORK_LoadCharAndPltt(0, 1, 13, 0, heap);
     arc = func_020490F4(7, heap);
     *(int *)(p + 0xBA8) = CLACT_RegisterPaletteCompressed(arc, POKE_TOOL_GetIconPaletteArcId(), 0, 384, heap);

@@ -24,7 +24,7 @@
  *   G2x_SetBlendAlpha_  0x0207D63C  arm
  *   G2x_SetBlendBrightness_  0x0207D658  arm
  *   G2x_SetBlendBrightnessExt_  0x0207D67C  arm
- *   DWCi_WindowG2x_ChangeBlendBrightness_  0x0207D6C0  arm
+ *   G2x_ChangeBlendBrightness_  0x0207D6C0  arm
  */
 #include "../types.h"
 #include "../sdk_ioreg.h"
@@ -237,8 +237,8 @@ void FLD_VREQ_ApplyBlendAlphaEv(u32 *params, int isMain)
 void FLD_VREQ_ApplyChangeBlendBrightness(u32 *params, int isMain)
 {
     if (isMain) {
-        DWCi_WindowG2x_ChangeBlendBrightness_(_REG_MAIN_BLDCNT, params[0]);
+        G2x_ChangeBlendBrightness_(_REG_MAIN_BLDCNT, params[0]);
     } else {
-        DWCi_WindowG2x_ChangeBlendBrightness_(_REG_SUB_BLDCNT, params[0]);
+        G2x_ChangeBlendBrightness_(_REG_SUB_BLDCNT, params[0]);
     }
 }

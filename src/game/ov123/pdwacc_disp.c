@@ -16,7 +16,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_PushTile 0x020409B4 arm
  *   BG_SYS_SetPlaneVisible 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   ARC_TOOL_CreateHandle 0x020490F4 arm
  *   ARC_UTIL_UploadPaletteFromHandleWhole 0x02049B68 arm
@@ -244,7 +244,7 @@ void PDWACC_DISP_InitBgLayers(PdwaccDispWork *disp)
     bgTemplates[6] = d_021DA8A8[4];
     BG_SYS_InitBgLayer(1, (const struct BgTemplate *)(&bgTemplates[6]), 0);
     BG_SYS_SetPlaneVisible(1, 1);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     BG_SYS_SetTileEntry(1, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(1);
 
@@ -257,7 +257,7 @@ void PDWACC_DISP_InitBgLayers(PdwaccDispWork *disp)
     bgTemplates[4] = d_021DA8A8[7];
     BG_SYS_InitBgLayer(3, (const struct BgTemplate *)(&bgTemplates[4]), 0);
     BG_SYS_SetPlaneVisible(3, 1);
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     BG_SYS_SetTileEntry(3, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(3);
 
@@ -269,21 +269,21 @@ void PDWACC_DISP_InitBgLayers(PdwaccDispWork *disp)
     bgTemplates[2] = d_021DA8A8[0];
     BG_SYS_InitBgLayer(5, (const struct BgTemplate *)(&bgTemplates[2]), 0);
     BG_SYS_SetPlaneVisible(5, 1);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(5);
 
     bgTemplates[1] = d_021DA8A8[6];
     BG_SYS_InitBgLayer(6, (const struct BgTemplate *)(&bgTemplates[1]), 0);
     BG_SYS_SetPlaneVisible(6, 1);
-    BG_SYS_Init(6, 0, 1, 0);
+    BG_SYS_FillTiles(6, 0, 1, 0);
     BG_SYS_SetTileEntry(6, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(6);
 
     bgTemplates[0] = d_021DA8A8[2];
     BG_SYS_InitBgLayer(7, (const struct BgTemplate *)(&bgTemplates[0]), 0);
     BG_SYS_SetPlaneVisible(7, 1);
-    BG_SYS_Init(7, 0, 1, 0);
+    BG_SYS_FillTiles(7, 0, 1, 0);
     BG_SYS_SetTileEntry(7, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(7);
 }

@@ -48,7 +48,7 @@
  *   ARC_UTIL_UploadPaletteFromHandleWhole 0x02049B68 arm
  *   ARC_UTIL_UploadBgCharFromHandle 0x02049658 arm
  *   ARC_UTIL_UploadBgPaletteFromHandle 0x020498F4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   ARC_UTIL_RegisterObjCharFromHandle 0x02049740 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
  *   sResultDisplayConfig 0x021B8964 data ov105 a4
@@ -471,7 +471,7 @@ void IRC_RESULT_InitBackgrounds(IrcResultScreen *screen,u16 heapId)
     ARC_UTIL_UploadBgPaletteFromHandle(archive,4,6,0,0,0,heapId);
     ARC_UTIL_UploadBgPaletteFromHandle(archive,46,4,0,0,0,heapId);
     ARC_UTIL_UploadBgPaletteFromHandle(archive,14,1,0,0,0,heapId);
-    BG_SYS_Init(5,0,1,0);
+    BG_SYS_FillTiles(5,0,1,0);
     screen->bgCharRegion=(u32)ARC_UTIL_RegisterObjCharFromHandle(archive,49,5,0,0,heapId);
     ARC_TOOL_DeleteHandle(archive);
 }

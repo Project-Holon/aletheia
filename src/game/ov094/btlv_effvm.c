@@ -1,7 +1,7 @@
 /*
  * file:     btlv_effvm.c
  * unit:     yes
- * function: BTLV_EFFVM_Create, BTLV_EFFVM_Main, BTLV_EFFVM_Destroy, BTLV_EFFVM_StartScript, BTLV_EFFVM_StopScript, BTLV_EFFVM_ClearBlockedFlag, BTLV_EFFVM_GetFallbackScriptFlag, BTLV_EFFVM_InitParams, BTLV_EFFVM_StartSePlayTask, BTLV_EFFVM_StartSeVolumeTask, BTLV_EFFVM_StopLiveSounds, BTLV_EFFVM_ClearLastEffect, BTLV_EFFVM_CmdSetupCamera, BTLV_EFFVM_CmdMoveCameraTo, BTLV_EFFVM_CmdRotateCameraOrbit, BTLV_EFFVM_CmdMoveCameraEased, BTLV_EFFVM_CmdSetBillboardMode, BTLV_EFFVM_CmdSaveCameraPosition, BTLV_EFFVM_CmdLoadParticleResource, BTLV_EFFVM_CmdStartParticleEffect, BTLV_EFFVM_CmdStartParticleEffectFixedPos, BTLV_EFFVM_CmdStartParticleEffectTargeted, BTLV_EFFVM_CmdStartParticleEffectForEachInstance, BTLV_EFFVM_CmdDeleteParticleEmitter, BTLV_EFFVM_CmdStartParticleEffectOffset, BTLV_EFFVM_CmdStartParticleEffectConstOffset, BTLV_EFFVM_CmdStartParticleEffectTargetedOffset, BTLV_EFFVM_CmdStartParticleEffectTargetedConstOffset, BTLV_EFFVM_ParticleInitCallbackSource, BTLV_EFFVM_ParticleInitCallbackTarget, BTLV_EFFVM_CmdStartPokePositionTween, BTLV_EFFVM_CmdStartPokeShake, BTLV_EFFVM_CmdStartPokeBounce, BTLV_EFFVM_CmdStartPokeShadowScaleTween, BTLV_EFFVM_CmdStartPokeRotateTween, BTLV_EFFVM_CmdStartPokeAlphaTween, BTLV_EFFVM_CmdStartPokeMosaicTween, BTLV_EFFVM_CmdStartPokeBlink, BTLV_EFFVM_CmdSetPokeAnimStop, BTLV_EFFVM_CmdSetPokePaletteFade, BTLV_EFFVM_CmdSetPokeVanish, BTLV_EFFVM_CmdSetPokeShadowVanish, BTLV_EFFVM_CmdStartPokeShadowScaleTweenSecondary, BTLV_EFFVM_CmdDeletePokeSprites, BTLV_EFFVM_CmdAddPokeSprite, BTLV_EFFVM_CmdSetPokePosition, BTLV_EFFVM_CmdSetPokeAnimIndex, BTLV_EFFVM_CmdReleasePokeSprite, BTLV_EFFVM_CmdLoadBgPalette, BTLV_EFFVM_CmdStartBgScroll, BTLV_EFFVM_CmdNop4, BTLV_EFFVM_CmdNop5, BTLV_EFFVM_CmdSetBgLayerEnable, BTLV_EFFVM_CmdSetBlendRegister, BTLV_EFFVM_CmdSetStageFieldTint, BTLV_EFFVM_CmdSetStageLayerHidden, BTLV_EFFVM_CmdStartFadeTask, BTLV_EFFVM_CmdLoadClactAtPoke, BTLV_EFFVM_CmdStartClactPosTween, BTLV_EFFVM_CmdStartClactScaleTween, BTLV_EFFVM_CmdSetClactAnim, BTLV_EFFVM_CmdFadeClactPalette, BTLV_EFFVM_CmdReleaseClact, BTLV_EFFVM_CmdSetGaugeVisibility, BTLV_EFFVM_CmdPlaySe, BTLV_EFFVM_CmdStopSe, BTLV_EFFVM_CmdStartSeVolumeTween, BTLV_EFFVM_CmdStartSeVolumeTask, BTLV_EFFVM_CmdWaitFrames, BTLV_EFFVM_CmdWaitParticles, BTLV_EFFVM_CmdSetResult, BTLV_EFFVM_CmdJumpIf, BTLV_EFFVM_CmdJumpIfCondCompare, BTLV_EFFVM_CompareAndJump, BTLV_EFFVM_CmdJumpIfPokeLoaded, BTLV_EFFVM_CmdSetScriptVar, BTLV_EFFVM_CmdEvalCondition, BTLV_EFFVM_CmdSetParam, BTLV_EFFVM_CmdSetPokeCellFlag, BTLV_EFFVM_CmdCopyPokeSpriteState, BTLV_EFFVM_CmdStartPokeCry, BTLV_EFFVM_CmdSetBallSource, BTLV_EFFVM_CmdLoadClactFromPoke, BTLV_EFFVM_CmdCallScript, BTLV_EFFVM_CmdReturnScript, BTLV_EFFVM_CmdJumpScript, BTLV_EFFVM_CmdWaitForTask, BTLV_EFFVM_CmdJumpToArchiveScript, BTLV_EFFVM_CmdStartWaitTask, BTLV_EFFVM_CmdSetPokeSpriteAnimMode, BTLV_EFFVM_ReleaseScriptResources, BTLV_EFFVM_IsAllIdle, BTLV_EFFVM_WaitFramesCallback, BTLV_EFFVM_WaitTaskCallback, BTLV_EFFVM_WaitParticleCallback, BTLV_EFFVM_ResolveBattlerList, BTLV_EFFVM_ResolveBattlerListExpanded, BTLV_EFFVM_ResolveSlotKey, BTLV_EFFVM_ResolveSide, BTLV_EFFVM_ResolveSideFromVm, BTLV_EFFVM_ResolveAnchorSlot, BTLV_EFFVM_AllocEmitterSlot, BTLV_EFFVM_SetEmitterHandle, BTLV_EFFVM_FindEmitterSlot, BTLV_EFFVM_GetEmitterHandle, BTLV_EFFVM_ParticleStartCallback, BTLV_EFFVM_ParticleMotionStep, BTLV_EFFVM_EmitterInitCallback, BTLV_EFFVM_EmitterMoveCallbackB, BTLV_EFFVM_DeleteEmitter, BTLV_EFFVM_RefreshMcssOrtho, BTLV_EFFVM_PlaySeWithParams, BTLV_EFFVM_EvalCondition, BTLV_EFFVM_StartParticleEffectInternal, BTLV_EFFVM_SetupEmitterCallbacks, BTLV_EFFVM_TransformVecByMtx44, BTLV_EFFVM_TransformVecByMtx43, BTLV_EFFVM_ResolveParticleKey, BTLV_EFFVM_StartSeVolumeTweenTask, BTLV_EFFVM_FindFreeSeSlot, BTLV_EFFVM_ResetPokePositionIfLoaded, BTLV_EFFVM_SetShadowVanishIfLoaded, BTLV_EFFVM_SePlayTaskMain, BTLV_EFFVM_SePlayTaskEnd, BTLV_EFFVM_SeVolumeTweenTaskMain, BTLV_EFFVM_SeVolumeTweenTaskEnd, BTLV_EFFVM_SeModulationTaskMain, BTLV_EFFVM_SeModulationTaskEnd, BTLV_EFFVM_DelayTaskMain, BTLV_EFFVM_BlendRegisterTaskMain, BTLV_EFFVM_BlendRegisterTaskEnd, BTLV_EFFVM_WaitVoiceTaskMain, BTLV_EFFVM_MultiPokeTaskMain, BTLV_EFFVM_ParticleLoadTaskMain, BTLV_EFFVM_SpriteCleanupTaskMain, BTLV_EFFVM_IsMultiSideResourceId
+ * function: BTLV_EFFVM_Create, BTLV_EFFVM_Main, BTLV_EFFVM_Destroy, BTLV_EFFVM_StartScript, BTLV_EFFVM_StopScript, BTLV_EFFVM_ClearBlockedFlag, BTLV_EFFVM_GetFallbackScriptFlag, BTLV_EFFVM_InitParams, BTLV_EFFVM_StartSePlayTask, BTLV_EFFVM_StartSeVolumeTask, BTLV_EFFVM_StopLiveSounds, BTLV_EFFVM_ClearLastEffect, BTLV_EFFVM_CmdSetupCamera, BTLV_EFFVM_CmdMoveCameraTo, BTLV_EFFVM_CmdRotateCameraOrbit, BTLV_EFFVM_CmdMoveCameraEased, BTLV_EFFVM_CmdSetBillboardMode, BTLV_EFFVM_CmdSaveCameraPosition, BTLV_EFFVM_CmdLoadParticleResource, BTLV_EFFVM_CmdStartParticleEffect, BTLV_EFFVM_CmdStartParticleEffectFixedPos, BTLV_EFFVM_CmdStartParticleEffectTargeted, BTLV_EFFVM_CmdStartParticleEffectForEachInstance, BTLV_EFFVM_CmdDeleteParticleEmitter, BTLV_EFFVM_CmdStartParticleEffectOffset, BTLV_EFFVM_CmdStartParticleEffectConstOffset, BTLV_EFFVM_CmdStartParticleEffectTargetedOffset, BTLV_EFFVM_CmdStartParticleEffectTargetedConstOffset, BTLV_EFFVM_ParticleInitCallbackSource, BTLV_EFFVM_ParticleInitCallbackTarget, BTLV_EFFVM_CmdStartPokePositionTween, BTLV_EFFVM_CmdStartPokeShake, BTLV_EFFVM_CmdStartPokeBounce, BTLV_EFFVM_CmdStartPokeShadowScaleTween, BTLV_EFFVM_CmdStartPokeRotateTween, BTLV_EFFVM_CmdStartPokeAlphaTween, BTLV_EFFVM_CmdStartPokeMosaicTween, BTLV_EFFVM_CmdStartPokeBlink, BTLV_EFFVM_CmdSetPokeAnimStop, BTLV_EFFVM_CmdSetPokePaletteFade, BTLV_EFFVM_CmdSetPokeVanish, BTLV_EFFVM_CmdSetPokeShadowVanish, BTLV_EFFVM_CmdStartPokeShadowScaleTweenSecondary, BTLV_EFFVM_CmdDeletePokeSprites, BTLV_EFFVM_CmdAddPokeSprite, BTLV_EFFVM_CmdSetPokePosition, BTLV_EFFVM_CmdSetPokeAnimIndex, BTLV_EFFVM_CmdReleasePokeSprite, BTLV_EFFVM_CmdLoadBgPalette, BTLV_EFFVM_CmdStartBgScroll, BTLV_EFFVM_CmdNop4, BTLV_EFFVM_CmdNop5, BTLV_EFFVM_CmdSetBgPriority, BTLV_EFFVM_CmdSetBlendRegister, BTLV_EFFVM_CmdSetStageFieldTint, BTLV_EFFVM_CmdSetStageLayerHidden, BTLV_EFFVM_CmdStartFadeTask, BTLV_EFFVM_CmdLoadClactAtPoke, BTLV_EFFVM_CmdStartClactPosTween, BTLV_EFFVM_CmdStartClactScaleTween, BTLV_EFFVM_CmdSetClactAnim, BTLV_EFFVM_CmdFadeClactPalette, BTLV_EFFVM_CmdReleaseClact, BTLV_EFFVM_CmdSetGaugeVisibility, BTLV_EFFVM_CmdPlaySe, BTLV_EFFVM_CmdStopSe, BTLV_EFFVM_CmdStartSeVolumeTween, BTLV_EFFVM_CmdStartSeVolumeTask, BTLV_EFFVM_CmdWaitFrames, BTLV_EFFVM_CmdWaitParticles, BTLV_EFFVM_CmdSetResult, BTLV_EFFVM_CmdJumpIf, BTLV_EFFVM_CmdJumpIfCondCompare, BTLV_EFFVM_CompareAndJump, BTLV_EFFVM_CmdJumpIfPokeLoaded, BTLV_EFFVM_CmdSetScriptVar, BTLV_EFFVM_CmdEvalCondition, BTLV_EFFVM_CmdSetParam, BTLV_EFFVM_CmdSetPokeCellFlag, BTLV_EFFVM_CmdCopyPokeSpriteState, BTLV_EFFVM_CmdStartPokeCry, BTLV_EFFVM_CmdSetBallSource, BTLV_EFFVM_CmdLoadClactFromPoke, BTLV_EFFVM_CmdCallScript, BTLV_EFFVM_CmdReturnScript, BTLV_EFFVM_CmdJumpScript, BTLV_EFFVM_CmdWaitForTask, BTLV_EFFVM_CmdJumpToArchiveScript, BTLV_EFFVM_CmdStartWaitTask, BTLV_EFFVM_CmdSetPokeSpriteAnimMode, BTLV_EFFVM_ReleaseScriptResources, BTLV_EFFVM_IsAllIdle, BTLV_EFFVM_WaitFramesCallback, BTLV_EFFVM_WaitTaskCallback, BTLV_EFFVM_WaitParticleCallback, BTLV_EFFVM_ResolveBattlerList, BTLV_EFFVM_ResolveBattlerListExpanded, BTLV_EFFVM_ResolveSlotKey, BTLV_EFFVM_ResolveSide, BTLV_EFFVM_ResolveSideFromVm, BTLV_EFFVM_ResolveAnchorSlot, BTLV_EFFVM_AllocEmitterSlot, BTLV_EFFVM_SetEmitterHandle, BTLV_EFFVM_FindEmitterSlot, BTLV_EFFVM_GetEmitterHandle, BTLV_EFFVM_ParticleStartCallback, BTLV_EFFVM_ParticleMotionStep, BTLV_EFFVM_EmitterInitCallback, BTLV_EFFVM_EmitterMoveCallbackB, BTLV_EFFVM_DeleteEmitter, BTLV_EFFVM_RefreshMcssOrtho, BTLV_EFFVM_PlaySeWithParams, BTLV_EFFVM_EvalCondition, BTLV_EFFVM_StartParticleEffectInternal, BTLV_EFFVM_SetupEmitterCallbacks, BTLV_EFFVM_TransformVecByMtx44, BTLV_EFFVM_TransformVecByMtx43, BTLV_EFFVM_ResolveParticleKey, BTLV_EFFVM_StartBgmVolumeTweenTask, BTLV_EFFVM_FindFreeSeSlot, BTLV_EFFVM_ResetPokePositionIfLoaded, BTLV_EFFVM_SetShadowVanishIfLoaded, BTLV_EFFVM_SePlayTaskMain, BTLV_EFFVM_SePlayTaskEnd, BTLV_EFFVM_SeVolumeTweenTaskMain, BTLV_EFFVM_SeVolumeTweenTaskEnd, BTLV_EFFVM_SeModulationTaskMain, BTLV_EFFVM_SeModulationTaskEnd, BTLV_EFFVM_BgmVolumeTweenTaskMain, BTLV_EFFVM_BlendRegisterTaskMain, BTLV_EFFVM_BlendRegisterTaskEnd, BTLV_EFFVM_WaitVoiceTaskMain, BTLV_EFFVM_MultiPokeTaskMain, BTLV_EFFVM_ParticleLoadTaskMain, BTLV_EFFVM_SpriteCleanupTaskMain, BTLV_EFFVM_IsMultiSideResourceId
  * address:  0x021F93F4
  * region:   ov094
  * compiler: dsi/1.1p1
@@ -548,7 +548,7 @@ int BTLV_EFFVM_CmdNop4(struct ScriptVm *vm, BtlvEffVmWork *work);
 
 int BTLV_EFFVM_CmdNop5(struct ScriptVm *vm, BtlvEffVmWork *work);
 
-int BTLV_EFFVM_CmdSetBgLayerEnable(struct ScriptVm *vm, BtlvEffVmWork *work);
+int BTLV_EFFVM_CmdSetBgPriority(struct ScriptVm *vm, BtlvEffVmWork *work);
 
 int BTLV_EFFVM_CmdSetBlendRegister(struct ScriptVm *vm, BtlvEffVmWork *work);
 
@@ -680,7 +680,7 @@ void BTLV_EFFVM_TransformVecByMtx43(const VecFx32 *vec, const MtxFx44 *matrix, f
 
 unsigned int BTLV_EFFVM_ResolveParticleKey(BtlvEffVmWork *work, unsigned int key);
 
-void BTLV_EFFVM_StartSeVolumeTweenTask(BtlvEffVmWork *work, int fromLevel, int toLevel, int steps);
+void BTLV_EFFVM_StartBgmVolumeTweenTask(BtlvEffVmWork *work, int fromLevel, int toLevel, int steps);
 
 int BTLV_EFFVM_FindFreeSeSlot(BtlvEffVmWork *work);
 
@@ -700,7 +700,7 @@ void BTLV_EFFVM_SeModulationTaskMain(struct TcbTask *task, void *arg);
 
 void BTLV_EFFVM_SeModulationTaskEnd(void *task);
 
-void BTLV_EFFVM_DelayTaskMain(struct TcbTask *task, void *arg);
+void BTLV_EFFVM_BgmVolumeTweenTaskMain(struct TcbTask *task, void *arg);
 
 void BTLV_EFFVM_BlendRegisterTaskMain(struct TcbTask *task, void *arg);
 
@@ -848,7 +848,7 @@ int BTLV_EFFVM_Main(void *vm)
     if (status == 0 && work->scriptBuf != 0) {
         BTLV_EFFECT_GaugeSetSideVisible(1, 2);
         if (work->flags.bit.fallbackScript == 0)
-            BTLV_EFFVM_StartSeVolumeTweenTask(work, 0x6B000, 0x7F000, 0x14);
+            BTLV_EFFVM_StartBgmVolumeTweenTask(work, 0x6B000, 0x7F000, 0x14);
         GFL_HEAP_Free(work->scriptBuf);
         work->scriptBuf = 0;
     }
@@ -899,7 +899,7 @@ void BTLV_EFFVM_StartScript(void *vm, u32 attackerPos, u32 defenderPos, u16 effe
         BG_SYS_SetPlaneVisible(2, 0);
         BG_SYS_SetPlaneVisible(3, 0);
         work->flags.bit.fallbackScript = 0;
-        BTLV_EFFVM_StartSeVolumeTweenTask(work, 0x7F000, 0x6B000, 0x14);
+        BTLV_EFFVM_StartBgmVolumeTweenTask(work, 0x7F000, 0x6B000, 0x14);
     } else {
         work->scriptBuf = ARC_TOOL_LoadMember(0x43, effectId - BTLV_EFFECT_MOVE_END, (u16)((work->heapId & 0x7fff) | 0x8000));
         work->flags.bit.fallbackScript = 1;
@@ -2331,7 +2331,7 @@ int BTLV_EFFVM_CmdNop5(struct ScriptVm *vm, BtlvEffVmWork *work)
 /*
  * Script command: BG_SYS_SetPriority(3, arg) and sets the gfxReloadPending flag.
  */
-int BTLV_EFFVM_CmdSetBgLayerEnable(struct ScriptVm *vm, BtlvEffVmWork *work)
+int BTLV_EFFVM_CmdSetBgPriority(struct ScriptVm *vm, BtlvEffVmWork *work)
 {
     BG_SYS_SetPriority(3, (unsigned char)VM_GetU32(vm));
     work->flags.bit.gfxReloadPending = 1;
@@ -2879,7 +2879,7 @@ int BTLV_EFFVM_CmdStartPokeCry(struct ScriptVm *vm, BtlvEffVmWork *work)
                 slot = BTLV_EFFVM_FindFreeSeSlot(work);
                 work->seVoiceIds[slot] = BTLV_MCSS_PlayCry(BTLV_EFFECT_GetMcss(), targetIds[targetIdx], pitch, pan, chorusParamA, chorusParamB, chorusParamC);
             }
-            BTLV_EFFVM_StartSeVolumeTweenTask(work, 0x7f000, 0x6b000, 10);
+            BTLV_EFFVM_StartBgmVolumeTweenTask(work, 0x7f000, 0x6b000, 10);
             if (!work->flags.bit.fadeRestart) {
                 wait = GFL_HEAP_Alloc((u16)((work->heapId & 0x7fff) | 0x8000), sizeof(*wait), 0, d_0220AE68, 0x10f9);
                 wait->work = work;
@@ -4384,9 +4384,9 @@ unsigned int BTLV_EFFVM_ResolveParticleKey(BtlvEffVmWork *work, unsigned int key
 /*
  * Sets/clears the fading and fadeRestart flags of *o, allocates a 0x10-byte record
  * (heap from heapId), converts n to fx32 (n<<12, +-0.5 rounding)
- * and registers BTLV_EFFVM_DelayTaskMain as a task callback through TCB_AddTask.
+ * and registers BTLV_EFFVM_BgmVolumeTweenTaskMain as a task callback through TCB_AddTask.
  */
-void BTLV_EFFVM_StartSeVolumeTweenTask(BtlvEffVmWork *work, int fromLevel, int toLevel, int steps)
+void BTLV_EFFVM_StartBgmVolumeTweenTask(BtlvEffVmWork *work, int fromLevel, int toLevel, int steps)
 {
     BtlvEffVmFadeJob *job;
     int stepFx;
@@ -4409,7 +4409,7 @@ void BTLV_EFFVM_StartSeVolumeTweenTask(BtlvEffVmWork *work, int fromLevel, int t
     else
         stepFx = (int)((float)(steps << 12) - 0.5f);
     BTLV_EFFECT_ComputeScalarStep(job->current, job->target, &job->step, stepFx);
-    BTLV_EFFECT_RegisterTask((void *)TCB_AddTask((void *)work->owner, BTLV_EFFVM_DelayTaskMain, job, 0), 0, 1);
+    BTLV_EFFECT_RegisterTask((void *)TCB_AddTask((void *)work->owner, BTLV_EFFVM_BgmVolumeTweenTaskMain, job, 0), 0, 1);
 }
 
 int BTLV_EFFVM_FindFreeSeSlot(BtlvEffVmWork *work)
@@ -4548,7 +4548,7 @@ void BTLV_EFFVM_SeModulationTaskMain(struct TcbTask *task, void *arg)
     slot = BTLV_EFFVM_FindFreeSeSlot(job->work);
     job->work->seVoiceIds[slot] =
         BTLV_MCSS_PlayCry(BTLV_EFFECT_GetMcss(), job->battlerPos, job->pitch, job->pan, job->chorusParamA, job->chorusParamB, job->chorusParamC);
-    BTLV_EFFVM_StartSeVolumeTweenTask(job->work, 0x7f000, 0x6b000, 10);
+    BTLV_EFFVM_StartBgmVolumeTweenTask(job->work, 0x7f000, 0x6b000, 10);
     if (!job->work->flags.bit.fadeRestart) {
         wait = GFL_HEAP_Alloc((u16)(((u16)job->work->heapId & 0x7fff) | 0x8000), sizeof(*wait), 0, d_0220AE68, 0x1e6d);
         wait->work = job->work;
@@ -4564,7 +4564,7 @@ void BTLV_EFFVM_SeModulationTaskEnd(void *task)
     work->flags.word &= ~0x800u;
 }
 
-void BTLV_EFFVM_DelayTaskMain(struct TcbTask *task, void *arg)
+void BTLV_EFFVM_BgmVolumeTweenTaskMain(struct TcbTask *task, void *arg)
 {
     BtlvEffVmFadeJob *job = arg;
 
@@ -4651,7 +4651,7 @@ void BTLV_EFFVM_WaitVoiceTaskMain(struct TcbTask *task, void *arg)
             job->work->seVoiceIds[i] = -1;
         }
     }
-    BTLV_EFFVM_StartSeVolumeTweenTask(job->work, 0x6b000, 0x7f000, 10);
+    BTLV_EFFVM_StartBgmVolumeTweenTask(job->work, 0x6b000, 0x7f000, 10);
     job->work->flags.bit.fadeRestart = 0;
     BTLV_EFFECT_DeleteTask(task);
 }

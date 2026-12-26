@@ -19,7 +19,7 @@
  *   MOVE_POKEMON_MoveActiveEntriesChecked 0x0215E3A0 thumb ov010
  *   GAME_DATA_GetEventWork 0x0201296C thumb
  *   ZONEDATA_ResetEventFlag 0x0201433C thumb
- *   FIELD_ENCOUNT_ST_GetEffectEncount 0x0215E33C thumb ov010
+ *   FIELD_ENCOUNT_ST_LoadEffectEncount 0x0215E33C thumb ov010
  */
 
 typedef unsigned short u16;
@@ -34,5 +34,5 @@ extern void MOVE_POKEMON_SetCommonArea(int a0, int a1);
 extern void MOVE_POKEMON_MoveActiveEntriesChecked(void *);
 extern u32 GAME_DATA_GetEventWork(const struct BigObj *p);
 extern void ZONEDATA_ResetEventFlag(char *, int);
-extern int FIELD_ENCOUNT_ST_GetEffectEncount(int a0);
-void FIELD_MAP_CHANGE_ApplyZoneHeader(void *a, void *b) { void *p=MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(a)); MOVE_POKEMON_SetCommonArea((int)p,FIELDMAP_GetZoneId(b)); MOVE_POKEMON_MoveActiveEntriesChecked(a); ZONEDATA_ResetEventFlag((char *)GAME_DATA_GetEventWork(a),0x964); FIELD_ENCOUNT_ST_GetEffectEncount((int)b); }
+extern int FIELD_ENCOUNT_ST_LoadEffectEncount(int a0);
+void FIELD_MAP_CHANGE_ApplyZoneHeader(void *a, void *b) { void *p=MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(a)); MOVE_POKEMON_SetCommonArea((int)p,FIELDMAP_GetZoneId(b)); MOVE_POKEMON_MoveActiveEntriesChecked(a); ZONEDATA_ResetEventFlag((char *)GAME_DATA_GetEventWork(a),0x964); FIELD_ENCOUNT_ST_LoadEffectEncount((int)b); }

@@ -87,7 +87,7 @@
   {"name": "DWC_RAP_OnFriendServerMatched", "black_address": "0x02156A58", "white_address": "0x02156A78", "size": 192, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
   {"name": "DWC_RAP_OnFriendClientMatched", "black_address": "0x02156B18", "white_address": "0x02156B38", "size": 36, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
   {"name": "DWC_RAP_OnNewClient", "black_address": "0x02156B3C", "white_address": "0x02156B5C", "size": 44, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
-  {"name": "DWC_RAP_GetVchatState", "black_address": "0x02156B68", "white_address": "0x02156B88", "size": 8, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
+  {"name": "DWC_RAP_GetVoiceLevel", "black_address": "0x02156B68", "white_address": "0x02156B88", "size": 8, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
   {"name": "DWC_RAP_GetVchatEnabled", "black_address": "0x02156B70", "white_address": "0x02156B90", "size": 28, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
   {"name": "DWC_RAP_GetNewClientAid", "black_address": "0x02156B8C", "white_address": "0x02156BAC", "size": 28, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},
   {"name": "DWC_RAP_GetCanceledPeerIndex", "black_address": "0x02156BA8", "white_address": "0x02156BC8", "size": 28, "diff": "constant", "source": "src/game/ov009/dwc_rap.c", "version_switch": false, "status": "EXACT"},

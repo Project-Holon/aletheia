@@ -65,7 +65,7 @@
  *   ARC_UTIL_UploadBgPaletteFromArchive  0x0204989C  arm
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
  *   BG_SYS_PushTile  0x020409B4  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BG_SYS_SetTileEntry  0x02041300  arm
  *   BMP_WIN_Create  0x020450F0  arm
  *   BMP_WIN_GetBmp  0x02045770  arm
@@ -1258,7 +1258,7 @@ void STARTMENU_LogoInit(TitleDemoLogo *logo, u32 heap)
     BG_SYS_SetPlaneVisible(7, 1);
     ARC_UTIL_UploadBgPaletteFromArchive(0x1A, 3, 6, 0, 0, 1, heap);
     BG_SYS_SetPlaneVisible(6, 1);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 0x20, 0x20, 0x11);
     logo->textWindow = BMP_WIN_Create(5, 0, 0x13, 0x20, 2, 0xA, 0);
     logo->textBitmap = BMP_WIN_GetBmp(logo->textWindow);

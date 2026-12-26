@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BG_SYS_Init",
+   "name": "BG_SYS_FillTiles",
    "address": "0x02040C14",
    "kind": "game",
    "region": "arm9",

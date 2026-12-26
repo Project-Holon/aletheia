@@ -13,7 +13,7 @@
  *
  * symbols:
  *   RESEARCH_LIST_UpdateBackground7  0x021BCB48  thumb  ov217
- *   BG_SYS_Init  0x02040C14  arm  arm9
+ *   BG_SYS_FillTiles  0x02040C14  arm  arm9
  *   BG_SYS_ClearSlot  0x020414EC  arm  arm9
  *
  * Addresses are Black-image addresses.
@@ -26,11 +26,11 @@ typedef signed char    s8;
 typedef signed short   s16;
 typedef signed int     s32;
 
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 extern u32 BG_SYS_ClearSlot();
 u32 RESEARCH_LIST_UpdateBackground7(u32 a0)
 {
-    BG_SYS_Init(7, 0, 1, 0);
+    BG_SYS_FillTiles(7, 0, 1, 0);
     return BG_SYS_ClearSlot(7);
 }
 

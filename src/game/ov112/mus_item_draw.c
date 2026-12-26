@@ -32,7 +32,7 @@
  *   d_021F8300 0x021F8300 data a4
  *   BILLBOARD_FreeElem 0x0204F5A8 arm
  *   BILLBOARD_ReleaseImageVramIfUsed 0x0204F1A0 arm
- *   BILLBOARD_SetElemId 0x0204F604 arm
+ *   BILLBOARD_SetElemImageIndex 0x0204F604 arm
  *   BILLBOARD_GetImagePlttVramOffset 0x0204F2CC arm
  *   BILLBOARD_GetImagePlttKey 0x0204F32C arm
  *   NNS_GfdRegisterNewVramTransferTask 0x02061CA4 arm
@@ -372,7 +372,7 @@ void MUSICAL_MCSS_FreeElemImage(u8 *pool, u8 *e, int type, u16 id)
     ((McssActorElem *)e)->type = MUSICAL_MCSS_GetArcFileCount(type);
     *(u8 * *)&((McssActorElem *)e)->data = MUSICAL_MCSS_GetElemPtr(*(u8 * *)&((McssActorPool *)pool)->resource,type);
     ((McssActorElem *)e)->flags = ((McssActorElem *)e)->flags & ~8;
-    BILLBOARD_SetElemId(((McssActorPool *)pool)->board,((McssActorElem *)e)->index,&id);
+    BILLBOARD_SetElemImageIndex(((McssActorPool *)pool)->board,((McssActorElem *)e)->index,&id);
     if (((McssActorElem *)e)->bits.vramInUse == 1) BILLBOARD_ReleaseImageVramIfUsed(((McssActorPool *)pool)->board,((McssActorElem *)e)->id);
     ((McssActorElem *)e)->flags = ((McssActorElem *)e)->flags & ~16;
     ((McssActorElem *)e)->id = id;

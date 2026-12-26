@@ -43,7 +43,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_UpdateFrameMainEx",
+   "name": "SPL_EMITTER_DrawChildDirectionalPolygon",
    "address": "0x02053E1C",
    "kind": "game",
    "region": "arm9",
@@ -79,7 +79,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_UpdateFrameEx",
+   "name": "SPL_EMITTER_DrawChildBillboard",
    "address": "0x02055B80",
    "kind": "game",
    "region": "arm9",
@@ -91,7 +91,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SPL_EMITTER_UpdateFrame",
+   "name": "SPL_EMITTER_DrawBillboard",
    "address": "0x02055FD4",
    "kind": "game",
    "region": "arm9",

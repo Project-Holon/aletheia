@@ -147,7 +147,7 @@
  *   d_021BB498 0x021BB498 data a4
  *   d_021BB640 0x021BB640 data a4
  *   BG_SYS_FreeLayerBuf 0x020403F4 arm
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   PALANM_Create 0x02021518 thumb
  *   PALANM_SetAutoTransfer 0x02021EE4 thumb
@@ -1297,7 +1297,7 @@ void BTL_REC_SEL_DeleteUiActor(int unused,u8 *work){BTL_REC_SEL_DeleteActor(((st
 
 void BTL_REC_SEL_InitPalanm(int unused,char *work)
 {
-    ((struct BtlRecSel *)work)->palBuf=GFL_HEAP_Alloc(((struct BtlRecSel *)work)->heap,TCB_GetTaskOffset(2),1,d_021BB658,2403);
+    ((struct BtlRecSel *)work)->palBuf=GFL_HEAP_Alloc(((struct BtlRecSel *)work)->heap,TCB_GetSystemSize(2),1,d_021BB658,2403);
     ((struct BtlRecSel *)work)->tcb=TCB_Init(2,((struct BtlRecSel *)work)->palBuf);
     ((struct BtlRecSel *)work)->palanm=PALANM_Create(((struct BtlRecSel *)work)->heap);
     PALANM_SetAutoTransfer(((struct BtlRecSel *)work)->palanm,1);

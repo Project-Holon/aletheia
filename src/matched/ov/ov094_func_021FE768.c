@@ -1,5 +1,5 @@
 /*
- * function: BTLV_EFFVM_DelayTaskMain
+ * function: BTLV_EFFVM_BgmVolumeTweenTaskMain
  * address:  0x021FE768
  * packet:   pkt_ov094_021FE768
  * region:   ov094
@@ -18,7 +18,7 @@ extern void BTLV_EFFECT_StepScalarWithLimit(int *p, int *d, int *lim, int *flag)
 extern void func_0200F698(void *a, void *b);
 extern void BTLV_EFFECT_DeleteTask(void *h);
 
-void BTLV_EFFVM_DelayTaskMain(void *h, int *s)
+void BTLV_EFFVM_BgmVolumeTweenTaskMain(void *h, int *s)
 {
     int flag = 1;
 

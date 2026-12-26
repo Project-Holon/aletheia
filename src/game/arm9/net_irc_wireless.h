@@ -23,7 +23,7 @@ void GFL_NET_IRC_WIRELESS_OnConnectEnd(void *userArg);
 void GFL_NET_IRC_WIRELESS_SetState(NetIrcWirelessLink *link, int state);
 void GFL_NET_IRC_WIRELESS_Main(void);
 void *GFL_NET_IRC_WIRELESS_GetBeaconData(void *beaconArg);
-int GFL_NET_IRC_WIRELESS_GetBeaconCompare(void *beaconArg);
+int GFL_NET_IRC_WIRELESS_GetBeaconSize(void *beaconArg);
 void GFL_NET_IRC_WIRELESS_AddMacList(u32 unusedA, u32 unusedB, struct NetMacList *macList);
 u32 GFL_NET_IRC_WIRELESS_RetryStep(void);
 void GFL_NET_IRC_WIRELESS_RequestRetry(int netId);

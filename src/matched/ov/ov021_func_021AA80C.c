@@ -11,7 +11,7 @@
  *
  * symbols:
  *   GAME_DATA_GetFieldGimmick  0x02012A38  thumb
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   FIELDMAP_GetZoneId  0x02188C9C  thumb  ov021
  *   FIELDMAP_GetFieldPlayer  0x02188CB4  thumb  ov021
  *   FIELD_PLAYER_GetMmdl  0x021A3074  thumb  ov021
@@ -64,7 +64,7 @@ struct Ctx {
 
 struct BigObj;
 extern u32 GAME_DATA_GetFieldGimmick(const struct BigObj *p);
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 struct Blk34;
 extern u16 FIELDMAP_GetZoneId(u8 *p);
 struct Obj00020;
@@ -95,7 +95,7 @@ void EFFECT_ENCOUNT_OnPlayerStep(struct Ctx *ctx)
 
     if (ctx == 0 || ctx->f0C == 0 || !ctx->f0C->b7)
         return;
-    m = (void *)GAME_DATA_GetFieldWork(ctx->f08);
+    m = (void *)GAME_DATA_GetMapMatrix(ctx->f08);
     if (ctx->f00 == 0 || m == 0)
         return;
     id = FIELDMAP_GetZoneId(ctx->f00);

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "SAVE_EVENT_CheckStage",
+   "name": "SAVE_EVENT_IsEventPokemon",
    "address": "0x0202F498",
    "kind": "game",
    "region": "arm9",

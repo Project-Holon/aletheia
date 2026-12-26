@@ -198,12 +198,12 @@ int BTL_CLIENT_CmdShowStatusPanel(struct BtlClient *client, int *seq, u32 *args)
 int BTL_CLIENT_CmdHideStatusPanel(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdHpMinus(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdHpPlus(struct BtlClient *client, int *seq, u32 *args);
-int BTL_CLIENT_CmdPpMinusOriginal(struct BtlClient *client, int *seq, u32 *args);
-int BTL_CLIENT_CmdPpMinusWorking(struct BtlClient *client, int *seq, u32 *args);
+int BTL_CLIENT_CmdPpMinus(struct BtlClient *client, int *seq, u32 *args);
+int BTL_CLIENT_CmdRealPpMinus(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdMarkMoveUsed(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdHpZero(struct BtlClient *client, int *seq, u32 *args);
-int BTL_CLIENT_CmdPpPlusOriginal(struct BtlClient *client, int *seq, u32 *args);
-int BTL_CLIENT_CmdPpPlusWorking(struct BtlClient *client, int *seq, u32 *args);
+int BTL_CLIENT_CmdPpPlus(struct BtlClient *client, int *seq, u32 *args);
+int BTL_CLIENT_CmdRealPpPlus(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdStatStageUp(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdStatStageDown(struct BtlClient *client, int *seq, u32 *args);
 int BTL_CLIENT_CmdSetStatStages(struct BtlClient *client, int *seq, u32 *args);

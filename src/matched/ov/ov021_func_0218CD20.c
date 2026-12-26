@@ -26,7 +26,7 @@
  *   func_020307B0  0x020307B0  arm
  *   FIELDMAP_GetGameSystem  0x02188C80  thumb  ov021
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   FIELD_G3D_MAPPER_IsCellUsed  0x0218DD84  thumb  ov021
  *   gFieldG3dMapperSrcName     0x021DD9EC  data   a4
  * Addresses are Black-image addresses.
@@ -71,7 +71,7 @@ struct BigObj;
 struct Ctx;
 extern void *FIELDMAP_GetGameSystem(void *p);
 extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 extern int FIELD_G3D_MAPPER_IsCellUsed(u32 a);
 extern char gFieldG3dMapperSrcName[];
 
@@ -131,7 +131,7 @@ int FIELD_G3D_MAPPER_AppendMatrix(u32 a, Map *m, void *blk)
     m->w = nw;
     m->h = nh;
     m->n = nn;
-    func_02159C00((void *)GAME_DATA_GetFieldWork(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem((void *)a))), nw, nh);
+    func_02159C00((void *)GAME_DATA_GetMapMatrix(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem((void *)a))), nw, nh);
     func_020307B0(buf);
     return 1;
 }

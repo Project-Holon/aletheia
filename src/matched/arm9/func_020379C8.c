@@ -1,5 +1,5 @@
 /*
- * function: GFL_NET_SYSTEM_EndDevice
+ * function: GFL_NET_SYSTEM_StartAutoSearch
  * address:  0x020379C8
  * packet:   pkt_02037288
  * region:   arm9
@@ -24,8 +24,8 @@
  * rest runs, and the byte at +1 of the object at 0x020A7A20 is set to 4.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_EndDevice.c \
- *       --func GFL_NET_SYSTEM_EndDevice --addr 0x020379C8 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_StartAutoSearch.c \
+ *       --func GFL_NET_SYSTEM_StartAutoSearch --addr 0x020379C8 --cc 1.1p1 --arm
  */
 
 typedef unsigned char  u8;
@@ -39,7 +39,7 @@ extern void  GFL_NET_SYSTEM_RecvParentData(u32 arg);
 extern int GFL_NET_SYSTEM_InitWork(u32 a0, u32 heap, u32 c);
 extern u8    g_020A7A20[];
 
-int GFL_NET_SYSTEM_EndDevice(u32 p)
+int GFL_NET_SYSTEM_StartAutoSearch(u32 p)
 {
     int   r;
     char *c = GFL_NET_GetSession();

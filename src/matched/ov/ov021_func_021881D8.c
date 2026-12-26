@@ -24,7 +24,7 @@
  *   FIELD_NOGRID_MAPPER_Create  0x021BB1F4  thumb  ov021
  *   FIELD_PALACE_SYS_Create  0x021D33A8  thumb  ov021
  *   FIELD_G3D_MAPPER_GetBuildModel  0x0218DC6C  thumb  ov021
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   FIELDMAP_SetupMapperParam  0x02189B30  thumb  ov021
  *   GAMESYSTEM_GetGameComm  0x02012138  thumb
  *   FIELD_PALACE_SYS_GetPalTable  0x021D33F8  thumb  ov021
@@ -131,7 +131,7 @@ extern int FLD_SCENEAREA_LOADER_Create(u16 heap);
 extern u32 *FIELD_NOGRID_MAPPER_Create(u32 a, u32 b, u32 c, u32 d);
 extern void *FIELD_PALACE_SYS_Create(u16 heapId, void *a1, void *a2, u16 a3);
 extern u32 FIELD_G3D_MAPPER_GetBuildModel(u8 *p);
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 extern void FIELDMAP_SetupMapperParam(int a, int x, char *out, void *obj);
 extern u32 GAMESYSTEM_GetGameComm(const struct Ctx *a);
 extern void *FIELD_PALACE_SYS_GetPalTable(u32 *p);
@@ -223,7 +223,7 @@ int FIELDMAP_SeqCreateSubsystems(int a, char *p)
         F32(0x3c) = (int)FIELD_NOGRID_MAPPER_Create(F16(0), F32(0x10), F32(0x40), F32(0x44));
         F32(0x9c) = (int)FIELD_PALACE_SYS_Create(F16(0), (void *)a, p, F16(0xd0));
         m = FIELD_G3D_MAPPER_GetBuildModel((u8 *)F32(0x48));
-        FIELDMAP_SetupMapperParam(F16(0xd0), F32(0xc), p + 0x50, (void *)GAME_DATA_GetFieldWork((const struct BigObj *)F32(8)));
+        FIELDMAP_SetupMapperParam(F16(0xd0), F32(0xc), p + 0x50, (void *)GAME_DATA_GetMapMatrix((const struct BigObj *)F32(8)));
         GAMESYSTEM_GetGameComm((const struct Ctx *)F32(4));
         t = (int)FIELD_PALACE_SYS_GetPalTable((u32 *)F32(0x9c));
         FIELD_BUILDMODEL_LoadArea((char *)m, F16(0xd0), F32(0xc), t);

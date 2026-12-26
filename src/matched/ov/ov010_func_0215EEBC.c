@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_CheckMilkDrink
+ * function: MOVE_POKEMON_CheckDive
  * address: 0x0215EEBC
  * packet: pkt_ov010_0215EEBC
  * region: ov010
@@ -13,7 +13,7 @@
  */
 extern int MOVE_POKEMON_IsSkillUsable(int a0, int a1);
 typedef enum { FALSE, TRUE } Bool;
-int MOVE_POKEMON_CheckMilkDrink(void *p)
+int MOVE_POKEMON_CheckDive(void *p)
 {
     return MOVE_POKEMON_IsSkillUsable((int)p, 10) != 0 ? FALSE : TRUE;
 }

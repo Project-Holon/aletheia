@@ -1,5 +1,5 @@
 /*
- * function: FIELD_ENCOUNT_ST_GetEffectEncount
+ * function: FIELD_ENCOUNT_ST_LoadEffectEncount
  * address:  0x0215E33C
  * packet:   pkt_0215E33C
  * region:   ov010
@@ -22,7 +22,7 @@ typedef unsigned int u32;
 extern int FIELDMAP_GetEncount();
 extern int EFFECT_ENCOUNT_LoadSetting();
 
-int FIELD_ENCOUNT_ST_GetEffectEncount(int a0)
+int FIELD_ENCOUNT_ST_LoadEffectEncount(int a0)
 {
     int a1;
 

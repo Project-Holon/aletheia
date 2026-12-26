@@ -21,7 +21,7 @@
  *   sEffectTable3                       0x021DAA6C  data
  *   taskFade                         0x021D566C  arm
  *   FX_DivS32 0x0207C958 arm
- *   DWCi_WindowG2x_ChangeBlendBrightness_ 0x0207D6C0 arm
+ *   G2x_ChangeBlendBrightness_ 0x0207D6C0 arm
  *   DWCi_TSKlDelete 0x021D7724 arm ov016
  *   sEffectTable2 0x021DAA68 data
  *   sEffectTable1 0x021DAA64 data
@@ -143,15 +143,15 @@ static void taskFade(void *task, void *work)
     if (TABLE.b[prm->index] & 0x10)
         value = -value;
     if (prm == &MemEffect->param[0])
-        DWCi_WindowG2x_ChangeBlendBrightness_(REG_DB_BLDCNT_ADDR, value);
+        G2x_ChangeBlendBrightness_(REG_DB_BLDCNT_ADDR, value);
     else
-        DWCi_WindowG2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, value);
+        G2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, value);
     if (prm->count < prm->max)
         return;
     if (prm == &MemEffect->param[0])
-        DWCi_WindowG2x_ChangeBlendBrightness_(REG_DB_BLDCNT_ADDR, BRIGHT.b[prm->index]);
+        G2x_ChangeBlendBrightness_(REG_DB_BLDCNT_ADDR, BRIGHT.b[prm->index]);
     else
-        DWCi_WindowG2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, BRIGHT.b[prm->index]);
+        G2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, BRIGHT.b[prm->index]);
     prm->active = 0;
     DWCi_TSKlDelete(1, task);
 }

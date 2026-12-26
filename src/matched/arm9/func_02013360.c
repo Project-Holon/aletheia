@@ -14,7 +14,7 @@
  *   MISC_GetFromSave   0x0200C0E8  thumb
  *   MISC_CountBadges   0x0200C258  thumb
  *   ZUKAN_SAVE_GetFromGameData   0x0200CA1C  thumb
- *   GAME_DATA_GetMapMatrix   0x02012924  thumb
+ *   GAME_DATA_GetBagCursor   0x02012924  thumb
  *   GAME_DATA_GetMyItem   0x0201292C  thumb
  *   GAME_DATA_GetMyStatus   0x02012944  thumb
  *   GAME_DATA_GetEventWork   0x0201296C  thumb
@@ -61,7 +61,7 @@ extern void *MISC_GetFromSave(void *sys);
 extern u32 MISC_CountBadges(struct Blk34 *p);
 extern void *ZUKAN_SAVE_GetFromGameData(void *a);
 struct BigObj;
-extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
+extern u32 GAME_DATA_GetBagCursor(const struct BigObj *p);
 extern void *GAME_DATA_GetMyItem(const struct BigObj *p);
 extern u8 *GAME_DATA_GetMyStatus(void *p);
 extern u32 GAME_DATA_GetEventWork(const struct BigObj *p);
@@ -102,7 +102,7 @@ void BTL_SETUP_InitCommon(u8 *o, void *a1, const void *a2)
     }
     ((struct Obj00155 *)o)->f34 = (u32)GAME_DATA_GetMyStatus(a1);
     ((struct Obj00155 *)o)->f60 = GAME_DATA_GetMyItem(a1);
-    ((struct Obj00155 *)o)->f64 = GAME_DATA_GetMapMatrix(a1);
+    ((struct Obj00155 *)o)->f64 = GAME_DATA_GetBagCursor(a1);
     ((struct Obj00155 *)o)->f68 = (u32)ZUKAN_SAVE_GetFromGameData(a1);
     ((struct Obj00155 *)o)->f70 = GAME_DATA_GetPmsWork((int)a1);
     ((struct Obj00155 *)o)->f6C = (u32)GAME_DATA_GetTrainerRecord(a1);

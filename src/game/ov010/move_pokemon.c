@@ -1,7 +1,7 @@
 /*
  * file:     move_pokemon.c
  * unit:     yes
- * function: MOVE_POKEMON_MoveEntry, MOVE_POKEMON_MoveActiveEntries, MOVE_POKEMON_MoveActiveEntriesChecked, MOVE_POKEMON_GetEntryZoneId, MOVE_POKEMON_HasActiveEntry, MOVE_POKEMON_SetCommonArea, MOVE_POKEMON_SpawnEntry, MOVE_POKEMON_SpawnPendingEntries, MOVE_POKEMON_HandleBattleResult, MOVE_POKEMON_FindEntryByZone, MOVE_POKEMON_IsAnyEntryActive, MOVE_POKEMON_GetEntryIndexBySpecies, MOVE_POKEMON_MoveToNeighbor, MOVE_POKEMON_SetEntryLocation, MOVE_POKEMON_FindEntryBySpecies, MOVE_POKEMON_InitSkillInfo, MOVE_POKEMON_IsSkillBlocked, MOVE_POKEMON_InitSkillTarget, MOVE_POKEMON_CreateSkillEvent, MOVE_POKEMON_CheckCut, MOVE_POKEMON_CreateCutEvent, MOVE_POKEMON_CutEventMain, MOVE_POKEMON_CheckFly, MOVE_POKEMON_CreateFlyEvent, MOVE_POKEMON_FlyEventMain, MOVE_POKEMON_CheckSurf, MOVE_POKEMON_CreateSurfEvent, MOVE_POKEMON_SurfEventMain, MOVE_POKEMON_CheckStrength, MOVE_POKEMON_CreateStrengthEvent, MOVE_POKEMON_StrengthEventMain, MOVE_POKEMON_IsSkill8Unusable, MOVE_POKEMON_CreateDiveEvent, MOVE_POKEMON_StartSkillOnTarget, MOVE_POKEMON_CheckWaterfall, MOVE_POKEMON_CheckFlash, MOVE_POKEMON_CreateFlashEvent, MOVE_POKEMON_FlashEventMain, MOVE_POKEMON_CheckDig, MOVE_POKEMON_CreateDigEvent, MOVE_POKEMON_DigEventMain, MOVE_POKEMON_CheckTeleport, MOVE_POKEMON_CreateTeleportEvent, MOVE_POKEMON_TeleportEventMain, MOVE_POKEMON_CheckMilkDrink, MOVE_POKEMON_CreateMilkDrinkEvent, MOVE_POKEMON_MilkDrinkEventMain, MOVE_POKEMON_CheckSweetScent, MOVE_POKEMON_StartSweetScent, MOVE_POKEMON_SweetScentEventMain, MOVE_POKEMON_CreateSweetScentEvent, MOVE_POKEMON_SoftBoiledEventMain, MOVE_POKEMON_CreateSoftBoiledEvent, MOVE_POKEMON_GetSkillCheckFunc, MOVE_POKEMON_GetSkillEventFunc, MOVE_POKEMON_InitSkillWork, MOVE_POKEMON_IsSkillUsable, MOVE_POKEMON_IsInSkillArea
+ * function: MOVE_POKEMON_MoveEntry, MOVE_POKEMON_MoveActiveEntries, MOVE_POKEMON_MoveActiveEntriesChecked, MOVE_POKEMON_GetEntryZoneId, MOVE_POKEMON_HasActiveEntry, MOVE_POKEMON_SetCommonArea, MOVE_POKEMON_SpawnEntry, MOVE_POKEMON_SpawnPendingEntries, MOVE_POKEMON_HandleBattleResult, MOVE_POKEMON_FindEntryByZone, MOVE_POKEMON_IsAnyEntryActive, MOVE_POKEMON_GetEntryIndexBySpecies, MOVE_POKEMON_MoveToNeighbor, MOVE_POKEMON_SetEntryLocation, MOVE_POKEMON_FindEntryBySpecies, MOVE_POKEMON_InitSkillInfo, MOVE_POKEMON_IsSkillBlocked, MOVE_POKEMON_InitSkillTarget, MOVE_POKEMON_CreateSkillEvent, MOVE_POKEMON_CheckCut, MOVE_POKEMON_CreateCutEvent, MOVE_POKEMON_CutEventMain, MOVE_POKEMON_CheckSurf, MOVE_POKEMON_CreateSurfEvent, MOVE_POKEMON_SurfEventMain, MOVE_POKEMON_CheckWaterfall, MOVE_POKEMON_CreateWaterfallEvent, MOVE_POKEMON_WaterfallEventMain, MOVE_POKEMON_CheckStrength, MOVE_POKEMON_CreateStrengthEvent, MOVE_POKEMON_StrengthEventMain, MOVE_POKEMON_CheckSweetScent, MOVE_POKEMON_CreateSweetScentEvent, MOVE_POKEMON_CreateFlyEvent, MOVE_POKEMON_CheckFly, MOVE_POKEMON_CheckFlash, MOVE_POKEMON_CreateFlashEvent, MOVE_POKEMON_FlashEventMain, MOVE_POKEMON_CheckDig, MOVE_POKEMON_CreateDigEvent, MOVE_POKEMON_DigEventMain, MOVE_POKEMON_CheckTeleport, MOVE_POKEMON_CreateTeleportEvent, MOVE_POKEMON_TeleportEventMain, MOVE_POKEMON_CheckDive, MOVE_POKEMON_CreateDiveEvent, MOVE_POKEMON_DiveEventMain, MOVE_POKEMON_CheckChatter, MOVE_POKEMON_CreateChatterEvent, MOVE_POKEMON_RuinsStrengthEventMain, MOVE_POKEMON_CreateRuinsStrengthEvent, MOVE_POKEMON_RuinsFlashEventMain, MOVE_POKEMON_CreateRuinsFlashEvent, MOVE_POKEMON_GetSkillCheckFunc, MOVE_POKEMON_GetSkillEventFunc, MOVE_POKEMON_InitSkillWork, MOVE_POKEMON_IsSkillUsable, MOVE_POKEMON_IsInSkillArea
  * address:  0x0215E358
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -352,17 +352,17 @@ struct GameEvent *MOVE_POKEMON_CreateCutEvent(SkillTarget *target, FieldSkillInf
 
 int MOVE_POKEMON_CutEventMain(struct GameEvent *event, int *state, void *work);
 
-int MOVE_POKEMON_CheckFly(FieldSkillInfo *info);
-
-struct GameEvent *MOVE_POKEMON_CreateFlyEvent(SkillTarget *target, FieldSkillInfo *info);
-
-int MOVE_POKEMON_FlyEventMain(struct GameEvent *event, int *state, void *work);
-
 int MOVE_POKEMON_CheckSurf(FieldSkillInfo *info);
 
 struct GameEvent *MOVE_POKEMON_CreateSurfEvent(SkillTarget *target, FieldSkillInfo *info);
 
 int MOVE_POKEMON_SurfEventMain(struct GameEvent *event, int *state, void *work);
+
+int MOVE_POKEMON_CheckWaterfall(FieldSkillInfo *info);
+
+struct GameEvent *MOVE_POKEMON_CreateWaterfallEvent(SkillTarget *target, FieldSkillInfo *info);
+
+int MOVE_POKEMON_WaterfallEventMain(struct GameEvent *event, int *state, void *work);
 
 int MOVE_POKEMON_CheckStrength(FieldSkillInfo *info);
 
@@ -370,9 +370,9 @@ struct GameEvent *MOVE_POKEMON_CreateStrengthEvent(SkillTarget *target, FieldSki
 
 int MOVE_POKEMON_StrengthEventMain(struct GameEvent *event, int *state, void *work);
 
-int MOVE_POKEMON_IsSkill8Unusable(FieldSkillInfo *info);
+int MOVE_POKEMON_CheckSweetScent(FieldSkillInfo *info);
 
-void *MOVE_POKEMON_CreateDiveEvent(SkillTarget *target, FieldSkillInfo *info);
+void *MOVE_POKEMON_CreateSweetScentEvent(SkillTarget *target, FieldSkillInfo *info);
 
 extern const u16 d_021711C6[];
 
@@ -803,7 +803,7 @@ int MOVE_POKEMON_CutEventMain(struct GameEvent *event, int *state, void *work)
 }
 
 /* Skill 1: blocked states 2 and 3 map to 4 and 1, else 1 when not usable. */
-int MOVE_POKEMON_CheckFly(FieldSkillInfo *info)
+int MOVE_POKEMON_CheckSurf(FieldSkillInfo *info)
 {
     int blocked;
 
@@ -820,10 +820,10 @@ int MOVE_POKEMON_CheckFly(FieldSkillInfo *info)
     return blocked;
 }
 
-struct GameEvent *MOVE_POKEMON_CreateFlyEvent(SkillTarget *target, FieldSkillInfo *info)
+struct GameEvent *MOVE_POKEMON_CreateSurfEvent(SkillTarget *target, FieldSkillInfo *info)
 {
     struct GameEvent *event;
-    event = GAME_EVENT_Create(info->gameSys, 0, MOVE_POKEMON_FlyEventMain, sizeof(SkillEventWork));
+    event = GAME_EVENT_Create(info->gameSys, 0, MOVE_POKEMON_SurfEventMain, sizeof(SkillEventWork));
     MOVE_POKEMON_InitSkillWork(GAME_EVENT_GetWork(event), (const FieldSkillTarget *)target, (const FieldSkillContext *)info);
     return event;
 }
@@ -833,7 +833,7 @@ struct GameEvent *MOVE_POKEMON_CreateFlyEvent(SkillTarget *target, FieldSkillInf
  * Interface: 021587B0 returns its final ldr r0,[r4] at 021587DC; the caller
  * consumes that result despite older callers declaring void.
  */
-int MOVE_POKEMON_FlyEventMain(struct GameEvent *event, int *state, void *work)
+int MOVE_POKEMON_SurfEventMain(struct GameEvent *event, int *state, void *work)
 {
     SkillEventWork *skillWork = work;
     int targetId;
@@ -846,21 +846,21 @@ int MOVE_POKEMON_FlyEventMain(struct GameEvent *event, int *state, void *work)
 }
 
 /* 1 when skill 2 is not usable. */
-int MOVE_POKEMON_CheckSurf(FieldSkillInfo *info)
+int MOVE_POKEMON_CheckWaterfall(FieldSkillInfo *info)
 {
     return MOVE_POKEMON_IsSkillUsable((const FieldSkillCheck *)info, 2) != 0 ? FALSE : TRUE;
 }
 
-struct GameEvent *MOVE_POKEMON_CreateSurfEvent(SkillTarget *target, FieldSkillInfo *info)
+struct GameEvent *MOVE_POKEMON_CreateWaterfallEvent(SkillTarget *target, FieldSkillInfo *info)
 {
     struct GameEvent *event;
-    event = GAME_EVENT_Create(info->gameSys, 0, MOVE_POKEMON_SurfEventMain, sizeof(SkillEventWork));
+    event = GAME_EVENT_Create(info->gameSys, 0, MOVE_POKEMON_WaterfallEventMain, sizeof(SkillEventWork));
     MOVE_POKEMON_InitSkillWork(GAME_EVENT_GetWork(event), (const FieldSkillTarget *)target, (const FieldSkillContext *)info);
     return event;
 }
 
 /* Event main of skill 2: script event 0x2717 on the event work. */
-int MOVE_POKEMON_SurfEventMain(struct GameEvent *event, int *state, void *work)
+int MOVE_POKEMON_WaterfallEventMain(struct GameEvent *event, int *state, void *work)
 {
     SkillEventWork *skillWork = work;
     int targetId;
@@ -899,14 +899,14 @@ int MOVE_POKEMON_StrengthEventMain(struct GameEvent *event, int *state, void *wo
     return 0;
 }
 
-/* 1 when skill 8 is not usable. */
-int MOVE_POKEMON_IsSkill8Unusable(FieldSkillInfo *info)
+/* 1 when Sweet Scent (skill 8) is not usable. */
+int MOVE_POKEMON_CheckSweetScent(FieldSkillInfo *info)
 {
     return MOVE_POKEMON_IsSkillUsable((const FieldSkillCheck *)info, 8) != 0 ? FALSE : TRUE;
 }
 
-/* Create the object of skill 8 from the target id. */
-void *MOVE_POKEMON_CreateDiveEvent(SkillTarget *target, FieldSkillInfo *info)
+/* Starts Sweet Scent (skill 8): only calls SWEET_SCENT_CreateEvent. */
+void *MOVE_POKEMON_CreateSweetScentEvent(SkillTarget *target, FieldSkillInfo *info)
 {
     return SWEET_SCENT_CreateEvent(info->gameSys, info->fieldMap, target->id);
 }
@@ -942,9 +942,9 @@ extern void*SCRIPT_SYS_CallScriptEvent(void*, u16, void*, void*, u16);
 #include "../ov021/scrcmd_misc.h"
 
 
-GameEvent *MOVE_POKEMON_StartSkillOnTarget(const FieldSkillTarget *target, const FieldSkillContext *ctx, int unused);
+GameEvent *MOVE_POKEMON_CreateFlyEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx, int unused);
 
-int MOVE_POKEMON_CheckWaterfall(const FieldSkillCheck *check);
+int MOVE_POKEMON_CheckFly(const FieldSkillCheck *check);
 
 int MOVE_POKEMON_CheckFlash(const FieldSkillCheck *check);
 
@@ -964,23 +964,23 @@ struct GameEvent *MOVE_POKEMON_CreateTeleportEvent(const FieldSkillTarget *targe
 
 int MOVE_POKEMON_TeleportEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
 
-int MOVE_POKEMON_CheckMilkDrink(const FieldSkillCheck *check);
+int MOVE_POKEMON_CheckDive(const FieldSkillCheck *check);
 
-struct GameEvent *MOVE_POKEMON_CreateMilkDrinkEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
+struct GameEvent *MOVE_POKEMON_CreateDiveEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
 
-int MOVE_POKEMON_MilkDrinkEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
+int MOVE_POKEMON_DiveEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
 
-int MOVE_POKEMON_CheckSweetScent(const FieldSkillCheck *check);
+int MOVE_POKEMON_CheckChatter(const FieldSkillCheck *check);
 
-struct GameEvent *MOVE_POKEMON_StartSweetScent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
+struct GameEvent *MOVE_POKEMON_CreateChatterEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
 
-int MOVE_POKEMON_SweetScentEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
+int MOVE_POKEMON_RuinsStrengthEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
 
-struct GameEvent *MOVE_POKEMON_CreateSweetScentEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
+struct GameEvent *MOVE_POKEMON_CreateRuinsStrengthEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
 
-int MOVE_POKEMON_SoftBoiledEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
+int MOVE_POKEMON_RuinsFlashEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work);
 
-struct GameEvent *MOVE_POKEMON_CreateSoftBoiledEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
+struct GameEvent *MOVE_POKEMON_CreateRuinsFlashEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx);
 
 /* Skill function tables, 11 rows of { create function, check function }:
  * d_021711FC for most zones, d_02171254 for the zones of the 02013FFC table. */
@@ -993,13 +993,13 @@ extern FieldSkillRow d_02171254[];
 
 extern FieldSkillRow d_021711FC[];
 
-GameEvent *MOVE_POKEMON_StartSkillOnTarget(const FieldSkillTarget *target, const FieldSkillContext *ctx, int unused)
+GameEvent *MOVE_POKEMON_CreateFlyEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx, int unused)
 {
     GAME_BEACON_SEARCH_SetCountValue(0x13);
     return FLD_WIPE_3DOBJ_CreateMapChangeEvent(ctx->gameSystem, ctx->fieldMapCopy, target->targetParam);
 }
 
-int MOVE_POKEMON_CheckWaterfall(const FieldSkillCheck *check)
+int MOVE_POKEMON_CheckFly(const FieldSkillCheck *check)
 {
     return MOVE_POKEMON_IsSkillUsable(check, 4) != 0 ? FALSE : TRUE;
 }
@@ -1137,16 +1137,16 @@ int MOVE_POKEMON_TeleportEventMain(struct GameEvent *event, int *seq, FieldSkill
     return 0;
 }
 
-int MOVE_POKEMON_CheckMilkDrink(const FieldSkillCheck *check)
+int MOVE_POKEMON_CheckDive(const FieldSkillCheck *check)
 {
     return MOVE_POKEMON_IsSkillUsable(check, 10) != 0 ? FALSE : TRUE;
 }
 
-struct GameEvent *MOVE_POKEMON_CreateMilkDrinkEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
+struct GameEvent *MOVE_POKEMON_CreateDiveEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
 {
     struct GameEvent *event;
 
-    event = GAME_EVENT_Create(ctx->gameSystem, 0, (void *)MOVE_POKEMON_MilkDrinkEventMain, sizeof(FieldSkillWork));
+    event = GAME_EVENT_Create(ctx->gameSystem, 0, (void *)MOVE_POKEMON_DiveEventMain, sizeof(FieldSkillWork));
     MOVE_POKEMON_InitSkillWork(GAME_EVENT_GetWork(event), target, ctx);
     return event;
 }
@@ -1155,7 +1155,7 @@ struct GameEvent *MOVE_POKEMON_CreateMilkDrinkEvent(const FieldSkillTarget *targ
  * lever: Context +8 word and +12 halfword match neighboring callback layout; named call result preserves the early halfword lifetime.
  * interface: 021587B0 returns its final ldr r0,[r4] at 021587DC, read by this caller; 02159058 uses its own int,int,int,int,u16 prototype.
  */
-int MOVE_POKEMON_MilkDrinkEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work)
+int MOVE_POKEMON_DiveEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work)
 {
     int partySlot;
     void *msg;
@@ -1167,7 +1167,7 @@ int MOVE_POKEMON_MilkDrinkEventMain(struct GameEvent *event, int *seq, FieldSkil
     return 0;
 }
 
-int MOVE_POKEMON_CheckSweetScent(const FieldSkillCheck *check)
+int MOVE_POKEMON_CheckChatter(const FieldSkillCheck *check)
 {
     return MOVE_POKEMON_IsSkillUsable(check, 9) != 0 ? FALSE : TRUE;
 }
@@ -1175,16 +1175,16 @@ int MOVE_POKEMON_CheckSweetScent(const FieldSkillCheck *check)
 /*
  * Starts the event that records Chatot's cry (EVENT_PERAP_RECORD_Create) for
  * the Pokemon in the party slot.  No sound is played; the first call sets
- * a beacon search count value (0x1C0).  Not Sweet Scent: that is
- * MOVE_POKEMON_SweetScentEventMain.
+ * a beacon search count value (0x1C0, the move number of Chatter).  Not Sweet
+ * Scent: that is MOVE_POKEMON_CreateSweetScentEvent.
  */
-struct GameEvent *MOVE_POKEMON_StartSweetScent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
+struct GameEvent *MOVE_POKEMON_CreateChatterEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
 {
     GAME_BEACON_SEARCH_SetCountValue(0x1C0);
     return EVENT_PERAP_RECORD_Create(ctx->gameSystem, ctx->fieldMapCopy, (u8)target->partySlot);
 }
 
-int MOVE_POKEMON_SweetScentEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work)
+int MOVE_POKEMON_RuinsStrengthEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work)
 {
     u32 partySlot;
     u32 windowParam;
@@ -1206,16 +1206,16 @@ int MOVE_POKEMON_SweetScentEventMain(struct GameEvent *event, int *seq, FieldSki
     return 0;
 }
 
-struct GameEvent *MOVE_POKEMON_CreateSweetScentEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
+struct GameEvent *MOVE_POKEMON_CreateRuinsStrengthEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
 {
     struct GameEvent *event;
 
-    event = GAME_EVENT_Create(ctx->gameSystem, 0, (void *)MOVE_POKEMON_SweetScentEventMain, sizeof(FieldSkillWork));
+    event = GAME_EVENT_Create(ctx->gameSystem, 0, (void *)MOVE_POKEMON_RuinsStrengthEventMain, sizeof(FieldSkillWork));
     MOVE_POKEMON_InitSkillWork(GAME_EVENT_GetWork(event), target, ctx);
     return event;
 }
 
-int MOVE_POKEMON_SoftBoiledEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work)
+int MOVE_POKEMON_RuinsFlashEventMain(struct GameEvent *event, int *seq, FieldSkillWork *work)
 {
     u32 partySlot;
     u32 windowParam;
@@ -1237,11 +1237,11 @@ int MOVE_POKEMON_SoftBoiledEventMain(struct GameEvent *event, int *seq, FieldSki
     return 0;
 }
 
-struct GameEvent *MOVE_POKEMON_CreateSoftBoiledEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
+struct GameEvent *MOVE_POKEMON_CreateRuinsFlashEvent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
 {
     struct GameEvent *event;
 
-    event = GAME_EVENT_Create(ctx->gameSystem, 0, (void *)MOVE_POKEMON_SoftBoiledEventMain, sizeof(FieldSkillWork));
+    event = GAME_EVENT_Create(ctx->gameSystem, 0, (void *)MOVE_POKEMON_RuinsFlashEventMain, sizeof(FieldSkillWork));
     MOVE_POKEMON_InitSkillWork(GAME_EVENT_GetWork(event), target, ctx);
     return event;
 }

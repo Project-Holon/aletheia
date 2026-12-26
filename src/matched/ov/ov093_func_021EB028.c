@@ -13,7 +13,7 @@
  *   PALANM_LoadArcPaletteToSlotAt 0x020215EC thumb
  *   PALANM_CopyToSlot 0x020215BC thumb
  *   BG_SYS_SetTileEntry 0x02041300 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BTLV_SCU_LoadArcTiles 0x021EB1D8 thumb ov093
  *   func_0204989C 0x0204989C arm
  *   BMP_WIN_Create 0x020450F0 arm
@@ -50,7 +50,7 @@ struct PalAnmSlot;
 extern void PALANM_LoadArcPaletteToSlotAt(struct PalAnmSlot *slots, u32 arcId, u32 fileId, u32 tag, u32 idx, u32 count, u16 off, u16 srcOff);
 extern void PALANM_CopyToSlot(struct PalAnmSlot *slots, const void *src, u32 idx, u32 off, u16 size);
 extern void BG_SYS_SetTileEntry(u32, int, int, int, u8, u8, u8);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern u16 BTLV_SCU_LoadArcTiles(u8 *, u32, u32, u32);
 extern void func_0204989C(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u16 flags);
 extern u32 BMP_WIN_Create(u32 layer, u32 a, u32 b, u32 tiles, u8 c, u8 d, u8 slot);
@@ -78,7 +78,7 @@ void BTLV_SCU_SetupDisplay(u8 *p)
     zero = 0;
     PALANM_CopyToSlot((struct PalAnmSlot *)BTLV_EFFECT_GetPalanm(), &zero, 0, 0, 2);
     BG_SYS_SetTileEntry(1, 0, 0, 0, 0x20, 0x20, 0x11);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     tile = BTLV_SCU_LoadArcTiles(p, 0xb, 0x59, 1);
     *(u32 *)&((struct Obj00970 *)p)->f14 = BTLV_SCU_LoadArcTiles(p, 0xb, 0xd5, 3);
     func_0204989C(0xb, 0xd7, 2, 0, 0, 0, ((struct Obj00970 *)p)->f13C);

@@ -110,7 +110,7 @@
  *   ARC_UTIL_LoadBgCharDataFromHandle 0x02049DF4 arm
  *   gBoxIconAllocTag 0x021E8530 data a4
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_PushTile 0x020409B4 arm
  *   ARC_UTIL_UploadBgCharFromHandle 0x02049658 arm
  *   ARC_UTIL_UploadBgPaletteFromHandle 0x020498F4 arm
@@ -1314,7 +1314,7 @@ void POKETRADE_2D_SetupSummaryBgs(TradeWork *p,int mode)
  struct BgTemplate a,b;
  void *v;
  POKETRADE_2D_SetDisplayConfig(1);p->summaryActive=1;
- a=gSummaryBgTemplate6;BG_SYS_InitBgLayer(6,&a,0);BG_SYS_Init(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,24,17);BG_SYS_PushTile(6);
+ a=gSummaryBgTemplate6;BG_SYS_InitBgLayer(6,&a,0);BG_SYS_FillTiles(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,24,17);BG_SYS_PushTile(6);
  b=gSummaryBgTemplate7;BG_SYS_InitBgLayer(7,&b,2);
  if(mode==0) {
   v=ARC_TOOL_CreateHandle(0x67,p->heapId);
@@ -1354,10 +1354,10 @@ void POKETRADE_2D_SetupMainBgs(void *unused)
 {
  struct BgTemplate a,b,c;
  a=gMainBgTemplateC;
- BG_SYS_InitBgLayer(3,&a,0);BG_SYS_Init(3,0,1,0);
+ BG_SYS_InitBgLayer(3,&a,0);BG_SYS_FillTiles(3,0,1,0);
  BG_SYS_SetTileEntry(3,0,0,0,32,24,17);BG_SYS_PushTile(3);
  b=gMainBgTemplateB;
- BG_SYS_InitBgLayer(2,&b,0);BG_SYS_Init(2,0,1,0);
+ BG_SYS_InitBgLayer(2,&b,0);BG_SYS_FillTiles(2,0,1,0);
  BG_SYS_SetTileEntry(2,0,0,0,32,24,17);BG_SYS_PushTile(2);
  c=gMainBgTemplateA;
  BG_SYS_InitBgLayer(1,&c,0);
@@ -1409,9 +1409,9 @@ void POKETRADE_2D_SetupSubBgs(TradeWork *p)
 {
  struct BgTemplate a,b,c,d;
  a=gSubBgTemplate4;BG_SYS_InitBgLayer(4,&a,0);BG_SYS_SetTileEntry(4,0,0,0,32,24,17);
- b=gSubBgTemplate5;BG_SYS_InitBgLayer(5,&b,0);BG_SYS_Init(5,0,1,0);BG_SYS_SetTileEntry(5,0,0,0,32,24,17);BG_SYS_PushTile(5);
+ b=gSubBgTemplate5;BG_SYS_InitBgLayer(5,&b,0);BG_SYS_FillTiles(5,0,1,0);BG_SYS_SetTileEntry(5,0,0,0,32,24,17);BG_SYS_PushTile(5);
  c=gSubBgTemplate7;BG_SYS_InitBgLayer(7,&c,0);BG_SYS_SetTileEntry(7,0,0,0,64,24,17);BG_SYS_PushTile(7);
- d=gSubBgTemplate6;BG_SYS_InitBgLayer(6,&d,0);BG_SYS_Init(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,24,17);BG_SYS_PushTile(6);
+ d=gSubBgTemplate6;BG_SYS_InitBgLayer(6,&d,0);BG_SYS_FillTiles(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,24,17);BG_SYS_PushTile(6);
  p->markerHandled=1;
 }
 

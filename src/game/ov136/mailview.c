@@ -31,7 +31,7 @@
  *   BG_SYS_Update 0x020419E4 arm
  *   MSGDATA_CreateFromArchive 0x02045B38 arm
  *   PALANM_SetAutoTransfer 0x02021EE4 thumb
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   TCB_AddTask 0x02030DA8 arm
  *   d_021C7EF8 0x021C7EF8 data a1
@@ -267,7 +267,7 @@ void MAILVIEW_StartCursorBlendTask(struct MailEditProc *proc)
     PALANM_TransferPalettes((PaletteFade *)proc->palAnm);
     proc->blinkWeight = 0;
     proc->blinkDown = 0;
-    mem = GFL_HEAP_Alloc((u16)proc->heapId, TCB_GetTaskOffset(3), 0, d_021C7EF8, PM_SRC_LINE(0x4F3, 0x4EC));
+    mem = GFL_HEAP_Alloc((u16)proc->heapId, TCB_GetSystemSize(3), 0, d_021C7EF8, PM_SRC_LINE(0x4F3, 0x4EC));
     proc->blinkTaskMem = mem;
     proc->blinkTaskList = TCB_Init(3, (struct TcbSystem *)mem);
     proc->blinkTask = TCB_AddTask((struct TcbSystem *)proc->blinkTaskList, MAILVIEW_CursorBlendTask, (void *)proc, 0);

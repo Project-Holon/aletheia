@@ -127,7 +127,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "SAVE_EVENT_StoreTodayDate",
+   "name": "SAVE_EVENT_SetMetDateToday",
    "address": "0x0202F27C",
    "kind": "game",
    "region": "arm9",
@@ -163,7 +163,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "SAVE_EVENT_StoreRecord",
+   "name": "SAVE_EVENT_SetOriginalTrainer",
    "address": "0x0202F41C",
    "kind": "game",
    "region": "arm9",
@@ -175,7 +175,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "SAVE_EVENT_CopyDoneFlag",
+   "name": "SAVE_EVENT_SetMetLevel",
    "address": "0x0202F464",
    "kind": "game",
    "region": "arm9",

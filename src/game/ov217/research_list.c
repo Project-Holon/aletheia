@@ -156,7 +156,7 @@
  *   FADE_IsActive  0x0204E804  arm  arm9
  *   TCB_DeleteTask  0x02030EAC  arm
  *   GFL_HEAP_Alloc  0x02030734  arm
- *   BG_SYS_Init  0x02040C14  arm  arm9
+ *   BG_SYS_FillTiles  0x02040C14  arm  arm9
  *   BG_SYS_ClearSlot  0x020414EC  arm  arm9
  *   BG_SYS_Update  0x020419E4  arm  arm9
  *   BG_SYS_FreeLayerBuf  0x020403F4  arm  arm9
@@ -407,7 +407,7 @@ extern void G2x_SetBlendAlpha_(volatile unsigned *,unsigned,unsigned,unsigned,un
 #include "../arm9/bmp_win.h"
 
 
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 
 extern void BG_SYS_ClearSlot(u8);
 
@@ -2880,7 +2880,7 @@ void RESEARCH_LIST_DummyBg7(struct ResearchTop *list)
 
 void RESEARCH_LIST_UpdateBackground7(struct ResearchTop *list)
 {
-    BG_SYS_Init(7, 0, 1, 0);
+    BG_SYS_FillTiles(7, 0, 1, 0);
     BG_SYS_ClearSlot(7);
 }
 
@@ -2931,7 +2931,7 @@ void RESEARCH_LIST_DummyListBg(struct ResearchTop *list)
 
 void RESEARCH_LIST_UpdateBackground3(struct ResearchTop *list)
 {
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     BG_SYS_ClearSlot(3);
 }
 

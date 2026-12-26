@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "MOVE_POKEMON_FlyEventMain",
+   "name": "MOVE_POKEMON_SurfEventMain",
    "address": "0x0215EB18",
    "kind": "game",
    "region": "ov010",

@@ -48,8 +48,8 @@ unsigned ZKND_TBAR_GetActorDrawEnable(struct ClactActor **p);
 void ZKND_TBAR_SetActorAnimSeq(char *p, int enabled);
 void ZKND_TBAR_SetPressedAnim(char *p, int keyMask);
 void ZKND_TBAR_SetAnimByState(char *p, int which);
-int ZKND_TBAR_GetButtonSound(const void *p);
-void ZKND_TBAR_GetButtonCount(char *p);
+int ZKND_TBAR_IsPressedAnim(const void *p);
+void ZKND_TBAR_ClearForcePress(char *p);
 void ZKND_TBAR_PlayCancelAnim(char *p);
 void ZKND_TBAR_PlayButtonAnim(char *p);
 /* END mkheaders: generated region */

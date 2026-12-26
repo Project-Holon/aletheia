@@ -25,7 +25,7 @@
  *   STRBUF_Create 0x020457B0 arm
  *   WORDSET_CreateDefault 0x0201EC64 thumb
  *   BG_SYS_SetTileEntry 0x02041300 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   ARC_UTIL_RegisterObjCharFromArchive 0x020496E4 arm
  *   PALANM_LoadArcPaletteToSlotAt 0x020215EC thumb
  *   BMP_WIN_Create 0x020450F0 arm
@@ -138,7 +138,7 @@ struct PdcMsg *PDC_MSG_Create(struct GfFont *font, struct Config *config, struct
     /* likely original mismatch: the call site passes the heap id wide, the ARM9 definition takes u16 */
     msg->wordSet = WORDSET_CreateDefault(heapId);
     BG_SYS_SetTileEntry(1, 0, 0, 0, 32, 32, 17);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     frameIndex = ARC_UTIL_RegisterObjCharFromArchive(11, 89, 1, 0, 0, msg->heapId);
     PALANM_LoadArcPaletteToSlotAt(BTLV_EFFECT_GetPalanm(), 11, 90, msg->heapId, 0, 32, 0, 0);
     msg->window = BMP_WIN_Create(1, 1, 19, 30, 4, 0, 0);

@@ -52,7 +52,7 @@ void MYSTERY_UTIL_DrawBmpList(char *p,char *desc,void *dst);
 void MYSTERY_UTIL_CopyBmpList(u8 *p);
 struct MysteryUtilDetailWindow *MYSTERY_UTIL_CreateDetailWindow(const struct MysteryUtilDetailDef *in, u16 heap);
 void MYSTERY_UTIL_DeleteDetailWindow(MysteryUtilDetailWindow *p);
-int MYSTERY_UTIL_SetVoice(MysteryUtilDetailWindow *p);
+int MYSTERY_UTIL_UpdateDetailInput(MysteryUtilDetailWindow *p);
 int MYSTERY_UTIL_Update(MysteryUtilDetailWindow *p);
 void MYSTERY_UTIL_SetListValue(MysteryUtilDetailWindow *p,u32 i,u32 value);
 void *MYSTERY_UTIL_CreateTask(void *a,void *b,u16 heap);

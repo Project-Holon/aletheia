@@ -1,5 +1,5 @@
 /*
- * function: BTL_CLIENT_CmdPpMinusWorking
+ * function: BTL_CLIENT_CmdRealPpMinus
  * address: 0x021D3734
  * packet: pkt_ov093_021D3734
  * region: ov093
@@ -18,7 +18,7 @@ typedef unsigned int u32;
 extern u8 *BTL_SIDE_GetPokeByIdThunk(char *p, int i);
 struct Work;
 extern void BTL_POKEPARAM_DecrementRealMovePP(struct Work *p, u32 i, u32 n);
-int BTL_CLIENT_CmdPpMinusWorking(u32 *a, int b, u32 *c)
+int BTL_CLIENT_CmdRealPpMinus(u32 *a, int b, u32 *c)
 {
     u8 *m;
     u8 k, n;

@@ -30,7 +30,7 @@
  *   BTL_MAIN_GetRule 0x021B8588 thumb ov093
  *   BTL_MAIN_GetCompetitor 0x021B86B8 thumb ov093
  *   BTL_MAIN_GetFieldSituation 0x021B8714 thumb ov093
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   gBtlvEff     0x0220AF20  data   a4
  *   PALANM_Create  0x02021518  thumb
@@ -749,7 +749,7 @@ void BTLV_EFFECT_Init(BtlvEffSetup *setup, void *font, u16 heap)
     gBtlvEff = w;
     w->setup = *setup;
     w->heap = heap;
-    gBtlvEff->taskBuf = GFL_HEAP_Alloc(heap, TCB_GetTaskOffset(0x20), 1, gBtlvEffectFileName, 0x11c);
+    gBtlvEff->taskBuf = GFL_HEAP_Alloc(heap, TCB_GetSystemSize(0x20), 1, gBtlvEffectFileName, 0x11c);
     gBtlvEff->owner = TCB_Init(0x20, gBtlvEff->taskBuf);
     gBtlvEff->effvm = (struct BtlvEffVmWork *)BTLV_EFFVM_Create(gBtlvEff->owner, heap);
     gBtlvEff->palanm = PALANM_Create(heap);

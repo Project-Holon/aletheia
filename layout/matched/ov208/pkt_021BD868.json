@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "ZKND_TBAR_GetButtonSound",
+   "name": "ZKND_TBAR_IsPressedAnim",
    "address": "0x021BD868",
    "kind": "game",
    "region": "ov208",

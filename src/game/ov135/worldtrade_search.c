@@ -86,7 +86,7 @@
  *   DPW_TR_IsAsyncEnd  0x021C866C  arm  ov114
  *   DPW_TR_GetAsyncResult  0x021C86A8  arm  ov114
  *   DPW_TR_End 0x021C8658 arm ov114
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BG_SYS_FreeTiles  0x02040DA8  arm
  *   WORLDTRADE_SetActorPos  0x021F4FF4  thumb
  *   UI_SetInputMode  0x020355D8  arm
@@ -665,7 +665,7 @@ void WORLDTRADE_SEARCH_CreateWindows(WorldtradeWork *p)
     BMP_WIN_TransferChars((struct BmpWin *)v);
     BMP_WIN_MakeScreen((struct BmpWin *)v);
     BG_SYS_PushTile(BMP_WIN_GetBgLayer((struct BmpWin *)v));
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     for (i = 0; i < 6; i++) {
         p->item_u6[i] = BMP_WIN_Create(3, (u8)tbl_022037BC[i].x, (u8)tbl_022037BC[i].y, (u8)0xb, 2, 0xd, (u16)0);
         BMP_Clear((struct Bmp *)((struct CharBuf *)(BMP_WIN_GetBmp((struct BmpWin *)p->item_u6[i]))), 0);

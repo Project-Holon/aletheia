@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BILLBOARD_GetElemId",
+   "name": "BILLBOARD_GetElemImageIndex",
    "address": "0x0204F5E4",
    "kind": "game",
    "region": "arm9",
@@ -43,7 +43,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BILLBOARD_SetElemId",
+   "name": "BILLBOARD_SetElemImageIndex",
    "address": "0x0204F604",
    "kind": "game",
    "region": "arm9",

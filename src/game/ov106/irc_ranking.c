@@ -59,7 +59,7 @@
  *   ARC_UTIL_UploadPaletteFromHandleWhole 0x02049B68 arm
  *   ARC_UTIL_UploadBgCharFromHandle 0x02049658 arm
  *   ARC_UTIL_UploadBgPaletteFromHandle 0x020498F4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   ARC_UTIL_RegisterObjCharFromHandle 0x02049740 arm
  *   ARC_UTIL_UploadPaletteFromArchiveWhole 0x02049B40 arm
  *   BMP_WIN_Create 0x020450F0 arm
@@ -728,8 +728,8 @@ void IRC_RANKING_GfxInit(IrcRankingGfx *gfx, struct GameData *gameData, u16 heap
     paletteBlock = 7;
     ARC_UTIL_UploadBgCharFromHandle(gfx->arcHandle, 3, 7, 0, 0, 0, heapId);
     ARC_UTIL_UploadBgPaletteFromHandle(gfx->arcHandle, 7, 7, 0, 0, 0, heapId);
-    BG_SYS_Init(1, 0, 1, 0);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     gfx->charRegionMain = ARC_UTIL_RegisterObjCharFromHandle(gfx->arcHandle, 2, 1, 0, 0, heapId);
     gfx->charRegionSub = ARC_UTIL_RegisterObjCharFromHandle(gfx->arcHandle, 2, 5, 0, 0, heapId);
     ARC_UTIL_UploadPaletteFromArchiveWhole(0x17, 5, 0, paletteBlock << 6, 0x20, heapId);

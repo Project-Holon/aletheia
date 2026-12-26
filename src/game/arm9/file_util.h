@@ -14,7 +14,7 @@ struct ItemExt;
 void FILE_UTIL_OpenById(struct FSFile *file, u32 archiveId);
 void *FILE_UTIL_LoadRange(u32 archiveId, u32 heap, u32 offset, u32 size);
 u32 FILE_UTIL_Get(u32 item, u32 which);
-u32 FILE_UTIL_GetItemCount(void);
+u32 FILE_UTIL_GetItemGfxArchiveId(void);
 u32 FILE_UTIL_GetBankCount(void);
 u32 FILE_UTIL_GetBaseIndex(void);
 void *FILE_UTIL_CreateItemArcHandle(u32 heap);

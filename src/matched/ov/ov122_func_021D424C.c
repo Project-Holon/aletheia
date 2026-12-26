@@ -18,7 +18,7 @@
  *   BG_SYS_PushTile 0x020409B4 arm
  *   BG_SYS_SetPriority 0x0204047C arm
  *   func_02040588 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  */
 typedef unsigned int u32;
@@ -32,7 +32,7 @@ extern void BG_SYS_FreeSlot(u32);
 extern void BG_SYS_PushTile(u32);
 extern void BG_SYS_SetPriority(int, u16);
 extern void func_02040588(unsigned char which, unsigned char enable);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern void BG_SYS_SetTileEntry(u32, int, int, int, u8, u8, u8);
 void INTRUDE_COMM_VIEW_SetupBackgrounds(void *a0)
 {
@@ -49,7 +49,7 @@ void INTRUDE_COMM_VIEW_SetupBackgrounds(void *a0)
     BG_SYS_PushTile(4);
     c = d_021D57C0;
     BG_SYS_InitBgLayer(5, (const struct BgTemplate *)(&c), 0);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 32, 32, 17);
     BG_SYS_PushTile(5);
     func_02040588(5, 1);

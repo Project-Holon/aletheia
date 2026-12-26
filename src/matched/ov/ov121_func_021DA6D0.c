@@ -1,5 +1,5 @@
 /*
- * function: MYSTERY_UTIL_SetVoice
+ * function: MYSTERY_UTIL_UpdateDetailInput
  * address: 0x021DA6D0
  * packet: pkt_ov121_021DA6D0
  * region: ov121
@@ -39,7 +39,7 @@ extern void CLACT_AddActorSurfacePos(struct Obj *p, const struct Vec2 *delta, u3
 extern void CLACT_SetActorAnimSeq(struct Obj *p, u16 value);
 typedef signed int     s32;
 extern s32 MYSTERY_UTIL_BlendPalette(int a, u16 *p, int angle, int bank, u8 index, u16 c1, u16 c2);
-int MYSTERY_UTIL_SetVoice(u8 *p)
+int MYSTERY_UTIL_UpdateDetailInput(u8 *p)
 {
     u32 keys=KEY_GetTrg();
     u32 repeat=KEY_GetRepeat();

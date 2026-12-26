@@ -72,7 +72,7 @@
    "flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc -O4,p -thumb -lang c99",
    "status": "EXACT",
    "functions": [
-    "MCSS_InitEdgeColor"
+    "MCSS_InitMaterialColor"
    ],
    "addresses": [
     "0x020169D4"

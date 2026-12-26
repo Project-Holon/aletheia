@@ -17,7 +17,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_FreeSlot 0x020414AC arm
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_InitSlot 0x020414C4 arm
  *   BG_SYS_SetPriority 0x0204047C arm
  *   d_021C37F4 0x021C37F4 data a4
@@ -45,7 +45,7 @@ extern void BG_SYS_SetGraphicsMode(struct DispConfig *cfg);
 extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type);
 extern void BG_SYS_FreeSlot(u32);
 extern void BG_SYS_PushTile(u32);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern void BG_SYS_InitSlot(u32 idx);
 extern void BG_SYS_SetPriority(int, u16);
 void WIFICLUB_InitBackgrounds(u16 heap)
@@ -67,7 +67,7 @@ void WIFICLUB_InitBackgrounds(u16 heap)
     BG_SYS_PushTile(1);
     b2 = d_021C384C;
     BG_SYS_InitBgLayer(2, (const struct BgTemplate *)(&b2), 0);
-    BG_SYS_Init(2, 0, 1, 0);
+    BG_SYS_FillTiles(2, 0, 1, 0);
     BG_SYS_FreeSlot(2);
     BG_SYS_PushTile(2);
     b3 = d_021C386C;

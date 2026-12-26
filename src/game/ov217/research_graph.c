@@ -258,7 +258,7 @@
  *   RESEARCH_GRAPH_GetContext  0x021BF734  thumb  ov217
  *   GFL_HEAP_Alloc  0x02030734  arm
  *   WORDSET_CreateDefault  0x0201EC64  thumb  arm9
- *   BG_SYS_Init  0x02040C14  arm  arm9
+ *   BG_SYS_FillTiles  0x02040C14  arm  arm9
  *   BG_SYS_ClearSlot  0x020414EC  arm  arm9
  *   BG_SYS_Update  0x020419E4  arm  arm9
  *   BG_SYS_FreeLayerBuf  0x020403F4  arm  arm9
@@ -3442,7 +3442,7 @@ void RESEARCH_GRAPH_DummyBg7()
 
 void RESEARCH_GRAPH_UpdateBackground7()
 {
-    BG_SYS_Init(7, 0, 1, 0);
+    BG_SYS_FillTiles(7, 0, 1, 0);
     BG_SYS_ClearSlot(7);
 }
 
@@ -3479,7 +3479,7 @@ void RESEARCH_GRAPH_DummyBg3()
 
 void RESEARCH_GRAPH_UpdateBackground3()
 {
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     BG_SYS_ClearSlot(3);
 }
 

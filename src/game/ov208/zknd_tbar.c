@@ -1,7 +1,7 @@
 /*
  * file:     zknd_tbar.c
  * unit:     yes
- * function: ZKND_TBAR_CreateButtonList, ZKND_TBAR_DeleteButtonList, ZKND_TBAR_UpdateButtons, ZKND_TBAR_GetPressedKey, ZKND_TBAR_GetHeldKey, ZKND_TBAR_SetButtonDrawEnable, ZKND_TBAR_SetTouchEnable, ZKND_TBAR_GetTouchEnable, ZKND_TBAR_ClearButtonState, ZKND_TBAR_SetButtonAnimSeq, ZKND_TBAR_SetButtonVisible, ZKND_TBAR_GetButtonVisible, ZKND_TBAR_SetButtonAnimSeqLoop, ZKND_TBAR_SetButtonAnimSeqOnce, ZKND_TBAR_IsButtonAnimActive, ZKND_TBAR_GetButtonActor, ZKND_TBAR_AddButtonPos, ZKND_TBAR_GetButtonActorRaw, ZKND_TBAR_FindButtonActor, ZKND_TBAR_IsKeyAnimActive, ZKND_TBAR_LoadButtonResources, ZKND_TBAR_ReleaseButtonResources, ZKND_TBAR_GetResourceSlot, ZKND_TBAR_LoadCellArchive, ZKND_TBAR_CreateButton, ZKND_TBAR_DeleteButton, ZKND_TBAR_UpdateButtonTouch, ZKND_TBAR_IsButtonAnimating, ZKND_TBAR_GetButtonActorBase, ZKND_TBAR_SetActorDrawEnable, ZKND_TBAR_GetActorDrawEnable, ZKND_TBAR_SetActorAnimSeq, ZKND_TBAR_SetPressedAnim, ZKND_TBAR_SetAnimByState, ZKND_TBAR_GetButtonSound, ZKND_TBAR_GetButtonCount, ZKND_TBAR_PlayCancelAnim, ZKND_TBAR_PlayButtonAnim
+ * function: ZKND_TBAR_CreateButtonList, ZKND_TBAR_DeleteButtonList, ZKND_TBAR_UpdateButtons, ZKND_TBAR_GetPressedKey, ZKND_TBAR_GetHeldKey, ZKND_TBAR_SetButtonDrawEnable, ZKND_TBAR_SetTouchEnable, ZKND_TBAR_GetTouchEnable, ZKND_TBAR_ClearButtonState, ZKND_TBAR_SetButtonAnimSeq, ZKND_TBAR_SetButtonVisible, ZKND_TBAR_GetButtonVisible, ZKND_TBAR_SetButtonAnimSeqLoop, ZKND_TBAR_SetButtonAnimSeqOnce, ZKND_TBAR_IsButtonAnimActive, ZKND_TBAR_GetButtonActor, ZKND_TBAR_AddButtonPos, ZKND_TBAR_GetButtonActorRaw, ZKND_TBAR_FindButtonActor, ZKND_TBAR_IsKeyAnimActive, ZKND_TBAR_LoadButtonResources, ZKND_TBAR_ReleaseButtonResources, ZKND_TBAR_GetResourceSlot, ZKND_TBAR_LoadCellArchive, ZKND_TBAR_CreateButton, ZKND_TBAR_DeleteButton, ZKND_TBAR_UpdateButtonTouch, ZKND_TBAR_IsButtonAnimating, ZKND_TBAR_GetButtonActorBase, ZKND_TBAR_SetActorDrawEnable, ZKND_TBAR_GetActorDrawEnable, ZKND_TBAR_SetActorAnimSeq, ZKND_TBAR_SetPressedAnim, ZKND_TBAR_SetAnimByState, ZKND_TBAR_IsPressedAnim, ZKND_TBAR_ClearForcePress, ZKND_TBAR_PlayCancelAnim, ZKND_TBAR_PlayButtonAnim
  * address:  0x021BD148
  * region:   ov208
  * compiler: dsi/1.1p1
@@ -218,9 +218,9 @@ void ZKND_TBAR_SetPressedAnim(char *p, int v);
 
 void ZKND_TBAR_SetAnimByState(char *p, int which);
 
-int ZKND_TBAR_GetButtonSound(const void *p);
+int ZKND_TBAR_IsPressedAnim(const void *p);
 
-void ZKND_TBAR_GetButtonCount(char *p);
+void ZKND_TBAR_ClearForcePress(char *p);
 
 void ZKND_TBAR_PlayCancelAnim(char *p);
 
@@ -293,7 +293,7 @@ void ZKND_TBAR_UpdateButtons(struct Ov208Mgr *p)
         p->phase=0;
         break;
     }
-    for(i=0;i<p->count;i++)ZKND_TBAR_GetButtonCount((char *)&p->recs[i]);
+    for(i=0;i<p->count;i++)ZKND_TBAR_ClearForcePress((char *)&p->recs[i]);
 }
 
 /*
@@ -374,7 +374,7 @@ void ZKND_TBAR_SetButtonAnimSeqOnce(struct Ov208Mgr *mgr, int key, int pressed)
 
 int ZKND_TBAR_IsButtonAnimActive(struct Ov208Mgr *mgr, int key)
 {
-    return ZKND_TBAR_GetButtonSound(ZKND_TBAR_IsKeyAnimActive(mgr, key));
+    return ZKND_TBAR_IsPressedAnim(ZKND_TBAR_IsKeyAnimActive(mgr, key));
 }
 
 struct ClactActor *ZKND_TBAR_GetButtonActor(struct Ov208Mgr *mgr, int key)
@@ -614,7 +614,7 @@ void ZKND_TBAR_SetAnimByState(char *p, int which)
     CLACT_SetActorAnimSeq(((struct Ov208Rec *)p)->actor, (unsigned short)((struct Ov208Rec *)p)->animSeq);
 }
 
-int ZKND_TBAR_GetButtonSound(const void *p)
+int ZKND_TBAR_IsPressedAnim(const void *p)
 {
     u32 r1 = ((struct Ov208Rec *)p)->animSeq;
     u32 r0 = ((struct Ov208Rec *)p)->desc.pressedAnim;
@@ -624,7 +624,7 @@ int ZKND_TBAR_GetButtonSound(const void *p)
 /*
  * Clears the word at +0x34.
  */
-void ZKND_TBAR_GetButtonCount(char *p)
+void ZKND_TBAR_ClearForcePress(char *p)
 {
     ((struct Ov208Rec *)p)->forcePress = 0;
 }
@@ -650,7 +650,7 @@ void ZKND_TBAR_PlayCancelAnim(char *p)
 
 void ZKND_TBAR_PlayButtonAnim(char *p)
 {
-    int f = ZKND_TBAR_GetButtonSound(p) == 0;
+    int f = ZKND_TBAR_IsPressedAnim(p) == 0;
 
     ZKND_TBAR_SetAnimByState(p, f);
     if (((struct Ov208Rec *)p)->desc.seId != 0)

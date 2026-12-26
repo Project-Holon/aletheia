@@ -18,7 +18,7 @@
  *   BTLV_EFFVM_ResolveBattlerList 0x021FCA04 thumb ov094
  *   BTLV_EFFVM_FindFreeSeSlot 0x021FE4D0 thumb ov094
  *   BTLV_EFFECT_GetMcss 0x021F8694 thumb ov094
- *   BTLV_EFFVM_StartSeVolumeTweenTask 0x021FE410 thumb ov094
+ *   BTLV_EFFVM_StartBgmVolumeTweenTask 0x021FE410 thumb ov094
  *   BTLV_MCSS_PlayCry 0x02200218 thumb ov094
  *   d_0220AE68 0x0220AE68 data ov094 a1
  */
@@ -38,7 +38,7 @@ extern void BTLV_EFFVM_SeModulationTaskEnd(void *);
 extern int BTLV_EFFVM_ResolveBattlerList(char *, int, int *);
 extern int BTLV_EFFVM_FindFreeSeSlot(char *);
 extern int BTLV_EFFECT_GetMcss(void);
-extern void BTLV_EFFVM_StartSeVolumeTweenTask(char *, int, int, int);
+extern void BTLV_EFFVM_StartBgmVolumeTweenTask(char *, int, int, int);
 extern int BTLV_MCSS_PlayCry(char *, int, int, int, int, int, int);
 int BTLV_EFFVM_CmdStartPokeCry(void *a, char *s)
 {
@@ -66,7 +66,7 @@ int BTLV_EFFVM_CmdStartPokeCry(void *a, char *s)
                 slot = BTLV_EFFVM_FindFreeSeSlot(s);
                 *(int *)(s + slot * 4 + 0x26c) = BTLV_MCSS_PlayCry((char *)BTLV_EFFECT_GetMcss(), buf[i], x, y, z, q, r);
             }
-            BTLV_EFFVM_StartSeVolumeTweenTask(s, 0x7f000, 0x6b000, 10);
+            BTLV_EFFVM_StartBgmVolumeTweenTask(s, 0x7f000, 0x6b000, 10);
             if (!((Flags *)s)->bit10) {
                 p = func_02030734((u16)((((struct Obj00177 *)s)->f238 & 0x7fff) | 0x8000), 4, 0, d_0220AE68, 0x10f9);
                 p[0] = (int)s;

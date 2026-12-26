@@ -208,7 +208,7 @@
  *   BG_SYS_InitBgLayer   0x0203FCA0  arm
  *   BG_SYS_FreeSlot   0x020414AC  arm
  *   BG_SYS_PushTile   0x020409B4  arm
- *   BG_SYS_Init   0x02040C14  arm
+ *   BG_SYS_FillTiles   0x02040C14  arm
  *   BG_SYS_SetTileEntry   0x02041300  arm
  *   PALANM_Create 0x02021518 thumb
  *   PALANM_AllocSlotBuffers 0x0202155C thumb
@@ -1766,7 +1766,7 @@ void GTSNEGO_DISP_InitBgLayers(struct GtsnegoActorSys *actorSys)
     b[6] = d_021D89B0[5];
     BG_SYS_InitBgLayer(1, &b[6], 0);
     BG_SYS_SetPlaneVisible(1, 1);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     BG_SYS_SetTileEntry(1, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(1);
 
@@ -1790,14 +1790,14 @@ void GTSNEGO_DISP_InitBgLayers(struct GtsnegoActorSys *actorSys)
     b[2] = d_021D89B0[4];
     BG_SYS_InitBgLayer(5, &b[2], 0);
     BG_SYS_SetPlaneVisible(5, 1);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(5);
 
     b[1] = d_021D89B0[6];
     BG_SYS_InitBgLayer(6, &b[1], 0);
     BG_SYS_SetPlaneVisible(6, 1);
-    BG_SYS_Init(6, 0, 1, 0);
+    BG_SYS_FillTiles(6, 0, 1, 0);
     BG_SYS_SetTileEntry(6, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(6);
 

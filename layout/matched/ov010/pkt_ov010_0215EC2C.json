@@ -18,8 +18,8 @@
    "flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc -O4,p -thumb -lang c99",
    "status": "EXACT",
    "functions": [
-    "MOVE_POKEMON_IsSkill8Unusable",
-    "MOVE_POKEMON_CreateDiveEvent"
+    "MOVE_POKEMON_CheckSweetScent",
+    "MOVE_POKEMON_CreateSweetScentEvent"
    ],
    "addresses": [
     "0x0215EC2C",

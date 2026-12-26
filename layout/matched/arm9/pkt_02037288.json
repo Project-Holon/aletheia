@@ -55,7 +55,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_SYSTEM_EndDevice",
+   "name": "GFL_NET_SYSTEM_StartAutoSearch",
    "address": "0x020379C8",
    "kind": "game",
    "region": "arm9",

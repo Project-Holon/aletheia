@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_UpdateFrameEx
+ * function: SPL_EMITTER_DrawChildBillboard
  * address:  0x02055B80
  * packet:   pkt_02052F58
  * region:   arm9
@@ -16,7 +16,7 @@
  *
  * Handler row of the rig dispatch (SPL_EMITTER_DrawChildParticles / SPL_EMITTER_DrawParticles pool rows;
  * docs/families/cluster_02052F58.h): a Z-rotation billboard.  Same top as
- * SPL_EMITTER_UpdateFrameMain (POLYGON_ATTR, the three-way scale switch), then instead of
+ * SPL_EMITTER_DrawDirectionalPolygon (POLYGON_ATTR, the three-way scale switch), then instead of
  * the basis hooks it transforms the particle position by the current matrix
  * (MTX_MultVec43, MTX_MultVec43), reads sin/cos from the Verts table at
  * s->f20 >> 4, fills a 4x3 matrix ROW-major { cs*x, sn*x, 0 ; -sn*y, cs*y, 0 ;
@@ -36,8 +36,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_UpdateFrameEx.c \
- *       --func SPL_EMITTER_UpdateFrameEx --addr 0x02055B80 --arm --cc ../1.2/sp2
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DrawChildBillboard.c \
+ *       --func SPL_EMITTER_DrawChildBillboard --addr 0x02055B80 --arm --cc ../1.2/sp2
  */
 typedef signed int s32;
 typedef unsigned int u32;
@@ -153,7 +153,7 @@ static inline s32 FX_Mul(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-void SPL_EMITTER_UpdateFrameEx(struct Obj *obj, struct S *s)
+void SPL_EMITTER_DrawChildBillboard(struct Obj *obj, struct S *s)
 {
     struct Frame f;
     struct SubC *p;

@@ -80,8 +80,8 @@
  *   NNS_G2dSetMCAnimationSpeed  0x02064B68  arm
  *   g_ClactAnimResetFuncs  0x020A7F48  data
  *   NNS_G2dRestartCellAnimation  0x020643A4  arm
- *   NNS_G2dSetCellAnimationParam  0x02063000  arm
- *   NNS_G2dSetCellAnimationParamTagged  0x02063018  arm
+ *   NNS_G2dSetAnimCtrlCallBackFunctor  0x02063000  arm
+ *   NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame  0x02063018  arm
  *   VMAN_Create  0x02034558  arm
  *   VMAN_Delete  0x020345DC  arm
  *   MI_UncompressLZ8  0x020834C0  arm
@@ -5231,7 +5231,7 @@ u16 CLACT_GetVramCellBankCount(struct AnimCtl *anim_ctl)
 /*
  * Apply one animation command record to the handle behind the cell actor's
  * +0x68 sub-object.  The opcode is the u16 at +0 of the record; 0 and 2 both
- * call NNS_G2dSetCellAnimationParam with a different mode, 1 calls NNS_G2dSetCellAnimationParamTagged with the
+ * call NNS_G2dSetAnimCtrlCallBackFunctor with a different mode, 1 calls NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame with the
  * record's own u16 at +2 as its last argument.
  *
  * Three cases dense from zero, yet no halfword table: the compiler emits a
@@ -5258,13 +5258,13 @@ void CLACT_ApplyAnimCommand(struct AnimCtl *anim_ctl, const struct ClactAnimComm
 
     switch (cmd->op) {
     case 0:
-        NNS_G2dSetCellAnimationParam(anim_ctrl, 1, cmd->param, cmd->func);
+        NNS_G2dSetAnimCtrlCallBackFunctor(anim_ctrl, 1, cmd->param, cmd->func);
         break;
     case 2:
-        NNS_G2dSetCellAnimationParam(anim_ctrl, 3, cmd->param, cmd->func);
+        NNS_G2dSetAnimCtrlCallBackFunctor(anim_ctrl, 3, cmd->param, cmd->func);
         break;
     case 1:
-        NNS_G2dSetCellAnimationParamTagged(anim_ctrl, cmd->param, cmd->func, cmd->tag);
+        NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame(anim_ctrl, cmd->param, cmd->func, cmd->tag);
         break;
     }
 }
@@ -5283,7 +5283,7 @@ void CLACT_ApplyAnimCommand(struct AnimCtl *anim_ctl, const struct ClactAnimComm
  */
 void CLACT_ResetAnimCommand(struct AnimCtl *anim_ctl)
 {
-    NNS_G2dSetCellAnimationParam((struct CellAnim *)(CLACT_GetAnimCtrl(anim_ctl)), 0, 0, 0);
+    NNS_G2dSetAnimCtrlCallBackFunctor(CLACT_GetAnimCtrl(anim_ctl), 0, 0, 0);
 }
 
 /*

@@ -16,7 +16,7 @@
  *   GFL_HEAP_CreateChildHeap 0x0203064C arm
  *   PROCSYS_AllocProcWork 0x0203159C arm
  *   MI_CpuFill8 0x02082BCC arm
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   GFL_HEAP_Alloc 0x02030734 arm
  *   TCB_Init 0x02030CBC arm
  *   GFL_USE_AddMainTask 0x020056A0 thumb
@@ -404,7 +404,7 @@ enum Result MICTEST_Create(struct Proc *proc)
     p->heapId=73;
     MICTEST_ResetDisplay(73);
     MICTEST_SetupVramBanks();
-    p->heapHandle=GFL_HEAP_Alloc((u16)p->heapId,TCB_GetTaskOffset(5),0,d_02184A20,PM_SRC_LINE(0x21d, 0x21c));
+    p->heapHandle=GFL_HEAP_Alloc((u16)p->heapId,TCB_GetSystemSize(5),0,d_02184A20,PM_SRC_LINE(0x21d, 0x21c));
     p->taskCtx=TCB_Init(5,p->heapHandle);
     p->node=(struct Node *)GFL_USE_AddMainTask(MICTEST_VBlank, p,1);
     MICTEST_InitBg(&p->render,p->heapId);

@@ -1,5 +1,5 @@
 /*
- * function: ZKND_TBAR_GetButtonCount
+ * function: ZKND_TBAR_ClearForcePress
  * address:  0x021BD878
  * packet:   pkt_021BD878
  * region:   ov208
@@ -17,7 +17,7 @@
 #include "../include/Obj18243.h"
 
 
-void ZKND_TBAR_GetButtonCount(char *p)
+void ZKND_TBAR_ClearForcePress(char *p)
 {
     ((struct Obj18243 *)p)->f34 = 0;
 }

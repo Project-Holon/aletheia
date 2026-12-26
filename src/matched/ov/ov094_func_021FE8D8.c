@@ -11,7 +11,7 @@
  *
  * symbols:
  *   PM_VOICE_IsActive  0x02006BD0  thumb
- *   BTLV_EFFVM_StartSeVolumeTweenTask  0x021FE410  thumb  ov094
+ *   BTLV_EFFVM_StartBgmVolumeTweenTask  0x021FE410  thumb  ov094
  *   BTLV_EFFECT_DeleteTask  0x021F89BC  thumb  ov094
  */
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct {
 
 typedef unsigned int   u32;
 extern u32 PM_VOICE_IsActive(u32 i);
-extern void BTLV_EFFVM_StartSeVolumeTweenTask(Obj *o, int a, int b, int n);
+extern void BTLV_EFFVM_StartBgmVolumeTweenTask(Obj *o, int a, int b, int n);
 extern void BTLV_EFFECT_DeleteTask(void *h);
 
 void BTLV_EFFVM_WaitVoiceTaskMain(void *h, Obj **pp)
@@ -40,7 +40,7 @@ void BTLV_EFFVM_WaitVoiceTaskMain(void *h, Obj **pp)
             (*pp)->tbl[i] = -1;
         }
     }
-    BTLV_EFFVM_StartSeVolumeTweenTask(*pp, 0x6b000, 0x7f000, 10);
+    BTLV_EFFVM_StartBgmVolumeTweenTask(*pp, 0x6b000, 0x7f000, 10);
     (*pp)->fl.f10 = 0;
     BTLV_EFFECT_DeleteTask(h);
 }

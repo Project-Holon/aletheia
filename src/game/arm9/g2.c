@@ -1,7 +1,7 @@
 /*
  * file:     g2.c
  * unit:     yes
- * function: G2x_SetBGyAffine_, G2x_SetBlendAlpha_, G2x_SetBlendBrightness_, G2x_SetBlendBrightnessExt_, DWCi_WindowG2x_ChangeBlendBrightness_
+ * function: G2x_SetBGyAffine_, G2x_SetBlendAlpha_, G2x_SetBlendBrightness_, G2x_SetBlendBrightnessExt_, G2x_ChangeBlendBrightness_
  * address:  0x0207D59C
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -23,7 +23,7 @@ void G2x_SetBGyAffine_(uptr addr, const MtxFx22 *mtx, int centerX, int centerY, 
 void G2x_SetBlendAlpha_(unsigned int *reg, unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 void G2x_SetBlendBrightness_(uptr addr, int plane, int brightness);
 void G2x_SetBlendBrightnessExt_(uptr addr, int plane1, int plane2, int ev1, int ev2, int brightness);
-void DWCi_WindowG2x_ChangeBlendBrightness_(uptr addr, int brightness);
+void G2x_ChangeBlendBrightness_(uptr addr, int brightness);
 
 #define reg_GX_VRAMCNT   (*(vu32 *)REG_VRAMCNT_A_ADDR)
 
@@ -98,7 +98,7 @@ void G2x_SetBlendBrightnessExt_(uptr addr, int plane1, int plane2, int ev1, int 
 /*
  * sdk:      G2x_ChangeBlendBrightness_ (libgx.TWL.HYB.a g2.o)
  */
-void DWCi_WindowG2x_ChangeBlendBrightness_(uptr addr, int brightness)
+void G2x_ChangeBlendBrightness_(uptr addr, int brightness)
 {
     u16 tmp = *(vu16 *)addr;
 

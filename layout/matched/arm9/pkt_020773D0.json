@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "CARDi_GetRomCacheBuffer",
+   "name": "CARDi_GetOwnSignature",
    "address": "0x020773D0",
    "kind": "game",
    "region": "arm9",

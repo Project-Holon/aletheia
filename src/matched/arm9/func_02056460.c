@@ -22,7 +22,7 @@
  * off-diagonals d-e and d+e, with the translation row left zero.
  *
  * Returns void, NOT u32: the sibling table rows are declared
- * `u32 (*const [])(s32, s32, void *)` in src/matched/SPL_EMITTER_UpdateFrameA68Ex.c, but a
+ * `u32 (*const [])(s32, s32, void *)` in src/matched/SPL_EMITTER_DrawChildPolygon.c, but a
  * `return 0` here costs the extra `mov r0, r4` and makes the function 176
  * bytes against 172.  The table is a mixed-prototype table.
  *

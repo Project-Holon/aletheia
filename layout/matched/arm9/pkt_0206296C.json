@@ -175,7 +175,7 @@
    "status": "EXACT"
   },
   {
-   "name": "NNS_G2dSetCellAnimationParamTagged",
+   "name": "NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame",
    "address": "0x02063018",
    "kind": "game",
    "region": "arm9",

@@ -19,7 +19,7 @@
  *   BTLV_EFFECT_GetMcss  0x021F8694  thumb  ov094
  *   BTLV_EFFECT_SetAllPokeSpriteAnim  0x021F8934  thumb  ov094
  *   BTLV_EFFECT_DeleteTasksByArg  0x021F8A10  thumb  ov094
- *   BTLV_EFFVM_StartSeVolumeTweenTask  0x021FE410  thumb  ov094
+ *   BTLV_EFFVM_StartBgmVolumeTweenTask  0x021FE410  thumb  ov094
  *   BTLV_EFFVM_IsMultiSideResourceId  0x021FEAA0  thumb  ov094
  *   BTLV_MCSS_IsSpriteLoaded  0x021FFD9C  thumb  ov094
  *   BTLV_MCSS_GetSpriteAttrFlags  0x021FFF38  thumb  ov094
@@ -70,7 +70,7 @@ extern void BTLV_EFFECT_GaugeSetSideVisible(int a, int b);
 extern int BTLV_EFFECT_GetMcss(void);
 extern void BTLV_EFFECT_SetAllPokeSpriteAnim(int a);
 extern void BTLV_EFFECT_DeleteTasksByArg(int a);
-extern void BTLV_EFFVM_StartSeVolumeTweenTask(T *t, int a, int b, int c);
+extern void BTLV_EFFVM_StartBgmVolumeTweenTask(T *t, int a, int b, int c);
 extern int BTLV_EFFVM_IsMultiSideResourceId(int v);
 extern int BTLV_MCSS_IsSpriteLoaded(char *p, int key);
 extern int BTLV_MCSS_GetSpriteAttrFlags(char *p, int key);
@@ -108,7 +108,7 @@ void BTLV_EFFVM_StartScript(void *vm, u32 a1, u32 a2, u16 id, Quad *q)
         func_02040588(2, 0);
         func_02040588(3, 0);
         t->b6 = 0;
-        BTLV_EFFVM_StartSeVolumeTweenTask(t, 0x7F000, 0x6B000, 0x14);
+        BTLV_EFFVM_StartBgmVolumeTweenTask(t, 0x7F000, 0x6B000, 0x14);
     } else {
         t->f1e8 = ARC_TOOL_LoadMember(0x43, id - 0x231, (u16)((t->h238 & 0x7fff) | 0x8000));
         t->b6 = 1;

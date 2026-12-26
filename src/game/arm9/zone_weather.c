@@ -30,7 +30,7 @@
  *   GPOWER_GetSpecialPowerId  0x020111E8  thumb
  *   ZONEDATA_IsRawZone176Or17A   0x02014044  thumb
  *   GF_STANDARD_GetCachedDate  0x0203F4E4  arm
- *   APP_ENV_GetOwnerColorAndBirthMonth   0x0202EB60  thumb
+ *   APP_ENV_GetOwnerBirthday   0x0202EB60  thumb
  *   GAME_DATA_GetSeason  0x02012984  thumb
  *   COMM_PLAYER_SUPPORT_GetSeasonFromClock  0x0202E888  thumb
  */
@@ -240,7 +240,7 @@ u32 WEATHER_GetBirthdayWeather(void *fieldSys, struct GameData *gameData, u32 zo
         goto fail;
     }
     GF_STANDARD_GetCachedDate(&date);
-    APP_ENV_GetOwnerColorAndBirthMonth(&buf[1], &buf[0]);
+    APP_ENV_GetOwnerBirthday(&buf[1], &buf[0]);
     if (date.month != buf[1]) {
         goto fail;
     }

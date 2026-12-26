@@ -56,7 +56,7 @@
  *   GFL_NET_SYSTEM_ConnectDevice  0x020377B8  arm
  *   GFL_NET_SYSTEM_StartParent  0x02037894  arm
  *   GFL_NET_SYSTEM_StartBeaconScan  0x02037928  arm
- *   GFL_NET_SYSTEM_EndDevice  0x020379C8  arm
+ *   GFL_NET_SYSTEM_StartAutoSearch  0x020379C8  arm
  *   GFL_NET_SYSTEM_ConnectToParent  0x02037A6C  arm
  *   GFL_NET_SYSTEM_FreeWork  0x02037B08  arm
  *   GFL_NET_SYSTEM_ResetAll  0x02037D78  arm
@@ -1434,7 +1434,7 @@ void GFL_NET_STATE_Idle(void)
  */
 void GFL_NET_STATE_EndDevice(void)
 {
-    GFL_NET_SYSTEM_EndDevice(0x200);
+    GFL_NET_SYSTEM_StartAutoSearch(0x200);
     GFL_NET_STATE_ChangeStateDebug(_pNetState, GFL_NET_STATE_Idle, 0, 0x4DA);
 }
 

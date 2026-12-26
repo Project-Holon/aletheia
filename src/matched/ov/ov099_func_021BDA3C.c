@@ -1,5 +1,5 @@
 /*
- * function: WIFICLUB_StateBranchOnSeatAfterNotify
+ * function: WIFICLUB_StateBranchOnSeatAfterRefuse
  * address: 0x021BDA3C
  * packet: pkt_ov099_021BDA3C
  * region: ov099
@@ -27,7 +27,7 @@ extern void WIFICLUB_ShowStreamedMessage(char *, int, int);
 extern void WIFICLUB_ResetTimeIcon(char *);
 struct Link;
 extern void GFL_NET_HANDLE_SetTimingSyncRange(struct Link *, unsigned int, unsigned int);
-int WIFICLUB_StateBranchOnSeatAfterNotify(char *p, int v)
+int WIFICLUB_StateBranchOnSeatAfterRefuse(char *p, int v)
 {
     int zero;
     zero = 0;

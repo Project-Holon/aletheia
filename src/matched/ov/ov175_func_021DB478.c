@@ -22,7 +22,7 @@
  *   WIFIBATTLEMATCH_NET_SetResultB             0x021DCE48  thumb
  *   WIFIBATTLEMATCH_NET_SetResultC             0x021DCE50  thumb
  *   WIFIBATTLEMATCH_NET_GdbShutdown             0x021DB6A0  thumb
- *   WIFIBATTLEMATCH_NET_GdbSortByName             0x021DB72C  thumb
+ *   WIFIBATTLEMATCH_NET_GdbRecvRecords             0x021DB72C  thumb
  *   func_02034714             0x02034714  arm
  *   d_021E2EF8                0x021E2EF8  data
  *   sGdbPlayerStatsTableName                0x021E2F1C  data
@@ -46,7 +46,7 @@ extern void WIFIBATTLEMATCH_NET_SetResultB(char *ctx, u32 v, int line);
 extern void WIFIBATTLEMATCH_NET_SetResultC(char *ctx, u32 v, int line);
 extern void WIFIBATTLEMATCH_NET_GdbShutdown(char *obj);
 struct Field;
-extern void WIFIBATTLEMATCH_NET_GdbSortByName(int count, struct Field **recs, char *obj);
+extern void WIFIBATTLEMATCH_NET_GdbRecvRecords(int count, struct Field **recs, char *obj);
 extern void func_02034714(const char *expr, u32 line, const char *file);
 extern const char d_021E2EF8[];
 extern const char sGdbPlayerStatsTableName[];
@@ -69,9 +69,9 @@ int WIFIBATTLEMATCH_NET_GdbGetMyRecords(char *obj)
         if (((struct Obj00840 *)obj)->f198 >= 0x26)
             func_02034714(d_021E2EF8, 0, d_021E2EF8);
         if (((struct Obj00840 *)obj)->f1B0 == -1)
-            r = DWC_GdbGetMyRecordsAsync(sGdbPlayerStatsTableName, ((struct Obj00840 *)obj)->f194, ((struct Obj00840 *)obj)->f198, WIFIBATTLEMATCH_NET_GdbSortByName, obj);
+            r = DWC_GdbGetMyRecordsAsync(sGdbPlayerStatsTableName, ((struct Obj00840 *)obj)->f194, ((struct Obj00840 *)obj)->f198, WIFIBATTLEMATCH_NET_GdbRecvRecords, obj);
         else
-            r = DWC_GdbGetRecordsAsync(sGdbPlayerStatsTableName, (int *)(obj + 0x1b0), 1, ((struct Obj00840 *)obj)->f194, ((struct Obj00840 *)obj)->f198, WIFIBATTLEMATCH_NET_GdbSortByName, obj);
+            r = DWC_GdbGetRecordsAsync(sGdbPlayerStatsTableName, (int *)(obj + 0x1b0), 1, ((struct Obj00840 *)obj)->f194, ((struct Obj00840 *)obj)->f198, WIFIBATTLEMATCH_NET_GdbRecvRecords, obj);
         if (r != 0) {
             WIFIBATTLEMATCH_NET_SetResultA(obj + 0x18, r, 0xe0a);
             WIFIBATTLEMATCH_NET_GdbShutdown(obj);

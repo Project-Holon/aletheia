@@ -19,7 +19,7 @@
  * status:   EXACT
  *
  * symbols:
- *   GFL_NET_SYSTEM_EndDevice  0x020379C8  arm
+ *   GFL_NET_SYSTEM_StartAutoSearch  0x020379C8  arm
  *   GFL_NET_STATE_ChangeStateDebug  0x0203AD80  arm
  *   GFL_NET_STATE_Idle  0x0203C00C  arm
  *   unk_021469DC   0x021469DC  data
@@ -41,7 +41,7 @@
 
 typedef unsigned int u32;
 
-extern int GFL_NET_SYSTEM_EndDevice(u32 p);
+extern int GFL_NET_SYSTEM_StartAutoSearch(u32 p);
 typedef unsigned short u16;
 struct NetState;
 extern void GFL_NET_STATE_ChangeStateDebug(struct NetState *s, void *p, u16 v, int line);
@@ -50,6 +50,6 @@ extern u32  unk_021469DC;
 
 void GFL_NET_STATE_EndDevice(void)
 {
-    GFL_NET_SYSTEM_EndDevice(0x200);
+    GFL_NET_SYSTEM_StartAutoSearch(0x200);
     GFL_NET_STATE_ChangeStateDebug((struct NetState *)unk_021469DC, GFL_NET_STATE_Idle, 0, 0x4DA);
 }

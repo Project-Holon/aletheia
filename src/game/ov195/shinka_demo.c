@@ -54,7 +54,7 @@
  *   GAME_BEACON_SetPokeEvolution 0x020272A4 thumb
  *   GFL_HEAP_Alloc 0x02030734 arm
  *   GFL_HEAP_Free 0x020307B0 arm
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   TCB_Main 0x02030D28 arm
  *   TCB_Noop 0x02030DA4 arm
@@ -607,8 +607,8 @@ int SHINKA_DEMO_Main(int unused0,int unused1,App *a,Scene *s)
     case 27:
         if(FADE_IsActive())break;
         s->state=28;YESNO_MENU_Delete((YesNoMenu *)(s->yesNoMenu));s->yesNoMenu=0;SHINKA_DEMO_GRAPHIC_ReleaseSubBg((void *)(s->graphic));s->bgFlag=UI_GetInputMode()==0;
-        s->heapBlock=GFL_HEAP_Alloc(s->mainHeap,TCB_GetTaskOffset(8),0,(char *)d_02208F40,0x548);
-        MI_CpuFill8(s->heapBlock,0,TCB_GetTaskOffset(8));s->ctx=TCB_Init(8,s->heapBlock);s->palAnm=PALANM_Create(s->mainHeap);PALANM_SetAutoTransfer(s->palAnm,1);
+        s->heapBlock=GFL_HEAP_Alloc(s->mainHeap,TCB_GetSystemSize(8),0,(char *)d_02208F40,0x548);
+        MI_CpuFill8(s->heapBlock,0,TCB_GetSystemSize(8));s->ctx=TCB_Init(8,s->heapBlock);s->palAnm=PALANM_Create(s->mainHeap);PALANM_SetAutoTransfer(s->palAnm,1);
         PALANM_AllocSlotBuffers(s->palAnm,1,0x1e0,s->mainHeap);PALANM_AllocSlotBuffers(s->palAnm,3,0x1e0,s->mainHeap);
         s->plistArg.gameData=a->gameData;s->plistArg.party=a->party;s->plistArg.font=s->font;s->plistArg.heapId=s->mainHeap;s->plistArg.listType=4;s->plistArg.done=0;s->plistArg.orderIndex=a->partyIndex;s->plistArg.moveId=s->learnMove;s->plistArg.rule=0;s->plistArg.syncFlagPtr=&s->bgFlag;s->plistArg.fadeContext=s->ctx;s->plistArg.palAnm=s->palAnm;s->plistArg.seEnabled=1;
         GF_OVERLAY_Load((sptr)ov196_id);GF_OVERLAY_Load((sptr)ov198_id);B_PLIST_MAIN_Create(&s->plistArg);FADE_Start(2,16,0,0);break;

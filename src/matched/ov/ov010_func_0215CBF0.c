@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_PROC_CallWordScreen
+ * function: SCRCMD_PROC_CallStarterScreen
  * address:  0x0215CBF0
  * packet:   pkt_ov010_0215CBF0
  * region:   ov010
@@ -36,7 +36,7 @@ extern const char sAllocSiteScrcmdProc[];
 extern const u8 gPselProcData[];
 extern u8 ov223_id[];
 
-int SCRCMD_PROC_CallWordScreen(void *c, void *vm)
+int SCRCMD_PROC_CallStarterScreen(void *c, void *vm)
 {
     u32 v;
     u32 *w;

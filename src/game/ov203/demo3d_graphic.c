@@ -38,7 +38,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_FreeSlot 0x020414AC arm
  *   BG_SYS_SetPlaneVisible 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   d_021BFB50 0x021BFB50 data a4
  *   d_021BFC24 0x021BFC24 data a4
  *   BG_SYS_FreeTiles 0x02040DA8 arm
@@ -337,7 +337,7 @@ void DEMO3D_GRAPHIC_InitBg(Demo3dGraphic *ctx, u16 heap)
         BG_SYS_FreeSlot(layer);
         BG_SYS_SetPlaneVisible(layer, descriptor->enable);
     }
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
 }
 
 void DEMO3D_GRAPHIC_DeleteBg(Demo3dGraphic *ctx)

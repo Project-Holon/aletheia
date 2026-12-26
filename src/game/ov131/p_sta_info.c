@@ -69,7 +69,7 @@
  *   POKE_TOOL_IsBoxOwnedByPlayer  0x02018488  thumb  arm9
  *   WORDSET_Create  0x0201EC74  thumb  arm9
  *   PRINTSYS_CountLine  0x0201D2C8  thumb  arm9
- *   SAVE_EVENT_CheckStage  0x0202F498  thumb  arm9
+ *   SAVE_EVENT_IsEventPokemon  0x0202F498  thumb  arm9
  *   GAME_DATA_GetMyStatus  0x02012944  thumb  arm9
  */
 
@@ -490,10 +490,10 @@ void P_STA_INFO_DrawMemo(PStatusWork *wk, PStaInfoWork *work, void *mon)
     personalRandom = POKE_TOOL_GetBoxValue(mon, 0, 0);
     eggPlace = POKE_TOOL_GetBoxValue(mon, 0x95, 0);
     metPlace = POKE_TOOL_GetBoxValue(mon, 0x96, 0);
-    flag0 = SAVE_EVENT_CheckStage(mon, 0);
-    flag1 = SAVE_EVENT_CheckStage(mon, 1);
-    flag2 = SAVE_EVENT_CheckStage(mon, 2);
-    flag3 = SAVE_EVENT_CheckStage(mon, 3);
+    flag0 = SAVE_EVENT_IsEventPokemon(mon, 0);
+    flag1 = SAVE_EVENT_IsEventPokemon(mon, 1);
+    flag2 = SAVE_EVENT_IsEventPokemon(mon, 2);
+    flag3 = SAVE_EVENT_IsEventPokemon(mon, 3);
     eventFlags = flag0 | flag1 | flag2 | flag3;
     isOriginalTrainer = POKE_TOOL_IsBoxOwnedByPlayer(mon, GAME_DATA_GetMyStatus(wk->param->config));
 

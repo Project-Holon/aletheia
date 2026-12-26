@@ -39,7 +39,7 @@ int SCRCMD_MUSICAL_WaitSessionReady(ScriptVm *vm, void *scriptWork);
 int SCRCMD_MUSICAL_WaitCommAttach(ScriptVm *vm, void *scriptWork);
 int SCRCMD_MUSICAL_WaitCommIdle(ScriptVm *vm, void *scriptWork);
 int SCRCMD_MUSICAL_WaitSessionFinish(ScriptVm *vm, void *scriptWork);
-int SCRCMD_MUSICAL_WifiListCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork);
+int SCRCMD_MUSICAL_DreamWorldItemCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork);
 /* END mkheaders: generated region */
 
 #endif

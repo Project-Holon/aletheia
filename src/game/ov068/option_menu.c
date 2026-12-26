@@ -55,7 +55,7 @@
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
  *   BG_SYS_FreeSlot  0x020414AC  arm
  *   BG_SYS_SetPlaneVisible  0x02040588  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   ARC_TOOL_CreateHandle  0x020490F4  arm
  *   ARC_UTIL_UploadBgCharFromHandle  0x02049658  arm
  *   ARC_UTIL_UploadBgPaletteFromHandle  0x020498F4  arm
@@ -631,8 +631,8 @@ void OPTION_MENU_InitGfx(OptionMenuGfx *gfx, u16 heapId)
         BG_SYS_SetPlaneVisible(layerId, 1);
     }
     BG_SYS_SetPlaneVisible(3, 0);
-    BG_SYS_Init(4, 0, 1, 0);
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(4, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     arc = ARC_TOOL_CreateHandle(0x1b, heapId);
     ARC_UTIL_UploadPaletteFromHandleWhole(arc, OPTION_ARC_ID(1), 0, 0, 0, heapId);
     ARC_UTIL_UploadBgCharFromHandle(arc, OPTION_ARC_ID(0xd), 0, 0, 0, 0, heapId);

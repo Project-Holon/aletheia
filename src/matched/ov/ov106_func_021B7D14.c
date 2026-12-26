@@ -37,7 +37,7 @@
  *   func_02049B68 0x02049B68 arm
  *   func_02049658 0x02049658 arm
  *   func_020498F4 0x020498F4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   func_02049740 0x02049740 arm
  *   func_02049B40 0x02049B40 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
@@ -85,7 +85,7 @@ extern void *func_020490F4(unsigned int id, u32 heap);
 extern void func_02049B68(void *a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern unsigned int func_02049658(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020498F4(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern u32 func_02049740(void *a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 flags);
 extern void func_02049B40(u32, u32, u32, u32, u32, u32);
 extern void ARC_TOOL_DeleteHandle(void *);
@@ -125,8 +125,8 @@ void IRC_RANKING_GfxInit(u32 *p, void *arg, u32 heap) {
  k = 7;
  func_02049658((void *)p[0], 3, 7, 0, 0, 0, heap);
  func_020498F4((void *)p[0], 7, 7, 0, 0, 0, heap);
- BG_SYS_Init(1, 0, 1, 0);
- BG_SYS_Init(5, 0, 1, 0);
+ BG_SYS_FillTiles(1, 0, 1, 0);
+ BG_SYS_FillTiles(5, 0, 1, 0);
  p[1] = func_02049740((void *)p[0], 2, 1, 0, 0, heap);
  p[2] = func_02049740((void *)p[0], 2, 5, 0, 0, heap);
  func_02049B40(0x17, 5, 0, k << 6, 0x20, heap);

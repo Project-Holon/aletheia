@@ -27,7 +27,7 @@ void PARTY_SELECT_LIST_SetStatusIconsVisible(PartySelectList *list, int side);
 void PARTY_SELECT_LIST_InitMessageResources(PartySelectList *list);
 int PARTY_SELECT_LIST_FreeMessageResources(PartySelectList *list);
 void PARTY_SELECT_LIST_CreateMenu(PartySelectList *list);
-void PARTY_SELECT_LIST_ProcessMenu(PartySelectList *list);
+void PARTY_SELECT_LIST_DeleteMenu(PartySelectList *list);
 u32 PARTY_SELECT_LIST_GetMenuResult(PartySelectList *list);
 void PARTY_SELECT_LIST_MenuMoveCallback(struct BmpMenuList *menu, u32 sel);
 void PARTY_SELECT_LIST_MenuSelectCallback(struct BmpMenuList *menu, int k);

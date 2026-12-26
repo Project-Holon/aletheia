@@ -66,7 +66,7 @@ int DWC_RAP_GetTargetFriendIndex(void);
 void DWC_RAP_OnFriendServerMatched(int error, int cancel, int self, int isServer, int peerIndex, void *param);
 void DWC_RAP_OnFriendClientMatched(int error, int cancel, int self, int isServer, int peerIndex, void * unused5);
 void DWC_RAP_OnNewClient(int aid, void * unused1);
-int DWC_RAP_GetVchatState(char *unused);
+int DWC_RAP_GetVoiceLevel(char *unused);
 s16 DWC_RAP_GetVchatEnabled(void);
 int DWC_RAP_GetNewClientAid(void);
 int DWC_RAP_GetCanceledPeerIndex(void);

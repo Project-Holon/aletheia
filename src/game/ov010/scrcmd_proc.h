@@ -74,7 +74,7 @@ int SCRCMD_PROC_CallPlayerProfile(struct ScriptVm *vm, struct ScrcmdWork *cmdWor
 int SCRCMD_PROC_CallSubEvent(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_PROC_CallValueScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_PROC_CallModeScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
-int SCRCMD_PROC_CallWordScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
+int SCRCMD_PROC_CallStarterScreen(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_PROC_WaitNothing(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_PROC_CallWifiBattleMatch(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_PROC_CallMenuProc(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);

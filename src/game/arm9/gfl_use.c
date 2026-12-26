@@ -152,7 +152,7 @@
  *   BG_SYS_Update  0x020419E4  arm
  *   DMA_UpdateChannels  0x02050A70  arm
  *   GFL_HEAP_Alloc  0x02030734  arm
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   GF_OVERLAY_Load  0x02034AC4  arm
  *   GFL_NET_ERR_CreateHeap  0x0200F6B8  thumb
@@ -871,9 +871,9 @@ void GFL_USE_InitSystem(void)
     PROCSYS_CreateGlobal(0);
 
     _GflUse.runtime = GFL_HEAP_Alloc(0, sizeof(*_GflUse.runtime), 0, (const char *)s_gfl_use_c, PM_SRC_LINE(0x117, 0x104));
-    _GflUse.runtime->hblankTaskBuf = GFL_HEAP_Alloc(0, TCB_GetTaskOffset(4), 0, (const char *)s_gfl_use_c, PM_SRC_LINE(0x119, 0x106));
+    _GflUse.runtime->hblankTaskBuf = GFL_HEAP_Alloc(0, TCB_GetSystemSize(4), 0, (const char *)s_gfl_use_c, PM_SRC_LINE(0x119, 0x106));
     _GflUse.runtime->hblankTasks = (struct TcbList *)TCB_Init(4, _GflUse.runtime->hblankTaskBuf);
-    _GflUse.runtime->mainTaskBuf = GFL_HEAP_Alloc(0, TCB_GetTaskOffset(0x10), 0, (const char *)s_gfl_use_c, PM_SRC_LINE(0x11C, 0x109));
+    _GflUse.runtime->mainTaskBuf = GFL_HEAP_Alloc(0, TCB_GetSystemSize(0x10), 0, (const char *)s_gfl_use_c, PM_SRC_LINE(0x11C, 0x109));
     _GflUse.runtime->mainTasks = (struct TcbList *)TCB_Init(0x10, _GflUse.runtime->mainTaskBuf);
 
     GFL_USE_InitRandom();

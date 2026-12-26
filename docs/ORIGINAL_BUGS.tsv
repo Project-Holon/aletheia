@@ -1,7 +1,7 @@
 kind	where	function	original (DS)	host build	host same?
 A	src/game/arm9/gpower.c:650	GPOWER_ApplyCaptureRate	mode 0x30 path falls off the end; r0 still holds the argument	returns rate	no
 A	src/game/arm9/iss_switch_set.c:265	ISS_SWITCH_SET_UpdateSwitches	falls off the end; r0 is what the last ISS_SWITCH_Main call left	returns 0	no
-A	src/game/arm9/mcss.c:1983	MCSS_SetAnimCallback	falls off the end after NNS_G2dSetCellAnimationParam; r0 is what that call left	returns 0	no
+A	src/game/arm9/mcss.c:1983	MCSS_SetAnimCallback	falls off the end after NNS_G2dSetAnimCtrlCallBackFunctor; r0 is what that call left	returns 0	no
 A	src/game/arm9/save_control.c:392	SAVE_CONTROL_StartSave	falls off the end after BACKUP_SYSTEM_StartSave; r0 is what that call left	returns 0	no
 A	src/game/ov016/rakuraku.c:102	DWCi_RAKUlGetState	states above 7 fall off the end; r0 is the caller's incoming value	returns 0	no
 B	src/game/ov009/dwc_transport.c:80	DWCi_GetConnectionAID	callers declare a byte return; dwc_main.c defines int; the caller uses the byte unmasked	uses the int header; the caller truncates to a byte on both ABIs	yes

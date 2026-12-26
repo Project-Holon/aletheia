@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "TCB_GetTaskOffset",
+   "name": "TCB_GetSystemSize",
    "address": "0x02030CB0",
    "kind": "game",
    "region": "arm9",

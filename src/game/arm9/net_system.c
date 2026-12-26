@@ -1,7 +1,7 @@
 /*
  * file:     net_system.c
  * unit:     yes
- * function: GFL_NET_SYSTEM_SetDebugByte, GFL_NET_SYSTEM_InitRecvState, GFL_NET_SYSTEM_GetSendSize, GFL_NET_SYSTEM_InitWork, GFL_NET_SYSTEM_ResetBuffers, GFL_NET_SYSTEM_ResetRecvBuffer, GFL_NET_SYSTEM_InitDevice, GFL_NET_SYSTEM_SetDeviceOption, GFL_NET_SYSTEM_RecvCallback, GFL_NET_SYSTEM_ConnectDevice, GFL_NET_SYSTEM_ParentConnectHook, GFL_NET_SYSTEM_ChildConnectHook, GFL_NET_SYSTEM_StartParent, GFL_NET_SYSTEM_StartBeaconScan, GFL_NET_SYSTEM_EndDevice, GFL_NET_SYSTEM_SetDeviceMode, GFL_NET_SYSTEM_ConnectToParent, GFL_NET_SYSTEM_FreeWork, GFL_NET_SYSTEM_FreeWorkIfAuto, GFL_NET_SYSTEM_ResetMachineBuffer, GFL_NET_SYSTEM_Main, GFL_NET_SYSTEM_ResetAll, GFL_NET_SYSTEM_PackSendData, GFL_NET_SYSTEM_SendParentData, GFL_NET_SYSTEM_SendWireless, GFL_NET_SYSTEM_SendWifi, GFL_NET_SYSTEM_RecvData, GFL_NET_SYSTEM_RecvParentCallback, GFL_NET_SYSTEM_SendIrc, GFL_NET_SYSTEM_SendMP, GFL_NET_SYSTEM_SendMPParent, GFL_NET_SYSTEM_CheckAllChildRecv, GFL_NET_SYSTEM_ClearChildRecv, GFL_NET_SYSTEM_UpdateMPParent, GFL_NET_SYSTEM_RecvChildData, GFL_NET_SYSTEM_RecvParentData, GFL_NET_SYSTEM_SendCallback, GFL_NET_SYSTEM_SendEndCallback, GFL_NET_SYSTEM_BuildSendPacket, GFL_NET_SYSTEM_SetSendQueue, GFL_NET_SYSTEM_GetChildRingDataSize, GFL_NET_SYSTEM_GetParentRingDataSize, GFL_NET_SYSTEM_DispatchRecv, GFL_NET_SYSTEM_ProcessRecvRing, GFL_NET_SYSTEM_ProcessParentRecv, GFL_NET_SYSTEM_ProcessChildRecv, GFL_NET_SYSTEM_IsConnectMember, GFL_NET_SYSTEM_GetConnectNum, GFL_NET_SYSTEM_IsDeviceReady, GFL_NET_SYSTEM_GetCurrentAid, GFL_NET_SYSTEM_GetChildBitmap, GFL_NET_SYSTEM_IsError, GFL_NET_SYSTEM_CheckError, GFL_NET_SYSTEM_IsSendQueueEntry, GFL_NET_SYSTEM_IsSendQueueEmpty, GFL_NET_SYSTEM_SetNoChildError, GFL_NET_SYSTEM_SetWaitMode, GFL_NET_SYSTEM_SetError, GFL_NET_SYSTEM_ResetError, GFL_NET_SYSTEM_SetNoSend, GFL_NET_SYSTEM_IsSendEnable, GFL_NET_SYSTEM_ClampNetId
+ * function: GFL_NET_SYSTEM_SetDebugByte, GFL_NET_SYSTEM_InitRecvState, GFL_NET_SYSTEM_GetSendSize, GFL_NET_SYSTEM_InitWork, GFL_NET_SYSTEM_ResetBuffers, GFL_NET_SYSTEM_ResetRecvBuffer, GFL_NET_SYSTEM_InitDevice, GFL_NET_SYSTEM_SetDeviceOption, GFL_NET_SYSTEM_RecvCallback, GFL_NET_SYSTEM_ConnectDevice, GFL_NET_SYSTEM_ParentConnectHook, GFL_NET_SYSTEM_ChildConnectHook, GFL_NET_SYSTEM_StartParent, GFL_NET_SYSTEM_StartBeaconScan, GFL_NET_SYSTEM_StartAutoSearch, GFL_NET_SYSTEM_SetDeviceMode, GFL_NET_SYSTEM_ConnectToParent, GFL_NET_SYSTEM_FreeWork, GFL_NET_SYSTEM_FreeWorkIfAuto, GFL_NET_SYSTEM_ResetMachineBuffer, GFL_NET_SYSTEM_Main, GFL_NET_SYSTEM_ResetAll, GFL_NET_SYSTEM_PackSendData, GFL_NET_SYSTEM_SendParentData, GFL_NET_SYSTEM_SendWireless, GFL_NET_SYSTEM_SendWifi, GFL_NET_SYSTEM_RecvData, GFL_NET_SYSTEM_RecvParentCallback, GFL_NET_SYSTEM_SendIrc, GFL_NET_SYSTEM_SendMP, GFL_NET_SYSTEM_SendMPParent, GFL_NET_SYSTEM_CheckAllChildRecv, GFL_NET_SYSTEM_ClearChildRecv, GFL_NET_SYSTEM_UpdateMPParent, GFL_NET_SYSTEM_RecvChildData, GFL_NET_SYSTEM_RecvParentData, GFL_NET_SYSTEM_SendCallback, GFL_NET_SYSTEM_SendEndCallback, GFL_NET_SYSTEM_BuildSendPacket, GFL_NET_SYSTEM_SetSendQueue, GFL_NET_SYSTEM_GetChildRingDataSize, GFL_NET_SYSTEM_GetParentRingDataSize, GFL_NET_SYSTEM_DispatchRecv, GFL_NET_SYSTEM_ProcessRecvRing, GFL_NET_SYSTEM_ProcessParentRecv, GFL_NET_SYSTEM_ProcessChildRecv, GFL_NET_SYSTEM_IsConnectMember, GFL_NET_SYSTEM_GetConnectNum, GFL_NET_SYSTEM_IsDeviceReady, GFL_NET_SYSTEM_GetCurrentAid, GFL_NET_SYSTEM_GetChildBitmap, GFL_NET_SYSTEM_IsError, GFL_NET_SYSTEM_CheckError, GFL_NET_SYSTEM_IsSendQueueEntry, GFL_NET_SYSTEM_IsSendQueueEmpty, GFL_NET_SYSTEM_SetNoChildError, GFL_NET_SYSTEM_SetWaitMode, GFL_NET_SYSTEM_SetError, GFL_NET_SYSTEM_ResetError, GFL_NET_SYSTEM_SetNoSend, GFL_NET_SYSTEM_IsSendEnable, GFL_NET_SYSTEM_ClampNetId
  * address:  0x02037224
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -209,7 +209,7 @@ u32 GFL_NET_SYSTEM_StartParent(u8 renewTgid, u16 packetSize, u32 sendArg0, u32 s
 
 u32 GFL_NET_SYSTEM_StartBeaconScan(u32 sendArg, u16 packetSize);
 
-int GFL_NET_SYSTEM_EndDevice(u32 packetSize);
+int GFL_NET_SYSTEM_StartAutoSearch(u32 packetSize);
 
 void GFL_NET_SYSTEM_SetDeviceMode(int interval);
 
@@ -716,10 +716,10 @@ u32 GFL_NET_SYSTEM_StartBeaconScan(u32 sendArg, u16 packetSize)
  * rest runs, and the byte at +1 of the object at 0x020A7A20 is set to 4.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_EndDevice.c \
- *       --func GFL_NET_SYSTEM_EndDevice --addr 0x020379C8 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_StartAutoSearch.c \
+ *       --func GFL_NET_SYSTEM_StartAutoSearch --addr 0x020379C8 --cc 1.1p1 --arm
  */
-int GFL_NET_SYSTEM_EndDevice(u32 packetSize)
+int GFL_NET_SYSTEM_StartAutoSearch(u32 packetSize)
 {
     int   result;
     GFLNetSession *session = GFL_NET_GetSession();

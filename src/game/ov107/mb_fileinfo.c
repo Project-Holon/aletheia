@@ -21,7 +21,7 @@
  *   FS_FindArchive                   0x02077EB8  arm
  *   FS_OpenFileDirect                0x02078964  arm
  *   MI_CpuCopy8                      0x02082D44  arm
- *   CARDi_GetRomCacheBuffer            0x020773D0  arm
+ *   CARDi_GetOwnSignature            0x020773D0  arm
  *   MBi_InitCache                    0x021F636C  arm
  *   MBi_AttachCacheBuffer            0x021F6380  arm
  *   FS_GetFileImageTop               0x0207A7BC  arm
@@ -226,7 +226,7 @@ int MB_ReadSegment(FSFile *file, void *buf, u32 len)
 
         if (rest >= 0x88) {
             if (is_own_binary) {
-                MI_CpuCopy8(CARDi_GetRomCacheBuffer(), dst, 0x88);
+                MI_CpuCopy8(CARDi_GetOwnSignature(), dst, 0x88);
             } else {
                 FS_SeekFile(file, bak_pos + own_size, 0);
                 FS_ReadFile(file, dst, 0x88);

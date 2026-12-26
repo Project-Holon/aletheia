@@ -10,20 +10,20 @@
  * status:   EXACT
  *
  * symbols:
- *   DWCi_WindowG2x_ChangeBlendBrightness_  0x0207D6C0  arm
+ *   G2x_ChangeBlendBrightness_  0x0207D6C0  arm
  */
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern void DWCi_WindowG2x_ChangeBlendBrightness_(u32 addr, int brightness);
+extern void G2x_ChangeBlendBrightness_(u32 addr, int brightness);
 
 void FLD_VREQ_ApplyChangeBlendBrightness(u32 *p, int main)
 {
     if (main) {
-        DWCi_WindowG2x_ChangeBlendBrightness_(0x04000050, p[0]);
+        G2x_ChangeBlendBrightness_(0x04000050, p[0]);
     } else {
-        DWCi_WindowG2x_ChangeBlendBrightness_(0x04001050, p[0]);
+        G2x_ChangeBlendBrightness_(0x04001050, p[0]);
     }
 }

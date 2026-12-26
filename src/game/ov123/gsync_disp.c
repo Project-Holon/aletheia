@@ -18,7 +18,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_PushTile 0x020409B4 arm
  *   BG_SYS_SetPlaneVisible 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   CLACT_SetActorAutoAnim 0x0204B92C arm
  *   CLACT_CreateActor 0x0204B294 arm
@@ -383,9 +383,9 @@ void GSYNC_DISP_InitBgLayers(GsyncDispWork *disp)
     bgTemplates[4]=gGsyncDispBgTemplates[2]; BG_SYS_InitBgLayer(3, &bgTemplates[4], 0); BG_SYS_SetPlaneVisible(3,1); BG_SYS_PushTile(3);
     bgTemplates[3]=gGsyncDispBgTemplates[3]; BG_SYS_InitBgLayer(4, &bgTemplates[3], 0); BG_SYS_SetPlaneVisible(4,1); BG_SYS_PushTile(4);
     bgTemplates[2]=gGsyncDispBgTemplates[4]; BG_SYS_InitBgLayer(5, &bgTemplates[2], 0);
-    BG_SYS_Init(5,0,1,0); BG_SYS_SetTileEntry(5,0,0,0,32,32,17); BG_SYS_SetPlaneVisible(5,1); BG_SYS_PushTile(5);
+    BG_SYS_FillTiles(5,0,1,0); BG_SYS_SetTileEntry(5,0,0,0,32,32,17); BG_SYS_SetPlaneVisible(5,1); BG_SYS_PushTile(5);
     bgTemplates[1]=gGsyncDispBgTemplates[5]; BG_SYS_InitBgLayer(6, &bgTemplates[1], 0); BG_SYS_SetPlaneVisible(6,1);
-    BG_SYS_Init(6,0,1,0); BG_SYS_SetTileEntry(6,0,0,0,32,32,17); BG_SYS_PushTile(6);
+    BG_SYS_FillTiles(6,0,1,0); BG_SYS_SetTileEntry(6,0,0,0,32,32,17); BG_SYS_PushTile(6);
     bgTemplates[0]=gGsyncDispBgTemplates[6]; BG_SYS_InitBgLayer(7, &bgTemplates[0], 0); BG_SYS_SetPlaneVisible(7,1); BG_SYS_PushTile(7);
 }
 

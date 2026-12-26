@@ -74,7 +74,7 @@
  *   ARC_UTIL_UploadBgPaletteFromHandle 0x020498F4 arm
  *   ARC_UTIL_UploadPaletteFromHandle 0x02049BDC arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BMP_MENUWORK_LoadCharAndPltt 0x0201F5BC thumb
  *   BG_SYS_FreeTiles 0x02040DA8 arm
  *   CLACT_RegisterPalette 0x0204ABF0 arm
@@ -301,7 +301,7 @@ void NAMEIN_GRAPHIC_LoadBgPalette(void *unused,u16 heap)
     p=ARC_TOOL_CreateHandle(23,heap);
     ARC_UTIL_UploadPaletteFromHandleWhole(p,6,4,480,32,heap);
     ARC_TOOL_DeleteHandle(p);
-    BG_SYS_Init(4,0,1,0);
+    BG_SYS_FillTiles(4,0,1,0);
     BMP_MENUWORK_LoadCharAndPltt(4,1,14,0,heap);
 }
 

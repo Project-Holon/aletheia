@@ -21,7 +21,7 @@
  *   MOVE_POKEMON_MoveActiveEntriesChecked 0x0215E3A0 thumb ov010
  *   GAME_DATA_GetEventWork 0x0201296C thumb
  *   ZONEDATA_ResetEventFlag 0x0201433C thumb
- *   FIELD_ENCOUNT_ST_GetEffectEncount 0x0215E33C thumb ov010
+ *   FIELD_ENCOUNT_ST_LoadEffectEncount 0x0215E33C thumb ov010
  *   GAME_DATA_GetMoveModelSys  0x02012B38  thumb
  *   ZONEDATA_GetFieldSkillMapEffect  0x02013F6C  thumb
  *   FIELD_STATUS_SetFlashActive  0x02014464  thumb
@@ -73,7 +73,7 @@ void FIELD_MAP_CHANGE_Empty(struct GameData *system, u16 zoneId);
  * whose matched ARM9 body takes u16 and stores only that halfword.
  * The legacy FIELD_MAP_CHANGE_SetupZone declaration uses a pointer for this ID.
  */
-void FIELD_MAP_CHANGE_ApplyZoneHeader(struct GameData *gameData, void *zoneHeader) { void *saveWork=MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData)); MOVE_POKEMON_SetCommonArea(saveWork,FIELDMAP_GetZoneId((struct FieldMap *)zoneHeader)); MOVE_POKEMON_MoveActiveEntriesChecked(gameData); ZONEDATA_ResetEventFlag((struct EventWork *)GAME_DATA_GetEventWork(gameData),0x964); FIELD_ENCOUNT_ST_GetEffectEncount(zoneHeader); }
+void FIELD_MAP_CHANGE_ApplyZoneHeader(struct GameData *gameData, void *zoneHeader) { void *saveWork=MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData)); MOVE_POKEMON_SetCommonArea(saveWork,FIELDMAP_GetZoneId((struct FieldMap *)zoneHeader)); MOVE_POKEMON_MoveActiveEntriesChecked(gameData); ZONEDATA_ResetEventFlag((struct EventWork *)GAME_DATA_GetEventWork(gameData),0x964); FIELD_ENCOUNT_ST_LoadEffectEncount(zoneHeader); }
 
 /*
  * Per-object setup: registers the object with the frame list, applies

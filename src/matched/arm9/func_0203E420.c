@@ -14,7 +14,7 @@
  * buffer.  The earlier notes (GFL_NET_IRC_WIRELESS_GetBeaconData.c.txt, pkt_0203E420.c.txt) read
  * the function as taking no argument; the image keeps r0 untouched through
  * the global load (`ldr r1, =g`), which is the argument being forwarded to
- * the method, the same shape as GFL_NET_IRC_WIRELESS_GetBeaconCompare.
+ * the method, the same shape as GFL_NET_IRC_WIRELESS_GetBeaconSize.
  *
  * symbols:
  *   gNetIrcWirelessLink     0x021469F0  data

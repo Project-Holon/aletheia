@@ -41,7 +41,7 @@
  *   taskMove                         0x021d15f0 arm  ov016
  *   DWCi_TSKlDelete   0x021D7724 arm
  *   MemWin            0x021DE658 data
- *   DWCi_WindowG2x_ChangeBlendBrightness_  0x0207D6C0  arm
+ *   G2x_ChangeBlendBrightness_  0x0207D6C0  arm
  *   DWCi_TSKlChangeFunc  0x021D771C  arm  ov016
  *   DWCi_CELLlGetPosition  0x021D5250  arm  ov016
  *   sWindowTable11     0x021DA9FE  data
@@ -276,7 +276,7 @@ int DWCi_WINlIsInit(void)
 static void taskV(void *task, void * unused1)
 {
     gWindowWork->count--;
-    DWCi_WindowG2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, gWindowWork->count);
+    G2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, gWindowWork->count);
     if (gWindowWork->count > -12)
         return;
     DWCi_TSKlChangeFunc(task, taskMove);
@@ -481,7 +481,7 @@ static void taskEnd1(void *task, void *work)
 static void taskEnd2(void *task, void *work)
 {
     gWindowWork->count++;
-    DWCi_WindowG2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, gWindowWork->count);
+    G2x_ChangeBlendBrightness_(REG_BLDCNT_ADDR, gWindowWork->count);
     if (gWindowWork->count < 0)
         return;
     DWCi_TSKlChangeFunc(task, taskEnd3);

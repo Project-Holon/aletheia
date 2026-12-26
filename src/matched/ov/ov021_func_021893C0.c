@@ -12,7 +12,7 @@
  * symbols:
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetEventData  0x02012844  thumb
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   GFL_NET_SetDeviceModeIfRunning  0x0203D12C  arm
  *   EFFECT_ENCOUNT_Reset  0x021AA8EC  thumb  ov021
  *   ZONEDATA_GetLocationVec  0x020141E0  thumb
@@ -54,7 +54,7 @@ struct Ctx;
 extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 struct BigObj;
 extern u32 GAME_DATA_GetEventData(const struct BigObj *p);
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 extern void GFL_NET_SetDeviceModeIfRunning(int a);
 extern void EFFECT_ENCOUNT_Reset(u8 *p);
 struct Rec020141E0;
@@ -94,7 +94,7 @@ void FIELDMAP_ChangeZone(u8 *p)
     sys = GAMESYSTEM_GetGameData((const struct Ctx *)(((struct Obj03104 *)p)->f4));
     s4 = GAME_DATA_GetEventData(sys);
     s0 = ((struct Obj03104 *)p)->f38;
-    v = GAME_DATA_GetFieldWork((const struct BigObj *)(((struct Obj03104 *)p)->f8));
+    v = GAME_DATA_GetMapMatrix((const struct BigObj *)(((struct Obj03104 *)p)->f8));
     GFL_NET_SetDeviceModeIfRunning(2);
     EFFECT_ENCOUNT_Reset((u8 *)(((struct Obj03104 *)p)->f90));
     ZONEDATA_GetLocationVec((const struct Rec020141E0 *)q, (struct Vec020141E0 *)(&pos));

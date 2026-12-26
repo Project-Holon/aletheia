@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "SAVE_EVENT_SetDoneFlag",
+   "name": "SAVE_EVENT_SetOriginGame",
    "address": "0x0202F47C",
    "kind": "game",
    "region": "arm9",

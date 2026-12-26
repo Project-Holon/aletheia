@@ -1,7 +1,7 @@
 /*
  * file:     card_rom.c
  * unit:     yes
- * function: CARDi_SetRomOp, CARDi_IsNormalMode, CARDi_StartRomPageTransfer, CARDi_ReadRomIDCore, CARDi_ReadRomStatusCore, CARDi_RefreshRom, CARDi_RefreshRomCore, CARDi_ReadRomWithCPU, CARDi_DmaReadPageCallback, CARDi_ReadRomWithDMA, CARDi_DmaReadDone, CARDi_IsRomDmaAvailable, CARDi_ReadRomSyncCore, CARDi_ReadRom, CARDi_InitRom, CARD_WaitRomAsync, CARDi_GetRomCacheBuffer
+ * function: CARDi_SetRomOp, CARDi_IsNormalMode, CARDi_StartRomPageTransfer, CARDi_ReadRomIDCore, CARDi_ReadRomStatusCore, CARDi_RefreshRom, CARDi_RefreshRomCore, CARDi_ReadRomWithCPU, CARDi_DmaReadPageCallback, CARDi_ReadRomWithDMA, CARDi_DmaReadDone, CARDi_IsRomDmaAvailable, CARDi_ReadRomSyncCore, CARDi_ReadRom, CARDi_InitRom, CARD_WaitRomAsync, CARDi_GetOwnSignature
  * address:  0x02076BBC
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -138,7 +138,7 @@ extern void CARDi_ReadRomSyncCore(CARDiCommon *c);
 void CARDi_ReadRom(u32 dma, const void *src, void *dst, u32 len, MIDmaCallback callback, void *arg, BOOL is_async);
 void CARDi_InitRom(void);
 void CARD_WaitRomAsync(void);
-void *CARDi_GetRomCacheBuffer(void);
+void *CARDi_GetOwnSignature(void);
 extern BOOL OSi_IsThreadInitialized;
 extern CARDiRomCacheState CARDiEnableCacheInvalidationDC;
 extern CARDiCommon cardi_common;
@@ -516,7 +516,7 @@ void CARD_WaitRomAsync(void){ CARDi_WaitAsync(); }
  * Getter returning the address of a global (CARDi_GetOwnSignature).  Called
  * from the ov107 segment reader 0x021F2FA0.
  */
-void *CARDi_GetRomCacheBuffer(void)
+void *CARDi_GetOwnSignature(void)
 {
     return CARDiOwnSignature;
 }

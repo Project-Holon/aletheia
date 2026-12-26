@@ -90,7 +90,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_SetPlaneVisible 0x02040588 arm
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   data_021D6364 0x021D6364 data a4
  *   data_021D64C4 0x021D64C4 data a4

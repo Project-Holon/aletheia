@@ -138,7 +138,7 @@
  *   RESEARCH_GRAPH_GetVisible 0x021BD708 thumb ov217
  *   RESEARCH_GRAPH_GetActive 0x021BD710 thumb ov217
  *   BG_SYS_Delete  0x0203F9B4  arm  arm9
- *   BG_SYS_Init  0x02040C14  arm  arm9
+ *   BG_SYS_FillTiles  0x02040C14  arm  arm9
  *   BG_SYS_ClearSlot  0x020414EC  arm  arm9
  *   BG_SYS_SetLcdSwap  0x0204363C  arm  arm9
  *   BG_SYS_FreeLayerBuf  0x020403F4  arm  arm9
@@ -354,7 +354,7 @@ extern void G2x_SetBlendAlpha_(volatile unsigned *,unsigned,unsigned,unsigned,un
 #include "../arm9/bmp_win.h"
 
 
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 
 extern void BG_SYS_ClearSlot(u8 slot);
 
@@ -1645,7 +1645,7 @@ void RESEARCH_TOP_DummyBg7(struct ResearchObjC *unused)
 
 void RESEARCH_TOP_UpdateBackground7(struct ResearchObjC *obj)
 {
-    BG_SYS_Init(7, 0, 1, 0);
+    BG_SYS_FillTiles(7, 0, 1, 0);
     BG_SYS_ClearSlot(7);
 }
 
@@ -1670,7 +1670,7 @@ void RESEARCH_TOP_DummyBg3(struct ResearchObjC *unused)
 
 void RESEARCH_TOP_UpdateBackground3(struct ResearchObjC *obj)
 {
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     BG_SYS_ClearSlot(3);
 }
 

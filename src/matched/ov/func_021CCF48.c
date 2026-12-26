@@ -1,5 +1,5 @@
 /*
- * function: PARTY_SELECT_LIST_ProcessMenu
+ * function: PARTY_SELECT_LIST_DeleteMenu
  * address:  0x021CCF48
  * packet:   pkt_021CCF48
  * region:   ov021
@@ -24,7 +24,7 @@ typedef unsigned int   u32;
 
 extern int FIELD_MSGBG_DeleteMenuFunc(void *a);
 
-void PARTY_SELECT_LIST_ProcessMenu(u8 *p)
+void PARTY_SELECT_LIST_DeleteMenu(u8 *p)
 {
     FIELD_MSGBG_DeleteMenuFunc((void *)(((struct Obj18357 *)p)->fAC));
 }

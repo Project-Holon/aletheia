@@ -13,7 +13,7 @@
  * 0x10C-byte record low on the header's own heap (id | 0x8000, __FILE__
  * 0x020A7D34, line 0x72), copies the header in, saves the header's three
  * callbacks (+0x2C, +0x18, +0x1C) at +0x80/+0x78/+0x7C, installs the
- * wireless callbacks GFL_NET_IRC_WIRELESS_OnConnectEnd, GFL_NET_IRC_WIRELESS_GetBeaconData, GFL_NET_IRC_WIRELESS_GetBeaconCompare in their
+ * wireless callbacks GFL_NET_IRC_WIRELESS_OnConnectEnd, GFL_NET_IRC_WIRELESS_GetBeaconData, GFL_NET_IRC_WIRELESS_GetBeaconSize in their
  * place, publishes the record at 0x021469F0 and returns it.  With a live
  * record whose +0x101 is 1 it returns the header untouched.
  *
@@ -29,7 +29,7 @@
  *   UI_SetKeepAwakeFlagsGlobal  0x02034F84  arm
  *   GFL_NET_IRC_WIRELESS_OnConnectEnd  0x0203DC4C  arm
  *   GFL_NET_IRC_WIRELESS_GetBeaconData  0x0203E420  arm
- *   GFL_NET_IRC_WIRELESS_GetBeaconCompare  0x0203E458  arm
+ *   GFL_NET_IRC_WIRELESS_GetBeaconSize  0x0203E458  arm
  */
 
 
@@ -74,7 +74,7 @@ extern void *func_02030734(u32 heapId, u32 size, int clear, const char *site, u1
 extern void UI_SetKeepAwakeFlagsGlobal(u32 v);
 extern void GFL_NET_IRC_WIRELESS_OnConnectEnd(void);
 extern void *GFL_NET_IRC_WIRELESS_GetBeaconData(void *arg);
-extern void *GFL_NET_IRC_WIRELESS_GetBeaconCompare(void *arg);
+extern void *GFL_NET_IRC_WIRELESS_GetBeaconSize(void *arg);
 extern u8 d_020A7D34[];
 
 Base *GFL_NET_IRC_WIRELESS_Create(const Base *src, u32 a1)
@@ -93,7 +93,7 @@ Base *GFL_NET_IRC_WIRELESS_Create(const Base *src, u32 a1)
     obj->base.f65 = 3;
     obj->base.fn_2c = GFL_NET_IRC_WIRELESS_OnConnectEnd;
     obj->base.fn_18 = GFL_NET_IRC_WIRELESS_GetBeaconData;
-    obj->base.fn_1c = GFL_NET_IRC_WIRELESS_GetBeaconCompare;
+    obj->base.fn_1c = GFL_NET_IRC_WIRELESS_GetBeaconSize;
     obj->f104 = obj->base.f64;
     obj->base.f64 = 0;
     obj->f107 = obj->base.f60;

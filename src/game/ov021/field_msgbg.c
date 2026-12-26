@@ -122,7 +122,7 @@
  *   d_021D3E60     0x021D3E60  data  a2
  *   d_021D3E58     0x021D3E58  data  a2
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   TALKMSGWIN_Create  0x02194670  thumb  ov021
  *   TALKMSGWIN_LoadTexture  0x02194704  thumb  ov021
  *   G2x_SetBlendAlpha_  0x0207D63C  arm
@@ -2311,7 +2311,7 @@ void FIELD_MSGBG_InitBgTwoLayerTalk(FieldMsgBg *msgBg, int loadTalkSys)
     msgBg->bgFrameSys = 2;
     sysTemplate = d_021D3E78;
     BG_SYS_InitBgLayer((u8)msgBg->bgFrameSys, (const struct BgTemplate *)&sysTemplate, 0);
-    BG_SYS_Init(msgBg->bgFrame, 0, 1, 0);
+    BG_SYS_FillTiles(msgBg->bgFrame, 0, 1, 0);
     BG_SYS_SetTileEntry((u8)msgBg->bgFrame, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_SetTileEntry((u8)msgBg->bgFrameSys, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile((u8)msgBg->bgFrame);
@@ -2348,7 +2348,7 @@ void FIELD_MSGBG_InitBgTwoLayer(FieldMsgBg *msgBg, int loadTalkSys)
     msgBg->bgFrameSys = 2;
     sysTemplate = d_021D3EF8;
     BG_SYS_InitBgLayer((u8)msgBg->bgFrameSys, (const struct BgTemplate *)&sysTemplate, 0);
-    BG_SYS_Init(msgBg->bgFrame, 0, 1, 0);
+    BG_SYS_FillTiles(msgBg->bgFrame, 0, 1, 0);
     BG_SYS_SetTileEntry((u8)msgBg->bgFrame, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_SetTileEntry((u8)msgBg->bgFrameSys, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile((u8)msgBg->bgFrame);
@@ -2380,7 +2380,7 @@ void FIELD_MSGBG_InitBgOneLayer(FieldMsgBg *msgBg)
     msgBg->bgFrame = 1;
     msgTemplate = d_021D3EB8;
     BG_SYS_InitBgLayer((u8)msgBg->bgFrame, (const struct BgTemplate *)&msgTemplate, 0);
-    BG_SYS_Init(msgBg->bgFrame, 0, 1, 0);
+    BG_SYS_FillTiles(msgBg->bgFrame, 0, 1, 0);
     BG_SYS_SetTileEntry((u8)msgBg->bgFrame, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile((u8)msgBg->bgFrame);
     FIELD_MSGBG_LoadWindowGraphicsAll(msgBg->bgFrame, msgBg->heapId);
@@ -2480,7 +2480,7 @@ void FIELD_MSGBG_SetBlendThunk(u32 enable)
 void FIELD_MSGBG_ReloadBg(FieldMsgBg *msgBg)
 {
     BG_SYS_FreeTiles(msgBg->bgFrame, 1, 0);
-    BG_SYS_Init(msgBg->bgFrame, 0, 1, 0);
+    BG_SYS_FillTiles(msgBg->bgFrame, 0, 1, 0);
     BG_SYS_SetTileEntry((u8)msgBg->bgFrame, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile((u8)msgBg->bgFrame);
     FIELD_MSGBG_LoadWindowGraphicsAll(msgBg->bgFrame, msgBg->heapId);

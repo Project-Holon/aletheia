@@ -13,7 +13,7 @@
  *
  * symbols:
  *   FX_DivS32 0x0207C958 arm
- *   DWCi_WindowG2x_ChangeBlendBrightness_ 0x0207D6C0 arm
+ *   G2x_ChangeBlendBrightness_ 0x0207D6C0 arm
  *   DWCi_TSKlDelete 0x021D7724 arm ov016
  *   sEffectTable2 0x021DAA68 data
  *   sEffectTable1 0x021DAA64 data
@@ -44,7 +44,7 @@ extern S4 sEffectTable1;
 extern struct MEMEFFECT *g_021DE67C;
 
 extern long FX_DivS32(long a, long b);
-extern void DWCi_WindowG2x_ChangeBlendBrightness_(u32 addr, int brightness);
+extern void G2x_ChangeBlendBrightness_(u32 addr, int brightness);
 extern void DWCi_TSKlDelete(int kind, void *task);
 
 void taskFade(void *task, void *work)
@@ -61,15 +61,15 @@ void taskFade(void *task, void *work)
     if (TABLE.b[prm->index] & 0x10)
         value = -value;
     if (prm == ((Prm *)g_021DE67C))
-        DWCi_WindowG2x_ChangeBlendBrightness_(0x04001050, value);
+        G2x_ChangeBlendBrightness_(0x04001050, value);
     else
-        DWCi_WindowG2x_ChangeBlendBrightness_(0x04000050, value);
+        G2x_ChangeBlendBrightness_(0x04000050, value);
     if (prm->count < prm->max)
         return;
     if (prm == ((Prm *)g_021DE67C))
-        DWCi_WindowG2x_ChangeBlendBrightness_(0x04001050, BRIGHT.b[prm->index]);
+        G2x_ChangeBlendBrightness_(0x04001050, BRIGHT.b[prm->index]);
     else
-        DWCi_WindowG2x_ChangeBlendBrightness_(0x04000050, BRIGHT.b[prm->index]);
+        G2x_ChangeBlendBrightness_(0x04000050, BRIGHT.b[prm->index]);
     prm->active = 0;
     DWCi_TSKlDelete(1, task);
 }

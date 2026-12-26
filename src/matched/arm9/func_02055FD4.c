@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_UpdateFrame
+ * function: SPL_EMITTER_DrawBillboard
  * address:  0x02055FD4
  * packet:   pkt_02052F58
  * region:   arm9
@@ -18,7 +18,7 @@
  *           save); every byte of this function and its 20-byte pool compares
  *           identical.  Seed 0x02056420 into layout/function_starts.txt.
  *
- * Twin of SPL_EMITTER_UpdateFrameEx (same Z-rotation billboard), transcribed from it.
+ * Twin of SPL_EMITTER_DrawChildBillboard (same Z-rotation billboard), transcribed from it.
  * Differences read off the listing:
  *   - everything the tail needs is read into locals BEFORE the 0x040004A4
  *     store: SubC->f30, the f48 scale selector (narrowed to a u8 -- the
@@ -34,8 +34,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SPL_EMITTER_UpdateFrame.c \
- *       --func SPL_EMITTER_UpdateFrame --addr 0x02055FD4 --arm --cc ../1.2/sp2
+ *   python tools/match.py one --src src/matched/SPL_EMITTER_DrawBillboard.c \
+ *       --func SPL_EMITTER_DrawBillboard --addr 0x02055FD4 --arm --cc ../1.2/sp2
  */
 typedef signed int s32;
 typedef unsigned int u32;
@@ -151,7 +151,7 @@ static inline s32 FX_Mul(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-void SPL_EMITTER_UpdateFrame(struct Obj *obj, struct S *s)
+void SPL_EMITTER_DrawBillboard(struct Obj *obj, struct S *s)
 {
     struct Frame f;
     struct SubC *p;

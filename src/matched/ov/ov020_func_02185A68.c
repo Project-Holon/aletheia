@@ -24,7 +24,7 @@
  *   GAME_DATA_GetSubscreenType  0x020129AC  thumb
  *   GAME_DATA_SetSubscreenType  0x020129B8  thumb
  *   GAME_DATA_GetSeason  0x02012984  thumb
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   ZONEDATA_GetMatrixId  0x02013B44  thumb
  *   EVENTDATA_SYSTEM_Load  0x02162408  thumb  ov010
  *   MAP_MATRIX_Load  0x02159B94  thumb  ov010
@@ -51,7 +51,7 @@ u32 ZONEDATA_IsZone34(u32 id);
 u8 GAME_DATA_GetSubscreenType(const struct BigObj *p);
 void GAME_DATA_SetSubscreenType(struct BigObj *p, u32 v);
 u8 GAME_DATA_GetSeason(const struct BigObj *p);
-u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 u32 ZONEDATA_GetMatrixId(u32 id);
 int EVENTDATA_SYSTEM_Load(int a0, int a1, int a2);
 int MAP_MATRIX_Load(int a0, int a1, int a2, int a3);
@@ -87,7 +87,7 @@ void EVENT_MAPCHANGE_UpdateFieldStateForZone(void *a, int b)
     }
 
     EVENTDATA_SYSTEM_Load((int)r7, b, GAME_DATA_GetSeason(r4));
-    r7 = (void *)GAME_DATA_GetFieldWork(r4);
+    r7 = (void *)GAME_DATA_GetMapMatrix(r4);
     MAP_MATRIX_Load((int)r7, ZONEDATA_GetMatrixId(b), b, 0x8001);
     MAP_MATRIX_ApplyReplace(r7, (int)a, 0x8001);
     EVENT_MAPCHANGE_SetMapEffectMask(r4, b);

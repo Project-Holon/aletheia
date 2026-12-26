@@ -1,5 +1,5 @@
 /*
- * function: BTLV_EFFVM_CmdSetBgLayerEnable
+ * function: BTLV_EFFVM_CmdSetBgPriority
  * address:  0x021FB550
  * packet:   pkt_ov094_021FB550
  * region:   ov094
@@ -21,7 +21,7 @@ struct Cursor;
 extern u32 VM_GetU32(struct Cursor *p);
 extern void BG_SYS_SetPriority(int idx, unsigned short val);
 
-int BTLV_EFFVM_CmdSetBgLayerEnable(void *a, char *s)
+int BTLV_EFFVM_CmdSetBgPriority(void *a, char *s)
 {
     BG_SYS_SetPriority(3, (unsigned char)VM_GetU32(a));
     ((struct Obj13587 *)s)->f0 |= 0x10;

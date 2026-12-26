@@ -30,7 +30,7 @@
  *   sEffectEncountFileName  0x021DDFB4  data  a4
  *   FIELDMAP_GetEffect  0x02188CD0  thumb  ov021
  *   sEffectEncountSettings  0x021D8E70  data  a4
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   FLDMMDL_GetPos  0x0216D88C  thumb  ov010
  *   MAP_MATRIX_IsInRangeByPos  0x02159C48  thumb  ov010
  *   MAP_MATRIX_GetZoneIdByPos  0x02159BD4  thumb  ov010
@@ -210,7 +210,7 @@ void EFFECT_ENCOUNT_OnPlayerStep(FieldEncount *encount)
 
     if (encount == 0 || encount->encountData == 0 || !encount->encountData->enabled)
         return;
-    fieldWork = GAME_DATA_GetFieldWork(encount->gameData);
+    fieldWork = GAME_DATA_GetMapMatrix(encount->gameData);
     if (encount->fieldMap == 0 || fieldWork == 0)
         return;
     playerZoneId = FIELDMAP_GetZoneId(encount->fieldMap);

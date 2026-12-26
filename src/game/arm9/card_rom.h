@@ -32,6 +32,6 @@ BOOL CARDi_IsRomDmaAvailable(u32 dma, void *dst, u32 src, u32 len);
 void CARDi_ReadRomSyncCore(CARDiCommon *c);
 void CARDi_InitRom(void);
 void CARD_WaitRomAsync(void);
-void *CARDi_GetRomCacheBuffer(void);
+void *CARDi_GetOwnSignature(void);
 
 #endif

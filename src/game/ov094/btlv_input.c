@@ -17,7 +17,7 @@
  *   WAZA_TOOL_GetParam  0x0201BD28  thumb
  *   ARC_UTIL_LoadScreenDataFromArchive  0x02049E34  arm
  *   BTL_MAIN_GetCompetitor 0x021B86B8 thumb ov093
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   GFL_USE_AddMainTask  0x020056A0  thumb
  *   TCB_DeleteTask 0x02030EAC arm
@@ -933,7 +933,7 @@ BtlvInput *BTLV_INPUT_Create(void *infoWinParam, int battleType, int seMode, Pal
 
     input = GFL_HEAP_Alloc(heap, sizeof(BtlvInput), 1, d_0220AEB0, PM_SRC_LINE(0x39a, 0x394));
     input->heap = heap;
-    input->taskMgrMem = GFL_HEAP_Alloc(input->heap, TCB_GetTaskOffset(8), 1, d_0220AEB0, PM_SRC_LINE(0x39e, 0x398));
+    input->taskMgrMem = GFL_HEAP_Alloc(input->heap, TCB_GetSystemSize(8), 1, d_0220AEB0, PM_SRC_LINE(0x39e, 0x398));
     input->taskMgr = TCB_Init(8, input->taskMgrMem);
     input->infoWinParam = infoWinParam;
     input->font = font;

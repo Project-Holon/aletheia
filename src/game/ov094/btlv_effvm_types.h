@@ -203,7 +203,7 @@ typedef struct BtlvEffVmParticleResHeader {
     u16 soundHandle;    /* 0x08: copied to BtlvEffVmWork.soundHandles */
 } BtlvEffVmParticleResHeader;
 
-/* Task record of the BGM volume ramp (0x10 bytes, allocated by BTLV_EFFVM_StartSeVolumeTweenTask, run by BTLV_EFFVM_DelayTaskMain). */
+/* Task record of the BGM volume ramp (0x10 bytes, allocated by BTLV_EFFVM_StartBgmVolumeTweenTask, run by BTLV_EFFVM_BgmVolumeTweenTaskMain). */
 typedef struct BtlvEffVmFadeJob {
     BtlvEffVmFlags *flags; /* flags word of the work area */
     int current; /* fx32 volume, steps toward target */

@@ -47,7 +47,7 @@
  *   GFL_NET_GetHandleNetID  0x0203D1A4  arm
  *   STRBUF_Create  0x020457B0  arm
  *   STRBUF_Delete  0x02045808  arm
- *   GAME_DATA_GetMapMatrix 0x02012924 thumb arm9
+ *   GAME_DATA_GetBagCursor 0x02012924 thumb arm9
  *   GAME_DATA_GetMyItem 0x0201292C thumb arm9
  *   GAME_DATA_GetMyParty 0x02012934 thumb arm9
  *   GAME_DATA_GetBoxManager 0x0201293C thumb arm9
@@ -571,7 +571,7 @@ void BTL_SETUP_InitCommon(struct BattleSetupParam *param, struct GameData *gd, c
     }
     param->playerStatus[0] = GAME_DATA_GetMyStatus(gd);
     param->myItem = GAME_DATA_GetMyItem(gd);
-    param->mapMatrix = GAME_DATA_GetMapMatrix(gd);
+    param->bagCursor = GAME_DATA_GetBagCursor(gd);
     param->zukanWork = ZUKAN_SAVE_GetFromGameData(gd);
     param->pmsWork = GAME_DATA_GetPmsWork(gd);
     param->trainerRecord = GAME_DATA_GetTrainerRecord(gd);

@@ -17,7 +17,7 @@ void WIH_DWC_ResumeTimers(void);
 void WIH_DWC_AddBeacon(void *beacon, void *userArg, u16 linkLevel);
 void WIH_DWC_TickTimers(void);
 int WIH_DWC_IsSsidInFilterList(WMBssDesc *beacon);
-int WIH_DWC_IsOpenTaggedBeacon(const WMBssDesc *beacon);
+int WIH_DWC_IsOpenUntaggedBeacon(const WMBssDesc *beacon);
 u32 WIH_DWC_IsPrivacyBeacon(const WMBssDesc *beacon);
 u32 WIH_DWC_PollStatus(void *searchKey);
 void WIH_DWC_CreateFilterBuffer(u32 heapId);

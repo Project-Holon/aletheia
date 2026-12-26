@@ -151,7 +151,7 @@
  *   PALANM_TransferPalettes 0x02021D50 thumb
  *   GAMESYSTEM_IsAlwaysNetFlagSet  0x0201214C  thumb
  *   ARC_TOOL_CreateHandle  0x020490F4  arm
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   CGEAR_SAVE_GetGsyncState  0x02009100  thumb
  *   PALANM_Create  0x02021518  thumb
@@ -2358,7 +2358,7 @@ void C_GEAR_Init(CGearWork *work, struct HexMap *hexMap, void *parentWork, struc
     work->command = 0;
     work->lastCommand = 0;
     work->archive = ARC_TOOL_CreateHandle(0x1e, 0x70);
-    work->fadeMem = GFL_HEAP_Alloc(0x70, TCB_GetTaskOffset(4), 1, d_021F3554, PM_SRC_LINE(4280, 0x10A4));
+    work->fadeMem = GFL_HEAP_Alloc(0x70, TCB_GetSystemSize(4), 1, d_021F3554, PM_SRC_LINE(4280, 0x10A4));
     work->fadeCtx = (struct FadeCtx *)TCB_Init(4, work->fadeMem);
     if (introMode != 0) {
         C_GEAR_ChangeStep(work, C_GEAR_StepOpen, PM_SRC_LINE(4284, 0x10A8));

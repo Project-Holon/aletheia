@@ -52,7 +52,7 @@
  *   WORLDTRADE_ADAPTER_StrObjThunk 0x022026C4 thumb ov135
  *   BMP_WIN_GetWidth 0x02045738 arm
  *   tbl_022031EC   0x022031EC  data
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   data_02203200  0x02203200  data
  *   data_02203206  0x02203206  data
  *   data_0220322A  0x0220322A  data
@@ -323,7 +323,7 @@ void WORLDTRADE_INPUT_CreateModeWindows(WorldtradeMenu *p, u32 mode)
 {
     int i;
 
-    BG_SYS_Init(p->layer, 0, 1, 0);
+    BG_SYS_FillTiles(p->layer, 0, 1, 0);
     switch (mode) {
     case 4:
         p->wins[WTMENU_MSGWIN] = (void *)BMP_WIN_Create((u8)p->layer, 9, 17, 6, 2, 1, 1);

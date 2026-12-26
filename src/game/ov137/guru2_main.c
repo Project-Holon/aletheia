@@ -95,7 +95,7 @@
  *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
  *   GAME_DATA_GetMyParty 0x02012934 thumb
  *   G3D_UTIL_Create 0x02047CFC arm
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   gGuru2SlotAngleTable 0x021E1FA0 data a2
  *   gGuru2MainAllocFileName 0x021E22B8 data a1
@@ -1053,7 +1053,7 @@ int GURU2_MAIN_ProcInit(void *obj,int unused,struct Guru2Session *session)
         if(session->memberMask&(1<<i)) {if(i==player) break;n++;}
     }
     s->speed=gGuru2SlotAngleTable[session->playerCount][n]<<12;
-    r=GFL_HEAP_Alloc(0x8072,TCB_GetTaskOffset(32),0,gGuru2MainAllocFileName,PM_SRC_LINE(0x4ec, 0x4e5));
+    r=GFL_HEAP_Alloc(0x8072,TCB_GetSystemSize(32),0,gGuru2MainAllocFileName,PM_SRC_LINE(0x4ec, 0x4e5));
     p->taskCtx=r;
     p->taskMgr=TCB_Init(32,r);
     GURU2_MAIN_CreateBounceEffectTask(p);GURU2_MAIN_CreateSettleEffectTask(p);GURU2_MAIN_CreateWobbleEffectTask(p);GURU2_MAIN_CreateEntranceEffectTask(p);GURU2_MAIN_CreateScreenFlashTask(p);GURU2_MAIN_CreatePulseEffectTask(p);

@@ -32,7 +32,7 @@
  *   ISS_ZONE_SYS_Stop  0x0202BEE4  thumb
  *   ISS_SWITCH_SYS_Off  0x0202C0C0  thumb
  *   GFL_USE_GetBgmNo  0x02005C44  thumb
- *   GAME_DATA_GetBagCursor  0x0201295C  thumb
+ *   GAME_DATA_GetBgmInfoTable  0x0201295C  thumb
  *   ISS_CITY_SYS_Create  0x0202AAF4  thumb
  *   ISS_CITY_SYS_Delete  0x0202AB28  thumb
  *   ISS_ROAD_SYS_Create  0x0202B1AC  thumb
@@ -594,7 +594,7 @@ u32 ISS_SYS_GetCurrentBgmId(void)
 /* The ISS mode that the BGM now playing maps to. */
 u8 ISS_SYS_GetBgmMode(IssSys *iss)
 {
-    const BgmInfoTable *table = GAME_DATA_GetBagCursor(iss->gameData);
+    const BgmInfoTable *table = GAME_DATA_GetBgmInfoTable(iss->gameData);
 
     return BGM_INFO_GetIssMode(table, (u16)ISS_SYS_GetCurrentBgmId());
 }

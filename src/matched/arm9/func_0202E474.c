@@ -11,7 +11,7 @@
  *
  * symbols:
  *   data_020A77C4  0x020A77C4  data
- *   GAME_DATA_GetMapMatrix  0x02012924  thumb
+ *   GAME_DATA_GetBagCursor  0x02012924  thumb
  *   GAME_DATA_GetMyPlayerWork  0x020127A4  thumb
  *   GAME_DATA_GetMyItem  0x0201292C  thumb
  *   GAME_DATA_GetMyStatus  0x02012944  thumb
@@ -47,7 +47,7 @@ extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *func_02030734(unsigned int a0, unsigned int a1, int a2, const char *a3, unsigned short a4);
 extern struct Sub02008700Obj *func_0200873C(void *sys);
 extern u8 *GAME_DATA_GetMyStatus(void *p);
-extern unsigned int GAME_DATA_GetMapMatrix(const struct BigObj *p);
+extern unsigned int GAME_DATA_GetBagCursor(const struct BigObj *p);
 extern void *GAME_DATA_GetMyItem(const struct BigObj *p);
 extern void  MI_CpuCopy8(void *src, void *dst, int n);
 extern void *GAME_DATA_GetMyPlayerWork(struct SaveBlock *p);
@@ -65,7 +65,7 @@ void *BAG_PARAM_Create(const struct BigObj *a0, int a1, int a2, int a3)
     ((struct Obj04060 *)p)->f0 = (int)a0;
     ((struct Obj04060 *)p)->f4 = (int)func_0200873C((void *)v);
     ((struct Obj04060 *)p)->f8 = (int)GAME_DATA_GetMyStatus((void *)a0);
-    ((struct Obj04060 *)p)->fC = GAME_DATA_GetMapMatrix(a0);
+    ((struct Obj04060 *)p)->fC = GAME_DATA_GetBagCursor(a0);
     ((struct Obj04060 *)p)->f10 = GAME_DATA_GetMyItem((const struct BigObj *)a0);
     if (a1 != 0) {
         MI_CpuCopy8((void *)a1, p + 0x14, 0x18);

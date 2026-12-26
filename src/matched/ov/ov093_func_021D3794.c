@@ -1,5 +1,5 @@
 /*
- * function: BTL_CLIENT_CmdPpPlusOriginal
+ * function: BTL_CLIENT_CmdPpPlus
  * address: 0x021D3794
  * packet: pkt_ov093_021D3794
  * region: ov093
@@ -17,7 +17,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern u8 *BTL_SIDE_GetPokeByIdThunk(char *p, int i);
 extern u16 BTL_POKEPARAM_RestoreMovePP(u8 *p, u32 i, u8 n);
-int BTL_CLIENT_CmdPpPlusOriginal(u32 *a, int b, u32 *c)
+int BTL_CLIENT_CmdPpPlus(u32 *a, int b, u32 *c)
 {
     u8 *m;
 

@@ -19,7 +19,7 @@
    "status": "EXACT",
    "functions": [
     "FILE_UTIL_Get",
-    "FILE_UTIL_GetItemCount",
+    "FILE_UTIL_GetItemGfxArchiveId",
     "FILE_UTIL_GetBankCount",
     "FILE_UTIL_GetBaseIndex",
     "FILE_UTIL_CreateItemArcHandle",
@@ -56,7 +56,7 @@
    "flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc -O4,p -thumb -lang c99",
    "status": "EXACT",
    "functions": [
-    "FILE_UTIL_GetItemCount",
+    "FILE_UTIL_GetItemGfxArchiveId",
     "FILE_UTIL_GetBankCount",
     "FILE_UTIL_GetBaseIndex",
     "FILE_UTIL_CreateItemArcHandle",

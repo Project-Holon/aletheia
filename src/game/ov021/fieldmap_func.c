@@ -15,7 +15,7 @@
  * symbols:
  *   GFL_HEAP_Free  0x020307B0  arm
  *   GFL_HEAP_Alloc  0x02030734  arm
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   d_021DE2F8     0x021DE2F8  data  a4
  *   TCB_Main  0x02030D28  arm
@@ -116,7 +116,7 @@ FieldSubprocMgr *FIELD_SUBPROC_MGR_Create(void *fieldSys, int heapId, int capaci
     mgr->heapId = heapId;
     mgr->capacity = capacity;
     mgr->procs = GFL_HEAP_Alloc(heapId, sizeof(*mgr->procs) * capacity, 1, (const char *)&d_021DE2F8, 0x4a);
-    listSize = TCB_GetTaskOffset(capacity);
+    listSize = TCB_GetSystemSize(capacity);
     mgr->drawList = GFL_HEAP_Alloc(heapId, listSize, 1, (const char *)&d_021DE2F8, 0x56);
     mgr->drawList = (struct TcbList *)TCB_Init(capacity, (struct TcbSystem *)mgr->drawList);
     mgr->updateList = GFL_HEAP_Alloc(heapId, listSize, 1, (const char *)&d_021DE2F8, 0x59);

@@ -18,14 +18,14 @@
  *   POKE_TOOL_SetBoxValue  0x02017E64  thumb
  *   POKE_TOOL_DecodeBoxParam  0x02017DBC  thumb
  *   POKE_TOOL_EncodeBoxParam  0x02017DE4  thumb
- *   SAVE_EVENT_CheckStage  0x0202F498  thumb
+ *   SAVE_EVENT_IsEventPokemon  0x0202F498  thumb
  */
 
 typedef unsigned int u32;
 
 struct Sav;
 extern u32 POKE_TOOL_DecodeBoxParam(struct Sav *p);
-extern int SAVE_EVENT_CheckStage(void *a0, int a1);
+extern int SAVE_EVENT_IsEventPokemon(void *a0, int a1);
 extern void POKE_TOOL_SetBoxValue(void *p, u32 id, u32 v);
 extern u32 POKE_TOOL_EncodeBoxParam(struct Sav *p, u32 f);
 
@@ -33,7 +33,7 @@ void SAVE_EVENT_AdvanceStage(u32 a, u32 b)
 {
     u32 r = POKE_TOOL_DecodeBoxParam((struct Sav *)a);
 
-    if (SAVE_EVENT_CheckStage((void *)a, b) == 1) {
+    if (SAVE_EVENT_IsEventPokemon((void *)a, b) == 1) {
         switch (b) {
         case 0:
             POKE_TOOL_SetBoxValue((void *)a, 0x96, 0x753B);

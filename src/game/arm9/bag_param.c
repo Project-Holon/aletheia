@@ -22,7 +22,7 @@
  *   GAME_DATA_GetPlayerObjectCode  0x02012B28  thumb
  *   GAME_DATA_GetMyStatus  0x02012944  thumb
  *   SYSTEM_DATA_GetConfig  0x0200873C  thumb
- *   GAME_DATA_GetMapMatrix       0x02012924  thumb
+ *   GAME_DATA_GetBagCursor       0x02012924  thumb
  */
 #include "iss_switch_sys_shared_types.h"
 #include "iss_switch_shared_types.h"
@@ -84,7 +84,7 @@ void *BAG_PARAM_Create(const struct BigObj *gameData, u8 *itemCheck, int mode, i
     param->gameData = (void *)gameData;
     param->myStatus = SYSTEM_DATA_GetConfig(saveControl);
     param->myItem = GAME_DATA_GetMyStatus((void *)gameData);
-    param->saveWork = GAME_DATA_GetMapMatrix((struct GameData *)gameData);
+    param->saveWork = GAME_DATA_GetBagCursor((struct GameData *)gameData);
     param->config = GAME_DATA_GetMyItem((struct GameData *)gameData);
     if (itemCheck != 0) {
         MI_CpuCopy8((void *)itemCheck, param->itemCheck, 0x18);

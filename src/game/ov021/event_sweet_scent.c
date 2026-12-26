@@ -41,7 +41,7 @@
  *   gSweetScentFadeBgPos     0x021DAAB4  data  a2
  *   BG_SYS_SetPlaneVisible  0x02040588  arm
  *   BG_SYS_LoadPltt  0x02040E78  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BG_SYS_SetTileEntry  0x02041300  arm
  *   BG_SYS_PushTile  0x020409B4  arm
  *   BG_SYS_FreeTiles  0x02040DA8  arm
@@ -309,7 +309,7 @@ void SWEET_SCENT_FadeSetup(SweetScentFade *fade)
     pos = gSweetScentFadeBgPos;
     BG_SYS_SetPlaneVisible(fade->bgLayer, 0);
     BG_SYS_LoadPltt(fade->bgLayer, &pos, 8, 0x20);
-    BG_SYS_Init(fade->bgLayer, 1, 1, 0x100);
+    BG_SYS_FillTiles(fade->bgLayer, 1, 1, 0x100);
     BG_SYS_SetTileEntry(fade->bgLayer, 0x100, 0, 0, 0x20, 0x20, 1);
     BG_SYS_PushTile(fade->bgLayer);
     FLD_VREQ_SetMainBlendAlpha(fade->vreq, 8, 0x37, fade->level, 0x10 - fade->level);

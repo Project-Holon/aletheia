@@ -8,9 +8,9 @@
  * lang:     c99
  * isa:      thumb
  * status:   EXACT
- * function: GAME_DATA_GetMapMatrix, GAME_DATA_GetMyItem, GAME_DATA_GetMyParty, GAME_DATA_GetBoxManager,
- *           GAME_DATA_GetMyStatus, GAME_DATA_GetMyStatusPlayer, GAME_DATA_GetBagCursor, GAME_DATA_GetOccupyInfo,
- *           GAME_DATA_GetEventWork, GAME_DATA_GetFieldWork, GAME_DATA_GetMusicalWork, GAME_DATA_GetSeason,
+ * function: GAME_DATA_GetBagCursor, GAME_DATA_GetMyItem, GAME_DATA_GetMyParty, GAME_DATA_GetBoxManager,
+ *           GAME_DATA_GetMyStatus, GAME_DATA_GetMyStatusPlayer, GAME_DATA_GetBgmInfoTable, GAME_DATA_GetOccupyInfo,
+ *           GAME_DATA_GetEventWork, GAME_DATA_GetMapMatrix, GAME_DATA_GetMusicalWork, GAME_DATA_GetSeason,
  *           GAME_DATA_SetSeason, GAME_DATA_GetWeatherId, GAME_DATA_SetWeatherId, GAME_DATA_GetSubscreenType,
  *           GAME_DATA_SetSubscreenType, GAME_DATA_GetFieldMenuCursor, GAME_DATA_SetFieldMenuCursor, GAME_DATA_SetWalkCountEnabled,
  *           GAME_DATA_ResetWalkCount, GAME_DATA_IncWalkCount, GAME_DATA_IsWalkCountEnabled, GAME_DATA_GetBgmInfo,
@@ -146,7 +146,7 @@ struct BigObj {
     u32 unk690;
 };
 
-u32 GAME_DATA_GetMapMatrix(const struct BigObj *p)
+u32 GAME_DATA_GetBagCursor(const struct BigObj *p)
 {
     return p->unk18C;
 }
@@ -176,7 +176,7 @@ struct Rec44 *GAME_DATA_GetMyStatusPlayer(struct Sub24 *p, u32 i)
     return &p->unk24[i];
 }
 
-u32 GAME_DATA_GetBagCursor(const struct BigObj *p)
+u32 GAME_DATA_GetBgmInfoTable(const struct BigObj *p)
 {
     return p->unk1A4;
 }
@@ -191,7 +191,7 @@ u32 GAME_DATA_GetEventWork(const struct BigObj *p)
     return p->unk1AC;
 }
 
-u32 GAME_DATA_GetFieldWork(const struct BigObj *p)
+u32 GAME_DATA_GetMapMatrix(const struct BigObj *p)
 {
     return p->unk1B0;
 }

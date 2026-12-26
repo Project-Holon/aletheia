@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_EFFVM_CmdSetBgLayerEnable",
+   "name": "BTLV_EFFVM_CmdSetBgPriority",
    "address": "0x021FB550",
    "kind": "game",
    "region": "ov094",

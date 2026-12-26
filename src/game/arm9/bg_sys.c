@@ -1,7 +1,7 @@
 /*
  * file:     bg_sys.c
  * unit:     yes
- * function: BG_SYS_Create, BG_SYS_Delete, BG_SYS_CreateRun, BG_SYS_ReserveTileRun, BG_SYS_FreeTileRun, BG_SYS_SetGraphicsMode, BG_SYS_ApplyGraphicsMode, BG_SYS_InitBgLayer, BG_SYS_FreeLayerBuf, BG_SYS_EnableBg0WithPriority, BG_SYS_SetPriority, BG_SYS_SetPlaneVisible, BG_SYS_ChangeScrollImmediate, BG_SYS_GetScrollX, BG_SYS_GetScrollY, BG_SYS_SetScroll, BG_SYS_SetScrollRegs, BG_SYS_SetupMemory, BG_SYS_PushTile, BG_SYS_PushTileSource, BG_SYS_DecodeTile, BG_SYS_DecodeTileSource, BG_SYS_LoadTileData, BG_SYS_CreateTileRun, BG_SYS_InitRun, BG_SYS_Init, BG_SYS_FreeTiles, BG_SYS_LoadPltt, BG_SYS_LoadPlttEntry, BG_SYS_GetTileMapEntry, BG_SYS_DrawTileRegion, BG_SYS_DrawTile, BG_SYS_DrawTileEx, BG_SYS_DrawTileSub, BG_SYS_SetTileEntry, BG_SYS_FillTileMap, BG_SYS_FreeSlot, BG_SYS_InitSlot, BG_SYS_ClearSlot, BG_SYS_ClearLayer, BG_SYS_ClearLayerEx, BG_SYS_GetGraphics, BG_SYS_GetBuf, BG_SYS_GetChannelScrollX, BG_SYS_GetChannelScrollY, BG_SYS_GetType, BG_SYS_GetColorMode, BG_SYS_GetTileBytes, BG_SYS_GetPriority, BG_SYS_Update, BG_SYS_CommitLayers, BG_SYS_MarkTileDirty, BG_SYS_CommitScroll, BG_SYS_ChangeScroll, BG_SYS_ChangeRotation, BG_SYS_ChangeScale, BG_SYS_ChangeCenter, BG_SYS_CheckPixelColor, BG_SYS_ToHwScreenSize, BG_SYS_GetScreenSizeInTiles, BG_SYS_SetScrollField, BG_SYS_ResetAffineMatrix, BG_SYS_LoadTileLayer, BG_SYS_LoadTileDataEx, BG_SYS_LoadTileLayerEx, BG_SYS_BlitTiles, BG_SYS_BlitPixels, BG_SYS_BlitTilesEx, BG_SYS_BlitTileMap, BG_SYS_BlitPixelsEx, BG_SYS_BlitTileMapEx, BG_SYS_SetupTileScreen, BG_SYS_SetupLayer, BG_SYS_DeleteBlock, BG_SYS_AllocTileBuf, BG_SYS_SetAffineField, BG_SYS_Apply, BG_SYS_ApplyCenterOp, BG_SYS_ClearGraphicsMemory, BG_SYS_SetVramBanks, BG_SYS_ClearMainBgPlanes, BG_SYS_ClearMainObjPlane, BG_SYS_ClearMainPlanes, BG_SYS_SetMainPlaneVisible, BG_SYS_SetMainVisiblePlanes, BG_SYS_ClearSubBgPlanes, BG_SYS_ClearSubObjPlane, BG_SYS_ClearSubPlanes, BG_SYS_SetSubPlaneVisible, BG_SYS_SetSubVisiblePlanes, BG_SYS_ResetSubDisplay, BG_SYS_SetLcdSwap, BG_SYS_GetMainVisiblePlanes, BG_SYS_GetSubVisiblePlanes
+ * function: BG_SYS_Create, BG_SYS_Delete, BG_SYS_CreateRun, BG_SYS_ReserveTileRun, BG_SYS_FreeTileRun, BG_SYS_SetGraphicsMode, BG_SYS_ApplyGraphicsMode, BG_SYS_InitBgLayer, BG_SYS_FreeLayerBuf, BG_SYS_EnableBg0WithPriority, BG_SYS_SetPriority, BG_SYS_SetPlaneVisible, BG_SYS_ChangeScrollImmediate, BG_SYS_GetScrollX, BG_SYS_GetScrollY, BG_SYS_SetScroll, BG_SYS_SetScrollRegs, BG_SYS_SetupMemory, BG_SYS_PushTile, BG_SYS_PushTileSource, BG_SYS_DecodeTile, BG_SYS_DecodeTileSource, BG_SYS_LoadTileData, BG_SYS_CreateTileRun, BG_SYS_InitRun, BG_SYS_FillTiles, BG_SYS_FreeTiles, BG_SYS_LoadPltt, BG_SYS_LoadPlttEntry, BG_SYS_GetTileMapEntry, BG_SYS_DrawTileRegion, BG_SYS_DrawTile, BG_SYS_DrawTileEx, BG_SYS_DrawTileSub, BG_SYS_SetTileEntry, BG_SYS_FillTileMap, BG_SYS_FreeSlot, BG_SYS_InitSlot, BG_SYS_ClearSlot, BG_SYS_ClearLayer, BG_SYS_ClearLayerEx, BG_SYS_GetGraphics, BG_SYS_GetBuf, BG_SYS_GetChannelScrollX, BG_SYS_GetChannelScrollY, BG_SYS_GetType, BG_SYS_GetColorMode, BG_SYS_GetTileBytes, BG_SYS_GetPriority, BG_SYS_Update, BG_SYS_CommitLayers, BG_SYS_MarkTileDirty, BG_SYS_CommitScroll, BG_SYS_ChangeScroll, BG_SYS_ChangeRotation, BG_SYS_ChangeScale, BG_SYS_ChangeCenter, BG_SYS_CheckPixelColor, BG_SYS_ToHwScreenSize, BG_SYS_GetScreenSizeInTiles, BG_SYS_SetScrollField, BG_SYS_ResetAffineMatrix, BG_SYS_LoadTileLayer, BG_SYS_LoadTileDataEx, BG_SYS_LoadTileLayerEx, BG_SYS_BlitTiles, BG_SYS_BlitPixels, BG_SYS_BlitTilesEx, BG_SYS_BlitTileMap, BG_SYS_BlitPixelsEx, BG_SYS_BlitTileMapEx, BG_SYS_SetupTileScreen, BG_SYS_SetupLayer, BG_SYS_DeleteBlock, BG_SYS_AllocTileBuf, BG_SYS_SetAffineField, BG_SYS_Apply, BG_SYS_ApplyCenterOp, BG_SYS_ClearGraphicsMemory, BG_SYS_SetVramBanks, BG_SYS_ClearMainBgPlanes, BG_SYS_ClearMainObjPlane, BG_SYS_ClearMainPlanes, BG_SYS_SetMainPlaneVisible, BG_SYS_SetMainVisiblePlanes, BG_SYS_ClearSubBgPlanes, BG_SYS_ClearSubObjPlane, BG_SYS_ClearSubPlanes, BG_SYS_SetSubPlaneVisible, BG_SYS_SetSubVisiblePlanes, BG_SYS_ResetSubDisplay, BG_SYS_SetLcdSwap, BG_SYS_GetMainVisiblePlanes, BG_SYS_GetSubVisiblePlanes
  * address:  0x0203F8F4
  * region:   arm9
  * compiler: dsi/1.2
@@ -332,7 +332,7 @@ u32 BG_SYS_CreateTileRun(u32 index, const void *src, u32 size);
 
 void BG_SYS_InitRun(u8 layer, u32 size, u32 offset, u32 heapId);
 
-void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 
 void BG_SYS_FreeTiles(u32 idx, u32 count, u32 tile);
 
@@ -1454,10 +1454,10 @@ void BG_SYS_InitRun(u8 layer, u32 size, u32 offset, u32 heapId)
  * docs/idioms/a-four-term-or-chain-is-right-associated-in-arm.md.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/BG_SYS_Init.c \
- *       --func BG_SYS_Init --addr 0x02040C14 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/BG_SYS_FillTiles.c \
+ *       --func BG_SYS_FillTiles --addr 0x02040C14 --cc 1.1p1 --arm
  */
-void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index)
+void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index)
 {
     u32   size;
     void *buf;
@@ -2698,7 +2698,7 @@ void BG_SYS_LoadTileLayer(u32 layer, const void *src, u32 offset, u32 size)
  *   - the allocator's signature, GFL_HEAP_Alloc(heapId, size, clear, site,
  *     tag), with the u16 heap id first and the __FILE__ anchor fourth;
  *   - the scratch heap id spelling (g_02146A44->heapId & 0x7fff) | 0x8000,
- *     the same masked form BG_SYS_InitRun and BG_SYS_Init use;
+ *     the same masked form BG_SYS_InitRun and BG_SYS_FillTiles use;
  *   - the source's first word being a header whose top 24 bits are the
  *     decompressed byte count, hence "lsr r4, r2, #8" on *src.
  * The allocator tag is 2963 and the site string is the bg_sys.c anchor at

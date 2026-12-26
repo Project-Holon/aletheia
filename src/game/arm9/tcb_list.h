@@ -23,7 +23,7 @@ struct TcbTask;
 void TCB_BuildFreeStack(struct TcbSystem *sys);
 struct TcbTask *TCB_AllocTask(struct TcbSystem *sys);
 u32 TCB_FreeTask(struct TcbSystem *sys, struct TcbTask *task);
-u32 TCB_GetTaskOffset(u32 idx);
+u32 TCB_GetSystemSize(u32 idx);
 struct TcbSystem *TCB_Init(u32 capacity, struct TcbSystem *sys);
 void TCB_Reset(struct TcbSystem *sys);
 void TCB_Main(struct TcbSystem *sys);

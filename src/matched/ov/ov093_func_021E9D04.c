@@ -9,7 +9,7 @@
  * status: EXACT
  * symbols:
  *   BTL_MAIN_GetMyItem 0x021B90E8 thumb ov093
- *   BTL_MAIN_GetMapMatrix 0x021B90F0 thumb ov093
+ *   BTL_MAIN_GetBagCursor 0x021B90F0 thumb ov093
  *   func_021E9E60 0x021E9E60 thumb ov093
  *   BTL_MAIN_GetRegulationRules 0x021BA1E4 thumb ov093
  *   BTL_MAIN_GetCompetitor 0x021B86B8 thumb ov093
@@ -26,7 +26,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern u32 BTL_MAIN_GetMyItem(void **p);
-extern u32 BTL_MAIN_GetMapMatrix(void **p);
+extern u32 BTL_MAIN_GetBagCursor(void **p);
 extern int func_021E9E60(void *);
 extern char *BTL_MAIN_GetRegulationRules(char **);
 extern void *BTL_MAIN_GetCompetitor(void ***);
@@ -49,7 +49,7 @@ void BTLV_CORE_StartBagMenu(u8 *p, int x, u8 a, u8 b, u8 c, u8 d)
     int flag;
     if (p[0x174]) return;
     ((struct Obj00056 *)p)->fC8 = (void *)BTL_MAIN_GetMyItem(((struct Obj00056 *)p)->f0);
-    ((struct Obj00056 *)p)->fE4 = (void *)BTL_MAIN_GetMapMatrix(((struct Obj00056 *)p)->f0);
+    ((struct Obj00056 *)p)->fE4 = (void *)BTL_MAIN_GetBagCursor(((struct Obj00056 *)p)->f0);
     ((struct Obj00056 *)p)->fD0 = x;
     ((struct Obj00056 *)p)->fCC = ((struct Obj00056 *)p)->fB0;
     ((struct Obj00056 *)p)->fD4 = ((struct Obj00056 *)p)->f184;

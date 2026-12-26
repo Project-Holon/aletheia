@@ -151,7 +151,7 @@
  *   WORDSET_CreateDefault  0x0201EC64  thumb  arm9
  *   BG_SYS_Create  0x0203F8F4  arm  arm9
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm  arm9
- *   BG_SYS_Init  0x02040C14  arm  arm9
+ *   BG_SYS_FillTiles  0x02040C14  arm  arm9
  *   GF_FONT_InitTextColor  0x0201DD60  thumb  arm9
  *   BG_SYS_SetGraphicsMode  0x0203FC28  arm  arm9
  *   BG_SYS_FreeSlot  0x020414AC  arm  arm9
@@ -586,7 +586,7 @@ void IRC_COMPATIBLE_MENU_InitBackgrounds(IrcBgSetup *bg, u16 heapId)
     ARC_UTIL_UploadBgPaletteFromHandle(arc, 4, 6, 0, 0, 0, heapId);
     ARC_UTIL_UploadBgPaletteFromHandle(arc, 44, 4, 0, 0, 0, heapId);
     ARC_UTIL_UploadBgPaletteFromHandle(arc, 43, 2, 0, 0, 0, heapId);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     bg->charRange = ARC_UTIL_RegisterObjCharFromHandle(arc, 49, 5, 0, 0, heapId);
     ARC_TOOL_DeleteHandle(arc);
     bg->vblankTask = GFL_USE_AddMainTask(IRC_COMPATIBLE_MENU_BackgroundVBlank, bg, 0);

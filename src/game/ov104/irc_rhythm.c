@@ -49,7 +49,7 @@
  *   ARC_UTIL_UploadPaletteFromHandleWhole 0x02049B68 arm
  *   ARC_UTIL_UploadBgCharFromHandle 0x02049658 arm
  *   ARC_UTIL_UploadBgPaletteFromHandle 0x020498F4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   ARC_UTIL_RegisterObjCharFromHandle 0x02049740 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
  *   ARC_UTIL_UploadPaletteFromArchiveWhole 0x02049B40 arm
@@ -466,11 +466,11 @@ void IRC_RHYTHM_InitBackgrounds(IrcScreen *screen,u16 heapId) {
  ARC_UTIL_UploadBgPaletteFromHandle(archive,0x25,1,0,0,0,heapId);
  ARC_UTIL_UploadBgPaletteFromHandle(archive,4,6,0,0,0,heapId);
  ARC_UTIL_UploadBgPaletteFromHandle(archive,0x2f,4,0,0,0,heapId);
- BG_SYS_Init(5,0,1,0);
+ BG_SYS_FillTiles(5,0,1,0);
  screen->bgCharRegion=ARC_UTIL_RegisterObjCharFromHandle(archive,0x31,5,0,0,heapId);
  ARC_TOOL_DeleteHandle(archive);
  ARC_UTIL_UploadPaletteFromArchiveWhole(0x17,5,0,0x1a0,0x20,heapId);
- BG_SYS_Init(2,0,1,0);
+ BG_SYS_FillTiles(2,0,1,0);
 }
 
 void IRC_RHYTHM_ExitBackgrounds(u32 *bgCharRegion) { int i; BG_SYS_FreeTiles(2,1,0); BG_SYS_FreeTileRun(5,(u16)(*bgCharRegion),(u16)(*bgCharRegion>>16)); BG_SYS_FreeTiles(5,1,0); for(i=0;i<7;i++) BG_SYS_FreeLayerBuf((u8)sRhythmBackgroundLayers[i]); BMP_WIN_Exit(); BG_SYS_Delete(); }

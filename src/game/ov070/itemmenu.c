@@ -145,7 +145,7 @@
  *   BG_SYS_FreeSlot  0x020414AC  arm
  *   BG_SYS_PushTile  0x020409B4  arm
  *   BG_SYS_SetPlaneVisible  0x02040588  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   sBgLayer0Template     0x021BBB40  data  a4
  *   sBgLayer1Template     0x021BBB60  data  a4
  *   sBgLayer2Template     0x021BBB80  data  a4
@@ -2753,7 +2753,7 @@ void ITEMMENU_InitDisplayBanks(void)
 
     layer3Template = sBgLayer3Template;
     BG_SYS_InitBgLayer(3, &layer3Template, 0);
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     BG_SYS_FreeSlot(3);
     BG_SYS_PushTile(3);
     BG_SYS_SetPlaneVisible(3, 0);
@@ -2770,7 +2770,7 @@ void ITEMMENU_InitDisplayBanks(void)
     layer6Template = sBgLayer6Template;
     BG_SYS_InitBgLayer(6, &layer6Template, 0);
     BG_SYS_SetPlaneVisible(6, 0);
-    BG_SYS_Init(6, 0, 1, 0);
+    BG_SYS_FillTiles(6, 0, 1, 0);
     BG_SYS_ClearSlot(6);
 }
 

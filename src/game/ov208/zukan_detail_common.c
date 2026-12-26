@@ -19,7 +19,7 @@
  *   ZUKAN_SAVE_GetFromGameData 0x0200CA1C thumb
  *   ZUKAN_SAVE_IsSeen 0x0200D064 thumb
  *   G2x_SetBlendBrightnessExt_  0x0207D67C  arm
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   PALANM_Create 0x02021518 thumb
  *   PALANM_SetAutoTransfer 0x02021EE4 thumb
@@ -425,7 +425,7 @@ void ZUKAN_DETAIL_COMMON_ApplyBrightness(int flag, struct Ov208Blend *p)
 struct Ov208PalFade *ZUKAN_DETAIL_COMMON_CreatePaletteAnim(u32 heap,u16 mask)
 {
     struct Ov208PalFade *p=GFL_HEAP_Alloc(heap,sizeof(struct Ov208PalFade),1,d_021C8D98,0x1e5);
-    p->memory=GFL_HEAP_Alloc(heap,TCB_GetTaskOffset(2),1,d_021C8D98,0x1e8);
+    p->memory=GFL_HEAP_Alloc(heap,TCB_GetSystemSize(2),1,d_021C8D98,0x1e8);
     p->tcb=(struct Ctx *)TCB_Init(2,p->memory);
     p->slots=PALANM_Create(heap);
     PALANM_SetAutoTransfer(p->slots,1);

@@ -43,7 +43,7 @@
    "status": "EXACT"
   },
   {
-   "name": "WIH_DWC_IsOpenTaggedBeacon",
+   "name": "WIH_DWC_IsOpenUntaggedBeacon",
    "address": "0x0201054C",
    "kind": "game",
    "region": "arm9",

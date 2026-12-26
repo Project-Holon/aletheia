@@ -23,7 +23,7 @@
  *   BG_SYS_PushTile 0x020409B4 arm
  *   BG_SYS_SetPriority 0x0204047C arm
  *   BG_SYS_SetPlaneVisible 0x02040588 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   ARC_UTIL_UploadPaletteFromArchiveWhole 0x02049B40 arm
  *   BMP_WIN_ClearScreen 0x020456F8 arm
@@ -424,7 +424,7 @@ void INTRUDE_COMM_VIEW_SetupBackgrounds(void *unused)
     BG_SYS_PushTile(4);
     bg5 = d_021D57C0;
     BG_SYS_InitBgLayer(5, (const struct BgTemplate *)(&bg5), 0);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 32, 32, 17);
     BG_SYS_PushTile(5);
     BG_SYS_SetPlaneVisible(5, 1);

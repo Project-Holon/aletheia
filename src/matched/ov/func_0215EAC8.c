@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_CheckFly
+ * function: MOVE_POKEMON_CheckSurf
  * address:  0x0215EAC8
  * packet:   pkt_0215EAC8
  * region:   ov010
@@ -20,7 +20,7 @@ typedef unsigned int u32;
 
 extern int MOVE_POKEMON_IsSkillUsable(int a0, int a1);
 
-int MOVE_POKEMON_CheckFly(int a0, int a1)
+int MOVE_POKEMON_CheckSurf(int a0, int a1)
 {
     int t4;
 

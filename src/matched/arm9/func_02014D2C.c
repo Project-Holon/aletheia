@@ -45,7 +45,7 @@
  *   G3_MultMtx44     0x0207D8FC  arm
  *   FX_Div     0x0207C768  arm
  *   MCSS_MulVecMtx44    0x02016FC8  thumb
- *   MCSS_InitEdgeColor     0x020169D4  thumb
+ *   MCSS_InitMaterialColor     0x020169D4  thumb
  *   MCSS_DrawShadow    0x020155A0  thumb
  *   _ll_mul          0x0209C054  arm
  *   _fflt            0x0209BDBC  arm
@@ -95,7 +95,7 @@ struct Pose;
 struct Tex;
 struct VecFx32;
 extern void MCSS_MulVecMtx44(const struct VecFx32 *v, const struct MtxFx44 *mtx, struct VecFx32 *dst, s32 *w);
-extern void MCSS_InitEdgeColor(void);
+extern void MCSS_InitMaterialColor(void);
 
 extern MtxFx43 g_renderStateDrawParams;
 extern MtxFx44 SCREENTEX_ProjectionMatrix;
@@ -389,7 +389,7 @@ void MCSS_Draw(struct McssSys *sys)
                  FX_MUL(FX_MUL(FX_MUL(pose.sy, w->f108), w->f114), w->f12c),
                  0x1000);
         G3_StoreMtx(30);
-        MCSS_InitEdgeColor();
+        MCSS_InitMaterialColor();
         G3_TexImageParam(tex->fmt, GX_TEXGEN_TEXCOORD, tex->s, tex->t, GX_TEXREPEAT_ST, GX_TEXFLIP_ST, tex->pltt0, tex->addr);
         for (k = 0; k < w->anim->frames[pose.f00].count; k++) {
             struct Node *node;

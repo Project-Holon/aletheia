@@ -11,10 +11,10 @@
  *
  * symbols:
  *   SPL_EMITTER_SetTextureParam  0x02053D30  arm
- *   SPL_EMITTER_UpdateFrameMainEx  0x02053E1C  arm
- *   SPL_EMITTER_UpdateFrameA68Ex  0x02054718  arm
+ *   SPL_EMITTER_DrawChildDirectionalPolygon  0x02053E1C  arm
+ *   SPL_EMITTER_DrawChildPolygon  0x02054718  arm
  *   SPL_EMITTER_DrawChildDirectionalBillboard  0x02054DB8  arm
- *   SPL_EMITTER_UpdateFrameEx  0x02055B80  arm
+ *   SPL_EMITTER_DrawChildBillboard  0x02055B80  arm
  *
  * Per-frame dispatch for one render list.  Reads the object's block at +0x40,
  * bails when bit 16 of the first word of the sub-block's *f00 chain is clear,
@@ -23,7 +23,7 @@
  * descriptor's halfword (bits 8..9, spelled as the shift pair `lsl #23` /
  * `lsr #30`), and walks the singly linked list at block+0x14 calling it.
  *
- * Cases 3 and 4 share SPL_EMITTER_UpdateFrameMainEx, and the `cmp r0, #4` says the switch has
+ * Cases 3 and 4 share SPL_EMITTER_DrawChildDirectionalPolygon, and the `cmp r0, #4` says the switch has
  * exactly five arms, none of them empty; a sixth arm makes the table one entry
  * longer and shifts every branch.
  *
@@ -44,14 +44,14 @@
  *
  * BLOCKER: capped at MATCH for lack of an outside witness, not for codegen.
  * Three of the five relocation sites are ABS32 pool words at +0x00D8/DC/E4
- * naming SPL_EMITTER_UpdateFrameEx, SPL_EMITTER_DrawChildDirectionalBillboard and SPL_EMITTER_UpdateFrameMainEx.  Each is an unfiled
+ * naming SPL_EMITTER_DrawChildBillboard, SPL_EMITTER_DrawChildDirectionalBillboard and SPL_EMITTER_DrawChildDirectionalPolygon.  Each is an unfiled
  * 3D-rig row (see docs/FRONTEND-PINS.md, "The 3D rig unit"), so neither the
  * `matched` class nor `literal` has a witness: this function's own pool at
  * 0x0205311C is the only place in the image those words appear, and the
  * sibling at 0x0205312C carries a DISJOINT handler set (0x02055FD4,
  * 0x02055498, 0x02054A68, 0x0205429C), so it cannot attest them either.
- * Filing any one of the three (SPL_EMITTER_UpdateFrameEx is the highest-value) promotes
- * this file toward EXACT with no change to the C.  SPL_EMITTER_UpdateFrameA68Ex already
+ * Filing any one of the three (SPL_EMITTER_DrawChildBillboard is the highest-value) promotes
+ * this file toward EXACT with no change to the C.  SPL_EMITTER_DrawChildPolygon already
  * resolves `matched x1`.
  *
  * Verified with:
@@ -98,10 +98,10 @@ struct SPLManager;
 struct SPLParticle;
 struct SPLTexture;
 extern void SPL_EMITTER_SetTextureParam(struct SPLTexture *tex);
-extern void SPL_EMITTER_UpdateFrameMainEx(struct Obj *obj, struct S *s);
-extern void SPL_EMITTER_UpdateFrameA68Ex(struct Obj *obj, struct S *s);
+extern void SPL_EMITTER_DrawChildDirectionalPolygon(struct Obj *obj, struct S *s);
+extern void SPL_EMITTER_DrawChildPolygon(struct Obj *obj, struct S *s);
 extern void SPL_EMITTER_DrawChildDirectionalBillboard(struct SPLManager *mgr, struct SPLParticle *ptcl);
-extern void SPL_EMITTER_UpdateFrameEx(struct Obj *obj, struct S *s);
+extern void SPL_EMITTER_DrawChildBillboard(struct Obj *obj, struct S *s);
 
 void SPL_EMITTER_DrawChildParticles(struct Obj *o)
 {
@@ -117,19 +117,19 @@ void SPL_EMITTER_DrawChildParticles(struct Obj *o)
 
     switch ((u32)(s->f14->flags << 23) >> 30) {
     case 0:
-        fn = (Fn)SPL_EMITTER_UpdateFrameEx;
+        fn = (Fn)SPL_EMITTER_DrawChildBillboard;
         break;
     case 1:
         fn = (Fn)SPL_EMITTER_DrawChildDirectionalBillboard;
         break;
     case 2:
-        fn = (Fn)SPL_EMITTER_UpdateFrameA68Ex;
+        fn = (Fn)SPL_EMITTER_DrawChildPolygon;
         break;
     case 3:
-        fn = (Fn)SPL_EMITTER_UpdateFrameMainEx;
+        fn = (Fn)SPL_EMITTER_DrawChildDirectionalPolygon;
         break;
     case 4:
-        fn = (Fn)SPL_EMITTER_UpdateFrameMainEx;
+        fn = (Fn)SPL_EMITTER_DrawChildDirectionalPolygon;
         break;
     }
 

@@ -1,7 +1,7 @@
 /*
  * file:     game_data.c
  * unit:     yes
- * function: GAME_DATA_Create, GAME_DATA_Delete, GAME_DATA_GetPlayerWork, GAME_DATA_GetMyPlayerWork, GAME_DATA_GetBattleRecSlot, GAME_DATA_GetLastBattleRecSlot, GAME_DATA_GetSecondUnionInfo, GAME_DATA_GetUnionInfo, GAME_DATA_GetMusicalShotTitle, GAME_DATA_GetMusicalShotExtraData, GAME_DATA_TakeUnionInfo, GAME_DATA_ClearUnionInfo, GAME_DATA_GetWifiList, GAME_DATA_GetEventData, GAME_DATA_GetStartLocation, GAME_DATA_SetStartLocation, GAME_DATA_GetEntranceLocation, GAME_DATA_SetEntranceLocation, GAME_DATA_GetSpecialLocation, GAME_DATA_SetSpecialLocation, GAME_DATA_GetEscapeLocation, GAME_DATA_SetEscapeLocation, GAME_DATA_GetWarpLocation, GAME_DATA_SetWarpLocation, GAME_DATA_SetWarpId, GAME_DATA_GetSituationWarpId, GAME_DATA_GetMapMatrix, GAME_DATA_GetMyItem, GAME_DATA_GetMyParty, GAME_DATA_GetBoxManager, GAME_DATA_GetMyStatus, GAME_DATA_GetMyStatusPlayer, GAME_DATA_GetBagCursor, GAME_DATA_GetOccupyInfo, GAME_DATA_GetEventWork, GAME_DATA_GetFieldWork, GAME_DATA_GetMusicalWork, GAME_DATA_GetSeason, GAME_DATA_SetSeason, GAME_DATA_GetWeatherId, GAME_DATA_SetWeatherId, GAME_DATA_GetSubscreenType, GAME_DATA_SetSubscreenType, GAME_DATA_GetFieldMenuCursor, GAME_DATA_SetFieldMenuCursor, GAME_DATA_SetWalkCountEnabled, GAME_DATA_ResetWalkCount, GAME_DATA_IncWalkCount, GAME_DATA_IsWalkCountEnabled, GAME_DATA_GetBgmInfo, GAME_DATA_GetFieldGimmick, GAME_DATA_GetLastBattleResult, GAME_DATA_SetLastBattleResult, GAME_DATA_GetItemUseWork, GAME_DATA_InitPlayerWork, GAME_DATA_SetPlayerPosition, GAME_DATA_GetPlayerPosition, GAME_DATA_SetPlayerRail, GAME_DATA_GetPlayerRail, GAME_DATA_SetPlayerMoveForm, GAME_DATA_GetPlayerMoveForm, GAME_DATA_SetPlayerZoneId, GAME_DATA_GetPlayerZoneId, GAME_DATA_SetPlayerDirection, GAME_DATA_GetPlayerDirection, GAME_DATA_SetPlayerDirectionType, GAME_DATA_GetPlayerDirectionType, GAME_DATA_GetPlayerObjectCode, GAME_DATA_SetPlayerObjectCode, GAME_DATA_SetPlayerPalaceZoneId, GAME_DATA_GetPlayerPalaceZoneId, GAME_DATA_GetMoveModelSys, GAME_DATA_GetEnterMode, GAME_DATA_SetEnterMode, GAME_DATA_GetOwnNetId, GAME_DATA_SetOwnNetId, GAME_DATA_GetIntrudeCount, GAME_DATA_SetIntrudeCount, GAME_DATA_GetIntrudeId, GAME_DATA_SetIntrudeId, GAME_DATA_GetSlotFlag, GAME_DATA_SetSlotFlag, GAME_DATA_IsConfigFlagSet, GAME_DATA_SetConfigFlag, GAME_DATA_SetRecentId, GAME_DATA_ContainsRecentId, GAME_DATA_GetRtcWork, GAME_DATA_LoadFromSave, GAME_DATA_WriteToSave, GAME_DATA_SaveStart, GAME_DATA_SaveMain, GAME_DATA_SaveCancel, GAME_DATA_IsSaving, GAME_DATA_PartSaveStart, GAME_DATA_PartSaveMain, GAME_DATA_GetSaveControl, GAME_DATA_GetSaveControlWork, GAME_DATA_GetFieldSave, GAME_DATA_GetEventState, GAME_DATA_GetCurrentEvent, GAME_DATA_SetCurrentEvent, GAME_DATA_GetSaveBlock3A, GAME_DATA_GetSaveBlock3B, GAME_DATA_GetMiscSave, GAME_DATA_GetTradeHistory, GAME_DATA_GetPmsWork, GAME_DATA_GetTrainerRecord, GAME_DATA_GetSaveSyncBlock, GAME_DATA_GetSaveBlock2A, GAME_DATA_GetListCursor, GAME_DATA_GetTrainerCardSign, GAME_DATA_GetSaveBlock42, GAME_DATA_SetExternalWork, GAME_DATA_GetExternalWork, GAME_DATA_GetGameSync, GAME_DATA_GetPerapVoiceSave, GAME_DATA_SetSymbolMapFlag, GAME_DATA_GetSymbolMapFlag, GAME_DATA_AddPlayTime, GAME_DATA_GetPlayTime, GAME_DATA_GetSaveBlock43, GAME_DATA_GetEventWorkFromSave
+ * function: GAME_DATA_Create, GAME_DATA_Delete, GAME_DATA_GetPlayerWork, GAME_DATA_GetMyPlayerWork, GAME_DATA_GetBattleRecSlot, GAME_DATA_GetLastBattleRecSlot, GAME_DATA_GetSecondUnionInfo, GAME_DATA_GetUnionInfo, GAME_DATA_GetMusicalShotTitle, GAME_DATA_GetMusicalShotExtraData, GAME_DATA_TakeUnionInfo, GAME_DATA_ClearUnionInfo, GAME_DATA_GetWifiList, GAME_DATA_GetEventData, GAME_DATA_GetStartLocation, GAME_DATA_SetStartLocation, GAME_DATA_GetEntranceLocation, GAME_DATA_SetEntranceLocation, GAME_DATA_GetSpecialLocation, GAME_DATA_SetSpecialLocation, GAME_DATA_GetEscapeLocation, GAME_DATA_SetEscapeLocation, GAME_DATA_GetWarpLocation, GAME_DATA_SetWarpLocation, GAME_DATA_SetWarpId, GAME_DATA_GetSituationWarpId, GAME_DATA_GetBagCursor, GAME_DATA_GetMyItem, GAME_DATA_GetMyParty, GAME_DATA_GetBoxManager, GAME_DATA_GetMyStatus, GAME_DATA_GetMyStatusPlayer, GAME_DATA_GetBgmInfoTable, GAME_DATA_GetOccupyInfo, GAME_DATA_GetEventWork, GAME_DATA_GetMapMatrix, GAME_DATA_GetMusicalWork, GAME_DATA_GetSeason, GAME_DATA_SetSeason, GAME_DATA_GetWeatherId, GAME_DATA_SetWeatherId, GAME_DATA_GetSubscreenType, GAME_DATA_SetSubscreenType, GAME_DATA_GetFieldMenuCursor, GAME_DATA_SetFieldMenuCursor, GAME_DATA_SetWalkCountEnabled, GAME_DATA_ResetWalkCount, GAME_DATA_IncWalkCount, GAME_DATA_IsWalkCountEnabled, GAME_DATA_GetBgmInfo, GAME_DATA_GetFieldGimmick, GAME_DATA_GetLastBattleResult, GAME_DATA_SetLastBattleResult, GAME_DATA_GetItemUseWork, GAME_DATA_InitPlayerWork, GAME_DATA_SetPlayerPosition, GAME_DATA_GetPlayerPosition, GAME_DATA_SetPlayerRail, GAME_DATA_GetPlayerRail, GAME_DATA_SetPlayerMoveForm, GAME_DATA_GetPlayerMoveForm, GAME_DATA_SetPlayerZoneId, GAME_DATA_GetPlayerZoneId, GAME_DATA_SetPlayerDirection, GAME_DATA_GetPlayerDirection, GAME_DATA_SetPlayerDirectionType, GAME_DATA_GetPlayerDirectionType, GAME_DATA_GetPlayerObjectCode, GAME_DATA_SetPlayerObjectCode, GAME_DATA_SetPlayerPalaceZoneId, GAME_DATA_GetPlayerPalaceZoneId, GAME_DATA_GetMoveModelSys, GAME_DATA_GetEnterMode, GAME_DATA_SetEnterMode, GAME_DATA_GetOwnNetId, GAME_DATA_SetOwnNetId, GAME_DATA_GetIntrudeCount, GAME_DATA_SetIntrudeCount, GAME_DATA_GetIntrudeId, GAME_DATA_SetIntrudeId, GAME_DATA_GetSlotFlag, GAME_DATA_SetSlotFlag, GAME_DATA_IsConfigFlagSet, GAME_DATA_SetConfigFlag, GAME_DATA_SetRecentId, GAME_DATA_ContainsRecentId, GAME_DATA_GetRtcWork, GAME_DATA_LoadFromSave, GAME_DATA_WriteToSave, GAME_DATA_SaveStart, GAME_DATA_SaveMain, GAME_DATA_SaveCancel, GAME_DATA_IsSaving, GAME_DATA_PartSaveStart, GAME_DATA_PartSaveMain, GAME_DATA_GetSaveControl, GAME_DATA_GetSaveControlWork, GAME_DATA_GetFieldSave, GAME_DATA_GetEventState, GAME_DATA_GetCurrentEvent, GAME_DATA_SetCurrentEvent, GAME_DATA_GetSaveBlock3A, GAME_DATA_GetSaveBlock3B, GAME_DATA_GetMiscSave, GAME_DATA_GetTradeHistory, GAME_DATA_GetPmsWork, GAME_DATA_GetTrainerRecord, GAME_DATA_GetSaveSyncBlock, GAME_DATA_GetSaveBlock2A, GAME_DATA_GetListCursor, GAME_DATA_GetTrainerCardSign, GAME_DATA_GetSaveBlock42, GAME_DATA_SetExternalWork, GAME_DATA_GetExternalWork, GAME_DATA_GetGameSync, GAME_DATA_GetPerapVoiceSave, GAME_DATA_SetSymbolMapFlag, GAME_DATA_GetSymbolMapFlag, GAME_DATA_AddPlayTime, GAME_DATA_GetPlayTime, GAME_DATA_GetSaveBlock43, GAME_DATA_GetEventWorkFromSave
  * address:  0x020124F4
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -354,7 +354,7 @@ struct GameData *GAME_DATA_Create(u16 heapId)
     gameData->specialLocation = PLAYER_LOCATION_GetLocationA(gameData->situation);
     gameData->escapeLocation = PLAYER_LOCATION_GetLocationB(gameData->situation);
 
-    gameData->bagCursor = BGM_INFO_Create(heapId);
+    gameData->bgmInfoTable = BGM_INFO_Create(heapId);
 
     for (i = 0; i < 5; i++) {
         GAME_DATA_InitPlayerWork(&gameData->playerWork[i]);
@@ -367,11 +367,11 @@ struct GameData *GAME_DATA_Create(u16 heapId)
     gameData->eventData = eventData = (void *)EVENTDATA_SYSTEM_Create(heapId);
     EVENTDATA_SYSTEM_Clear(eventData);
     gameData->eventWork = GAME_DATA_GetEventWorkFromSave(gameData->saveControl);
-    gameData->fieldWork = MAP_MATRIX_Create(heapId);
+    gameData->mapMatrix = MAP_MATRIX_Create(heapId);
     gameData->occupyInfo = FLDMMDL_CreateSys(heapId, 0x40, SAVE_CONTROL_GetBlock(gameData->saveControl, 0x33));
     gameData->bgmInfo = FIELD_SOUND_SYSTEM_Create(gameData, heapId);
     gameData->moveModelSys = (void *)FIELD_STATUS_Create(heapId);
-    gameData->mapMatrix = MYITEM_SAVEDATA_CreateBagCursor(heapId);
+    gameData->bagCursor = MYITEM_SAVEDATA_CreateBagCursor(heapId);
     gameData->myItem = SAVE_CONTROL_GetBlock(gameData->saveControl, 0x19);
     gameData->myParty = SAVE_CONTROL_GetBlock(gameData->saveControl, 0x1A);
     gameData->config = SYSTEM_DATA_GetConfig(gameData->saveControl);
@@ -431,12 +431,12 @@ void GAME_DATA_Delete(struct GameData *gameData)
     BEACON_STATUS_Delete(gameData->itemUseWork);
     COMM_PLAYER_SUPPORT_Delete(gameData->pmsWork);
     FIELD_ENCOUNT_ST_Delete(gameData->fieldGimmick);
-    BGM_INFO_Free(gameData->bagCursor);
+    BGM_INFO_Free(gameData->bgmInfoTable);
     GFL_HEAP_Free(gameData->wifiList);
     BOX_SAVEDATA_Delete(gameData->boxManager);
-    GFL_HEAP_Free(gameData->mapMatrix);
+    GFL_HEAP_Free(gameData->bagCursor);
     FLDMMDL_DeleteSys((struct MmdlSys *)gameData->occupyInfo);
-    MAP_MATRIX_Delete(gameData->fieldWork);
+    MAP_MATRIX_Delete(gameData->mapMatrix);
     EVENTDATA_SYSTEM_Delete((struct EventDataSystem *)gameData->eventData);
     FIELD_STATUS_Delete((struct FieldStatus *)gameData->moveModelSys);
     FIELD_SOUND_SYSTEM_Delete(gameData->bgmInfo);
@@ -745,7 +745,7 @@ extern const u16 sPlayerDirectionAngles[];
 
 u16 GAME_DATA_GetSituationWarpId(const struct GameData *gd);
 
-struct BagCursor *GAME_DATA_GetMapMatrix(const struct GameData *gd);
+struct BagCursor *GAME_DATA_GetBagCursor(const struct GameData *gd);
 
 void *GAME_DATA_GetMyItem(const struct GameData *gd);
 
@@ -755,13 +755,13 @@ void *GAME_DATA_GetBoxManager(const struct GameData *gd);
 
 struct MyStatus *GAME_DATA_GetMyStatusPlayer(struct GameData *gd, u32 playerId);
 
-struct BgmInfoTable *GAME_DATA_GetBagCursor(const struct GameData *gd);
+struct BgmInfoTable *GAME_DATA_GetBgmInfoTable(const struct GameData *gd);
 
 void *GAME_DATA_GetOccupyInfo(const struct GameData *gd);
 
 void *GAME_DATA_GetEventWork(const struct GameData *gd);
 
-struct MapMatrix *GAME_DATA_GetFieldWork(const struct GameData *gd);
+struct MapMatrix *GAME_DATA_GetMapMatrix(const struct GameData *gd);
 
 u32 GAME_DATA_GetMusicalWork(const struct GameData *gd);
 
@@ -947,8 +947,8 @@ u16 GAME_DATA_GetSituationWarpId(const struct GameData *gd)
 }
 
 /*
- *           GAME_DATA_GetMyStatus, GAME_DATA_GetMyStatusPlayer, GAME_DATA_GetBagCursor, GAME_DATA_GetOccupyInfo,
- *           GAME_DATA_GetEventWork, GAME_DATA_GetFieldWork, GAME_DATA_GetMusicalWork, GAME_DATA_GetSeason,
+ *           GAME_DATA_GetMyStatus, GAME_DATA_GetMyStatusPlayer, GAME_DATA_GetBgmInfoTable, GAME_DATA_GetOccupyInfo,
+ *           GAME_DATA_GetEventWork, GAME_DATA_GetMapMatrix, GAME_DATA_GetMusicalWork, GAME_DATA_GetSeason,
  *           GAME_DATA_SetSeason, GAME_DATA_GetWeatherId, GAME_DATA_SetWeatherId, GAME_DATA_GetSubscreenType,
  *           GAME_DATA_SetSubscreenType, GAME_DATA_GetFieldMenuCursor, GAME_DATA_SetFieldMenuCursor, GAME_DATA_SetWalkCountEnabled,
  *           GAME_DATA_ResetWalkCount, GAME_DATA_IncWalkCount, GAME_DATA_IsWalkCountEnabled, GAME_DATA_GetBgmInfo,
@@ -992,9 +992,9 @@ u16 GAME_DATA_GetSituationWarpId(const struct GameData *gd)
  *   python tools/match.py tu --src src/matched/unit_02012924.c \
  *       --addr 0x02012924 --thumb
  */
-struct BagCursor *GAME_DATA_GetMapMatrix(const struct GameData *gd)
+struct BagCursor *GAME_DATA_GetBagCursor(const struct GameData *gd)
 {
-    return gd->mapMatrix;
+    return gd->bagCursor;
 }
 
 void *GAME_DATA_GetMyItem(const struct GameData *gd)
@@ -1022,9 +1022,9 @@ struct MyStatus *GAME_DATA_GetMyStatusPlayer(struct GameData *gd, u32 playerId)
     return &gd->playerWork[playerId].status;
 }
 
-struct BgmInfoTable *GAME_DATA_GetBagCursor(const struct GameData *gd)
+struct BgmInfoTable *GAME_DATA_GetBgmInfoTable(const struct GameData *gd)
 {
-    return gd->bagCursor;
+    return gd->bgmInfoTable;
 }
 
 void *GAME_DATA_GetOccupyInfo(const struct GameData *gd)
@@ -1037,9 +1037,9 @@ void *GAME_DATA_GetEventWork(const struct GameData *gd)
     return gd->eventWork;
 }
 
-struct MapMatrix *GAME_DATA_GetFieldWork(const struct GameData *gd)
+struct MapMatrix *GAME_DATA_GetMapMatrix(const struct GameData *gd)
 {
-    return gd->fieldWork;
+    return gd->mapMatrix;
 }
 
 u32 GAME_DATA_GetMusicalWork(const struct GameData *gd)

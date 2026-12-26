@@ -35,7 +35,7 @@
  *   d_021D8F04     0x021D8F04  data  a4
  *   FIELDMAP_GetG3dObjCtrl  0x02188CD8  thumb  ov021
  *   gFieldEffectResourceDefs  0x021D8F60  data  a4
- *   TCB_GetTaskOffset  0x02030CB0  arm
+ *   TCB_GetSystemSize  0x02030CB0  arm
  *   TCB_Init  0x02030CBC  arm
  *   TCB_Noop  0x02030DA4  arm
  *   TCB_Main  0x02030D28  arm
@@ -296,7 +296,7 @@ FieldEffectResourceDef *FIELD_EFFECT_GetResourceDef(int id)
 void FIELD_EFFECT_InitObjectSystem(FieldEffectSys *sys, int objectCount)
 {
     sys->objectCount = objectCount;
-    sys->taskBuffer = GFL_HEAP_Alloc(sys->heapId, TCB_GetTaskOffset(objectCount), 0, d_021DE018, 0x1db);
+    sys->taskBuffer = GFL_HEAP_Alloc(sys->heapId, TCB_GetSystemSize(objectCount), 0, d_021DE018, 0x1db);
     sys->taskSys = TCB_Init(objectCount, sys->taskBuffer);
     sys->objMgr = FIELD_EFFECT_CreateObjectMgr(sys->heapId, sys->taskSys, objectCount);
 }

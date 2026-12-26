@@ -24,7 +24,7 @@ void GFL_NET_SYSTEM_ParentConnectHook(u32 netId);
 void GFL_NET_SYSTEM_ChildConnectHook(u32 netId);
 u32 GFL_NET_SYSTEM_StartParent(u8 renewTgid, u16 packetSize, u32 sendArg0, u32 sendArg1);
 u32 GFL_NET_SYSTEM_StartBeaconScan(u32 sendArg, u16 packetSize);
-int GFL_NET_SYSTEM_EndDevice(u32 packetSize);
+int GFL_NET_SYSTEM_StartAutoSearch(u32 packetSize);
 void GFL_NET_SYSTEM_SetDeviceMode(int interval);
 u32 GFL_NET_SYSTEM_ConnectToParent(u32 beaconArg0, u32 beaconArg1, u16 packetSize, u32 beaconArg2);
 void GFL_NET_SYSTEM_FreeWork(void);

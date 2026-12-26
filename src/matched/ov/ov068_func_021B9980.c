@@ -22,7 +22,7 @@
  *   BG_SYS_InitBgLayer  0x0203FCA0  arm
  *   BG_SYS_FreeSlot  0x020414AC  arm
  *   func_02040588  0x02040588  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   func_020490F4  0x020490F4  arm
  *   func_02049658  0x02049658  arm
  *   func_020498F4  0x020498F4  arm
@@ -65,7 +65,7 @@ extern void BG_SYS_SetGraphicsMode(struct DispConfig *cfg);
 extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type);
 extern void BG_SYS_FreeSlot(u8 id);
 extern void func_02040588(unsigned char which, unsigned char enable);
-extern void BG_SYS_Init(u32 a, u32 b, u32 c, u32 d);
+extern void BG_SYS_FillTiles(u32 a, u32 b, u32 c, u32 d);
 extern void *func_020490F4(u32 id, u32 heap);
 extern u32 func_02049658(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u16 g);
 extern void func_020498F4(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u16 g);
@@ -97,8 +97,8 @@ void OPTION_MENU_InitGfx(u8 *p, u16 heap)
         func_02040588(id, 1);
     }
     func_02040588(3, 0);
-    BG_SYS_Init(4, 0, 1, 0);
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(4, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     h = func_020490F4(0x1b, heap);
     func_02049B68(h, 1, 0, 0, 0, heap);
     func_02049658(h, 0xd, 0, 0, 0, 0, heap);

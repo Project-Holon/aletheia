@@ -1,7 +1,7 @@
 /*
  * file:     file_util.c
  * unit:     yes
- * function: FILE_UTIL_OpenById, FILE_UTIL_LoadRange, FILE_UTIL_Get, FILE_UTIL_GetItemCount, FILE_UTIL_GetBankCount, FILE_UTIL_GetBaseIndex, FILE_UTIL_CreateItemArcHandle, FILE_UTIL_LoadArcMember, FILE_UTIL_LoadItemRecord, FILE_UTIL_ReadString, FILE_UTIL_ReadStringAlt, FILE_UTIL_GetItemParam, FILE_UTIL_GetItemRecordParam, FILE_UTIL_GetItemExtParam, FILE_UTIL_IsMachineItem, FILE_UTIL_GetMachineMove, FILE_UTIL_IsHmMove, FILE_UTIL_GetId, FILE_UTIL_GetMachineIndex, FILE_UTIL_IsMailItem, FILE_UTIL_GetItemSlot, FILE_UTIL_GetItemId
+ * function: FILE_UTIL_OpenById, FILE_UTIL_LoadRange, FILE_UTIL_Get, FILE_UTIL_GetItemGfxArchiveId, FILE_UTIL_GetBankCount, FILE_UTIL_GetBaseIndex, FILE_UTIL_CreateItemArcHandle, FILE_UTIL_LoadArcMember, FILE_UTIL_LoadItemRecord, FILE_UTIL_ReadString, FILE_UTIL_ReadStringAlt, FILE_UTIL_GetItemParam, FILE_UTIL_GetItemRecordParam, FILE_UTIL_GetItemExtParam, FILE_UTIL_IsMachineItem, FILE_UTIL_GetMachineMove, FILE_UTIL_IsHmMove, FILE_UTIL_GetId, FILE_UTIL_GetMachineIndex, FILE_UTIL_IsMailItem, FILE_UTIL_GetItemSlot, FILE_UTIL_GetItemId
  * address:  0x02020DEC
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -166,7 +166,7 @@ void *FILE_UTIL_LoadRange(u32 archiveId, u32 heap, u32 offset, u32 size);
 
 u32 FILE_UTIL_Get(u32 item, u32 which);
 
-u32 FILE_UTIL_GetItemCount(void);
+u32 FILE_UTIL_GetItemGfxArchiveId(void);
 
 u32 FILE_UTIL_GetBankCount(void);
 
@@ -286,7 +286,7 @@ void *FILE_UTIL_LoadRange(u32 archiveId, u32 heap, u32 offset, u32 size)
  * FILE_UTIL_GetItemRecordParam <- FILE_UTIL_GetItemParam <- FILE_UTIL_LoadItemRecord: three separate functions
  * here name the item archive id 0x18 as a plain immediate
  * (FILE_UTIL_CreateItemArcHandle's handle open, FILE_UTIL_LoadItemRecord's one-shot member read) and
- * two name the item graphics archive 0x19 (FILE_UTIL_GetItemCount answers it as a
+ * two name the item graphics archive 0x19 (FILE_UTIL_GetItemGfxArchiveId answers it as a
  * constant, FILE_UTIL_LoadItemRecord reads members of it).  Archive ids are the
  * decimal spelling of the a/X/Y/Z path, so 0x18 = 24 = a/0/2/4 and
  * 0x19 = 25 = a/0/2/5.
@@ -357,7 +357,7 @@ u32 FILE_UTIL_Get(u32 item, u32 which)
     return 0;
 }
 
-u32 FILE_UTIL_GetItemCount(void)
+u32 FILE_UTIL_GetItemGfxArchiveId(void)
 {
     return 0x19;
 }

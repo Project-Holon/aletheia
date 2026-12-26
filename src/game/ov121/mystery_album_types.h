@@ -48,8 +48,8 @@ typedef struct MysteryAlbumUi {
     unsigned short palImage[16];
     int isMainScreen;
     unsigned int paletteBank;
-    unsigned int idleAnimId;
-    unsigned int introAnimId;
+    unsigned int frontPriority;
+    unsigned int backPriority;
     unsigned short frontPlane;
     unsigned short backPlane;
     unsigned int screenId;

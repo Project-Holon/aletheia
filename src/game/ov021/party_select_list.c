@@ -1,7 +1,7 @@
 /*
  * file:     party_select_list.c
  * unit:     yes
- * function: PARTY_SELECT_LIST_Create, PARTY_SELECT_LIST_Delete, PARTY_SELECT_LIST_Main, PARTY_SELECT_LIST_GetResult, PARTY_SELECT_LIST_LoadMonIconResources, PARTY_SELECT_LIST_FreeMonIconResources, PARTY_SELECT_LIST_CreateMonIcons, PARTY_SELECT_LIST_DeleteMonIcons, PARTY_SELECT_LIST_SetMonIconsVisible, PARTY_SELECT_LIST_LoadStatusIconResources, PARTY_SELECT_LIST_FreeStatusIconResources, PARTY_SELECT_LIST_CreateStatusIcons, PARTY_SELECT_LIST_DeleteStatusIcons, PARTY_SELECT_LIST_SetStatusIconsVisible, PARTY_SELECT_LIST_InitMessageResources, PARTY_SELECT_LIST_FreeMessageResources, PARTY_SELECT_LIST_CreateMenu, PARTY_SELECT_LIST_ProcessMenu, PARTY_SELECT_LIST_GetMenuResult, PARTY_SELECT_LIST_MenuMoveCallback, PARTY_SELECT_LIST_MenuSelectCallback, PARTY_SELECT_LIST_CreateTextWindow, PARTY_SELECT_LIST_DeleteTextWindow, PARTY_SELECT_LIST_PrintText, PARTY_SELECT_LIST_IsTextDone, PARTY_SELECT_LIST_CreateListWindow, PARTY_SELECT_LIST_DeleteListWindow, PARTY_SELECT_LIST_PrintPartyNames, PARTY_SELECT_LIST_ShowParty, PARTY_SELECT_LIST_HideParty
+ * function: PARTY_SELECT_LIST_Create, PARTY_SELECT_LIST_Delete, PARTY_SELECT_LIST_Main, PARTY_SELECT_LIST_GetResult, PARTY_SELECT_LIST_LoadMonIconResources, PARTY_SELECT_LIST_FreeMonIconResources, PARTY_SELECT_LIST_CreateMonIcons, PARTY_SELECT_LIST_DeleteMonIcons, PARTY_SELECT_LIST_SetMonIconsVisible, PARTY_SELECT_LIST_LoadStatusIconResources, PARTY_SELECT_LIST_FreeStatusIconResources, PARTY_SELECT_LIST_CreateStatusIcons, PARTY_SELECT_LIST_DeleteStatusIcons, PARTY_SELECT_LIST_SetStatusIconsVisible, PARTY_SELECT_LIST_InitMessageResources, PARTY_SELECT_LIST_FreeMessageResources, PARTY_SELECT_LIST_CreateMenu, PARTY_SELECT_LIST_DeleteMenu, PARTY_SELECT_LIST_GetMenuResult, PARTY_SELECT_LIST_MenuMoveCallback, PARTY_SELECT_LIST_MenuSelectCallback, PARTY_SELECT_LIST_CreateTextWindow, PARTY_SELECT_LIST_DeleteTextWindow, PARTY_SELECT_LIST_PrintText, PARTY_SELECT_LIST_IsTextDone, PARTY_SELECT_LIST_CreateListWindow, PARTY_SELECT_LIST_DeleteListWindow, PARTY_SELECT_LIST_PrintPartyNames, PARTY_SELECT_LIST_ShowParty, PARTY_SELECT_LIST_HideParty
  * address:  0x021CC720
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -196,7 +196,7 @@ void PARTY_SELECT_LIST_SetStatusIconsVisible(PartySelectList *list, int side);
 void PARTY_SELECT_LIST_InitMessageResources(PartySelectList *list);
 int PARTY_SELECT_LIST_FreeMessageResources(PartySelectList *list);
 void PARTY_SELECT_LIST_CreateMenu(PartySelectList *list);
-void PARTY_SELECT_LIST_ProcessMenu(PartySelectList *list);
+void PARTY_SELECT_LIST_DeleteMenu(PartySelectList *list);
 u32 PARTY_SELECT_LIST_GetMenuResult(PartySelectList *list);
 void PARTY_SELECT_LIST_MenuMoveCallback(struct BmpMenuList *menu, u32 sel);
 void PARTY_SELECT_LIST_MenuSelectCallback(struct BmpMenuList *menu, int k);
@@ -280,7 +280,7 @@ int PARTY_SELECT_LIST_Main(PartySelectList *list)
             menuResult = PARTY_SELECT_LIST_GetMenuResult(list);
             if (menuResult == -1)
                 break;
-            PARTY_SELECT_LIST_ProcessMenu(list);
+            PARTY_SELECT_LIST_DeleteMenu(list);
             PARTY_SELECT_LIST_HideParty(list);
             PARTY_SELECT_LIST_DeleteTextWindow(list);
             switch (menuResult) {
@@ -598,7 +598,7 @@ void PARTY_SELECT_LIST_CreateMenu(PartySelectList *list)
  *
  * Addresses are Black-image addresses.
  */
-void PARTY_SELECT_LIST_ProcessMenu(PartySelectList *list)
+void PARTY_SELECT_LIST_DeleteMenu(PartySelectList *list)
 {
     FIELD_MSGBG_DeleteMenuFunc(list->menu);
 }

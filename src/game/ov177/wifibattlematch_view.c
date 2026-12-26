@@ -27,7 +27,7 @@
  *   CLACT_RegisterCellAnim 0x0204AF28 arm
  *   ARC_UTIL_LoadPaletteBlockFromHandle 0x02049F78 arm
  *   ARC_TOOL_DeleteHandle 0x02049238 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BMP_MENUWORK_LoadCharAndPltt 0x0201F5BC thumb
  *   BG_SYS_ChangeScrollImmediate 0x02040618 arm
  *   FX_SinCosTable_  0x020A1B38  data  a2
@@ -500,7 +500,7 @@ WifiBattleMatchViewRoot *WIFIBATTLEMATCH_VIEW_Create(struct Unit *unused, int mo
     m = 5;
     ARC_UTIL_UploadPaletteFromArchiveWhole(l, m, 0, 0x1e0, 0x20, c);
     ARC_UTIL_UploadPaletteFromArchiveWhole(l, m, 4, 0x1e0, 0x20, c);
-    BG_SYS_Init(0, 0, 1, 0);
+    BG_SYS_FillTiles(0, 0, 1, 0);
     BMP_MENUWORK_LoadCharAndPltt(0, 1, 0xd, 0, c);
     BMP_MENUWORK_LoadCharAndPltt(0, 0xa, 0xe, 0, c);
     BG_SYS_ChangeScrollImmediate(2, 0, -256);

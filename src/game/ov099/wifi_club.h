@@ -145,7 +145,7 @@ int WIFICLUB_StateShowDeclineMessage(WifiClubWork *work, int state);
 int WIFICLUB_StateStartReplySync(WifiClubWork *work, int state);
 int WIFICLUB_StateSendReplyCode(WifiClubWork *work, int state);
 int WIFICLUB_StateShowDisconnectNotice(WifiClubWork *work, int state);
-int WIFICLUB_StateBranchOnSeatAfterNotify(WifiClubWork *work, int state);
+int WIFICLUB_StateBranchOnSeatAfterRefuse(WifiClubWork *work, int state);
 int WIFICLUB_StateOpenLeavePrompt(WifiClubWork *work, int state);
 int WIFICLUB_StatePollLeavePrompt(WifiClubWork *work, int state);
 int WIFICLUB_StateWaitSyncAndContinue(WifiClubWork *work, int state);

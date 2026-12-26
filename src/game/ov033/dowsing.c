@@ -35,7 +35,7 @@
  *   MAP_MATRIX_GetZoneIdByPos 0x02159BD4 thumb ov010
  *   GAMESYSTEM_GetMyPlayerWork 0x020120F8 thumb
  *   GAME_DATA_GetPlayerPosition 0x02012AA0 thumb
- *   GAME_DATA_GetFieldWork 0x02012974 thumb
+ *   GAME_DATA_GetMapMatrix 0x02012974 thumb
  *   ZONEDATA_IsFieldMatrix 0x02013E7C thumb
  *   ZONEDATA_IsZoneGroup118To13C 0x02013D74 thumb
  *   GFL_USE_GetSeSlot 0x02006148 thumb
@@ -98,7 +98,7 @@
  *   KEY_GetTrg 0x020362DC arm
  *   CLACT_IsActorAnimActive 0x0204B98C arm
  *   FIELD_SUBSCREEN_RequestMode 0x021A0F30 thumb ov021
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   PALANM_Create 0x02021518 thumb
  *   PALANM_SetAutoTransfer 0x02021EE4 thumb
@@ -415,7 +415,7 @@ void DOWSING_Update(DowsingWork *work, int isOn)
     gridX = (pos->x >> 4) / 4096;
     gridY = (pos->y >> 4) / 4096;
     gridZ = (pos->z >> 4) / 4096;
-    mapMatrix = GAME_DATA_GetFieldWork(GAMESYSTEM_GetGameData((struct GameSystem *)fieldSystem));
+    mapMatrix = GAME_DATA_GetMapMatrix(GAMESYSTEM_GetGameData((struct GameSystem *)fieldSystem));
     zoneId = DOWSING_ZONE_NONE;
     zoneFlag = 0;
     if (MAP_MATRIX_IsInRangeByPos(mapMatrix, pos->x, pos->z) == 1) {
@@ -852,7 +852,7 @@ void DOWSING_UpdateCloseButton(DowsingWork *work)
  */
 void DOWSING_InitFade(DowsingWork *work)
 {
-    work->fadeTaskMem = GFL_HEAP_Alloc(work->heapId, TCB_GetTaskOffset(2), 1, sDowsingFileName, 0x6DF);
+    work->fadeTaskMem = GFL_HEAP_Alloc(work->heapId, TCB_GetSystemSize(2), 1, sDowsingFileName, 0x6DF);
     work->fadeTaskSys = (struct TcbSystem *)TCB_Init(2, work->fadeTaskMem);
     work->palAnm = PALANM_Create(work->heapId);
     PALANM_SetAutoTransfer(work->palAnm, 1);

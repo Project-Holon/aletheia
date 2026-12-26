@@ -17,7 +17,7 @@
  *   MAP_REPLACE_SetFlag  0x02159F28  thumb  ov010
  *   MAP_MATRIX_Load  0x02159B94  thumb  ov010
  *   MAP_MATRIX_ApplyReplace  0x02159CC4  thumb  ov010
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   GAME_DATA_GetMyPlayerWork  0x020127A4  thumb
  *   GAME_DATA_GetPlayerZoneId  0x02012AC8  thumb
  *   ZONEDATA_GetMatrixId  0x02013B44  thumb
@@ -36,7 +36,7 @@ struct BigObj;
 struct Rec44;
 extern int MAP_MATRIX_Load(int a0, int a1, int a2, int a3);
 extern void MAP_MATRIX_ApplyReplace(u32 *a, int b, int c);
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 struct SaveBlock;
 extern void *GAME_DATA_GetMyPlayerWork(struct SaveBlock *p);
 extern u16 GAME_DATA_GetPlayerZoneId(const struct Rec44 *p);
@@ -52,7 +52,7 @@ int SCRCMD_WORK_CmdSetMapReplaceFlag(int a0, int a1)
     int q, r, s, t;
     MAP_REPLACE_SetFlag((int)p, x, y);
     if (flag != 0) {
-        q = GAME_DATA_GetFieldWork(p);
+        q = GAME_DATA_GetMapMatrix(p);
         r = GAME_DATA_GetPlayerZoneId(GAME_DATA_GetMyPlayerWork((struct SaveBlock *)p));
         s = ZONEDATA_GetMatrixId(r);
         t = SCRCMD_WORK_GetHeapId((void *)a1);

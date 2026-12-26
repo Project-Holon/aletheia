@@ -37,8 +37,8 @@
  *   G3D_CAMERA_GetCamTarget  0x02048B30  arm
  *   BILLBOARD_SetElemPos  0x0204F638  arm
  *   BILLBOARD_ACT_GetEntryElemId  0x020508C4  arm
- *   BILLBOARD_GetElemId  0x0204F5E4  arm
- *   BILLBOARD_SetElemId  0x0204F604  arm
+ *   BILLBOARD_GetElemImageIndex  0x0204F5E4  arm
+ *   BILLBOARD_SetElemImageIndex  0x0204F604  arm
  *   BILLBOARD_GetElemCell  0x0204F654  arm
  *   BILLBOARD_SetElemCell  0x0204F66C  arm
  *   BILLBOARD_SetElemScale  0x0204F684  arm
@@ -105,8 +105,8 @@ extern u32 FIELD_CAMERA_GetG3dCamera(u8 *p);
 extern void G3D_CAMERA_GetCamTarget(u32 cam, Vec *out);
 extern void BILLBOARD_SetElemPos(u8 *a0, int i, struct Trip *src);
 extern u32 BILLBOARD_ACT_GetEntryElemId(u32 a, u16 b);
-extern void BILLBOARD_GetElemId(u8 *a0, u32 i, u16 *out);
-extern void BILLBOARD_SetElemId(void *p, u32 idx, u16 *src);
+extern void BILLBOARD_GetElemImageIndex(u8 *a0, u32 i, u16 *out);
+extern void BILLBOARD_SetElemImageIndex(void *p, u32 idx, u16 *src);
 extern void BILLBOARD_GetElemCell(u32 h, u32 i, s16 *v);
 extern void BILLBOARD_SetElemCell(int p0, int p1, int p2);
 extern void BILLBOARD_SetElemScale(struct Manager0204F684 *mgr, int idx, const s16 *p12, const s16 *p14);
@@ -177,8 +177,8 @@ void FLDEFF_REFLECT_UpdateActor(u16 id, Param *p)
     rot[2] += (s16)FLDEFF_REFLECT_GetZoneRotateOffset(kind);
     rot[1] = 0;
     rot[0] = 0;
-    BILLBOARD_GetElemId((u8 *)h, i1, (u16 *)(&rot[1]));
-    BILLBOARD_SetElemId((void *)h, i2, (u16 *)(&rot[1]));
+    BILLBOARD_GetElemImageIndex((u8 *)h, i1, (u16 *)(&rot[1]));
+    BILLBOARD_SetElemImageIndex((void *)h, i2, (u16 *)(&rot[1]));
     BILLBOARD_GetElemCell(h, i1, &rot[0]);
     BILLBOARD_SetElemCell(h, i2, (int)(&rot[0]));
     BILLBOARD_SetElemScale((struct Manager0204F684 *)h, i2, &rot[3], &rot[2]);

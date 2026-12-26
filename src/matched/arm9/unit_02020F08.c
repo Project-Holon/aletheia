@@ -1,6 +1,6 @@
 /*
  * unit:     yes
- * function: FILE_UTIL_GetItemCount
+ * function: FILE_UTIL_GetItemGfxArchiveId
  * address:  0x02020F08
  * packet:   pkt_02020E60
  * region:   arm9
@@ -27,7 +27,7 @@
  *     0x50-byte handle (func_020490F4 takes the archive id in r0), and
  *     FILE_UTIL_LoadArcMember reads member `item` out of that same handle after
  *     clamping the item id to 626, the last of a/0/2/4's 627 members.
- *   - FILE_UTIL_GetItemCount answers archive id 0x19 = 25 = a/0/2/5, the item
+ *   - FILE_UTIL_GetItemGfxArchiveId answers archive id 0x19 = 25 = a/0/2/5, the item
  *     graphics archive FILE_UTIL_CreateArcTool0F34 reads icon members out of.
  *
  * FILE_UTIL_GetBankCount and FILE_UTIL_GetBaseIndex are constant 1 / constant 0 answers in
@@ -51,7 +51,7 @@ extern void *func_020490F4(unsigned int id, unsigned int heap);
 struct ArcFile;
 extern void *ARC_TOOL_LoadHandleMember(struct ArcFile *arc, u32 member, u32 heap);
 
-u32 FILE_UTIL_GetItemCount(void)
+u32 FILE_UTIL_GetItemGfxArchiveId(void)
 {
     return 0x19;
 }

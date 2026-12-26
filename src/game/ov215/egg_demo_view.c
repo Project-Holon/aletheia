@@ -57,7 +57,7 @@
  *   MCSS_GetAnimCtrl 0x02015EE8 thumb
  *   NNS_G2dRestartMCAnimation 0x02064CBC arm
  *   MCSS_ResetAnmStopFlag 0x02015E4C thumb
- *   NNS_G2dSetCellAnimationParam 0x02063000 arm
+ *   NNS_G2dSetAnimCtrlCallBackFunctor 0x02063000 arm
  *   MCSS_TOOL_SetAnimeStopCallback 0x020173B4 thumb
  *   MCSS_GetAlpha 0x02015FAC thumb
  *   MCSS_SetAlpha 0x02015FBC thumb
@@ -581,7 +581,7 @@ void EGG_DEMO_VIEW_PlayAnim(char *work,unsigned flag,int enable)
     NNS_G2dRestartMCAnimation(obj);
     MCSS_ResetAnmStopFlag(((struct EggDemoView *)work)->pokeMcss);
     if(enable) {
-        NNS_G2dSetCellAnimationParam(obj,1,work,EGG_DEMO_VIEW_OnAnimStop);
+        NNS_G2dSetAnimCtrlCallBackFunctor(obj,1,work,EGG_DEMO_VIEW_OnAnimStop);
         ((struct EggDemoView *)work)->animStopFlag=0;
     } else MCSS_TOOL_SetAnimeStopCallback((((struct EggDemoView *)work)->pokeMcss));
 }

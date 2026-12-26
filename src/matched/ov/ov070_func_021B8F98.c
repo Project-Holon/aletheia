@@ -20,7 +20,7 @@
  *   BG_SYS_FreeSlot  0x020414AC  arm
  *   BG_SYS_PushTile  0x020409B4  arm
  *   func_02040588  0x02040588  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BG_SYS_ClearSlot  0x020414EC  arm
  *   d_021BBB40     0x021BBB40  data  a4
  *   d_021BBB60     0x021BBB60  data  a4
@@ -65,7 +65,7 @@ extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type
 extern void BG_SYS_FreeSlot(int bg);
 extern void BG_SYS_PushTile(u32 layer);
 extern void func_02040588(unsigned char which, unsigned char enable);
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 extern void BG_SYS_ClearSlot(u32 i);
 
 void ITEMMENU_InitDisplayBanks(void)
@@ -100,7 +100,7 @@ void ITEMMENU_InitDisplayBanks(void)
 
     t3 = d_021BBB20;
     BG_SYS_InitBgLayer(3, &t3, 0);
-    BG_SYS_Init(3, 0, 1, 0);
+    BG_SYS_FillTiles(3, 0, 1, 0);
     BG_SYS_FreeSlot(3);
     BG_SYS_PushTile(3);
     func_02040588(3, 0);
@@ -117,6 +117,6 @@ void ITEMMENU_InitDisplayBanks(void)
     t6 = d_021BBB00;
     BG_SYS_InitBgLayer(6, &t6, 0);
     func_02040588(6, 0);
-    BG_SYS_Init(6, 0, 1, 0);
+    BG_SYS_FillTiles(6, 0, 1, 0);
     BG_SYS_ClearSlot(6);
 }

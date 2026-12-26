@@ -27,7 +27,7 @@
  *   NET_WHPIPE_GetEntryKind  0x02178098  thumb  ov014
  *   WIH_DWC_FindSlotByKey   0x020107FC  thumb
  *   WIH_DWC_IsSsidInFilterList   0x020104F8  thumb
- *   WIH_DWC_IsOpenTaggedBeacon  0x0201054C  thumb
+ *   WIH_DWC_IsOpenUntaggedBeacon  0x0201054C  thumb
  *   WIH_DWC_IsPrivacyBeacon  0x0201057C  thumb
  *
  * wih_dwc.c per-frame status poll: returns a flag word (bit 1 always set)
@@ -70,7 +70,7 @@ struct WihInfo {
 extern int  DWC_ParseWMBssDesc(u32 buf, u8 *rec, struct WihInfo *out);
 extern int  WIH_DWC_FindSlotByKey(void *key);
 extern int  WIH_DWC_IsSsidInFilterList(u8 *rec);
-extern int WIH_DWC_IsOpenTaggedBeacon(const u8 *obj);
+extern int WIH_DWC_IsOpenUntaggedBeacon(const u8 *obj);
 struct Ctx;
 extern u32  WIH_DWC_IsPrivacyBeacon(const struct Ctx *rec);
 
@@ -106,7 +106,7 @@ u32 WIH_DWC_PollStatus(void *key)
         rec = (*(u8 * *)&gWihDwc) + j * 0xC0;
         if (WIH_DWC_IsSsidInFilterList(rec)) {
             *(int *)((*(u8 * *)&gWihDwc) + 0x318) = 600;
-        } else if (WIH_DWC_IsOpenTaggedBeacon(rec)) {
+        } else if (WIH_DWC_IsOpenUntaggedBeacon(rec)) {
             *(int *)((*(u8 * *)&gWihDwc) + 0x31C) = 600;
         } else if (DWC_ParseWMBssDesc(*(u32 *)((*(u8 * *)&gWihDwc) + 0x300), rec, &info)) {
             switch (info.kind) {

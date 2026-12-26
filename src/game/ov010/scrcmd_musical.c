@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_musical.c
  * unit:     yes
- * function: SCRCMD_MUSICAL_StartMusical, SCRCMD_MUSICAL_ShowPartyMonMusical, SCRCMD_MUSICAL_GetValue, SCRCMD_MUSICAL_GetProgramInfo, SCRCMD_MUSICAL_AddOwnedProp, SCRCMD_MUSICAL_BufferString, SCRCMD_MUSICAL_ResetProgramRank, SCRCMD_MUSICAL_SelectPartyMon, SCRCMD_MUSICAL_LinkControl, SCRCMD_MUSICAL_CreateLinkWork, SCRCMD_MUSICAL_DeleteLinkWork, SCRCMD_MUSICAL_BeginCommSession, SCRCMD_MUSICAL_CloseCommSession, SCRCMD_MUSICAL_TaskStartMusical, SCRCMD_MUSICAL_TaskShowMusicalProc, SCRCMD_MUSICAL_FreeProcArgs, SCRCMD_MUSICAL_LinkProcCallback, SCRCMD_MUSICAL_WaitEntryMenuParent, SCRCMD_MUSICAL_WaitEntryMenuChild, SCRCMD_MUSICAL_WaitSetMemberCount, SCRCMD_MUSICAL_WaitSessionReady, SCRCMD_MUSICAL_WaitCommAttach, SCRCMD_MUSICAL_WaitCommIdle, SCRCMD_MUSICAL_WaitSessionFinish, SCRCMD_MUSICAL_WifiListCommand
+ * function: SCRCMD_MUSICAL_StartMusical, SCRCMD_MUSICAL_ShowPartyMonMusical, SCRCMD_MUSICAL_GetValue, SCRCMD_MUSICAL_GetProgramInfo, SCRCMD_MUSICAL_AddOwnedProp, SCRCMD_MUSICAL_BufferString, SCRCMD_MUSICAL_ResetProgramRank, SCRCMD_MUSICAL_SelectPartyMon, SCRCMD_MUSICAL_LinkControl, SCRCMD_MUSICAL_CreateLinkWork, SCRCMD_MUSICAL_DeleteLinkWork, SCRCMD_MUSICAL_BeginCommSession, SCRCMD_MUSICAL_CloseCommSession, SCRCMD_MUSICAL_TaskStartMusical, SCRCMD_MUSICAL_TaskShowMusicalProc, SCRCMD_MUSICAL_FreeProcArgs, SCRCMD_MUSICAL_LinkProcCallback, SCRCMD_MUSICAL_WaitEntryMenuParent, SCRCMD_MUSICAL_WaitEntryMenuChild, SCRCMD_MUSICAL_WaitSetMemberCount, SCRCMD_MUSICAL_WaitSessionReady, SCRCMD_MUSICAL_WaitCommAttach, SCRCMD_MUSICAL_WaitCommIdle, SCRCMD_MUSICAL_WaitSessionFinish, SCRCMD_MUSICAL_DreamWorldItemCommand
  * address:  0x0215D34C
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -409,7 +409,7 @@ int SCRCMD_MUSICAL_WaitCommIdle(ScriptVm *vm, void *scriptWork);
 
 int SCRCMD_MUSICAL_WaitSessionFinish(ScriptVm *vm, void *scriptWork);
 
-int SCRCMD_MUSICAL_WifiListCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork);
+int SCRCMD_MUSICAL_DreamWorldItemCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork);
 
 extern u8 ov112_id[];
 
@@ -1405,7 +1405,7 @@ int SCRCMD_MUSICAL_WaitSessionFinish(ScriptVm *vm, void *scriptWork)
  * sub-commands 0, 1 and 4 write a halfword result through the result
  * variable, 5 formats a value into the word set.
  */
-int SCRCMD_MUSICAL_WifiListCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork)
+int SCRCMD_MUSICAL_DreamWorldItemCommand(ScriptVm *vm, struct ScrcmdWork *scriptWork)
 {
     u32 cmd;
     u16 *resultVar;

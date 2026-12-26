@@ -135,7 +135,7 @@
  *   BG_SYS_Update  0x020419E4  arm  arm9
  *   G2x_SetBlendBrightness_  0x0207D658  arm  arm9
  *   GFL_USE_AddMainTask  0x020056A0  thumb  arm9
- *   TCB_GetTaskOffset  0x02030CB0  arm  arm9
+ *   TCB_GetSystemSize  0x02030CB0  arm  arm9
  *   TCB_Init  0x02030CBC  arm  arm9
  */
 #include "worldtrade_types.h"
@@ -439,7 +439,7 @@ int WORLDTRADE_ProcInit(void *proc, int *seq, WorldtradeArgs *args)
     g_02203F80 = p;
     p->tradeMon = WORLDTRADE_ADAPTER_AllocHeapBuf(0x48);
     p->procSys = PROCSYS_Create(0x48);
-    p->recMem = GFL_HEAP_Alloc(0x48, TCB_GetTaskOffset(8), 0, PM_LANG_JA(str_02203AF8, str_ja_02203AD8), PM_SRC_LINE(0xA1, 0xA0));
+    p->recMem = GFL_HEAP_Alloc(0x48, TCB_GetSystemSize(8), 0, PM_LANG_JA(str_02203AF8, str_ja_02203AD8), PM_SRC_LINE(0xA1, 0xA0));
     p->rec_p = TCB_Init(8, p->recMem);
     WORLDTRADE_ADAPTER_InitPrinter(&p->printer, (uptr)args->statusConfig);
     p->words = WORDSET_Create(0xB, 0x40, 0x48);

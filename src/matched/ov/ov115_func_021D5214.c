@@ -11,7 +11,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_SetPlaneVisible 0x02040588 arm
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   d_021D6404 0x021D6404 data a4
  *   d_021D6344 0x021D6344 data a4
@@ -31,7 +31,7 @@ extern const BgTemplate d_021D6404, d_021D6344, d_021D64E4, d_021D6504;
 extern void BG_SYS_InitBgLayer(u32 bgId, const struct BgTemplate *tmpl, u32 type);
 extern void BG_SYS_SetPlaneVisible(unsigned char which, unsigned char enable);
 extern void BG_SYS_PushTile(u8);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern void BG_SYS_SetTileEntry(u8, int, int, int, u8, u8, u8);
 
 void WIFILOGIN_DISP_InitBgLayersD(void *unused, unsigned long base)
@@ -46,7 +46,7 @@ void WIFILOGIN_DISP_InitBgLayersD(void *unused, unsigned long base)
     t1 = d_021D6344;
     BG_SYS_InitBgLayer((u8)id1, &t1, 0);
     BG_SYS_SetPlaneVisible(id1, 1);
-    BG_SYS_Init(id1, 0, 1, 0);
+    BG_SYS_FillTiles(id1, 0, 1, 0);
     BG_SYS_SetTileEntry(id1, 0, 0, 0, 32, 32, 17);
     BG_SYS_PushTile(id1);
     id2 = base + 2;

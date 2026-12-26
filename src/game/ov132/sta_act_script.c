@@ -24,7 +24,7 @@
  *   STA_ACT_SCRIPT_AddScript 0x021FAC74 thumb ov132
  *   STA_ACT_SCRIPT_AddScriptFromTable 0x021FAD0C thumb ov132
  *   STA_ACTING_GetActorSystem 0x021F9DA0 thumb ov132
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   NNS_FndInitList 0x02060468 arm
  *   d_021FDCEC 0x021FDCEC data ov132 a4
@@ -142,7 +142,7 @@ void *STA_ACT_SCRIPT_Create(u32 heap, void *owner)
     p = GFL_HEAP_Alloc(heap, sizeof(struct ScriptSystem), 0, d_021FDCEC, 0x3f);
     ((struct ScriptSystem *)p)->heapId = heap;
     ((struct ScriptSystem *)p)->scene = owner;
-    ((struct ScriptSystem *)p)->tcbBuffer = GFL_HEAP_Alloc(((struct ScriptSystem *)p)->heapId, TCB_GetTaskOffset(16), 0, d_021FDCEC, 0x43);
+    ((struct ScriptSystem *)p)->tcbBuffer = GFL_HEAP_Alloc(((struct ScriptSystem *)p)->heapId, TCB_GetSystemSize(16), 0, d_021FDCEC, 0x43);
     ((struct ScriptSystem *)p)->tcb = TCB_Init(16, ((struct ScriptSystem *)p)->tcbBuffer);
     NNS_FndInitList(&((struct ScriptSystem *)p)->taskList, 0);
     for (; i < 10; i++) ((struct ScriptSystem *)p)->scripts[i] = 0;

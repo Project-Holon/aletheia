@@ -74,7 +74,7 @@ void WIFIBATTLEMATCH_NET_GdbRequest(struct WifiBattleMatchNetCtx *obj, u32 targe
 int WIFIBATTLEMATCH_NET_GdbGetMyRecords(struct WifiBattleMatchNetCtx *obj);
 void WIFIBATTLEMATCH_NET_GdbShutdown(struct WifiBattleMatchNetCtx *obj);
 void WIFIBATTLEMATCH_NET_SetupGdbRecord(struct WifiBattleMatchNetCtx *ctx);
-void WIFIBATTLEMATCH_NET_GdbSortByName(int count, SAKEField **recs, void *userArg);
+void WIFIBATTLEMATCH_NET_GdbRecvRecords(int count, SAKEField **recs, void *userArg);
 void WIFIBATTLEMATCH_NET_GdbCopyFieldsA(int count, SAKEField **fields, void *arg, int n);
 void WIFIBATTLEMATCH_NET_GdbCopyFieldsB(int count, SAKEField **fields, void *arg, int n);
 void WIFIBATTLEMATCH_NET_GdbCopyFieldC(int count, SAKEField **recs, void *dst, int nfields);

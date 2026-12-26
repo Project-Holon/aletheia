@@ -10,7 +10,7 @@ u32 APP_ENV_IsRunOnTwl(void);
 int APP_ENV_HasParentalControlBits(void);
 BOOL APP_ENV_IsWirelessAvailable(void);
 u32 APP_ENV_IsEulaAgreed(void);
-void APP_ENV_GetOwnerColorAndBirthMonth(u8 *outBirthMonth, u8 *outBirthDay);
+void APP_ENV_GetOwnerBirthday(u8 *outBirthMonth, u8 *outBirthDay);
 /* END mkheaders: generated region */
 
 #endif

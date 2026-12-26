@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_FlyEventMain
+ * function: MOVE_POKEMON_SurfEventMain
  * address: 0x0215EB18
  * packet: pkt_ov010_0215EB18
  * region: ov010
@@ -25,7 +25,7 @@ extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern u32 GAME_DATA_GetEventWork(const struct BigObj *p);
 extern int SCRIPT_SYS_ChangeScriptEvent(int a0, int a1, int a2, int a3);
 extern int SCRIPT_WORK_SetParams(int a, int b, int c, int d, u16 e);
-int MOVE_POKEMON_FlyEventMain(void *a, int *state, void *b)
+int MOVE_POKEMON_SurfEventMain(void *a, int *state, void *b)
 {
     int h;
     int t;

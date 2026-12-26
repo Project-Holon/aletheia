@@ -36,7 +36,7 @@
  *   PMSI_PARAM_GetInputMode 0x02024144 thumb
  *   PMSI_PARAM_GetUiInputMode 0x0202421C thumb
  *   PMSI_PARAM_GetResult 0x02024168 thumb
- *   TCB_GetTaskOffset 0x02030CB0 arm
+ *   TCB_GetSystemSize 0x02030CB0 arm
  *   TCB_Init 0x02030CBC arm
  *   PMS_INPUT_DATA_Create 0x021B95A0 thumb ov110
  *   PMS_INPUT_VIEW_Create 0x021B9A50 thumb ov110
@@ -399,7 +399,7 @@ struct PmsInput *PMS_INPUT_Create(struct Proc *proc, struct PmsiParam *param)
     input->uiInputMode = PMSI_PARAM_GetUiInputMode(input->param);
     PMSI_PARAM_GetResult(input->param, input->words, (u16 *)&input->sentence);
     if (input->inputMode == PMS_INPUT_MODE_SENTENCE) PMS_INPUT_InitSentenceCursor(&input->sentenceCursor, &input->sentence);
-    taskBuf = GFL_HEAP_Alloc(41, TCB_GetTaskOffset(5), 0, gPmsInputFileName, PM_SRC_LINE(579, 550));
+    taskBuf = GFL_HEAP_Alloc(41, TCB_GetSystemSize(5), 0, gPmsInputFileName, PM_SRC_LINE(579, 550));
     input->taskBuf = taskBuf;
     input->tasks = TCB_Init(5, taskBuf);
     input->data = PMS_INPUT_DATA_Create(41, input->param);

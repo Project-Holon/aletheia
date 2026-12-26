@@ -99,7 +99,7 @@
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   CLACT_VBlankSystem 0x0204A648 arm
  *   gIrcBattleMatchVramBanks 0x021BB6F0 data a4
  *   gIrcBattleMatchDispConfig 0x021BB6B0 data a4
@@ -958,7 +958,7 @@ void IRCBATTLEMATCH_SetupDisplay(IrcBattleMatchWork *work) {
  {BgTemplate bg=gIrcBattleMatchBgTemplate1;BG_SYS_InitBgLayer(1,&bg,0);BG_SYS_SetTileEntry(1,0,0,0,32,32,17);BG_SYS_PushTile(1);}
  {BgTemplate bg=gIrcBattleMatchBgTemplate4;BG_SYS_InitBgLayer(4,&bg,0);BG_SYS_SetTileEntry(4,0,0,0,32,32,17);}
  {BgTemplate bg=gIrcBattleMatchBgTemplate5;BG_SYS_InitBgLayer(5,&bg,0);BG_SYS_SetTileEntry(5,0,0,0,32,32,17);BG_SYS_PushTile(5);}
- {BgTemplate bg=gIrcBattleMatchBgTemplate6;BG_SYS_InitBgLayer(6,&bg,0);BG_SYS_Init(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,32,17);BG_SYS_PushTile(6);}
+ {BgTemplate bg=gIrcBattleMatchBgTemplate6;BG_SYS_InitBgLayer(6,&bg,0);BG_SYS_FillTiles(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,32,17);BG_SYS_PushTile(6);}
  {BgTemplate bg=gIrcBattleMatchBgTemplate7;BG_SYS_InitBgLayer(7,&bg,0);BG_SYS_SetTileEntry(7,0,0,0,32,32,17);BG_SYS_PushTile(7);}
 }
 

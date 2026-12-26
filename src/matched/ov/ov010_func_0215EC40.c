@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_CreateDiveEvent
+ * function: MOVE_POKEMON_CreateSweetScentEvent
  * address:  0x0215EC40
  * packet:   pkt_0215EC40
  * region:   ov010
@@ -28,7 +28,7 @@ struct Obj12315 {
 
 extern void *SWEET_SCENT_CreateEvent(void *, void *, u8);
 
-void *MOVE_POKEMON_CreateDiveEvent(u16 *a, void *b)
+void *MOVE_POKEMON_CreateSweetScentEvent(u16 *a, void *b)
 {
     return SWEET_SCENT_CreateEvent(((struct Obj12315 *)b)->f8, ((struct Obj12315 *)b)->f10, *a);
 }

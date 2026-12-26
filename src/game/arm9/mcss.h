@@ -111,7 +111,7 @@ void MCSS_LoadResourceShared(McssSys *sys, u32 index, const McssAddWork *addWork
 void MCSS_TransTextureTask(struct TcbTask *taskHandle, void *taskWork);
 void MCSS_TransPaletteTask(struct TcbTask *taskHandle, void *taskWork);
 void MCSS_InitAnimCtrl(McssWork *work, int kind);
-void MCSS_InitEdgeColor(void);
+void MCSS_InitMaterialColor(void);
 void MCSS_UpdatePaletteFade(McssSys *sys, McssWork *work);
 void MCSS_FreeResource(McssWork *work);
 void MCSS_DeleteTextureTask(void *taskHandle);

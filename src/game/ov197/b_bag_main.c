@@ -68,7 +68,7 @@
  *   BGWINFRM_ShowFrame 0x0202CC58 thumb
  *   BGWINFRM_HideFrame 0x0202CC70 thumb
  *   BG_SYS_SetSubPlaneVisible 0x02043598 arm
- *   FILE_UTIL_GetItemCount 0x02020F08 thumb
+ *   FILE_UTIL_GetItemGfxArchiveId 0x02020F08 thumb
  *   FILE_UTIL_Get 0x02020E60 thumb
  *   CLACT_RegisterCharacter 0x0204A6C8 arm
  *   CLACT_RegisterPalette 0x0204ABF0 arm
@@ -1106,7 +1106,7 @@ void B_BAG_MAIN_RegisterItemChars(char *p)
     int a;
     if((((struct BagWork *)p)->itemData)->mode==1) {item=(unsigned)ITEM_GFX_GetItemId(0);first=3;second=4;}
     else {first=1;item=1;second=2;}
-    arc=ARC_TOOL_CreateHandle(FILE_UTIL_GetItemCount(),(u16)(((((struct BagWork *)p)->itemData)->heapId&0x7fff)|0x8000));
+    arc=ARC_TOOL_CreateHandle(FILE_UTIL_GetItemGfxArchiveId(),(u16)(((((struct BagWork *)p)->itemData)->heapId&0x7fff)|0x8000));
     for(i=0;i<7;i++) {
         ((struct BagWork *)p)->charHandles[i]=CLACT_RegisterCharacter(arc,FILE_UTIL_Get(item,first),0,1,(((struct BagWork *)p)->itemData)->heapId);
         ((struct BagWork *)p)->paletteHandles[i]=CLACT_RegisterPalette(arc,FILE_UTIL_Get(item,second),1,(u16)(i*32),(((struct BagWork *)p)->itemData)->heapId);
@@ -1126,7 +1126,7 @@ void B_BAG_MAIN_LoadItemGraphic(char *p,u16 item,unsigned slot,unsigned offset)
     void *arc;
     void *data,*buffer;
     if(((struct BagMenu *)q)->mode==1) {first=3;second=4;} else {first=1;second=2;}
-    arc=ARC_TOOL_CreateHandle(FILE_UTIL_GetItemCount(),(u16)((((struct BagMenu *)q)->heapId&0x7fff)|0x8000));
+    arc=ARC_TOOL_CreateHandle(FILE_UTIL_GetItemGfxArchiveId(),(u16)((((struct BagMenu *)q)->heapId&0x7fff)|0x8000));
     buffer=ARC_UTIL_LoadScreenDataFromHandle((void *)arc,FILE_UTIL_Get(item,first),0,(&data),(((struct BagWork *)p)->itemData)->heapId);
     CLACT_TransferCharacter(((struct BagWork *)p)->charHandles[slot],data);
     GFL_HEAP_Free(buffer);
@@ -1139,10 +1139,10 @@ void B_BAG_MAIN_LoadItemPalette(char *p,unsigned item,unsigned slot)
     struct BagMenu *q=((struct BagWork *)p)->itemData;
     unsigned archive;
     if(((struct BagMenu *)q)->mode==1) {
-        archive=FILE_UTIL_GetItemCount();
+        archive=FILE_UTIL_GetItemGfxArchiveId();
         ARC_UTIL_UploadPaletteFromArchiveWhole(archive,FILE_UTIL_Get(item,4),5,slot*32,32,((struct BagMenu *)q)->heapId);
     } else {
-        archive=FILE_UTIL_GetItemCount();
+        archive=FILE_UTIL_GetItemGfxArchiveId();
         ARC_UTIL_UploadPaletteFromArchiveWhole(archive,FILE_UTIL_Get(item,2),5,slot*32,32,((struct BagMenu *)q)->heapId);
     }
 }

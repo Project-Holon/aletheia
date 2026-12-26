@@ -37,10 +37,10 @@ void TRCARD_SYS_BuildProfile(TrainerCardProfile *out, void *save, int mode, int 
 ViewWork *TRCARD_SYS_CreateViewWork(void *cardData, u32 heapId, void *profile);
 EditWork *TRCARD_SYS_CreateEditWork(void *cardData, u8 *profile, u32 heapId);
 int TRCARD_SYS_CountStars(void *save);
-int TRCARD_SYS_ScrCmdSetRecordFlag36(void *unused, void *scriptCtx);
+int TRCARD_SYS_ScrCmdSetTimeEffectPending(void *unused, void *scriptCtx);
 int TRCARD_SYS_ScrCmdStartFieldProc(void *unused, void *scriptCtx);
 int TRCARD_SYS_ScrCmdRunScriptTask(void *unused, void *scriptCtx);
-void TRCARD_SYS_SetRecordFlag36(void *gameSystem);
+void TRCARD_SYS_SetTimeEffectPending(void *gameSystem);
 /* END mkheaders: generated region */
 
 #endif

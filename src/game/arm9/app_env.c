@@ -1,7 +1,7 @@
 /*
  * file:     app_env.c
  * unit:     yes
- * function: APP_ENV_IsRunOnTwl, APP_ENV_HasParentalControlBits, APP_ENV_IsWirelessAvailable, APP_ENV_IsEulaAgreed, APP_ENV_GetOwnerColorAndBirthMonth
+ * function: APP_ENV_IsRunOnTwl, APP_ENV_HasParentalControlBits, APP_ENV_IsWirelessAvailable, APP_ENV_IsEulaAgreed, APP_ENV_GetOwnerBirthday
  * address:  0x0202EB0C
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -39,7 +39,7 @@ BOOL APP_ENV_IsWirelessAvailable(void);
 
 u32 APP_ENV_IsEulaAgreed(void);
 
-void APP_ENV_GetOwnerColorAndBirthMonth(u8 *outFavoriteColor, u8 *outBirthMonth);
+void APP_ENV_GetOwnerBirthday(u8 *outFavoriteColor, u8 *outBirthMonth);
 
 /*
  * A pool-word-and-bx tail call into an ARM SDK entry point
@@ -96,7 +96,7 @@ u32 APP_ENV_IsEulaAgreed(void)
  * as the base of the two loads, which is what a named local rather than
  * a re-taken address looks like here.
  */
-void APP_ENV_GetOwnerColorAndBirthMonth(u8 *outBirthMonth, u8 *outBirthDay)
+void APP_ENV_GetOwnerBirthday(u8 *outBirthMonth, u8 *outBirthDay)
 {
     OSOwnerInfo info;
 

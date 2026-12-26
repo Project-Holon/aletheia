@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_StartSkillOnTarget
+ * function: MOVE_POKEMON_CreateFlyEvent
  * address:  0x0215EC54
  * packet:   pkt_0215EC54
  * region:   ov010
@@ -23,7 +23,7 @@ typedef unsigned int u32;
 extern int GAME_BEACON_SEARCH_SetCountValue();
 extern int FLD_WIPE_3DOBJ_CreateMapChangeEvent();
 
-int MOVE_POKEMON_StartSkillOnTarget(int a0, int a1, int a2)
+int MOVE_POKEMON_CreateFlyEvent(int a0, int a1, int a2)
 {
     int t4;
     int t5;

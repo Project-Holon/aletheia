@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "NNS_G2dSetCellAnimationParam",
+   "name": "NNS_G2dSetAnimCtrlCallBackFunctor",
    "address": "0x02063000",
    "kind": "game",
    "region": "arm9",

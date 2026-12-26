@@ -17,7 +17,7 @@
  *   STRBUF_Create 0x020457B0 arm
  *   WORDSET_CreateDefault 0x0201EC64 thumb
  *   BG_SYS_SetTileEntry 0x02041300 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   func_020496E4 0x020496E4 arm
  *   BTLV_EFFECT_GetPalanm 0x021F86E0 thumb ov094
  *   PALANM_LoadArcPaletteToSlotAt 0x020215EC thumb
@@ -50,7 +50,7 @@ extern signed char MSG_SPEED_GetWaitForSpeed(u32);
 extern struct U16Vec *STRBUF_Create(u32, u32);
 extern struct WordSet *WORDSET_CreateDefault(u32);
 extern void BG_SYS_SetTileEntry(u32, int, int, int, u8, u8, u8);
-extern void BG_SYS_Init(u32, u32, u32, u32);
+extern void BG_SYS_FillTiles(u32, u32, u32, u32);
 extern u32 func_020496E4(u32, u32, u32, u32, u32, u16);
 extern int BTLV_EFFECT_GetPalanm(void);
 extern void PALANM_LoadArcPaletteToSlotAt(struct PalAnmSlot *, u32, u32, u32, u32, u32, u16, u16);
@@ -74,7 +74,7 @@ u8 *PDC_MSG_Create(void *a, void *b, void *c, u32 heap)
     *(struct U16Vec * *)&((struct Obj01704 *)p)->f2C = STRBUF_Create(0x100, heap);
     *(struct WordSet * *)&((struct Obj01704 *)p)->f30 = WORDSET_CreateDefault(heap);
     BG_SYS_SetTileEntry(1, 0, 0, 0, 32, 32, 17);
-    BG_SYS_Init(1, 0, 1, 0);
+    BG_SYS_FillTiles(1, 0, 1, 0);
     idx = func_020496E4(11, 89, 1, 0, 0, ((struct Obj01704 *)p)->f44);
     PALANM_LoadArcPaletteToSlotAt((struct PalAnmSlot *)BTLV_EFFECT_GetPalanm(), 11, 90, ((struct Obj01704 *)p)->f44, 0, 32, 0, 0);
     *(u32 *)&((struct Obj01704 *)p)->f1C = BMP_WIN_Create(1, 1, 19, 30, 4, 0, 0);

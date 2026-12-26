@@ -41,7 +41,7 @@
  *   MAP_MATRIX_GetCount  0x02159BFC  thumb  ov010
  *   MAP_MATRIX_GetMapGrid  0x02159C20  thumb  ov010
  *   MAP_MATRIX_SetSize  0x02159C00  thumb  ov010
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   gFieldG3dMapperMapTypeTable     0x021D3DDC  data
  *   FIELD_G3D_MAP_Create  0x02169148  thumb  ov010
  *   FIELD_G3D_MAP_OpenArchive  0x0216937C  thumb  ov010
@@ -443,7 +443,7 @@ int FIELD_G3D_MAPPER_AppendMatrix(FieldMap *fieldMap, FieldG3dMapper *mapper, st
     mapper->gridWidth = newWidth;
     mapper->gridDepth = newDepth;
     mapper->blockCount = newCount;
-    MAP_MATRIX_SetSize(GAME_DATA_GetFieldWork(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(fieldMap))), newWidth, newDepth);
+    MAP_MATRIX_SetSize(GAME_DATA_GetMapMatrix(GAMESYSTEM_GetGameData(FIELDMAP_GetGameSystem(fieldMap))), newWidth, newDepth);
     GFL_HEAP_Free(newGrid);
     return 1;
 }

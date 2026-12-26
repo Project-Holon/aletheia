@@ -78,16 +78,16 @@ struct GameData {
     struct Location *specialLocation;
     struct Location *escapeLocation;
     struct Location  warpLocation;
-    struct BagCursor *mapMatrix;
+    struct BagCursor *bagCursor;
     void            *myItem;
     void            *myParty;
     struct Config   *config;
     u32             *boxManager;
     struct WifiList *wifiList;
-    struct BgmInfoTable *bagCursor;
+    struct BgmInfoTable *bgmInfoTable;
     void            *occupyInfo;
     void            *eventWork;
-    struct MapMatrix *fieldWork;
+    struct MapMatrix *mapMatrix;
     struct FieldSoundSystem *bgmInfo;
     void            *moveModelSys;
     unsigned int     lastBattleResult;
@@ -171,7 +171,7 @@ struct BattleSetupParam {
     struct GameData         *gameData;
     struct Config           *config;
     void                    *myItem;
-    struct BagCursor        *mapMatrix;
+    struct BagCursor        *bagCursor;
     void                    *zukanWork;
     void                    *trainerRecord;
     struct CommPlayerSupport *pmsWork;

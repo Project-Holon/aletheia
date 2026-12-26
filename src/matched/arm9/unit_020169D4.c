@@ -10,7 +10,7 @@
  * lang:     c99
  * isa:      thumb
  * status:   EXACT
- * function: MCSS_InitEdgeColor
+ * function: MCSS_InitMaterialColor
  *
  * alias: a direct write of a fixed 32-bit value to a hardware register pair
  * at 0x040004C0: the low word gets the full constant, the high word (at
@@ -19,12 +19,12 @@
  *
  * Verified with:
  *   python tools/match.py one --src src/matched/unit_020169D4.c \
- *       --func MCSS_InitEdgeColor --addr 0x020169D4 --cc 1.1p1 --thumb
+ *       --func MCSS_InitMaterialColor --addr 0x020169D4 --cc 1.1p1 --thumb
  */
 
 typedef unsigned int u32;
 
-void MCSS_InitEdgeColor(void)
+void MCSS_InitMaterialColor(void)
 {
     u32 v = 0x4210FFFF;
     *(volatile u32 *)0x040004C0 = v;

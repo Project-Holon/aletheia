@@ -14,7 +14,7 @@
  *   BG_SYS_FreeSlot  0x020414AC  arm
  *   BG_SYS_PushTile  0x020409B4  arm
  *   func_02040588  0x02040588  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BG_SYS_SetTileEntry  0x02041300  arm
  *   sBgTemplateMain0     0x021D40A0  data  ov021  a4
  *   sBgTemplateMain1     0x021D40C0  data  ov021  a4
@@ -38,7 +38,7 @@ extern void BG_SYS_FreeSlot(int);
 typedef unsigned int   u32;
 extern void BG_SYS_PushTile(u32 index);
 extern void func_02040588(unsigned char which, unsigned char enable);
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 extern void BG_SYS_SetTileEntry(int, int, int, int, int, int, int);
 
 void IRCBATTLEMENU_InitBgLayers(void *a0)
@@ -70,7 +70,7 @@ void IRCBATTLEMENU_InitBgLayers(void *a0)
     t5 = sBgTemplateSub1;
     BG_SYS_InitBgLayer(5, (const struct BgTemplate *)(&t5), 0);
     func_02040588(5, 1);
-    BG_SYS_Init(5, 0, 1, 0);
+    BG_SYS_FillTiles(5, 0, 1, 0);
     BG_SYS_SetTileEntry(5, 0, 0, 0, 0x20, 0x20, 0x11);
     BG_SYS_PushTile(5);
 

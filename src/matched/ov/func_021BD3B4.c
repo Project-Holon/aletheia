@@ -11,17 +11,17 @@
  *
  * symbols:
  *   ZKND_TBAR_IsKeyAnimActive 0x021BD43C  thumb  ov208
- *   ZKND_TBAR_GetButtonSound 0x021BD868  thumb  ov208
+ *   ZKND_TBAR_IsPressedAnim 0x021BD868  thumb  ov208
 
- * Calls ZKND_TBAR_IsKeyAnimActive then ZKND_TBAR_GetButtonSound.
+ * Calls ZKND_TBAR_IsKeyAnimActive then ZKND_TBAR_IsPressedAnim.
  */
 
 
 extern void *ZKND_TBAR_IsKeyAnimActive(void *mgr, int key);
-extern int ZKND_TBAR_GetButtonSound(const void *p);
+extern int ZKND_TBAR_IsPressedAnim(const void *p);
 
 int ZKND_TBAR_IsButtonAnimActive(void *mgr, int key)
 {
-    return ZKND_TBAR_GetButtonSound(ZKND_TBAR_IsKeyAnimActive(mgr, key));
+    return ZKND_TBAR_IsPressedAnim(ZKND_TBAR_IsKeyAnimActive(mgr, key));
 }
 

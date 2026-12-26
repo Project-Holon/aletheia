@@ -132,7 +132,7 @@ u32 BTL_MAIN_GetOpponentClient(struct BtlMain *main, int clientId, int nth);
 void BTL_MAIN_RemoveItemFromBag(struct BtlMain *main, u32 clientId, u32 itemId);
 void BTL_MAIN_AddItemToBag(struct BtlMain *main, u8 clientId, u32 itemId);
 void *BTL_MAIN_GetMyItem(struct BtlMain *main);
-struct BagCursor *BTL_MAIN_GetMapMatrix(struct BtlMain *main);
+struct BagCursor *BTL_MAIN_GetBagCursor(struct BtlMain *main);
 int BTL_MAIN_IsRecordingActive(struct BtlMain *main);
 u8 BTL_MAIN_GetOwnsSlots(struct BtlMain *main);
 int BTL_MAIN_ReturnZero(struct BtlMain *main, int unused);

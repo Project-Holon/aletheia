@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_IRC_WIRELESS_GetBeaconCompare",
+   "name": "GFL_NET_IRC_WIRELESS_GetBeaconSize",
    "address": "0x0203E458",
    "kind": "game",
    "region": "arm9",

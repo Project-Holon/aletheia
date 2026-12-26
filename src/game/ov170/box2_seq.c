@@ -380,7 +380,7 @@
  *   APP_ICON_GetTypePaletteOffset 0x020275EC thumb
  *   CLACT_SetActorPaletteOffset 0x0204B6F4 arm
  *   FILE_UTIL_Get 0x02020E60 thumb
- *   FILE_UTIL_GetItemCount 0x02020F08 thumb
+ *   FILE_UTIL_GetItemGfxArchiveId 0x02020F08 thumb
  *   ARC_UTIL_LoadScreenDataFromArchive 0x02049E34 arm
  *   CLACT_GetActorCharacterIndex 0x0204B7F0 arm
  *   CLACT_TransferCharacter 0x0204A9D0 arm
@@ -10211,10 +10211,10 @@ void BOX2_SEQ_SetSlotCharacter(char *w, unsigned item)
     void *a;
     void *b;
     void *q;
-    q = ARC_UTIL_LoadScreenDataFromArchive(FILE_UTIL_GetItemCount(), FILE_UTIL_Get(item, 1), 0, (void *)(uptr)(&a), 0x4C);
+    q = ARC_UTIL_LoadScreenDataFromArchive(FILE_UTIL_GetItemGfxArchiveId(), FILE_UTIL_Get(item, 1), 0, (void *)(uptr)(&a), 0x4C);
     CLACT_TransferCharacter(CLACT_GetActorCharacterIndex(((BoxWork *)w)->actors[10]), a);
     GFL_HEAP_Free((void *)q);
-    q = ARC_UTIL_LoadPaletteBlockFromArchive(FILE_UTIL_GetItemCount(), FILE_UTIL_Get(item, 2), (void *)(uptr)(&b), 0x4C);
+    q = ARC_UTIL_LoadPaletteBlockFromArchive(FILE_UTIL_GetItemGfxArchiveId(), FILE_UTIL_Get(item, 2), (void *)(uptr)(&b), 0x4C);
     CLACT_TransferPalette(CLACT_GetActorPaletteIndex(((BoxWork *)w)->actors[10]), b, 1);
     GFL_HEAP_Free((void *)q);
 }

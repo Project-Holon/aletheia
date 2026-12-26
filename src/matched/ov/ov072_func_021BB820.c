@@ -65,7 +65,7 @@
  *   func_02049658  0x02049658  arm
  *   func_020498F4  0x020498F4  arm
  *   func_02049B40  0x02049B40  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   ARC_TOOL_DeleteHandle  0x02049238  arm
  *   sTownMapGrhDispConfig     0x021BBBCC  data  a4
  *   sTownMapGrhBgTable     0x021BBC28  data  a4
@@ -99,7 +99,7 @@ extern void func_02049B68(void *a, u32 b, u32 c, u32 d, u32 e, u16 f);
 extern u32 func_02049658(void *, u32, u32, u32, u32, u32, u16);
 extern void func_020498F4(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u16 g);
 extern void func_02049B40(u32 a, u32 b, u32 c, u32 d, u32 e, u16 f);
-extern void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index);
+extern void BG_SYS_FillTiles(u32 layer, u32 value, u32 count, u32 index);
 extern void ARC_TOOL_DeleteHandle(void *h);
 
 void TOWNMAP_GRH_InitBgLayers(void *p, u16 heap)
@@ -130,6 +130,6 @@ void TOWNMAP_GRH_InitBgLayers(void *p, u16 heap)
     func_020498F4(h, 0xf, 5, 0, 0, 0, heap);
     func_02049B40(0x17, 5, 0, 0x1c0, 0x20, heap);
     func_02049B40(0x17, 5, 4, 0x1c0, 0x20, heap);
-    BG_SYS_Init((int)1, (int)0, (int)1, (int)0);
+    BG_SYS_FillTiles((int)1, (int)0, (int)1, (int)0);
     ARC_TOOL_DeleteHandle(h);
 }

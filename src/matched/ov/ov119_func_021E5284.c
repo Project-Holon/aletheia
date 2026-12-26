@@ -13,7 +13,7 @@
  * symbols:
  *   POKETRADE_2D_SetDisplayConfig 0x021E57E8 thumb ov119
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
- *   BG_SYS_Init 0x02040C14 arm
+ *   BG_SYS_FillTiles 0x02040C14 arm
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   BG_SYS_PushTile 0x020409B4 arm
  *   func_020490F4 0x020490F4 arm
@@ -32,7 +32,7 @@ typedef unsigned char u8;
 typedef struct BgTemplate { u32 a,b,bufSize,d; u8 e,f,g,h; u32 i; u8 j,k,l,m; u32 n; } BgTemplate;
 extern const BgTemplate gSummaryBgTemplate6,gSummaryBgTemplate7;
 extern void POKETRADE_2D_SetDisplayConfig(int),BG_SYS_InitBgLayer(u32,const BgTemplate *,u32);
-extern void BG_SYS_Init(u32,u32,u32,u32),BG_SYS_SetTileEntry(u32,int,int,int,u8,u8,u8),BG_SYS_PushTile(u32);
+extern void BG_SYS_FillTiles(u32,u32,u32,u32),BG_SYS_SetTileEntry(u32,int,int,int,u8,u8,u8),BG_SYS_PushTile(u32);
 extern void *func_020490F4(u32 id, u32 heap);
 extern void func_02049B68(void *a, u32 b, u32 c, u32 d, u32 e, u16 f);
 extern u32 func_02049658(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u16 g);
@@ -43,7 +43,7 @@ void POKETRADE_2D_SetupSummaryBgs(char *p,int mode)
  BgTemplate a,b;
  void *v;
  POKETRADE_2D_SetDisplayConfig(1);p[0x11ec]=1;
- a=gSummaryBgTemplate6;BG_SYS_InitBgLayer(6,&a,0);BG_SYS_Init(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,24,17);BG_SYS_PushTile(6);
+ a=gSummaryBgTemplate6;BG_SYS_InitBgLayer(6,&a,0);BG_SYS_FillTiles(6,0,1,0);BG_SYS_SetTileEntry(6,0,0,0,32,24,17);BG_SYS_PushTile(6);
  b=gSummaryBgTemplate7;BG_SYS_InitBgLayer(7,&b,2);
  if(mode==0) {
   v=func_020490F4(0x67,((struct Obj02829 *)p)->f5F4);

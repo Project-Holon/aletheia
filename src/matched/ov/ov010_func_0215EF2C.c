@@ -1,5 +1,5 @@
 /*
- * function: MOVE_POKEMON_CheckSweetScent
+ * function: MOVE_POKEMON_CheckChatter
  * address: 0x0215EF2C
  * packet: pkt_ov010_0215EF2C
  * region: ov010
@@ -13,7 +13,7 @@
  */
 extern int MOVE_POKEMON_IsSkillUsable(int a0, int a1);
 typedef enum { FALSE, TRUE } Bool;
-int MOVE_POKEMON_CheckSweetScent(void *p)
+int MOVE_POKEMON_CheckChatter(void *p)
 {
     return MOVE_POKEMON_IsSkillUsable((int)p, 9) != 0 ? FALSE : TRUE;
 }

@@ -1,5 +1,5 @@
 /*
- * function: DWC_RAP_GetVchatState
+ * function: DWC_RAP_GetVoiceLevel
  * address: 0x02156B68
  * packet: pkt_ov009_02156B68
  * region: ov009
@@ -12,7 +12,7 @@
  *   VCT_MAIN_GetVoiceLevel 0x021AF210 thumb ov013
  */
 extern int VCT_MAIN_GetVoiceLevel(void);
-int DWC_RAP_GetVchatState(char *a0)
+int DWC_RAP_GetVoiceLevel(char *a0)
 {
     return VCT_MAIN_GetVoiceLevel();
 }

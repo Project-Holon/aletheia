@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   GAME_DATA_GetFieldWork  0x02012974  thumb
+ *   GAME_DATA_GetMapMatrix  0x02012974  thumb
  *   ZONEDATA_GetLocationVec  0x020141E0  thumb
  *   MAP_MATRIX_IsInRangeByPos  0x02159C48  thumb  ov010
  *   MAP_MATRIX_GetZoneIdByPos  0x02159BD4  thumb  ov010
@@ -22,7 +22,7 @@ typedef struct Vec { int x, y, z; } Vec;
 
 typedef unsigned int   u32;
 struct BigObj;
-extern u32 GAME_DATA_GetFieldWork(const struct BigObj *p);
+extern u32 GAME_DATA_GetMapMatrix(const struct BigObj *p);
 struct Rec020141E0;
 struct Vec020141E0;
 extern void ZONEDATA_GetLocationVec(const struct Rec020141E0 *p, struct Vec020141E0 *out);
@@ -37,7 +37,7 @@ u32 FIELDMAP_CheckZoneBoundary(char *p)
     int r;
 
     q = p + 0xd4;
-    m = (void *)GAME_DATA_GetFieldWork(((struct Obj19497 *)p)->f8);
+    m = (void *)GAME_DATA_GetMapMatrix(((struct Obj19497 *)p)->f8);
     ZONEDATA_GetLocationVec((const struct Rec020141E0 *)q, (struct Vec020141E0 *)(&v));
     if (MAP_MATRIX_IsInRangeByPos((int)m, v.x, v.z) == 1) {
         r = MAP_MATRIX_GetZoneIdByPos((int)m, v.x, v.z);

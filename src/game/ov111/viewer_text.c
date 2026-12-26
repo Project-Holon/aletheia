@@ -17,7 +17,7 @@
  *   BMP_WIN_Create  0x020450F0  arm
  *   BMP_WIN_GetBmp  0x02045770  arm
  *   BMP_Clear  0x02043B5C  arm
- *   BG_SYS_Init  0x02040C14  arm
+ *   BG_SYS_FillTiles  0x02040C14  arm
  *   BMP_MENUWORK_LoadCharAndPltt  0x0201F5BC  thumb
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
  *   BG_SYS_MarkTileDirty  0x02041B6C  arm
@@ -316,7 +316,7 @@ void VIEWER_TEXT_Init(ViewerWork *p)
         p->bg[i] = (void *)BMP_WIN_Create(tbl[i][0], tbl[i][1], tbl[i][2], tbl[i][3], tbl[i][4], tbl[i][5], 1);
         BMP_Clear(BMP_WIN_GetBmp(p->bg[i]), 0);
     }
-    BG_SYS_Init(7, 0, 1, 0);
+    BG_SYS_FillTiles(7, 0, 1, 0);
     BMP_MENUWORK_LoadCharAndPltt(4, 0x31, 0xD, p->charVariant, p->heap);
     ARC_UTIL_UploadPaletteFromArchiveWhole(0x17, 5, 4, 0x1C0, 0x20, p->heap);
     BG_SYS_MarkTileDirty(7);

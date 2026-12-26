@@ -27,7 +27,7 @@
  * FILE_UTIL_Get_1014 <- FILE_UTIL_Get_0FE4 <- FILE_UTIL_LoadItemRecord: three separate functions
  * here name the item archive id 0x18 as a plain immediate
  * (FILE_UTIL_CreateItemArcHandle's handle open, FILE_UTIL_LoadItemRecord's one-shot member read) and
- * two name the item graphics archive 0x19 (FILE_UTIL_GetItemCount answers it as a
+ * two name the item graphics archive 0x19 (FILE_UTIL_GetItemGfxArchiveId answers it as a
  * constant, FILE_UTIL_LoadItemRecord reads members of it).  Archive ids are the
  * decimal spelling of the a/X/Y/Z path, so 0x18 = 24 = a/0/2/4 and
  * 0x19 = 25 = a/0/2/5.
@@ -116,7 +116,7 @@ u32 FILE_UTIL_Get(u32 item, u32 which)
     return 0;
 }
 
-u32 FILE_UTIL_GetItemCount(void)
+u32 FILE_UTIL_GetItemGfxArchiveId(void)
 {
     return 0x19;
 }

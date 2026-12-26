@@ -1,7 +1,7 @@
 /*
  * file:     field_encount_st.c
  * unit:     yes
- * function: FIELD_ENCOUNT_ST_LoadEncountData, FIELD_ENCOUNT_ST_Create, FIELD_ENCOUNT_ST_Delete, FIELD_ENCOUNT_ST_GetEffectEncount, FIELD_ENCOUNT_ST_ResetGimmickState
+ * function: FIELD_ENCOUNT_ST_LoadEncountData, FIELD_ENCOUNT_ST_Create, FIELD_ENCOUNT_ST_Delete, FIELD_ENCOUNT_ST_LoadEffectEncount, FIELD_ENCOUNT_ST_ResetGimmickState
  * address:  0x0215E2B8
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -66,7 +66,7 @@ void *FIELD_ENCOUNT_ST_Create(u32 heapId);
 
 void FIELD_ENCOUNT_ST_Delete(void *encountState);
 
-void FIELD_ENCOUNT_ST_GetEffectEncount(struct FieldMap *fieldMap);
+void FIELD_ENCOUNT_ST_LoadEffectEncount(struct FieldMap *fieldMap);
 
 FieldGimmickWork *FIELD_ENCOUNT_ST_ResetGimmickState(struct GameData *gameData);
 
@@ -112,7 +112,7 @@ void FIELD_ENCOUNT_ST_Delete(void *encountState)
 }
 
 /* Loads the effect encounter setting (EFFECT_ENCOUNT_LoadSetting) of the field encounter work of `fieldMap`; returns nothing. */
-void FIELD_ENCOUNT_ST_GetEffectEncount(struct FieldMap *fieldMap)
+void FIELD_ENCOUNT_ST_LoadEffectEncount(struct FieldMap *fieldMap)
 {
     FieldEncount *obj;
 

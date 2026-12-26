@@ -8,13 +8,13 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   FILE_UTIL_GetItemCount 0x02020F08 thumb
+ *   FILE_UTIL_GetItemGfxArchiveId 0x02020F08 thumb
  *   FILE_UTIL_Get 0x02020E60 thumb
  *   func_02049B40 0x02049B40 arm
  */
 #include "../include/Obj01075.h"
 #include "../include/Obj10833.h"
-extern unsigned FILE_UTIL_GetItemCount(void);
+extern unsigned FILE_UTIL_GetItemGfxArchiveId(void);
 extern unsigned FILE_UTIL_Get(unsigned,unsigned);
 extern void func_02049B40(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned short);
 void B_BAG_MAIN_LoadItemPalette(char *p,unsigned item,unsigned slot)
@@ -22,10 +22,10 @@ void B_BAG_MAIN_LoadItemPalette(char *p,unsigned item,unsigned slot)
     char *q=*(char * *)&((struct Obj01075 *)p)->f0;
     unsigned archive;
     if(((struct Obj10833 *)q)->f8==1) {
-        archive=FILE_UTIL_GetItemCount();
+        archive=FILE_UTIL_GetItemGfxArchiveId();
         func_02049B40(archive,FILE_UTIL_Get(item,4),5,slot*32,32,((struct Obj10833 *)q)->fC);
     } else {
-        archive=FILE_UTIL_GetItemCount();
+        archive=FILE_UTIL_GetItemGfxArchiveId();
         func_02049B40(archive,FILE_UTIL_Get(item,2),5,slot*32,32,((struct Obj10833 *)q)->fC);
     }
 }

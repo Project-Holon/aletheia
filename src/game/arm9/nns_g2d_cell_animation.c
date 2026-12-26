@@ -1,7 +1,7 @@
 /*
  * file:     nns_g2d_cell_animation.c
  * unit:     yes
- * function: NNS_G2dResetCellAnimation, NNS_G2dSetCellAnimationBank, NNS_G2dSetCellAnimationParam, NNS_G2dSetCellAnimationParamTagged, NNS_G2dIsCellAnimationBoundingBox
+ * function: NNS_G2dResetCellAnimation, NNS_G2dSetCellAnimationBank, NNS_G2dSetAnimCtrlCallBackFunctor, NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame, NNS_G2dIsCellAnimationBoundingBox
  * address:  0x02062F90
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -34,8 +34,8 @@
 #include "nns_g2d_load.h"
 void NNS_G2dResetCellAnimation(AnimCtrl *pAnimCtrl);
 void NNS_G2dSetCellAnimationBank(CellAnim *anim, void *bank);
-void NNS_G2dSetCellAnimationParam(CellAnim *anim, int type, void *param, AnimCallBackFunc func);
-void NNS_G2dSetCellAnimationParamTagged(CellAnim *anim, void *param, AnimCallBackFunc func, u16 frameIdx);
+void NNS_G2dSetAnimCtrlCallBackFunctor(AnimCtrl *ctrl, int type, void *param, AnimCallBackFunc func);
+void NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame(AnimCtrl *ctrl, void *param, AnimCallBackFunc func, u16 frameIdx);
 s32 NNS_G2dIsCellAnimationBoundingBox(CellAnim *anim);
 
 static inline BOOL IsForward_(const AnimCtrl *pAnimCtrl)
@@ -79,28 +79,28 @@ void NNS_G2dSetCellAnimationBank(CellAnim *anim, void *bank)
     NNS_G2dResetCellAnimation(&anim->animCtrl);
 }
 
-void NNS_G2dSetCellAnimationParam(CellAnim *anim, int type, void *param, AnimCallBackFunc func)
+void NNS_G2dSetAnimCtrlCallBackFunctor(AnimCtrl *ctrl, int type, void *param, AnimCallBackFunc func)
 {
-    anim->animCtrl.callBack.pFunc = func;
-    anim->animCtrl.callBack.param = param;
-    anim->animCtrl.callBack.type = type;
-    anim->animCtrl.callBack.frameIdx = 0;
+    ctrl->callBack.pFunc = func;
+    ctrl->callBack.param = param;
+    ctrl->callBack.type = type;
+    ctrl->callBack.frameIdx = 0;
 }
 
 /*
  * *
- * The variant of NNS_G2dSetCellAnimationParam that pins the kind word at +0x20 to 2 and takes
+ * The variant of NNS_G2dSetAnimCtrlCallBackFunctor that pins the kind word at +0x20 to 2 and takes
  * the u16 tag as an argument instead of clearing it.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/NNS_G2dSetCellAnimationParamTagged.c  *       --func NNS_G2dSetCellAnimationParamTagged --addr 0x02063018 --cc 1.1p1
+ *   python tools/match.py one --src src/matched/NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame.c  *       --func NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame --addr 0x02063018 --cc 1.1p1
  */
-void NNS_G2dSetCellAnimationParamTagged(CellAnim *anim, void *param, AnimCallBackFunc func, u16 frameIdx)
+void NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame(AnimCtrl *ctrl, void *param, AnimCallBackFunc func, u16 frameIdx)
 {
-    anim->animCtrl.callBack.type = 2;
-    anim->animCtrl.callBack.pFunc = func;
-    anim->animCtrl.callBack.param = param;
-    anim->animCtrl.callBack.frameIdx = frameIdx;
+    ctrl->callBack.type = 2;
+    ctrl->callBack.pFunc = func;
+    ctrl->callBack.param = param;
+    ctrl->callBack.frameIdx = frameIdx;
 }
 
 /*

@@ -15,7 +15,7 @@
  *   BTLV_EFFECT_GetMcss  0x021F8694  thumb  ov094
  *   BTLV_EFFECT_RegisterTask  0x021F896C  thumb  ov094
  *   BTLV_EFFECT_DeleteTask  0x021F89BC  thumb  ov094
- *   BTLV_EFFVM_StartSeVolumeTweenTask  0x021FE410  thumb  ov094
+ *   BTLV_EFFVM_StartBgmVolumeTweenTask  0x021FE410  thumb  ov094
  *   BTLV_EFFVM_FindFreeSeSlot  0x021FE4D0  thumb  ov094
  *   BTLV_EFFVM_WaitVoiceTaskMain  0x021FE8D8  thumb  ov094
  *   BTLV_MCSS_PlayCry  0x02200218  thumb  ov094
@@ -44,7 +44,7 @@ extern char d_0220AE68[];
 extern int BTLV_EFFECT_GetMcss(void);
 extern int BTLV_EFFVM_FindFreeSeSlot(char *p);
 extern int BTLV_MCSS_PlayCry(char *w, int a, int b, int c, int d, int e, int f);
-extern void BTLV_EFFVM_StartSeVolumeTweenTask(Obj *o, int a, int b, int n);
+extern void BTLV_EFFVM_StartBgmVolumeTweenTask(Obj *o, int a, int b, int n);
 typedef unsigned int   u32;
 extern void *func_02030734(u32 heapId, u32 size, int clear, const char *site, u16 tag);
 extern int func_02030DA8(int owner, void *fn, void *arg, int n);
@@ -63,7 +63,7 @@ void BTLV_EFFVM_SeModulationTaskMain(void *h, Req *r)
     slot = BTLV_EFFVM_FindFreeSeSlot((char *)r->obj);
     *(int *)((char *)r->obj + 0x26c + slot * 4) =
         BTLV_MCSS_PlayCry((char *)BTLV_EFFECT_GetMcss(), r->a1, r->a2, r->a3, r->a4, r->a5, r->a6);
-    BTLV_EFFVM_StartSeVolumeTweenTask(r->obj, 0x7f000, 0x6b000, 10);
+    BTLV_EFFVM_StartBgmVolumeTweenTask(r->obj, 0x7f000, 0x6b000, 10);
     if (!r->obj->fl.f10) {
         cell = func_02030734((u16)(((u16)((struct Obj21693 *)((char *)r->obj))->f238 & 0x7fff) | 0x8000), 4, 0, d_0220AE68, 0x1e6d);
         *cell = r->obj;

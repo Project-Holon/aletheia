@@ -1,6 +1,6 @@
 /*
  * unit:     no
- * function: GFL_NET_IRC_WIRELESS_GetBeaconCompare
+ * function: GFL_NET_IRC_WIRELESS_GetBeaconSize
  * address:  0x0203E458
  * packet:   pkt_0203DA7C
  * region:   arm9
@@ -16,7 +16,7 @@
 #include "../include/G_Ctx.h"
 
 extern struct Ctx *gNetIrcWirelessLink;
-void *GFL_NET_IRC_WIRELESS_GetBeaconCompare(void *arg)
+void *GFL_NET_IRC_WIRELESS_GetBeaconSize(void *arg)
 {
     void *r;
     if (gNetIrcWirelessLink == 0)

@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_MUSICAL_WifiListCommand
+ * function: SCRCMD_MUSICAL_DreamWorldItemCommand
  * address:  0x0215E1C0
  * packet:   pkt_ov010_0215E1C0
  * region:   ov010
@@ -61,7 +61,7 @@ extern void SCRIPT_SYS_CallEvent(void *a, void *b);
 extern void *SCRIPT_WORK_GetWordSet(void *p);
 extern void WORDSET_SetSlotFromMsg118(struct WordSet *p, u32 i, u32 v);
 
-int SCRCMD_MUSICAL_WifiListCommand(void *c, void *vm)
+int SCRCMD_MUSICAL_DreamWorldItemCommand(void *c, void *vm)
 {
     u32 cmd;
     u16 *dst;
