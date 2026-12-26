@@ -174,7 +174,8 @@ extern int (*const d_02203C1C[])(WorldtradeWork *);
 int WORLDTRADE_ENTER_CallStateHandler(WorldtradeWork *p) { int prevState,result;prevState=p->state_i;result=d_02203C1C[prevState](p);if(prevState!=p->state_i){p->subStep=0;p->stepTimer=0;}return result; }
 
 /*
- * Run the three teardown steps, then report 4 while the +0x10 handle is gone.
+ * Exit steps: clear the planes, move to the next screen (WORLDTRADE_AdvanceScreenId), and report 4 when
+ * the screen number at +0x10 is 0 (no next screen).
  */
 u32 WORLDTRADE_ENTER_Exit(WorldtradeWork *p)
 {
@@ -239,7 +240,7 @@ int WORLDTRADE_ENTER_InitDwcTrade(WorldtradeWork *p)
 }
 
 /*
- * Hand the object over, clear the +0xf8c slot and latch 1.
+ * Ask the server for its state (DPW_TR_GetServerStateAsync), clear the timer and answer 1.
  */
 int WORLDTRADE_ENTER_StateStartConnect(WorldtradeWork *p)
 {
@@ -249,7 +250,7 @@ int WORLDTRADE_ENTER_StateStartConnect(WorldtradeWork *p)
 }
 
 /*
- * 18-slot switch on the 0x021C86A8 index (case value = index + 15, bound 17):
+ * 18-slot switch on the DPW_TR_GetAsyncResult result (case value = result + 15, bound 17):
  * index 14 returns 1, and four separate case groups (15, 13+16, 0+3, 1+12)
  * each call WORLDTRADE_DeleteTimeIcon and archive n at +0x38 before returning 2; the
  * remaining indexes fall through to the shared tail (one more WORLDTRADE_DeleteTimeIcon)
@@ -518,7 +519,7 @@ u32 WORLDTRADE_ENTER_StateAbortConnect(WorldtradeWork *p)
 }
 
 /*
- * Reset the object, latch state 0 and set the +0xeb4 slot to 1.
+ * Delete the time icon, go to state 0 and set the +0xeb4 slot to 1.
  */
 int WORLDTRADE_ENTER_StateExit(WorldtradeWork *p)
 {

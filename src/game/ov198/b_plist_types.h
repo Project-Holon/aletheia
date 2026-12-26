@@ -119,7 +119,7 @@ struct B_PlistWork {
     u8    animTimer;            /* 0x1E99 palette animation timer */
     u8    animKind;             /* 0x1E9A palette animation kind */
     struct { u8 low : 4; u8 mode : 3; u8 active : 1; } animFlags; /* 0x1E9B */
-    void *fontSmall; /* 0x1E9C GF_FONT_Create_EC64 result */
+    void *fontSmall; /* 0x1E9C small font, GF_FONT_Create result */
     void *msgBank;              /* 0x1EA0 message bank */
     void *wordSet;              /* 0x1EA4 WORDSET used to format text */
     void *strBuf; /* 0x1EA8 string buffer the formatted text goes to */

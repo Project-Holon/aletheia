@@ -5,7 +5,7 @@
 
 /*
  * Shared musical shot records for ov112. Used by musical_shot_sys.c (owner)
- * and musical_mcss.c (MUSICAL_MCSS_DrawLabel). Requires u8, u16, u32 and s16
+ * and musical_mcss.c. Requires u8, u16, u32 and s16
  * to be defined before inclusion.
  */
 

@@ -2,7 +2,7 @@
 #define PDC_TYPES_H
 /*
  * ov098 symbol Pokemon item screen (pdc.c, pdc_main.c, pdc_msg.c): types shared by the three files.
- * PdcArgs is built by the caller (PDC_Create), PdcProc is the work of the PROCSYS proc,
+ * PdcArgs is built by the caller (PDC_CreateArgs), PdcProc is the work of the PROCSYS proc,
  * PdcSys is the screen work, PdcMsg is the message window with its fade blend.
  */
 
@@ -40,7 +40,7 @@ struct Proc;
 #define PDC_MSG_NEXT_PAGE 5
 #define PDC_MSG_DONE 6
 
-/* Arguments the caller gives to the screen (0x20 bytes, PDC_Create). */
+/* Arguments the caller gives to the screen (0x20 bytes, PDC_CreateArgs). */
 struct PdcArgs {
     struct GameData *gameData;
     struct PokemonParam *mon;

@@ -127,7 +127,7 @@ u16 MAP_ATTR_GetTerrainId(u32 attr)
 
 /*
  * Terrain-attribute accessor: the high half of the tile attribute word,
- * the flag half.  bit 0 is the passable flag (MAP_ATTR_IsBlocked), bit 1 selects
+ * the flag half.  bit 0 set means blocked (MAP_ATTR_IsBlocked), bit 1 selects
  * the alternate encounter-effect set (enceff.c at 0x021CF6CE), bit 2 gates
  * the terrain-class switch in MAP_ATTR_GetEncounterEffectKind.
  */

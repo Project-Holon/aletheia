@@ -117,7 +117,8 @@ void MUSICAL_SHOT_Init(struct MusicalShot *shot)
  * 162 bytes, 0x0200A864..0x0200A906, 11 functions, six of which carry no
  * label in the generated listing.
  *
- * The object is a 0x34C-byte record holding thirty 0x1C-byte entries
+ * The infrared ranking record (struct IrcRankSave, the IRC_RANKING_ functions
+ * here) is a 0x34C-byte record holding thirty 0x1C-byte entries
  * followed by one word of flags; 30 * 0x1C is 0x348, which is exactly the
  * offset IRC_RANKING_GetLastSlot reads that word at, so the array length and the
  * record size check against each other.  Each entry carries a packed word at

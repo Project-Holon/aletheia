@@ -570,9 +570,10 @@ void POKETRADE_DEMO_DOWN_LoadUnitResources(TradeWork *work)
 }
 
 /*
- * Teardown of the three sub-buffers at +0x8a8/+0x88c/+0x8bc (their base
- * 0x8a8 is the single pool word) plus the +0xb0 pointer hung off the +0xc
- * record; every slot clears to zero. Non-SDK deps are the matched ov118
+ * Releases the registered character, palette and cell animation
+ * (CLACT_ReleaseCharacter / ReleasePalette / ReleaseCellAnim, ids at
+ * +0x8a8/+0x88c/+0x8bc, base 0x8a8 the single pool word) and deletes the
+ * actor at +0xb0 of the +0xc record; every slot clears to zero. Non-SDK deps are the matched ov118
  * POKETRADE_DEMO_DOWN_ReleaseUnit callers' targets; this is the first callee of POKETRADE_DEMO_MIDDLE_StepEndScene.
  *
  * Addresses are Black-image addresses.

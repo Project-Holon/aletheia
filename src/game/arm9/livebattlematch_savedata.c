@@ -109,8 +109,9 @@ void LIVEBATTLEMATCH_SAVE_AddCounter(u8 *keys, u32 index, int delta)
 /*
  * A whole translation unit, matched as one byte range.
  *
- * alias: three accessors on an array of 6-byte records that starts 0xa bytes
- * into the object, indexed by "id mod 10".  LIVEBATTLEMATCH_SAVE_GetOpponentMac reads a record out,
+ * alias: three accessors on an array of 8-byte records that starts 0xa bytes
+ * into the object, indexed by "id mod 10"; the first 6 bytes of a record
+ * are the opponent's MAC address.  LIVEBATTLEMATCH_SAVE_GetOpponentMac reads a record out,
  * LIVEBATTLEMATCH_SAVE_SetOpponentMac stores one in, and LIVEBATTLEMATCH_SAVE_SetOpponentResultByte writes a single byte field at
  * +0x10 past an extra caller-given offset from the same slot.  Each divides
  * by 10 for the remainder only; the

@@ -136,9 +136,9 @@ void *SOCLi_GetCtrlPipe(struct SOCLSocket *socket, struct SOCLiCommandPacket *b)
 }
 
 /*
- * Runs one helper with a flag derived from bit 0 of the object's byte 0xd
- * (defaulting to 1 for a null object); on a zero result runs a teardown and
- * returns -0x29, otherwise 0.
+ * Sends a command packet to the message queue (OS_SendMessage), blocking
+ * when bit 0 of the packet's blockFlag is set or the packet is null.  When
+ * the queue is full the packet is freed and -0x2A returned, otherwise 0.
  */
 int SOCLi_SendCommandPacket(void *queue, struct SOCLiCommandPacket *packet)
 {

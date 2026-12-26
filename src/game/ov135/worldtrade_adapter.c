@@ -509,7 +509,7 @@ void WORLDTRADE_ADAPTER_CreateMail(void *mon, u32 heap)
 }
 
 /*
- * Allocate a 0x48-byte block and hand it to the writer, then free the block.
+ * Build a Pokemon from the box data (heap 0x48), put its nickname in word set slot `slot`, then free it.
  */
 void WORLDTRADE_ADAPTER_CreateMonFromBox(void *wordSet, u32 slot, void *boxMon)
 {
@@ -520,7 +520,7 @@ void WORLDTRADE_ADAPTER_CreateMonFromBox(void *wordSet, u32 slot, void *boxMon)
 }
 
 /*
- * Create the table entry and register the 0x47 callback against it.
+ * Allocate a buffer the size of a party Pokemon (line tag 0x47).
  */
 void *WORLDTRADE_ADAPTER_AllocHeapBuf(u32 heap)
 {
@@ -528,7 +528,7 @@ void *WORLDTRADE_ADAPTER_AllocHeapBuf(u32 heap)
 }
 
 /*
- * Hand the size guess back to the main writer with the caller's handle.
+ * Copy a party Pokemon from `src` to `dst`.
  */
 void WORLDTRADE_ADAPTER_CopyMon(const void *src, struct PokemonParam *dst)
 {
@@ -552,7 +552,7 @@ void WORLDTRADE_ADAPTER_ClearWindowScreen(void *win, int kind)
 }
 
 /*
- * Encode one record through the two stage helpers and flush it to the writer.
+ * Make a new string of message `msgId` with its tags filled in from the word set.
  */
 struct Strbuf *WORLDTRADE_ADAPTER_CreateString(struct WordSet *wordSet, struct MsgBank *bank, u32 msgId, u32 heapId)
 {
@@ -565,7 +565,7 @@ struct Strbuf *WORLDTRADE_ADAPTER_CreateString(struct WordSet *wordSet, struct M
 }
 
 /*
- * Create the 0x48 sub-object, register the handle and hand it to the callback.
+ * Build a party Pokemon from the box data (heap 0x48), copy it to `dst` and free it.
  */
 void WORLDTRADE_ADAPTER_CopyBoxMon(u8 *p, struct PokemonParam *dst)
 {
@@ -612,7 +612,7 @@ void WORLDTRADE_ADAPTER_InitPrinter(Printer *ctx, u32 arg)
 }
 
 /*
- * Free every buffer the object owns and blank the 0x13c-byte tail.
+ * Delete the printer's key cursor, print queue, font and task list, then clear the whole printer.
  */
 void WORLDTRADE_ADAPTER_ExitPrinter(Printer *p)
 {

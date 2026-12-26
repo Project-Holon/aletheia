@@ -9,20 +9,20 @@
  * isa:      arm
  * status:   EXACT
  *
- * sdk:      PMi_InsertPostSleepCallbackEx (libspi.TWL.HYB.a pm.o)
+ * sdk:      PMi_InsertPreSleepCallbackEx (libspi.TWL.HYB.a pm.o)
  *
  * symbols:
- *   PMi_PostSleepCallbackList      0x0215301C  data
+ *   PMi_PreSleepCallbackList      0x0215301C  data
  *   PMi_InsertList                 0x0208C6FC  arm
  */
 
 struct PMiGenCallbackInfo;
 
-extern struct PMiGenCallbackInfo *PMi_PostSleepCallbackList;
+extern struct PMiGenCallbackInfo *PMi_PreSleepCallbackList;
 
 void PMi_InsertList(struct PMiGenCallbackInfo **listp, struct PMiGenCallbackInfo *info, int priority, int method);
 
 void PMi_InsertPreSleepCallbackEx(struct PMiGenCallbackInfo *info, int priority)
 {
-    PMi_InsertList(&PMi_PostSleepCallbackList, info, priority, 0);
+    PMi_InsertList(&PMi_PreSleepCallbackList, info, priority, 0);
 }

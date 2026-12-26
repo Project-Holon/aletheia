@@ -5,7 +5,7 @@
  * Owner header for the Guru2 (union room spinning-disc trade game) objects.
  * One struct per real object, sizes from the allocation calls:
  *   Guru2Entry    36 bytes, allocated by the entry proc init
- *   Guru2Session  36 bytes, allocated by Guru2Session_Create
+ *   Guru2Session  36 bytes, allocated by GURU2_SessionCreate
  *   Guru2Comm     88 bytes (two 0x1BE4-byte buffers hang off it)
  * The game work (0xDAC bytes) is struct Guru2Game; the lobby work (0x4874
  * bytes) is struct Guru2Lobby in ov137_types.h.

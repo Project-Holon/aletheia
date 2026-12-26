@@ -693,7 +693,7 @@ GXVRam GX_DisableBankForOBJ(void)
 }
 
 /*
- * sdk:      GX_ResetBankForBGExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
+ * sdk:      GX_DisableBankForBGExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
  */
 GXVRam GX_DisableBankForBGExtPltt(void)
 {
@@ -702,7 +702,7 @@ GXVRam GX_DisableBankForBGExtPltt(void)
 }
 
 /*
- * sdk:      GX_ResetBankForOBJExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
+ * sdk:      GX_DisableBankForOBJExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
  */
 GXVRam GX_DisableBankForOBJExtPltt(void)
 {
@@ -749,7 +749,7 @@ GXVRam GX_DisableBankForSubBG(void){ return (GXVRam)disableBankForX_((u16 *)((in
 GXVRam GX_DisableBankForSubOBJ(void){ return (GXVRam)disableBankForX_((u16 *)((int)0x2150E60)); }
 
 /*
- * sdk:      GX_ResetBankForSubBGExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
+ * sdk:      GX_DisableBankForSubBGExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
  */
 GXVRam GX_DisableBankForSubBGExtPltt(void)
 {
@@ -758,7 +758,7 @@ GXVRam GX_DisableBankForSubBGExtPltt(void)
 }
 
 /*
- * sdk:      GX_ResetBankForSubOBJExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
+ * sdk:      GX_DisableBankForSubOBJExtPltt (libgx.TWL.HYB.a gx_vramcnt.o)
  */
 GXVRam GX_DisableBankForSubOBJExtPltt(void)
 {

@@ -393,7 +393,7 @@ void WORLDTRADE_DETAIL_SetupBgPlanes(void)
 }
 
 /*
- * Poke the channel-selection helper with 0, 1, 2, 3 in turn.
+ * Free the buffers of BG layers 0 to 3.
  */
 void WORLDTRADE_DETAIL_ExitBgPlanes(void)
 {

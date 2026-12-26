@@ -1839,8 +1839,9 @@ void WIFICLUB_StartVoiceChat(WifiClubWork *work)
 
 
 /*
- * Invite start: the parent seat shows the invite message and waits for the yes/no menu;
- * the child seat shows the wait message and starts the time icon.
+ * Invite start: stops new connections, then the child seat (GFL_NET_IsParentAid() == 0)
+ * shows the invite message and opens the yes/no menu; the parent seat shows the wait
+ * message and starts the time icon.
  */
 int WIFICLUB_StateStartInvite(WifiClubWork *work, int result)
 {
@@ -2069,8 +2070,9 @@ int WIFICLUB_StateWaitKeyRetry(WifiClubWork *work, int result)
 
 
 /*
- * Scene pick follow-up shared by the three stubs below: the parent shows the scene message
- * (message id table indexed by the picked scene) and the child waits for the sync.
+ * Scene pick follow-up shared by the three stubs below: the child (GFL_NET_IsParentAid() == 0)
+ * shows the scene message (message id table indexed by the picked scene) and opens the
+ * yes/no menu; the parent shows the wait message and waits for the sync.
  */
 int WIFICLUB_ShowScenePrompt(WifiClubWork *work, int result)
 {
@@ -3358,7 +3360,7 @@ int WIFICLUB_StateShowDisconnectNotice(WifiClubWork *work, int state)
 }
 
 
-/* Notifies the net layer, then the child waits and the parent syncs. */
+/* Stops new connections (GFL_NET_SetAcceptConnection 0), then the child shows the leave prompt and the parent the wait message. */
 int WIFICLUB_StateBranchOnSeatAfterNotify(WifiClubWork *work, int state)
 {
     int noFlag;
@@ -4875,7 +4877,7 @@ int WIFICLUB_StateLobbyConnected(WifiClubWork *work,int procState)
 /*
  * State handler: checks the member picked by the cursor.
  * Waits for the sound slot, then starts the request when the member is valid.
- * The member change count is stored with base + index + 0x24 arithmetic to avoid an indexed store.
+ * The member's status change count is stored in memberChangeCount[memberIndex].
  */
 int WIFICLUB_StateCheckPeerSelection(WifiClubWork *work, int procState)
 {

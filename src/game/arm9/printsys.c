@@ -660,8 +660,8 @@ void PRINTSYS_PrintColor(struct Bmp *bmp, u32 x, s16 y, struct Strbuf *str, stru
  *
  * note:     156 bytes including five pool words, one function
  *
- * printsys.c's render-context set-up: it records the surface and the string,
- * picks the blitter, packs the pen position into two ten bit fields of the
+ * printsys.c's render-context set-up: it records the bitmap and the font,
+ * picks the blitter (4bpp or 8bpp by the bitmap's tile size), packs the pen position into two ten bit fields of the
  * word at +4 and snapshots the current text colour into +0xC and +0xE.
  *
  * The two blitter addresses are the reason this is parked.  0x0201CA2C and

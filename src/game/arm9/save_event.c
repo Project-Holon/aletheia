@@ -88,7 +88,10 @@ void SAVE_EVENT_Write(void *gameData, u32 mode, const struct MyStatus *record, u
 }
 
 /*
- * Seven-way mode switch around a POKE_TOOL_DecodeBoxParam / POKE_TOOL_EncodeBoxParam bracket.
+ * Writes the met and egg data of a box Pokemon for one of seven ways of
+ * getting it (mode), between POKE_TOOL_DecodeBoxParam and POKE_TOOL_EncodeBoxParam.
+ * `eventId` is a location id, `record` the trainer (MyStatus) to write as
+ * the original trainer.
  * Closed in wave 16: the 129-byte residue was NOT an allocator tie but the
  * source's gotos.  Every case is written out in full (no shared labels) and
  * case 2's guard carries the call run in BOTH arms; 1.1p1's own
@@ -141,7 +144,7 @@ void SAVE_EVENT_WriteMode(struct SaveData *save, u32 mode, const struct MyStatus
     POKE_TOOL_EncodeBoxParam((struct BoxPokemon *)save, savedFlag);
 }
 
-/* Stores today's RTC date into save variables 0x92 to 0x94. */
+/* Stores today's date as the Pokemon's met date (fields 0x92 to 0x94). */
 void SAVE_EVENT_StoreTodayDate(struct SaveData *save)
 {
     RTCDate date;
@@ -168,7 +171,7 @@ void SAVE_EVENT_ClearVariant(struct SaveData *save, u32 variant)
     SAVE_EVENT_StoreVariant(save, 0, 0, 0, 0, variant);
 }
 
-/* Stores the event id with today's date into the given variant. */
+/* Stores the location with today's date as the egg data (variant 0) or the met data (variant 1). */
 void SAVE_EVENT_WriteEventIdWithDate(struct SaveData *save, u32 eventId, u32 variant)
 {
     RTCDate date;
@@ -182,9 +185,11 @@ void SAVE_EVENT_WriteEventIdWithDate(struct SaveData *save, u32 eventId, u32 var
 }
 
 /*
- * Installs the four save variables of one variant (event id, year, month,
- * day).  The base index is the variant flag plus 0x95 for the event id,
- * then that same flag times three plus 0x8f/0x90/0x91 for the date.
+ * Stores a location and a date as the Pokemon's egg data (variant 0: egg
+ * location 0x95, egg date 0x8F to 0x91) or met data (variant 1: met
+ * location 0x96, met date 0x92 to 0x94).  The base index is the variant
+ * flag plus 0x95 for the location, then that same flag times three plus
+ * 0x8f/0x90/0x91 for the date.
  */
 void SAVE_EVENT_StoreVariant(struct SaveData *save, u32 eventId, u32 year, u32 month, u32 day, u32 variant)
 {
@@ -198,8 +203,8 @@ void SAVE_EVENT_StoreVariant(struct SaveData *save, u32 eventId, u32 year, u32 m
 }
 
 /*
- * Reads the four save variables of one variant and hands them, with the
- * opposite variant, to SAVE_EVENT_StoreVariant (copies a variant to the other one).
+ * Reads the location and date of one variant (egg or met data) and stores
+ * them as the other one through SAVE_EVENT_StoreVariant.
  */
 void SAVE_EVENT_CopyVariant(struct SaveData *save, u32 variant)
 {
@@ -217,8 +222,8 @@ void SAVE_EVENT_CopyVariant(struct SaveData *save, u32 variant)
 }
 
 /*
- * Stores the record's name (variable 0x8d), key (0x9a) and kind (7) and
- * frees the name string.
+ * Makes the trainer in `record` the Pokemon's original trainer: name
+ * (field 0x8d), gender (0x9a) and trainer id (7), then frees the name string.
  */
 void SAVE_EVENT_StoreRecord(struct SaveData *save, const struct MyStatus *record, u32 index)
 {
@@ -232,7 +237,7 @@ void SAVE_EVENT_StoreRecord(struct SaveData *save, const struct MyStatus *record
     STRBUF_Delete(name);
 }
 
-/* Copies save variable 0x9e into 0x99. */
+/* Stores the Pokemon's level (field 0x9e) as its met level (0x99). */
 void SAVE_EVENT_CopyDoneFlag(struct SaveData *save)
 {
     u32 value = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x9e, 0);
@@ -241,8 +246,9 @@ void SAVE_EVENT_CopyDoneFlag(struct SaveData *save)
 }
 
 /*
+ * Sets the Pokemon's origin game (field 0x77) to this version, PM_VERSION_ID.
  * Unlabelled 12-byte Thumb leaf (a tail call through a pool word to
- * POKE_TOOL_SetBoxValue with id 0x77, value 0x15) after SAVE_EVENT_CopyDoneFlag; filed as the
+ * POKE_TOOL_SetBoxValue) after SAVE_EVENT_CopyDoneFlag; filed as the
  * witness for SAVE_EVENT_WriteMode's call at +0x58, the only branch to it
  * image-wide.
  */
@@ -257,9 +263,10 @@ int SAVE_EVENT_IsStageDone(void *gameData, int stage)
 }
 
 /*
- * Nonzero when the save variables match the expected state of the given
- * stage (0 to 7): variable 5, the event id (0x96), the done flag (0x6d),
- * the count from POKE_TOOL_IsBoxShiny and whether any of the date variables is set.
+ * Nonzero when the Pokemon matches what case `stage` (0 to 7) expects: the
+ * species (field 5), the met location (0x96), the fateful encounter flag
+ * (0x6d), whether it is shiny (POKE_TOOL_IsBoxShiny), and no egg data (any
+ * of the egg date and egg location fields 0x8f to 0x91 and 0x95 set).
  */
 int SAVE_EVENT_CheckStage(struct SaveData *save, int stage)
 {
@@ -335,6 +342,9 @@ void SAVE_EVENT_CommitStage(void *gameData, u32 stage)
 }
 
 /*
+ * When the Pokemon passes SAVE_EVENT_CheckStage for `stage`, cases 0 and 2
+ * change its met location (field 0x96) to 0x753B / 0x753D.
+ *
  * The two trailing pool words (0x753B / 0x753D, bare literals with no
  * relocation) are part of the compiled body, so the compared output is 72
  * bytes against the worklist's 62 code bytes; the listing extent runs to the

@@ -471,7 +471,7 @@ int SODATEYA_AddStep(SodateyaWork *work)
 }
 
 /*
- * Sets event flag 0x4139 when the party is not full.
+ * Sets the script work value 0x4139 (a u16, not a flag) to 1 when the party is not full.
  */
 void SODATEYA_SetEggFlag(void *fieldMap)
 {
@@ -483,7 +483,7 @@ void SODATEYA_SetEggFlag(void *fieldMap)
 }
 
 /*
- * Clears event flag 0x4139 (EXACT*: unlabelled follower).
+ * Sets the script work value 0x4139 back to 0 (EXACT*: unlabelled follower).
  */
 void SODATEYA_ClearEggFlag(void *fieldMap)
 {

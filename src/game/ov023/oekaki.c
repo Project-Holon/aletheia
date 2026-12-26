@@ -589,7 +589,7 @@ void OEKAKI_RecvSyncMessage(int netId, int size, const OekakiSyncMsg *msg, Oekak
 }
 
 /*
- * Net command 0x2907: a child answers; its bit is set in ackBits (parent only).
+ * Net command 0x2907: a child answers; its bit is set in waitMemberBits (parent only).
  */
 void OEKAKI_RecvAck(int netId, int size, int unused, OekakiWork *work)
 {

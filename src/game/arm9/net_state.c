@@ -561,11 +561,11 @@ void GFL_NET_STATE_DeviceInitialize(u32 heapId, GFLNetUserFunc initCallback)
  *   python tools/match.py tu --src src/matched/unit_0203B018.c \
  *       --addr 0x0203B018 --arm
  *
- * net_state.c.  GFL_NET_STATE_ConnectMacDone is the 4-byte `bx lr` no-op that
- * GFL_NET_STATE_ConnectMac hands to GFL_NET_SYSTEM_ConnectToParent as its completion callback (the
- * pool word at 0x0203B080 is its only referrer).  GFL_NET_STATE_ExtendConnectTimer is the
- * unlabelled leaf that bumps the state record's +0x46 countdown by 0x3C;
- * GFL_NET_STATE_ChangeoverConnect names it through a pool word.  Filing both here gives the
+ * net_state.c.  GFL_NET_STATE_ConnectMacDone is the 4-byte `bx lr` no-op
+ * state GFL_NET_STATE_ConnectMac changes to once GFL_NET_SYSTEM_ConnectToParent
+ * has started.  GFL_NET_STATE_ExtendConnectTimer is the leaf that bumps the
+ * state record's +0x46 countdown by 0x3C; GFL_NET_STATE_ConnectMac hands it
+ * to GFL_NET_SYSTEM_ConnectToParent as the completion callback.  Filing both here gives the
  * `matched` class a witness for each (docs/families/net_state.h, THE REPORT
  * TAG RULE, "the two genuine exceptions").
  *

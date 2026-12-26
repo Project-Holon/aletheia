@@ -79,7 +79,7 @@ struct BgConfig { unsigned layer; struct BgTemplate template; unsigned type,enab
 
 struct EggDemoGraphicVec3 { unsigned x,y,z; };
 
-/* EGG_DEMO_GRAPHIC work, 16 bytes, allocated by EGG_DEMO_GRAPHIC_Create. */
+/* Actor part of the EGG_DEMO_GRAPHIC work (the 16-byte work is struct EggDemoGraphic below). */
 struct EggDemoClact {
     struct Bank *unit;
 };

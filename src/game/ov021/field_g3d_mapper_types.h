@@ -40,7 +40,7 @@ typedef struct FieldG3dMapperCell {
 
 /* Resource handle record of one slot (0x14 bytes), filled by FIELD_G3D_MAPPER_InitSlotRes. */
 typedef struct FieldG3dMapperSlotRes {
-    struct FieldGroundAnime *groundAnimeSlot; /* 0x00, handle from FIELD_GROUND_ANIME_Setup7404 */
+    struct FieldGroundAnime *groundAnimeSlot; /* 0x00, handle from FIELD_GROUND_ANIME_GetAnmEntry */
     struct BuildModelMan *buildModel;       /* 0x04 */
     struct FieldWfbc *wfbc;                   /* 0x08 */
     int slotIndex;                            /* 0x0C */

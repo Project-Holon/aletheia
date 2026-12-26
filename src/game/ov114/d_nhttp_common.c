@@ -404,7 +404,7 @@ void NHTTPi_SetVirtualContentLength(NHTTPConnection *connection_p, u32 virtualCo
 }
 
 /*
- * Drains the module list, then empties the module head pointer.
+ * Counts the connection list when it has a head (the count is not used), then sets the head pointer to 0.
  */
 void NHTTPi_InitConnectionList(void)
 {

@@ -2189,7 +2189,7 @@ void COMM_ENTRY_RecvJoinRequest(u32 netId, u32 size, CommEntryJoinRequest *reque
     COMM_ENTRY_MENU_AddMember(menu, netId, request, request->isChild, request->mac);
 }
 
-/* Sends MyStatus to every machine (netMode 1) or to the parent; returns the send result when not netMode 1. */
+/* Sends MyStatus and the MAC address as a join request to every machine (netMode 1) or to the parent; returns the send result. */
 u32 COMM_ENTRY_SendJoinRequest(const void *myStatus, u32 isChild, u32 netMode)
 {
     CommEntryJoinRequest packet;
@@ -2313,7 +2313,7 @@ void COMM_ENTRY_RecvRoster(u32 netId, u32 size, const CommEntryRoster *roster, C
     COMM_ENTRY_MENU_SetNameBuffer(menu, roster);
 }
 
-/* Sends the roster to every machine (netMode 1) or to the parent. */
+/* Sends the roster to the machines in the `recipients` mask, through the all-machines handle in netMode 1, else the current handle. */
 u32 COMM_ENTRY_SendRoster(const CommEntryRoster *roster, u32 recipients, int netMode)
 {
     GFLNetHandle *handle;

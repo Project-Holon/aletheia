@@ -2263,7 +2263,7 @@ int WIFIBATTLEMATCH_NET_HandleCancel(struct WifiBattleMatchNetTask *obj, int tri
 }
 
 /*
- * Clears the word at +0xe4 (the last-read length) and then tail-calls the
+ * Clears cancelStep at +0xe4 (the step of the cancel question) and then tail-calls the
  *     +0x28 release path WIFIBATTLEMATCH_NET_DeleteChoiceMenu, which is why nothing is saved.
  */
 void WIFIBATTLEMATCH_NET_ClearError(struct WifiBattleMatchNetTask *obj)
@@ -4131,7 +4131,7 @@ int WIFIBATTLEMATCH_NET_CompHandleCancel(struct WifiBattleMatchCompWork *obj, in
 }
 
 /*
- * Clears the +0xec last-read length and tail-calls the +0x30 release path
+ * Clears stepCounter at +0xec (the question window's step) and tail-calls the +0x30 release path
  *     WIFIBATTLEMATCH_NET_DeleteCompChoiceMenu, so nothing is saved.  Mirrors WIFIBATTLEMATCH_NET_ClearError.
  */
 void WIFIBATTLEMATCH_NET_CompClearError(struct WifiBattleMatchCompWork *obj)

@@ -589,10 +589,11 @@ void BTL_SETUP_InitCommon(struct BattleSetupParam *param, struct GameData *gd, c
 }
 
 /*
- * btl_setup.c.  The link-battle variant of the setup builder: the same
- * three shared writers as BTL_SETUP_SetupDemo, then the object is put in mode 0
- * and a consistency check on the +0x24 slot decides whether flag 0x40 is
- * set.
+ * btl_setup.c.  The wild battle setup: the same three shared writers as
+ * BTL_SETUP_SetupDemo, a copy of the wild party as party[1], the rule, and
+ * no competitor.  When the player's party is full and the boxes have no
+ * free slot either (BOX_SAVEDATA_FindFreeSlot), flag 0x40 is set: a caught
+ * Pokemon would have nowhere to go.
  *
  * The documented near miss in docs/notes/pkt_02013360.c.txt compiled 122
  * bytes against 120 and missed on 108 of them.  Two leftover-register

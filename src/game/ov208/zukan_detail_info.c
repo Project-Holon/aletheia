@@ -795,7 +795,7 @@ void ZUKAN_DETAIL_INFO_CreateLanguageButtons(u16 *heap, char *p, struct Ov208Ctx
 }
 
 /*
- * Releases the sixth 0x14-byte element handle at +0x1C and the two at +0xA0 and +0xA4.
+ * Deletes the actors of all six buttons (0x14-byte records at +0x1C), then releases the character and cell resources at +0xA0 and +0xA4.
  */
 void ZUKAN_DETAIL_INFO_DeleteLanguageButtons(int unused, char *q, u32 heap)
 {
@@ -946,7 +946,7 @@ void ZUKAN_DETAIL_INFO_StartHighlightBlink(struct Ov208Heap *unused, struct Ov20
 }
 
 /*
- * Frees the 0x14-byte record at the index held in +0x98.
+ * Sets the palette offset of the current button (index at +0x98, none when 6) back to 0 and clears blinkRestart.
  */
 void ZUKAN_DETAIL_INFO_ClearButtonHighlight(int unused, char *p, unsigned unused2)
 {

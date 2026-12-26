@@ -805,11 +805,12 @@ void GFL_HEAP_WalkBlocksCallback(void *block, void * heapArg, int userParam)
 }
 
 /*
- * Tears the object down and then runs GFL_HEAP_WalkBlocksCallback over every block in the
- * allocator list: the five per-object teardown calls, the global
- * "shutting down" flag set through MSL_C_LIB_SetTwlFlag(1), then NNSi_FndWalkHeapBlocks with
- * the callback and the context the teardown returned, and the flag cleared
- * again with MSL_C_LIB_SetTwlFlag(0).  The callback is passed a zero context, which
+ * Reports the blocks of heap `heapId`; nothing is torn down.  The four size
+ * and count queries (GFL_HEAP_GetHeapSize, GetTotalFreeSize,
+ * GetAllocatableSize, GetAllocCountById) feed a debug print compiled out of
+ * the retail build, so their results are dropped.  Then MSL_C_LIB_SetTwlFlag(1),
+ * NNSi_FndWalkHeapBlocks with GFL_HEAP_WalkBlocksCallback over the heap's
+ * handle, and MSL_C_LIB_SetTwlFlag(0).  The callback is passed a zero context, which
  * is why the constant is materialised once in r4 and copied to r2 rather
  * than emitted twice.
  *

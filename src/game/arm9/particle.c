@@ -1132,10 +1132,11 @@ void *PARTICLE_GetWorkBase(struct ParticleSys *sys)
 }
 
 /*
- * Constructor for the 0x25c-byte emitter record: defaults the three pointer
- * arguments, zeroes three words, stores the id halfword, stamps the 0x25b
- * byte from the source record or from zero, then hands twelve arguments to
- * G3D_CAMERA_Create and stores its return at +0x20.
+ * Creates the camera of an existing particle system (the 0x25c-byte
+ * record): defaults the three position vectors, zeroes the camera shift,
+ * stores the angle, takes the projection byte at +0x25b from the
+ * parameters or zero, then hands twelve arguments to G3D_CAMERA_Create and
+ * stores the camera at +0x20.
  *
  * CLOSES the 268/272 near miss written up in docs/notes/PARTICLE_InitCamera.c.txt,
  * whose whole residue was one missing `mov r0, #0`: the compiler kept the

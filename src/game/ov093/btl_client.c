@@ -6136,7 +6136,7 @@ int BTL_CLIENT_CmdMemberIn(struct BtlClient *client, int *seq, u32 *args)
     return 1;
 }
 
-/* Command 0x15. Set the two types of a Pokemon from a species; args: pokeId, species. */
+/* Command 0x15. Set the two types of a Pokemon; args: pokeId, type pair (BTL_POKEPARAM_SetTypes splits it). */
 int BTL_CLIENT_CmdSetPokeType(struct BtlClient *client, int *seq, u32 *args)
 {
     struct BtlPokeParam *pokeParam;

@@ -404,7 +404,7 @@ BOOL MicStopAutoSampling(void)
 }
 
 /*
- * sdk:      DWC_Netcheck_SetAllow302 (libdwcauth.TWL.HYB.a dwc_netcheck.o)
+ * sdk:      MicGetResultCallback (libspi.TWL.HYB.a mic.o)
  */
 void MicGetResultCallback(MICResult result, void *arg)
 {

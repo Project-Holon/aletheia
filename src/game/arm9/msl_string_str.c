@@ -189,8 +189,8 @@ u8 *strcat(u8 *dest, const u8 *src)
 
 /*
  * MSL strcmp, the 4-byte-at-a-time form.  Compare the first byte; if the two
- * pointers share a 4-byte alignment, copy the (3 - align) leading bytes one at
- * a time, then compare whole words using the Alan Mycroft null-byte test
+ * pointers share a 4-byte alignment, compare the (3 - align) leading bytes one
+ * at a time, then compare whole words using the Alan Mycroft null-byte test
  * (w + 0xFEFEFEFF) & ~w & 0x80808080 -- the two constants are the pool words at
  * 0x020949EC and 0x020949F0 and carry no relocation -- and fall into a
  * byte-by-byte epilogue at the word that carries the terminator.  A misaligned

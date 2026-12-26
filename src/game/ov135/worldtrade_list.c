@@ -411,7 +411,7 @@ void WORLDTRADE_LIST_SetupBgPlanes(int unused1)
 }
 
 /*
- * Poke channel 1 then channel 2.
+ * Free the buffers of BG layers 1 and 2.
  */
 void WORLDTRADE_LIST_ExitBgPlanes(void)
 {
@@ -698,7 +698,7 @@ int WORLDTRADE_LIST_StateWaitMessage(u8 *p)
 }
 
 /*
- * Tear the object down: unhook the two sub-objects, release the +0xd40 resource, wire the 0/1/2 quad, then drain the four engine hooks.
+ * Print message `msgId` in the message window.
  */
 void WORLDTRADE_LIST_PrintMessage(u8 *p, u32 msgId, u32 unused1, u32 unused2, u32 unused3)
 {

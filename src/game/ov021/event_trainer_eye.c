@@ -635,7 +635,7 @@ int EVENT_TRAINER_EYE_UpdatePairEvent(struct GameEvent *eventSys, int *gameSyste
     return 0;
 }
 
-/* Sight type of a model (TRAINER_EYE_SIGHT_*), from its movement code. */
+/* Sight type of a model (TRAINER_EYE_SIGHT_*), from its event type (FLDMMDL_NormalizeEventType). */
 int EVENT_TRAINER_EYE_GetSightType(Mmdl *mmdl)
 {
     return FLDMMDL_NormalizeEventType(FLDMMDL_GetEventType(mmdl));

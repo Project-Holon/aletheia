@@ -198,7 +198,7 @@ u32 FIELD_SAVEANIME_DeleteResource(FieldSaveAnime *work)
 }
 
 /*
- * Places the 4x4 tile window 0x1C units above the player along the camera
+ * Places the 5x5 tile window 0x1C units above the player along the camera
  * up vector, at the player's screen position.
  */
 void FIELD_SAVEANIME_CreateWindow(FieldSaveAnime *work)

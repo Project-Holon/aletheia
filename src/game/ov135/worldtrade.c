@@ -671,7 +671,7 @@ void WORLDTRADE_InitClactSystem(WorldtradeWork *p, const struct DispVramCfg *mod
 }
 
 /*
- * Release the 0x10 channel on both hardware blocks.
+ * Turn on plane 0x10 (OBJ) of both screens.
  */
 void WORLDTRADE_SetPlaneVisibleAll(WorldtradeWork *p)
 {
@@ -821,7 +821,7 @@ int WORLDTRADE_GetMessageWait(void)
 }
 
 /*
- * Wire the shared table into the two initialisers and release the channel.
+ * Set the VRAM banks and the actor system up from the shared table, then turn the OBJ plane on.
  */
 void WORLDTRADE_SetupGraphics(WorldtradeWork *p)
 {
@@ -932,7 +932,7 @@ void WORLDTRADE_SetBrightnessOut(u32 isMain)
 }
 
 /*
- * Clear the two display control registers.
+ * Clear the two blend control registers (BLDCNT, main and sub).
  */
 void WORLDTRADE_ClearBlendRegs(void)
 {

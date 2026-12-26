@@ -713,7 +713,7 @@ void POKE_TOOL_ChangeSpecies(struct PokemonParam *pp, u32 species)
  * lock, reads the current species (id 5) and does nothing at all when it
  * already matches.  Otherwise it touches id 0x6F for its side effect, reads
  * the "nickname is not the default" bit (id 0x75), writes the new species,
- * refreshes the two derived type fields through POKE_TOOL_UpdateAbilityForSpecies and
+ * refreshes the ability and the gender through POKE_TOOL_UpdateAbilityForSpecies and
  * POKE_TOOL_UpdateGenderForSpecies, and -- only when the nickname was still the default -- also
  * renders the new species' name into the shared buffer at 0x021462F0 and
  * stores it back as id 0x74.  Then it releases the lock.
@@ -979,10 +979,10 @@ u32 POKE_TOOL_HatchBoxEgg(struct BoxPokemon *box, PokeToolArg trainer, u32 locat
 }
 
 /*
- * Three "rows" of a dialog/UI record: for each row index below 3, read the
- * three fields at +0x37/+0x3B/+0x3F and write the copies back at
- * +0x36/+0x3A/+0x3E (the field before each), then clear the three
- * single-byte fields at 0x39/0x3D/0x41.
+ * Removes the move in `slot` and moves the later ones up: for each slot
+ * below 3, the move, PP and PP Ups of the next slot (fields 0x37/0x3B/0x3F)
+ * are copied into this one (0x36/0x3A/0x3E), then the fourth move, its PP
+ * and PP Ups (0x39/0x3D/0x41) are cleared.
  *
  * The loop counter is the function's own second parameter -- there is no
  * initialiser, the entry test is `cmp r4, #3 / bhs` straight off the
@@ -3509,7 +3509,7 @@ extern u16 sub_0209E280_Map[];
 /*
  * The three primitives the whole save record in this region is protected
  * with.  POKE_CRYPTO_NextRandom is one step of the linear congruential generator
- * `s = s * 0x41C64E6D + 0x6073` returning the middle halfword of the new
+ * `s = s * 0x41C64E6D + 0x6073` returning the upper halfword of the new
  * state, POKE_CRYPTO_XorBlock XOR masks a byte range with that stream halfword by
  * halfword, and POKE_CRYPTO_Checksum is the plain halfword sum used as the checksum.
  *

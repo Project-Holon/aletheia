@@ -823,7 +823,7 @@ void WORLDTRADE_INPUT_MenuSetMode(WorldtradeMenu *p, int mode)
 }
 
 /*
- * Tear the object down: sub-object at +0x7c, buffer at +0x34, then the object.
+ * Delete the menu: its printer, its message system, its window frames (BGWINFRM_Delete), then the menu itself.
  */
 void WORLDTRADE_INPUT_MenuDelete(WorldtradeMenu *p)
 {
@@ -1822,7 +1822,7 @@ int WORLDTRADE_INPUT_StateWaitFrameIn(WorldtradeMenu *p)
 }
 
 /*
- * Flush the queued value when the probe reports empty, then answer -1.
+ * Go to nextState once window frame 0 has stopped moving; always answer -1.
  */
 int WORLDTRADE_INPUT_StateWaitFrameMove(WorldtradeMenu *p)
 {
@@ -1850,7 +1850,7 @@ int WORLDTRADE_INPUT_StateStartFrameOutSlow(WorldtradeMenu *p)
 }
 
 /*
- * Drain the queue then flush the shadowed value, always answering -1.
+ * Once window frame 0 has stopped moving, hide it and go to nextState; always answer -1.
  */
 int WORLDTRADE_INPUT_StateWaitFrameHide(WorldtradeMenu *p)
 {
@@ -2051,7 +2051,7 @@ int WORLDTRADE_INPUT_StateSubCategoryInput(WorldtradeMenu *p)
 int WORLDTRADE_INPUT_StateSubCategorySelected(WorldtradeMenu *p) { if(CLACT_IsActorAnimActive((*(void * *)&p->cursor)))return -1;CLACT_SetActorDrawEnable((*(void * *)&p->cursor),0);WORLDTRADE_INPUT_MenuFinish((WorldtradeMenu *)p, 5);if(p->start>=0)p->state=14;else p->state=9;return -1; }
 
 /*
- * WorldtradeState select before the notify call.
+ * Show the cursor in key mode and hide it in touch mode (CLACT_SetActorDrawEnable), then go to state 0xa.
  */
 int WORLDTRADE_INPUT_StateRestoreCursor(WorldtradeMenu *p)
 {
@@ -2203,7 +2203,7 @@ int WORLDTRADE_INPUT_StateSpeciesListInput(WorldtradeMenu *p)
 }
 
 /*
- * If the buffer is still live return -1; otherwise release the three pointers and pick the 0xd/0x9 code from the table.
+ * While the cursor still animates return -1; then hide the cursor and both arrows, close the menu and pick state 0xd or 0x9.
  */
 int WORLDTRADE_INPUT_StateSpeciesListSelected(WorldtradeMenu *p)
 {
@@ -2409,7 +2409,7 @@ int WORLDTRADE_INPUT_StateSubCategorySelectedAlt(WorldtradeMenu *p)
 }
 
 /*
- * WorldtradeState select before the notify call.
+ * Go to state 0x16 with the list back at its start, then show the cursor in key mode and hide it in touch mode.
  */
 int WORLDTRADE_INPUT_StateRestoreCursorAlt(WorldtradeMenu *p)
 {

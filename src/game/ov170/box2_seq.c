@@ -3010,9 +3010,9 @@ int BOX2_SEQ_StateOpenSummary(BoxTask *task)
 }
 
 /*
- * Re-key the p+0x2c+0x74 object, clear the frame, retag 0x18,
- *   forward the status bytes, refresh, then store state 0x11 with the
- *   0x021E070D thumb pointer as the selector.  Six-member wrapper family
+ * Open the list frame, undim the slots, show window object 0x18, refresh
+ *   the cursor box and show window A, then wait for the scroll
+ *   (BOX2_MAIN_SceneWaitScroll, 0x021E070D) with state 0x11.  Six-member wrapper family
  *   (see BOX2_SEQ_SetBox2UiB / BOX2_SEQ_SetBox2UiC / BOX2_SEQ_SetBox2UiD / BOX2_SEQ_SetBox2UiE /
  *   BOX2_SEQ_SetBox2UiF): only the mid call, the selector and the state differ.
  */
@@ -5006,8 +5006,8 @@ int BOX2_SEQ_SetBox2MainC(u8 *task){BOX2_UI_OpenListPack(*(struct BgWinFrmWork *
 
 
 /*
- * Refresh the tag-derived index, re-key, arm, retag 0x18, forward,
- *   and report 0x31.
+ * Put the cursor on the party slot (cursorSlot - 0x1e), show it, show
+ *   window object 0x18, refresh the cursor box and report 0x31.
  */
 int BOX2_SEQ_StateCursorMove(BoxTask *task)
 {
@@ -5885,9 +5885,6 @@ int BOX2_SEQ_StateMoveItemB(BoxTask *task)
     return 0x40;
 }
 
-/*
- *   unsigned CURSOR_MOVE_GetState(unsigned char *p) { return *(unsigned *)(p+4); }
- */
 int BOX2_SEQ_StateCloseItemB(u8 *task){BOX2_SEQ_HideWindowObject((char *)((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);if(CURSOR_MOVE_GetState(((BoxTask *)task)->work->cursorMove)==1)BOX2_SEQ_SetActorDrawEnable((char *)((BoxTask *)task)->work,4,1);return 64;}
 
 
@@ -7298,8 +7295,8 @@ int BOX2_SEQ_ReturnAfterClear(BoxTask *task, int v)
 }
 
 /*
- * Sibling of BOX2_SEQ_StartWipeBlack: the seven-argument setup call then
- * the state word at +0xA188 of the sub-object, return 2.
+ * Sibling of BOX2_SEQ_StartWipeBlack: start the wipe (WIPE_SYS_Start) and
+ * store the state to go to after it at +0xA188 (wipeNextState), return 2.
  */
 int BOX2_SEQ_StartWipeWhite(void *task, int a)
 {
@@ -7320,7 +7317,7 @@ int BOX2_SEQ_StartWipeBlack(void *task, int a)
 }
 
 /*
- * Store the third argument, then reset the sub-object.
+ * Store the wait frames (third argument), then start sequence `a` (BOX2_MAIN_InitSeq); return 5.
  */
 int BOX2_SEQ_SetSeqThird(BoxTask *task, BoxSeqStepFunc a, int b)
 {
@@ -7330,7 +7327,7 @@ int BOX2_SEQ_SetSeqThird(BoxTask *task, BoxSeqStepFunc a, int b)
 }
 
 /*
- * Store the second argument, then re-seat the sub-object.
+ * Store the wait frames (second argument), then restart the sequence; return 5.
  */
 int BOX2_SEQ_SetSeqSecond(BoxTask *task, int a)
 {
@@ -7482,8 +7479,8 @@ int BOX2_SEQ_StateUseItemMenu(BoxTask *task)
 }
 
 /*
- * Set the id, re-key the queue, store 0x69 as the frame, then
- *   arm the flag.
+ * Play sound 0x55D, clear the recorded Chatot cry when the party has no
+ *   Chatot, go to state 0x69 and start the wipe to black.
  */
 int BOX2_SEQ_StateExitBoxWithSe(BoxTask *task)
 {
@@ -8138,8 +8135,9 @@ int BOX2_SEQ_HideSlotWindow(BoxTask *task, unsigned char i)
 }
 
 /*
- * Arm the flag, store the state byte, zero the 0x24 queue entry,
- *   re-stage it, publish (2,1,0) and set selector 0x021E0779.
+ * Take a Pokemon in hand: set handMode and cursorSlot, put actor 0x24 in
+ *   front and move the cursor to it, delete the slot objects (2, 1, 0) and
+ *   wait for the cursor (BOX2_MAIN_SceneWaitCursor, 0x021E0779).
  */
 int BOX2_SEQ_SelectBoxSlot(BoxTask *task, int a)
 {
@@ -8174,8 +8172,8 @@ int BOX2_SEQ_ScrollListToSlot(BoxTask *task, unsigned i, int v)
 }
 
 /*
- * Allocate (0x4c, 0xb8, 1) into the 0x021F140C buffer and store
- * the handle at sub-object +0x60.
+ * Allocate the cleared 0xb8-byte scene record (heap 0x4c, file name at
+ * 0x021F140C) and store it at seq.entry (+0x60).
  */
 void BOX2_SEQ_Create(void *task)
 {
@@ -8414,7 +8412,7 @@ void BOX2_SEQ_DeleteB(BoxTask *task)
 
 
 /*
- * Stop one 0x74 sub-object, then the plain stop.
+ * Put the top bar at its open place and hide the slots (BOX2_SEQ_HideSlotsC688).
  */
 void BOX2_SEQ_StopLeftBar(BoxTask *task)
 {
@@ -8423,7 +8421,7 @@ void BOX2_SEQ_StopLeftBar(BoxTask *task)
 }
 
 /*
- * Resume one 0x74 sub-object, then the plain resume.
+ * Put the top bar at its closed place and hide the slots (BOX2_SEQ_HideSlotsC6F4).
  */
 void BOX2_SEQ_StopRightBar(BoxTask *task)
 {
@@ -8432,7 +8430,7 @@ void BOX2_SEQ_StopRightBar(BoxTask *task)
 }
 
 /*
- * Plain stop, then stop the 0x74 sub-object.
+ * Hide the slots (BOX2_SEQ_HideSlotsC688), then put the top bar at its open place.
  */
 void BOX2_SEQ_RestartLeftBar(BoxTask *task)
 {
@@ -8492,7 +8490,7 @@ int BOX2_SEQ_RefreshBoxUiAndWait(char *task, int a)
 
 
 /*
- * Same forward as BOX2_SEQ_RefreshBoxUiAndWait but after restarting the queue.
+ * Close the info bar, then the same forward as BOX2_SEQ_RefreshBoxUiAndWait.
  */
 int BOX2_SEQ_ResetEntryB(BoxTask *task, int a)
 {
@@ -8644,7 +8642,7 @@ void BOX2_SEQ_UpdateTextWins(unsigned char *w) {
 }
 
 /*
- * Release both children of the object and then a global one.
+ * Write the window's tile map (BMP_WIN_MakeScreen) and mark its layer for transfer.
  */
 void BOX2_SEQ_MakeScreen(void **win)
 {
@@ -9472,7 +9470,7 @@ void *BOX2_SEQ_CreateActorFromDesc(char *w, const Box2SeqDesc *s)
 }
 
 /*
- * Release slot i of the 0x9E74 array when non-null.
+ * Delete actor i of the 0x9E74 array when it exists, and clear its slot.
  *   CLOSES the register-order residue: `struct BoxActorSlotTable { char pad[0x9E74]; int arr[1]; }`
  *   with `p->arr[i]` gives the image's r4 = p+0x9E74 / r5 = i*4; a plain
  *   `char *p` plus `p + i * 4 + 0x9E74` puts the index in r1 and the constant
@@ -9487,8 +9485,8 @@ void BOX2_SEQ_DeleteActorSlot(BoxWork *table, int i)
 }
 
 /*
- * Release all 0x60 slots of the 0x9E70 pool, then release the pool
- *   head itself.
+ * Delete all 0x60 actors of the 0x9E74 array, then the actor unit at
+ *   0x9E70 (CLACT_DeleteUnit).
  */
 void BOX2_SEQ_DeleteAllActors(BoxWork *work)
 {
@@ -9499,7 +9497,8 @@ void BOX2_SEQ_DeleteAllActors(BoxWork *work)
 }
 
 /*
- * Sweep 0x2d slots of the 0x9E74 array, restarting each live one.
+ * Step the animation of the first 0x2d actors of the 0x9E74 array (those
+ *   not set to animate by themselves) by one frame, then draw the actor system.
  *   The element address must be a named `int *row = (int *)(p + i*4)`
  *   and the offset written as the WORD index row[0x279d]: that is what
  *   puts i in r4, the row in r5 and 0x9E74 in r7 (the flat spelling
@@ -9517,7 +9516,7 @@ void BOX2_SEQ_DrawActors(char *work)
 }
 
 /*
- * Stop and re-issue slot i of the 0x9E74 array; the word is
+ * Set the animation sequence of actor i to `v`, from frame 0; the word is
  *   re-read for the second call.  Writing the array offset before the index
  *   term is what puts the pool constant in r2 and the index in r6.
  */
@@ -9528,7 +9527,7 @@ void BOX2_SEQ_SetActorAnimSeq(char *work, int i, int v)
 }
 
 /*
- * Release-and-flag slot i of the 0x9E74 array.
+ * Set the animation of actor i and let it run by itself (CLACT_SetActorAutoAnim).
  */
 void BOX2_SEQ_SetActorAutoAnim(char *work, int i, int v)
 {
@@ -9545,7 +9544,7 @@ u32 BOX2_SEQ_IsActorAnimActive(char *work, int i)
 }
 
 /*
- * Release slot i of the 0x9E74 array when it is non-null.
+ * Show (v = 1) or hide (v = 0) actor i of the 0x9E74 array when it exists.
  */
 void BOX2_SEQ_SetActorDrawEnable(char *work, int i, int v)
 {
@@ -9584,8 +9583,8 @@ void BOX2_SEQ_SetActorDrawPriority(char *work, int i, int c)
 void BOX2_SEQ_SetActorObjMode(char *work,unsigned i,int b){if(b==1)CLACT_SetActorObjMode(((BoxWork *)work)->actors[i],1);else CLACT_SetActorObjMode(((BoxWork *)work)->actors[i],0);}
 
 /*
- * Stage two shorts on the stack and hand the 0x9E74 array slot to the
- *   SDK call.  Two spellings (array and struct) both give the image's
+ * Move actor i by (a, b) on surface `c` (CLACT_AddActorSurfacePos); the
+ *   two shorts are staged on the stack.  Two spellings (array and struct) both give the image's
  *   store order, because the index term is computed between the stores.
  */
 void BOX2_SEQ_AddActorSurfacePos(char *work, int i, int a, int b, unsigned short c)
@@ -9688,7 +9687,7 @@ void BOX2_SEQ_LoadMonIcon(char **task, int box)
 }
 
 /*
- * Stop the slot, re-key it and restart it.  Two facts pin this one:
+ * Send `a` (0x200 bytes) to actor i's characters and set its palette offset to `b`.  Two facts pin this one:
  *   the second call's FIRST argument is the first call's RESULT (r0 is
  *   never overwritten), and the result must be a named local -- the
  *   nested spelling moves a and b to r6/r7 (r6=a) instead of the image's
@@ -9951,7 +9950,7 @@ int BOX2_SEQ_GrowActor(BoxActorScale *actorScale)
 }
 
 /*
- * Zero*p through the pool, then run the sibling teardown.
+ * Hide the actor and set its transform back (BOX2_SEQ_ResetActorTransform).
  */
 void BOX2_SEQ_HideActor(BoxActorScale *actor)
 {

@@ -730,7 +730,7 @@ double strtod(const char *s, char **endptr)
 }
 
 /*
- * sdk:      FATFS_FormatDrive (libfatfs.TWL.HYB.a fatfs_api.o)
+ * C library atof: strtod(s, 0).
  */
 double atof(const char *s)
 {

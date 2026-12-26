@@ -555,7 +555,7 @@ void WORLDTRADE_DEPOSIT_SetupBgPlanes(void)
 }
 
 /*
- * Poke the channel-selection helper with 2, 1, 0, 3 in turn.
+ * Free the buffers of BG layers 2, 1, 0 and 3.
  */
 void WORLDTRADE_DEPOSIT_ExitBgPlanes(void)
 {
@@ -653,7 +653,7 @@ void WORLDTRADE_DEPOSIT_DeleteStrings(WorldtradeWork *p) { GFL_HEAP_Free(((Depos
 int WORLDTRADE_DEPOSIT_WaitWipeIn(WorldtradeWork *p) { if(WIPE_SYS_EndCheck()){WORLDTRADE_DEPOSIT_PrintMessage(p,9,1,0,0xf0f);WORLDTRADE_SetNextState(p,16,1);}return 2; }
 
 /*
- * Test bit 1 of the callee result; the odd branch re-latches state 2 before state 3.
+ * On the B button (bit 1 of KEY_GetTrg) set the states 5/5 and state 2; state 3 is then written in every case.
  */
 int WORLDTRADE_DEPOSIT_StateWaitCancel(WorldtradeWork *p)
 {
@@ -668,7 +668,7 @@ int WORLDTRADE_DEPOSIT_StateWaitCancel(WorldtradeWork *p)
 }
 
 /*
- * Hand the buffer at +0xde4 to the writer and stamp state 6.
+ * Open the menu in mode 0 (WORLDTRADE_INPUT_MenuSetMode) and go to state 6.
  */
 int WORLDTRADE_DEPOSIT_StateOpenCategoryMenu(WorldtradeWork *p)
 {
@@ -781,7 +781,7 @@ int WORLDTRADE_DEPOSIT_StatePrintGenderPrompt(WorldtradeWork *p)
 }
 
 /*
- * Publish the 0xffff sentinel at +0xbc and the u32 at +0xde4, then latch state 9.
+ * Clear the menu choice (0xffff at +0xbc), open the menu in mode 1 (WORLDTRADE_INPUT_MenuSetMode) and go to state 9.
  */
 int WORLDTRADE_DEPOSIT_StateOpenGenderMenu(WorldtradeWork *p)
 {
@@ -816,7 +816,7 @@ int WORLDTRADE_DEPOSIT_StatePrintLevelPrompt(WorldtradeWork *p)
 }
 
 /*
- * Publish the u32 at +0xde4, the 0xffff sentinel at +0xbc and latch state 0xc.
+ * Open the menu in mode 2 (WORLDTRADE_INPUT_MenuSetMode), clear the menu choice (0xffff at +0xbc) and go to state 0xc.
  */
 int WORLDTRADE_DEPOSIT_StateOpenLevelMenu(WorldtradeWork *p)
 {
@@ -898,7 +898,7 @@ int WORLDTRADE_DEPOSIT_StateStartWipeOut(WorldtradeWork *p)
 }
 
 /*
- * When the sub-object at +0xfa0 is idle, re-arm the state word from +0x2c.
+ * Once the message has printed (the print stream at +0xfa0 is idle), go to returnState (+0x2c).
  */
 int WORLDTRADE_DEPOSIT_StateWaitMessage(WorldtradeWork *p)
 {

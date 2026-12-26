@@ -589,7 +589,7 @@ void WORLDTRADE_SEARCH_SetupBgPlanes(void)
 }
 
 /*
- * Poke the channel-selection helper with 2, 1, 0, 3 in turn.
+ * Free the buffers of BG layers 2, 1, 0 and 3.
  */
 void WORLDTRADE_SEARCH_ExitBgPlanes(void)
 {
@@ -965,7 +965,7 @@ int WORLDTRADE_SEARCH_StartDownloadMatchData(WorldtradeWork *p)
 }
 
 /*
- * 23-slot switch on the 0x021C86A8 index (case value = index + 15, so the
+ * 23-slot switch on the DPW_TR_GetAsyncResult result (case value = result + 15, so the
  * bound is 22): the +0xd0 archive with state 0x13 for indexes 15..22, the
  * state-0x1e group with the four redraw calls for 1 and 13, the shared redraw
  * for 2 and the state-0x16 pair for 0 and 3; 4..12 and 14 are table holes.
@@ -1226,7 +1226,7 @@ int WORLDTRADE_SEARCH_StateStartWipeOutDisconnect(WorldtradeWork *p)
 }
 
 /*
- * Build through WORLDTRADE_SEARCH_PrintMessage and publish the 0x10/0x5 pair.
+ * Print message 9 (WORLDTRADE_SEARCH_PrintMessage) and set the next states 0x17 and 5 (WORLDTRADE_SetNextState).
  */
 int WORLDTRADE_SEARCH_StatePrintNamePrompt(WorldtradeWork *p)
 {
@@ -1236,7 +1236,7 @@ int WORLDTRADE_SEARCH_StatePrintNamePrompt(WorldtradeWork *p)
 }
 
 /*
- * Publish +0xde4, kick helper 9, latch state 6.
+ * Open the menu in mode 0, set the blend effect 9 and go to state 6.
  */
 int WORLDTRADE_SEARCH_StateOpenNameMenu(WorldtradeWork *p)
 {
@@ -1281,7 +1281,7 @@ int WORLDTRADE_SEARCH_StateNameMenuInput(WorldtradeWork *p)
 }
 
 /*
- * Build through WORLDTRADE_SEARCH_PrintMessage and publish the 0x10/0x8 pair.
+ * Print message 0xa and set the next states 0x17 and 8 (WORLDTRADE_SetNextState).
  */
 int WORLDTRADE_SEARCH_StatePrintGenderPrompt(WorldtradeWork *p)
 {
@@ -1291,7 +1291,7 @@ int WORLDTRADE_SEARCH_StatePrintGenderPrompt(WorldtradeWork *p)
 }
 
 /*
- * Publish the +0xde4 slot, kick helper 9 and latch state 9.
+ * Open the menu in mode 1, set the blend effect 9 and go to state 9.
  */
 int WORLDTRADE_SEARCH_StateOpenGenderMenu(WorldtradeWork *p)
 {
@@ -1330,7 +1330,7 @@ int WORLDTRADE_SEARCH_StateGenderMenuInput(WorldtradeWork *p)
 }
 
 /*
- * Build through WORLDTRADE_SEARCH_PrintMessage and publish the 0x10/0xb pair.
+ * Print message 0xb and set the next states 0x17 and 0xb (WORLDTRADE_SetNextState).
  */
 int WORLDTRADE_SEARCH_StatePrintLevelPrompt(WorldtradeWork *p)
 {
@@ -1340,7 +1340,7 @@ int WORLDTRADE_SEARCH_StatePrintLevelPrompt(WorldtradeWork *p)
 }
 
 /*
- * Sentinel at +0xbc, publish +0xde4, kick helper 9, latch state 0xc.
+ * Clear the menu choice (0xffff at +0xbc), open the menu in mode 2, set the blend effect 9 and go to state 0xc.
  */
 int WORLDTRADE_SEARCH_StateOpenLevelMenu(WorldtradeWork *p)
 {
@@ -1373,7 +1373,7 @@ int WORLDTRADE_SEARCH_StateLevelMenuInput(WorldtradeWork *p)
 }
 
 /*
- * Build through WORLDTRADE_SEARCH_PrintMessage and publish the 0x10/0xe pair.
+ * Print message 0xbe and set the next states 0x17 and 0xe (WORLDTRADE_SetNextState).
  */
 int WORLDTRADE_SEARCH_StatePrintConditionPrompt(WorldtradeWork *p)
 {
@@ -1383,7 +1383,7 @@ int WORLDTRADE_SEARCH_StatePrintConditionPrompt(WorldtradeWork *p)
 }
 
 /*
- * Sentinel at +0xbc, publish +0xde4, kick helper 9, latch state 0xf.
+ * Clear the menu choice (0xffff at +0xbc), open the menu in mode 3, set the blend effect 9 and go to state 0xf.
  */
 int WORLDTRADE_SEARCH_StateOpenConditionMenu(WorldtradeWork *p)
 {
@@ -1448,7 +1448,7 @@ int WORLDTRADE_SEARCH_StateReturnToMain(WorldtradeWork *p)
 }
 
 /*
- * Build through WORLDTRADE_SEARCH_PrintMessage and publish the 0x10/0x1 pair.
+ * Print message 0x9e and set the next states 0x17 and 1 (WORLDTRADE_SetNextState).
  */
 int WORLDTRADE_SEARCH_StatePrintMessage9E(WorldtradeWork *p)
 {
@@ -1466,7 +1466,7 @@ int WORLDTRADE_SEARCH_StateWaitMessage(u8 *p)
 }
 
 /*
- * When the build query answers 0 and either probe is set, roll the state word over.
+ * Once the message has printed and a key or the touch screen is pressed, go to returnState.
  */
 int WORLDTRADE_SEARCH_StateWaitMessageOrKey(u8 *p)
 {
@@ -1512,7 +1512,7 @@ int WORLDTRADE_SEARCH_StateScrollOut(WorldtradeWork *p)
 }
 
 /*
- * Decrement the countdown at +0xd3c and, when the tick returns non-zero, zero it and latch state 1.
+ * Count the word at +0xd3c down; once the wipe has ended (WIPE_SYS_EndCheck), clear it and go to state 1.
  */
 int WORLDTRADE_SEARCH_StateWaitWipeIn(WorldtradeWork *p)
 {
@@ -1586,7 +1586,7 @@ int WORLDTRADE_SEARCH_StateCursorAnimC(WorldtradeWork *p)
 }
 
 /*
- * Tear the object down: unhook the two sub-objects, release the +0xd40 resource, wire the 0/1/e quad, then drain the four engine hooks.
+ * Print message `msgId` in the message window.
  */
 void WORLDTRADE_SEARCH_PrintMessage(u8 *p, u32 msgId, int unused1, int unused2, int unused3)
 {
@@ -1685,7 +1685,7 @@ void WORLDTRADE_SEARCH_ScrollBgs(WorldtradeWork *p)
 }
 
 /*
- * Program the 0x04000050 display register from the flag, or clear it.
+ * Set the main screen's blend (BLDCNT at 0x04000050) to a brightness effect of `brightness`, or clear it when 0.
  */
 void WORLDTRADE_SEARCH_SetBlendEffect(u32 brightness)
 {

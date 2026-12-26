@@ -1299,14 +1299,15 @@ void CLACT_ReleasePalette(u32 idx)
 }
 
 /*
- * Flush both halves of one slot of the 0x18-byte-stride table at +0x110 of
- * the singleton behind 0x02146A74 into the destination the caller supplies.
- * Each half is guarded by NNSi_G2dIsVramHandleSetEx, fetched with NNSi_G2dGetVramHandleEx and
- * written through GX_LoadOBJPltt (selector 1) or GXS_LoadOBJPltt (selector 2),
- * with DC_FlushRange invalidating the destination first.
+ * Upload the caller's palette data into OBJ palette memory for palette
+ * slot `idx` (the 0x18-byte-stride table at +0x110 of the singleton behind
+ * 0x02146A74).  For each engine the slot has a VRAM handle for
+ * (NNSi_G2dIsVramHandleSetEx), the handle gives the offset
+ * (NNSi_G2dGetVramHandleEx) and the data goes through GX_LoadOBJPltt (main)
+ * or GXS_LoadOBJPltt (sub), with DC_FlushRange on the source data first.
  *
- * `count` is in 32-byte units; zero means "use the length the destination
- * already records at +8" instead.  The shift happens unconditionally and is
+ * `count` is in 32-byte units; zero means "use the size the palette data
+ * records at +8" instead.  The shift happens unconditionally and is
  * overwritten by the predicated `ldreq`, so the guard has to be written as
  * a plain `if` after the shift, not as a ternary around it.
  *
@@ -2237,8 +2238,9 @@ u32 CLACT_GetActorPaletteOffset(struct ClactActor *actor)
 }
 
 /*
- * Install a transform into the object at +0x40: query the two axis slots
- * through the predicate at 0x0206380C, then copy all five words in.
+ * Copy a palette proxy into the actor at +0x40: ask whether the proxy has a
+ * VRAM handle for each engine (NNSi_G2dIsVramHandleSetEx, 1 main and 2 sub),
+ * then copy all five words in.
  *
  * 0x0206380C is a pure reader (`return m->mgr[axis + 2] != -1;`, 28 bytes,
  * no store), so the source pointer is genuinely `const` here.  Both call
@@ -3295,8 +3297,8 @@ u32 CLACT_EntryOam(struct OamManager *oam_manager, GXOamAttr *src_entry, u32 mod
 }
 
 /*
- * Forward one command at the manager itself: the manager is the command
- * block, its u16 at +0xf0 is the id and the word at +0xf4 the payload.
+ * Add an OAM attribute entry to the main engine's OAM manager
+ * (CLACT_EntryOam with the main palette base and the palette mode).
  */
 u32 CLACT_EntryOamMain(GXOamAttr *entry, u32 mode)
 {
@@ -3304,8 +3306,7 @@ u32 CLACT_EntryOamMain(GXOamAttr *entry, u32 mode)
 }
 
 /*
- * Same forward as CLACT_EntryOamMain, but aimed at the sub-command block at
- * +0x20 of the manager, whose id and payload sit at +0xf2 / +0xf4.
+ * Same as CLACT_EntryOamMain for the sub engine's OAM manager.
  */
 u32 CLACT_EntryOamSub(GXOamAttr *entry, u32 mode)
 {
@@ -5777,8 +5778,8 @@ void CLACT_FreePaletteTable(void *pltts)
 }
 
 /*
- * Allocate the 0x14-byte entry pool and mark every entry free.  The
- * allocation size is `count * sizeof(struct TransferEntry)`, and the `mvn`-free
+ * Allocate the table of cell and animation slots and mark every slot free.
+ * The allocation size is `count * sizeof(struct CellSlot)`, and the `mvn`-free
  * `mov r2, r4` is the alignment argument sharing the zero the loop counter
  * was just materialised into, so `i` must be spelled before the call, not
  * only in the `for` header.

@@ -1124,8 +1124,8 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckPosEventAtPlayer(FieldEventInput *input
 
 /*
  * Unless the tile attribute under the object's position blocks it
- * (MAP_ATTR_IsNoInteract), asks ov010 EVENTDATA_SYSTEM_GetPosEventScriptId for a message id and shows it
- * through SCRIPT_SYS_CreateScriptEventSimple; returns 0 otherwise.
+ * (MAP_ATTR_IsNoInteract), asks ov010 EVENTDATA_SYSTEM_GetPosEventScriptId for the script id of the
+ * position event and starts that script through SCRIPT_SYS_CreateScriptEventSimple; returns 0 otherwise.
  */
 struct GameEvent *FIELD_EVENT_CHECK_CheckPosEventForDir(FieldEventInput *input, int dir)
 {
@@ -1195,7 +1195,7 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckPosEventHeldDir(FieldEventInput *input)
 }
 
 /*
- * When flag field 0x10 is set and FIELD_PLAYER_ChooseMoveDirFromKeys does not report 9, forwards
+ * In the Entralink (ZONEDATA_IsEntralink), when FIELD_PLAYER_ChooseMoveDirFromKeys does not report 9, forwards
  * the object to ov018 INTRUDE_FIELD_CreateEdgeTask; returns 0 otherwise.
  */
 struct GameEvent *FIELD_EVENT_CHECK_CheckIntrudeEdge(FieldEventInput *input, void *gameSystem, FieldMap *fieldMap)
@@ -1211,9 +1211,10 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckIntrudeEdge(FieldEventInput *input, voi
 }
 
 /*
- * Checks the background event in front of the player: shows its message when
- * the player stands at the event's centre tile, or when the tile behaviour is
- * one of 0x58..0x5B or 0xA3..0xA6 (range test spelled as the add of the
+ * Checks the position event at the player's own place (where the tile does
+ * allow interaction): starts its script when the player stands at the
+ * event's centre tile, or when the player's animation command
+ * (FLDMMDL_GetAcmdCode) is one of 0x58..0x5B or 0xA3..0xA6 (range test spelled as the add of the
  * complement,
  * docs/idioms/a-masked-byte-subtract-in-a-range-test-is-an-add-of-the-complement.md)
  * or FIELD_PLAYER_GetFormCode allows it.
@@ -1225,7 +1226,7 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckPosEventCenterTile(FieldEventInput *inp
     VecFx32 playerPos;
     PosEvent *posEvent;
     int canTrigger;
-    u16 tileBehavior;
+    u16 acmdCode;
     u32 centerX;
     u16 *area;
     u32 centerZ;
@@ -1244,9 +1245,9 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckPosEventCenterTile(FieldEventInput *inp
     if (centerX == (playerPos.x >> 12) / 16 && centerZ == (playerPos.z >> 12) / 16)
         return SCRIPT_SYS_CreateScriptEventSimple(input->gameSystem, posEvent->scriptId, 0, input->heapId);
     canTrigger = FIELD_PLAYER_GetFormCode(player);
-    tileBehavior = FLDMMDL_GetAcmdCode(FIELD_PLAYER_GetMmdl(player));
-    if (canTrigger != 0 || tileBehavior == 0x58 || tileBehavior == 0x59 || tileBehavior == 0x5A || tileBehavior == 0x5B || (u16)(tileBehavior + 0xFF5D) <= 3)   /*
-tileBehavior - 0xA3
+    acmdCode = FLDMMDL_GetAcmdCode(FIELD_PLAYER_GetMmdl(player));
+    if (canTrigger != 0 || acmdCode == 0x58 || acmdCode == 0x59 || acmdCode == 0x5A || acmdCode == 0x5B || (u16)(acmdCode + 0xFF5D) <= 3)   /*
+acmdCode - 0xA3
  */
         return SCRIPT_SYS_CreateScriptEventSimple(input->gameSystem, posEvent->scriptId, 0, input->heapId);
     return 0;

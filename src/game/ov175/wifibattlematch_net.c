@@ -2638,16 +2638,16 @@ int WIFIBATTLEMATCH_NET_HttpRapSend(struct WifiBattleMatchNetCtx *ctx)
 }
 
 /*
- * Starts a profanity check of the string in window a1: copies it into the 20-character buffer at +0x1468 (the terminator code 0x02045A98 returns becomes 0), and submits it with DWC_CheckProfanityExAsync (one word, results at +0x1484/+0x1488, region 0x80).
+ * Starts a profanity check of the player's name (MyStatus `myStatus`): copies it into the 20-character buffer at +0x1468 (the terminator code 0x02045A98 returns becomes 0), and submits it with DWC_CheckProfanityExAsync (one word, results at +0x1484/+0x1488, region 0x80).
  */
-void WIFIBATTLEMATCH_NET_StartProfanityCheck(struct WifiBattleMatchNetCtx *obj, void *win, u16 tag)
+void WIFIBATTLEMATCH_NET_StartProfanityCheck(struct WifiBattleMatchNetCtx *obj, void *myStatus, u16 tag)
 {
     uptr str;
     u16 *src;
     unsigned long i;
 
-    obj->profanityWindow = win;
-    str = (uptr)MYSTATUS_CreateNameStrbuf(win, obj->heapTag);
+    obj->profanityMyStatus = myStatus;
+    str = (uptr)MYSTATUS_CreateNameStrbuf(myStatus, obj->heapTag);
     MI_CpuFill8(obj->profanityText, 0, 0x28);
     obj->profanityTag = tag;
     src = STRBUF_GetChars((struct Strbuf *)str);
@@ -2665,7 +2665,7 @@ void WIFIBATTLEMATCH_NET_StartProfanityCheck(struct WifiBattleMatchNetCtx *obj, 
 }
 
 /*
- * Polls the profanity check; once it has finished (state 2) reports whether the +0x1488 count is positive, and when it is, loads message 0x51 for the +0x124 id and hands it to the +0x1490 window.
+ * Polls the profanity check; once it has finished (state 2) reports whether the +0x1488 count is positive, and when it is, replaces the player's name in the MyStatus at +0x1490 with the stock name of message bank 0x51.
  */
 int WIFIBATTLEMATCH_NET_ProfanityProcess(struct WifiBattleMatchNetCtx *obj, int *out)
 {
@@ -2680,7 +2680,7 @@ int WIFIBATTLEMATCH_NET_ProfanityProcess(struct WifiBattleMatchNetCtx *obj, int 
         struct MsgBank *msg = MSGDATA_CreateFromArchive(0, 2, 0x51, obj->heapTag);
         struct Strbuf *str = MSGDATA_AllocString(msg, MSG_PROFANITY_NOTICE);
         MSGDATA_Delete(msg);
-        MYSTATUS_NameFromStrbuf((u16 *)obj->profanityWindow, str);
+        MYSTATUS_NameFromStrbuf((u16 *)obj->profanityMyStatus, str);
         STRBUF_Delete(str);
     }
     return done;
@@ -2800,8 +2800,8 @@ void WIFIBATTLEMATCH_NET_SetErrorA(struct NetErrRecord *ctx, u32 v, int line)
 }
 
 /*
- * Set the word at +0 and mark the object armed at +0x1c, then start the
- * 0x3f7 service with a zeroed first three arguments.
+ * Store the error value at +0 and error kind 1 at +0x1c, then set net
+ * error code 0x3f7 (GFL_NET_STATE_SetError).
  */
 void WIFIBATTLEMATCH_NET_SetErrorB(struct NetErrRecord *ctx, int v, int unused)
 {

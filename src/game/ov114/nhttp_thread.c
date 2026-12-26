@@ -510,9 +510,6 @@ int NHTTPi_BufFull(NHTTPMutexInfo *mutexInfo_p, NHTTPRes *res_p)
 
 
 /*
- * sdk:      NHTTPi_SendData (libnhttp.TWL.HYB.recvBufLen(nhttp_thread.o))
- */
-/*
  * sdk:      NHTTPi_SendData (libnhttp.TWL.HYB.a(nhttp_thread.o))
  */
 int NHTTPi_SendData(NHTTPThreadData *threadData_p, char *src_p, int srclen)

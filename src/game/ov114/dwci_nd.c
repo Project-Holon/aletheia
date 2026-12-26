@@ -324,7 +324,7 @@ u32 DWCi_Ndi_getDecodeLenBASE64(int len)
 }
 
 /*
- * Row stride: rounds `n` up into 3-byte triples and scales by 4.
+ * Length of the base64 text of `n` bytes: `n` rounded up to whole 3-byte groups, 4 characters each.
  */
 int DWCi_Ndi_getEncodeLenBASE64(int n)
 {
@@ -1266,7 +1266,7 @@ int DWCi_Ndi_strncmp(char *str1, char *str2, unsigned long size)
 }
 
 /*
- * Clears `size` bytes at `p`.
+ * Clears `size` bytes at `dst`.
  */
 void DWCi_Ndi_memclr(void *dst, int size)
 {
@@ -1274,7 +1274,7 @@ void DWCi_Ndi_memclr(void *dst, int size)
 }
 
 /*
- * Copies `size` bytes.
+ * Copies `size` bytes from `src` to `dst`.
  */
 void DWCi_Ndi_memcpy(void *dst, void *src, u32 size)
 {
@@ -1290,7 +1290,7 @@ int DWCi_Ndi_strToInt(char *s, int len)
 }
 
 /*
- * Writes the decimal text of `n` to `p`.
+ * Writes the decimal text of `value` to `buf` (NHTTPi_intToStr).
  */
 int DWCi_Ndi_intToStr(char *buf, unsigned long value)
 {

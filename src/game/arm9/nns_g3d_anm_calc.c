@@ -2508,8 +2508,10 @@ void NNSi_G3dSendTexMtx4x4(NNSG3dMatAnmResult *pResult)
  * call per component group, each gated by a bit of the flag word.  Bits 3/4
  * (mask 0x18) select whether the scale blocks are sent raw or the
  * translation is pre-scaled by the 1.12 factors in scaleEx0; bit 2
- * suppresses the translation, bit 1 selects the long (0xc) over the short
- * (9) matrix push, and bit 0 suppresses the final scale push.
+ * suppresses the translation, bit 1 suppresses the rotation, and bit 0
+ * suppresses the final scale push.  The long (0xc, 4x3) matrix push is used
+ * over the short (9, 3x3) one when there is a translation and the scaleEx
+ * bits are set (no parent scale to apply).
  *
  * Pinned to ../2.0/sp2, "kept branches".  The translation is read through a
  * volatile view (the image re-reads it for each product).

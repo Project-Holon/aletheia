@@ -1522,10 +1522,11 @@ void BG_SYS_Init(u32 layer, u32 value, u32 count, u32 index)
 /*
  * bg_sys.c.  Release a run of tiles from one layer's arena.  The layer index
  * selects the arena (0-3 at +0x168, 4-7 at +0x16c, anything else a no-op) and
- * the slot's +0x1F bit-depth byte is both the multiplicand that turns a tile
- * index into a byte offset and the 0x20 test that doubles the count for the
- * 4bpp case.  The >> 5 is the arena's fixed 32-byte unit, not a division by
- * the depth.
+ * the slot's +0x1F tile size byte is both the multiplicand that turns a tile
+ * index into a byte offset and the 0x20 test: a 16-colour tile (0x20 bytes)
+ * is one arena unit, a 256-colour tile takes two, so the count is doubled
+ * when the size is not 0x20.  The >> 5 is the arena's fixed 32-byte unit,
+ * not a division by the size.
  *
  * The declaration that closes this function is the depth byte's OFFSET: it is
  * +0x1F, not +0x1E.  Both bytes are live and independently read in this
@@ -2341,9 +2342,10 @@ void BG_SYS_CommitScroll(void)
 }
 
 /*
- * Reset slot `index` of the module's 0x2C-byte slot array and mark it live
- * in the halfword bitmask at +4.  The slot address is one `mla`: the base
- * pointer plus 8 plus index * 0x2C.
+ * Change the scroll of layer `index` (BG_SYS_SetScrollField on its 0x2C-byte
+ * record, op `a` and value `b`) and mark the layer in the scroll dirty mask,
+ * the halfword at +4.  The record address is one `mla`: the base pointer
+ * plus 8 plus index * 0x2C.
  *
  * The second parameter is real, not a leftover: the original steps over both r1
  * and r2 and uses r3 for the slot-address temporary.  Each register the

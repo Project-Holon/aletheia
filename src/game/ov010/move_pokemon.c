@@ -1173,8 +1173,10 @@ int MOVE_POKEMON_CheckSweetScent(const FieldSkillCheck *check)
 }
 
 /*
- * Play the skill sound, then hand the game system, the field player and
- * the party slot to the ov021 sweet scent start.
+ * Starts the event that records Chatot's cry (EVENT_PERAP_RECORD_Create) for
+ * the Pokemon in the party slot.  No sound is played; the first call sets
+ * a beacon search count value (0x1C0).  Not Sweet Scent: that is
+ * MOVE_POKEMON_SweetScentEventMain.
  */
 struct GameEvent *MOVE_POKEMON_StartSweetScent(const FieldSkillTarget *target, const FieldSkillContext *ctx)
 {

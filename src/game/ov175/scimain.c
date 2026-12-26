@@ -125,7 +125,7 @@ int scSetSessionId(SCInterface *theInterface, const char *theSessionId)
 }
 
 /*
- * scCreateMatchlessSession: checks the login certificate, then starts the
+ * scCreateSession: checks the login certificate, then starts the
  * CreateSession call for this game.
  */
 int scCreateSession(SCInterface *theInterface, GSLoginCertificate *theCertificate,

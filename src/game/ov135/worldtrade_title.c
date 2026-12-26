@@ -452,7 +452,7 @@ void WORLDTRADE_TITLE_ScrollBg(WorldtradeWork *p, u32 scrollY, u32 keepLayer6)
 void WORLDTRADE_TITLE_ExitBgPlanes(WorldtradeWork *p) {if(p->bgLayersLoaded==1 && p->keepBgLayers==0) {p->bgLayersLoaded=0;BG_SYS_FreeLayerBuf(6);BG_SYS_FreeLayerBuf(5);BG_SYS_FreeLayerBuf(4);BG_SYS_FreeLayerBuf(7);}}
 
 /*
- * Poke channels 2, 1 and 0 in that order.
+ * Free the buffers of BG layers 2, 1 and 0.
  */
 void WORLDTRADE_TITLE_ExitBgPlanesSub(void)
 {
@@ -547,7 +547,7 @@ void WORLDTRADE_TITLE_DeleteWindows(u8 *p)
 }
 
 /*
- * Claim the 0xb4/0x48 resource into +0xb88 and the 0x2d transfer into +0xb8c.
+ * Create a string buffer of 0xb4 characters (heap 0x48) at +0xb88 and the string of message 0x2d at +0xb8c.
  */
 void WORLDTRADE_TITLE_CreateStrings(WorldtradeWork *p)
 {
@@ -556,7 +556,7 @@ void WORLDTRADE_TITLE_CreateStrings(WorldtradeWork *p)
 }
 
 /*
- * Release the two +0xb88/+0xb8c handles.
+ * Delete the two strings at +0xb88 and +0xb8c.
  */
 void WORLDTRADE_TITLE_DeleteStrings(WorldtradeWork *p)
 {
@@ -565,7 +565,7 @@ void WORLDTRADE_TITLE_DeleteStrings(WorldtradeWork *p)
 }
 
 /*
- * When the u16 at +0xe18 is set, kick the three half-shades, set 7/0xb and roll to state 9.
+ * When the u16 at +0xe18 is set, hide main screen planes 1, 2 and 4, set the states 7/0xb and go to state 9.
  */
 int WORLDTRADE_TITLE_StateHideForExit(WorldtradeWork *p)
 {
@@ -590,7 +590,7 @@ int WORLDTRADE_TITLE_StateAdvance(u8 *p)
 }
 
 /*
- * Push the fixed 6/1/0x48 request and stamp 3.
+ * Start the wipe in (WIPE_SYS_Start: 6 frames, 1 per step, heap 0x48) and go to state 3.
  */
 int WORLDTRADE_TITLE_StateStartWipeIn(WorldtradeWork *p)
 {
@@ -600,7 +600,7 @@ int WORLDTRADE_TITLE_StateStartWipeIn(WorldtradeWork *p)
 }
 
 /*
- * Probe the parent object; on success stamp 5 into +0x28 and report 2.
+ * Once the wipe has ended (WIPE_SYS_EndCheck) go to state 5; always report 2.
  */
 int WORLDTRADE_TITLE_StateWaitWipeIn(WorldtradeWork *p)
 {
@@ -718,7 +718,7 @@ int WORLDTRADE_TITLE_StateMainInput(WorldtradeWork *p)
 }
 
 /*
- * Reset, latch state 8 and clear the u16 slot at +0xe18.
+ * Start the lower screen animation (WORLDTRADE_SUBLCD_StartAnimTaskB), go to state 8 and clear the u16 at +0xe18.
  */
 int WORLDTRADE_TITLE_StateRequestExit(WorldtradeWork *p)
 {
@@ -808,7 +808,7 @@ int WORLDTRADE_TITLE_StateUpdateCursorAnim(WorldtradeWork *p)
 }
 
 /*
- * When the sub-object at +0xfa0 is idle, re-arm the state word from +0x2c.
+ * Once the message has printed (the print stream at +0xfa0 is idle), go to returnState (+0x2c).
  */
 int WORLDTRADE_TITLE_StateWaitMessage(u8 *p)
 {
@@ -860,7 +860,7 @@ void WORLDTRADE_TITLE_PrintMessage(u8 *p, u32 msgId, int unused1, int unused2, i
 }
 
 /*
- * Tear the object down: unhook the two sub-objects, release the +0xdd0 resource, wire the 0/1/e quad, then drain the four engine hooks.
+ * Print message `msgId` in the lower message window (+0xdd0).
  */
 void WORLDTRADE_TITLE_PrintMessageSub(u8 *p, int msgId, int unused1, int unused2, int unused3)
 {

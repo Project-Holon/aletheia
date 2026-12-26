@@ -341,7 +341,8 @@ void ServerBrowserRemoveServer(ServerBrowser *sb, SBServer *server)
 
 
 /*
- * Releases the object and the block 0x60 bytes in.
+ * One step of the server browser: the NAT code (NNThink), the query engine
+ * and the server list.
  */
 int ServerBrowserThink(ServerBrowser *sb)
 {
@@ -354,7 +355,7 @@ int ServerBrowserThink(ServerBrowser *sb)
 
 
 /*
- * Prepares the block 0x60 bytes in and then the object itself.
+ * Disconnects the server list and stops the query engine's updates.
  */
 void ServerBrowserHalt(ServerBrowser *sb)
 {
@@ -366,7 +367,7 @@ void ServerBrowserHalt(ServerBrowser *sb)
 
 
 /*
- * Calls the two block helpers sixty bytes apart.
+ * Halts the browser (ServerBrowserHalt) and clears the server list.
  */
 void ServerBrowserClear(ServerBrowser *sb)
 {

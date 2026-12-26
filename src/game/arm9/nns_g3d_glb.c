@@ -168,7 +168,7 @@ void NNS_G3dGlbFlushP(void)
 }
 
 /*
- * Flush of the full state with the base transform: nine registrations against
+ * Flush of the full state with the base transform: eight registrations against
  * the same command helper NNS_G3dGeBufferOP_N, one with a one-word out-parameter
  * (mode 2) and one reading a 12-byte inverse of the base rotation, then bit 0
  * of the flag word is set and bit 1 cleared.  The 0x34-byte frame is the

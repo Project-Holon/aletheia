@@ -509,8 +509,9 @@ void NNSi_GfdInitPlttVramManager(u32 szByte, void *pManagementWork, u32 szByteMa
  * 0x02146BB0/0x02146BB4 and return a packed handle:
  * (address >> 3) | ((size >> 3) << 16).  Size 0 asks for eight bytes, a
  * request at or past 0x7FFF8 is refused, and the flag argument picks the
- * 8-byte-flag heap or the 0x10-byte-flag one; on the latter a block that
- * would cross 0x10000 is handed back to NNSi_GfdFreeLnkVram and refused.
+ * alignment: flag != 0 asks for 8-byte alignment, and then a block that
+ * would cross 0x10000 is handed back to NNSi_GfdFreeLnkVram and refused;
+ * flag 0 asks for 0x10-byte alignment with no such check.
  *
  * Three spelling details are load-bearing and were each measured:
  *   - the 2.0 front end, not dsi/1.1p1: on 1.1p1 this same C keeps the two

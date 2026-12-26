@@ -654,13 +654,13 @@ typedef struct {
 typedef struct Summary {
     void *mon;
     unsigned short species;
-    unsigned short form;
+    unsigned short heldItem;
     unsigned pid;
-    unsigned char cC;
-    unsigned char cD;
-    unsigned char cE;
-    unsigned char cF;
-    unsigned short item;
+    unsigned char type1;
+    unsigned char type2;
+    unsigned char ability;
+    unsigned char nature;
+    unsigned short markings;
     unsigned char level : 7;
     unsigned char egg : 1;
     unsigned char gender : 4;
@@ -1421,8 +1421,8 @@ void BOX2_MAIN_StepToAdjacentBox(BoxTask *task, int dir)
 }
 
 /*
- * Fold the signed delta into p[0x19] through the wrap helper,
- *   then refresh and re-key the queue.
+ * Store the box `a` steps away (BOX2_MAIN_WrapOffset) as prevBox, then
+ *   hide the slot icon and the small icon.
  */
 void BOX2_MAIN_SelectBox(BoxTask *task, int a)
 {
@@ -1432,8 +1432,8 @@ void BOX2_MAIN_SelectBox(BoxTask *task, int a)
 }
 
 /*
- * Five-step reset: fold the delta, rebuild the queue object,
- *   re-run the frame update, clear the flag and re-stage channel 9.
+ * Redraw the box UI: the box name, the close button, the current box
+ *   marker, the name text, then the info bar (window frame 9).
  */
 void BOX2_MAIN_RefreshBoxUi(BoxTask *task)
 {
@@ -1544,8 +1544,8 @@ void BOX2_MAIN_AddMonToParty(unsigned char *task, unsigned short *q)
 }
 
 /*
- * Rebuild the row then forward it and the two tag shorts; the
- *   three callers share p[0x14] as the id.
+ * Put the party member into the current box (BOX_SAVEDATA_SetPokemon)
+ *   at `pos`, clear its party slot and redraw the box.
  */
 void BOX2_MAIN_DepositPartyMon(BoxTask *task, unsigned char *a)
 {
@@ -2053,8 +2053,8 @@ void BOX2_MAIN_UpdateMoverY(BoxTask *task, BoxMover *o)
 }
 
 /*
- * Program the two 4-short descriptor pairs (0x24, arg2, arg1, 1)
- *   of the p+0x2c+0x60 block and publish each.
+ * Fill the two 4-short mover records (0x24, b, a, 1) of the sequence
+ *   entry at p+0x2c+0x60 and advance each (BOX2_MAIN_AdvanceMover).
  */
 void BOX2_MAIN_StepMover(BoxTask *task, int a, int b)
 {
@@ -2591,7 +2591,7 @@ int BOX2_MAIN_StepHandMotion(BoxTask *task, int a)
 }
 
 /*
- * Set the flag on the object.
+ * Moves the hand one step (BOX2_MAIN_StepHandMotion with 1).
  */
 int BOX2_MAIN_StepHandMotionToSlot(BoxTask *a)
 {
@@ -2758,8 +2758,9 @@ int BOX2_MAIN_GetBoxWallpaper(BoxTask *task, int box)
 }
 
 /*
- * Allocates the 0x1C-byte summary of a Pokemon (species, form, PID,
- * markings, level, flags, four moves); NULL for an empty slot.
+ * Allocates the 0x1C-byte summary of a Pokemon (species, held item, PID,
+ * types, ability, nature, markings, level, flags, four moves); NULL for an
+ * empty slot.
  */
 Summary *BOX2_MAIN_CreateSummary(void *mon)
 {
@@ -2770,13 +2771,13 @@ Summary *BOX2_MAIN_CreateSummary(void *mon)
         s = GFL_HEAP_Alloc(0x4C, sizeof(Summary), 0, d_021F1400, 0xCD2);
         s->mon = mon;
         s->species = POKE_TOOL_GetBoxValue((void *)mon, 5, 0);
-        s->form = POKE_TOOL_GetBoxValue((void *)mon, 6, 0);
+        s->heldItem = POKE_TOOL_GetBoxValue((void *)mon, 6, 0);
         s->pid = POKE_TOOL_GetBoxValue((void *)mon, 0, 0);
-        s->cC = POKE_TOOL_GetBoxValue((void *)mon, 0xAE, 0);
-        s->cD = POKE_TOOL_GetBoxValue((void *)mon, 0xAF, 0);
-        s->cE = POKE_TOOL_GetBoxValue((void *)mon, 0xA, 0);
-        s->cF = POKE_TOOL_GetBoxNature(mon);
-        s->item = POKE_TOOL_GetBoxValue((void *)mon, 0xB, 0);
+        s->type1 = POKE_TOOL_GetBoxValue((void *)mon, 0xAE, 0);
+        s->type2 = POKE_TOOL_GetBoxValue((void *)mon, 0xAF, 0);
+        s->ability = POKE_TOOL_GetBoxValue((void *)mon, 0xA, 0);
+        s->nature = POKE_TOOL_GetBoxNature(mon);
+        s->markings = POKE_TOOL_GetBoxValue((void *)mon, 0xB, 0);
         s->level = POKE_TOOL_GetBoxValue((void *)mon, 0x9E, 0);
         s->egg = (unsigned char)POKE_TOOL_GetBoxValue((void *)mon, 0x4C, 0);
         if (s->egg == 0)
@@ -2811,15 +2812,16 @@ void BOX2_MAIN_DeleteHandle(void *s)
 }
 
 /*
- * Six-step handover: stage 0xb, rebuild, refresh, push the 0x10
- *   tag word, re-tag, then release handle 3.
+ * Sets the summary screen up: the Pokemon's icon actor, the hand slot,
+ *   the text entries, the body slots from the markings, the summary
+ *   actors, and last BG 5 scrolled (BG_SYS_ChangeScroll(5, 3, 0)).
  */
 void BOX2_MAIN_SetupSummary(BoxTask *task, struct Summary *a)
 {
     BOX2_SEQ_LoadMonIconActor((char *)task, (void **)a, 0xb);
     BOX2_SEQ_ShowHandSlotB((struct BoxWork *)((BoxWork *)task->work), (unsigned char *)a);
     BOX2_SEQ_DeleteTextEntries((BoxTask *)task, (void *)a);
-    BOX2_MAIN_SetBodySlots((char *)task, ((Summary *)(a))->item);
+    BOX2_MAIN_SetBodySlots((char *)task, ((Summary *)(a))->markings);
     BOX2_MAIN_SetupSummaryActors(task->work, (Summary *)a);
     BG_SYS_ChangeScroll(5, 3, 0);
 }
@@ -2910,7 +2912,7 @@ void BOX2_MAIN_SetHandSlots(char *task, int bits)
 }
 
 /*
- * Forward with index 19.
+ * Show the six actors from 0x13 (BOX2_MAIN_SetSceneSlots), each set on or off by its bit.
  */
 void BOX2_MAIN_SetBodySlots(char *task, int bits)
 {
@@ -2918,7 +2920,7 @@ void BOX2_MAIN_SetBodySlots(char *task, int bits)
 }
 
 /*
- * Seat the six 0x13 entries.
+ * Hide the six actors from 0x13 on.
  */
 void BOX2_MAIN_HideSlots(BoxWork *work)
 {
@@ -3675,7 +3677,7 @@ int BOX2_MAIN_StepScrollToNextBox(BoxTask *task)
 }
 
 /*
- * 1 when the p+0x2c+0x74 object is live.
+ * 1 while one of the list frames moves (BOX2_UI_UpdateListPacks).
  */
 int BOX2_MAIN_IsWindowMoving(BoxTask *task)
 {

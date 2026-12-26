@@ -340,7 +340,7 @@ void BOX2_UI_CreatePartyActors(BoxWork *work)
 }
 
 /*
- * Release slots 0 and 1 of the 0x9E74 array.
+ * Show or hide actors 0 and 1 of the 0x9E74 array.
  */
 void BOX2_UI_ToggleSlotPair(BoxWork *work, int a)
 {
@@ -362,7 +362,7 @@ void BOX2_UI_LayoutPartySlots(BoxTask *task)
 }
 
 /*
- * Seat one entry, then re-sort.
+ * Draw the current box (BOX2_UI_DrawSlot), then refresh the box header.
  */
 void BOX2_UI_RefreshBoxName(unsigned char *task)
 {
@@ -447,7 +447,7 @@ void BOX2_UI_DrawSlot(BoxTask *task, int i)
 }
 
 /*
- * Clear all 24 entries.
+ * Draw all 24 boxes.
  */
 void BOX2_UI_DrawAllSlots(u8 *task)
 {
@@ -457,8 +457,8 @@ void BOX2_UI_DrawAllSlots(u8 *task)
 }
 
 /*
- * Scan channels -1..4 for the one that reports a; on a hit run the
- *   sub-range call with the channel index.  The compared result must live in a
+ * Look through the boxes one before to four after the current one
+ *   (BOX2_MAIN_WrapOffset -1..4) for box `a`; on a hit draw it at that place.  The compared result must live in a
  *   LOCAL, or mwccarm emits `cmp r5,r0` where the image has `cmp r0,r5`.
  */
 void BOX2_UI_DrawSlotByName(char *task, int a)
@@ -474,8 +474,8 @@ void BOX2_UI_DrawSlotByName(char *task, int a)
 }
 
 /*
- * Detach slot i then hand the a*0x400 span of the 0x3E70 pool to
- *   the 0x400/0/0 emitter.
+ * Send box `a`'s 0x400 bytes of characters (charPool, the 0x3E70 pool) to
+ *   the VRAM characters of actor i (CLACT_TransferCharacterPart).
  */
 void BOX2_UI_UploadSlotChar(BoxTask *task, int a, int i)
 {
@@ -626,8 +626,8 @@ void BOX2_UI_ShowMiniIcon(BoxTask *task, int i)
 }
 
 /*
- * Two-way: with flag 1 run the pair update, otherwise release slot 3
- *   and post 0 to the p+0x2c+4 object.
+ * Two-way: with flag 1 draw the name and show the small icon, otherwise
+ *   hide actor 3 and the text on it (BMP_OAM_SetEnabled 0).
  */
 void BOX2_UI_SetMiniIconVisible(BoxTask *task, int a, int b)
 {
@@ -675,7 +675,7 @@ void BOX2_UI_DeleteSlotObjects(BoxTask *task, int a, int b, int c)
 }
 
 /*
- * Release slots 6, 7 and 8 of the 0x9E74 array.
+ * Hide actors 6, 7 and 8 of the 0x9E74 array.
  */
 void BOX2_UI_HideSlots678(BoxTask *task)
 {
@@ -810,7 +810,7 @@ void BOX2_UI_SetCursorPos(char **task, unsigned idx)
 }
 
 /*
- * Update the sub-object, then rebuild the panel.
+ * Set the cursor position, then refresh the hand slot.
  */
 void BOX2_UI_UpdateCursor(char *task, int v)
 {
@@ -819,7 +819,7 @@ void BOX2_UI_UpdateCursor(char *task, int v)
 }
 
 /*
- * Run the frame update, then release slot 4 with force 1.
+ * Update the cursor, then show it (actor 4).
  */
 void BOX2_UI_ShowCursor(BoxTask *task, int v)
 {
@@ -833,7 +833,7 @@ void BOX2_UI_HideCursor(BoxTask *task)
 }
 
 /*
- * Release the child at +0x2c and reset its field +0x5c to the handler.
+ * Start the cursor's move between two icons and set the sequence to BOX2_MAIN_SceneApplyScroll.
  */
 void BOX2_UI_SetCursorSeq(BoxTask *task, int a, int b)
 {
@@ -893,8 +893,8 @@ void BOX2_UI_CursorTagA(void *a, int tag)
 }
 
 /*
- * Hand the two tag bytes of the p+0x2c+0x70 object to the 0x54/0x10
- * emitter.
+ * Place the cursor between (0x54, 0x10) and the position of icon `idx`
+ * (CURSOR_MOVE_GetEntry).
  */
 void BOX2_UI_PlaceCursorAtIcon(BoxTask *task, unsigned idx)
 {
@@ -1028,8 +1028,8 @@ void BOX2_UI_SelectSlot(BoxTask *task, unsigned r)
 }
 
 /*
- * Stage the pair, forward it, re-key the queue with the
- *   0x021E066D selector and record the first argument at 0xA168.
+ * Select slot `a`, start the cursor's move from icon a to icon b, set
+ *   the sequence BOX2_MAIN_SceneApplyScroll (0x021E066D) and keep `a` as heldSlot (0xA168).
  */
 void BOX2_UI_PickSlot(BoxTask *task, int a, int b)
 {
@@ -1270,7 +1270,7 @@ void BOX2_UI_SetCursorSeqF(BoxTask *task, int a, int b)
 }
 
 /*
- * Queue the byte-narrowed index, then re-run the frame update.
+ * Make `a` the current cursor entry, then update the cursor.
  */
 void BOX2_UI_PlayAndUpdateCursorB(BoxTask *task, unsigned int a)
 {
@@ -1397,7 +1397,7 @@ unsigned BOX2_UI_UpdateCursorInputH(BoxTask *task)
 }
 
 /*
- * Detach the sub-object and seat the reset handler.
+ * Start the cursor's move between two icons and set the sequence BOX2_MAIN_SceneApplyScroll.
  */
 void BOX2_UI_SetCursorSeqI(BoxTask *task, int a, int b)
 {
@@ -1453,8 +1453,8 @@ void BOX2_UI_CursorTagI(char *a, int b)
 }
 
 /*
- * Pull the two tag records through the p+0x70 lookup and hand both
- * pairs to the 0x54/0x10 emitter.
+ * Look up the positions of icons a and b (CURSOR_MOVE_GetEntry) and
+ * place the cursor between them (BOX2_UI_PlaceCursorBetween).
  */
 void BOX2_UI_MoveCursorBetweenIcons(BoxWork *q, int a, int b)
 {
@@ -1516,7 +1516,7 @@ int BOX2_UI_HitTablePoint(const char *table, unsigned n, int a, int b)
 }
 
 /*
- * Register a table with the loader.
+ * Test the touch against the 0x1e-entry table at 0x021F0DCC (BOX2_UI_HitTableTrg) and return the place.
  */
 u32 BOX2_UI_GetPartySlotHit(void)
 {
@@ -1645,8 +1645,8 @@ void BOX2_UI_PutBottomBarClosed(struct BgWinFrmWork *mgr)
 }
 
 /*
- * Probe the 8-byte tag; unless the tag byte is 6, patch the row
- *   with (tag - 6) through channel 8.
+ * Read the position of window frame 8 (BGWINFRM_GetPos); unless its y is
+ *   6, start its move up by (y - 6).
  */
 void BOX2_UI_CloseBar(struct BgWinFrmWork *mgr)
 {
@@ -1657,8 +1657,8 @@ void BOX2_UI_CloseBar(struct BgWinFrmWork *mgr)
 }
 
 /*
- * Probe the 8-byte tag; unless the tag byte is 0x18, patch the row
- *   with (0x18 - tag) as a flagged close.
+ * Read the position of window frame 8; unless its y is 0x18, start its
+ *   move down by (0x18 - y).
  */
 void BOX2_UI_OpenBar(struct BgWinFrmWork *mgr)
 {
@@ -1700,8 +1700,7 @@ int BOX2_UI_UpdateBarMove(BoxTask *task)
 }
 
 /*
- * Read the 8-byte tag at the top of the frame; 1 when byte 1 is
- *   0x15 and byte 0 is 6.
+ * 1 when window frame 8 is at x 0x15, y 6 (BGWINFRM_GetPos).
  */
 int BOX2_UI_IsTopBarOpen(struct BgWinFrmWork *mgr)
 {
@@ -1711,7 +1710,7 @@ int BOX2_UI_IsTopBarOpen(struct BgWinFrmWork *mgr)
 }
 
 /*
- * Same probe as BOX2_UI_IsTopBarOpen with tag byte 1 compared to 2.
+ * Same test as BOX2_UI_IsTopBarOpen with x compared to 2.
  */
 int BOX2_UI_IsTopBarClosed(struct BgWinFrmWork *mgr)
 {
@@ -1721,8 +1720,7 @@ int BOX2_UI_IsTopBarClosed(struct BgWinFrmWork *mgr)
 }
 
 /*
- * Probe the 8-byte tag at the top of the frame; 1 when its first
- *   byte is 6.
+ * 1 when window frame 8 is at y 6.
  */
 int BOX2_UI_IsTopBarMid(struct BgWinFrmWork *mgr)
 {
@@ -1732,7 +1730,7 @@ int BOX2_UI_IsTopBarMid(struct BgWinFrmWork *mgr)
 }
 
 /*
- * Push tag rows 0x20 for six entries; element (i*3+2) is a
+ * Put window frames 0 to 5 at x 0x20, y i*3+2; the y is a
  *   signed char.  The counter is UNSIGNED or the image's blo becomes blt.
  */
 void BOX2_UI_PutSlotFrames(struct BgWinFrmWork *mgr)
@@ -1781,7 +1779,7 @@ void BOX2_UI_OpenListPack(struct BgWinFrmWork *mgr)
 }
 
 /*
- * 1 when probe 1..6 reports 1.
+ * Step the moves of window frames 0 to 5; 1 when any of them still moves.
  */
 int BOX2_UI_UpdateListPacks(struct BgWinFrmWork *mgr)
 {
@@ -1812,8 +1810,8 @@ int BOX2_UI_IsListClosed(struct BgWinFrmWork *mgr)
 }
 
 /*
- * Spin up the 0x0204162C resource, arm channel 6 with tag 0x20,
- *   then hand row 6 of the 0x540 span.
+ * Add window frame 6 (BGWINFRM_AddFrame, 0x20 by 3) and give it the BG 0
+ *   buffer from +0x540 as its data.
  */
 void BOX2_UI_AddFadeFrame(BoxTask *task)
 {
@@ -1882,7 +1880,7 @@ unsigned BOX2_UI_UpdateTopBarMove(BoxTask *task)
 }
 
 /*
- * Stage row 0x20 at channel 9 then patch with -1.
+ * Put window frame 9 (the info bar) at x 0x20, then start its move left by 0xb.
  */
 void BOX2_UI_PutInfoBar(struct BgWinFrmWork *mgr)
 {

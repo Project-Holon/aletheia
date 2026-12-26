@@ -545,7 +545,7 @@ void WORLDTRADE_BOX_SetupBgPlanes(void)
 }
 
 /*
- * Poke the channel-selection helper with 2, 1, 0, 3 in turn.
+ * Free the buffers of BG layers 2, 1, 0 and 3.
  */
 void WORLDTRADE_BOX_ExitBgPlanes(void)
 {
@@ -1165,7 +1165,7 @@ int WORLDTRADE_BOX_StateOpenDepositConfirm(WorldtradeWork *p)
 }
 
 /*
- * Two-way mode dispatch: mode 1 clears and runs the sub-step, mode 2 clears, releases the +0xdd0 word and latches state 1.
+ * Yes/no answer: yes (1) closes the menu and tries the deposit; no (2) closes the menu, hides the +0xdd0 window's border and goes to state 1.
  */
 int WORLDTRADE_BOX_StateDepositConfirmInput(WorldtradeWork *p)
 {
@@ -1233,7 +1233,7 @@ int WORLDTRADE_BOX_StateSelectConfirmInput(WorldtradeWork *p)
 }
 
 /*
- * While the +0xbfc buffer is free, feed the mode word at +0x20 to the dispatch.
+ * Wait for the cursor's animation to end, then finish by `kind` (WORLDTRADE_BOX_FinishByKind).
  */
 int WORLDTRADE_BOX_StateWaitCursorAnim(WorldtradeWork *p)
 {
@@ -1244,7 +1244,7 @@ int WORLDTRADE_BOX_StateWaitCursorAnim(WorldtradeWork *p)
 }
 
 /*
- * When the sub-object at +0xfa0 is idle, re-arm the state word from +0x2c.
+ * Once the message has printed (the print stream at +0xfa0 is idle), go to returnState (+0x2c).
  */
 int WORLDTRADE_BOX_StateWaitMessage(WorldtradeWork *p)
 {
@@ -1255,7 +1255,7 @@ int WORLDTRADE_BOX_StateWaitMessage(WorldtradeWork *p)
 }
 
 /*
- * When the build query answers 0 and either probe is set, release the +0xdd0 word and roll the state.
+ * Once the message has printed and a key or the touch screen is pressed, hide the +0xdd0 window's border and go to returnState.
  */
 int WORLDTRADE_BOX_StateWaitMessageOrKey(WorldtradeWork *p)
 {
@@ -1269,8 +1269,9 @@ int WORLDTRADE_BOX_StateWaitMessageOrKey(WorldtradeWork *p)
 }
 
 /*
- * Window teardown: the handle is the 0xd40 or 0xdd0 window selected by the
- * sixth argument, and that one handle is used by every call in the body.
+ * Print message `msgId` (tags filled from the word set) in the 0xd40 or 0xdd0
+ * window selected by the sixth argument; that one handle is used by every
+ * call in the body.
  */
 void WORLDTRADE_BOX_PrintMessage(WorldtradeWork *p, u32 msgId, u32 unused1, u32 unused2, u32 unused3, u32 sel)
 {
@@ -1516,7 +1517,7 @@ u32 WORLDTRADE_BOX_GetBoxCount(void *sav)
 }
 
 /*
- * Restart the channel: stamp, force ports 5 and 0x6f to zero, hand the stamp over.
+ * Reads the species (field 5) and field 0x6f between decode and encode, does not use them, and returns 0.
  */
 int WORLDTRADE_BOX_CheckMonRestrictionA(struct BoxPokemon *handle)
 {
@@ -1529,7 +1530,7 @@ int WORLDTRADE_BOX_CheckMonRestrictionA(struct BoxPokemon *handle)
 }
 
 /*
- * Restart the channel: take a stamp, force port 6 to zero and hand the handle over.
+ * Reads the held item (field 6) between decode and encode, does not use it, and returns 0.
  */
 int WORLDTRADE_BOX_CheckMonRestrictionB(struct BoxPokemon *handle)
 {

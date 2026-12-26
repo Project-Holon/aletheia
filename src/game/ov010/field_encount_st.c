@@ -111,7 +111,7 @@ void FIELD_ENCOUNT_ST_Delete(void *encountState)
     GFL_HEAP_Free(encountState);
 }
 
-/* Result of the effect-encounter query for the field effect object of `fieldMap`. */
+/* Loads the effect encounter setting (EFFECT_ENCOUNT_LoadSetting) of the field encounter work of `fieldMap`; returns nothing. */
 void FIELD_ENCOUNT_ST_GetEffectEncount(struct FieldMap *fieldMap)
 {
     FieldEncount *obj;

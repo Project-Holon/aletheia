@@ -48,7 +48,7 @@ void gsiMemoryCallbacksSet(void *(*p_malloc)(unsigned long), void (*p_free)(void
 
 
 /*
- * Calls the first word of the table at 0x021A3730 on the argument.
+ * Calls the malloc callback, the first word of the table at 0x021A3730.
  */
 void *gsimalloc(unsigned long size)
 {
@@ -57,7 +57,7 @@ void *gsimalloc(unsigned long size)
 
 
 /*
- * Calls the second word of the table at 0x021A3730 on the two arguments.
+ * Calls the realloc callback, the third word (+8) of the table at 0x021A3730.
  */
 void *gsirealloc(void *ptr, unsigned long size)
 {
@@ -66,7 +66,8 @@ void *gsirealloc(void *ptr, unsigned long size)
 
 
 /*
- * Calls the second word of the table at 0x021A3730 on the argument.
+ * Calls the free callback, the second word (+4) of the table at 0x021A3730,
+ * unless the pointer is null.
  */
 void gsifree(void *p)
 {

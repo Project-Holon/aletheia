@@ -2587,15 +2587,17 @@ BtlEventHandler *HAND_WAZA_AddChatter(int *handlerCount)
 
 
 /*
- * Chatter, event DECIDE_ADD_SICK: only Chatot confuses, with a chance of 10
- * percent, or 30 percent when the Pokemon has used the move more than twice.
+ * Chatter, event DECIDE_ADD_SICK: only Chatot confuses, and only when its
+ * client has a recorded cry (BTL_SERVER_FLOW_QueryPokeClientFlag gives the
+ * voice kind, PERAPVOICE_GetVoiceKind, 0 when none): a chance of 10 percent,
+ * or 30 percent when the voice kind is above 2.
  * Lever: the constant 6 lives in r5 across the calls (movs r5,#6 before the
  * BTL_POKEPARAM_GetMon bl); an int local folds it into each use, an enum local keeps it.
  */
 void HAND_WAZA_ChatterOnDecideAddSick(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, void *work)
 {
     struct BtlPokeParam *attacker;
-    u32 useCount;
+    u32 voiceKind;
     ChatterSick sickId;
     int percent;
     union SickCont sickCont;
@@ -2603,11 +2605,11 @@ void HAND_WAZA_ChatterOnDecideAddSick(struct BtlEventFactor *factor, struct BtlS
     if (pokeId == BTL_EVENT_GetVar(HANDVAR_ATTACKER_ID)) {
         attacker = BTL_SERVER_FLOW_GetPokeParam(flow, pokeId);
         if (BTL_POKEPARAM_GetSpecies(attacker) == SPECIES_CHATOT) {
-            useCount = BTL_SERVER_FLOW_QueryPokeClientFlag(flow, pokeId);
-            if (useCount != 0) {
+            voiceKind = BTL_SERVER_FLOW_QueryPokeClientFlag(flow, pokeId);
+            if (voiceKind != 0) {
                 sickId = CHATTER_SICK_CONFUSION;
                 BTL_POKEPARAM_GetMon(attacker);
-                if (useCount > 2)
+                if (voiceKind > 2)
                     percent = 30;
                 else
                     percent = 10;
@@ -5964,7 +5966,7 @@ void HAND_WAZA_BideEndOnFail(BTL_EVENT_SIGNATURE, struct BideWork *work)
 
 
 
-/* Bide: finds the Pokemon to hit on release. It is the attacker of the first hit recorded in the last three turns;
+/* Bide: finds the Pokemon to hit on release. It is the attacker of the last hit of the latest of the last three turns that has one;
    when that Pokemon has left its position, a random opponent is taken. Returns 0x1F when nothing hit the user. */
 int HAND_WAZA_BideFindTarget(BTL_EVENT_SIGNATURE, struct BideWork *work)
 {

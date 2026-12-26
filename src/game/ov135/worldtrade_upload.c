@@ -579,7 +579,7 @@ void WORLDTRADE_SERVER_CreateWindows(WorldtradeWork *p)
 }
 
 /*
- * Tear down the +0xfa0 sub-object, then release the +0xd40 resource.
+ * Delete the print stream at +0xfa0, then the window at +0xd40.
  */
 void WORLDTRADE_SERVER_DeleteWindows(WorldtradeWork *p)
 {
@@ -839,7 +839,7 @@ int WORLDTRADE_SERVER_WaitNameCheck(u8 *p)
 }
 
 /*
- * Move 0x80 bytes between the +0xe4 and +0x10ec sub-objects, latch state 7 and publish the 8/0xa pair.
+ * Upload the entry to the server (DPW_TR_UploadAsync, 0x80 bytes), go to state 7 and set the 8/0xa pair.
  */
 int WORLDTRADE_SERVER_StartDataTransfer(WorldtradeWork *p)
 {
@@ -1003,7 +1003,7 @@ int WORLDTRADE_SERVER_WaitUploadFinish(WorldtradeWork *p)
 }
 
 /*
- * WorldtradeState 0xc, slot cleared, then publish the 0xd/0xf pair.
+ * Download the entry from the server (DPW_TR_DownloadAsync), go to state 0xc, clear the timer and set the 0xd/0xf pair.
  */
 int WORLDTRADE_SERVER_StartDownload(WorldtradeWork *p)
 {
@@ -1015,7 +1015,7 @@ int WORLDTRADE_SERVER_StartDownload(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): state 0x22
+ * Switch on the DPW_TR_GetAsyncResult result (case value = result + 15): state 0x22
  * (with the two 0x0200ADxx queries and a 0x022022B8 call, or 0x1c when the
  * s8 flag at +0x207 is set), then the 0x2b pair (index 12 with the +0x38
  * archive, index 11 without), 0x2d, the +0x38/0x2b group and the plain
@@ -1084,8 +1084,8 @@ int WORLDTRADE_SERVER_WaitDownload(WorldtradeWork *p)
 }
 
 /*
- * WorldtradeState-setter: hand the object to DPW_TR_UploadFinishAsync, latch state 0xe at +0x28,
- * clear the word at +0xf8c and report 2.
+ * Finish the upload on the server (DPW_TR_UploadFinishAsync), go to state 0xe,
+ * clear the timer at +0xf8c and report 2.
  */
 int WORLDTRADE_SERVER_StartUploadFinishB(WorldtradeWork *p)
 {
@@ -1201,7 +1201,7 @@ int WORLDTRADE_SERVER_WaitTrade(WorldtradeWork *p)
 }
 
 /*
- * WorldtradeState setter: hand over the object, latch the state word at +0x28 and clear the slot.
+ * Finish the trade on the server (DPW_TR_TradeFinishAsync), go to state 0x13 and clear the timer.
  */
 int WORLDTRADE_SERVER_StartTradeFinish(WorldtradeWork *p)
 {
@@ -1352,7 +1352,7 @@ int WORLDTRADE_SERVER_StartDownloadB(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): the 0x1a guard
+ * Switch on the DPW_TR_GetAsyncResult result (case value = result + 15): the 0x1a guard
  * over WORLDTRADE_ADAPTER_CanProceed with the +0x32 flag, index 12 with only the flag, the
  * +0x38/0x2b group returning 2, and the plain redraw returning 2.  The nine
  * hole indices 4..11 and 14 are LISTED as empty cases: without them the
@@ -1477,7 +1477,7 @@ int WORLDTRADE_SERVER_StartCancel(WorldtradeWork *p)
 }
 
 /*
- * Small sparse switch on the 0x021C86A8 index: state 0x30 for the +15 index
+ * Small sparse switch on the DPW_TR_GetAsyncResult result: state 0x30 for the +15 index
  * 3 and for the 0/1/13 group, the plain redraw for index 2, and a
  * state-0x30 (not redraw) counter arm.  This handler does not clear
  * p+0xf8c.
@@ -1557,7 +1557,7 @@ int WORLDTRADE_SERVER_StartDelete(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): state 0x25, the
+ * Switch on the DPW_TR_GetAsyncResult result (case value = result + 15): state 0x25, the
  * +0x38/0x2b four-call group, the +0x38 archive with a plain redraw for the
  * 3+11 pair, the 0/1/13 and 2 redraw groups; 4..10 and 14 are table holes.
  * Concrete bytes reproduced; parked because 0x021C866C / 0x021C86A8 carry
@@ -1619,7 +1619,7 @@ int WORLDTRADE_SERVER_StateIdle(void)
 }
 
 /*
- * Enter the 201DC0 sub-state: flag the u16 at +0x32, set the two work values and stamp the state.
+ * Set busy (+0x32), set the two states (WORLDTRADE_SetStateAndReturn) and go to state 0x28.
  */
 int WORLDTRADE_SERVER_StateSetBusyMessage(WorldtradeWork *p)
 {
@@ -1630,7 +1630,7 @@ int WORLDTRADE_SERVER_StateSetBusyMessage(WorldtradeWork *p)
 }
 
 /*
- * Enter the 201DD8 sub-state: flag the u16 at +0x32, set the two work values and stamp the state.
+ * Clear busy (+0x32), set the two states (WORLDTRADE_SetStateAndReturn) and go to state 0x28.
  */
 int WORLDTRADE_SERVER_StateClearBusyMessage(WorldtradeWork *p)
 {
@@ -1664,7 +1664,7 @@ int WORLDTRADE_SERVER_StateStartUploadFinishAsync(WorldtradeWork *p)
 }
 
 /*
- * Switch on the 0x021C86A8 index (case value = index + 15): three
+ * Switch on the DPW_TR_GetAsyncResult result (case value = result + 15): three
  * WORLDTRADE_SERVER_ShowResultByMode calls falling into the state-0x2b group (archive at +0x38,
  * then the four redraw calls), the two WORLDTRADE_CancelSave groups at indexes 0/1/3/13
  * and 2, and the plain redraw; indexes 4..9 and 14 are table holes.
@@ -1833,7 +1833,7 @@ int WORLDTRADE_SERVER_StateCheckAsyncEnd(WorldtradeWork *p)
 int WORLDTRADE_SERVER_StateShowErrorMessageB(WorldtradeWork *p) { WORLDTRADE_SERVER_GetErrorMessageId(p); WORLDTRADE_SetNextState(p,PM_LANG_JA(41,42),40); WORLDTRADE_SetStateAndReturn(p,1,0); WORLDTRADE_DeleteTimeIcon(p); if((*(int *)&p->d0)>0) WORLDTRADE_SUBLCD_UpdateSlotAnims(p); return 2; }
 
 /*
- * Publish the 0x29/0x22 then the 0x25/0x28 pair and report 2.
+ * Set the next states 0x29/0x22 (WORLDTRADE_SetNextState) and the 0x25/0x28 pair, and report 2.
  */
 int WORLDTRADE_SERVER_StateOpenSavePrompt(WorldtradeWork *p)
 {
@@ -1843,7 +1843,8 @@ int WORLDTRADE_SERVER_StateOpenSavePrompt(WorldtradeWork *p)
 }
 
 /*
- * Latch state 0x23 and publish the +2 tick of the 0x3c query into +0xdfc.
+ * Start saving the game (GAME_DATA_SaveStart), go to state 0x23 and set the
+ * countdown at +0xdfc to a random 2 to 0x3d frames.
  */
 int WORLDTRADE_SERVER_StartSave(WorldtradeWork *p)
 {
@@ -1871,7 +1872,7 @@ int WORLDTRADE_SERVER_WaitSave(WorldtradeWork *p)
 }
 
 /*
- * When the mode query answers 2, publish the u16 at +0xe0e and hand the object back.
+ * When the save has finished (GAME_DATA_SaveMain answers 2), go to stateAfterSave and delete the time icon.
  */
 int WORLDTRADE_SERVER_StateSaveGame(WorldtradeWork *p)
 {
@@ -1883,7 +1884,7 @@ int WORLDTRADE_SERVER_StateSaveGame(WorldtradeWork *p)
 }
 
 /*
- * Run the sub-object init, stamp 0x27 and report 2.
+ * Start saving the game (GAME_DATA_SaveStart) and go to state 0x27.
  */
 int WORLDTRADE_SERVER_StartSaveB(WorldtradeWork *p)
 {

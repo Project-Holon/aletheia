@@ -1728,7 +1728,7 @@ extern void DWCi_MatchGPRecvBuddyMsgCallback(int unused, int profileID, char *me
 }
 
 /*
- * Arms both module flags.
+ * Stops resending the match command: cmdCnt.command = 0xff, cmdCnt.count = 0.
  */
 void DWCi_StopResendingMatchCommand(void)
 {

@@ -65,7 +65,7 @@ u32 WAZA_TOOL_IsHmMove(void *unused, u16 value, u16 unused2)
     return FILE_UTIL_IsHmMove(value);
 }
 
-/* 1 when none of the four save variables 0x36 to 0x39 passes FILE_UTIL_IsHmMove. */
+/* 1 when none of the Pokemon's four moves (fields 0x36 to 0x39) is an HM (FILE_UTIL_IsHmMove). */
 int POKE_TOOL_HasNoHmMove(struct SaveData *save, int unused)
 {
     int i;

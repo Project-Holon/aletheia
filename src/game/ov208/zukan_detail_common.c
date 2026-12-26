@@ -456,8 +456,8 @@ void ZUKAN_DETAIL_COMMON_DeletePaletteAnim(struct Ov208PalFade *p)
 }
 
 /*
- * Releases the TCB at +0 and re-checks the PALANM handle at +8 for the two
- * armed fade states at +0x10.
+ * Runs the task system at +0 (TCB_Main), then for the fade states 2 and 3
+ * at +0x10 checks whether the palette fade at +8 has finished.
  */
 void ZUKAN_DETAIL_COMMON_UpdatePaletteAnim(struct Ov208PalFade *p)
 {

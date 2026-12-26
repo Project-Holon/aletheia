@@ -157,7 +157,7 @@ int OS_DecodeDeliverArg(void)
 }
 
 /*
- * note:     ctrdg_proc.o CTRDGi_CallbackForSetPhi.
+ * note:     os_argument.o: marks the deliver argument buffer invalid.
  */
 void OS_SetDeliverArgStateInvalid(void)
 {
