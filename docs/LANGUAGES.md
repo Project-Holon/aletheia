@@ -121,15 +121,15 @@ is declared as `<prefix>_ja_<address>` with its Japanese Black address, under
 `#if LANGUAGE == LANGUAGE_JAPANESE`. The link places these names in both Japanese targets.
 A function that only one language has is guarded with its callers.
 
-The data after the code is placed by content (`tools/jatail.py`): each object of English Black
-is searched in the target's tail. An object that the code references is pinned first, by the
-literal pools of the functions whose code matches (`white_map.ja_pool_map`). The ARM9 data
-(`tools/arm9data.py`) is placed the same way. A few objects that no pool of the listings places
-are found from a first data-mode link: where the linked code loads another address than the
-target's code at the same place, `tools/jafix.py` records the target's address, and the next
-link uses it. `romlink.py --relink` runs these passes itself for the Japanese and Korean targets.
-The search starts where the target's code ends, and the link fails when the data of an overlay
-covers its code.
+The address of every data object of a Japanese or Korean target is written down in
+`layout/langaddrs/<target>.tsv`: English Black address, target address and size, plus the few
+names that stand away from their object there. The build reads the table (`tools/langaddrs.py`).
+An object that no row covers stops the build with its address. The link also fails when the data
+of an overlay covers its code.
+
+`python tools/langaddrs.py extract --target <target>` writes the table again from links that
+equal the original. A target without a table is placed by content for its first build
+(`tools/jatail.py`, repaired by `tools/jafix.py`).
 
 ## Korean
 
@@ -157,4 +157,4 @@ A function that only Korean has gets a `symbols:` row that ends in `ko`, with th
 file that only the Korean cartridges have carries `cartridge: ko` in its header block, and its
 `address:` is the Korean Black one. The tools leave the file out of every other target.
 
-The data after the code is placed with the rules described under Japanese.
+The data addresses are in a table, as described under Japanese.

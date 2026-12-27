@@ -90,21 +90,6 @@ def main():
         fix = {}
     import bisect
     found = 0
-    # A name whose object stands elsewhere in the target: every pool word that reaches the tail
-    # through it (the nearest name at or below the word) is off by one distance.  The name itself
-    # moves by that distance.
-    via = {}
-    for off in range(0, min(len(ours), len(tgt), tail0 - base) - 3, 4):
-        w_o, w_t = struct.unpack_from("<I", ours, off)[0], struct.unpack_from("<I", tgt, off)[0]
-        q = bisect.bisect_right(named, (w_o, 1 << 32)) - 1
-        if tail0 <= w_o < end and base <= w_t < end and q >= 0:
-            k = bisect.bisect_right(starts, w_o) - 1
-            if named[q][0] >= starts[k] or not starts[k] <= w_o < starts[k] + objs[k][1]:
-                via.setdefault(named[q], set()).add(w_t - w_o)
-    for (sa, ba), dist in via.items():
-        if len(dist) == 1 and dist != {0}:
-            fix[ba] = sa + dist.pop()
-            found += 1
     for off in range(0, min(len(ours), len(tgt), tail0 - base) - 3, 4):
         w_o, w_t = struct.unpack_from("<I", ours, off)[0], struct.unpack_from("<I", tgt, off)[0]
         if w_o == w_t or not (tail0 <= w_o < end + 0x10000) or not (base <= w_t < end):

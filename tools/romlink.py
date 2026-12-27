@@ -81,6 +81,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, "tools")
 sys.path.insert(0, TOOLS)
+import langaddrs  # noqa: E402
 import targets  # noqa: E402
 
 LAYOUT = os.path.join(ROOT, "layout", "layout.json")
@@ -129,6 +130,12 @@ def code_overlay_ids(lay):
     code = [o["id"] for o in lay["overlays"] if o["id"] in have]
     stub = [o["id"] for o in lay["overlays"] if o["id"] not in have]
     return code, stub
+
+
+def searched():
+    """True for a Japanese or Korean target whose data addresses are not written down yet
+    (tools/langaddrs.py): its data is placed by content and repaired from its own links."""
+    return targets.east_asian(VERSION) and langaddrs.table(VERSION) is None
 
 
 def vflag(white):
@@ -228,9 +235,9 @@ def relink_all(lay, jobs, only=None, white=False):
     r = sh([PY, "tools/gamelink.py", "arm9_main", "--data",
             "--extra=build/datac%s/arm9" % sfx()] + v)
     log.append(r.stdout.strip()[-300:])
-    # a Japanese target: the pool words of the link place the data objects the listings could
+    # a target without an address table: the pool words of the link place the data objects the listings could
     # not (tools/jafix.py); each pass can uncover the next, so up to three more
-    for _pass in range(3 if targets.east_asian(VERSION) and "arm9_main PASS" not in r.stdout else 0):
+    for _pass in range(3 if searched() and "arm9_main PASS" not in r.stdout else 0):
         sh([PY, "tools/jafix.py", "arm9", "--target", VERSION])
         sh([PY, "tools/arm9data.py"] + v)
         r = sh([PY, "tools/gamelink.py", "arm9_main", "--data", "--extra=build/datac%s/arm9" % sfx()] + v)
@@ -509,11 +516,11 @@ def main(argv=None):
         # (white_map.exact_map), so a region linked before them can be off.  Link the
         # overlays that failed once more, now that those links exist.
         if white and VERSION != "white":
-            # A Japanese or Korean overlay can need several passes: each corrected address can
-            # uncover the next (tools/jafix.py).  An overlay without a result (its job stopped)
-            # is linked again too.
+            # An overlay without a result (its job stopped) is linked again too.  Only a target
+            # without an address table needs more than one more pass: there each corrected
+            # address can uncover the next (tools/jafix.py).
             coded = set(code_overlay_ids(lay)[0])
-            for n_pass in range(2, 5 if targets.east_asian(VERSION) else 3):
+            for n_pass in range(2, 5 if searched() else 3):
                 again = []
                 for o in lay["overlays"]:
                     p = os.path.join(region_dir("ov%03d" % o["id"]), "ov.json")
@@ -525,7 +532,7 @@ def main(argv=None):
                         again.append(o["id"])
                 if not again:
                     break
-                if targets.east_asian(VERSION):
+                if searched():
                     # the pool words of the overlay's own link place the data objects the
                     # Black listing could not; the next pass reads them
                     for i in again:

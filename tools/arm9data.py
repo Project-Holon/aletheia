@@ -355,8 +355,11 @@ def companions(out=None, relink=False, data_start=DATA_START):
         jt_place, jt_size, _pm = {}, {}, {}
         if targets.east_asian(datagen.TARGET):
             import jatail
+            import langaddrs
             _pm = dict(white_map.ja_pool_map("arm9"))
             try:
+                if langaddrs.table(datagen.TARGET) is not None:
+                    raise OSError       # a table needs no repair
                 # addresses that an earlier data-mode link found (tools/jafix.py arm9)
                 with open(os.path.join(targets.build_dir(datagen.TARGET), "jafix_arm9.json"), encoding="utf-8") as fh_:
                     _pm.update({int(k_, 16): v_ for k_, v_ in json.load(fh_).items()})
@@ -367,11 +370,16 @@ def companions(out=None, relink=False, data_start=DATA_START):
             _own_it = [dict(addr=a_, size=b_ - a_, data=img[a_ - base:b_ - base], inner=[], own=True,
                             sec=".rodata" if a_ < s0 else ".data") for a_, b_ in own_occ if b_ > a_]
             _tl = sorted(_tl + _own_it, key=lambda x: x["addr"])
-            _st = jatail.align(_tl, wimg, wbase, {".rodata": (wbase, _wend), ".data": (wbase, _wend)},
+            _st = langaddrs.place(datagen.TARGET, "arm9", _tl)      # the addresses written down for this target
+            if _st is not None:
+                _pm.update(langaddrs.names(datagen.TARGET, "arm9"))
+            else:
+                _st = jatail.align(_tl, wimg, wbase, {".rodata": (wbase, _wend), ".data": (wbase, _wend)},
                                hint=lambda a_: white_map.to_white(a_, exact=False), pin=_pm.get,
                                pin_weak=white_map.ja_pool_map_weak("arm9").get,
                                wword=lambda v_: (white_map.fn_lookup("arm9", v_ & ~1) | (v_ & 1))
                                if base <= v_ < t0 and white_map.fn_lookup("arm9", v_ & ~1) is not None else None)
+            langaddrs.save_place(datagen.TARGET, "arm9", _tl, _st)
             _placed = sorted(t_ for t_ in _st if t_ is not None)
             for ob, t_ in zip(_tl, _st):
                 if t_ is None:

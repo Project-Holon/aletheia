@@ -922,19 +922,25 @@ def companions(rg, out=None, relink=False):
             # take a place inside the code
             _win = {".rodata": (white_map.code_end_ov(rg, t0) or _oj0["ram_start"], _oj0["static_init_start"]),
                     ".data": ((_oj0["static_init_end"] + 31) & ~31, _oj0["ram_start"] + _oj0["code_size"])}
-            _pm = dict(white_map.ja_pool_map(rg))
+            import langaddrs
+            _st = langaddrs.place(TARGET, rg, _tl)      # the addresses written down for this target
+            _pm = langaddrs.names(TARGET, rg) if _st is not None else dict(white_map.ja_pool_map(rg))
             try:
+                if _st is not None:
+                    raise OSError       # a table needs no repair
                 # addresses that an earlier data-mode link of this overlay found (tools/jafix.py)
                 with open(os.path.join(targets.build_dir(TARGET), "jafix_%s.json" % rg), encoding="utf-8") as fh_:
                     _pm.update({int(k_, 16): v_ for k_, v_ in json.load(fh_).items()})
             except (OSError, ValueError):
                 pass
-            _st = jatail.align(_tl, wimg, wo["ram_start"], _win, hint=lambda a_: white_map.to_white(a_, reg_, exact=False),
+            if _st is None:
+                _st = jatail.align(_tl, wimg, wo["ram_start"], _win, hint=lambda a_: white_map.to_white(a_, reg_, exact=False),
                                pin=None if os.environ.get("JATAIL_NOPIN") else _pm.get,
                                pin_weak=white_map.ja_pool_map_weak(rg).get,
                                wword=lambda v_: (white_map.fn_lookup(rg, v_ & ~1) | (v_ & 1))
                                if (v_ & 1) and base <= v_ < t0
                                and white_map.fn_lookup(rg, v_ & ~1) is not None else None)
+            langaddrs.save_place(TARGET, rg, _tl, _st)
             for ob, t_ in zip(_tl, _st):
                 ob["tt"] = t_
             _ownt = [(ob["tt"], ob["size"], ob["sec"]) for ob in _tl if ob.get("own") and ob["tt"] is not None]
@@ -957,17 +963,11 @@ def companions(rg, out=None, relink=False):
                 ob["size"] = cut - ob["addr"]
                 ob["data"] = ob["data"][:ob["size"]]
                 ob["ptrs"] = {k: v for k, v in ob["ptrs"].items() if 4 * k + 4 <= ob["size"]}
-            # an object whose first part the code finds at a pinned place, while the function pointers
-            # after it stand elsewhere: two tables in the target.  The names of its start are the
-            # pinned address
+            # the names of an object's start that stand elsewhere in the target (two tables there)
             for ob, t_ in _placed:
-                pn_ = _pm.get(ob["addr"])
-                if pn_ is None or pn_ == t_ or ob.get("own") or ob["addr"] % 4 or not ob["name"].startswith("dg_"):
-                    continue
-                n1_ = next((k_ for k_ in range(0, len(ob["data"]) - 3, 4)
-                            if jatail._addr_like(struct.unpack_from("<I", ob["data"], k_)[0])), 0)
-                if n1_ and wimg[pn_ - wo["ram_start"]:pn_ - wo["ram_start"] + n1_] == ob["data"][:n1_]:
-                    ob.setdefault("ja_abs", {})[ob["addr"]] = pn_
+                nm_ = (langaddrs.table(TARGET) or {}).get(rg, {"name": {}})["name"].get(ob["addr"])
+                if nm_ is not None and nm_ != t_:
+                    ob.setdefault("ja_abs", {})[ob["addr"]] = nm_
             for n_, (ob, t_) in enumerate(_placed):
                 # the next object in target order (the target can reorder a file's objects)
                 nx = min([t2 for ob2, t2 in _placed if ob2["sec"] == ob["sec"] and t2 > t_] + [_win[ob["sec"]][1]])
