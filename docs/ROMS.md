@@ -54,6 +54,11 @@ bytes longer.
     python tools/delink.py -e extract_black_fr -l build/black_fr/layout
     python tools/romlink.py --target black_fr --relink
 
+A Japanese or Korean target needs its listings before the last command:
+
+    python tools/disasm.py -e extract_black_ja -l build/black_ja/layout -o build/black_ja/asm arm9
+    python tools/disasm.py -e extract_black_ja -l build/black_ja/layout -o build/black_ja/asm overlay --all
+
 The last command builds `build/rom/black_fr.nds` from `src/game` and compares its SHA-1 with
 the table above. How the languages differ in the source: [LANGUAGES.md](LANGUAGES.md).
 

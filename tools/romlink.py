@@ -509,23 +509,29 @@ def main(argv=None):
         # (white_map.exact_map), so a region linked before them can be off.  Link the
         # overlays that failed once more, now that those links exist.
         if white and VERSION != "white":
-            again = []
-            for o in lay["overlays"]:
-                p = os.path.join(region_dir("ov%03d" % o["id"]), "ov.json")
-                try:
-                    ok = json.load(open(p, encoding="utf-8")).get("ok")
-                except (OSError, ValueError):
-                    ok = None
-                if ok is False:
-                    again.append(o["id"])
-            if again and targets.east_asian(VERSION):
-                # the pool words of a Japanese overlay's own link place the data objects the
-                # Black listing could not (tools/jafix.py); the second pass reads them
-                for i in again:
-                    r = sh([PY, "tools/jafix.py", str(i), "--target", VERSION])
-                    print((r.stdout + r.stderr).strip()[-200:])
-            if again:
-                print("relink pass 2: %s" % " ".join("ov%03d" % i for i in again))
+            # A Japanese or Korean overlay can need several passes: each corrected address can
+            # uncover the next (tools/jafix.py).  An overlay without a result (its job stopped)
+            # is linked again too.
+            coded = set(code_overlay_ids(lay)[0])
+            for n_pass in range(2, 5 if targets.east_asian(VERSION) else 3):
+                again = []
+                for o in lay["overlays"]:
+                    p = os.path.join(region_dir("ov%03d" % o["id"]), "ov.json")
+                    try:
+                        ok = json.load(open(p, encoding="utf-8")).get("ok")
+                    except (OSError, ValueError):
+                        ok = False if o["id"] in coded else None
+                    if ok is False:
+                        again.append(o["id"])
+                if not again:
+                    break
+                if targets.east_asian(VERSION):
+                    # the pool words of the overlay's own link place the data objects the
+                    # Black listing could not; the next pass reads them
+                    for i in again:
+                        r = sh([PY, "tools/jafix.py", str(i), "--target", VERSION])
+                        print((r.stdout + r.stderr).strip()[-200:])
+                print("relink pass %d: %s" % (n_pass, " ".join("ov%03d" % i for i in again)))
                 for line in relink_all(lay, a.jobs, only=again, white=white):
                     print(line)
     one_imgs = None
