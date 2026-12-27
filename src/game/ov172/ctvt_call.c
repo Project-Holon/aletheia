@@ -73,7 +73,7 @@
  *   PRINTSYS_PrintQueColor 0x0201C724 thumb
  *   STRBUF_Delete 0x02045808 arm
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   COMM_TVT_SYS_GetEndRequested  0x021BE0D0  thumb  ov172
  *   TOUCHPANEL_GetPointTrg 0x02035D20 arm
  *   TOUCHPANEL_GetPointCont 0x02035CB8 arm
@@ -104,7 +104,7 @@
  *   MYSTATUS_GetSex  0x02008550  thumb
  *   MYSTATUS_GetId  0x02008530  thumb
  *   OS_GetMacAddress  0x02087C6C  arm
- *   CTVT_COMM_FindPeerName  0x021B85D0  thumb  ov172
+ *   CTVT_COMM_FindPeerMac  0x021B85D0  thumb  ov172
  *   ZONEDATA_IsEntralink  0x02013D5C  thumb
  *   ZONEDATA_IsZoneGroup118To120  0x02013D9C  thumb
  *   WORDSET_CreateDefault  0x0201EC64  thumb
@@ -142,7 +142,7 @@
  *   CTVT_CAMVIEW_UploadWindows  0x021B71B8  thumb  ov172
  *   DRAW_SYSTEM_FlushStrokes  0x021B6C4C  thumb  ov172
  *   CTVT_TALK_SetMicMode  0x021B9574  thumb  ov172
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   BG_SYS_ClearMainPlanes  0x020434CC  arm
  *   BG_SYS_ClearSubPlanes  0x02043588  arm
  *   WIPE_SetBrightnessFadeOut  0x0202223C  thumb
@@ -1034,7 +1034,7 @@ int CTVT_CALL_Update(void *ctx, char *p)
                     ((CtvtCall *)p)->slotSel[i] = 0xff;
                 ((CtvtCall *)p)->state = 5;
                 ((CtvtCall *)p)->selEntry = 0xff;
-                BMP_MENUWORK_DrawWindowBorder((void *)((CtvtCall *)p)->timeWin, 1);
+                BMP_MENUWORK_ClearWindowBorder((void *)((CtvtCall *)p)->timeWin, 1);
                 d = (struct CtvtDescriptor *)((CtvtCall *)p)->timeWin;
                 BMP_WIN_ClearScreen((struct BmpWin *)d);
                 BG_SYS_PushTile(BMP_WIN_GetBgLayer((struct BmpWin *)d));
@@ -1058,7 +1058,7 @@ int CTVT_CALL_Update(void *ctx, char *p)
         }
         if (TOUCHPANEL_GetTrg() == 1 || COMM_TVT_SYS_GetEndRequested(ctx) == 1) {
             GFL_USE_PlaySeDefaultVolume(0x54c);
-            BMP_MENUWORK_DrawWindowBorder((void *)((CtvtCall *)p)->msgWin, 1);
+            BMP_MENUWORK_ClearWindowBorder((void *)((CtvtCall *)p)->msgWin, 1);
             d = (struct CtvtDescriptor *)((CtvtCall *)p)->msgWin;
             BMP_WIN_ClearScreen((struct BmpWin *)d);
             BG_SYS_PushTile(BMP_WIN_GetBgLayer((struct BmpWin *)d));
@@ -1338,7 +1338,7 @@ void CTVT_CALL_RefreshPeers(void *ctx, u8 *list)
                 b = MYSTATUS_GetSex((const struct MyStatus *)p);
                 c = MYSTATUS_GetId((const struct MyStatus *)p);
                 OS_GetMacAddress(buf);
-                if (p->f21_1 == 0 || CTVT_COMM_FindPeerName((u8 *)p, buf) == 1)
+                if (p->f21_1 == 0 || CTVT_COMM_FindPeerMac((u8 *)p, buf) == 1)
                     ok = CTVT_CALL_CheckJoinRequest(ctx, (void *)list, name, c, b);
             } else if (ZONEDATA_IsEntralink((u16)p->fC_17) == 0 && ZONEDATA_IsZoneGroup118To120((u16)p->fC_17) == 0) {
                 ok = CTVT_CALL_CheckJoinRequest(ctx, (void *)list, (const void *)((u8 *)p + 0x1a), p->trainerId, p->bB_7);
@@ -1633,7 +1633,7 @@ void CTVT_CALL_UpdatePrompt(void *ctx, u8 *st)
             struct Prompt p = {0};
 
             BG_SYS_MarkTileDirty(ctvtCallShowPromptWindow(((CtvtCall *)st)->msgWin));
-            BMP_MENUWORK_DrawWindowBorder((void *)(((CtvtCall *)st)->msgWin), 1);
+            BMP_MENUWORK_ClearWindowBorder((void *)(((CtvtCall *)st)->msgWin), 1);
             if (((CtvtCall *)st)->menuWin != 0) {
                 APP_TASKMENU_WIN_Delete((TaskMenuWin *)((u8 *)(((CtvtCall *)st)->menuWin)));
                 ((CtvtCall *)st)->menuWin = 0;
@@ -1650,7 +1650,7 @@ void CTVT_CALL_UpdatePrompt(void *ctx, u8 *st)
             struct Prompt p = {0};
 
             BG_SYS_MarkTileDirty(ctvtCallShowPromptWindow(((CtvtCall *)st)->msgWin));
-            BMP_MENUWORK_DrawWindowBorder((void *)(((CtvtCall *)st)->msgWin), 1);
+            BMP_MENUWORK_ClearWindowBorder((void *)(((CtvtCall *)st)->msgWin), 1);
             if (((CtvtCall *)st)->menuWin != 0) {
                 APP_TASKMENU_WIN_Delete((TaskMenuWin *)((u8 *)(((CtvtCall *)st)->menuWin)));
                 ((CtvtCall *)st)->menuWin = 0;
@@ -1687,11 +1687,11 @@ void CTVT_CALL_UpdateTimeWindow(void *ctx, char *st)
         CTVT_CALL_PrintTimeMessage(ctx, st, 0x1c);
         ((CtvtCall *)st)->timePending = 1;
         BG_SYS_MarkTileDirty(ctvtCallShowTimeWindow(((CtvtCall *)st)->msgWin));
-        BMP_MENUWORK_DrawWindowBorder((void *)(((CtvtCall *)st)->msgWin), 1);
+        BMP_MENUWORK_ClearWindowBorder((void *)(((CtvtCall *)st)->msgWin), 1);
     } else if (((CtvtCall *)st)->prevRowCount == 0 && ((CtvtCall *)st)->rowCount != 0) {
         CTVT_CALL_PrintMessage(ctx, st, 0x11);
         COMM_TVT_SYS_DeleteTimeIcon(ctx);
-        BMP_MENUWORK_DrawWindowBorder((void *)(((CtvtCall *)st)->timeWin), 1);
+        BMP_MENUWORK_ClearWindowBorder((void *)(((CtvtCall *)st)->timeWin), 1);
         BG_SYS_PushTile(ctvtCallShowTimeWindow(((CtvtCall *)st)->timeWin));
     }
     ((CtvtCall *)st)->prevRowCount = ((CtvtCall *)st)->rowCount;
@@ -1924,7 +1924,7 @@ void CTVT_CALL_InitDisplay(u8 *p)
     struct Unit *bank;
     Cfg7 cfg;
 
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     *(volatile u32 *)REG_DISPCNT_ADDR &= 0xFFFFE0FF;

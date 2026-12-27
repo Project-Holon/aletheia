@@ -101,7 +101,7 @@
  *   VIEWER_ACTOR_DeleteObjects  0x021C7658  thumb
  *   VIEWER_ACTOR_SaveBadgeTimers  0x021C81C0  thumb
  *   PROCSYS_FreeProcWork  0x020315D4  arm
- *   GFL_HEAP_GetHeapHeadChecked  0x0203084C  arm
+ *   GFL_HEAP_IsHeapValidChecked  0x0203084C  arm
  *   GFL_HEAP_DeleteChecked  0x020306F0  arm
  *   BG_SYS_ChangeScrollImmediate  0x02040618  arm
  *   CLACT_VBlankSystem  0x0204A648  arm
@@ -939,7 +939,7 @@ int VIEWER_TEXT_Delete(void *proc, void *seq, int c, ViewerTextWork *p)
     VIEWER_TEXT_FreeResources((ViewerTextWork *)p);
     VIEWER_ACTOR_SaveBadgeTimers(p);
     PROCSYS_FreeProcWork(proc);
-    GFL_HEAP_GetHeapHeadChecked(0x27);
+    GFL_HEAP_IsHeapValidChecked(0x27);
     GFL_HEAP_DeleteChecked(0x27);
     return 1;
 }

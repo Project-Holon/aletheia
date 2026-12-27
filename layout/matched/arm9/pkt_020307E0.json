@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_HEAP_GetHeapHead",
+   "name": "GFL_HEAP_GetTotalFreeSizeChecked",
    "address": "0x02030830",
    "kind": "game",
    "region": "arm9",
@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_HEAP_GetHeapHeadChecked",
+   "name": "GFL_HEAP_IsHeapValidChecked",
    "address": "0x0203084C",
    "kind": "game",
    "region": "arm9",

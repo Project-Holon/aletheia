@@ -72,7 +72,7 @@
  *   BMP_Clear 0x02043B5C arm
  *   PRINTSYS_PrintStreamDelete 0x0201CE48 thumb
  *   STRBUF_Delete 0x02045808 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_Delete 0x020452E8 arm
  *   BMP_MENUWORK_FreeTileRun 0x0201F614 thumb
  *   GAME_VERSION_Code 0x0209DF08 data a1
@@ -892,7 +892,7 @@ void DEMO3D_DATA_DeleteMessageWindow(struct Demo3dMessageContext *p)
 {
     if(p->printer) PRINTSYS_PrintStreamDelete(p->printer);
     STRBUF_Delete(p->text);GF_FONT_SetDefaultTextColor();
-    BMP_MENUWORK_DrawWindowBorder(p->desc,1);BMP_WIN_Delete(p->desc);
+    BMP_MENUWORK_ClearWindowBorder(p->desc,1);BMP_WIN_Delete(p->desc);
     BMP_MENUWORK_FreeTileRun(1,p->base);MI_CpuFill8(p,0,sizeof(struct Demo3dMessageContext));
     BG_SYS_SetPriority(1,1);BG_SYS_SetPriority(0,0);BG_SYS_SetPlaneVisible(1,0);
 }

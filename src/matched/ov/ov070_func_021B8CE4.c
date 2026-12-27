@@ -11,7 +11,7 @@
  *
  * symbols:
  *   ITEMMENU_SwitchPocketCursor  0x021B6288  thumb  ov070
- *   ITEMMENU_RefreshInputGuard  0x021B80BC  thumb  ov070
+ *   ITEMMENU_RefreshPocketSortActor  0x021B80BC  thumb  ov070
  *   ITEMMENU_UpdatePocketSortIcon  0x021B81F4  thumb  ov070
  *   ITEMMENU_RedrawList  0x021B6138  thumb  ov070
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb
@@ -25,7 +25,7 @@
 
 struct Obj;
 extern void ITEMMENU_SwitchPocketCursor(struct Obj *o, int a, int b);
-extern void ITEMMENU_RefreshInputGuard(void *p);
+extern void ITEMMENU_RefreshPocketSortActor(void *p);
 typedef unsigned short u16;
 typedef unsigned char  u8;
 struct Obj;
@@ -44,7 +44,7 @@ void ITEMMENU_StartPocketTabPress(int p, int u, int a, int b)
 {
     int x;
     ITEMMENU_SwitchPocketCursor((struct Obj *)p, u, ((struct Obj00002 *)p)->f80C);
-    ITEMMENU_RefreshInputGuard((void *)p);
+    ITEMMENU_RefreshPocketSortActor((void *)p);
     ITEMMENU_UpdatePocketSortIcon((u8 *)p);
     ((struct Obj00002 *)p)->f818 = 0xFFFF;
     ITEMMENU_RedrawList((char *)p);

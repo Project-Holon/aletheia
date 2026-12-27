@@ -140,7 +140,7 @@
  *   PRINTSYS_PrintStreamShortWait 0x0201CE5C thumb
  *   KEY_GetTrg 0x020362DC arm
  *   PRINTSYS_PrintStreamReleasePause 0x0201CE38 thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   MYSTATUS_GetSex 0x02008550 thumb
  *   MYSTATUS_GetTrainerView 0x02008554 thumb
  *   CLACT_SetActorAnimSeq 0x0204B878 arm
@@ -1512,7 +1512,7 @@ int GURU2_RECEIPT_IsMessageDone(struct Guru2Lobby *p) {
  */
 void GURU2_RECEIPT_ClearMessageFrame(struct Guru2Lobby *p)
 {
-    BMP_MENUWORK_DrawWindowBorder(p->messageWindow, 0);
+    BMP_MENUWORK_ClearWindowBorder(p->messageWindow, 0);
 }
 
 void GURU2_RECEIPT_UpdatePlayerActors(struct Guru2Lobby *p)

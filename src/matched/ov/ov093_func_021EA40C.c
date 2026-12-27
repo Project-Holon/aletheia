@@ -10,17 +10,17 @@
  * status:   EXACT
  *
  * symbols:
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTLV_SCU_StartMonExit  0x021ED294  thumb  ov093
  */
 #include "../include/Obj13559.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern void BTLV_SCU_StartMonExit(u8 *p, int k, u32 x);
 
 void BTLV_CORE_StartMonReset(char *ctx, int a)
 {
-    BTLV_SCU_StartMonExit((u8 *)(*(char * *)&((struct Obj13559 *)ctx)->f17C), a, BTL_CLIENT_IsMainStepActive(*(u8 * *)&((struct Obj13559 *)ctx)->f4));
+    BTLV_SCU_StartMonExit((u8 *)(*(char * *)&((struct Obj13559 *)ctx)->f17C), a, BTL_CLIENT_IsRemoteStepActive(*(u8 * *)&((struct Obj13559 *)ctx)->f4));
 }

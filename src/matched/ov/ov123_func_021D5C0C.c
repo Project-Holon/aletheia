@@ -1,5 +1,5 @@
 /*
- * function: GSYNC_DOWNLOAD_ClearResult
+ * function: GSYNC_DOWNLOAD_IsDone
  * address: 0x021D5C0C
  * packet: pkt_ov123_021D5C0C
  * region: ov123
@@ -12,4 +12,4 @@
  */
 #include "../include/Obj22945.h"
 extern char *gGsyncDownloadWork;
-int GSYNC_DOWNLOAD_ClearResult(char *p){if(*(int *)(gGsyncDownloadWork+0xb0)){if(!((struct Obj22945 *)p)->fB4)return 1;}return 0;}
+int GSYNC_DOWNLOAD_IsDone(char *p){if(*(int *)(gGsyncDownloadWork+0xb0)){if(!((struct Obj22945 *)p)->fB4)return 1;}return 0;}

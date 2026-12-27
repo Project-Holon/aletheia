@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_SCD_WaitBackTouchStep",
+   "name": "BTLV_SCD_WaitFingerDemoStep",
    "address": "0x0689A84C",
    "kind": "game",
    "region": "ov095",

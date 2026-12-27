@@ -11,7 +11,7 @@
  *
  * symbols:
  *   GAME_DATA_GetBgmInfo  0x02012A30  thumb
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   GAME_EVENT_CallEvent  0x02012374  thumb
  *   FIELD_SOUND_SYSTEM_PostZoneBgmReplace  0x02029D44  thumb
  *   FIELD_SOUND_SYSTEM_PostFadeIn  0x02029D7C  thumb
@@ -25,7 +25,7 @@ typedef unsigned short u16;
 struct BigObj;
 extern unsigned int GAME_DATA_GetBgmInfo(const struct BigObj *p);
 struct Evt;
-extern void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+extern void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 typedef unsigned int   u32;
 extern void FIELD_SOUND_SYSTEM_PostZoneBgmReplace(u32 a, u32 b, u16 c, u8 d);
@@ -47,7 +47,7 @@ int EVENT_MAPCHANGE_DetachedTailEvent(int a, int *state, u8 *p)
 
     switch (*state) {
     case 0:
-        r = (int)EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)x, (void *)z);
+        r = (int)EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)x, (void *)z);
         GAME_EVENT_CallEvent((struct Evt *)a, (struct Evt **)r);
         (*state)++;
         break;

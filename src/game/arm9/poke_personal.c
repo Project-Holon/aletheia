@@ -1,7 +1,7 @@
 /*
  * file:     poke_personal.c
  * unit:     yes
- * function: POKE_PERSONAL_OpenHandle, POKE_PERSONAL_LoadData, POKE_PERSONAL_LoadDataDirect, POKE_PERSONAL_Create, POKE_PERSONAL_Delete, POKE_PERSONAL_GetParam, POKE_PERSONAL_IsFixedGender, POKE_PERSONAL_LoadFormTable, POKE_PERSONAL_GetFormDataId
+ * function: POKE_PERSONAL_OpenHandle, POKE_PERSONAL_LoadData, POKE_PERSONAL_LoadLevelUpMoves, POKE_PERSONAL_Create, POKE_PERSONAL_Delete, POKE_PERSONAL_GetParam, POKE_PERSONAL_IsFixedGender, POKE_PERSONAL_LoadFormTable, POKE_PERSONAL_GetFormDataId
  * address:  0x0201AD88
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -43,7 +43,7 @@ void POKE_PERSONAL_OpenHandle(u32 heap);
 
 void POKE_PERSONAL_LoadData(u32 species, int form, void *dst);
 
-void POKE_PERSONAL_LoadDataDirect(u32 species, int form, void *dst);
+void POKE_PERSONAL_LoadLevelUpMoves(u32 species, int form, void *dst);
 
 struct PersonalData *POKE_PERSONAL_Create(u32 species, int form, u32 heap);
 
@@ -87,7 +87,7 @@ void POKE_PERSONAL_OpenHandle(u32 heap)
  * Load the personal data of a species and form: POKE_PERSONAL_GetFormDataId(species,
  * form) (0x0201AFD4) gives the member, the archive handle at 0x0214652C is
  * sought to its offset, and 0x3C bytes are read into dst.  Kept as its own file rather than
- * merged with the neighbouring POKE_PERSONAL_LoadDataDirect/POKE_PERSONAL_Create
+ * merged with the neighbouring POKE_PERSONAL_LoadLevelUpMoves/POKE_PERSONAL_Create
  * (src/matched/unit_0201ADD0.c) because both of those call POKE_PERSONAL_GetFormDataId as
  * well; one range holding all three calls has none of them attested and
  * caps at MATCH (docs/idioms/split-a-unit-so-two-call-sites-attest-each-other.md).
@@ -110,7 +110,7 @@ void POKE_PERSONAL_LoadData(u32 species, int form, void *dst)
 /*
  * A whole translation unit, matched as one byte range.
  *
- * POKE_PERSONAL_LoadDataDirect is a second, smaller wrapper around POKE_PERSONAL_GetFormDataId (see
+ * POKE_PERSONAL_LoadLevelUpMoves is a second, smaller wrapper around POKE_PERSONAL_GetFormDataId (see
  * src/matched/unit_0201ADA4.c for why it is not merged with that file); here
  * the result goes straight to one handler call with a literal id of 0x12.
  *
@@ -131,7 +131,7 @@ void POKE_PERSONAL_LoadData(u32 species, int form, void *dst)
  *   python tools/match.py tu --src src/matched/unit_0201ADD0.c \
  *       --addr 0x0201ADD0 --thumb
  */
-void POKE_PERSONAL_LoadDataDirect(u32 species, int form, void *dst)
+void POKE_PERSONAL_LoadLevelUpMoves(u32 species, int form, void *dst)
 {
     u32 dataId = POKE_PERSONAL_GetFormDataId(species, form);
 

@@ -18,7 +18,7 @@
  *   GFL_HEAP_Free  0x020307B0  arm
  *   MI_CpuFill8  0x02082BCC  arm
  *   d_02172B74 0x02172B74 data ov010 a1
- *   POKE_PERSONAL_LoadDataDirect  0x0201ADD0  thumb
+ *   POKE_PERSONAL_LoadLevelUpMoves  0x0201ADD0  thumb
  */
 #include "../types.h"
 
@@ -93,7 +93,7 @@ static inline u16 LearnsetEntry_Move(LearnsetEntry x)
 /*
  * Builds the list of level-up moves a mon could still learn: reads
  * species/form/level and its 4 current moves, loads the learnset (26
- * {move, level} pairs, 0xFFFF/0xFFFF terminated) with POKE_PERSONAL_LoadDataDirect, and
+ * {move, level} pairs, 0xFFFF/0xFFFF terminated) with POKE_PERSONAL_LoadLevelUpMoves, and
  * collects moves at or below its level that it neither knows nor already
  * collected. Returns the 0x34-byte list (caller frees); frees the learnset.
  *
@@ -132,7 +132,7 @@ u16 *WAZA_OSHIE_CreateMoveList(void *mon, u32 heap)
         cur[i] = POKE_TOOL_GetPartyValue(mon, 0x36 + i, 0);
     tbl = (LearnsetEntry *)GFL_HEAP_Alloc(heap, 0x68, 0, d_02172B74, 0x55);
     out = (u16 *)GFL_HEAP_Alloc(heap, 0x34, 0, d_02172B74, 0x56);
-    POKE_PERSONAL_LoadDataDirect(species, form, tbl);
+    POKE_PERSONAL_LoadLevelUpMoves(species, form, tbl);
     for (n = 0, j = 0; j < 26; j++) {
         if (LearnsetEntry_IsEnd(tbl[j])) {
             out[n] = 0xFFFF;

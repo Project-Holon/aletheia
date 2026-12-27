@@ -150,7 +150,7 @@
  *   MSG_SPEED_GetWait 0x02012FFC thumb
  *   PRINTSYS_PrintStreamCallBack 0x0201CD10 thumb
  *   BG_SYS_PushTile 0x020409B4 arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   GFL_USE_IsAnySeBusy 0x02006238 thumb
  *   GFL_USE_SetBgmPaused 0x02005DE4 thumb
  *   GFL_USE_PushBgm 0x02005E64 thumb
@@ -1114,7 +1114,7 @@ void POKE_SUMMARY_MAIN_ClearWindow(char *work)
 {
     struct BmpWin *x;
 
-    BMP_MENUWORK_DrawWindowBorder((void *)(((struct PokeSummaryWork *)work)->bmpWindows[7]), 2);
+    BMP_MENUWORK_ClearWindowBorder((void *)(((struct PokeSummaryWork *)work)->bmpWindows[7]), 2);
     x = ((struct PokeSummaryWork *)work)->bmpWindows[7];
     BMP_WIN_ClearScreen(x);
     BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(x));

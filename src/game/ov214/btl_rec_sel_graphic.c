@@ -20,7 +20,7 @@
  *   BG_SYS_ClearGraphicsMemory 0x0204335C arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   BG_SYS_ClearSubPlanes 0x02043588 arm
  *   GF_FONT_InitTextColor 0x0201DD60 thumb
@@ -98,7 +98,7 @@ struct BtlRecSelClact {
 extern void BG_SYS_ClearGraphicsMemory(u32);
 extern void BG_SYS_SetVramBanks(const struct DispVram *c);
 extern void BG_SYS_SetLcdSwap(u32);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 extern void BG_SYS_ClearMainPlanes(void);
 extern void BG_SYS_ClearSubPlanes(void);
 #include "../arm9/gf_font.h"
@@ -178,7 +178,7 @@ char *BTL_REC_SEL_GRAPHIC_Create(u32 a,u32 heap)
     BG_SYS_ClearGraphicsMemory(0);
     BG_SYS_SetVramBanks((const struct DispVram *)sBtlRecSelGraphicConfig);
     BG_SYS_SetLcdSwap(a);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     GF_FONT_InitTextColor();

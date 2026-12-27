@@ -41,7 +41,7 @@
  *   APP_KEYCURSOR_CreateDefault  0x02028590  thumb
  *   PRINTSYS_QUE_Create  0x0201C440  thumb
  *   SAVE_CONTROL_WouldOverwriteSave  0x020071F0  thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   RECORD_AddOne  0x02008DF0  thumb
  *   GFL_USE_GetMainTaskList  0x020056BC  thumb
  *   TIME_ICON_Create  0x0202EE30  thumb
@@ -322,7 +322,7 @@ int REPORT_EVENT_Main(ReportEventWork *w, u32 *state)
                 REPORT_EVENT_PrintMessage(w, REPORT_EVENT_MSG_OVERWRITE);
                 *state = REPORT_EVENT_STATE_WAIT_MESSAGE;
             } else {
-                BMP_MENUWORK_DrawWindowBorder(w->res->window.bmpWin, 1);
+                BMP_MENUWORK_ClearWindowBorder(w->res->window.bmpWin, 1);
                 *state = REPORT_EVENT_STATE_PRINT_SAVING;
             }
             break;

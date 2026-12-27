@@ -19,7 +19,7 @@
  *   GFL_NET_RING_BUFF_Read  0x020364D4  arm
  *   GFL_NET_COMMAND_IsHugeCommand  0x0203A804  arm
  *   GFL_NET_COMMAND_IsCommandValid  0x0203A7EC  arm
- *   GFL_NET_COMMAND_GetHeaderSize  0x0203A634  arm
+ *   GFL_NET_COMMAND_CheckDestMask  0x0203A634  arm
  *   GFL_NET_COMMAND_GetHugeBuffer  0x0203A81C  arm
  *   MI_CpuCopy8  0x02082D44  arm
  *   GFL_NET_SYSTEM_DispatchRecv  0x02038D68  arm
@@ -77,7 +77,7 @@ extern u32 GFL_NET_RING_BUFF_ReadByte(u32 a);
 extern int  GFL_NET_RING_BUFF_Read(struct Src *s, u8 *buf, u32 n, u32 max);
 extern int  GFL_NET_COMMAND_IsHugeCommand(u32 h);
 extern int  GFL_NET_COMMAND_IsCommandValid(u32 h);
-extern u32 GFL_NET_COMMAND_GetHeaderSize(u32 a0);
+extern u32 GFL_NET_COMMAND_CheckDestMask(u32 a0);
 extern u32 GFL_NET_COMMAND_GetHugeBuffer(u32 a0, u32 a1, u32 a2);
 extern void MI_CpuCopy8(void *dst, const void *src, int n);
 extern void GFL_NET_SYSTEM_DispatchRecv(int a0, u32 a1, u32 a2, u8 *a3);
@@ -117,7 +117,7 @@ void GFL_NET_SYSTEM_ProcessRecvRing(struct Src *src, u32 a1, u8 *buf, struct St 
             st->f0F = GFL_NET_RING_BUFF_ReadByte((u32)src);
         }
         sv = src->pos;
-        if (GFL_NET_COMMAND_IsHugeCommand(h) && GFL_NET_COMMAND_GetHeaderSize(st->f0F)) {
+        if (GFL_NET_COMMAND_IsHugeCommand(h) && GFL_NET_COMMAND_CheckDestMask(st->f0F)) {
             if (st->dst == 0)
                 st->dst = (u8 *)GFL_NET_COMMAND_GetHugeBuffer(h, st->f0E, st->total);
             p = st->dst + st->done;
@@ -125,7 +125,7 @@ void GFL_NET_SYSTEM_ProcessRecvRing(struct Src *src, u32 a1, u8 *buf, struct St 
             p = buf;
             st->dst = buf;
         }
-        if (!GFL_NET_COMMAND_GetHeaderSize(st->f0F))
+        if (!GFL_NET_COMMAND_CheckDestMask(st->f0F))
             p = 0;
         if (!GFL_NET_COMMAND_IsHugeCommand(h))
             len = GFL_NET_RING_BUFF_Read(src, buf, st->left, st->left);
@@ -149,7 +149,7 @@ void GFL_NET_SYSTEM_ProcessRecvRing(struct Src *src, u32 a1, u8 *buf, struct St 
             return;
         if (GFL_NET_COMMAND_IsHugeCommand(h))
             return;
-        if (!GFL_NET_COMMAND_GetHeaderSize(st->f0F))
+        if (!GFL_NET_COMMAND_CheckDestMask(st->f0F))
             return;
         st->left += (u16)len;
         src->pos = sv;

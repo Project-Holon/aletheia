@@ -20,7 +20,7 @@
  *   EFFECT_ENCOUNT_PickItemKind4  0x021AB018  thumb  ov021
  *   FIELD_ENCOUNT_CheckWildEncount  0x021A9F40  thumb  ov021
  *   EFFECT_ENCOUNT_ClearSpot  0x021AAFA0  thumb  ov021
- *   EFFECT_ENCOUNT_SetEffectFlag  0x021AAB1C  thumb  ov021
+ *   EFFECT_ENCOUNT_HideSpotEffect  0x021AAB1C  thumb  ov021
  *   FIELD_PLAYER_IsGridHopping  0x021A3624  thumb  ov021
  *   FIELD_PLAYER_FinishGridHop  0x021A3644  thumb  ov021
  * Addresses are Black-image addresses.
@@ -70,7 +70,7 @@ extern u16 EFFECT_ENCOUNT_PickItemKind4(void);
 struct Ctx;
 extern int FIELD_ENCOUNT_CheckWildEncount(struct Ctx *ctx, int mode);
 extern void EFFECT_ENCOUNT_ClearSpot(Self *self, void *p);
-extern void EFFECT_ENCOUNT_SetEffectFlag(Self *self, int v);
+extern void EFFECT_ENCOUNT_HideSpotEffect(Self *self, int v);
 extern int FIELD_PLAYER_IsGridHopping(void *p);
 extern void FIELD_PLAYER_FinishGridHop(void **p);
 
@@ -123,7 +123,7 @@ int EFFECT_ENCOUNT_TriggerSpot(Self *self)
         EFFECT_ENCOUNT_ClearSpot(self, arg);
     } else {
         if (e->b == 5 || e->b == 6)
-            EFFECT_ENCOUNT_SetEffectFlag(self, 1);
+            EFFECT_ENCOUNT_HideSpotEffect(self, 1);
         e->top = 1;
         o = FIELDMAP_GetFieldPlayer(self->ctx);
         if (FIELD_PLAYER_IsGridHopping(o))

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_CORE_InitInputWork",
+   "name": "BTLV_CORE_ShowRotateScreen",
    "address": "0x021EAA00",
    "kind": "game",
    "region": "ov093",

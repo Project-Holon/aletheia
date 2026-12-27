@@ -37,7 +37,7 @@ BsubwayScrWork *BSUBWAY_SCR_ClearStateBits(BsubwayScrWork *work, struct GameSyst
 void BSUBWAY_SCR_CreateRoundTrainers(BsubwayScrWork *work);
 u32 BSUBWAY_SCR_GetTrainerObjCode(BsubwayScrWork *work, int i);
 int BSUBWAY_SCR_UpdateStageRank(void *scoreData, struct GameSystem *gameSystem, int mode);
-void BSUBWAY_SCR_LoadPartyCopy(BsubwayScrWork *work);
+void BSUBWAY_SCR_CopyBattleBoxMembers(BsubwayScrWork *work);
 void *BSUBWAY_SCR_GetParty(BsubwayScrWork *work);
 u16 BSUBWAY_SCR_GetWinCount(BsubwayScrWork *work);
 void BSUBWAY_SCR_SetWinCount(BsubwayScrWork *work, u16 winCount);

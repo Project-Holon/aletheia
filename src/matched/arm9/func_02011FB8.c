@@ -12,7 +12,7 @@
  * symbols:
  *   GAMESYSTEM_Init     0x02011F28  thumb
  *   GAME_BEACON_Setup     0x020267BC  thumb
- *   PALANM_StopTimer     0x02021438  thumb
+ *   PALANM_StopPlayTimer     0x02021438  thumb
  *
  * The object goes through GAMESYSTEM_Init with r0-r2 untouched, then one field
  * destructor and a global call.
@@ -49,11 +49,11 @@ struct IcaAnime {
 
 extern void GAMESYSTEM_Init(struct IcaAnime *p, u16 id, u32 a2);
 extern void GAME_BEACON_Setup(u32 v);
-extern void PALANM_StopTimer(void);
+extern void PALANM_StopPlayTimer(void);
 
 void GAMESYSTEM_Setup(struct IcaAnime *p, u16 id, u32 a2)
 {
     GAMESYSTEM_Init(p, id, a2);
     GAME_BEACON_Setup(p->f1c);
-    PALANM_StopTimer();
+    PALANM_StopPlayTimer();
 }

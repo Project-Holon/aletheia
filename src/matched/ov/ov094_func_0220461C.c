@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_PaletteCycleTaskMain
+ * function: BTLV_INPUT_BgShakeTaskMain
  * address:  0x0220461C
  * packet:   pkt_ov094_0220461C
  * region:   ov094
@@ -32,7 +32,7 @@ typedef unsigned int   u32;
 extern void BG_SYS_ChangeScrollImmediate(u32 layer, u32 a, u32 b);
 extern void BTLV_INPUT_DeleteTask(char *p, void *q);
 
-void BTLV_INPUT_PaletteCycleTaskMain(int a0, Ctx *c)
+void BTLV_INPUT_BgShakeTaskMain(int a0, Ctx *c)
 {
     int i;
 

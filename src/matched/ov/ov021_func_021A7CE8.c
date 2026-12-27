@@ -30,7 +30,7 @@
  *   GAME_EVENT_CallEvent  0x02012374  thumb
  *   ENTRANCE_CAMERA_IsActive  0x021BDD40  thumb  ov021
  *   ENTRANCE_CAMERA_IsInstant  0x021BDD48  thumb  ov021
- *   FIELD_GROUND_ANIME_PlayBuildModelReverse  0x021A82A8  thumb  ov021
+ *   FIELD_GROUND_ANIME_PlayBuildModelSecond  0x021A82A8  thumb  ov021
  *   ENTRANCE_CAMERA_Start  0x021BDD20  thumb  ov021
  *   FIELD_GROUND_ANIME_GetNextStep  0x021A81EC  thumb  ov021
  *   FIELD_GROUND_ANIME_AdvanceStep  0x021A8200  thumb  ov021
@@ -82,7 +82,7 @@ extern void *EVENT_FIELD_PROCLINK_StartObjAnim(void *a, void *o);
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 extern int ENTRANCE_CAMERA_IsActive(void *p);
 extern int ENTRANCE_CAMERA_IsInstant(struct Obj *o);
-extern void FIELD_GROUND_ANIME_PlayBuildModelReverse(Work *w);
+extern void FIELD_GROUND_ANIME_PlayBuildModelSecond(Work *w);
 extern void ENTRANCE_CAMERA_Start(void *p);
 extern u8 FIELD_GROUND_ANIME_GetNextStep(Work *w);
 extern void FIELD_GROUND_ANIME_AdvanceStep(Work *w);
@@ -158,7 +158,7 @@ int FIELD_GROUND_ANIME_MainA(void *task, int *state, Work *w)
         }
         break;
     case 6:
-        FIELD_GROUND_ANIME_PlayBuildModelReverse(w);
+        FIELD_GROUND_ANIME_PlayBuildModelSecond(w);
         *state = FIELD_GROUND_ANIME_GetNextStep(w);
         FIELD_GROUND_ANIME_AdvanceStep(w);
         break;

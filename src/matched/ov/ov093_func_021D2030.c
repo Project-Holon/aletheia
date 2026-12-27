@@ -13,7 +13,7 @@
  * t1/t2 in the original spill slots. The u8 b in the callee's own source
  * is widened here: the original caller has no second truncation after v.
  * symbols:
- *   BTL_CLIENT_IsMainStepActive 0x021CD9E0 thumb ov093
+ *   BTL_CLIENT_IsRemoteStepActive 0x021CD9E0 thumb ov093
  *   BTL_MAIN_CheckSceneOff 0x021B8590 thumb ov093
  *   BTL_CLIENT_GetMoveAnimTarget 0x021D2000 thumb ov093
  *   BTLV_CORE_StartSceneEffect 0x021EA0A0 thumb ov093
@@ -27,7 +27,7 @@ typedef struct {
     u8 unk04[0x50];
     void *win;
 } Seq;
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern unsigned int BTL_MAIN_CheckSceneOff(unsigned char *p);
 extern u32 BTL_CLIENT_GetMoveAnimTarget(Seq *s, u32 k, u32 b);
 extern void BTLV_CORE_StartSceneEffect(u32 *p, u32 a1, u32 a2, u32 a3, u32 s5, u32 s6, u8 s7);
@@ -41,7 +41,7 @@ int BTL_CLIENT_StepPlayMoveAnim(Seq *s, int *state, const u32 *a)
     u32 result;
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive((u8 *)s)) {
+        if (BTL_CLIENT_IsRemoteStepActive((u8 *)s)) {
             return 1;
         }
         if (BTL_MAIN_CheckSceneOff((unsigned char *)s->unk00)) {

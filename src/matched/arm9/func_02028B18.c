@@ -1,6 +1,6 @@
 /*
  * unit:     yes
- * function: FIELD_SOUND_SYSTEM_TransferSlot
+ * function: FIELD_SOUND_SYSTEM_SetSlotVolume
  * address:  0x02028B18
  * packet:   pkt_0202878C
  * region:   arm9
@@ -13,7 +13,7 @@
  * field_sound_system.c: hand an already claimed slot to a new owner
  *
  * The two slot tables at +0xAC and +0xB0 are two halfwords each; the loop in
- * FIELD_SOUND_SYSTEM_TransferSlot is what fixes the count at two.  Both are past the Thumb
+ * FIELD_SOUND_SYSTEM_SetSlotVolume is what fixes the count at two.  Both are past the Thumb
  * halfword immediate's reach of 62, so each access recomputes
  * `base + index*2` and then adds 0xAC or 0xB0
  * (docs/idioms/thumb-immediate-reach-costs-an-adds.md).
@@ -31,7 +31,7 @@
  *
  *
  * Verified with:
- *   python tools/match.py tu --src src/matched/FIELD_SOUND_SYSTEM_TransferSlot.c --addr 0x02028B18 --thumb
+ *   python tools/match.py tu --src src/matched/FIELD_SOUND_SYSTEM_SetSlotVolume.c --addr 0x02028B18 --thumb
  */
 
 typedef unsigned short u16;
@@ -52,7 +52,7 @@ extern void GFL_USE_PlaySeDefaultVolume(u32 id);
 extern void GFL_USE_PlaySeWithVolume(u32 id, u32 who);
 extern void GFL_USE_SetSeSlotVolume(int i, u32 level);
 
-void FIELD_SOUND_SYSTEM_TransferSlot(struct SoundSys2 *s, u32 id, u32 who)
+void FIELD_SOUND_SYSTEM_SetSlotVolume(struct SoundSys2 *s, u32 id, u32 who)
 {
     s32 i;
 

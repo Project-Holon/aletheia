@@ -1,5 +1,5 @@
 /*
- * function: MUSICAL_EVENT_SpawnExitEffect
+ * function: MUSICAL_EVENT_CallWarpToExit
  * address:  0x02156824
  * packet:   pkt_ov010_02156824
  * region:   ov010
@@ -54,7 +54,7 @@ extern void *EVENT_MAPCHANGE_CreateWarpEventDefaultTransition(void *p, int u, s1
 extern const Pos d_0216FEF0;
 extern const Pos d_0216FF08;
 
-void MUSICAL_EVENT_SpawnExitEffect(void *evt, Seq *s)
+void MUSICAL_EVENT_CallWarpToExit(void *evt, Seq *s)
 {
     void *x;
     Pos a;

@@ -1,5 +1,5 @@
 /*
- * function: FLD_PARTICLE_Exit
+ * function: FLD_PARTICLE_Main
  * address:  0x021C1AEC
  * packet:   pkt_021C1AEC
  * region:   ov021
@@ -23,7 +23,7 @@ typedef unsigned int   u32;
 
 extern void PARTICLE_Main();
 
-void FLD_PARTICLE_Exit(void)
+void FLD_PARTICLE_Main(void)
 {
     PARTICLE_Main();
 }

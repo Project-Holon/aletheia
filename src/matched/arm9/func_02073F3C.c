@@ -15,7 +15,7 @@
  * from +0x2C with SND_StartTimer.
  *
  * PINNED ../2.0/sp2, the pin six cluster siblings now carry (NNS_SndStrmInit,
- * NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmAlarmHandler, NNS_SndHeapCreate, NNS_SndHeapSaveState).
+ * NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmPreSleepCallback, NNS_SndHeapCreate, NNS_SndHeapSaveState).
  * docs/notes/pkt_02073F3C.c.txt recorded this exact body as blocked under
  * dsi/1.1p1, which pools the three separate `mov r0,#0` into one callee-saved
  * register, widens the push from {r4,lr} to {r3,r4,r5,lr}, and then under the

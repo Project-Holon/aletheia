@@ -1,7 +1,7 @@
 /*
  * file:     btlv_core.c
  * unit:     yes
- * function: BTLV_CORE_LoadOverlays, BTLV_CORE_UnloadOverlays, BTLV_CORE_ResetDisplay, BTLV_CORE_InitDisplay, BTLV_CORE_ExitDisplay, BTLV_CORE_Create, BTLV_CORE_Delete, BTLV_CORE_Update, BTLV_CORE_StartOpening, BTLV_CORE_PollOpening, BTLV_CORE_GetTaskWork, BTLV_CORE_StepOpeningEntry, BTLV_CORE_StepOpeningDemo, BTLV_CORE_GetPokeParamAtViewPos, BTLV_CORE_StepActionMenu, BTLV_CORE_StepTargetMenu, BTLV_CORE_SetStep, BTLV_CORE_ClearStep, BTLV_CORE_RunStep, BTLV_CORE_StartActionMenu, BTLV_CORE_AbortActionMenu, BTLV_CORE_PollActionMenu, BTLV_CORE_StartMoveMenu, BTLV_CORE_StartMoveMenuForEntry, BTLV_CORE_ReopenMoveMenu, BTLV_CORE_StepMoveMenu, BTLV_CORE_AbortMoveMenu, BTLV_CORE_PollMoveMenu, BTLV_CORE_StartTargetMenu, BTLV_CORE_PollTargetMenu, BTLV_CORE_AbortTargetMenu, BTLV_CORE_AbortInput, BTLV_CORE_CloseMenu, BTLV_CORE_CloseMenuToReselect, BTLV_CORE_IsMenuClosed, BTLV_CORE_InitPartyWork, BTLV_CORE_StartPartyMenu, BTLV_CORE_LockPartyChoice, BTLV_CORE_PollPartyMenu, BTLV_CORE_StartMoveHighlight, BTLV_CORE_StartBagMenu, BTLV_CORE_SkipBagPartyPrompt, BTLV_CORE_PollBagMenu, BTLV_CORE_GetSelectedItem, BTLV_CORE_GetSelectedItemCost, BTLV_CORE_GetItemTargetSlot, BTLV_CORE_GetItemTargetFlag, BTLV_CORE_SaveBagCursors, BTLV_CORE_StartSceneEffect, BTLV_CORE_WaitSceneEffect, BTLV_CORE_StartDamageEffect, BTLV_CORE_WaitDamageEffect, BTLV_CORE_ProcDamageEffect, BTLV_CORE_StartHitAnim, BTLV_CORE_WaitHitAnim, BTLV_CORE_ProcHitAnim, BTLV_CORE_StartMultiDamageEffect, BTLV_CORE_ProcMultiDamageEffect, BTLV_CORE_PlayEffectivenessSe, BTLV_CORE_SetMonShown, BTLV_CORE_StartMonSpriteUpdate, BTLV_CORE_WaitMonSpriteUpdate, BTLV_CORE_StartViewEffect, BTLV_CORE_WaitViewEffect, BTLV_CORE_StartViewEffectEx, BTLV_CORE_WaitViewEffectEx, BTLV_CORE_StartMonReset, BTLV_CORE_WaitMonReset, BTLV_CORE_StartMonRefresh, BTLV_CORE_WaitMonRefresh, BTLV_CORE_StartMonEffectTask, BTLV_CORE_WaitMonEffectTask, BTLV_CORE_StartMonSwap, BTLV_CORE_WaitMonSwap, BTLV_CORE_ProcMonSwap, BTLV_CORE_BuildMessage, BTLV_CORE_CopyMessageBuffer, BTLV_CORE_BuildMessageToBuffer, BTLV_CORE_PrintMessageBuffer, BTLV_CORE_BuildAndPrintMessage, BTLV_CORE_BuildAndPrintMessageFlag, BTLV_CORE_BuildAndPrintMessageNow, BTLV_CORE_PrintSideMessage, BTLV_CORE_PrintTaggedMessage, BTLV_CORE_PrintTrainerMessage, BTLV_CORE_PrintItemUseMessage, BTLV_CORE_WaitMessage, BTLV_CORE_ConsumeMessageFlag, BTLV_CORE_StartPrintMessage, BTLV_CORE_PrintMessageNow, BTLV_CORE_ShowPortrait, BTLV_CORE_UpdatePortraitSlideIn, BTLV_CORE_StartPortraitSlideOut, BTLV_CORE_WaitPortraitSlideOut, BTLV_CORE_ReloadPortrait, BTLV_CORE_UpdatePortraitMosaic, BTLV_CORE_StartViewEffect262, BTLV_CORE_StartViewEffect261, BTLV_CORE_WaitViewEffectDone, BTLV_CORE_StartWaitMessage, BTLV_CORE_UpdateWaitMessage, BTLV_CORE_EndWaitMessage, BTLV_CORE_StartSlotEffect25F, BTLV_CORE_WaitSlotEffect25F, BTLV_CORE_StartMonSpriteLoad, BTLV_CORE_WaitMonSpriteLoad, BTLV_CORE_StartMonSpriteChange, BTLV_CORE_WaitMonSpriteChange, BTLV_CORE_StartMonSpriteChangeAt, BTLV_CORE_WaitMonSpriteChangeAt, BTLV_CORE_StartMonSpriteUnload, BTLV_CORE_WaitMonSpriteUnload, BTLV_CORE_StartRotation, BTLV_CORE_WaitRotation, BTLV_CORE_ProcRotation, BTLV_CORE_InitInputWork, BTLV_CORE_PollWindowModeSelect, BTLV_CORE_CancelWindowModeSelect, BTLV_CORE_StartClearSidePosition, BTLV_CORE_RunProc, BTLV_CORE_ProcClearSidePosition, BTLV_CORE_StartYesNoMenu, BTLV_CORE_PollYesNoMenu, BTLV_CORE_StartMoveForgetScreen, BTLV_CORE_ProcMoveForgetScreen, BTLV_CORE_StartBallWindowOpen, BTLV_CORE_UpdateBallWindowOpen, BTLV_CORE_StartBallWindowRefresh, BTLV_CORE_UpdateBallWindowRefresh, BTLV_CORE_StartBallWindowClose, BTLV_CORE_UpdateBallWindowClose, BTLV_CORE_StartFadeIn, BTLV_CORE_PollFadeInDone, BTLV_CORE_ClearWaitWindow, BTLV_CORE_GetWaitState, BTLV_CORE_StartAutoSelectNotice, BTLV_CORE_PollAutoSelectNotice, BTLV_CORE_PollCounterInput, BTLV_CORE_SetCounterDisplay, BTLV_CORE_ShowCounterValue, BTLV_CORE_SetCounterValueMode
+ * function: BTLV_CORE_LoadOverlays, BTLV_CORE_UnloadOverlays, BTLV_CORE_ResetDisplay, BTLV_CORE_InitDisplay, BTLV_CORE_ExitDisplay, BTLV_CORE_Create, BTLV_CORE_Delete, BTLV_CORE_Update, BTLV_CORE_StartOpening, BTLV_CORE_PollOpening, BTLV_CORE_GetTaskWork, BTLV_CORE_StepOpeningEntry, BTLV_CORE_StepOpeningDemo, BTLV_CORE_GetPokeParamAtViewPos, BTLV_CORE_StepActionMenu, BTLV_CORE_StepTargetMenu, BTLV_CORE_SetStep, BTLV_CORE_ClearStep, BTLV_CORE_RunStep, BTLV_CORE_StartActionMenu, BTLV_CORE_AbortActionMenu, BTLV_CORE_PollActionMenu, BTLV_CORE_StartMoveMenu, BTLV_CORE_StartMoveMenuForEntry, BTLV_CORE_ReopenMoveMenu, BTLV_CORE_StepMoveMenu, BTLV_CORE_AbortMoveMenu, BTLV_CORE_PollMoveMenu, BTLV_CORE_StartTargetMenu, BTLV_CORE_PollTargetMenu, BTLV_CORE_AbortTargetMenu, BTLV_CORE_AbortInput, BTLV_CORE_CloseMenu, BTLV_CORE_CloseMenuToReselect, BTLV_CORE_IsMenuClosed, BTLV_CORE_InitPartyWork, BTLV_CORE_StartPartyMenu, BTLV_CORE_LockPartyChoice, BTLV_CORE_PollPartyMenu, BTLV_CORE_StartMoveHighlight, BTLV_CORE_StartBagMenu, BTLV_CORE_SkipBagPartyPrompt, BTLV_CORE_PollBagMenu, BTLV_CORE_GetSelectedItem, BTLV_CORE_GetSelectedItemCost, BTLV_CORE_GetItemTargetSlot, BTLV_CORE_GetItemTargetFlag, BTLV_CORE_SaveBagCursors, BTLV_CORE_StartSceneEffect, BTLV_CORE_WaitSceneEffect, BTLV_CORE_StartDamageEffect, BTLV_CORE_WaitDamageEffect, BTLV_CORE_ProcDamageEffect, BTLV_CORE_StartHitAnim, BTLV_CORE_WaitHitAnim, BTLV_CORE_ProcHitAnim, BTLV_CORE_StartMultiDamageEffect, BTLV_CORE_ProcMultiDamageEffect, BTLV_CORE_PlayEffectivenessSe, BTLV_CORE_SetMonShown, BTLV_CORE_StartMonSpriteUpdate, BTLV_CORE_WaitMonSpriteUpdate, BTLV_CORE_StartViewEffect, BTLV_CORE_WaitViewEffect, BTLV_CORE_StartViewEffectEx, BTLV_CORE_WaitViewEffectEx, BTLV_CORE_StartMonReset, BTLV_CORE_WaitMonReset, BTLV_CORE_StartMonRefresh, BTLV_CORE_WaitMonRefresh, BTLV_CORE_StartMonEffectTask, BTLV_CORE_WaitMonEffectTask, BTLV_CORE_StartMonSwap, BTLV_CORE_WaitMonSwap, BTLV_CORE_ProcMonSwap, BTLV_CORE_BuildMessage, BTLV_CORE_CopyMessageBuffer, BTLV_CORE_BuildMessageToBuffer, BTLV_CORE_PrintMessageBuffer, BTLV_CORE_BuildAndPrintMessage, BTLV_CORE_BuildAndPrintMessageFlag, BTLV_CORE_BuildAndPrintMessageNow, BTLV_CORE_PrintSideMessage, BTLV_CORE_PrintTaggedMessage, BTLV_CORE_PrintTrainerMessage, BTLV_CORE_PrintItemUseMessage, BTLV_CORE_WaitMessage, BTLV_CORE_ConsumeMessageFlag, BTLV_CORE_StartPrintMessage, BTLV_CORE_PrintMessageNow, BTLV_CORE_ShowPortrait, BTLV_CORE_UpdatePortraitSlideIn, BTLV_CORE_StartPortraitSlideOut, BTLV_CORE_WaitPortraitSlideOut, BTLV_CORE_ReloadPortrait, BTLV_CORE_UpdatePortraitMosaic, BTLV_CORE_StartViewEffect262, BTLV_CORE_StartViewEffect261, BTLV_CORE_WaitViewEffectDone, BTLV_CORE_StartWaitMessage, BTLV_CORE_UpdateWaitMessage, BTLV_CORE_EndWaitMessage, BTLV_CORE_StartSlotEffect25F, BTLV_CORE_WaitSlotEffect25F, BTLV_CORE_StartMonSpriteLoad, BTLV_CORE_WaitMonSpriteLoad, BTLV_CORE_StartMonSpriteChange, BTLV_CORE_WaitMonSpriteChange, BTLV_CORE_StartMonSpriteChangeAt, BTLV_CORE_WaitMonSpriteChangeAt, BTLV_CORE_StartMonSpriteUnload, BTLV_CORE_WaitMonSpriteUnload, BTLV_CORE_StartRotation, BTLV_CORE_WaitRotation, BTLV_CORE_ProcRotation, BTLV_CORE_ShowRotateScreen, BTLV_CORE_PollWindowModeSelect, BTLV_CORE_CancelWindowModeSelect, BTLV_CORE_StartClearSidePosition, BTLV_CORE_RunProc, BTLV_CORE_ProcClearSidePosition, BTLV_CORE_StartYesNoMenu, BTLV_CORE_PollYesNoMenu, BTLV_CORE_StartMoveForgetScreen, BTLV_CORE_ProcMoveForgetScreen, BTLV_CORE_StartBallWindowOpen, BTLV_CORE_UpdateBallWindowOpen, BTLV_CORE_StartBallWindowRefresh, BTLV_CORE_UpdateBallWindowRefresh, BTLV_CORE_StartBallWindowClose, BTLV_CORE_UpdateBallWindowClose, BTLV_CORE_StartFadeIn, BTLV_CORE_PollFadeInDone, BTLV_CORE_ClearWaitWindow, BTLV_CORE_GetWaitState, BTLV_CORE_StartAutoSelectNotice, BTLV_CORE_PollAutoSelectNotice, BTLV_CORE_PollCounterInput, BTLV_CORE_SetCounterDisplay, BTLV_CORE_ShowCounterValue, BTLV_CORE_SetCounterValueMode
  * address:  0x021E8DC4
  * region:   ov093
  * compiler: dsi/1.1p1
@@ -62,7 +62,7 @@
  *   BTLV_EFFECT_CreateSetupFromBattleMain  0x021F745C  thumb  ov094
  *   BTLV_EFFECT_Init  0x021F7544  thumb  ov094
  *   BTLV_SCU_SetupDisplay  0x021EB028  thumb  ov093
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTLV_SCU_StartEntryScene  0x021EB32C  thumb  ov093
  *   BTLV_SCU_RunProc  0x021EB52C  thumb  ov093
  *   BTL_CLIENT_IsRemote  0x021CD9C8  thumb  ov093
@@ -189,12 +189,12 @@
  *   BTLV_SCU_ConsumeMessageEnded   0x021ECF50  thumb  ov093
  *   BTLV_SCU_StartMessage  0x021ECEB8  thumb  ov093
  *   BTLV_SCU_PrintMessageInstant   0x021ECE60  thumb  ov093
- *   BTLV_SCU_StartNamePlate   0x021EDA5C  thumb  ov093
- *   BTLV_SCU_ProcNamePlateAt   0x021EDA94  thumb  ov093
- *   BTLV_SCU_HideNamePlateAt   0x021EDAB0  thumb  ov093
- *   BTLV_SCU_IsNamePlateHiddenAt   0x021EDAE0  thumb  ov093
- *   BTLV_SCU_RefreshNamePlateAt   0x021EDB00  thumb  ov093
- *   BTLV_SCU_ProcNamePlateMosaicAt   0x021EDB20  thumb  ov093
+ *   BTLV_SCU_StartAbilityPlate   0x021EDA5C  thumb  ov093
+ *   BTLV_SCU_ProcAbilityPlateAt   0x021EDA94  thumb  ov093
+ *   BTLV_SCU_HideAbilityPlateAt   0x021EDAB0  thumb  ov093
+ *   BTLV_SCU_IsAbilityPlateHiddenAt   0x021EDAE0  thumb  ov093
+ *   BTLV_SCU_RefreshAbilityPlateAt   0x021EDB00  thumb  ov093
+ *   BTLV_SCU_ProcAbilityPlateMosaicAt   0x021EDB20  thumb  ov093
  *   BTLV_EFFECT_SetIntroState  0x021F8A40  thumb  ov094
  *   BTLV_SCU_PrintWaitMessage  0x021EE200  thumb  ov093
  *   BTLV_SCU_UpdateWaitMessage   0x021EE21C  thumb  ov093
@@ -251,21 +251,21 @@ extern int BTL_ID_IsBagItemUseBlocked(u16 itemId, u8 itemUseKind);
 #define BTLV_SCU_StartHpGaugeUpdate BTLV_SCU_StartHpGaugeUpdateHeader
 #define BTLV_SCU_LoadAndShowMon BTLV_SCU_LoadAndShowMonHeader
 #define BTLV_SCU_StartMonFormChange BTLV_SCU_StartMonFormChangeHeader
-#define BTLV_SCU_StartNamePlate BTLV_SCU_StartNamePlateHeader
-#define BTLV_SCU_RefreshNamePlateAt BTLV_SCU_RefreshNamePlateAtHeader
+#define BTLV_SCU_StartAbilityPlate BTLV_SCU_StartNamePlateHeader
+#define BTLV_SCU_RefreshAbilityPlateAt BTLV_SCU_RefreshNamePlateAtHeader
 #endif
 #include "btlv_scu.h"
 #ifdef __MWERKS__
 #undef BTLV_SCU_StartHpGaugeUpdate
 #undef BTLV_SCU_LoadAndShowMon
 #undef BTLV_SCU_StartMonFormChange
-#undef BTLV_SCU_StartNamePlate
-#undef BTLV_SCU_RefreshNamePlateAt
+#undef BTLV_SCU_StartAbilityPlate
+#undef BTLV_SCU_RefreshAbilityPlateAt
 extern void BTLV_SCU_StartHpGaugeUpdate(struct BtlvScu *, s32, u32);
 extern void BTLV_SCU_LoadAndShowMon(struct BtlvScu *, u32);
 extern void BTLV_SCU_StartMonFormChange(struct BtlvScu *, u32, u32);
-extern void BTLV_SCU_StartNamePlate(struct BtlvScu *, u32, u32);
-extern void BTLV_SCU_RefreshNamePlateAt(struct BtlvScu *, u32);
+extern void BTLV_SCU_StartAbilityPlate(struct BtlvScu *, u32, u32);
+extern void BTLV_SCU_RefreshAbilityPlateAt(struct BtlvScu *, u32);
 #endif
 #ifdef __MWERKS__
 #define G3D_SYSTEM_Init G3D_SYSTEM_InitHeader
@@ -662,7 +662,7 @@ int BTLV_CORE_StepOpeningEntry(struct BtlvCore *core, int *state, void *work)
         (*state)++;
         break;
     case 1:
-        BTLV_SCU_StartEntryScene(core->sceneUnit, BTL_CLIENT_IsMainStepActive(core->client));
+        BTLV_SCU_StartEntryScene(core->sceneUnit, BTL_CLIENT_IsRemoteStepActive(core->client));
         (*state)++;
         break;
     case 2:
@@ -672,7 +672,7 @@ int BTLV_CORE_StepOpeningEntry(struct BtlvCore *core, int *state, void *work)
                 core->counterCmd.target = 1;
                 core->counterCmd.commandWord = BTL_CLIENT_GetQueuedCommandWord(core->client);
                 core->counterCmd.mode = 0;
-                if (BTL_CLIENT_IsMainStepActive(core->client) == 0) {
+                if (BTL_CLIENT_IsRemoteStepActive(core->client) == 0) {
                     BTLV_SCD_ShowCounterScreen(core->auxView, &core->counterCmd);
                 }
             }
@@ -1011,7 +1011,7 @@ extern void BTLV_SCU_PrintMessageInstant(struct BtlvScu *scu, struct Strbuf *buf
 
 
 
-extern void BTLV_SCU_HideNamePlateAt(struct BtlvScu *scu, u32 slot);
+extern void BTLV_SCU_HideAbilityPlateAt(struct BtlvScu *scu, u32 slot);
 
 
 
@@ -1234,7 +1234,7 @@ int BTLV_CORE_WaitRotation(struct BtlvCore *core);
 
 int BTLV_CORE_ProcRotation(int *state, struct BtlvCore *core);
 
-void BTLV_CORE_InitInputWork(struct BtlvCore *core, u8 unused);
+void BTLV_CORE_ShowRotateScreen(struct BtlvCore *core, u8 unused);
 
 int BTLV_CORE_PollWindowModeSelect(struct BtlvCore *core, u8 *outMode);
 
@@ -1806,7 +1806,7 @@ int BTLV_CORE_ProcDamageEffect(int *state, struct BtlvCore *core)
     work = (struct BtlvCoreDamageWork *)BTLV_CORE_GetTaskWork(core, 0xc);
     switch (*state) {
     case 0:
-        BTLV_SCU_StartMonDamageAnim(core->sceneUnit, work->slot, work->animId, BTL_CLIENT_IsMainStepActive(core->client));
+        BTLV_SCU_StartMonDamageAnim(core->sceneUnit, work->slot, work->animId, BTL_CLIENT_IsRemoteStepActive(core->client));
         BTLV_CORE_PlayEffectivenessSe(core, work->effectiveness);
         *state = *state + 1;
         break;
@@ -1823,7 +1823,7 @@ void BTLV_CORE_StartHitAnim(struct BtlvCore *core, u32 animId, int slot, int eff
 {
     struct BtlvCoreDamageWork *work;
 
-    if (BTL_CLIENT_IsMainStepActive(core->client) == 0) {
+    if (BTL_CLIENT_IsRemoteStepActive(core->client) == 0) {
         work = (struct BtlvCoreDamageWork *)BTLV_CORE_GetTaskWork(core, 0xc);
         work->effectiveness = effectiveness;
         work->slot = slot;
@@ -1899,7 +1899,7 @@ int BTLV_CORE_ProcMultiDamageEffect(struct BtlvCore *core)
     work = (struct BtlvCoreMultiDamageWork *)BTLV_CORE_GetTaskWork(core, 0x14);
     switch (work->step) {
     case 0:
-        mainStepActive = BTL_CLIENT_IsMainStepActive(core->client);
+        mainStepActive = BTL_CLIENT_IsRemoteStepActive(core->client);
         for (i = 0; i < work->count; i++) {
             BTLV_SCU_StartMonDamageAnim(core->sceneUnit, work->slots[i], work->animId, mainStepActive);
         }
@@ -1958,14 +1958,14 @@ void BTLV_CORE_SetMonShown(struct BtlvCore *core, int viewPos, int shown)
 
 void BTLV_CORE_StartMonSpriteUpdate(struct BtlvCore *core, int slot)
 {
-    BTLV_SCU_StartHpGaugeUpdate(core->sceneUnit, slot, BTL_CLIENT_IsMainStepActive(core->client));
+    BTLV_SCU_StartHpGaugeUpdate(core->sceneUnit, slot, BTL_CLIENT_IsRemoteStepActive(core->client));
 }
 
 int BTLV_CORE_WaitMonSpriteUpdate(struct BtlvCore *core) { return BTLV_SCU_IsHpGaugeIdle(core->sceneUnit) != 0; }
 
 void BTLV_CORE_StartViewEffect(struct BtlvCore *core, int viewPos, int effectId)
 {
-    if (BTL_CLIENT_IsMainStepActive(core->client) == 0) {
+    if (BTL_CLIENT_IsRemoteStepActive(core->client) == 0) {
         BTLV_EFFECT_StartEffectOnPoke(viewPos, effectId);
     }
 }
@@ -1993,7 +1993,7 @@ int BTLV_CORE_WaitViewEffectEx(void *viewPos)
 
 void BTLV_CORE_StartMonReset(struct BtlvCore *core, int slot)
 {
-    BTLV_SCU_StartMonExit(core->sceneUnit, slot, BTL_CLIENT_IsMainStepActive(core->client));
+    BTLV_SCU_StartMonExit(core->sceneUnit, slot, BTL_CLIENT_IsRemoteStepActive(core->client));
 }
 
 int BTLV_CORE_WaitMonReset(struct BtlvCore *core) { return BTLV_SCU_IsMonExitDone(core->sceneUnit); }
@@ -2004,7 +2004,7 @@ int BTLV_CORE_WaitMonRefresh(struct BtlvCore *core) { return BTLV_SCU_IsMonLoadD
 
 void BTLV_CORE_StartMonEffectTask(struct BtlvCore *core, u16 viewPos, u16 effectId)
 {
-    BTLV_SCU_StartMonWithdraw(core->sceneUnit, viewPos, effectId, BTL_CLIENT_IsMainStepActive(core->client));
+    BTLV_SCU_StartMonWithdraw(core->sceneUnit, viewPos, effectId, BTL_CLIENT_IsRemoteStepActive(core->client));
 }
 
 int BTLV_CORE_WaitMonEffectTask(struct BtlvCore *core) { return BTLV_SCU_IsMonWithdrawDone(core->sceneUnit); }
@@ -2052,7 +2052,7 @@ int BTLV_CORE_ProcMonSwap(int *state, struct BtlvCore *core)
     work = (struct BtlvCoreSwapWork *)BTLV_CORE_GetTaskWork(core, 4);
     switch (*state) {
     case 0:
-        BTLV_SCU_StartMonSendOut(core->sceneUnit, work->slot, work->clientId, work->pokeIdx, BTL_CLIENT_IsMainStepActive(core->client));
+        BTLV_SCU_StartMonSendOut(core->sceneUnit, work->slot, work->clientId, work->pokeIdx, BTL_CLIENT_IsRemoteStepActive(core->client));
         *state = *state + 1;
         break;
     case 1:
@@ -2160,24 +2160,24 @@ int BTLV_CORE_ConsumeMessageFlag(struct BtlvCore *core) { return BTLV_SCU_Consum
 
 void BTLV_CORE_StartPrintMessage(struct BtlvCore *core, struct Strbuf *buf, u16 speed, PrintCallback callback)
 {
-    if (BTL_CLIENT_IsMainStepActive(core->client) == 0) {
+    if (BTL_CLIENT_IsRemoteStepActive(core->client) == 0) {
         BTLV_SCU_StartMessage(core->sceneUnit, buf, speed, callback);
     }
 }
 
 void BTLV_CORE_PrintMessageNow(struct BtlvCore *core, struct Strbuf *buf) { BTLV_SCU_PrintMessageInstant(core->sceneUnit, buf); }
 
-void BTLV_CORE_ShowPortrait(struct BtlvCore *core, u32 slot, u32 flag) { BTLV_SCU_StartNamePlate(core->sceneUnit, slot, flag); }
+void BTLV_CORE_ShowPortrait(struct BtlvCore *core, u32 slot, u32 flag) { BTLV_SCU_StartAbilityPlate(core->sceneUnit, slot, flag); }
 
-int BTLV_CORE_UpdatePortraitSlideIn(struct BtlvCore *core, u32 slot) { return BTLV_SCU_ProcNamePlateAt(core->sceneUnit, slot); }
+int BTLV_CORE_UpdatePortraitSlideIn(struct BtlvCore *core, u32 slot) { return BTLV_SCU_ProcAbilityPlateAt(core->sceneUnit, slot); }
 
-void BTLV_CORE_StartPortraitSlideOut(struct BtlvCore *core, u32 slot) { BTLV_SCU_HideNamePlateAt(core->sceneUnit, slot); }
+void BTLV_CORE_StartPortraitSlideOut(struct BtlvCore *core, u32 slot) { BTLV_SCU_HideAbilityPlateAt(core->sceneUnit, slot); }
 
-int BTLV_CORE_WaitPortraitSlideOut(struct BtlvCore *core, u32 slot) { return BTLV_SCU_IsNamePlateHiddenAt(core->sceneUnit, slot); }
+int BTLV_CORE_WaitPortraitSlideOut(struct BtlvCore *core, u32 slot) { return BTLV_SCU_IsAbilityPlateHiddenAt(core->sceneUnit, slot); }
 
-void BTLV_CORE_ReloadPortrait(struct BtlvCore *core, u32 slot) { BTLV_SCU_RefreshNamePlateAt(core->sceneUnit, slot); }
+void BTLV_CORE_ReloadPortrait(struct BtlvCore *core, u32 slot) { BTLV_SCU_RefreshAbilityPlateAt(core->sceneUnit, slot); }
 
-int BTLV_CORE_UpdatePortraitMosaic(struct BtlvCore *core, u32 slot) { return BTLV_SCU_ProcNamePlateMosaicAt(core->sceneUnit, slot); }
+int BTLV_CORE_UpdatePortraitMosaic(struct BtlvCore *core, u32 slot) { return BTLV_SCU_ProcAbilityPlateMosaicAt(core->sceneUnit, slot); }
 
 void BTLV_CORE_StartViewEffect262(struct BtlvCore *core, int viewPos)
 {
@@ -2221,14 +2221,14 @@ int BTLV_CORE_WaitMonSpriteLoad(struct BtlvCore *core) { return BTLV_SCU_IsMonFo
 
 void BTLV_CORE_StartMonSpriteChange(struct BtlvCore *core, int viewPos)
 {
-    BTLV_SCU_StartMonGraphicSwap(core->sceneUnit, viewPos, BTL_CLIENT_IsMainStepActive(core->client));
+    BTLV_SCU_StartMonGraphicSwap(core->sceneUnit, viewPos, BTL_CLIENT_IsRemoteStepActive(core->client));
 }
 
 int BTLV_CORE_WaitMonSpriteChange(struct BtlvCore *core) { return BTLV_SCU_IsMonGraphicSwapDone(core->sceneUnit); }
 
 void BTLV_CORE_StartMonSpriteChangeAt(struct BtlvCore *core, u32 viewPos, u32 srcViewPos)
 {
-    BTLV_SCU_StartMonGraphicSwapFrom(core->sceneUnit, viewPos, srcViewPos, BTL_CLIENT_IsMainStepActive(core->client));
+    BTLV_SCU_StartMonGraphicSwapFrom(core->sceneUnit, viewPos, srcViewPos, BTL_CLIENT_IsRemoteStepActive(core->client));
 }
 
 int BTLV_CORE_WaitMonSpriteChangeAt(struct BtlvCore *core) { return BTLV_SCU_IsMonGraphicSwapDone(core->sceneUnit); }
@@ -2300,7 +2300,7 @@ int BTLV_CORE_ProcRotation(int *state, struct BtlvCore *core)
 }
 
 /* Hands the work area to the input view; the slot lookup result is not used. */
-void BTLV_CORE_InitInputWork(struct BtlvCore *core, u8 unused)
+void BTLV_CORE_ShowRotateScreen(struct BtlvCore *core, u8 unused)
 {
     u8 *work;
 
@@ -2369,7 +2369,7 @@ int BTLV_CORE_ProcClearSidePosition(int *state, struct BtlvCore *core)
 
     switch (*state) {
     case 0:
-        BTLV_EFFECT_StartPokeSpriteTransitionTask(work->kind, work->viewPos[0] & 1, BTL_CLIENT_IsMainStepActive(core->client) == 0);
+        BTLV_EFFECT_StartPokeSpriteTransitionTask(work->kind, work->viewPos[0] & 1, BTL_CLIENT_IsRemoteStepActive(core->client) == 0);
         *state = *state + 1;
         break;
     case 1:

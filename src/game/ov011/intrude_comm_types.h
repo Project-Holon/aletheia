@@ -31,7 +31,7 @@ typedef struct IntrudePeer {
     u8 lookFlag : 1;                /* the look's flag, the gender for the default look */
     u8 eventJoined : 1;             /* the player took part in the open request (set when the session is accepted) */
     u8 season : 2;
-    u8 statusCode : 6;              /* 0x1B: 0x15 once the player stands in the field */
+    u8 versionId : 6;              /* 0x1B: PM_VERSION_ID of the peer's game */
     u8 startFlag : 1;               /* set by the parent when the visit starts */
     u8 remoteVanish : 1;            /* package.vanish is saved here while the package is resent */
 } IntrudePeer;

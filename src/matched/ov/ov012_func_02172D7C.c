@@ -11,7 +11,7 @@
  * symbols:
  *   GFL_NET_Exit  0x0203CEAC  arm
  *   GFL_NET_StartSession  0x0203CBAC  arm
- *   GFL_NET_EndDeviceWrapper  0x0203D0FC  arm
+ *   GFL_NET_StartAutoSearch  0x0203D0FC  arm
  *   UNION_COMM_ExitCallback  0x02172D14  thumb  ov012
  *   UNION_COMM_SessionStartCallback  0x02172C98  thumb  ov012
  *   d_02175380     0x02175380  data   ov012
@@ -23,7 +23,7 @@ typedef unsigned int   u32;
 struct Req;
 extern int GFL_NET_Exit(int a0);
 extern void GFL_NET_StartSession(struct Req *req, u32 a2, u32 a3);
-extern void GFL_NET_EndDeviceWrapper(int a);
+extern void GFL_NET_StartAutoSearch(int a);
 extern void UNION_COMM_ExitCallback(u8 *p);
 extern void UNION_COMM_SessionStartCallback(u8 *p);
 extern char d_02175380[];
@@ -74,7 +74,7 @@ int UNION_COMM_UpdateReset(u8 *p)
     case 5:
         if (p[0x3560] >= 2) {
             p[0x3560] = 3;
-            GFL_NET_EndDeviceWrapper(0);
+            GFL_NET_StartAutoSearch(0);
             p[0x3561] = 0;
         }
         break;

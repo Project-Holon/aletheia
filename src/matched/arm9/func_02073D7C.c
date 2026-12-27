@@ -1,5 +1,5 @@
 /*
- * function: NNS_SndMain
+ * function: NNSi_SndCaptureMain
  * address:  0x02073D7C
  * packet:   pkt_02073D7C
  * region:   arm9
@@ -17,7 +17,7 @@
  * NNSi_SndShutdown was worked this pass and reached 228 of its 232 bytes with
  * the whole structure right; see docs/notes/NNSi_SndShutdown.c.txt.  Filing it
  * EXACT promotes this file with no C change, and this file in turn is one of
- * the two remaining blockers on src/pending/NNS_SndBoot.c.
+ * the two remaining blockers on src/pending/NNS_SndMain.c.
  *
  * symbols:
  *   gNNSSndSystem     0x0214E9FC  data
@@ -45,7 +45,7 @@ extern void NNSi_SndShutdown(void);
 extern s32 NNS_SndFaderGet(struct Obj *o);
 extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 
-void NNS_SndMain(void)
+void NNSi_SndCaptureMain(void)
 {
     St *s;
     s32 v;

@@ -1,5 +1,5 @@
 /*
- * function: SCREENTEX_SetupCamera
+ * function: SCREENTEX_Draw
  * address:  0x0202E688
  * packet:   pkt_0202E688
  * region:   arm9
@@ -46,8 +46,8 @@
  * pool words is carried by sole-ref/self now.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SCREENTEX_SetupCamera.c \
- *       --func SCREENTEX_SetupCamera --addr 0x0202E688 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/SCREENTEX_Draw.c \
+ *       --func SCREENTEX_Draw --addr 0x0202E688 --cc 1.1p1 --thumb
  */
 
 #include "../include/G_Glb.h"
@@ -105,7 +105,7 @@ extern void MTX_LookAt(const VecFx32 *cam, const VecFx32 *tgt,
                        const VecFx32 *up, void *mtx);
 extern void MTX_RotX33_(void *mtx, s32 sinv, s32 cosv);
 
-void SCREENTEX_SetupCamera(u32 a0)
+void SCREENTEX_Draw(u32 a0)
 {
     VecFx32 cam = SCREENTEX_CameraPosition;
     VecFx32 up = { 0, 0, 0 };

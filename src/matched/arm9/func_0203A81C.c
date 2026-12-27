@@ -10,11 +10,11 @@
  * status:   EXACT*
  *
  * symbols:
- *   GFL_NET_COMMAND_GetSizeFunc  0x0203A748  arm
+ *   GFL_NET_COMMAND_GetBufferFunc  0x0203A748  arm
  *   GFL_NET_COMMAND_GetCommandWork  0x0203A730  arm
  *
  * Indirect dispatch: the first argument names a slot whose function pointer
- * comes back from GFL_NET_COMMAND_GetSizeFunc; a null slot answers 0 with the conditional
+ * comes back from GFL_NET_COMMAND_GetBufferFunc; a null slot answers 0 with the conditional
  * `moveq`/`popeq` pair, and otherwise the pointer is called with the second
  * argument, the current value GFL_NET_COMMAND_GetCommandWork reports and the third argument.
  * GFL_NET_COMMAND_GetCommandWork's own body ignores its parameter, but the caller still loads
@@ -29,12 +29,12 @@
 
 typedef unsigned int u32;
 
-extern int GFL_NET_COMMAND_GetSizeFunc(u32 idx);
+extern int GFL_NET_COMMAND_GetBufferFunc(u32 idx);
 extern u32  GFL_NET_COMMAND_GetCommandWork(u32 a0);
 
 u32 GFL_NET_COMMAND_GetHugeBuffer(u32 a0, u32 a1, u32 a2)
 {
-    u32 (*f)(u32, u32, u32) = (u32 (*)(u32, u32, u32))GFL_NET_COMMAND_GetSizeFunc(a0);
+    u32 (*f)(u32, u32, u32) = (u32 (*)(u32, u32, u32))GFL_NET_COMMAND_GetBufferFunc(a0);
 
     if (f == 0)
         return 0;

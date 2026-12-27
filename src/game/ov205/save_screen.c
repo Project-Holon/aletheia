@@ -56,7 +56,7 @@
  *   STRBUF_Create 0x020457B0 arm
  *   TCBL_DeleteAllTasks 0x0203115C arm
  *   TCBL_Destroy 0x02031140 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_Delete 0x020452E8 arm
  *   STRBUF_Delete 0x02045808 arm
  *   WORDSET_Delete 0x0201ED04 thumb
@@ -371,7 +371,7 @@ void SAVE_SCREEN_Delete(SaveScreenWork *p)
     TCBL_DeleteAllTasks(p->tcbl);
     TCBL_Destroy(p->tcbl);
     p->tcbl=0;
-    BMP_MENUWORK_DrawWindowBorder(p->bmpWin,0);
+    BMP_MENUWORK_ClearWindowBorder(p->bmpWin,0);
     BMP_WIN_Delete(p->bmpWin);
     STRBUF_Delete(p->textBuf);
     WORDSET_Delete(p->wordset);
@@ -480,7 +480,7 @@ int SAVE_SCREEN_NoticeMain(void *input,u32 *state,u32 unused,SaveScreenNoticeWor
         if(!FADE_IsActive()){BMP_Clear(BMP_WIN_GetBmp(p->bmpWin),0);(*state)++;}
         break;
     case 5:
-        BMP_MENUWORK_DrawWindowBorder(p->bmpWin,0);BMP_WIN_Delete(p->bmpWin);
+        BMP_MENUWORK_ClearWindowBorder(p->bmpWin,0);BMP_WIN_Delete(p->bmpWin);
         WORDSET_Delete(p->wordset);MSGDATA_Delete(p->msgBank);
         BG_SYS_FreeLayerBuf(0);GF_FONT_Delete(p->font);SAVE_SCREEN_DeleteNoticeBackground();return 1;
     }

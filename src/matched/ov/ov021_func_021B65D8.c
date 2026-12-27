@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_POKEMON_FLD_StoreMonName
+ * function: SCRCMD_POKEMON_FLD_StoreMonSnapshot
  * address:  0x021B65D8
  * packet:   pkt_ov021_021B65D8
  * region:   ov021
@@ -37,7 +37,7 @@ extern void *GAME_DATA_GetMyParty(const struct BigObj *p);
 extern void *POKEPARTY_GetMember(void *p, u32 idx);
 extern void MON_SNAPSHOT_Fill(struct Rec0200E7BC *o, int idx, void *mon);
 
-u32 SCRCMD_POKEMON_FLD_StoreMonName(void *a, void *b)
+u32 SCRCMD_POKEMON_FLD_StoreMonSnapshot(void *a, void *b)
 {
     void *t;
     void *w;

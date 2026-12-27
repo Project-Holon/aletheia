@@ -145,7 +145,7 @@
  *   BMP_MENUWORK_GetPlttFileId  0x0201F548  thumb
  *   ARC_UTIL_UploadPaletteFromArchive  0x02049B90  arm
  *   BMP_MENUWORK_DrawWindow  0x0201F73C  thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   PMS_WORD_IsSameGroup  0x020249B0  thumb
  *   gFieldSoundSlotTable     0x021DD614  data  ov021  a4
  *   PLAYER_LOCATION_GetData  0x02008854  thumb
@@ -1417,7 +1417,7 @@ void EVENT_PERAP_RECORD_SetupWindow(PerapRecordWork *work)
 int EVENT_PERAP_RECORD_Cleanup(PerapRecordWork *work)
 {
     EVENT_PERAP_RECORD_DeletePokeIcon(work);
-    BMP_MENUWORK_DrawWindowBorder(work->bmpWin, 1);
+    BMP_MENUWORK_ClearWindowBorder(work->bmpWin, 1);
     return BMP_WIN_Delete(work->bmpWin);
 }
 
@@ -1690,7 +1690,7 @@ void SCRCMD_POKE_ICON_InitWindow(PokeIconWork *work)
  */
 void SCRCMD_POKE_ICON_ShowWindow(PokeIconWork *work)
 {
-    BMP_MENUWORK_DrawWindowBorder(work->bmpWin, 1);
+    BMP_MENUWORK_ClearWindowBorder(work->bmpWin, 1);
 }
 
 /*

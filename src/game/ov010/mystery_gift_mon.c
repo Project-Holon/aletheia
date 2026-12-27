@@ -336,7 +336,7 @@ struct PokemonParam *MYSTERY_GIFT_CreateMon(const GiftMon *gift, int heapId, str
     month = (u8)(gift->receivedDate >> 8);
     day = gift->receivedDate;
     metLocation = gift->isEgg ? gift->eggLocation : gift->metLocation;
-    SAVE_EVENT_WriteWithDate((struct SaveData *)POKE_TOOL_CastToBoxParam(mon), metLocation, year - 2000, month, day);
+    SAVE_EVENT_WriteWithDate(POKE_TOOL_CastToBoxParam(mon), metLocation, year - 2000, month, day);
     POKE_TOOL_RecalcParam(mon);
     result = 0;
     if (POKE_TOOL_GetPartyValue(mon, 3, 0) != 0)

@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_UpdateInputGuardAnim
+ * function: ITEMMENU_UpdatePocketSortActor
  * address: 0x021BB5A4
  * packet: pkt_ov070_021BB5A4
  * region: ov070
@@ -18,4 +18,4 @@ struct Obj;
 extern void CLACT_SetActorAnimSeq(struct Obj *p, u16 value);
 typedef unsigned char  u8;
 extern int ITEMMENU_GetItemCount(u8 *p);
-void ITEMMENU_UpdateInputGuardAnim(char *p) { if (((struct Obj00002 *)p)->f80C == 2 || ((struct Obj00002 *)p)->f80C == 3 || ITEMMENU_GetItemCount((u8 *)p) <= 1) CLACT_SetActorAnimSeq(((struct Obj00002 *)p)->f72C, 4); else CLACT_SetActorAnimSeq(((struct Obj00002 *)p)->f72C, 0); }
+void ITEMMENU_UpdatePocketSortActor(char *p) { if (((struct Obj00002 *)p)->f80C == 2 || ((struct Obj00002 *)p)->f80C == 3 || ITEMMENU_GetItemCount((u8 *)p) <= 1) CLACT_SetActorAnimSeq(((struct Obj00002 *)p)->f72C, 4); else CLACT_SetActorAnimSeq(((struct Obj00002 *)p)->f72C, 0); }

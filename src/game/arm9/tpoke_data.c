@@ -1,7 +1,7 @@
 /*
  * file:     tpoke_data.c
  * unit:     yes
- * function: TPOKE_DATA_Create, TPOKE_Delete, TPOKE_DATA_GetRecordIndex, TPOKE_DATA_IsRecordKindTwo, TPOKE_DATA_FindEntryIndex, TPOKE_DATA_GetEntryIndex, TPOKE_DATA_GetRecordPtr, TPOKE_DATA_GetRecordField, TPOKE_DATA_FindRecord, TPOKE_DATA_ReadRecordString, TPOKE_DATA_ReadRecord, TPOKE_DATA_ReadParty, TPOKE_DATA_GetGenderValue, TPOKE_DATA_FindTrainerType, TPOKE_DATA_GetTrainerKind, TPOKE_DATA_GetTrainerGroup
+ * function: TPOKE_DATA_Create, TPOKE_Delete, TPOKE_DATA_GetRecordIndex, TPOKE_DATA_IsBigModel, TPOKE_DATA_FindEntryIndex, TPOKE_DATA_GetEntryIndex, TPOKE_DATA_GetRecordPtr, TPOKE_DATA_GetRecordField, TPOKE_DATA_FindRecord, TPOKE_DATA_ReadRecordString, TPOKE_DATA_ReadRecord, TPOKE_DATA_ReadParty, TPOKE_DATA_GetGenderValue, TPOKE_DATA_FindTrainerType, TPOKE_DATA_GetTrainerKind, TPOKE_DATA_GetTrainerGroup
  * address:  0x0202A128
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -64,12 +64,12 @@ struct Container {
     u32 count;
 };
 
-/* One 0x1c-byte record of the container's record table.  Only the byte at
- * +7 is read here (TPOKE_DATA_IsRecordKindTwo compares it with 2); the rest is unknown
- * and recorded in open_items. */
+/* One 0x1c-byte record of the container's record table, laid out like
+ * MmdlObjCodeParam: the byte at +7 is mdlSize, which TPOKE_DATA_IsBigModel
+ * compares with 2.  The rest is not read here. */
 struct TpokeRecord {
     u8 reserved00[7];
-    u8 battleKind;
+    u8 mdlSize;
     u8 reserved08[0x14];
 };
 
@@ -121,7 +121,7 @@ u32 TPOKE_DATA_GetTrainerGroup(u32 key);
 Tpoke *TPOKE_DATA_Create(u16 heap);
 void TPOKE_Delete(Tpoke *tpoke);
 u32 TPOKE_DATA_GetRecordIndex(struct Container *c, u32 key, u32 type, u32 subtype);
-int TPOKE_DATA_IsRecordKindTwo(u32 unused, struct Container *c, u32 type, u32 subtype, u16 e);
+int TPOKE_DATA_IsBigModel(u32 unused, struct Container *c, u32 type, u32 subtype, u16 e);
 extern const char sTpokeData82[];
 extern const u8 gTpokeDataGenderValueTable[];
 extern const struct TrainerKindRecord gTpokeDataTrainerKindTable[];
@@ -160,12 +160,12 @@ u32 TPOKE_DATA_GetRecordIndex(struct Container *c, u32 key, u32 type, u32 subtyp
     return *(u16 *)((u8 *)c->entries + i * 8 + 6);
 }
 
-int TPOKE_DATA_IsRecordKindTwo(u32 unused, struct Container *c, u32 type, u32 subtype, u16 e)
+int TPOKE_DATA_IsBigModel(u32 unused, struct Container *c, u32 type, u32 subtype, u16 e)
 {
     int i = TPOKE_DATA_GetEntryIndex((u8 *)c, type, subtype, e);
     u8 *r = TPOKE_DATA_GetRecordPtr(c, c->entries[i].recordIndex);
 
-    if (((struct TpokeRecord *)r)->battleKind == 2) {
+    if (((struct TpokeRecord *)r)->mdlSize == 2) {
         return 1;
     }
     return 0;

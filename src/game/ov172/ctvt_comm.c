@@ -1,7 +1,7 @@
 /*
  * file:     ctvt_comm.c
  * unit:     yes
- * function: CTVT_COMM_Create, CTVT_COMM_Delete, CTVT_COMM_Main, CTVT_COMM_StartSession, CTVT_COMM_StopSession, CTVT_COMM_IsSessionEnded, CTVT_COMM_SetRequestedMode, CTVT_COMM_GetNetMode, CTVT_COMM_SetConnectMac, CTVT_COMM_IsNetReady, CTVT_COMM_GetMyStatus, CTVT_COMM_GetStatusBlockSize, CTVT_COMM_IsModeSupported, CTVT_COMM_MatchPeerName, CTVT_COMM_Update, CTVT_COMM_SetScanWait, CTVT_COMM_UpdateMembers, CTVT_COMM_FindPeerName, CTVT_COMM_ClearPeerSlot, CTVT_COMM_UpdatePeerSlot, CTVT_COMM_SendSlotHit, CTVT_COMM_SendCommand, CTVT_COMM_HandleMessage, CTVT_COMM_SendVoiceData, CTVT_COMM_ResetVoiceRecord, CTVT_COMM_ReceiveVoicePacket, CTVT_COMM_SendStrokeQueue, CTVT_COMM_PushStrokes, CTVT_COMM_SendPeerStatus, CTVT_COMM_ClaimSlot, CTVT_COMM_GetSlotName, CTVT_COMM_SetTimingSync, CTVT_COMM_IsTimingSync, CTVT_COMM_GetHandleNetId, CTVT_COMM_GetMarkerSlot, CTVT_COMM_IsPostBusy, CTVT_COMM_GetMyStatusPtr, CTVT_COMM_GetVoiceRecord, CTVT_COMM_GetSlotConnected, CTVT_COMM_GetSlotParam, CTVT_COMM_GetPeerStatus, CTVT_COMM_IsSlotActive, CTVT_COMM_GetSlotReady, CTVT_COMM_PopStroke, CTVT_COMM_AdvanceWriteCursor, CTVT_COMM_ResetSlotTimer, CTVT_COMM_IsSlotTimerDone, CTVT_COMM_GetVoiceStatePending
+ * function: CTVT_COMM_Create, CTVT_COMM_Delete, CTVT_COMM_Main, CTVT_COMM_StartSession, CTVT_COMM_StopSession, CTVT_COMM_IsSessionEnded, CTVT_COMM_SetRequestedMode, CTVT_COMM_GetNetMode, CTVT_COMM_SetConnectMac, CTVT_COMM_IsNetReady, CTVT_COMM_GetMyStatus, CTVT_COMM_GetStatusBlockSize, CTVT_COMM_IsModeSupported, CTVT_COMM_MatchPeerName, CTVT_COMM_Update, CTVT_COMM_SetScanWait, CTVT_COMM_UpdateMembers, CTVT_COMM_FindPeerMac, CTVT_COMM_ClearPeerSlot, CTVT_COMM_UpdatePeerSlot, CTVT_COMM_SendHalfRes, CTVT_COMM_SendCommand, CTVT_COMM_HandleMessage, CTVT_COMM_SendVoiceData, CTVT_COMM_ResetVoiceRecord, CTVT_COMM_ReceiveVoicePacket, CTVT_COMM_SendStrokeQueue, CTVT_COMM_PushStrokes, CTVT_COMM_SendPeerStatus, CTVT_COMM_ClaimSlot, CTVT_COMM_GetSlotName, CTVT_COMM_SetTimingSync, CTVT_COMM_IsTimingSync, CTVT_COMM_GetHandleNetId, CTVT_COMM_GetMarkerSlot, CTVT_COMM_IsPostBusy, CTVT_COMM_GetMyStatusPtr, CTVT_COMM_GetVoiceRecord, CTVT_COMM_GetSlotConnected, CTVT_COMM_GetSlotParam, CTVT_COMM_GetPeerStatus, CTVT_COMM_IsSlotActive, CTVT_COMM_GetSlotReady, CTVT_COMM_PopStroke, CTVT_COMM_AdvanceWriteCursor, CTVT_COMM_ResetSlotTimer, CTVT_COMM_IsSlotTimerDone, CTVT_COMM_GetVoiceStatePending
  * address:  0x021B7BA8
  * region:   ov172
  * compiler: dsi/1.1p1
@@ -105,14 +105,14 @@
  *   CTVT_COMM_ResetSlotTimer  0x021B8C14  thumb  ov172
  *   CTVT_COMM_IsSlotTimerDone  0x021B8C20  thumb  ov172
  *   CTVT_COMM_IsNetReady  0x021B8108  thumb  ov172
- *   CTVT_COMM_FindPeerName  0x021B85D0  thumb  ov172
+ *   CTVT_COMM_FindPeerMac  0x021B85D0  thumb  ov172
  *   CTVT_COMM_Create 0x021B7BA8 thumb ov172
  *   CTVT_COMM_Delete 0x021B7DCC thumb ov172
  *   CTVT_COMM_Main  0x021B7E34  thumb  ov172
  *   CTVT_COMM_IsSessionEnded  0x021B80CC  thumb
  *   CTVT_COMM_GetSlotParam 0x021B8B94 thumb ov172
  *   CTVT_COMM_GetMarkerSlot 0x021B8B68 thumb ov172
- *   CTVT_COMM_SendSlotHit 0x021B8720 thumb ov172
+ *   CTVT_COMM_SendHalfRes 0x021B8720 thumb ov172
  *   CTVT_CAMVIEW_GetWindowWidth 0x021B77E8 thumb ov172
  *   CTVT_CAMVIEW_GetOwnSlotBuffer 0x021B7818 thumb ov172
  *   CTVT_CAMVIEW_GetSlotBuffer 0x021B7830 thumb ov172
@@ -279,13 +279,13 @@ void CTVT_COMM_SetScanWait(void *work, char *comm);
 
 void CTVT_COMM_UpdateMembers(void *work, char *comm);
 
-int CTVT_COMM_FindPeerName(unsigned char *comm, unsigned char *probe);
+int CTVT_COMM_FindPeerMac(unsigned char *comm, unsigned char *probe);
 
 void CTVT_COMM_ClearPeerSlot(int unused, int unused2, void *slot);
 
 void CTVT_COMM_UpdatePeerSlot(void *work, void *comm, int *slot, int slotIdx);
 
-void CTVT_COMM_SendSlotHit(void *work, u32 *comm, u32 value);
+void CTVT_COMM_SendHalfRes(void *work, u32 *comm, u32 value);
 
 u32 CTVT_COMM_SendCommand(void *work, void *comm, u8 command, u32 value);
 
@@ -623,7 +623,7 @@ int CTVT_COMM_IsModeSupported(int mode, int kind)
 
 /*
  * When bit 1 of a1[0x2d] is set, hands the two sub-objects (a1+0xc and
- * a0+0xa) to CTVT_COMM_FindPeerName; otherwise there is nothing to do and it returns 1.
+ * a0+0xa) to CTVT_COMM_FindPeerMac; otherwise there is nothing to do and it returns 1.
  * The test is the shift pair (v << 30) >> 31, not an AND against 2, and the
  * shifted value has to be unsigned or the image's `lsrs` comes out `asrs`.
  *
@@ -634,7 +634,7 @@ int CTVT_COMM_MatchPeerName(void *probe, void *commArg)
     u8 *comm = commArg;
     if ((((u32)*(u8 *)&((CtvtComm *)comm)->flags << 30) >> 31) == 0)
         return 1;
-    return CTVT_COMM_FindPeerName(((CtvtComm *)comm)->myStatus, (u8 *)probe + 0xa);
+    return CTVT_COMM_FindPeerMac(((CtvtComm *)comm)->myStatus, (u8 *)probe + 0xa);
 }
 
 /*
@@ -839,7 +839,7 @@ void CTVT_COMM_UpdateMembers(void *work, char *comm)
  *
  * Addresses are Black-image addresses.
  */
-int CTVT_COMM_FindPeerName(unsigned char *comm, unsigned char *probe)
+int CTVT_COMM_FindPeerMac(unsigned char *comm, unsigned char *probe)
 {
     unsigned char idx;
 
@@ -919,7 +919,7 @@ void CTVT_COMM_UpdatePeerSlot(void *work, void *comm, int *slot, int slotIdx)
  *
  * Addresses are Black-image addresses.
  */
-void CTVT_COMM_SendSlotHit(void *work, u32 *comm, u32 value)
+void CTVT_COMM_SendHalfRes(void *work, u32 *comm, u32 value)
 {
     if (CTVT_COMM_SendCommand(work, comm, 2, value) == 0) {
         comm[0xee] = 1;

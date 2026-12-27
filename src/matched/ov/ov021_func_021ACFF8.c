@@ -11,7 +11,7 @@
  *
  * symbols:
  *   FLDMMDL_GetDirDisp  0x0216D5F8  thumb  ov010
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  *   VEC_Fx16Normalize  0x0207CDB8  arm
  *   _ll_mul        0x0209C054  arm
  *   FLDMMDL_SetDrawOffsetOutside  0x0216D8E0  thumb  ov010
@@ -61,7 +61,7 @@ typedef struct B {
 } B;
 
 extern u16 FLDMMDL_GetDirDisp(void *p);
-extern void FLDMMDL_RAIL_GetDrawOffsetByDir(u32 a, u32 b, s16 *out);
+extern void FLDMMDL_RAIL_GetDirVectorByDir(u32 a, u32 b, s16 *out);
 extern void VEC_Fx16Normalize(s16 *a, s16 *b);
 extern void FLDMMDL_SetDrawOffsetOutside(u32 a, V3 *v);
 extern void FLDMMDL_ACMD_GetDrawPos(u8 *p, s32 *out);
@@ -93,8 +93,8 @@ void FLDEFF_NAMIPOKE_UpdateRail(u32 a, B *b)
     if (b->f9 == 0)
         return;
     b->fc = FLDMMDL_GetDirDisp((void *)b->f20);
-    FLDMMDL_RAIL_GetDrawOffsetByDir(b->f20, 0, f);
-    FLDMMDL_RAIL_GetDrawOffsetByDir(b->f20, b->fc, d);
+    FLDMMDL_RAIL_GetDirVectorByDir(b->f20, 0, f);
+    FLDMMDL_RAIL_GetDirVectorByDir(b->f20, b->fc, d);
     f[1] = 0;
     VEC_Fx16Normalize(f, f);
     d[1] = 0;

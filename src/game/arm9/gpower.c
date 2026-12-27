@@ -1,7 +1,7 @@
 /*
  * file:     gpower.c
  * unit:     yes
- * function: GPOWER_Init, GPOWER_CountDownTimers, GPOWER_ClearAll, GPOWER_Activate, GPOWER_GetActiveIdOfSameType, GPOWER_GetActiveIdByType, GPOWER_GetMinutesLeftByType, GPOWER_GetSelectedMinutesLeft, GPOWER_GetExpiringPowerId, GPOWER_ClearByPowerId, GPOWER_ClearType, GPOWER_LoadPowerTable, GPOWER_FreePowerTable, GPOWER_GetPowerType, GPOWER_GetPowerCost, GPOWER_NotifyTimerUpdate, GPOWER_ApplyEncountRate, GPOWER_ApplyHatchRate, GPOWER_ApplyFriendshipBonus, GPOWER_ApplyShopPrice, GPOWER_UseHpRestore, GPOWER_UsePpRestore, GPOWER_ApplyExpRate, GPOWER_ApplyPrizeMoney, GPOWER_ApplyCaptureRate, GPOWER_GetSpecialPowerId
+ * function: GPOWER_Init, GPOWER_CountDownTimers, GPOWER_ClearAll, GPOWER_Activate, GPOWER_GetActiveIdOfSameType, GPOWER_GetActiveIdByType, GPOWER_GetSecondsLeftByType, GPOWER_GetSelectedSecondsLeft, GPOWER_GetExpiringPowerId, GPOWER_ClearByPowerId, GPOWER_ClearType, GPOWER_LoadPowerTable, GPOWER_FreePowerTable, GPOWER_GetPowerType, GPOWER_GetPowerCost, GPOWER_NotifyTimerUpdate, GPOWER_ApplyEncountRate, GPOWER_ApplyHatchRate, GPOWER_ApplyFriendshipBonus, GPOWER_ApplyShopPrice, GPOWER_UseHpRestore, GPOWER_UsePpRestore, GPOWER_ApplyExpRate, GPOWER_ApplyPrizeMoney, GPOWER_ApplyCaptureRate, GPOWER_GetSpecialPowerId
  * address:  0x02010DB4
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -43,12 +43,12 @@ typedef struct GPowerData {
     u8  reserved[4];
     u16 value;
     u8  type;
-    u8  durationHours;
+    u8  durationMinutes;
 } GPowerData;
 
 /* Active pass powers, one slot per power type (0x60 bytes at 0x021461E8). */
 typedef struct GPowerState {
-    u32 secondsLeft[GPOWER_TYPE_MAX];
+    u32 framesLeft[GPOWER_TYPE_MAX];
     u8  activeId[GPOWER_TYPE_MAX];
     u8  pad41;
     u16 value[GPOWER_TYPE_MAX];
@@ -98,9 +98,9 @@ u8 GPOWER_GetActiveIdOfSameType(int powerId, const GPowerData *table);
 
 u8 GPOWER_GetActiveIdByType(int type);
 
-u32 GPOWER_GetMinutesLeftByType(u32 type);
+u32 GPOWER_GetSecondsLeftByType(u32 type);
 
-int GPOWER_GetSelectedMinutesLeft(void);
+int GPOWER_GetSelectedSecondsLeft(void);
 
 u8 GPOWER_GetExpiringPowerId(void);
 
@@ -168,8 +168,8 @@ void GPOWER_CountDownTimers(void)
     GPowerType type;
 
     for (type = 0; type < GPOWER_TYPE_MAX; type++) {
-        if (_GPowerState.secondsLeft[type] > 1) {
-            _GPowerState.secondsLeft[type]--;
+        if (_GPowerState.framesLeft[type] > 1) {
+            _GPowerState.framesLeft[type]--;
         }
     }
     GPOWER_NotifyTimerUpdate();
@@ -201,8 +201,8 @@ void GPOWER_ClearAll(void)
 
 /*
  * Records one play-time entry.  `rec` is an array of 0xc-byte records; the
- * record's +0xa byte is the SLOT (0..0xc) and +0xb is a count of hours, which
- * is stored as SECONDS in _GPowerState.secondsLeft[type] (0xe10 = 3600).  The +8 halfword
+ * record's +0xa byte is the SLOT (0..0xc) and +0xb is a count of minutes, which
+ * is stored as FRAMES in _GPowerState.framesLeft[type] (0xe10 = 3600 frames a minute).  The +8 halfword
  * goes into the parallel halfword table at _GPowerState.value, and the selected-slot
  * byte _GPowerState.selectedType is cleared to 0xd when it named this slot and set to
  * this slot when `select` is 1.
@@ -233,7 +233,7 @@ void GPOWER_Activate(int powerId, const GPowerData *table, int select)
     table = table + powerId;
     type = table->type;
     _GPowerState.activeId[type] = (u8)powerId;
-    _GPowerState.secondsLeft[type] = table->durationHours * 3600;
+    _GPowerState.framesLeft[type] = table->durationMinutes * 3600;
     _GPowerState.value[type] = table->value;
     if (_GPowerState.selectedType == type) {
         _GPowerState.selectedType = GPOWER_TYPE_NONE;
@@ -303,43 +303,43 @@ u8 GPOWER_GetActiveIdByType(int type)
  * Returns 0 for a 0x30 entry, otherwise the counter divided by 0x3c (or 1).
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GPOWER_GetMinutesLeftByType.c \
- *       --func GPOWER_GetMinutesLeftByType --addr 0x02010EC0 --thumb --cc 1.1p1
+ *   python tools/match.py one --src src/matched/GPOWER_GetSecondsLeftByType.c \
+ *       --func GPOWER_GetSecondsLeftByType --addr 0x02010EC0 --thumb --cc 1.1p1
  */
-u32 GPOWER_GetMinutesLeftByType(u32 type)
+u32 GPOWER_GetSecondsLeftByType(u32 type)
 {
-    u32 minutes;
+    u32 seconds;
 
     if (_GPowerState.activeId[type] == GPOWER_ID_NONE) {
         return 0;
     }
-    minutes = _GPowerState.secondsLeft[type] / 60;
-    return minutes != 0 ? minutes : 1;
+    seconds = _GPowerState.framesLeft[type] / 60;
+    return seconds != 0 ? seconds : 1;
 }
 
 /*
- * Index _GPowerState.selectedType selects one of thirteen u32 counters in _GPowerState.secondsLeft;
- * 0xd means "none" and answers 0, otherwise the counter is divided by 60 and
+ * Index _GPowerState.selectedType selects one of thirteen u32 counters in _GPowerState.framesLeft;
+ * 0xd means "none" and answers 0, otherwise the counter is divided by 60 (frames to seconds) and
  * a zero quotient is lifted to 1.  The divide is unsigned (`_u32_div_f`), so the
  * counter is read as u32.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GPOWER_GetSelectedMinutesLeft.c \
- *       --func GPOWER_GetSelectedMinutesLeft --addr 0x02010EEC --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/GPOWER_GetSelectedSecondsLeft.c \
+ *       --func GPOWER_GetSelectedSecondsLeft --addr 0x02010EEC --cc 1.1p1 --thumb
  */
-int GPOWER_GetSelectedMinutesLeft(void)
+int GPOWER_GetSelectedSecondsLeft(void)
 {
     u8 type = _GPowerState.selectedType;
-    u32 minutes;
+    u32 seconds;
 
     if (type == GPOWER_TYPE_NONE) {
         return 0;
     }
-    minutes = _GPowerState.secondsLeft[type] / 60;
-    if (minutes == 0) {
-        minutes = 1;
+    seconds = _GPowerState.framesLeft[type] / 60;
+    if (seconds == 0) {
+        seconds = 1;
     }
-    return minutes;
+    return seconds;
 }
 
 /*
@@ -354,7 +354,7 @@ u8 GPOWER_GetExpiringPowerId(void)
     GPowerType type;
 
     for (type = 0; type < GPOWER_TYPE_MAX; type++) {
-        if (_GPowerState.secondsLeft[type] == 1)
+        if (_GPowerState.framesLeft[type] == 1)
             return _GPowerState.activeId[type];
     }
     return GPOWER_ID_NONE;
@@ -386,7 +386,7 @@ void GPOWER_ClearType(int type)
         return;
     }
     _GPowerState.activeId[type] = GPOWER_ID_NONE;
-    _GPowerState.secondsLeft[type] = 0;
+    _GPowerState.framesLeft[type] = 0;
     if (_GPowerState.selectedType == type) {
         _GPowerState.selectedType = GPOWER_TYPE_NONE;
     }

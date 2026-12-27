@@ -41,7 +41,7 @@
  *   scReportAddIntValue  0x021DFDFC  arm
  *   scReportAddByteValue  0x021DFE08  arm
  *   scDestroyReport  0x021DFE14  arm
- *   scCleanupServiceUrl  0x021DFE20  arm  ov175
+ *   scGetServiceUrl  0x021DFE20  arm  ov175
  *   wsGetServiceUrl  0x021E22E4  arm  ov175
  *   wsLoginRemoteAuth  0x021E2510  arm  ov175
  *   g_021AE01C  0x021AE01C  data
@@ -208,7 +208,7 @@ int DWC_ScShutdown(void)
 void DWCi_ScCleanupRootCAList(void)
 {
     DWC_GHTTPCleanupRootCAList(wsGetServiceUrl());
-    DWC_GHTTPCleanupRootCAList(scCleanupServiceUrl());
+    DWC_GHTTPCleanupRootCAList(scGetServiceUrl());
 }
 
 /*

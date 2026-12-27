@@ -71,7 +71,7 @@
  *   FIELD_PLAYER_SetRideEffect  0x021A2F8C  thumb  ov021
  *   FIELDMAP_GetEncount  0x02188CE8  thumb  ov021
  *   EFFECT_ENCOUNT_IsSpotAt  0x021AA900  thumb  ov021
- *   EFFECT_ENCOUNT_SetEffectFlag  0x021AAB1C  thumb  ov021
+ *   EFFECT_ENCOUNT_HideSpotEffect  0x021AAB1C  thumb  ov021
  *   FIELD_PLAYER_GetRideEffect  0x021A2F98  thumb  ov021
  *   FLDEFF_NAMIPOKE_SetFollowMode  0x021ACBB8  thumb  ov021
  *   FIELD_PLAYER_StartFormChange  0x021A2F48  thumb  ov021
@@ -587,7 +587,7 @@ void FIELD_PLAYER_GRID_EVENT_HopTask(struct TcbTask *task, void *arg)
         tile[1] = (pos.y >> 4) / 0x1000;
         tile[2] = (pos.z >> 4) / 0x1000;
         if (EFFECT_ENCOUNT_IsSpotAt((struct FieldEncount *)encount, tile))
-            EFFECT_ENCOUNT_SetEffectFlag((struct FieldEncount *)encount, 1);
+            EFFECT_ENCOUNT_HideSpotEffect((struct FieldEncount *)encount, 1);
         work->state++;
         break;
     case 1:

@@ -27,14 +27,14 @@
  *   BTL_SERVER_FLOW_BeginHandExScope 0x021CC8D8 thumb ov093
  *   BTL_SERVER_FLOW_EndHandExScope 0x021CC95C thumb ov093
  *   BTL_SERVER_FLOW_QueryMoveExecuteEvent 0x021C65A8 thumb ov093
- *   BTL_SERVER_FLOW_PushPendingHpRecovery 0x021BFBD0 thumb ov093
+ *   BTL_SERVER_FLOW_PushMoveAnim 0x021BFBD0 thumb ov093
  *   BTL_SERVER_FLOW_RemoveOutOfRangeTargets 0x021BF04C thumb ov093
  *   BTL_SERVER_FLOW_RemoveSelfTarget 0x021BF0E4 thumb ov093
  *   BTL_SERVER_FLOW_PushMsgStdFailed 0x021C5718 thumb ov093
  *   BTL_SERVER_FLOW_RemoveImmuneTargets 0x021BF83C thumb ov093
  *   BTL_SERVER_FLOW_ResetSlotTable 0x021CC8A0 thumb ov093
- *   BTL_SERVER_FLOW_CheckAccuracyCheckRequired 0x021BF168 thumb ov093
- *   BTL_SERVER_FLOW_ProcAccuracyCheck 0x021BF3D8 thumb ov093
+ *   BTL_SERVER_FLOW_CheckTypeEffectivenessRequired 0x021BF168 thumb ov093
+ *   BTL_SERVER_FLOW_ProcTypeEffectivenessCheck 0x021BF3D8 thumb ov093
  *   BTL_SERVER_FLOW_ProcNoEffectChecks 0x021BF4AC thumb ov093
  *   BTL_SERVER_FLOW_RemoveMissedTargets 0x021BF8D4 thumb ov093
  *   BTL_SERVER_FLOW_RemoveSubstituteTargets 0x021BF1B4 thumb ov093
@@ -94,14 +94,14 @@ extern void BTL_SERVER_FLOW_SetupTurnState(struct Unk021BD200 *p, u8 *q, u8 *a, 
 extern u32 BTL_SERVER_FLOW_BeginHandExScope(void *, int);
 extern void BTL_SERVER_FLOW_EndHandExScope(u32 *, u32, int);
 extern int BTL_SERVER_FLOW_QueryMoveExecuteEvent(u8 *, u8 *, u32, u8 *);
-extern void BTL_SERVER_FLOW_PushPendingHpRecovery(u8 *, u32, u8 *, u32);
+extern void BTL_SERVER_FLOW_PushMoveAnim(u8 *, u32, u8 *, u32);
 extern void BTL_SERVER_FLOW_RemoveOutOfRangeTargets(u8 *, u16 *, int, int);
 extern void BTL_SERVER_FLOW_RemoveSelfTarget(int, u8 *, int, u8 *, int);
 extern void BTL_SERVER_FLOW_PushMsgStdFailed(u8 *, u8 *, u32);
 extern void BTL_SERVER_FLOW_RemoveImmuneTargets(u8 *, u16 *, u8 *, int);
 extern void BTL_SERVER_FLOW_ResetSlotTable(u32 *p);
-extern int BTL_SERVER_FLOW_CheckAccuracyCheckRequired(u8 *, u16 *, u8 *);
-extern void BTL_SERVER_FLOW_ProcAccuracyCheck(u8 *, int, u8 *, int, void *);
+extern int BTL_SERVER_FLOW_CheckTypeEffectivenessRequired(u8 *, u16 *, u8 *);
+extern void BTL_SERVER_FLOW_ProcTypeEffectivenessCheck(u8 *, int, u8 *, int, void *);
 extern void BTL_SERVER_FLOW_ProcNoEffectChecks(u8 *, u8 *, u8 *, void *, void *);
 extern void BTL_SERVER_FLOW_RemoveMissedTargets(u8 *, u16 *, u8 *, int);
 extern void BTL_SERVER_FLOW_RemoveSubstituteTargets(int, u16 *, int, int, int);
@@ -151,7 +151,7 @@ int BTL_SERVER_FLOW_ProcMoveExecute(u8 *p, u8 *a, u16 key, u8 *d)
         s = *(struct State * *)&((struct Obj00003 *)p)->f4A8;
         if (s->a == 0) s->a = 1;
         if (result == 2) {
-            BTL_SERVER_FLOW_PushPendingHpRecovery(p, key, *(u8 * *)&((struct Obj00003 *)p)->f4A8, pos);
+            BTL_SERVER_FLOW_PushMoveAnim(p, key, *(u8 * *)&((struct Obj00003 *)p)->f4A8, pos);
             return 1;
         }
     }
@@ -174,8 +174,8 @@ int BTL_SERVER_FLOW_ProcMoveExecute(u8 *p, u8 *a, u16 key, u8 *d)
     if (active != 0) {
         if (action != 9) BTL_SERVER_FLOW_RemoveImmuneTargets(p, *(u16 * *)&((struct Obj00003 *)p)->f1AB0, a, (int)d);
         BTL_SERVER_FLOW_ResetSlotTable((u32 *)(p + 0x1f88));
-        if (forced != 0 || BTL_SERVER_FLOW_CheckAccuracyCheckRequired(p, *(u16 * *)&((struct Obj00003 *)p)->f1AB0, a))
-            BTL_SERVER_FLOW_ProcAccuracyCheck(p, *(int *)&((struct Obj00003 *)p)->f1AB0, a, (int)d, p + 0x1f88);
+        if (forced != 0 || BTL_SERVER_FLOW_CheckTypeEffectivenessRequired(p, *(u16 * *)&((struct Obj00003 *)p)->f1AB0, a))
+            BTL_SERVER_FLOW_ProcTypeEffectivenessCheck(p, *(int *)&((struct Obj00003 *)p)->f1AB0, a, (int)d, p + 0x1f88);
         BTL_SERVER_FLOW_ProcNoEffectChecks(p, *(u8 * *)&((struct Obj00003 *)p)->f1AB0, a, d, p + 0x1f88);
         if (action != 9) BTL_SERVER_FLOW_RemoveMissedTargets(p, *(u16 * *)&((struct Obj00003 *)p)->f1AB0, a, (int)d);
         if (func_021BF01C((struct S *)d)) {
@@ -207,7 +207,7 @@ int BTL_SERVER_FLOW_ProcMoveExecute(u8 *p, u8 *a, u16 key, u8 *d)
         }
         s = *(struct State * *)&((struct Obj00003 *)p)->f4A8;
         if (s->a != 0) {
-            if (s->b == 0) BTL_SERVER_FLOW_PushPendingHpRecovery(p, key, *(u8 * *)&((struct Obj00003 *)p)->f4A8, pos);
+            if (s->b == 0) BTL_SERVER_FLOW_PushMoveAnim(p, key, *(u8 * *)&((struct Obj00003 *)p)->f4A8, pos);
             WIFICLUB_IsNetStateConnected((struct O *)(p + 0x1c));
             if (!BTL_POKEPARAM_IsFainted(a) && WAZA_TOOL_GetFlag(key, 2)) BTL_SERVER_FLOW_SetContFlag(p, a, 12);
             BTL_SERVER_FLOW_NotifyMoveSucceeded(p, id, key);
@@ -217,7 +217,7 @@ int BTL_SERVER_FLOW_ProcMoveExecute(u8 *p, u8 *a, u16 key, u8 *d)
         }
     } else {
         s = *(struct State * *)&((struct Obj00003 *)p)->f4A8;
-        if (s->a != 0) BTL_SERVER_FLOW_PushPendingHpRecovery(p, key, *(u8 * *)&((struct Obj00003 *)p)->f4A8, pos);
+        if (s->a != 0) BTL_SERVER_FLOW_PushMoveAnim(p, key, *(u8 * *)&((struct Obj00003 *)p)->f4A8, pos);
     }
     BTL_SERVER_FLOW_NotifyMoveFinished(p, id, key);
     BTL_SERVER_FLOW_ProcFaintedPoke(p, a);

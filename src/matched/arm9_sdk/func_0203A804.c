@@ -10,12 +10,12 @@
  * status:   EXACT
  *
  * symbols:
- *   GFL_NET_COMMAND_GetSizeFunc   0x0203A748  arm
+ *   GFL_NET_COMMAND_GetBufferFunc   0x0203A748  arm
  */
 
-extern int GFL_NET_COMMAND_GetSizeFunc(unsigned int idx);
+extern int GFL_NET_COMMAND_GetBufferFunc(unsigned int idx);
 
 int GFL_NET_COMMAND_IsHugeCommand(unsigned int idx)
 {
-    return GFL_NET_COMMAND_GetSizeFunc(idx) != 0;
+    return GFL_NET_COMMAND_GetBufferFunc(idx) != 0;
 }

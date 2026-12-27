@@ -17,7 +17,7 @@
  *   GFL_USE_GetCurrentSndHandle   0x0200590C  thumb
  *   NNS_SndHandleSetTrackPitch  0x02073018  arm
  *   NNS_SndHandleSetTrackPan  0x02073038  arm
- *   NNS_SndHandleStop  0x02073098  arm
+ *   NNS_SndHandleSetTempoRatio  0x02073098  arm
  *
  * Three optional fields of a request, each skipped when the caller passes
  * -1.  The -1 is rebuilt with `movs`/`mvns` before each of the three tests
@@ -32,14 +32,14 @@ extern u32 *GFL_USE_GetCurrentSndHandle(void);
 struct Obj;
 extern void NNS_SndHandleSetTrackPitch(struct Obj *o, u32 v, u32 w);
 extern void NNS_SndHandleSetTrackPan(struct Obj *o, u32 v, u32 w);
-extern void NNS_SndHandleStop(struct Obj *o, u32 v);
+extern void NNS_SndHandleSetTempoRatio(struct Obj *o, u32 v);
 
 void GFL_USE_SetBgmTrackParams(u32 a, u32 b, u32 c, u32 d)
 {
     u32 *req = GFL_USE_GetCurrentSndHandle();
 
     if (b != -1) {
-        NNS_SndHandleStop((struct Obj *)req, b);
+        NNS_SndHandleSetTempoRatio((struct Obj *)req, b);
     }
     if (c != -1) {
         NNS_SndHandleSetTrackPitch((struct Obj *)req, a, c);

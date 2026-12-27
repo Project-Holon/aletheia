@@ -9,7 +9,7 @@ struct SNDTrackInfo;
 #include "../types.h"
 
 void NNS_SndInit(void);
-void NNS_SndBoot(void);
+void NNS_SndMain(void);
 void NNS_SndSetMasterVolume(int volume);
 void NNS_SndSetMasterPan(u32 flag);
 u32 NNS_SndReadDriverInfo(void);

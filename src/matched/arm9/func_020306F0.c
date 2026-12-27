@@ -19,7 +19,7 @@
  * Heap teardown: run the pre-destroy hook, then destroy.  On failure ask
  * sub_02030524 for the current error policy and terminate under policies 1
  * and 2, the same policy read the rest of the heap layer does (see
- * src/matched/GFL_HEAP_GetHeapHeadChecked.c, which spells the complementary
+ * src/matched/GFL_HEAP_IsHeapValidChecked.c, which spells the complementary
  * `!= 1 && != 2 && == 3` shape).
  *
  * The two arms each carry their own `bl OS_Terminate` and their own

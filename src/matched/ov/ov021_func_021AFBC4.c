@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_BufferSignedEntryName
+ * function: SCRCMD_BufferPassPowerName
  * address:  0x021AFBC4
  * packet:   pkt_ov021_021AFBC4
  * region:   ov021
@@ -39,7 +39,7 @@ extern void *SCRIPT_WORK_GetWordSet(void *p);
 extern unsigned int SCRIPT_WORK_ReadWorkValue(void *a0, void *a1);
 extern void WORDSET_SetSlotFromMsgA0(struct WordSet *p, u32 i, s32 v);
 
-int SCRCMD_BufferSignedEntryName(Ctx *s, u32 b)
+int SCRCMD_BufferPassPowerName(Ctx *s, u32 b)
 {
     u8 c = Ctx_ReadByte(s);
     u32 x = SCRIPT_WORK_ReadWorkValue(s, (void *)b);

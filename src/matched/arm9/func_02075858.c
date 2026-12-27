@@ -33,9 +33,9 @@
  * 0x02075960 (inside the 272-byte compared range), so `literal` refuses it.
  * Filing NNSi_SndTrackStop EXACT clears the two PC24 sites but not the ABS32.
  *
- * NOTE for src/pending/NNS_SndBoot.c: that file names 0x02075858 as one
+ * NOTE for src/pending/NNS_SndMain.c: that file names 0x02075858 as one
  * of its three blocking PC24 sites. This file is byte-correct but stays
- * MATCH, so it does NOT promote NNS_SndBoot -- only a `matched` entry can.
+ * MATCH, so it does NOT promote NNS_SndMain -- only a `matched` entry can.
  *
  * symbols:
  *   data_0214EAC0  0x0214EAC0  data

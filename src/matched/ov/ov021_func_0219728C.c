@@ -1,5 +1,5 @@
 /*
- * function: IRCBATTLEMENU_CreateMainMenuActors
+ * function: IRCBATTLEMENU_CreateRuleMenuActors
  * address:  0x0219728C
  * packet:   pkt_ov021_0219728C
  * region:   ov021
@@ -60,7 +60,7 @@ extern void CLACT_SetActorDrawEnable(struct Obj *, unsigned int);
 struct Actor;
 extern void CLACT_SetActorObjMode(struct Actor *actor, u32 value);
 
-void IRCBATTLEMENU_CreateMainMenuActors(Obj *p)
+void IRCBATTLEMENU_CreateRuleMenuActors(Obj *p)
 {
     B5 x0 = sMainMenuActorPosX;
     B5 x1 = sMainMenuActorPosY;

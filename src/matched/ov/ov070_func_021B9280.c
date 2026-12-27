@@ -17,7 +17,7 @@
  *   ITEMMENU_LoadBagGraphics  0x021B9178  thumb  ov070
  *   ITEMMENU_LoadTabGraphics  0x021B91FC  thumb  ov070
  *   ITEMMENU_CreateSideButtonActors  0x021BA6F4  thumb  ov070
- *   ITEMMENU_UpdateInputGuardAnim  0x021BB5A4  thumb  ov070
+ *   ITEMMENU_UpdatePocketSortActor  0x021BB5A4  thumb  ov070
  *   d_021BBBE0  0x021BBBE0  data a4
  *   d_021BBA8C  0x021BBA8C  data  ov070
  *   d_021BBAB0  0x021BBAB0  data a4
@@ -110,7 +110,7 @@ extern struct Obj *CLACT_CreateActor(void *owner, u32 i, u32 j, u32 k, const voi
 extern void CLACT_SetActorPaletteOffset(struct Obj *o, u32 v, u32 flag);
 extern void CLACT_SetActorDrawEnable(struct Obj *p, u32 v);
 extern void CLACT_SetActorAutoAnim(struct Obj *p, u32 v);
-extern void ITEMMENU_UpdateInputGuardAnim(char *p);
+extern void ITEMMENU_UpdatePocketSortActor(char *p);
 
 static inline void LoadIcons(u8 *p)
 {
@@ -216,5 +216,5 @@ void ITEMMENU_SetupGraphics(u8 *p)
     *(u32 *)(p + 0x72C) = (u32)CLACT_CreateActor((void *)(*(u32 *)(p + 0x69C)), *(u32 *)(p + 0x584), *(u32 *)(p + 0x580), *(u32 *)(p + 0x58C), &r0, 0, *(u16 *)(p + 0x544));
     CLACT_SetActorAutoAnim((struct Obj *)(*(u32 *)(p + 0x72C)), 1);
     CLACT_SetActorDrawEnable((struct Obj *)(*(u32 *)(p + 0x72C)), 1);
-    ITEMMENU_UpdateInputGuardAnim((char *)p);
+    ITEMMENU_UpdatePocketSortActor((char *)p);
 }

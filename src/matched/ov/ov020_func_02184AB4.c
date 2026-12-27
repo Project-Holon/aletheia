@@ -13,7 +13,7 @@
  *   GAME_EVENT_CallEvent  0x02012374  thumb
  *   func_020122C0  0x020122C0  thumb
  *   func_020124E8  0x020124E8  thumb
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   EVENT_MAPCHANGE_DetachedTailEvent  0x02184504  thumb  ov020
  *   FIELDMAP_GetPlaceName  0x02188D20  thumb  ov021
  *   FIELD_PLACE_NAME_OnZoneChange  0x021BC550  thumb  ov021
@@ -35,7 +35,7 @@ extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 extern struct Desc *func_020122C0(void *owner, void *a, void *b, u32 size);
 struct Obj;
 extern void *func_020124E8(struct Obj *p);
-extern void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+extern void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 extern int EVENT_MAPCHANGE_DetachedTailEvent(int a, int *state, u8 *p);
 extern u32 FIELDMAP_GetPlaceName(u8 *p);
 extern void FIELD_PLACE_NAME_OnZoneChange(void *p, int v);
@@ -51,7 +51,7 @@ int EVENT_MAPCHANGE_FadeDetachEvent(int ctx, int *state, u8 *p)
 
     switch (*state) {
     case 0:
-        GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)x, (void *)z));
+        GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)x, (void *)z));
         (*state)++;
         break;
     case 1:

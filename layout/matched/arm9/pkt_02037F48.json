@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_SYSTEM_SendWifi",
+   "name": "GFL_NET_SYSTEM_SendIrc",
    "address": "0x0203802C",
    "kind": "game",
    "region": "arm9",
@@ -55,7 +55,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_SYSTEM_SendIrc",
+   "name": "GFL_NET_SYSTEM_SendWifi",
    "address": "0x02038298",
    "kind": "game",
    "region": "arm9",

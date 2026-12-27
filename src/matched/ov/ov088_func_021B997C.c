@@ -18,7 +18,7 @@
  *   func_020056A0  0x020056A0  thumb
  *   STARTMENU_CaptureVblankTask  0x021B9954  thumb  ov088
  *   BG_SYS_SetLcdSwap  0x0204363C  arm
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  */
 
 extern void BG_SYS_Create(int);
@@ -30,7 +30,7 @@ extern void *func_020056A0(void *, void *, int);
 typedef unsigned int   u32;
 extern void STARTMENU_CaptureVblankTask(void *task, short *p);
 extern void BG_SYS_SetLcdSwap(u32 swap);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 
 void STARTMENU_CaptureInit(int *p, int heap)
 {
@@ -41,7 +41,7 @@ void STARTMENU_CaptureInit(int *p, int heap)
     p[0] = (int)TCBL_Create(heap, heap, 4, 0x20);
     p[1] = (int)func_020056A0((void *)STARTMENU_CaptureVblankTask, p, 5);
     BG_SYS_SetLcdSwap(0);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     ((unsigned short *)p)[4] = 12;
     ((unsigned short *)p)[5] = 4;
 }

@@ -53,7 +53,7 @@
    ]
   },
   {
-   "name": "GFL_NET_STATE_EndDevice",
+   "name": "GFL_NET_STATE_StartAutoSearch",
    "address": "0x0203C010",
    "kind": "game",
    "region": "arm9",

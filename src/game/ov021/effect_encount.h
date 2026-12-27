@@ -25,7 +25,7 @@ struct GameEvent *EFFECT_ENCOUNT_TriggerSpot(FieldEncount *encount);
 int EFFECT_ENCOUNT_GetSpotDistance(FieldEncount *encount, short *out);
 void EFFECT_ENCOUNT_ConsumeSpot(FieldEncount *encount);
 void EFFECT_ENCOUNT_SetEffectPaused(FieldEncount *encount, int paused);
-void EFFECT_ENCOUNT_SetEffectFlag(FieldEncount *encount, int flag);
+void EFFECT_ENCOUNT_HideSpotEffect(FieldEncount *encount, int flag);
 u16 EFFECT_ENCOUNT_GetItemId(FieldEncount *encount);
 void EFFECT_ENCOUNT_MarkSpotForRestore(FieldEncount *encount);
 void EFFECT_ENCOUNT_RestoreSpot(FieldEncount *encount, EffectEncount *effectEncount);

@@ -1,5 +1,5 @@
 /*
- * function: PALANM_UpdateTimer
+ * function: PALANM_UpdatePlayTimer
  * address:  0x02021464
  * packet:   pkt_02021464
  * region:   arm9
@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * Palette-animation tick pump.  g_02146788 is the same state block
- * PALANM_StartTimer resets; unk_04, unk_0c and tick are 4-aligned u64 fields
+ * PALANM_StartPlayTimer resets; unk_04, unk_0c and tick are 4-aligned u64 fields
  * (docs/idioms/long-long-aligns-to-four.md).  The divisor 0x01FF6210 is the
  * OS tick-to-unit scale applied after a <<6, through _ll_udiv
  * (docs/idioms/runtime-helper-reloc.md).
@@ -20,8 +20,8 @@
  * (docs/idioms/the-fall-through-arm-is-the-source-order.md).
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PALANM_UpdateTimer.c \
- *       --func PALANM_UpdateTimer --addr 0x02021464 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PALANM_UpdatePlayTimer.c \
+ *       --func PALANM_UpdatePlayTimer --addr 0x02021464 --cc 1.1p1 --thumb
  *
  * symbols:
  *   g_02146788  0x02146788  data
@@ -45,7 +45,7 @@ extern struct PalAnmState g_02146788;
 extern u64 OS_GetTick(void);
 extern u32 GAME_DATA_AddPlayTime(u8 *p, u32 x);
 
-void PALANM_UpdateTimer(u8 *p)
+void PALANM_UpdatePlayTimer(u8 *p)
 {
     u64 t;
     u64 v;

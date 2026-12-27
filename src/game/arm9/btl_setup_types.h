@@ -49,7 +49,7 @@ struct PlayerWork {
     unsigned short       direction;
     unsigned char        posType;
     unsigned char        moveForm;
-    unsigned short       palaceZoneId;
+    unsigned short       objCodeOverride;
     unsigned char        pad1E[2];
     struct MyStatus      status;
     unsigned int         objectCode;

@@ -9,7 +9,7 @@
  * isa:      thumb
  * status:   EXACT
  *
- * Recursive MATCH unblocker: callee of SCRCMD_SYMBOL_SelectObjectEntry (ov010) +0026 and
+ * Recursive MATCH unblocker: callee of SCRCMD_SYMBOL_RemoveObjectEntry (ov010) +0026 and
  * SCRCMD_SYMBOL_MoveObjectEntryToPairedBand (ov010) +0032. Thumb tail-call thunk to 0x0216D63C; the
  * address is coherent Thumb only in ov018 (mid-instruction in ov019/ov176,
  * ARM in ov009), so the ov018 shard makes both sites attest as `matched`.

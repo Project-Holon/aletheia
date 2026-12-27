@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "MUSICAL_EVENT_SpawnExitEffect",
+   "name": "MUSICAL_EVENT_CallWarpToExit",
    "address": "0x02156824",
    "kind": "game",
    "region": "ov010",

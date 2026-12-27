@@ -1,5 +1,5 @@
 /*
- * function: ZUKAN_DETAIL_COMMON_StartFadeOut
+ * function: ZUKAN_DETAIL_COMMON_StartFadeIn
  * address:  0x021BC6D8
  * packet:   pkt_021BC6D8
  * region:   ov208
@@ -21,7 +21,7 @@
 extern int ZUKAN_DETAIL_COMMON_IsFadeBusy(char *);
 extern void ZUKAN_DETAIL_COMMON_RequestFade(char *p, short b, unsigned char c, unsigned char d);
 
-void ZUKAN_DETAIL_COMMON_StartFadeOut(char *p)
+void ZUKAN_DETAIL_COMMON_StartFadeIn(char *p)
 {
     if (ZUKAN_DETAIL_COMMON_IsFadeBusy(p))
         return;

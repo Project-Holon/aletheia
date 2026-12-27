@@ -8,7 +8,7 @@
  * The callback stub this file passes, 0x0203C00C, is matched as well now, as
  * the last function of src/matched/unit_0203BF9C.c.
  *
- * function: GFL_NET_STATE_EndDevice
+ * function: GFL_NET_STATE_StartAutoSearch
  * address:  0x0203C010
  * packet:   pkt_0203BEC8
  * region:   arm9
@@ -35,8 +35,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/pending/GFL_NET_STATE_EndDevice.c \
- *       --func GFL_NET_STATE_EndDevice --addr 0x0203C010 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/pending/GFL_NET_STATE_StartAutoSearch.c \
+ *       --func GFL_NET_STATE_StartAutoSearch --addr 0x0203C010 --cc 1.1p1 --arm
  */
 
 typedef unsigned int u32;
@@ -48,7 +48,7 @@ extern void GFL_NET_STATE_ChangeStateDebug(struct NetState *s, void *p, u16 v, i
 extern void GFL_NET_STATE_Idle(void);
 extern u32  unk_021469DC;
 
-void GFL_NET_STATE_EndDevice(void)
+void GFL_NET_STATE_StartAutoSearch(void)
 {
     GFL_NET_SYSTEM_StartAutoSearch(0x200);
     GFL_NET_STATE_ChangeStateDebug((struct NetState *)unk_021469DC, GFL_NET_STATE_Idle, 0, 0x4DA);

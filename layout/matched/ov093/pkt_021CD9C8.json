@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BTL_CLIENT_IsMainStepActive",
+   "name": "BTL_CLIENT_IsRemoteStepActive",
    "address": "0x021CD9E0",
    "kind": "game",
    "region": "ov093",

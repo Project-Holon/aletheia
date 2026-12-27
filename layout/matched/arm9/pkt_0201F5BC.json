@@ -43,7 +43,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BMP_MENUWORK_DrawWindowBorder",
+   "name": "BMP_MENUWORK_ClearWindowBorder",
    "address": "0x0201F7A8",
    "kind": "game",
    "region": "arm9",

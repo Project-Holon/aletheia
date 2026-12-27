@@ -85,7 +85,7 @@ typedef struct {
     u32 id : 8;
     u32 client : 5;
     u32 unk13 : 11;
-    u32 ignoreIfBusy : 1;
+    u32 afterSuccess : 1;
     u32 checkFainted : 1;
     u32 unk26 : 6;
 } BtlCmd;
@@ -178,7 +178,7 @@ void BTL_SERVER_FLOW_ExecCmd(BattleCtx *s, BtlCmd *cmd)
     else
         r = 1;
 
-    if (cmd->ignoreIfBusy && r == 0)
+    if (cmd->afterSuccess && r == 0)
         return;
     if (cmd->checkFainted && BTL_POKEPARAM_IsFainted(BTL_SIDE_GetPokeById(s->party, cmd->client)))
         return;

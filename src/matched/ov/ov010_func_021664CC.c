@@ -21,14 +21,14 @@
  * derive 530 from the held 0x1DC; a constant local did not change the schedule.
  * Twin search: grep -rl -E "SYMBOL_MAP_GetEntryPage|SYMBOL_MAP_GetSymbolIndex|SYMBOL_MAP_GetGroup" src/matched src/pending
  * (hits ov010 02166434, 021673C4, 021673A8, 0216749C, ov011 02174D5C); ov010 02166434 has
- * the same front half and was the shape source. Callees return real types: INTRUDE_COMM_GetPartnerSlot u8,
+ * the same front half and was the shape source. Callees return real types: INTRUDE_COMM_GetVisitedIntrudeId u8,
  * GAME_DATA_GetSymbolMapFlag int, SYMBOL_MAP_GetEntryPage u16, SYMBOL_MAP_GetSymbolIndex/A8 u8, func_02030734 void *.
  * symbols:
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   SYMBOL_SAVE_GetBlock  0x0200E0B0  thumb
  *   GAMESYSTEM_GetGameComm  0x02012138  thumb
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   GAME_DATA_GetSymbolMapFlag  0x02012FB0  thumb
  *   func_02030734  0x02030734  arm
  *   SYMBOL_MAP_GetEntryPage  0x0216749C  thumb  ov010
@@ -65,7 +65,7 @@ extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *SYMBOL_SAVE_GetBlock(void *p);
 extern u32 GAMESYSTEM_GetGameComm(const struct Ctx *p);
-extern u8 INTRUDE_COMM_GetPartnerSlot(void *field, void *p);
+extern u8 INTRUDE_COMM_GetVisitedIntrudeId(void *field, void *p);
 extern int GAME_DATA_GetSymbolMapFlag(u8 *p);
 extern void *func_02030734(u32 heapId, u32 size, int clear, const char *site, u16 tag);
 extern u16 SYMBOL_MAP_GetEntryPage(Entry32 *list, Entry32 *out, u32 cap, int page, u8 *n);
@@ -89,7 +89,7 @@ LinkRecord *SYMBOL_MAP_CreateLinkRecord(u16 heap, void *sys, u32 *start)
     p = GAMESYSTEM_GetGameData(sys);
     st = SYMBOL_SAVE_GetBlock(GAME_DATA_GetSaveControl(p));
     field = (void *)GAMESYSTEM_GetGameComm(sys);
-    if (INTRUDE_COMM_GetPartnerSlot(field, p) == 4) {
+    if (INTRUDE_COMM_GetVisitedIntrudeId(field, p) == 4) {
         page = GAME_DATA_GetSymbolMapFlag(p);
         rec = func_02030734(heap, sizeof(LinkRecord), 1, g_SymbolMapFileName, 0x1C9);
         *start = SYMBOL_MAP_GetEntryPage(st, rec->list, 20, page, &n);

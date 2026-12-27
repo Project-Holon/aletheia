@@ -43,7 +43,7 @@
    "status": "EXACT"
   },
   {
-   "name": "HAND_WAZA_StruggleSetSkipFlag",
+   "name": "HAND_WAZA_StruggleForceRecoil",
    "address": "0x021E6654",
    "kind": "game",
    "region": "ov093",
@@ -55,7 +55,7 @@
    "status": "EXACT"
   },
   {
-   "name": "HAND_WAZA_StruggleSetFlag4B",
+   "name": "HAND_WAZA_StruggleClearType",
    "address": "0x021E66A8",
    "kind": "game",
    "region": "ov093",

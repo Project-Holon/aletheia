@@ -162,7 +162,7 @@
  *   BSUBWAY_SCR_CreateRoundTrainers  0x021CA05C  thumb  ov021
  *   BSUBWAY_SCR_GetTrainerObjCode  0x021CA150  thumb  ov021
  *   BSUBWAY_SCR_UpdateStageRank  0x021CA164  thumb  ov021
- *   BSUBWAY_SCR_LoadPartyCopy  0x021CA1E4  thumb  ov021
+ *   BSUBWAY_SCR_CopyBattleBoxMembers  0x021CA1E4  thumb  ov021
  *   BSUBWAY_SCR_GetWinCount  0x021CA234  thumb  ov021
  *   BSUBWAY_SCR_IncWinCount  0x021CA23C  thumb  ov021
  *   BSUBWAY_SCR_ClearWinCount  0x021CA250  thumb  ov021
@@ -361,7 +361,7 @@ extern void *POKE_REGULATION_Load(int a, int b);
 extern void *func_0200BAF4(int a0, int a1);
 extern void *GAME_DATA_GetMyParty(const struct BigObj *p);
 extern int func_02019ED4(void *ctx, void *q);
-extern void BSUBWAY_SCR_LoadPartyCopy(u8 *w);
+extern void BSUBWAY_SCR_CopyBattleBoxMembers(u8 *w);
 extern int BSUBWAY_SCR_GetMemberNum(u16 kind);
 extern u32 BATTLE_REC_VerifyAndCloseSave(void *a, u32 heap, u32 *dp, u32 id);
 extern void BATTLE_REC_LoadToolOverlay(void);
@@ -935,7 +935,7 @@ int BSUBWAY_SCR_CmdTool(void *a, u32 b)
         break;
     }
     case 340:
-        BSUBWAY_SCR_LoadPartyCopy(w);
+        BSUBWAY_SCR_CopyBattleBoxMembers(w);
         break;
     case 341:
         *dst = BSUBWAY_SCR_GetRegulationNo(s3c);

@@ -38,7 +38,7 @@
  *   WIFICLUB_HasEnoughPartyMembers  0x021BDDD0  thumb  ov099
  *   WIFICLUB_IsBusyPhase  0x021BDD60  thumb  ov099
  *   WIFICLUB_LoadOwnRegulation  0x021BCC4C  thumb  ov099
- *   WIFICLUB_HasRuleViolation  0x021BDDF4  thumb  ov099
+ *   WIFICLUB_HasUsableParty  0x021BDDF4  thumb  ov099
  *   WIFICLUB_GetStatusSeatFlag  0x021C27E0  thumb  ov099
  */
 typedef unsigned char  u8;
@@ -67,7 +67,7 @@ extern void WIFICLUB_ShowStreamedMessage(char *p, int a, int b);
 extern int WIFICLUB_HasEnoughPartyMembers(char *p);
 extern int WIFICLUB_IsBusyPhase(int x);
 extern void WIFICLUB_LoadOwnRegulation(void *a);
-extern int WIFICLUB_HasRuleViolation(char *p);
+extern int WIFICLUB_HasUsableParty(char *p);
 extern int WIFICLUB_GetStatusSeatFlag(void *p);
 
 int WIFICLUB_StatePartnerMenuResult(char *p, int v)
@@ -126,7 +126,7 @@ int WIFICLUB_StatePartnerMenuResult(char *p, int v)
         *(u16 *)(p + 0x134c) = (r4 - 7) / 2;
         *(u16 *)(p + 0x134e) = (r4 - 7) % 2;
         WIFICLUB_LoadOwnRegulation(p);
-        if (!WIFICLUB_HasRuleViolation(p)) {
+        if (!WIFICLUB_HasUsableParty(p)) {
             WIFICLUB_ShowStreamedMessage(p, 0x68, 0);
             ((struct P *)p)->f1cc = 0x71;
         }

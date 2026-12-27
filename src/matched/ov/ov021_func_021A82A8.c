@@ -1,5 +1,5 @@
 /*
- * function: FIELD_GROUND_ANIME_PlayBuildModelReverse
+ * function: FIELD_GROUND_ANIME_PlayBuildModelSecond
  * address:  0x021A82A8
  * packet:   pkt_ov021_021A82A8
  * region:   ov021
@@ -29,7 +29,7 @@ extern int FIELD_BUILDMODEL_GetNodeCurrentKindTableEntry(unsigned char *p, int v
 typedef unsigned int   u32;
 extern void GFL_USE_PlaySeDefaultVolume(u32 a);
 
-void FIELD_GROUND_ANIME_PlayBuildModelReverse(S *s)
+void FIELD_GROUND_ANIME_PlayBuildModelSecond(S *s)
 {
     u16 v;
     if (FIELD_GROUND_ANIME_HasBuildModel((unsigned int)s)) {

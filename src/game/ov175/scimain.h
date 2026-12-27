@@ -27,7 +27,7 @@ int scReportSetPlayerData(SCIReport *theReport, unsigned int thePlayerIndex, uns
 int scReportAddIntValue(SCIReport *theReport, int theKey, int theValue);
 int scReportAddByteValue(SCIReport *theReport, int theKey, int theValue);
 int scDestroyReport(SCIReport *theReport);
-char *scCleanupServiceUrl(void);
+char *scGetServiceUrl(void);
 /* END mkheaders: generated region */
 
 #endif

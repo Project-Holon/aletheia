@@ -1,5 +1,5 @@
 /*
- * function: GFL_NET_SYSTEM_SendWifi
+ * function: GFL_NET_SYSTEM_SendIrc
  * address:  0x0203802C
  * packet:   pkt_02037F48
  * region:   arm9
@@ -34,8 +34,8 @@
  * callee-saved register on the transfer value.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendWifi.c \
- *       --func GFL_NET_SYSTEM_SendWifi --addr 0x0203802C --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendIrc.c \
+ *       --func GFL_NET_SYSTEM_SendIrc --addr 0x0203802C --cc 1.1p1 --arm
  */
 #include "../include/Obj15934.h"
 #include "../include/G_LinkState.h"
@@ -56,7 +56,7 @@ extern void GFL_NET_SYSTEM_RecvParentCallback(u32 a, u32 b);
 extern struct LinkState *_pNetSys;
 extern u8 d_020A7A20[];
 
-void GFL_NET_SYSTEM_SendWifi(void)
+void GFL_NET_SYSTEM_SendIrc(void)
 {
     u8 *p;
     u32 v;

@@ -1,5 +1,5 @@
 /*
- * function: INTRUDE_COMM_GetPartnerSlot
+ * function: INTRUDE_COMM_GetVisitedIntrudeId
  * address:  0x021767A0
  * packet:   pkt_ov011_021767A0
  * region:   ov011
@@ -31,7 +31,7 @@ typedef unsigned int   u32;
 extern u32 func_0200FB24(void);
 extern u8 GAME_DATA_GetIntrudeId(const struct BigObj *p);
 
-u8 INTRUDE_COMM_GetPartnerSlot(void *a, void *b)
+u8 INTRUDE_COMM_GetVisitedIntrudeId(void *a, void *b)
 {
     u8 x;
     u8 y;

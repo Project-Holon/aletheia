@@ -8,17 +8,17 @@
  * lang:     c99
  * isa:      arm
  * status:   EXACT
- * function: GFL_HEAP_GetHeapHeadChecked
+ * function: GFL_HEAP_IsHeapValidChecked
  *
  * Promoted from MATCH with no change to the C. The call to GFL_HEAP_IsHeapValid at
  * +0004 was the one unresolved site: 0x020304CC's only branch reference in
  * the image is this call, so no `label` witness exists. It closed when
  * src/matched/GFL_HEAP_IsHeapValid.c landed EXACT, which makes the site `matched`.
  *
- * Asserting wrapper around GFL_HEAP_IsHeapValid, the same shape as GFL_HEAP_GetHeapHead
+ * Asserting wrapper around GFL_HEAP_IsHeapValid, the same shape as GFL_HEAP_GetTotalFreeSizeChecked
  * but with the assertion itself gated on the heap-layer state word.
  *
- *   void *GFL_HEAP_GetHeapHeadChecked(u32 heapId)
+ *   void *GFL_HEAP_IsHeapValidChecked(u32 heapId)
  *
  * The guard is one three-term conjunction, and the way it splits across
  * the instructions is what pins that reading: `cmp r0, #1` / `cmpne r0,
@@ -35,8 +35,8 @@
  *   OS_Terminate    0x02088234  arm
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_HEAP_GetHeapHeadChecked.c \
- *       --func GFL_HEAP_GetHeapHeadChecked --addr 0x0203084C --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_HEAP_IsHeapValidChecked.c \
+ *       --func GFL_HEAP_IsHeapValidChecked --addr 0x0203084C --cc 1.1p1 --arm
  */
 
 typedef unsigned int u32;
@@ -46,7 +46,7 @@ typedef unsigned short u16;
 extern u16 sub_02030524(void);
 extern void OS_Terminate(void);
 
-void *GFL_HEAP_GetHeapHeadChecked(u32 heapId)
+void *GFL_HEAP_IsHeapValidChecked(u32 heapId)
 {
     void *p;
     u32 state;

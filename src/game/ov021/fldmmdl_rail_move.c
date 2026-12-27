@@ -71,7 +71,7 @@
  *   FLDMMDL_RAIL_UpdateRailWork  0x0219E354  thumb  ov021
  *   FLDMMDL_RAIL_SetMoveRequest  0x0219E370  thumb  ov021
  *   FLDMMDL_RAIL_SetGridPosByDir  0x0219E6C8  thumb  ov021
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  */
 #include "../types.h"
 #include "../ov010/fldmmdl_types.h"
@@ -298,7 +298,7 @@ u32 FLDMMDL_RAIL_MOVE_GetDirByAngle(Mmdl *mmdl, int angle)
 {
     VecFx16 vec;
     int relAngle;
-    FLDMMDL_RAIL_GetDrawOffsetByDir(mmdl, FLDMMDL_GetDirDisp(mmdl), (s16 *)&vec);
+    FLDMMDL_RAIL_GetDirVectorByDir(mmdl, FLDMMDL_GetDirDisp(mmdl), (s16 *)&vec);
     vec.y = 0;
     VEC_Fx16Normalize(&vec, &vec);
     relAngle = FX_Atan2Idx(vec.x, vec.z) - angle;

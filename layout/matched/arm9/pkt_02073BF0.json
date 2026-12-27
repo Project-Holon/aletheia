@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "NNSi_SndStrmStart",
+   "name": "NNSi_SndStrmPostSleepCallback",
    "address": "0x02073CEC",
    "kind": "game",
    "region": "arm9",

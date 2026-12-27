@@ -10,7 +10,7 @@
  * status:   EXACT*
  *
  * symbols:
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   GAME_EVENT_CallEvent  0x02012374  thumb
  *   FIELD_SOUND_SYSTEM_StartPushOrFadeOutAndPlayTask  0x02029BCC  thumb
  *   FIELDMAP_GetEncount  0x02188CE8  thumb  ov021
@@ -29,7 +29,7 @@ typedef unsigned int   u32;
 typedef unsigned char  u8;
 struct Ctx;
 struct Evt;
-extern void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+extern void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 extern void *FIELD_SOUND_SYSTEM_StartPushOrFadeOutAndPlayTask(void *a, u32 b);
 extern u32 FIELDMAP_GetEncount(u8 *p);
@@ -49,7 +49,7 @@ int NAMEIN_SETUP_RunSceneEvent(int a, int *st, int *o)
     int y = o[1];
     switch (*st) {
     case 0:
-        GAME_EVENT_CallEvent((struct Evt *)a, EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)x, (void *)y));
+        GAME_EVENT_CallEvent((struct Evt *)a, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)x, (void *)y));
         (*st)++;
         break;
     case 1:

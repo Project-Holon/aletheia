@@ -471,7 +471,7 @@
  *   BTLV_CORE_ShowCounterValue  0x021EAEA8  thumb  ov093
  *   BTL_REC_ReadSkipFlag  0x021EE688  thumb  ov093
  *   BTL_CLIENT_RequestCounterAdvance  0x021D3F54  thumb  ov093
- *   BTLV_CORE_InitInputWork  0x021EAA00  thumb  ov093
+ *   BTLV_CORE_ShowRotateScreen  0x021EAA00  thumb  ov093
  *   BTLV_CORE_CancelWindowModeSelect  0x021EAA5C  thumb  ov093
  *   BTLV_CORE_PollWindowModeSelect  0x021EAA34  thumb  ov093
  *   BTLV_SCU_InitMessage  0x021EAF18  thumb  ov093
@@ -504,7 +504,7 @@
  *   BTLV_EFFECT_IsBusy 0x021F7EB4 thumb ov094
  *   TPOKE_DATA_FindRecord 0x0202A298 thumb
  *   BTL_CALC_DivideMaxHp 0x021D7B60 thumb ov093
- *   gBtlClientSupportItemKeys 0x021EFF78 data ov093 a2
+ *   gBtlClientTrainerLineKeys 0x021EFF78 data ov093 a2
  *   BTLV_CORE_StartMoveMenu 0x021E97BC thumb ov093
  *   BTLV_CORE_StartMoveMenuForEntry 0x021E9808 thumb ov093
  *   BTLV_CORE_AbortMoveMenu 0x021E98AC thumb ov093

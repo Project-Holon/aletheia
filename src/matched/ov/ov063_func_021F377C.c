@@ -18,7 +18,7 @@
  * note: pass 2 2026-10-06 P2L57 (3 rounds, about 58 compiles incl. probes): declaration order `int n,terrain,height,y,valid,i,bound,...` (y before bound) fixes the bound/y spill-slot swap ([sp,#4]/[sp,#8]); nd 35 -> 32 diff ops, bytes still 1158 (the shift from the missing height spill). Spill slots follow declaration order of the spilled locals (orig: terrain 0x10, height 0xc, y 0x8, bound 0x4). Twin found: ov021 FIELD_RAIL_TryStepLocation (`Rect4 old = *r; ... f(&old)`): a struct assignment creates an address temp that is held across calls (add r7,sp,#0 in the copy). Probes show the same form holds &cell in this function's case 0 when at most 3 fx-multiply rounding sequences ((s64)a*b+0x800)>>12 come before the copy; with 4 or more (the original has 6) the temp is dropped and rebuilt at each use, even for two uses in one block. Plain int math, plain calls, 64-bit mul or shift without the +0x800 add, and the same sequences after the copy do not drop it. Tried without effect: block-scoped `LocalCell cell = s->cell` with length, height declared first/last, u8 valid, ternary clamp (1169), block-scoped top/scale, opt_loop_invariants off, valid=0 at case top (1164), macro fxmul and 0x800LL (probes), s64 scale copy (probe). Next: the source form of the six fx multiplies that leaves the copy's address temp alive (e.g. a helper or vector routine the original used for start/end).
  * note: pass 3 2026-10-06 P3L21 (21 compiles, 2 rounds): MATCH in --lang c99 and --lang c. Two source changes: (1) `u16 bound;` declared as its own u16 local and `bound=height+cell.c;` (no cast) makes the allocator spill height to [sp,#0xc] and keep &cell in r6 across FIELD_RAIL_GetLocationWidthGrid, as the original (closes the 4-byte frame shift); (2) case 5 pos and look sums each in their own braced block with `int y,z;` gives z r6 / y r7 as the original. Left: two ov021 callees without a witness (FIELD_NOGRID_MAPPER_SetCameraLocation and FIELD_NOGRID_MAPPER_UpdateCameraForced, both 8-byte thumb leaves in ov021: `ldr r0,[r0]; ldr r3,=func; bx r3` tail calls to 021B7D68 and to 021B79F0 with r1=1); the integrator seeds or files them.
  * symbols:
- *   FLDMMDL_RAIL_GetDrawOffset 0x0219E764 thumb ov021
+ *   FLDMMDL_RAIL_GetDirVector 0x0219E764 thumb ov021
  *   VEC_Fx16Normalize 0x0207CDB8 arm
  *   FIELD_RAIL_WORK_GetPos 0x021B8028 thumb ov021
  *   FIELD_NOGRID_MAPPER_GetRailMan 0x021BB480 thumb ov021
@@ -73,7 +73,7 @@ typedef struct {int x,y,z;} Vec;
 typedef struct {s16 x,y,z;} SmallVec;
 typedef struct {u16 a,b; s16 c; u16 d;} LocalCell;
 typedef struct {u32 state;int scene,entity;void *obj;int model,map,player;u32 pad1c;Vec start,end;SmallVec dir;u16 pad3e;int step,count;Vec oldpos,oldlook,delta,lookdelta;LocalCell cell;int f80;} S;
-extern int FLDMMDL_RAIL_GetDrawOffset(u32 a, u32 b);
+extern int FLDMMDL_RAIL_GetDirVector(u32 a, u32 b);
 extern void VEC_Fx16Normalize(SmallVec *,SmallVec *);
 extern void FIELD_RAIL_WORK_GetPos(int,Vec *);
 typedef unsigned char  u8;
@@ -130,7 +130,7 @@ void RAIL_SLIPDOWN_TaskMain(int unused,S *s)
  int length;
  switch(s->state) {
  case 0:
-  FLDMMDL_RAIL_GetDrawOffset(s->model,(u32)(&dir));dir.y=0;VEC_Fx16Normalize(&dir,&dir);
+  FLDMMDL_RAIL_GetDirVector(s->model,(u32)(&dir));dir.y=0;VEC_Fx16Normalize(&dir,&dir);
   FIELD_RAIL_WORK_GetPos(s->entity,&origin);
   s->start.x=origin.x+fxmul(dir.x,0x10000);
   s->start.y=origin.y+fxmul(dir.y,0x10000);

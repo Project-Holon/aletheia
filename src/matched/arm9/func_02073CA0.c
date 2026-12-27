@@ -1,5 +1,5 @@
 /*
- * function: NNSi_SndStrmAlarmHandler
+ * function: NNSi_SndStrmPreSleepCallback
  * address:  0x02073CA0
  * packet:   pkt_020737C0
  * region:   arm9
@@ -36,8 +36,8 @@
  *   SND_WaitForCommandProc  0x02089CD4  arm
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/NNSi_SndStrmAlarmHandler.c \
- *       --func NNSi_SndStrmAlarmHandler --addr 0x02073CA0 --cc ../2.0/sp2 --arm
+ *   python tools/match.py one --src src/matched/NNSi_SndStrmPreSleepCallback.c \
+ *       --func NNSi_SndStrmPreSleepCallback --addr 0x02073CA0 --cc ../2.0/sp2 --arm
  */
 
 typedef unsigned char  u8;
@@ -59,7 +59,7 @@ extern u32  SND_GetCurrentCommandTag(void);
 extern void func_02089B38(u32 a);
 extern void SND_WaitForCommandProc(u32 a);
 
-void NNSi_SndStrmAlarmHandler(struct Obj *o)
+void NNSi_SndStrmPreSleepCallback(struct Obj *o)
 {
     u32 saved;
 

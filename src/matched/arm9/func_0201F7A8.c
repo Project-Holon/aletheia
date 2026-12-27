@@ -1,5 +1,5 @@
 /*
- * function: BMP_MENUWORK_DrawWindowBorder
+ * function: BMP_MENUWORK_ClearWindowBorder
  * address:  0x0201F7A8
  * packet:   pkt_0201F5BC
  * region:   arm9
@@ -31,8 +31,8 @@
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/BMP_MENUWORK_DrawWindowBorder.c \
- *       --func BMP_MENUWORK_DrawWindowBorder --addr 0x0201F7A8 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/BMP_MENUWORK_ClearWindowBorder.c \
+ *       --func BMP_MENUWORK_ClearWindowBorder --addr 0x0201F7A8 --cc 1.1p1 --thumb
  */
 typedef unsigned char u8;
 typedef unsigned int  u32;
@@ -48,7 +48,7 @@ extern void func_02041B6C(u32 bit);
 extern void BG_SYS_SetTileEntry(u32 index, u32 a1, u32 a2, u32 a3, u8 a4, u8 a5,
                           u8 a6);
 
-void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind)
+void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind)
 {
     u8 id;
     u8 a;

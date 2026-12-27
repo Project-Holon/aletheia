@@ -1,7 +1,7 @@
 /*
  * file:     battle_examination.c
  * unit:     yes
- * function: BATTLE_EXAMINATION_GetBlockSize, BATTLE_EXAMINATION_ClearBlock, BATTLE_EXAMINATION_IsDeliveryValid, BATTLE_EXAMINATION_IsDeliveryUnused, BATTLE_EXAMINATION_GetDeliveryId, BATTLE_EXAMINATION_GetTrainerSlot, BATTLE_EXAMINATION_LoadDelivery, BATTLE_EXAMINATION_RefreshMarker
+ * function: BATTLE_EXAMINATION_GetBlockSize, BATTLE_EXAMINATION_ClearBlock, BATTLE_EXAMINATION_IsDeliveryValid, BATTLE_EXAMINATION_IsDeliveryUnused, BATTLE_EXAMINATION_GetDeliveryId, BATTLE_EXAMINATION_GetTrainerSlot, BATTLE_EXAMINATION_SaveDelivery, BATTLE_EXAMINATION_RefreshMarker
  * address:  0x0200E588
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -80,7 +80,7 @@ u16 BATTLE_EXAMINATION_GetDeliveryId(void *p);
 
 void *BATTLE_EXAMINATION_GetTrainerSlot(void *p, u32 idx);
 
-void BATTLE_EXAMINATION_LoadDelivery(void *sys, void *dst, u32 heap);
+void BATTLE_EXAMINATION_SaveDelivery(void *sys, void *src, u32 heap);
 
 void BATTLE_EXAMINATION_RefreshMarker(void *obj);
 
@@ -160,13 +160,13 @@ void *BATTLE_EXAMINATION_GetTrainerSlot(void *base, u32 index)
  * on OS_WaitIrq until it reports done. Filed as the relocation witness for
  * ov021 TRIAL_HOUSE_DeliveryTaskMain (wave A1).
  */
-void BATTLE_EXAMINATION_LoadDelivery(void *gameData, void *dst, u32 heap)
+void BATTLE_EXAMINATION_SaveDelivery(void *gameData, void *src, u32 heap)
 {
     struct SaveControl *sv = GAME_DATA_GetSaveControl(gameData);
     void *buf = GFL_HEAP_Alloc(heap, 0x1000, 0, data_020A721C, 0x99);
 
     SAVE_CONTROL_LoadExtraSaveWithBuffer(sv, 5, heap, buf, 0x1000);
-    MI_CpuCopy8(dst, buf, 0x5C8);
+    MI_CpuCopy8(src, buf, 0x5C8);
     GAME_DATA_PartSaveStart(gameData, 5);
     for (;;) {
         if (GAME_DATA_PartSaveMain(gameData, 5) == 2) {

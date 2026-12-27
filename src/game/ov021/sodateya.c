@@ -38,7 +38,7 @@
  *   sSodateyaParentIvIds     0x021DA918  data  ov021  a4
  *   MYSTATUS_GetId  0x02008530  thumb
  *   POKE_TOOL_IsShinyOtIdPersonality  0x02017ED8  thumb
- *   POKE_PERSONAL_LoadDataDirect  0x0201ADD0  thumb
+ *   POKE_PERSONAL_LoadLevelUpMoves  0x0201ADD0  thumb
  *   ARC_TOOL_LoadMember  0x02048F60  arm
  *   GFL_HEAP_Free  0x020307B0  arm
  *   sSodateyaEggMoveSlotIds     0x021DA908  data  ov021  a4
@@ -601,7 +601,7 @@ void SODATEYA_GrantExp(void *mon, u32 gain)
     POKE_TOOL_RecalcParam(mon);
     i = 0;
     newLevel = POKE_TOOL_GetPartyValue(mon, 0x9e, 0);
-    POKE_PERSONAL_LoadDataDirect((u16)species, (u16)form, learnset);
+    POKE_PERSONAL_LoadLevelUpMoves((u16)species, (u16)form, learnset);
     goto test;
 body:
     entryE = entryA;
@@ -1277,7 +1277,7 @@ void SODATEYA_AddLevelUpMoves(DayCareEgg *egg)
     int isEnd;
     u32 entryLevel, eggLevel, move;
 
-    POKE_PERSONAL_LoadDataDirect((u16)egg->species, (u16)egg->form, learnset);
+    POKE_PERSONAL_LoadLevelUpMoves((u16)egg->species, (u16)egg->form, learnset);
     i = 0;
     goto test;
 body:
@@ -1346,7 +1346,7 @@ void SODATEYA_AddSharedMoves(struct PokemonParam **parents, DayCareEgg *egg)
     u32 move;
     u32 value;
 
-    POKE_PERSONAL_LoadDataDirect((u16)egg->species, (u16)egg->form, learnset);
+    POKE_PERSONAL_LoadLevelUpMoves((u16)egg->species, (u16)egg->form, learnset);
     i = 0;
     goto test;
 body:

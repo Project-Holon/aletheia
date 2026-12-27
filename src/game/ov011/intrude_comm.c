@@ -643,7 +643,7 @@ int INTRUDE_COMM_PartyProcMain(void *proc, int *state, IntrudePartyParam *param,
 int INTRUDE_LINK_ProcExit(void *procWork, int unused1, int unused2, IntrudeLinkProc *linkProc);
 struct GameEvent *INTRUDE_LINK_CreateEvent(struct GameSystem *gameSystem, void *procArg);
 int INTRUDE_LINK_EventMain(struct GameEvent *event, int *state, void *work);
-u8 INTRUDE_COMM_GetPartnerSlot(void *comm, void *gameData);
+u8 INTRUDE_COMM_GetVisitedIntrudeId(void *comm, void *gameData);
 void INTRUDE_COMM_GetMarkerPosForPartner(struct GameComm *comm, struct GameData *gameData, LinkMarkerPos *outPos);
 int INTRUDE_COMM_RequestPartnerSymbolPage(IntrudeCommSys *linkState, u8 value);
 u32 INTRUDE_COMM_IsPartnerSymbolPageReceived(IntrudeCommSys *linkState);
@@ -796,7 +796,7 @@ void INTRUDE_COMM_MainStep(int *state, IntrudeCommParam *param, IntrudeCommSys *
                 playerStatus = GAME_DATA_GetMyStatusPlayer(gameData, GFL_NET_SYSTEM_GetCurrentAid());
                 MYSTATUS_Copy(GAME_DATA_GetMyStatus(gameData), playerStatus);
                 INTRUDE_COMM_SetIntrudeId(work, GFL_NET_SYSTEM_GetCurrentAid());
-                work->localPeer.statusCode = PM_VERSION_ID;
+                work->localPeer.versionId = PM_VERSION_ID;
                 work->localPeer.season = GAME_DATA_GetSeason(gameData);
                 if (INTRUDE_COMM_HasUnlockFlags(gameData) == 0) {
                     work->localPeer.startFlag = 1;
@@ -2351,7 +2351,7 @@ void INTRUDE_COMM_StorePlayerRecord(IntrudeCommSys *work, int netId, const Intru
     if (src->package.vanish == 1) {
         peer->package.vanish = 1;
     }
-    GAME_COMM_UpdatePlayerStatus(work->gameComm, netId, peer->zoneId, (u8)peer->intrudeId, peer->statusCode, arg);
+    GAME_COMM_UpdatePlayerStatus(work->gameComm, netId, peer->zoneId, (u8)peer->intrudeId, peer->versionId, arg);
     if (netId != GFL_NET_SYSTEM_GetCurrentAid()) {
         work->packages[netId] = peer->package;
         INTRUDE_COMM_AdjustRemotePosition(work, work->localPeer.zoneId, work->localPeer.package.pos.x, peer);
@@ -3245,14 +3245,14 @@ int INTRUDE_COMM_GetResultCount(IntrudeCommSys *w, IntrudeSession *session)
 void INTRUDE_COMM_RecordResultOutcome(void *saveData, IntrudeCommSys *w, IntrudeResultRecord *result)
 {
     IntrudeSaveSlot *save;
-    u32 statusCode;
+    u32 versionId;
     int outcome;
     struct MyStatus *partner;
 
     save = GAME_DATA_GetLastBattleRecSlot(saveData);
     partner = GAME_DATA_GetMyStatusPlayer(saveData, result->partnerIds[0]);
-    statusCode = w->peers[result->partnerIds[0]].statusCode;
-    outcome = INTRUDE_COMM_NormalizeVersion((u8)statusCode, MYSTATUS_GetId(partner));
+    versionId = w->peers[result->partnerIds[0]].versionId;
+    outcome = INTRUDE_COMM_NormalizeVersion((u8)versionId, MYSTATUS_GetId(partner));
     if (outcome == 0x14) {
         save->outcomes[result->record.head.kind] = 1;
     } else if (outcome == 0x15) {

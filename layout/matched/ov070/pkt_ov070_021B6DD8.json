@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "ITEMMENU_TryStartPlant",
+   "name": "ITEMMENU_UseDowsingMachine",
    "address": "0x021B6DD8",
    "kind": "game",
    "region": "ov070",

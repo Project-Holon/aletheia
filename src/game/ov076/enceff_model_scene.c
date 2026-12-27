@@ -37,7 +37,7 @@
  *   GAMESYSTEM_GetFieldMap  0x0201210C  thumb
  *   ENCEFF_AllocWork  0x021CF52C  thumb  ov021
  *   GAME_EVENT_Create  0x020122C0  thumb
- *   SCREENTEX_SetupCamera 0x0202E688 thumb
+ *   SCREENTEX_Draw 0x0202E688 thumb
  *   GAME_EVENT_GetGameSystem  0x020124E4  thumb
  *   FADE_Start  0x0204E720  arm
  *   FADE_IsActive  0x0204E804  arm
@@ -144,7 +144,7 @@ void *ENCEFF_StartModelScene(void *gameSystem, struct FieldMap *fieldMap, u32 mo
 }
 
 
-void ENCEFF_UpdateModelScene(struct EncEffWork *eff) { SCREENTEX_SetupCamera((((EncEffModelScene *)ENCEFF_GetWork(eff))->object)); }
+void ENCEFF_UpdateModelScene(struct EncEffWork *eff) { SCREENTEX_Draw((((EncEffModelScene *)ENCEFF_GetWork(eff))->object)); }
 
 
 int ENCEFF_ModelSceneEventMain(struct GameEvent *event, int *state, void *eventWork)

@@ -53,7 +53,7 @@
  *   GF_FONT_InitTextColor  0x0201DD60  thumb
  *   TCBL_Create  0x0203101C  arm
  *   GFL_USE_AddMainTask  0x020056A0  thumb
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   TCBL_Main  0x020310C4  arm
  *   TCB_DeleteTask  0x02030EAC  arm
  *   TCBL_Destroy  0x02031140  arm
@@ -251,7 +251,7 @@
  *   MSG_SPEED_GetWait  0x02012FFC  thumb
  *   PRINTSYS_PrintStream  0x0201CCE4  thumb
  *   BMP_WIN_GetBgLayer  0x02045730  arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   APP_KEYCURSOR_Update  0x020286C4  thumb
  *   PRINTSYS_PrintStreamGetState  0x0201CE30  thumb
  *   PRINTSYS_PrintStreamShortWait  0x0201CE5C  thumb
@@ -732,7 +732,7 @@ extern u32 GFL_HEAP_Free(void *p);
 extern u16 *BGWINFRM_GetFrameBuffer(struct BgWinFrmWork *wk, u32 idx);
 extern signed char MSG_SPEED_GetWait(void);
 extern u8 BMP_WIN_GetBgLayer(struct BmpWin *win);
-extern void BMP_MENUWORK_DrawWindowBorder(struct BmpWin *desc, u32 commitMode);
+extern void BMP_MENUWORK_ClearWindowBorder(struct BmpWin *desc, u32 commitMode);
 struct TextPrinter;
 extern void APP_KEYCURSOR_Update(struct KeyCursor *cursor, struct TextPrinter *printStream, void *win);
 extern void WIPE_SYS_Start(void *divisionMode, u32 mainPattern, u32 subPattern, u16 color, u32 frames, u32 wait, u32 heapId);
@@ -1211,7 +1211,7 @@ void STARTMENU_CaptureInit(TitleDemoCapture *capture, int heap)
     capture->taskList = TCBL_Create(heap, heap, 4, 0x20);
     capture->vblankTask = GFL_USE_AddMainTask((void *)STARTMENU_CaptureVblankTask, capture, 5);
     BG_SYS_SetLcdSwap(0);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     capture->captureEva = 12;
     capture->captureEvb = 4;
 }
@@ -1224,7 +1224,7 @@ void STARTMENU_CaptureRunTasks(TitleDemoCapture *capture, int unused)
 void STARTMENU_CaptureDelete(TitleDemoCapture *capture)
 {
     BG_SYS_SetLcdSwap(1);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     TCB_DeleteTask(capture->vblankTask);
     TCBL_Destroy(capture->taskList);
     G3D_SYSTEM_Exit();
@@ -2736,7 +2736,7 @@ void STARTMENU_StartMessage(StartMenuWork *work, u32 msgId)
 
 void STARTMENU_HideMessageWindow(StartMenuWork *work)
 {
-    BMP_MENUWORK_DrawWindowBorder(work->windows[13].window, 1);
+    BMP_MENUWORK_ClearWindowBorder(work->windows[13].window, 1);
 }
 
 int STARTMENU_UpdateMessage(StartMenuWork *work)
@@ -3318,7 +3318,7 @@ int STARTMENU_LogoScreenMain(int proc, int seq, int *variant, LogoScreenWork *wo
         BG_SYS_SetPlaneVisible(1, 1);
         BG_SYS_SetPlaneVisible(5, 1);
         BG_SYS_SetLcdSwap(1);
-        BG_SYS_ResetSubDisplay();
+        BG_SYS_DispOn();
         FADE_Start(0xc, 0x10, zero, 2);
         work->state = 2;
         break;
@@ -3362,7 +3362,7 @@ int STARTMENU_LogoScreenMain(int proc, int seq, int *variant, LogoScreenWork *wo
         BG_SYS_SetPlaneVisible(1, 1);
         BG_SYS_SetPlaneVisible(5, 1);
         BG_SYS_SetLcdSwap(1);
-        BG_SYS_ResetSubDisplay();
+        BG_SYS_DispOn();
         FADE_Start(3, 0x10, 0, 2);
         work->state = 8;
         break;

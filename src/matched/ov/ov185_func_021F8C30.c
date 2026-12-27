@@ -15,7 +15,7 @@
  *   BR_RES_GetFont 0x021FC20C thumb ov186
  *   BR_RES_GetMsgData 0x021FC214 thumb ov186
  *   BR_UTIL_SetTextFromMessage 0x021FC754 thumb ov186
- *   BR_POKESEARCH_CreateSidebar 0x021F8D18 thumb ov185
+ *   BR_POKESEARCH_CreateScene 0x021F8D18 thumb ov185
  *   BR_POKESEARCH_ShowBg 0x021F8D5C thumb ov185
  *   BR_POKESEARCH_CreateText 0x021F8E90 thumb ov185
  *   BR_POKESEARCH_DestroyText 0x021F8EE8 thumb ov185
@@ -30,7 +30,7 @@ extern int *BR_UTIL_SetTaskStep(int *p, int v);
 extern unsigned BR_RES_GetFont(char *p);
 extern int BR_RES_GetMsgData(char *);
 extern void BR_UTIL_SetTextFromMessage(char *,void *,void *,void *,unsigned short);
-extern void BR_POKESEARCH_CreateSidebar(char *,int *);
+extern void BR_POKESEARCH_CreateScene(char *,int *);
 extern void BR_POKESEARCH_ShowBg(char *p, char *q);
 extern void BR_POKESEARCH_CreateText(char *,int *);
 extern void BR_POKESEARCH_DestroyText(char *,int *);
@@ -49,7 +49,7 @@ void BR_POKESEARCH_ChangeCategoryTask(int *task,int *state,char *p)
             BR_POKESEARCH_CreateText(p,*(int * *)&((struct Obj01769 *)p)->f34);
         } else {
             BR_POKESEARCH_DestroyText(p,*(int * *)&((struct Obj01769 *)p)->f34);
-            BR_POKESEARCH_CreateSidebar(p,*(int * *)&((struct Obj01769 *)p)->f34);
+            BR_POKESEARCH_CreateScene(p,*(int * *)&((struct Obj01769 *)p)->f34);
         }
         a=BR_RES_GetFont(*(char * *)&((struct Obj24755 *)(*(char * *)&((struct Obj01769 *)p)->f34))->fC);
         b=BR_RES_GetMsgData(*(char * *)&((struct Obj24756 *)(*(char * *)&((struct Obj01769 *)p)->f34))->fC);

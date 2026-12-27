@@ -39,7 +39,7 @@
  *   GFL_USE_GetSeHandle 0x02006138 thumb
  *   GFL_USE_StopAllSe 0x02006210 thumb
  *   FIELD_SOUND_SYSTEM_ClaimSlot 0x02028A7C thumb
- *   FIELD_SOUND_SYSTEM_TransferSlot 0x02028B18 thumb
+ *   FIELD_SOUND_SYSTEM_SetSlotVolume 0x02028B18 thumb
  *   FIELD_SOUND_SYSTEM_ReleaseSlot 0x02028B50 thumb
  *   NNS_SndHandleSetVolume 0x02072F34 arm
  *   KEY_GetCont 0x0203630C arm
@@ -124,7 +124,7 @@ extern void GFL_USE_StopSeSlot(int i);
 extern u32 *GFL_USE_GetSeHandle(int i);
 extern void GFL_USE_StopAllSe(void);
 extern void FIELD_SOUND_SYSTEM_ClaimSlot(struct SoundSys2 *s, u32 id);
-extern void FIELD_SOUND_SYSTEM_TransferSlot(struct SoundSys2 *s, u32 id, u32 who);
+extern void FIELD_SOUND_SYSTEM_SetSlotVolume(struct SoundSys2 *s, u32 id, u32 who);
 extern void FIELD_SOUND_SYSTEM_ReleaseSlot(u8 *p, int a0);
 extern void NNS_SndHandleSetVolume(struct Obj *o, u8 v);
 extern unsigned int KEY_GetCont(void);
@@ -212,7 +212,7 @@ int FIELD_GIMMICK_CART_LANES_RideEventMain(void *a0, int *a1)
         FIELD_SOUND_SYSTEM_ClaimSlot((struct SoundSys2 *)w, 0x68A);
         GFL_USE_PlaySeDefaultVolume(0x6DB);
         NNS_SndHandleSetVolume((struct Obj *)GFL_USE_GetSeHandle(snd), 0);
-        FIELD_SOUND_SYSTEM_TransferSlot((struct SoundSys2 *)w, 0x68A, 0x7f);
+        FIELD_SOUND_SYSTEM_SetSlotVolume((struct SoundSys2 *)w, 0x68A, 0x7f);
         s->active = 1;
         *a1 = *a1 + 1;
         break;
@@ -271,7 +271,7 @@ int FIELD_GIMMICK_CART_LANES_RideEventMain(void *a0, int *a1)
         s->hold = -1;
         s->sel = 0xff;
         FIELD_SOUND_SYSTEM_ClaimSlot((struct SoundSys2 *)w, 0x68A);
-        FIELD_SOUND_SYSTEM_TransferSlot((struct SoundSys2 *)w, 0x68A, 0);
+        FIELD_SOUND_SYSTEM_SetSlotVolume((struct SoundSys2 *)w, 0x68A, 0);
         GFL_USE_StopSeSlot(snd);
         return 1;
     }

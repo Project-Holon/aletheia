@@ -73,7 +73,7 @@ typedef struct GameClearHallOfFameParam {
 
 typedef struct GameClearStaffRollParam {
     u32 isMode1;                    /* 0x00 */
-    u32 configApplied;              /* 0x04 */
+    u32 textLanguage;              /* 0x04 */
 } GameClearStaffRollParam;
 
 /* Steps of the game clear event; the order comes from the sequence table. */
@@ -106,7 +106,7 @@ typedef struct GameClearWork {
     GameClearSaveScreenParam saveScreenParam;/* 0x14 */
     GameClearHallOfFameParam hallOfFameParam;/* 0x1C */
     GameClearStaffRollParam staffRollParam;/* 0x28 */
-    u32 theEndParam;                 /* 0x30: configApplied again */
+    u32 theEndParam;                 /* 0x30: textLanguage again */
     u32 step;                       /* 0x34: seq[current index] */
     u32 seq[16];                    /* 0x38 */
     int frameCount;                 /* 0x78 */
@@ -317,7 +317,7 @@ int EVENT_GAMECLEAR_InitStaffRollParam(GameClearWork *work)
 {
     struct SaveControl *saveControl;
     struct Config *config;
-    int configApplied;
+    int textLanguage;
 
     if (work->mode == 1)
         work->staffRollParam.isMode1 = 1;
@@ -325,10 +325,10 @@ int EVENT_GAMECLEAR_InitStaffRollParam(GameClearWork *work)
         work->staffRollParam.isMode1 = 0;
     saveControl = GAME_DATA_GetSaveControl(work->gameData);
     config = SYSTEM_DATA_GetConfig(saveControl);
-    configApplied = CONFIG_GetTextLanguage(config);
-    work->staffRollParam.configApplied = configApplied;
-    work->theEndParam = configApplied;
-    return configApplied;
+    textLanguage = CONFIG_GetTextLanguage(config);
+    work->staffRollParam.textLanguage = textLanguage;
+    work->theEndParam = textLanguage;
+    return textLanguage;
 }
 
 /*

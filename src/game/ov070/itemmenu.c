@@ -1,7 +1,7 @@
 /*
  * file:     itemmenu.c
  * unit:     yes
- * function: ITEMMENU_SetTask, ITEMMENU_ForceRedrawList, ITEMMENU_RedrawList, ITEMMENU_GetSlot, ITEMMENU_GetSellTotal, ITEMMENU_GetCursorIndex, ITEMMENU_GetItemCount, ITEMMENU_RegisterItemName, ITEMMENU_RegisterItemNameCounted, ITEMMENU_SwapSlots, ITEMMENU_MoveSlot, ITEMMENU_SwitchPocketCursor, ITEMMENU_MoveCursorDown, ITEMMENU_MoveCursorUp, ITEMMENU_HandleScrollbarTouch, ITEMMENU_HandleMoveModeKeys, ITEMMENU_HandleListKeys, ITEMMENU_HandleListTouch, ITEMMENU_IsBackButtonTouched, ITEMMENU_TaskFinishClose, ITEMMENU_TaskListInput, ITEMMENU_IsRepelItem, ITEMMENU_GetFieldUseKind, ITEMMENU_UseRepel, ITEMMENU_TaskWaitMessage, ITEMMENU_ShowKeyItemRefusal, ITEMMENU_ShowMessageThenWait, ITEMMENU_TryStartUse, ITEMMENU_TryStartGive, ITEMMENU_TryStartRegister, ITEMMENU_TryStartCheck, ITEMMENU_TryStartToss, ITEMMENU_TryStartSort, ITEMMENU_TryStartPlant, ITEMMENU_TryStartSell, ITEMMENU_FindUseRange, ITEMMENU_HandleActionMenuChoice, ITEMMENU_TaskSelectItem, ITEMMENU_TaskBagMain, ITEMMENU_TaskActionMenuInput, ITEMMENU_TaskOpenActionMenu, ITEMMENU_TaskRegisterResultMessage, ITEMMENU_TaskStartRegisterResult, ITEMMENU_TaskUseNoticeMessage, ITEMMENU_TaskReturnToListAfterMessage, ITEMMENU_TaskBeginReturnToList, ITEMMENU_TaskTossConfirmInput, ITEMMENU_TaskOpenTossConfirm, ITEMMENU_TaskTossAskQuantity, ITEMMENU_TaskTossQuantityInput, ITEMMENU_TaskGiveItem, ITEMMENU_TaskSellQuantityInput, ITEMMENU_TaskSellAskConfirm, ITEMMENU_TaskSellConfirmInput, ITEMMENU_TaskWaitMessageDismiss, ITEMMENU_TaskReturnToListFromQuantity, ITEMMENU_RemoveSelectedItems, ITEMMENU_ShowQuantityWindows, ITEMMENU_HideQuantityWindows, ITEMMENU_HandleQuantityInput, ITEMMENU_CompareSortEntries, ITEMMENU_SortPocket, ITEMMENU_ShowInputGuardError, ITEMMENU_SortAndRedraw, ITEMMENU_RefreshInputGuard, ITEMMENU_SetCursorActive, ITEMMENU_IsBrowseMode, ITEMMENU_ToggleRegisteredItem, ITEMMENU_GetPocketSortFlag, ITEMMENU_TogglePocketSortFlag, ITEMMENU_UpdatePocketSortIcon, ITEMMENU_CheckItemFilter, ITEMMENU_BuildActionList, ITEMMENU_OpenActionMenu, ITEMMENU_IsItemRegistered, ITEMMENU_HandleTouchTarget, ITEMMENU_VBlankCallback, ITEMMENU_TaskStartFadeIn, ITEMMENU_TaskWaitFadeIn, ITEMMENU_Init, ITEMMENU_Main, ITEMMENU_Exit, ITEMMENU_ReturnToBagMain, ITEMMENU_ReturnToListInput, ITEMMENU_CreateBlinkPalAnm, ITEMMENU_DeleteBlinkPalAnm, ITEMMENU_TaskSelectItemFlash, ITEMMENU_StartSideButtonPress, ITEMMENU_TaskWaitSideButtonPress, ITEMMENU_StartPocketTabPress, ITEMMENU_TaskWaitPocketTabPress, ITEMMENU_GetYesNoTouchChoice, ITEMMENU_TaskReopenListFromQuantity, ITEMMENU_TaskReturnFromQuantity, ITEMMENU_AllocPalAnmSlots, ITEMMENU_FreePalAnmSlots, ITEMMENU_TaskInputGuardMessage, ITEMMENU_TaskWaitMessageThenList, ITEMMENU_IsCheckModeAllowed, ITEMMENU_ReturnToBagMainAlias, ITEMMENU_InitDisplayBanks, ITEMMENU_ResetDisplayLayers, ITEMMENU_LoadBagGraphics, ITEMMENU_LoadTabGraphics, ITEMMENU_SetupGraphics, ITEMMENU_ApplyBgPalettes, ITEMMENU_SetLayersVisible, ITEMMENU_SetMoveTypeIconsVisible, ITEMMENU_DrawMoveInfo, ITEMMENU_HideMoveInfo, ITEMMENU_FreeGraphics, ITEMMENU_PrintMenuTitle, ITEMMENU_InitWindows, ITEMMENU_DestroyMovingCursor, ITEMMENU_CreateMovingCursor, ITEMMENU_FreeActionMenuResources, ITEMMENU_LoadPocketGraphics, ITEMMENU_CreateCursorActors, ITEMMENU_GetRowColorKind, ITEMMENU_PrintItemList, ITEMMENU_SnapSelectorToCursor, ITEMMENU_UploadSlotGraphics, ITEMMENU_UpdateCursorFromTouch, ITEMMENU_MoveCursorToRow, ITEMMENU_CreateSideButtonActors, ITEMMENU_CreateTabActors, ITEMMENU_SelectTab, ITEMMENU_ClearMessageWindow, ITEMMENU_OpenPopupList, ITEMMENU_LoadBgPaletteMode, ITEMMENU_PrintMoveInfoText, ITEMMENU_ShowMessage, ITEMMENU_ShowMessageDefault, ITEMMENU_ShowItemUseMessage, ITEMMENU_IsMessageFinished, ITEMMENU_PrintPocketName, ITEMMENU_HideSideWindows, ITEMMENU_PrintPocketCount, ITEMMENU_PrintMoney, ITEMMENU_EnterQuantityMode, ITEMMENU_LeaveQuantityMode, ITEMMENU_OpenYesNoList, ITEMMENU_CloseYesNoList, ITEMMENU_LoadSellPalette, ITEMMENU_PrintQuantityPrice, ITEMMENU_PocketToSortFlag, ITEMMENU_UpdateSlotActorPosition, ITEMMENU_UpdateSideButtons, ITEMMENU_SetBackButtonAnim, ITEMMENU_UpdateInputGuardAnim, ITEMMENU_UpdateSideButtonsForMode, ITEMMENU_MoveActorToPoint, ITEMMENU_PrintToWindow, ITEMMENU_FlushWindowAt, ITEMMENU_FlushDirtyWindows
+ * function: ITEMMENU_SetTask, ITEMMENU_ForceRedrawList, ITEMMENU_RedrawList, ITEMMENU_GetSlot, ITEMMENU_GetSellTotal, ITEMMENU_GetCursorIndex, ITEMMENU_GetItemCount, ITEMMENU_RegisterItemName, ITEMMENU_RegisterItemNameCounted, ITEMMENU_SwapSlots, ITEMMENU_MoveSlot, ITEMMENU_SwitchPocketCursor, ITEMMENU_MoveCursorDown, ITEMMENU_MoveCursorUp, ITEMMENU_HandleScrollbarTouch, ITEMMENU_HandleMoveModeKeys, ITEMMENU_HandleListKeys, ITEMMENU_HandleListTouch, ITEMMENU_IsBackButtonTouched, ITEMMENU_TaskFinishClose, ITEMMENU_TaskListInput, ITEMMENU_IsRepelItem, ITEMMENU_GetFieldUseKind, ITEMMENU_UseRepel, ITEMMENU_TaskWaitMessage, ITEMMENU_ShowKeyItemRefusal, ITEMMENU_ShowMessageThenWait, ITEMMENU_StartBicycle, ITEMMENU_OpenTownMap, ITEMMENU_UsePalPad, ITEMMENU_OpenVsRecorder, ITEMMENU_SpreadHoney, ITEMMENU_CastSuperRod, ITEMMENU_UseDowsingMachine, ITEMMENU_LeaveByEscapeRope, ITEMMENU_FindUseRange, ITEMMENU_HandleActionMenuChoice, ITEMMENU_TaskSelectItem, ITEMMENU_TaskBagMain, ITEMMENU_TaskActionMenuInput, ITEMMENU_TaskOpenActionMenu, ITEMMENU_TaskRegisterResultMessage, ITEMMENU_TaskStartRegisterResult, ITEMMENU_TaskUseNoticeMessage, ITEMMENU_TaskReturnToListAfterMessage, ITEMMENU_TaskBeginReturnToList, ITEMMENU_TaskTossConfirmInput, ITEMMENU_TaskOpenTossConfirm, ITEMMENU_TaskTossAskQuantity, ITEMMENU_TaskTossQuantityInput, ITEMMENU_TaskGiveItem, ITEMMENU_TaskSellQuantityInput, ITEMMENU_TaskSellAskConfirm, ITEMMENU_TaskSellConfirmInput, ITEMMENU_TaskWaitMessageDismiss, ITEMMENU_TaskReturnToListFromQuantity, ITEMMENU_RemoveSelectedItems, ITEMMENU_ShowQuantityWindows, ITEMMENU_HideQuantityWindows, ITEMMENU_HandleQuantityInput, ITEMMENU_CompareSortEntries, ITEMMENU_SortPocket, ITEMMENU_PlayPocketSortActorPress, ITEMMENU_SortAndRedraw, ITEMMENU_RefreshPocketSortActor, ITEMMENU_SetCursorActive, ITEMMENU_IsBrowseMode, ITEMMENU_ToggleRegisteredItem, ITEMMENU_GetPocketSortFlag, ITEMMENU_TogglePocketSortFlag, ITEMMENU_UpdatePocketSortIcon, ITEMMENU_CheckItemFilter, ITEMMENU_BuildActionList, ITEMMENU_OpenActionMenu, ITEMMENU_IsItemRegistered, ITEMMENU_HandleTouchTarget, ITEMMENU_VBlankCallback, ITEMMENU_TaskStartFadeIn, ITEMMENU_TaskWaitFadeIn, ITEMMENU_Init, ITEMMENU_Main, ITEMMENU_Exit, ITEMMENU_ReturnToBagMain, ITEMMENU_ReturnToListInput, ITEMMENU_CreateBlinkPalAnm, ITEMMENU_DeleteBlinkPalAnm, ITEMMENU_TaskSelectItemFlash, ITEMMENU_StartSideButtonPress, ITEMMENU_TaskWaitSideButtonPress, ITEMMENU_StartPocketTabPress, ITEMMENU_TaskWaitPocketTabPress, ITEMMENU_GetYesNoTouchChoice, ITEMMENU_TaskReopenListFromQuantity, ITEMMENU_TaskReturnFromQuantity, ITEMMENU_AllocPalAnmSlots, ITEMMENU_FreePalAnmSlots, ITEMMENU_TaskInputGuardMessage, ITEMMENU_TaskWaitMessageThenList, ITEMMENU_IsCheckModeAllowed, ITEMMENU_ReturnToBagMainAlias, ITEMMENU_InitDisplayBanks, ITEMMENU_ResetDisplayLayers, ITEMMENU_LoadBagGraphics, ITEMMENU_LoadTabGraphics, ITEMMENU_SetupGraphics, ITEMMENU_ApplyBgPalettes, ITEMMENU_SetLayersVisible, ITEMMENU_SetMoveTypeIconsVisible, ITEMMENU_DrawMoveInfo, ITEMMENU_HideMoveInfo, ITEMMENU_FreeGraphics, ITEMMENU_PrintMenuTitle, ITEMMENU_InitWindows, ITEMMENU_DestroyMovingCursor, ITEMMENU_CreateMovingCursor, ITEMMENU_FreeActionMenuResources, ITEMMENU_LoadPocketGraphics, ITEMMENU_CreateCursorActors, ITEMMENU_GetRowColorKind, ITEMMENU_PrintItemList, ITEMMENU_SnapSelectorToCursor, ITEMMENU_UploadSlotGraphics, ITEMMENU_UpdateCursorFromTouch, ITEMMENU_MoveCursorToRow, ITEMMENU_CreateSideButtonActors, ITEMMENU_CreateTabActors, ITEMMENU_SelectTab, ITEMMENU_ClearMessageWindow, ITEMMENU_OpenPopupList, ITEMMENU_LoadBgPaletteMode, ITEMMENU_PrintMoveInfoText, ITEMMENU_ShowMessage, ITEMMENU_ShowMessageDefault, ITEMMENU_ShowItemUseMessage, ITEMMENU_IsMessageFinished, ITEMMENU_PrintPocketName, ITEMMENU_HideSideWindows, ITEMMENU_PrintPocketCount, ITEMMENU_PrintMoney, ITEMMENU_EnterQuantityMode, ITEMMENU_LeaveQuantityMode, ITEMMENU_OpenYesNoList, ITEMMENU_CloseYesNoList, ITEMMENU_LoadSellPalette, ITEMMENU_PrintQuantityPrice, ITEMMENU_PocketToSortFlag, ITEMMENU_UpdateSlotActorPosition, ITEMMENU_UpdateSideButtons, ITEMMENU_SetBackButtonAnim, ITEMMENU_UpdatePocketSortActor, ITEMMENU_UpdateSideButtonsForMode, ITEMMENU_MoveActorToPoint, ITEMMENU_PrintToWindow, ITEMMENU_FlushWindowAt, ITEMMENU_FlushDirtyWindows
  * address:  0x021B6100
  * region:   ov070
  * compiler: dsi/1.1p1
@@ -53,8 +53,8 @@
  *   ITEMMENU_StartSideButtonPress  0x021B8C1C  thumb  ov070
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   MOVE_POKEMON_SAVE_GetBlock  0x0200D418  thumb
- *   MOVE_POKEMON_SAVE_IsCooldownDone  0x0200D58C  thumb
- *   MOVE_POKEMON_SAVE_SetCooldown  0x0200D55C  thumb
+ *   MOVE_POKEMON_SAVE_IsRepelDone  0x0200D58C  thumb
+ *   MOVE_POKEMON_SAVE_SetRepelStepCount  0x0200D55C  thumb
  *   ITEMMENU_RemoveSelectedItems  0x021B7D20  thumb  ov070
  *   MSGDATA_ReadString  0x02045CAC  arm
  *   WORDSET_SetSlotMyStatus  0x0201F02C  thumb
@@ -205,7 +205,7 @@
  *   sTabSoftPriorities     0x021BBA74  data  a1
  *   sTabPositions     0x021BBBCC  data  a2
  *   sTabAnimSeqs     0x021BBA81  data  a1
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   STRBUF_Create  0x020457B0  arm
  *   APP_TASKMENU_OpenMenu  0x02027778  thumb
  *   ARC_UTIL_UploadBgPaletteAddFromHandleExt  0x020499D4  arm
@@ -562,9 +562,9 @@ void ITEMMENU_HideQuantityWindows(ItemMenuWork *work);
 int ITEMMENU_HandleQuantityInput(ItemMenuWork *work);
 int ITEMMENU_CompareSortEntries(SortEntry *a, SortEntry *b);
 void ITEMMENU_SortPocket(ItemMenuWork *work);
-void ITEMMENU_ShowInputGuardError(ItemMenuWork *work);
+void ITEMMENU_PlayPocketSortActorPress(ItemMenuWork *work);
 void ITEMMENU_SortAndRedraw(ItemMenuWork *work);
-void ITEMMENU_RefreshInputGuard(ItemMenuWork *work);
+void ITEMMENU_RefreshPocketSortActor(ItemMenuWork *work);
 void ITEMMENU_SetCursorActive(ItemMenuWork *work, int flag);
 int ITEMMENU_IsBrowseMode(ItemMenuWork *work);
 int ITEMMENU_ToggleRegisteredItem(ItemMenuWork *work, int k);
@@ -650,7 +650,7 @@ int ITEMMENU_PocketToSortFlag(int x);
 void ITEMMENU_UpdateSlotActorPosition(ItemMenuWork *work, u32 val);
 void ITEMMENU_UpdateSideButtons(ItemMenuWork *work, int mode);
 void ITEMMENU_SetBackButtonAnim(ItemMenuWork *work, int v);
-void ITEMMENU_UpdateInputGuardAnim(ItemMenuWork *work);
+void ITEMMENU_UpdatePocketSortActor(ItemMenuWork *work);
 void ITEMMENU_UpdateSideButtonsForMode(ItemMenuWork *work, int mode);
 int ITEMMENU_MoveActorToPoint(ItemMenuWork *work);
 void ITEMMENU_PrintToWindow(ItemMenuWork *work, ItemMenuWindow *slot, void *str, u16 x, TextCoord y, u16 color);
@@ -729,14 +729,14 @@ void ITEMMENU_UseRepel(ItemMenuWork *work);
 void ITEMMENU_TaskWaitMessage(ItemMenuWork *work);
 void ITEMMENU_ShowKeyItemRefusal(ItemMenuWork *work);
 void ITEMMENU_ShowMessageThenWait(ItemMenuWork *work);
-u32 ITEMMENU_TryStartUse(ItemMenuWork *work);
-u32 ITEMMENU_TryStartGive(ItemMenuWork *work);
-u32 ITEMMENU_TryStartRegister(ItemMenuWork *work);
-u32 ITEMMENU_TryStartCheck(ItemMenuWork *work);
-u32 ITEMMENU_TryStartToss(ItemMenuWork *work);
-u32 ITEMMENU_TryStartSort(ItemMenuWork *work);
-u32 ITEMMENU_TryStartPlant(ItemMenuWork *work);
-u32 ITEMMENU_TryStartSell(ItemMenuWork *work);
+u32 ITEMMENU_StartBicycle(ItemMenuWork *work);
+u32 ITEMMENU_OpenTownMap(ItemMenuWork *work);
+u32 ITEMMENU_UsePalPad(ItemMenuWork *work);
+u32 ITEMMENU_OpenVsRecorder(ItemMenuWork *work);
+u32 ITEMMENU_SpreadHoney(ItemMenuWork *work);
+u32 ITEMMENU_CastSuperRod(ItemMenuWork *work);
+u32 ITEMMENU_UseDowsingMachine(ItemMenuWork *work);
+u32 ITEMMENU_LeaveByEscapeRope(ItemMenuWork *work);
 int ITEMMENU_FindUseRange(u16 itemId);
 extern const ItemUseRange gItemMenuUseRanges[8];
 
@@ -1155,9 +1155,9 @@ void ITEMMENU_UseRepel(ItemMenuWork *work)
 
     if (ITEMMENU_IsRepelItem(work->selectedItemId)) {
         repelState = MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(work->saveData));
-        if (MOVE_POKEMON_SAVE_IsCooldownDone(repelState)) {
+        if (MOVE_POKEMON_SAVE_IsRepelDone(repelState)) {
             steps = FILE_UTIL_GetItemParam(work->selectedItemId, 2, work->heapId);
-            MOVE_POKEMON_SAVE_SetCooldown(repelState, steps);
+            MOVE_POKEMON_SAVE_SetRepelStepCount(repelState, steps);
             ITEMMENU_RemoveSelectedItems(work, 1);
             MSGDATA_ReadString(work->msgBank, ITEMMENU_MSG_REPEL_USED, work->tempString);
             WORDSET_SetSlotMyStatus(work->wordSet, 0, work->myStatus);
@@ -1207,7 +1207,7 @@ void ITEMMENU_ShowKeyItemRefusal(ItemMenuWork *work)
 void ITEMMENU_ShowMessageThenWait(ItemMenuWork *work) { ITEMMENU_ShowMessage(work, 1); ITEMMENU_SetTask(work, ITEMMENU_TaskWaitMessage); }
 
 /* Action 0 (use). Enters the state when allowed, else shows the refusal. */
-u32 ITEMMENU_TryStartUse(ItemMenuWork *work)
+u32 ITEMMENU_StartBicycle(ItemMenuWork *work)
 {
     if (work->usageContext == 0) {
         if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 0)) {
@@ -1236,7 +1236,7 @@ u32 ITEMMENU_TryStartUse(ItemMenuWork *work)
 }
 
 /* Action 1 (give). */
-u32 ITEMMENU_TryStartGive(ItemMenuWork *work)
+u32 ITEMMENU_OpenTownMap(ItemMenuWork *work)
 {
     u32 started = 1;
 
@@ -1253,7 +1253,7 @@ u32 ITEMMENU_TryStartGive(ItemMenuWork *work)
 }
 
 /* Action 2 (register). */
-u32 ITEMMENU_TryStartRegister(ItemMenuWork *work)
+u32 ITEMMENU_UsePalPad(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 2)) {
         work->nextState = 8;
@@ -1268,7 +1268,7 @@ u32 ITEMMENU_TryStartRegister(ItemMenuWork *work)
 }
 
 /* Action 6 (check). */
-u32 ITEMMENU_TryStartCheck(ItemMenuWork *work)
+u32 ITEMMENU_OpenVsRecorder(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 6)) {
         work->nextState = 0x11;
@@ -1283,7 +1283,7 @@ u32 ITEMMENU_TryStartCheck(ItemMenuWork *work)
 }
 
 /* Action 4 (toss): asks for a quantity first. */
-u32 ITEMMENU_TryStartToss(ItemMenuWork *work)
+u32 ITEMMENU_SpreadHoney(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 4)) {
         work->nextState = 0xF;
@@ -1299,7 +1299,7 @@ u32 ITEMMENU_TryStartToss(ItemMenuWork *work)
 }
 
 /* Action 5 (sort). */
-u32 ITEMMENU_TryStartSort(ItemMenuWork *work)
+u32 ITEMMENU_CastSuperRod(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 5)) {
         work->nextState = 0x10;
@@ -1314,7 +1314,7 @@ u32 ITEMMENU_TryStartSort(ItemMenuWork *work)
 }
 
 /* Action 9 (plant), only in usage context 0. */
-u32 ITEMMENU_TryStartPlant(ItemMenuWork *work)
+u32 ITEMMENU_UseDowsingMachine(ItemMenuWork *work)
 {
     if (work->usageContext == 0) {
         if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 9)) {
@@ -1332,7 +1332,7 @@ u32 ITEMMENU_TryStartPlant(ItemMenuWork *work)
 }
 
 /* Action 3 (sell): asks for a quantity first, only in usage context 0. */
-u32 ITEMMENU_TryStartSell(ItemMenuWork *work)
+u32 ITEMMENU_LeaveByEscapeRope(ItemMenuWork *work)
 {
     if (work->usageContext == 0) {
         if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 3)) {
@@ -1578,7 +1578,7 @@ void ITEMMENU_TaskBagMain(struct ItemMenuWork *work)
         return;
     }
     if ((KEY_GetTrg() & 8) && work->currentPocket != 2 && work->currentPocket != 3 && ITEMMENU_GetItemCount(work) > 1) {
-        ITEMMENU_ShowInputGuardError(work);
+        ITEMMENU_PlayPocketSortActorPress(work);
         ITEMMENU_SetCursorActive(work, 1);
         work->shownItemId = 0xFFFF;
         ITEMMENU_RedrawList(work);
@@ -2068,13 +2068,13 @@ void ITEMMENU_SortPocket(ItemMenuWork *work)
     GFL_HEAP_Free(ents);
 }
 
-void ITEMMENU_ShowInputGuardError(ItemMenuWork *work) { GFL_USE_PlaySeDefaultVolume(0x663); CLACT_SetActorAnimSeq((struct ClactActor *)(((work->inputGuard))), 2); }
+void ITEMMENU_PlayPocketSortActorPress(ItemMenuWork *work) { GFL_USE_PlaySeDefaultVolume(0x663); CLACT_SetActorAnimSeq((struct ClactActor *)(((work->pocketSortActor))), 2); }
 
 void ITEMMENU_SortAndRedraw(ItemMenuWork *work) { ITEMMENU_SortPocket(work); work->shownItemId=0xFFFF; ITEMMENU_RedrawList(work); }
 
-void ITEMMENU_RefreshInputGuard(ItemMenuWork *work)
+void ITEMMENU_RefreshPocketSortActor(ItemMenuWork *work)
 {
-    ITEMMENU_UpdateInputGuardAnim(work);
+    ITEMMENU_UpdatePocketSortActor(work);
 }
 
 void ITEMMENU_SetCursorActive(ItemMenuWork *work, int flag)
@@ -2249,7 +2249,7 @@ void ITEMMENU_HandleTouchTarget(u32 idx, s32 flag, void *arg)
         return;
     } else if (idx == 7) {
         if (work->currentPocket != 2 && work->currentPocket != 3 && ITEMMENU_GetItemCount(work) > 1) {
-            ITEMMENU_ShowInputGuardError(work);
+            ITEMMENU_PlayPocketSortActorPress(work);
             ITEMMENU_SetCursorActive(work, 0);
             work->shownItemId = 0xFFFF;
             ITEMMENU_RedrawList(work);
@@ -2306,7 +2306,7 @@ void ITEMMENU_HandleTouchTarget(u32 idx, s32 flag, void *arg)
         work->currentPocket = tab;
         GFL_USE_PlaySeDefaultVolume(0x7D9);
         ITEMMENU_SwitchPocketCursor(work, previousPocket, work->currentPocket);
-        ITEMMENU_RefreshInputGuard(work);
+        ITEMMENU_RefreshPocketSortActor(work);
         ITEMMENU_SetCursorActive(work, 0);
         work->shownItemId = 0xFFFF;
         ITEMMENU_RedrawList(work);
@@ -2570,7 +2570,7 @@ void ITEMMENU_StartPocketTabPress(ItemMenuWork *work, int previousPocket, int is
 {
     int animSeq;
     ITEMMENU_SwitchPocketCursor(work, previousPocket, work->currentPocket);
-    ITEMMENU_RefreshInputGuard(work);
+    ITEMMENU_RefreshPocketSortActor(work);
     ITEMMENU_UpdatePocketSortIcon(work);
     work->shownItemId = 0xFFFF;
     ITEMMENU_RedrawList(work);
@@ -2661,8 +2661,8 @@ void ITEMMENU_FreePalAnmSlots(ItemMenuWork *work)
 
 void ITEMMENU_TaskInputGuardMessage(ItemMenuWork *work)
 {
-    if (CLACT_IsActorAnimActive((struct ClactActor *)work->inputGuard) == 0) {
-        CLACT_SetActorAnimSeq((struct ClactActor *)work->inputGuard, 0);
+    if (CLACT_IsActorAnimActive((struct ClactActor *)work->pocketSortActor) == 0) {
+        CLACT_SetActorAnimSeq((struct ClactActor *)work->pocketSortActor, 0);
         ITEMMENU_SortAndRedraw(work);
         CLACT_SetActorAutoAnim((struct ClactActor *)work->cursorActor, 0);
         MSGDATA_ReadString(work->msgBank, 0x8A, work->messageString);
@@ -2846,7 +2846,7 @@ void ITEMMENU_SetupGraphics(ItemMenuWork *work)
     struct DispConfig dispConfig;
     ActorTemplate damageClassTemplate;
     ActorTemplate typeIconTemplate;
-    ActorTemplate inputGuardTemplate;
+    ActorTemplate pocketSortActorTemplate;
     void *archive;
     u32 charBase;
     u32 i;
@@ -2920,15 +2920,15 @@ void ITEMMENU_SetupGraphics(ItemMenuWork *work)
     work->cursorPaletteRes = CLACT_RegisterCharacter(archive, 0x26, 0, 0, work->heapId);
     work->cursorCellRes = CLACT_RegisterCellAnim(archive, 0x25, 0x24, work->heapId);
     ARC_TOOL_DeleteHandle(archive);
-    inputGuardTemplate.softPriority = 10;
-    inputGuardTemplate.bgPriority = 1;
-    inputGuardTemplate.x = 0x92;
-    inputGuardTemplate.y = 0xB0;
-    inputGuardTemplate.animSeq = 0;
-    work->inputGuard = (struct Actor *)CLACT_CreateActor(work->clactSys, work->cursorPaletteRes, work->cursorCharRes, work->cursorCellRes, (struct ActorInitParam *)(&inputGuardTemplate), 0, work->heapId);
-    CLACT_SetActorAutoAnim((struct ClactActor *)work->inputGuard, 1);
-    CLACT_SetActorDrawEnable((struct ClactActor *)((work->inputGuard)), 1);
-    ITEMMENU_UpdateInputGuardAnim(work);
+    pocketSortActorTemplate.softPriority = 10;
+    pocketSortActorTemplate.bgPriority = 1;
+    pocketSortActorTemplate.x = 0x92;
+    pocketSortActorTemplate.y = 0xB0;
+    pocketSortActorTemplate.animSeq = 0;
+    work->pocketSortActor = (struct Actor *)CLACT_CreateActor(work->clactSys, work->cursorPaletteRes, work->cursorCharRes, work->cursorCellRes, (struct ActorInitParam *)(&pocketSortActorTemplate), 0, work->heapId);
+    CLACT_SetActorAutoAnim((struct ClactActor *)work->pocketSortActor, 1);
+    CLACT_SetActorDrawEnable((struct ClactActor *)((work->pocketSortActor)), 1);
+    ITEMMENU_UpdatePocketSortActor(work);
 }
 
 void ITEMMENU_ApplyBgPalettes(ItemMenuWork *work)
@@ -3455,7 +3455,7 @@ void ITEMMENU_SelectTab(ItemMenuWork *work, unsigned selectedTab)
     }
 }
 
-void ITEMMENU_ClearMessageWindow(ItemMenuWork *work) { BMP_MENUWORK_DrawWindowBorder(work->messageWindows[0].window, 1); }
+void ITEMMENU_ClearMessageWindow(ItemMenuWork *work) { BMP_MENUWORK_ClearWindowBorder(work->messageWindows[0].window, 1); }
 
 void ITEMMENU_OpenPopupList(ItemMenuWork *work, int *msgIds, int entryCount)
 {
@@ -3790,7 +3790,7 @@ void ITEMMENU_UpdateSideButtons(ItemMenuWork *work, int page)
         PALANM_RequestFade((PaletteFade *)work->palAnmSlot, 4, 0x23CF, 0, 0, 0, 0, GFL_USE_GetMainTaskList());
         PALANM_RequestFade((PaletteFade *)work->palAnmSlot, 1, 1, 0, 0, 0, 0, GFL_USE_GetMainTaskList());
         G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 6, 0);
-        ITEMMENU_UpdateInputGuardAnim(work);
+        ITEMMENU_UpdatePocketSortActor(work);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[0], 4);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[1], 5);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[3], 0);
@@ -3809,7 +3809,7 @@ void ITEMMENU_UpdateSideButtons(ItemMenuWork *work, int page)
         } else {
             G2x_SetBlendBrightness_(REG_BLDCNT_ADDR, 6, -8);
         }
-        CLACT_SetActorAnimSeq((struct ClactActor *)work->inputGuard, 4);
+        CLACT_SetActorAnimSeq((struct ClactActor *)work->pocketSortActor, 4);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[0], 0x12);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[1], 0x13);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[3], 0xE);
@@ -3823,14 +3823,14 @@ void ITEMMENU_UpdateSideButtons(ItemMenuWork *work, int page)
 
 void ITEMMENU_SetBackButtonAnim(ItemMenuWork *work, int v) { if (v == 1) CLACT_SetActorAnimSeq((struct ClactActor *)((work->sideActor[4])), 1); else CLACT_SetActorAnimSeq((struct ClactActor *)((work->sideActor[4])), 15); }
 
-void ITEMMENU_UpdateInputGuardAnim(ItemMenuWork *work) { if (work->currentPocket == 2 || work->currentPocket == 3 || ITEMMENU_GetItemCount(work) <= 1) CLACT_SetActorAnimSeq((struct ClactActor *)((work->inputGuard)), 4); else CLACT_SetActorAnimSeq((struct ClactActor *)((work->inputGuard)), 0); }
+void ITEMMENU_UpdatePocketSortActor(ItemMenuWork *work) { if (work->currentPocket == 2 || work->currentPocket == 3 || ITEMMENU_GetItemCount(work) <= 1) CLACT_SetActorAnimSeq((struct ClactActor *)((work->pocketSortActor)), 4); else CLACT_SetActorAnimSeq((struct ClactActor *)((work->pocketSortActor)), 0); }
 
 void ITEMMENU_UpdateSideButtonsForMode(ItemMenuWork *work, int mode)
 {
     int isSortFlagSet = GAME_DATA_ContainsRecentId(work->saveData, ITEMMENU_PocketToSortFlag(work->currentPocket));
 
     if (mode == 1) {
-        ITEMMENU_UpdateInputGuardAnim(work);
+        ITEMMENU_UpdatePocketSortActor(work);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[0], 4);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[1], 5);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[3], 0);
@@ -3840,7 +3840,7 @@ void ITEMMENU_UpdateSideButtonsForMode(ItemMenuWork *work, int mode)
             CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[2], 6);
         }
     } else {
-        CLACT_SetActorAnimSeq((struct ClactActor *)work->inputGuard, 4);
+        CLACT_SetActorAnimSeq((struct ClactActor *)work->pocketSortActor, 4);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[0], 0x12);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[1], 0x13);
         CLACT_SetActorAnimSeq((struct ClactActor *)work->sideActor[3], 0xE);

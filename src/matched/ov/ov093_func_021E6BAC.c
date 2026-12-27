@@ -1,5 +1,5 @@
 /*
- * function: HAND_WAZA_NaturePowerSetFailMessage
+ * function: HAND_WAZA_NaturePowerSetMoveMessage
  * address:  0x021E6BAC
  * packet:   pkt_ov093_021E6BAC
  * region:   ov093
@@ -26,7 +26,7 @@ struct S;
 extern void BTL_SERVER_FLOW_AppendMsgRecordArg(struct S *p, u32 val);
 extern int BTL_EVENT_OverwriteVar(int key, u32 val);
 
-void HAND_WAZA_NaturePowerSetFailMessage(int x, int a, int c)
+void HAND_WAZA_NaturePowerSetMoveMessage(int x, int a, int c)
 {
     void *p;
     u16 id;

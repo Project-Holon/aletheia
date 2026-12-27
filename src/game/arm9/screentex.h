@@ -8,7 +8,7 @@
 
 void *SCREENTEX_Create(u32 heapId, u32 slotCount);
 void SCREENTEX_CaptureDisplay(u32 captureIndex, u32 copyIndex);
-void SCREENTEX_SetupCamera(void *dst);
+void SCREENTEX_Draw(void *dst);
 /* END mkheaders: generated region */
 
 #endif

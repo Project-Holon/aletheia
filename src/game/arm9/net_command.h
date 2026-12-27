@@ -13,11 +13,11 @@ void GFL_NET_COMMAND_Init(u32 groupKey, NetCommandEntry *commandList, u32 listNu
 void GFL_NET_COMMAND_Exit(void);
 void GFL_NET_COMMAND_AddCommandTable(u32 groupKey, NetCommandEntry *commandList, u32 listNum, void *userData);
 void GFL_NET_COMMAND_DeleteCommandTable(u32 groupKey);
-u32 GFL_NET_COMMAND_GetHeaderSize(u32 destMask);
+u32 GFL_NET_COMMAND_CheckDestMask(u32 destMask);
 struct NetCommandTable *GFL_NET_COMMAND_GetCommandTable(u32 command);
 NetCommandRecvFunc GFL_NET_COMMAND_GetRecvFunc(u32 command);
 void *GFL_NET_COMMAND_GetCommandWork(u32 command);
-NetCommandSizeFunc GFL_NET_COMMAND_GetSizeFunc(u32 command);
+NetCommandBufferFunc GFL_NET_COMMAND_GetBufferFunc(u32 command);
 void GFL_NET_COMMAND_CallCommand(u32 netId, u32 destMask, int command, u32 size, void *data, struct GFLNetHandle *handle);
 int GFL_NET_COMMAND_IsCommandValid(unsigned int command);
 int GFL_NET_COMMAND_IsHugeCommand(unsigned int command);

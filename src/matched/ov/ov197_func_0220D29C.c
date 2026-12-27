@@ -10,15 +10,15 @@
  * status:   EXACT*
  *
  * symbols:
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  */
 #include "../include/Obj25087.h"
 
 typedef unsigned int   u32;
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 
 int B_BAG_MAIN_StateStartMessage(char *a)
 {
-    BMP_MENUWORK_DrawWindowBorder((void *)(((struct Obj25087 *)a)->f24), 0);
+    BMP_MENUWORK_ClearWindowBorder((void *)(((struct Obj25087 *)a)->f24), 0);
     return 6;
 }

@@ -1481,7 +1481,7 @@ src/game/ov021/field_player_core.c	112	FLDMMDL_GetGridNowZ	ret	u16 (struct Mmdl*
 src/game/ov021/field_player_core.c	126	FLDMMDL_SetGridOldX	sign	void (struct Mmdl*, u16)	void (struct Mmdl*, s16)	src/game/ov010/fldmmdl.c
 src/game/ov021/field_player_core.c	127	FLDMMDL_SetGridOldY	sign	void (struct Mmdl*, u16)	void (struct Mmdl*, s16)	src/game/ov010/fldmmdl.c
 src/game/ov021/field_player_core.c	128	FLDMMDL_SetGridOldZ	sign	void (struct Mmdl*, u16)	void (struct Mmdl*, s16)	src/game/ov010/fldmmdl.c
-src/game/ov021/field_player_core.c	129	GAME_DATA_SetPlayerPalaceZoneId	ret,width	u32 (struct PlayerWork*, u32)	void (struct PlayerWork*, u16)	src/game/arm9/game_data.c
+src/game/ov021/field_player_core.c	129	GAME_DATA_SetPlayerObjCodeOverride	ret,width	u32 (struct PlayerWork*, u32)	void (struct PlayerWork*, u16)	src/game/arm9/game_data.c
 src/game/ov021/field_player_core.c	152	FLDEFF_NAMIPOKE_Start	ptrint,ret,sign	u32 (u32, u32, VecFx32*, struct Mmdl*, s32)	void (struct FieldEffectSys*, u32, VecFx32*, struct Mmdl*, u32)	src/game/ov021/fldeff_namipoke.c
 src/game/ov021/field_player_grid.c	198	FLDMMDL_SetAcmd	width	void (struct Mmdl*, s32)	void (struct Mmdl*, u16)	src/game/ov010/fldmmdl.c
 src/game/ov021/field_player_grid.c	208	FLDMMDL_MOVE_HitCheckMoveCurrent	ret,width	s32 (struct Mmdl*, s32, s32, s32, u32)	u32 (struct Mmdl*, s16, s16, s32, u16)	src/game/ov010/fldmmdl_move.c
@@ -2879,7 +2879,7 @@ src/game/ov093/btl_server_flow.c	2406	BTL_SERVER_CMD_WriteU8Wrapper	pointee	void
 src/game/ov093/btl_server_flow.c	2407	BTL_SERVER_CMD_PushVariable	pointee	void (void*, u8, ...)	void (struct BtlServerCmdQueue*, u8, ...)	src/game/ov093/btl_server_cmd.c
 src/game/ov093/btlv_core.c	296	G3D_SYSTEM_Init	sign	void (u32, u32, u32, u32, u16, u16, @fnptr)	void (u32, u32, u32, u32, u16, s16, @fnptr)	src/game/arm9/g3d_system.c
 src/game/ov093/btlv_core.c	320	BTL_CLIENT_GetClientId	pointee	u8 (void*)	u8 (BtlClient*)	src/game/ov093/btl_client.c
-src/game/ov093/btlv_core.c	373	BTL_CLIENT_IsMainStepActive	pointee	u32 (struct BtlClient*)	u32 (BtlClient*)	src/game/ov093/btl_client.c
+src/game/ov093/btlv_core.c	373	BTL_CLIENT_IsRemoteStepActive	pointee	u32 (struct BtlClient*)	u32 (BtlClient*)	src/game/ov093/btl_client.c
 src/game/ov093/btlv_core.c	379	BTL_CLIENT_IsRemote	pointee	u32 (struct BtlClient*)	u32 (BtlClient*)	src/game/ov093/btl_client.c
 src/game/ov093/btlv_core.c	381	BTL_CLIENT_GetQueuedCommandWord	pointee	u16 (struct BtlClient*)	u16 (BtlClient*)	src/game/ov093/btl_client.c
 src/game/ov093/btlv_core.c	420	BTLV_SCU_IsMonDamageAnimDone	count	s32 (struct BtlvScu*)	s32 ()	src/game/ov093/btlv_scu.c
@@ -2892,15 +2892,15 @@ src/game/ov093/btlv_core.c	1028	BTLV_SCU_IsMonExitDone	count	s32 (struct BtlvScu
 src/game/ov093/btlv_core.c	1030	BTLV_SCU_LoadAndShowMon	width	void (struct BtlvScu*, u32)	void (struct BtlvScu*, u8)	src/game/ov093/btlv_scu.c
 src/game/ov093/btlv_core.c	1032	BTLV_SCU_IsMonLoadDone	count	s32 (struct BtlvScu*)	s32 ()	src/game/ov093/btlv_scu.c
 src/game/ov093/btlv_core.c	1036	BTLV_SCU_StartMonFormChange	width	void (struct BtlvScu*, u32, u32)	void (struct BtlvScu*, u8, u32)	src/game/ov093/btlv_scu.c
-src/game/ov093/btlv_core.c	1050	BTLV_SCU_StartNamePlate	sign,width	void (struct BtlvScu*, u32, u32)	void (struct BtlvScu*, u8, s32)	src/game/ov093/btlv_scu.c
-src/game/ov093/btlv_core.c	1052	BTLV_SCU_ProcNamePlateAt	ret	s32 (struct BtlvScu*, u32)	void (struct BtlvScu*, u32)	src/game/ov093/btlv_scu.c
-src/game/ov093/btlv_core.c	1056	BTLV_SCU_IsNamePlateHiddenAt	ret	s32 (struct BtlvScu*, u32)	void (struct BtlvScu*, u32)	src/game/ov093/btlv_scu.c
-src/game/ov093/btlv_core.c	1058	BTLV_SCU_RefreshNamePlateAt	width	void (struct BtlvScu*, u32)	void (struct BtlvScu*, u8)	src/game/ov093/btlv_scu.c
-src/game/ov093/btlv_core.c	1060	BTLV_SCU_ProcNamePlateMosaicAt	ret	s32 (struct BtlvScu*, u32)	void (struct BtlvScu*, u32)	src/game/ov093/btlv_scu.c
+src/game/ov093/btlv_core.c	1050	BTLV_SCU_StartAbilityPlate	sign,width	void (struct BtlvScu*, u32, u32)	void (struct BtlvScu*, u8, s32)	src/game/ov093/btlv_scu.c
+src/game/ov093/btlv_core.c	1052	BTLV_SCU_ProcAbilityPlateAt	ret	s32 (struct BtlvScu*, u32)	void (struct BtlvScu*, u32)	src/game/ov093/btlv_scu.c
+src/game/ov093/btlv_core.c	1056	BTLV_SCU_IsAbilityPlateHiddenAt	ret	s32 (struct BtlvScu*, u32)	void (struct BtlvScu*, u32)	src/game/ov093/btlv_scu.c
+src/game/ov093/btlv_core.c	1058	BTLV_SCU_RefreshAbilityPlateAt	width	void (struct BtlvScu*, u32)	void (struct BtlvScu*, u8)	src/game/ov093/btlv_scu.c
+src/game/ov093/btlv_core.c	1060	BTLV_SCU_ProcAbilityPlateMosaicAt	ret	s32 (struct BtlvScu*, u32)	void (struct BtlvScu*, u32)	src/game/ov093/btlv_scu.c
 src/game/ov093/btlv_core.c	1081	BTLV_SCD_PollCounterTouch	ret	s32 (struct BtlvAuxView*)	void (struct BtlvAuxView*)	src/game/ov095/btlv_scd.c
 src/game/ov093/btlv_core.c	1096	BTLV_SCU_StartFadeIn	count	void (struct BtlvScu*)	void ()	src/game/ov093/btlv_scu.c
 src/game/ov093/btlv_core.c	1100	BTLV_SCU_GetWaitState	count	s32 (struct BtlvScu*)	s32 ()	src/game/ov093/btlv_scu.c
-src/game/ov093/btlv_scu.c	302	BTL_CLIENT_IsMainStepActive	pointee	u32 (struct BtlClient*)	u32 (BtlClient*)	src/game/ov093/btl_client.c
+src/game/ov093/btlv_scu.c	302	BTL_CLIENT_IsRemoteStepActive	pointee	u32 (struct BtlClient*)	u32 (BtlClient*)	src/game/ov093/btl_client.c
 src/game/ov093/btlv_scu.c	305	STRBUF_Create	ret,sign	struct MsgBuf* (s32, s32)	struct Strbuf* (u32, u32)	src/game/arm9/strbuf.c
 src/game/ov093/btlv_scu.c	351	BTL_MSG_FormatArgs	pointee,width	void (struct MsgBuf*, u32, u32, ...)	void (struct Strbuf*, u16, u32, ...)	src/game/ov093/btl_msg.c
 src/game/ov093/btlv_scu.c	375	PRINTSYS_PrintStreamCallBack	pointee,ptrint,ret	struct PrintStream* (struct BmpWin*, s16, s16, struct MsgBuf*, void*, s32, void*, u32, u32, u16, u32)	struct TextPrinter* (struct BmpWin*, s16, s16, struct Strbuf*, struct GfFont*, s32, struct Tcbl*, u32, u32, u16, @fnptr)	src/game/arm9/printsys.c
@@ -3233,7 +3233,7 @@ src/game/ov102/irc_compatible_menu.c	436	CLACT_AddActorSurfacePos	pointee	void (
 src/game/ov103/irc_compatible_touch_test.c	359	BG_SYS_ClearGraphicsMemory	sign	void (s32)	void (u32)	src/game/arm9/bg_sys.c
 src/game/ov103/irc_compatible_touch_test.c	360	BG_SYS_SetVramBanks	pointee	void (void*)	void (struct DispVram*)	src/game/arm9/bg_sys.c
 src/game/ov103/irc_compatible_touch_test.c	361	BG_SYS_SetLcdSwap	ret,sign	s32 (s32)	void (u32)	src/game/arm9/bg_sys.c
-src/game/ov103/irc_compatible_touch_test.c	362	BG_SYS_ResetSubDisplay	count,ret	s32 (s32)	void ()	src/game/arm9/bg_sys.c
+src/game/ov103/irc_compatible_touch_test.c	362	BG_SYS_DispOn	count,ret	s32 (s32)	void ()	src/game/arm9/bg_sys.c
 src/game/ov103/irc_compatible_touch_test.c	363	BG_SYS_ClearMainPlanes	count	void (s32)	void ()	src/game/arm9/bg_sys.c
 src/game/ov103/irc_compatible_touch_test.c	370	BG_SYS_SetGraphicsMode	pointee	void (void*)	void (struct DispConfig*)	src/game/arm9/bg_sys.c
 src/game/ov103/irc_compatible_touch_test.c	371	BG_SYS_InitBgLayer	pointee	void (u32, void*, u32)	void (u32, struct BgTemplate*, u32)	src/game/arm9/bg_sys.c
@@ -3929,7 +3929,7 @@ src/game/ov123/gsync_state.c	262	DWC_RAP_SetErrorHookCallback	ptrint,sign	void (
 src/game/ov123/gsync_state.c	345	SAVE_CONTROL_LoadExtraSaveWithBuffer	ptrint,ret,sign,width	s32 (s32, s32, u16, s32, s32)	u32 (struct SaveControl*, u32, u8, void*, u32)	src/game/arm9/save_control.c
 src/game/ov123/gsync_state.c	371	TPOKE_DATA_Create	ret	void* (s32)	struct Tpoke* (s32)	src/game/arm9/tpoke_data.c
 src/game/ov123/gsync_state.c	373	POKE_TOOL_GetPersonalParam	ret,sign,width	s32 (u16, s32, s32)	u32 (u16, u16, u32)	src/game/arm9/poke_tool.c
-src/game/ov123/gsync_state.c	377	TPOKE_DATA_IsRecordKindTwo	pointee,width	s32 (u32, void*, u16, u16, s32)	s32 (u32, struct Container*, u32, u32, u16)	src/game/arm9/tpoke_data.c
+src/game/ov123/gsync_state.c	377	TPOKE_DATA_IsBigModel	pointee,width	s32 (u32, void*, u16, u16, s32)	s32 (u32, struct Container*, u32, u32, u16)	src/game/arm9/tpoke_data.c
 src/game/ov123/gsync_state.c	381	SYMBOL_SAVE_WriteRecord	pointee,width	void (void*, u16, u16, u8, s32, u8, u32)	void (struct SymbolSave*, u16, u16, u8, u8, u8, u32)	src/game/arm9/symbol_save.c
 src/game/ov123/gsync_state.c	383	TPOKE_Delete	pointee	void (void*)	void (struct Tpoke*)	src/game/arm9/tpoke_data.c
 src/game/ov123/gsync_state.c	423	RECORD_AddOne	pointee	u32 (struct Sub02008C20Obj*, s32)	u32 (struct RecordBlock*, s32)	src/game/arm9/record.c
@@ -4186,7 +4186,7 @@ src/game/ov135/worldtrade_list.c	139	CLACT_CreateActor	pointee	struct Actor* (vo
 src/game/ov135/worldtrade_list.c	146	BMP_WIN_Create	ret,width	u32 (u32, u32, u32, u32, u8, u8, u8)	struct BmpWin* (u32, u32, u32, u8, u8, u8, u8)	src/game/arm9/bmp_win.c
 src/game/ov135/worldtrade_list.c	225	WORLDTRADE_UpdateTaskMenuYesNo	pointee	s32 (char*)	s32 (struct Work*)	src/game/ov135/worldtrade.c
 src/game/ov135/worldtrade_list.c	227	WORLDTRADE_CloseTaskMenu	pointee	void (char*)	void (struct Work*)	src/game/ov135/worldtrade.c
-src/game/ov135/worldtrade_list.c	229	BMP_MENUWORK_DrawWindowBorder	pointee	void (void*, u32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
+src/game/ov135/worldtrade_list.c	229	BMP_MENUWORK_ClearWindowBorder	pointee	void (void*, u32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
 src/game/ov135/worldtrade_list.c	243	WORLDTRADE_SetActorSurfacePos	ptrint,width	void (void*, s32, s32)	void (u32, u16, u16)	src/game/ov135/worldtrade.c
 src/game/ov135/worldtrade_list.c	256	TOUCHPANEL_HitTrg	pointee	s32 (void*)	s32 (TouchHitTable*)	src/game/arm9/touchpanel.c
 src/game/ov135/worldtrade_list.c	349	WORLDTRADE_ADAPTER_DeletePrintStream	pointee	void (struct Actor*)	void (struct Obj*)	src/game/ov135/worldtrade_adapter.c
@@ -4221,7 +4221,7 @@ src/game/ov135/worldtrade_search.c	313	WORLDTRADE_SetNextState	pointee	void (voi
 src/game/ov135/worldtrade_search.c	315	WORLDTRADE_SetStateAndReturn	pointee	void (void*, u32, u32)	void (struct Work*, u32, u32)	src/game/ov135/worldtrade.c
 src/game/ov135/worldtrade_search.c	319	WORLDTRADE_UpdateTaskMenuYesNo	pointee	s32 (char*)	s32 (struct Work*)	src/game/ov135/worldtrade.c
 src/game/ov135/worldtrade_search.c	321	WORLDTRADE_CloseTaskMenu	pointee	void (char*)	void (struct Work*)	src/game/ov135/worldtrade.c
-src/game/ov135/worldtrade_search.c	323	BMP_MENUWORK_DrawWindowBorder	pointee	void (void*, u32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
+src/game/ov135/worldtrade_search.c	323	BMP_MENUWORK_ClearWindowBorder	pointee	void (void*, u32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
 src/game/ov135/worldtrade_search.c	329	WORLDTRADE_INPUT_PrintStringAlignedLine	pointee,ptrint,ret	void (void*, void*, u32, u32, u32, u16, void*)	s32 (u8*, u32, u32, u32, u32, u16, u32)	src/game/ov135/worldtrade_input.c
 src/game/ov135/worldtrade_search.c	333	WORLDTRADE_SetActorSurfacePos	ptrint,width	void (void*, s32, s32)	void (u32, u16, u16)	src/game/ov135/worldtrade.c
 src/game/ov135/worldtrade_search.c	336	TOUCHPANEL_HitTrg	pointee	s32 (void*)	s32 (TouchHitTable*)	src/game/arm9/touchpanel.c
@@ -4255,7 +4255,7 @@ src/game/ov135/worldtrade_title.c	213	WORLDTRADE_UpdateTaskMenuYesNo	pointee	s32
 src/game/ov135/worldtrade_title.c	215	WORLDTRADE_CloseTaskMenu	pointee	void (char*)	void (struct Work*)	src/game/ov135/worldtrade.c
 src/game/ov135/worldtrade_title.c	230	TOUCHPANEL_HitTrg	pointee	s32 (void*)	s32 (TouchHitTable*)	src/game/arm9/touchpanel.c
 src/game/ov135/worldtrade_title.c	234	WORLDTRADE_OpenTaskMenuYesNoDefault	ptrint	void (u32, u32, u32, u32, u8)	void (struct Work*, u32, u32, u32, u8)	src/game/ov135/worldtrade.c
-src/game/ov136/mailsys.c	119	GFL_HEAP_GetHeapHeadChecked	ret,width	void (u16)	void* (u32)	src/game/arm9/gfl_heap_wrap.c
+src/game/ov136/mailsys.c	119	GFL_HEAP_IsHeapValidChecked	ret,width	void (u16)	void* (u32)	src/game/arm9/gfl_heap_wrap.c
 src/game/ov136/mailsys.c	124	STRBUF_Create	width	struct Strbuf* (u32, u16)	struct Strbuf* (u32, u32)	src/game/arm9/strbuf.c
 src/game/ov136/mailsys.c	146	GFL_USE_AddMainTask	other,ret,sign	void* (void*, void*, s32)	struct Tcb* (@fnptr, void*, u32)	src/game/arm9/gfl_use.c
 src/game/ov136/mailsys.c	152	PALANM_RequestFade	pointee,ptrint,ret,width	void (struct PalAnmSlot*, s32, s32, s32, s32, s32, s32, u32)	s32 (struct PaletteFade*, u16, u16, s16, u8, u8, u16, void*)	src/game/arm9/palanm.c
@@ -4525,7 +4525,7 @@ src/game/ov170/box2_seq.c	1105	PRINTSYS_PrintColor	pointee	void (void*, s16, s16
 src/game/ov170/box2_seq.c	1107	BMP_OAM_UploadChars	pointee	void (struct Obj*)	void (struct BmpOam*)	src/game/arm9/bmp_oam.c
 src/game/ov170/box2_seq.c	1109	BGWINFRM_ChangePalette	pointee	void (struct WinMgr*, u32, s32, s32, u8, u8, u8)	void (struct BgWinFrmWork*, u32, s32, s32, u8, u8, u8)	src/game/arm9/bgwinfrm.c
 src/game/ov170/box2_seq.c	1111	BMP_MENUWORK_DrawWindow	pointee,sign,width	void (void*, s32, s32, s32)	void (struct BmpWin*, s32, u16, u32)	src/game/arm9/bmp_menuwork.c
-src/game/ov170/box2_seq.c	1113	BMP_MENUWORK_DrawWindowBorder	pointee,sign	void (void*, s32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
+src/game/ov170/box2_seq.c	1113	BMP_MENUWORK_ClearWindowBorder	pointee,sign	void (void*, s32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
 src/game/ov170/box2_seq.c	1117	BOX2_UI_CreateBmpOam	pointee	void (char*)	void (struct BoxWork*)	src/game/ov170/box2_ui.c
 src/game/ov170/box2_seq.c	1127	BOX2_MAIN_GetDispVram	ret	u32 ()	void* ()	src/game/ov170/box2_main.c
 src/game/ov170/box2_seq.c	1129	CLACT_InitSystem	pointee,ptrint	void (struct Template*, u32, u32)	void (struct SysInit*, struct DispVramCfg*, u32)	src/game/arm9/clact.c
@@ -4613,7 +4613,7 @@ src/game/ov172/ctvt_call.c	414	BMP_WIN_Create	ret,width	u32 (u32, u32, u32, u32,
 src/game/ov172/ctvt_call.c	416	BMP_WIN_GetBmp	pointee,ret	void* (struct Descriptor*)	struct Bmp* (struct BmpWin*)	src/game/arm9/bmp_win.c
 src/game/ov172/ctvt_call.c	418	MSGDATA_AllocString	ret	void* (struct MsgBank*, u32)	struct Strbuf* (struct MsgBank*, u32)	src/game/arm9/msgdata.c
 src/game/ov172/ctvt_call.c	420	PRINTSYS_PrintQueColor	pointee,ptrint,width	void (void*, void*, s16, u32, void*, u32, u32)	void (struct PrintQueue*, struct Bmp*, u32, s16, struct Strbuf*, struct GfFont*, u16)	src/game/arm9/printsys.c
-src/game/ov172/ctvt_call.c	424	BMP_MENUWORK_DrawWindowBorder	pointee	void (void*, u32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
+src/game/ov172/ctvt_call.c	424	BMP_MENUWORK_ClearWindowBorder	pointee	void (void*, u32)	void (struct BmpWin*, u32)	src/game/arm9/bmp_menuwork.c
 src/game/ov172/ctvt_call.c	426	BMP_WIN_Delete	pointee	u32 (struct Descriptor*)	u32 (struct BmpWin*)	src/game/arm9/bmp_win.c
 src/game/ov172/ctvt_call.c	428	CTVT_CAMVIEW_RequestShutterSound1	pointee,ptrint	void (s32, char*)	void (void*, struct CtvtCamView*)	src/game/ov172/ctvt_camera.c
 src/game/ov172/ctvt_call.c	432	WIPE_SYS_Start	width	void (void*, u32, u32, u32, u32, u32, u32)	void (void*, u32, u32, u16, u32, u32, u32)	src/game/arm9/wipe.c
@@ -5521,13 +5521,13 @@ src/game/ov208/zukan_detail_area.c	556	ZUKAN_DETAIL_COMMON_DeletePaletteAnim	poi
 src/game/ov208/zukan_detail_area.c	558	TOWNMAP_GRH_FreeTownInfo	pointee	void (void*)	void (struct TownMapInfoRow*)	src/game/ov072/townmap_grh.c
 src/game/ov208/zukan_detail_area.c	564	ZUKAN_DETAIL_COMMON_LoadBgPaletteAlloc	ret	u32 (u16, u32, u8, u8, u8)	struct Ov208Win* (u16, u32, u8, u8, u8)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	567	ZUKAN_DETAIL_COMMON_CopyHwPalettesToSlots	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
-src/game/ov208/zukan_detail_area.c	569	ZUKAN_DETAIL_COMMON_StartFadeIn	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
+src/game/ov208/zukan_detail_area.c	569	ZUKAN_DETAIL_COMMON_SetBlack	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	572	ZUKAN_DETAIL_COMMON_StartBlendIn	ptrint	void (u32)	void (struct Ov208Blend*)	src/game/ov208/zukan_detail_common.c
-src/game/ov208/zukan_detail_area.c	574	ZUKAN_DETAIL_COMMON_StartFadeOut	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
+src/game/ov208/zukan_detail_area.c	574	ZUKAN_DETAIL_COMMON_StartFadeIn	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	578	ZUKAN_DETAIL_COMMON_IsBlendBusy	ptrint	s32 (u32)	s32 (struct Ov208Blend*)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	580	ZUKAN_DETAIL_COMMON_IsFadeBusy	ptrint	s32 (u32)	s32 (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	585	ZUKAN_DETAIL_COMMON_StartBlendOut	ptrint	void (u32)	void (struct Ov208Blend*)	src/game/ov208/zukan_detail_common.c
-src/game/ov208/zukan_detail_area.c	587	ZUKAN_DETAIL_COMMON_StartFadeOutAlt	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
+src/game/ov208/zukan_detail_area.c	587	ZUKAN_DETAIL_COMMON_StartFadeOut	ptrint	void (u32)	void (struct Ov208PalFade*)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	589	ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled	pointee	void (void*, s32)	void (struct Ov208Scene*, s32)	src/game/ov208/zukan_detail_touchbar.c
 src/game/ov208/zukan_detail_area.c	592	ZUKAN_DETAIL_COMMON_TickFlashEffect	ptrint	void (u32)	void (struct Ov208Win*)	src/game/ov208/zukan_detail_common.c
 src/game/ov208/zukan_detail_area.c	595	ZUKAN_DETAIL_COMMON_UpdateBlendFades	ptrint	void (u32, u32)	void (struct Ov208Blend*, struct Ov208Blend*)	src/game/ov208/zukan_detail_common.c

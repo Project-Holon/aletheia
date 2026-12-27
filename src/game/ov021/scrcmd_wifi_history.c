@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_wifi_history.c
  * unit:     yes
- * function: SCRCMD_FillPartnerCandidates, SCRCMD_CollectPartnersByLanguage, SCRCMD_GetPartnerCandidateHistoryIndex, SCRCMD_GetPartnerGreetingMessage, SCRCMD_CalcPartnerGreetingIndex, SCRCMD_SetPartnerWords, SCRCMD_GetWifiHistoryCountryCount, SCRCMD_GetWifiHistoryEntryCount, SCRCMD_MarkPartnerCandidate, SCRCMD_IsPartnerCandidateMarked, SCRCMD_SetWifiHistoryRatingLevel, SCRCMD_SetWifiHistoryGreetingSet, SCRCMD_GetWifiHistoryGreetingSet, SCRCMD_FillPartnerCandidatesFromScript, SCRCMD_GetPartnerGreetingMessageFromScript, SCRCMD_HasPlayerLanguage
+ * function: SCRCMD_FillPartnerCandidates, SCRCMD_CollectPartnersByNation, SCRCMD_GetPartnerCandidateHistoryIndex, SCRCMD_GetPartnerGreetingMessage, SCRCMD_CalcPartnerGreetingIndex, SCRCMD_SetPartnerWords, SCRCMD_GetWifiHistoryCountryCount, SCRCMD_GetWifiHistoryEntryCount, SCRCMD_MarkPartnerCandidate, SCRCMD_IsPartnerCandidateMarked, SCRCMD_SetWifiHistoryRatingLevel, SCRCMD_SetWifiHistoryGreetingSet, SCRCMD_GetWifiHistoryGreetingSet, SCRCMD_FillPartnerCandidatesFromScript, SCRCMD_GetPartnerGreetingMessageFromScript, SCRCMD_HasPlayerNation
  * address:  0x021CFC4C
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -56,11 +56,11 @@ struct WifiHistory;
 
 struct HistoryEntry;
 
-/* Up to five Wi-Fi history partners with the same language (16 bytes, synced with the save). */
+/* Up to five Wi-Fi history partners with the same nation (16 bytes, synced with the save). */
 #define PARTNER_CANDIDATE_MAX 5
 
 typedef struct PartnerCandidates {
-    u8 language;                              /* 0x00 */
+    u8 nation;                              /* 0x00 */
     u8 count;                                 /* 0x01 */
     u8 mode;                                  /* 0x02 */
     u8 viewId[PARTNER_CANDIDATE_MAX];         /* 0x03: trainer view of the partner */
@@ -120,9 +120,9 @@ enum {
 
 
 
-void SCRCMD_FillPartnerCandidates(struct GameSystem *gameSystem, int language, u32 mode);
+void SCRCMD_FillPartnerCandidates(struct GameSystem *gameSystem, int nation, u32 mode);
 
-void SCRCMD_CollectPartnersByLanguage(struct WifiHistory *history, PartnerCandidates *out, u32 language, u32 mode);
+void SCRCMD_CollectPartnersByNation(struct WifiHistory *history, PartnerCandidates *out, u32 nation, u32 mode);
 
 u8 SCRCMD_GetPartnerCandidateHistoryIndex(PartnerCandidates *candidates, u32 index);
 
@@ -150,37 +150,37 @@ int SCRCMD_FillPartnerCandidatesFromScript(struct ScriptVm *vm, struct ScrcmdWor
 
 int SCRCMD_GetPartnerGreetingMessageFromScript(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 
-int SCRCMD_HasPlayerLanguage(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
+int SCRCMD_HasPlayerNation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 
 /*
- * Fills the partner candidates in the save sync block for a language, or
- * clears them when the language is out of range.
+ * Fills the partner candidates in the save sync block for a nation, or
+ * clears them when the nation is out of range.
  */
-void SCRCMD_FillPartnerCandidates(struct GameSystem *gameSystem, int language, u32 mode)
+void SCRCMD_FillPartnerCandidates(struct GameSystem *gameSystem, int nation, u32 mode)
 {
     struct GameData *gameData = GAMESYSTEM_GetGameData(gameSystem);
     PartnerCandidates *candidates = (PartnerCandidates *)GAME_DATA_GetSaveSyncBlock(gameData);
 
-    if (language < 0xe9) {
-        SCRCMD_CollectPartnersByLanguage(WIFI_HISTORY_GetBlock(GAME_DATA_GetSaveControl(gameData)), candidates, language, mode);
+    if (nation < 0xe9) {
+        SCRCMD_CollectPartnersByNation(WIFI_HISTORY_GetBlock(GAME_DATA_GetSaveControl(gameData)), candidates, nation, mode);
         return;
     }
     SAVE_SYNC_Clear(candidates);
 }
 
-/* Collects up to five Wi-Fi history partners of one language into out. */
-void SCRCMD_CollectPartnersByLanguage(struct WifiHistory *history, PartnerCandidates *out, u32 language, u32 mode)
+/* Collects up to five Wi-Fi history partners of one nation into out. */
+void SCRCMD_CollectPartnersByNation(struct WifiHistory *history, PartnerCandidates *out, u32 nation, u32 mode)
 {
     int i;
 
-    out->language = language;
+    out->nation = nation;
     out->mode = mode;
     out->count = 0;
     for (i = 0; i < WIFI_HISTORY_ENTRY_COUNT; i++) {
         if ((u8)WIFI_HISTORY_GetEntryField(history, i, WIFI_HISTORY_FIELD_INFO) != 0) {
             struct HistoryEntry *entry = WIFI_HISTORY_GetEntry(history, i);
             u32 entryLanguage;
-            if (entry != 0 && (entryLanguage = MYSTATUS_GetNation((struct MyStatus *)entry), entryLanguage == language)) {
+            if (entry != 0 && (entryLanguage = MYSTATUS_GetNation((struct MyStatus *)entry), entryLanguage == nation)) {
                 u32 outfit = MYSTATUS_GetTrainerView((struct MyStatus *)entry);
                 if (outfit > 0xf) {
                     outfit = (MYSTATUS_GetSex((struct MyStatus *)entry) != 0) ? 0xf : 0xb;
@@ -231,7 +231,7 @@ int SCRCMD_GetPartnerGreetingMessage(struct WordSet *wordSet, struct GameSystem 
     outfitVariant = MYSTATUS_GetSex((struct MyStatus *)entry);
     tier = WIFI_HISTORY_GetEntryField(history, historyIndex, 4);
     trainerId = MYSTATUS_GetId((struct MyStatus *)entry);
-    if (NATION_AREA_GetAreaCount(((PartnerCandidates *)GAME_DATA_GetSaveSyncBlock(gameData))->language)) {
+    if (NATION_AREA_GetAreaCount(((PartnerCandidates *)GAME_DATA_GetSaveSyncBlock(gameData))->nation)) {
         isSpecialLanguage = 1;
     }
     return SCRCMD_CalcPartnerGreetingIndex(outfitVariant, trainerId, tier, variant, isSpecialLanguage);
@@ -265,14 +265,14 @@ void SCRCMD_SetPartnerWords(struct WordSet *wordSet, struct GameData *gameData, 
     struct WifiHistory *history;
     struct HistoryEntry *entry;
     u32 value;
-    u8 language;
+    u8 nation;
 
     history = WIFI_HISTORY_GetBlock(GAME_DATA_GetSaveControl(gameData));
-    language = ((PartnerCandidates *)GAME_DATA_GetSaveSyncBlock(gameData))->language;
+    nation = ((PartnerCandidates *)GAME_DATA_GetSaveSyncBlock(gameData))->nation;
     entry = WIFI_HISTORY_GetEntry(history, historyIndex);
-    WORDSET_SetSlotFromMsgE7(wordSet, 0, language);
-    if (NATION_AREA_GetAreaCount(language)) {
-        WORDSET_SetSlotFromKeyedMessage(wordSet, 1, language, MYSTATUS_GetArea((struct MyStatus *)entry));
+    WORDSET_SetSlotFromMsgE7(wordSet, 0, nation);
+    if (NATION_AREA_GetAreaCount(nation)) {
+        WORDSET_SetSlotFromKeyedMessage(wordSet, 1, nation, MYSTATUS_GetArea((struct MyStatus *)entry));
     }
     WORDSET_SetSlotMyStatus(wordSet, 3, GAME_DATA_GetMyStatus(gameData));
     WORDSET_SetSlotSpeciesName(wordSet, 5, WIFI_HISTORY_GetEntryField(history, historyIndex, 0));
@@ -284,8 +284,8 @@ void SCRCMD_SetPartnerWords(struct WordSet *wordSet, struct GameData *gameData, 
     }
     WORDSET_SetSlotNumber(wordSet, 8, value, 3, 0, PM_LANG_HALF_WIDTH_DIGITS);
     WORDSET_SetSlotSpeciesName(wordSet, 9, WIFI_HISTORY_GetEntryField(history, historyIndex, 1));
-    language = WIFI_HISTORY_GetEntryField(history, historyIndex, 2);
-    WORDSET_SetSlotFromMsg2B(wordSet, 10, language);
+    nation = WIFI_HISTORY_GetEntryField(history, historyIndex, 2);
+    WORDSET_SetSlotFromMsg2B(wordSet, 10, nation);
 }
 
 /* Script command: stores the number of countries in the Wi-Fi history, looked up with the argument. */
@@ -401,18 +401,18 @@ int SCRCMD_GetWifiHistoryGreetingSet(struct ScriptVm *vm, struct ScrcmdWork *cmd
     return 0;
 }
 
-/* Script command: fills the partner candidates for a language and mode read from the script. */
+/* Script command: fills the partner candidates for a nation and mode read from the script. */
 int SCRCMD_FillPartnerCandidatesFromScript(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
     struct GameSystem *gameSystem;
-    u16 language;
+    u16 nation;
     u16 mode;
 
     SCRCMD_WORK_GetScriptWork(cmdWork);
     gameSystem = SCRCMD_WORK_GetGameSystem(cmdWork);
-    language = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
+    nation = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
     mode = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
-    SCRCMD_FillPartnerCandidates(gameSystem, language, mode);
+    SCRCMD_FillPartnerCandidates(gameSystem, nation, mode);
     return 0;
 }
 
@@ -437,8 +437,8 @@ int SCRCMD_GetPartnerGreetingMessageFromScript(struct ScriptVm *vm, struct Scrcm
     return 0;
 }
 
-/* Script command: stores 1 when the player's language value is set. */
-int SCRCMD_HasPlayerLanguage(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
+/* Script command: stores 1 when the player's nation value is set. */
+int SCRCMD_HasPlayerNation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
     u16 *resultVar = SCRIPT_WORK_ReadWorkPointer(vm, cmdWork);
 

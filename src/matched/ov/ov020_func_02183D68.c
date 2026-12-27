@@ -18,7 +18,7 @@
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   func_02008B08  0x02008B08  thumb
  *   func_02008B20  0x02008B20  thumb
- *   PALANM_StartTimer  0x02021444  thumb
+ *   PALANM_StartPlayTimer  0x02021444  thumb
  *   EVENT_MAPCHANGE_AddPresetMail  0x02185F6C  thumb  ov020
  *   func_0208068C  0x0208068C  arm
  *   MIi_CpuClearFast  0x02082AC0  arm
@@ -42,7 +42,7 @@ extern void EVENT_MAPCHANGE_InitUnionInfo(int a);
 extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern struct Sub02008AECObj *func_02008B08(void *sys);
 extern void func_02008B20(struct Sub02008AECObj *obj);
-extern void PALANM_StartTimer(void);
+extern void PALANM_StartPlayTimer(void);
 extern void EVENT_MAPCHANGE_AddPresetMail(int a);
 extern void func_0208068C(int a);
 extern void MIi_CpuClearFast(int v, u32 a, u32 b);
@@ -59,7 +59,7 @@ int EVENT_MAPCHANGE_CreateNewGameStartEvent(int a)
     ZONEDATA_SetGameStartLocation(r4 + 2);
     EVENT_MAPCHANGE_InitUnionInfo(a);
     func_02008B20(func_02008B08(GAME_DATA_GetSaveControl((struct Big *)r4[1])));
-    PALANM_StartTimer();
+    PALANM_StartPlayTimer();
     EVENT_MAPCHANGE_AddPresetMail(r4[1]);
     func_0208068C(0x1ff);
     MIi_CpuClearFast(0, 0x1a << 22, 0x29 << 14);

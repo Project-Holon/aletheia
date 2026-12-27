@@ -1,7 +1,7 @@
 /*
  * file:     scimain.c
  * unit:     yes
- * function: scInitialize, scShutdown, scThink, scGetSessionId, scGetConnectionId, scSetSessionId, scCreateSession, scSetReportIntention, scSubmitReport, scCreateReport, scReportBeginGlobalData, scReportBeginPlayerData, scReportBeginTeamData, scReportBeginNewPlayer, scReportEnd, scReportSetPlayerData, scReportAddIntValue, scReportAddByteValue, scDestroyReport, scCleanupServiceUrl
+ * function: scInitialize, scShutdown, scThink, scGetSessionId, scGetConnectionId, scSetSessionId, scCreateSession, scSetReportIntention, scSubmitReport, scCreateReport, scReportBeginGlobalData, scReportBeginPlayerData, scReportBeginTeamData, scReportBeginNewPlayer, scReportEnd, scReportSetPlayerData, scReportAddIntValue, scReportAddByteValue, scDestroyReport, scGetServiceUrl
  * address:  0x021DF9D8
  * region:   ov175
  * compiler: dsi/1.1p1
@@ -311,8 +311,8 @@ int scDestroyReport(SCIReport *theReport)
     return sciDestroyReport(theReport);
 }
 
-/* scCleanupServiceUrl (name guessed): tail call to sciGetServiceUrl. */
-char *scCleanupServiceUrl(void)
+/* scGetServiceUrl (name guessed): tail call to sciGetServiceUrl. */
+char *scGetServiceUrl(void)
 {
     return sciGetServiceUrl();
 }

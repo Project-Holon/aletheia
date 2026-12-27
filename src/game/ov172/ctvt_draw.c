@@ -71,7 +71,7 @@
  *   PRINTSYS_PrintQueColor 0x0201C724 thumb
  *   STRBUF_Delete 0x02045808 arm
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   COMM_TVT_SYS_GetEndRequested  0x021BE0D0  thumb  ov172
  *   TOUCHPANEL_GetPointTrg 0x02035D20 arm
  *   TOUCHPANEL_GetPointCont 0x02035CB8 arm
@@ -363,7 +363,7 @@ void CTVT_DRAW_Exit(CtvtWork *work, CtvtDrawScene *scene)
     }
     win = 0;
     GFL_NET_RefreshWmIconAtTopRight(0, heapId);
-    BMP_MENUWORK_DrawWindowBorder(scene->helpWin, 0);
+    BMP_MENUWORK_ClearWindowBorder(scene->helpWin, 0);
     win = scene->helpWin;
     BMP_WIN_ClearScreen(win);
     BG_SYS_PushTile(BMP_WIN_GetBgLayer(win));
@@ -963,7 +963,7 @@ void CTVT_DRAW_ShowHelp(CtvtWork *work, CtvtDrawScene *scene, int page)
     oldWin = scene->helpWin;
     if (oldWin != 0) {
         PRINTSYS_QUE_Clear(printQue);
-        BMP_MENUWORK_DrawWindowBorder(scene->helpWin, 2);
+        BMP_MENUWORK_ClearWindowBorder(scene->helpWin, 2);
         BMP_WIN_ClearScreen(scene->helpWin);
     }
     scene->helpPage = page;

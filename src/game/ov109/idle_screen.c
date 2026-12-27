@@ -35,7 +35,7 @@
  *   ARC_UTIL_UploadBgCharFromArchive  0x02049624  arm
  *   ARC_UTIL_UploadBgPaletteFromArchive  0x0204989C  arm
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   BG_SYS_SetLcdSwap  0x0204363C  arm
  *   FADE_Start  0x0204E720  arm
  *   UI_Update  0x02034F5C  arm
@@ -111,7 +111,7 @@ void IDLE_SCREEN_Run(void)
     ARC_UTIL_UploadBgCharFromArchive(0x16, 1, 2, 0, 0, 0, 1);
     ARC_UTIL_UploadBgPaletteFromArchive(0x16, 2, 2, 0, 0, 0, 1);
     ARC_UTIL_UploadPaletteFromArchiveWhole(0x16, 0, 0, 0, 0x100, 1);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_SetLcdSwap(0);
     FADE_Start(0xC, 0x10, 0, 2);
     for (;;) {

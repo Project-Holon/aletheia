@@ -65,7 +65,7 @@
  *   INTRUDE_GetMonolithLevel  0x0200BF10  thumb
  *   MSGDATA_ReadString  0x02045CAC  arm
  *   GPOWER_GetActiveIdByType  0x02010EB4  thumb
- *   GPOWER_GetMinutesLeftByType  0x02010EC0  thumb
+ *   GPOWER_GetSecondsLeftByType  0x02010EC0  thumb
  */
 #include "../types.h"
 
@@ -153,7 +153,7 @@ void GPOWER_EVENT_FreeListWork(GPowerListWork *work);
 int GPOWER_EVENT_FlashMain(struct GameEvent *event, int *seq, void *work);
 void GPOWER_EVENT_RestoreParty(struct GameSystem *gameSystem, struct WordSet *wordSet, int powerType);
 int GPOWER_EVENT_ListMain(struct GameEvent *event, int *seq, void *work);
-void GPOWER_EVENT_PrintPowerRow(GPowerListWork *work, struct Strbuf *templateStr, u32 powerId, int minutes, u8 row);
+void GPOWER_EVENT_PrintPowerRow(GPowerListWork *work, struct Strbuf *templateStr, u32 powerId, int seconds, u8 row);
 void GPOWER_EVENT_PrintPowerList(GPowerListWork *work);
 
 struct GameEvent *GPOWER_EVENT_CreateActivateEvent(struct GameSystem *gameSystem, void *paramArg)
@@ -320,11 +320,11 @@ int GPOWER_EVENT_ListMain(struct GameEvent *event, int *seq, void *workPtr)
     return 0;
 }
 
-void GPOWER_EVENT_PrintPowerRow(GPowerListWork *work, struct Strbuf *templateStr, u32 powerId, int minutes, u8 row)
+void GPOWER_EVENT_PrintPowerRow(GPowerListWork *work, struct Strbuf *templateStr, u32 powerId, int seconds, u8 row)
 {
     WORDSET_SetSlotFromMsgA0(work->wordSet, 0, powerId);
-    WORDSET_SetSlotNumber(work->wordSet, 1, minutes / 60, 2, 1, GPOWER_EVENT_NUMBER_HALFWIDTH);
-    WORDSET_SetSlotNumber(work->wordSet, 2, minutes % 60, 2, 2, GPOWER_EVENT_NUMBER_HALFWIDTH);
+    WORDSET_SetSlotNumber(work->wordSet, 1, seconds / 60, 2, 1, GPOWER_EVENT_NUMBER_HALFWIDTH);
+    WORDSET_SetSlotNumber(work->wordSet, 2, seconds % 60, 2, 2, GPOWER_EVENT_NUMBER_HALFWIDTH);
     WORDSET_CopyTaggedText(work->wordSet, work->lineStr, templateStr);
     FIELD_MSGBG_InfoMsgWinPrintStr((struct FieldMsgWin *)work->infoMsgWin, 8, (u16)(row << 4), work->lineStr);
 }
@@ -333,7 +333,7 @@ void GPOWER_EVENT_PrintPowerList(GPowerListWork *work)
 {
     u8 powerIds[13];
     u8 order[13];
-    u16 minutesLeft[13];
+    u16 secondsLeft[13];
     struct GPowerSave *gpowerSave;
     u8 powerId;
     u8 i;
@@ -358,7 +358,7 @@ void GPOWER_EVENT_PrintPowerList(GPowerListWork *work)
         order[i] = i;
         powerId = (int)GPOWER_GetActiveIdByType((u8)i);
         if (powerId != GPOWER_ID_NONE) {
-            minutesLeft[count] = GPOWER_GetMinutesLeftByType(i);
+            secondsLeft[count] = GPOWER_GetSecondsLeftByType(i);
             powerIds[count] = powerId;
             count++;
         }
@@ -366,7 +366,7 @@ void GPOWER_EVENT_PrintPowerList(GPowerListWork *work)
 
     for (i = 0; i < count - 1; i++) {
         for (j = count - 1; j > i; j--) {
-            if (minutesLeft[order[j - 1]] > minutesLeft[order[j]]) {
+            if (secondsLeft[order[j - 1]] > secondsLeft[order[j]]) {
                 swapTmp = order[j];
                 order[j] = order[j - 1];
                 order[j - 1] = swapTmp;
@@ -375,6 +375,6 @@ void GPOWER_EVENT_PrintPowerList(GPowerListWork *work)
     }
 
     for (i = 0; i < count; i++) {
-        GPOWER_EVENT_PrintPowerRow(work, work->templateStr, powerIds[order[i]], minutesLeft[order[i]], i + 4);
+        GPOWER_EVENT_PrintPowerRow(work, work->templateStr, powerIds[order[i]], secondsLeft[order[i]], i + 4);
     }
 }

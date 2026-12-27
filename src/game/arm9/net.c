@@ -1,7 +1,7 @@
 /*
  * file:     net.c
  * unit:     yes
- * function: GFL_NET_SetupHeaps, GFL_NET_StartSession, GFL_NET_GetRunState, GFL_NET_IsSessionNull, GFL_NET_EndSession, GFL_NET_Exit, GFL_NET_ClearExitFlag, GFL_NET_GetScanResult, GFL_NET_GetScanResultMac, GFL_NET_Main, GFL_NET_RequestDisconnect, GFL_NET_ConnectMacAddressParent, GFL_NET_ConnectMacAddressChild, GFL_NET_BeaconScanStart, GFL_NET_StartByNetType, GFL_NET_StartChangeoverEx, GFL_NET_SetGameKindOverride, GFL_NET_IRC_WIRELESS_GetMacAddress, GFL_NET_IRC_WIRELESS_SetSessionParam, GFL_NET_IRC_WIRELESS_Exit, GFL_NET_StartChangeoverChild, GFL_NET_EndDeviceWrapper, GFL_NET_StartChangeoverParent, GFL_NET_SetDeviceModeIfRunning, GFL_NET_SetChangeoverModeWrapper, GFL_NET_IRC_WIRELESS_Step, GFL_NET_IRC_WIRELESS_SetRetryRequest, GFL_NET_IRC_WIRELESS_GetRetryCount, GFL_NET_SetLinkTimeout, GFL_NET_GetHandleNetID, GFL_NET_GetNegotiationNum, GFL_NET_IsConnectMember, GFL_NET_SetAcceptConnection, GFL_NET_IsIdle, GFL_NET_SetIconPos, GFL_NET_IsNetTypeBeacon, GFL_NET_IsNetTypeWifi, GFL_NET_RefreshWmIcon, GFL_NET_RefreshWmIconAtTopRight, GFL_NET_IsParentAid, GFL_NET_IsHandleReady, GFL_NET_SendToHandle, GFL_NET_SendData, GFL_NET_SendDataMask, GFL_NET_ResetSendQueue, GFL_NET_IsSendQueueEntryOfHandle, GFL_NET_StartTimingSync, GFL_NET_CheckTimingSync, GFL_NET_SetGameKind, GFL_NET_GetGameKind, GFL_NET_GetWifiUserData, GFL_NET_GetFriendList, GFL_NET_GetFriendListNum, GFL_NET_SetWaitMode, GFL_NET_GetUserArg, GFL_NET_SetUserArg, GFL_NET_GetMaxConnectNum, GFL_NET_GetChildSendSize, GFL_NET_GetParentSendSize, GFL_NET_CallDeviceReadyFunc, GFL_NET_CallErrorStateFunc, GFL_NET_CallStateChangeFunc, GFL_NET_GetSession, GFL_NET_GetInitParam, GFL_NET_SetAutoExit, GFL_NET_SetLoginOption, GFL_NET_AllocAligned, GFL_NET_FreeAligned, GFL_NET_SetIrcParams, GFL_NET_GetIrcParams, GFL_NET_CopyInitParam, GFL_NET_ClearBeaconCallbacks, GFL_NET_CheckError, GFL_NET_RefreshWmIconAt, GFL_NET_RefreshWmIconAtOrigin, GFL_NET_SetErrorCheckEnabled
+ * function: GFL_NET_SetupHeaps, GFL_NET_StartSession, GFL_NET_GetRunState, GFL_NET_IsSessionNull, GFL_NET_EndSession, GFL_NET_Exit, GFL_NET_ClearExitFlag, GFL_NET_GetScanResult, GFL_NET_GetScanResultMac, GFL_NET_Main, GFL_NET_RequestDisconnect, GFL_NET_ConnectMacAddressParent, GFL_NET_ConnectMacAddressWithoutScan, GFL_NET_BeaconScanStart, GFL_NET_StartByNetType, GFL_NET_StartChangeoverEx, GFL_NET_SetGameKindOverride, GFL_NET_IRC_WIRELESS_GetMacAddress, GFL_NET_IRC_WIRELESS_SetSessionParam, GFL_NET_IRC_WIRELESS_Exit, GFL_NET_StartChangeoverChild, GFL_NET_StartAutoSearch, GFL_NET_StartChangeoverParent, GFL_NET_SetDeviceModeIfRunning, GFL_NET_SetChangeoverModeWrapper, GFL_NET_IRC_WIRELESS_Step, GFL_NET_IRC_WIRELESS_SetRetryRequest, GFL_NET_IRC_WIRELESS_GetRetryCount, GFL_NET_SetLinkTimeout, GFL_NET_GetHandleNetID, GFL_NET_GetNegotiationNum, GFL_NET_IsConnectMember, GFL_NET_SetAcceptConnection, GFL_NET_IsIdle, GFL_NET_SetIconPos, GFL_NET_IsNetTypeBeacon, GFL_NET_IsNetTypeWifi, GFL_NET_RefreshWmIcon, GFL_NET_RefreshWmIconAtTopRight, GFL_NET_IsParentAid, GFL_NET_IsHandleReady, GFL_NET_SendToHandle, GFL_NET_SendData, GFL_NET_SendDataMask, GFL_NET_ResetSendQueue, GFL_NET_IsSendQueueEntryOfHandle, GFL_NET_StartTimingSync, GFL_NET_CheckTimingSync, GFL_NET_SetGameKind, GFL_NET_GetGameKind, GFL_NET_GetWifiUserData, GFL_NET_GetFriendList, GFL_NET_GetFriendListNum, GFL_NET_SetWaitMode, GFL_NET_GetUserArg, GFL_NET_SetUserArg, GFL_NET_GetMaxConnectNum, GFL_NET_GetChildSendSize, GFL_NET_GetParentSendSize, GFL_NET_CallDeviceReadyFunc, GFL_NET_CallErrorStateFunc, GFL_NET_CallStateChangeFunc, GFL_NET_GetSession, GFL_NET_GetInitParam, GFL_NET_SetAutoExit, GFL_NET_SetLoginOption, GFL_NET_AllocAligned, GFL_NET_FreeAligned, GFL_NET_SetIrcParams, GFL_NET_GetIrcParams, GFL_NET_SetInitParam, GFL_NET_ClearBeaconCallbacks, GFL_NET_CheckError, GFL_NET_RefreshWmIconAt, GFL_NET_RefreshWmIconAtOrigin, GFL_NET_SetErrorCheckEnabled
  * address:  0x0203CB34
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -67,7 +67,7 @@
  *   GFL_NET_STATE_SetChangeoverMode 0x0203BD30 arm
  *   GFL_NET_STATE_Exit 0x0203BF9C arm
  *   GFL_NET_STATE_ClearExitFlag 0x0203BFF0 arm
- *   GFL_NET_STATE_EndDevice 0x0203C010 arm
+ *   GFL_NET_STATE_StartAutoSearch 0x0203C010 arm
  *   GFL_NET_STATE_WifiEnterLoginDefault 0x0203C3B4 arm
  *   GFL_NET_STATE_WifiLogout 0x0203C774 arm
  *   GFL_NET_STATE_SetAutoExit 0x0203C8E8 arm
@@ -177,7 +177,7 @@ void GFL_NET_RequestDisconnect(void);
 
 void GFL_NET_ConnectMacAddressParent(void *context);
 
-void GFL_NET_ConnectMacAddressChild(void *context);
+void GFL_NET_ConnectMacAddressWithoutScan(void *context);
 
 void GFL_NET_BeaconScanStart(void);
 
@@ -195,7 +195,7 @@ void GFL_NET_IRC_WIRELESS_Exit(void);
 
 void GFL_NET_StartChangeoverChild(GFLNetUserFunc changeoverParam);
 
-void GFL_NET_EndDeviceWrapper(int unused);
+void GFL_NET_StartAutoSearch(int unused);
 
 void GFL_NET_StartChangeoverParent(GFLNetUserFunc changeoverParam);
 
@@ -293,7 +293,7 @@ void GFL_NET_SetIrcParams(u32 paramA, u32 paramB);
 
 void GFL_NET_GetIrcParams(u32 *outParamA, u32 *outParamB);
 
-void GFL_NET_CopyInitParam(void *dst);
+void GFL_NET_SetInitParam(void *src);
 
 void GFL_NET_ClearBeaconCallbacks(void);
 
@@ -627,7 +627,7 @@ void GFL_NET_ConnectMacAddressParent(void *context)
  * Tail wrapper: connect to the child at context (flag 0), the twin of
  * GFL_NET_ConnectMacAddressParent.
  */
-void GFL_NET_ConnectMacAddressChild(void *context)
+void GFL_NET_ConnectMacAddressWithoutScan(void *context)
 {
     GFL_NET_STATE_ConnectMacAddress(context, 0);
 }
@@ -698,10 +698,10 @@ void GFL_NET_StartChangeoverChild(GFLNetUserFunc changeoverParam)
     GFL_NET_STATE_StartChangeover(GFL_NET_GetSession()->init.heapId, changeoverParam, 1);
 }
 
-void GFL_NET_EndDeviceWrapper(int unused)
+void GFL_NET_StartAutoSearch(int unused)
 {
     GFL_NET_GetSession();
-    GFL_NET_STATE_EndDevice();
+    GFL_NET_STATE_StartAutoSearch();
 }
 
 void GFL_NET_StartChangeoverParent(GFLNetUserFunc changeoverParam)
@@ -1269,9 +1269,9 @@ void GFL_NET_GetIrcParams(u32 *outParamA, u32 *outParamB)
 /*
  * Copies 0x70 bytes from the net context into the destination.
  */
-void GFL_NET_CopyInitParam(void *dst)
+void GFL_NET_SetInitParam(void *src)
 {
-    MI_CpuCopy8(dst, GFL_NET_GetSession(), 0x70);
+    MI_CpuCopy8(src, GFL_NET_GetSession(), 0x70);
 }
 
 /*

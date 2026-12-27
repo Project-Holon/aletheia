@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   BTLV_CORE_InitInputWork  0x021EAA00  thumb  ov093
+ *   BTLV_CORE_ShowRotateScreen  0x021EAA00  thumb  ov093
  *   BTL_CLIENT_StartTimeLimit  0x021CE068  thumb  ov093
  *   BTL_CLIENT_PollTimeLimitReady  0x021CE08C  thumb  ov093
  *   BTLV_CORE_CancelWindowModeSelect  0x021EAA5C  thumb  ov093
@@ -22,7 +22,7 @@
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 typedef signed char s8; typedef signed short s16; typedef signed int s32;
 
-extern void BTLV_CORE_InitInputWork(u8 *p, u8 v);
+extern void BTLV_CORE_ShowRotateScreen(u8 *p, u8 v);
 extern void BTL_CLIENT_StartTimeLimit(u8 *p);
 extern int BTL_CLIENT_PollTimeLimitReady(u8 *p);
 extern void BTLV_CORE_CancelWindowModeSelect(u8 *o);
@@ -36,7 +36,7 @@ int BTL_CLIENT_StepWindowModeSelect(u8 *p, int *st)
 
     switch (*st) {
     case 0:
-        BTLV_CORE_InitInputWork(((struct Obj01892 *)p)->f54, p[0xc4]);
+        BTLV_CORE_ShowRotateScreen(((struct Obj01892 *)p)->f54, p[0xc4]);
         BTL_CLIENT_StartTimeLimit(p);
         *st = *st + 1;
         break;

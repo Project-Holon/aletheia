@@ -1,5 +1,5 @@
 /*
- * function: GPOWER_GetSelectedMinutesLeft
+ * function: GPOWER_GetSelectedSecondsLeft
  * address:  0x02010EEC
  * packet:   pkt_02010EEC
  * region:   arm9
@@ -20,8 +20,8 @@
  * counter is read as u32.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GPOWER_GetSelectedMinutesLeft.c \
- *       --func GPOWER_GetSelectedMinutesLeft --addr 0x02010EEC --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/GPOWER_GetSelectedSecondsLeft.c \
+ *       --func GPOWER_GetSelectedSecondsLeft --addr 0x02010EEC --cc 1.1p1 --thumb
  */
 
 typedef unsigned char  u8;
@@ -32,7 +32,7 @@ extern u32 g_021461E8[];
 
 extern u32 _u32_div_f(u32 a, u32 b);
 
-int GPOWER_GetSelectedMinutesLeft(void)
+int GPOWER_GetSelectedSecondsLeft(void)
 {
     u8 idx = g_02146228[0x1c];
     u32 v;

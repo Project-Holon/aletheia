@@ -1,5 +1,5 @@
 /*
- * function: TPOKE_DATA_IsRecordKindTwo
+ * function: TPOKE_DATA_IsBigModel
  * address:  0x0202A19C
  * packet:   pkt_0202A19C
  * region:   arm9
@@ -21,7 +21,7 @@ typedef unsigned int   u32;
 extern u32  TPOKE_DATA_GetEntryIndex(u8 *p, u32 key, u32 v2, u32 v3);
 extern int TPOKE_DATA_GetRecordPtr(int a0, int a1);
 
-int TPOKE_DATA_IsRecordKindTwo(u32 a, u32 *p, u32 c, u32 d, u16 e)
+int TPOKE_DATA_IsBigModel(u32 a, u32 *p, u32 c, u32 d, u16 e)
 {
     int i = TPOKE_DATA_GetEntryIndex((u8 *)p, c, d, e);
     u8 *r = (u8 *)TPOKE_DATA_GetRecordPtr((int)p, *(u16 *)((u8 *)*p + i * 8 + 6));

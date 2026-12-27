@@ -1,7 +1,7 @@
 /*
  * file:     intro_msg.c
  * unit:     yes
- * function: INTRO_MSG_Create, INTRO_MSG_Delete, INTRO_MSG_SetMsgBank, INTRO_MSG_Main, INTRO_MSG_PrintText, INTRO_MSG_DrawWindowBorder, INTRO_MSG_GetPrintState, INTRO_MSG_UpdatePrint, INTRO_MSG_InitMenuDesc, INTRO_MSG_CreateMenuList, INTRO_MSG_DrawMenuList, INTRO_MSG_MainMenuList, INTRO_MSG_GetMenuChoice, INTRO_MSG_GetWordSet, INTRO_MSG_StartTimeIcon, INTRO_MSG_DeleteTimeIcon
+ * function: INTRO_MSG_Create, INTRO_MSG_Delete, INTRO_MSG_SetMsgBank, INTRO_MSG_Main, INTRO_MSG_PrintText, INTRO_MSG_ClearWindowBorder, INTRO_MSG_GetPrintState, INTRO_MSG_UpdatePrint, INTRO_MSG_InitMenuDesc, INTRO_MSG_CreateMenuList, INTRO_MSG_DrawMenuList, INTRO_MSG_MainMenuList, INTRO_MSG_GetMenuChoice, INTRO_MSG_GetWordSet, INTRO_MSG_StartTimeIcon, INTRO_MSG_DeleteTimeIcon
  * address:  0x021BF0A0
  * region:   ov204
  * compiler: dsi/1.1p1
@@ -49,7 +49,7 @@
  *   TCBL_Main 0x020310C4 arm
  *   PRINTSYS_QUE_Main 0x0201C4E4 thumb
  *   MSGDATA_ReadString 0x02045CAC arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   PRINTSYS_PrintStreamGetState 0x0201CE30 thumb
  *   KEY_GetCont  0x0203630C  arm
  *   TOUCHPANEL_GetCont  0x02035C38  arm
@@ -273,7 +273,7 @@ void INTRO_MSG_Main(u8*p);
 
 void INTRO_MSG_PrintText(char *p, void *a, int flag);
 
-void INTRO_MSG_DrawWindowBorder(u8*p);
+void INTRO_MSG_ClearWindowBorder(u8*p);
 
 u32 INTRO_MSG_GetPrintState(u8*p);
 
@@ -377,7 +377,7 @@ void INTRO_MSG_PrintText(char *p, void *a, int flag)
     BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(desc));
 }
 
-void INTRO_MSG_DrawWindowBorder(u8*p){IntroMsgWork *work=(IntroMsgWork*)p;BMP_MENUWORK_DrawWindowBorder(work->textWin,0);}
+void INTRO_MSG_ClearWindowBorder(u8*p){IntroMsgWork *work=(IntroMsgWork*)p;BMP_MENUWORK_ClearWindowBorder(work->textWin,0);}
 
 u32 INTRO_MSG_GetPrintState(u8*p){IntroMsgWork *work=(IntroMsgWork*)p;void *a=work->printStream;if(a==0){return 2;}else{return PRINTSYS_PrintStreamGetState(a);}}
 
@@ -528,7 +528,7 @@ void INTRO_MSG_DrawMenuList(char *p)
 {
     IntroMsgWork *work = (IntroMsgWork *)p;
     char *block = (char *)&work->menu;
-    BMP_MENUWORK_DrawWindowBorder(work->menuWin, 0);
+    BMP_MENUWORK_ClearWindowBorder(work->menuWin, 0);
     BMP_Clear(BMP_WIN_GetBmp(work->menuWin), 0);
     BMP_WIN_TransferChars(work->menuWin);
     BMP_MENULIST_Delete(((struct IntroMsgMenu *)block)->list, 0, 0);

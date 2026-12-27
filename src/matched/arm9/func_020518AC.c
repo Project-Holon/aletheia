@@ -11,7 +11,7 @@
  *
  * symbols:
  *   SPL_EMITTER_LerpVec  0x02057EF8  arm
- *   SPL_EMITTER_InterpTarget  0x02057F8C  arm
+ *   SPL_EMITTER_PlaneHit  0x02057F8C  arm
  *   SPL_EMITTER_BuildFrame  0x020580A8  arm
  *   SPL_EMITTER_AddScaledVec  0x02058180  arm
  *   SPL_EMITTER_UpdateNode  0x02058204  arm
@@ -58,7 +58,7 @@ struct Obj;
 struct S;
 struct Src;
 extern void SPL_EMITTER_LerpVec(struct A *a, struct B *b);
-extern void SPL_EMITTER_InterpTarget(struct A *a, struct S *s, int unused, struct C *c);
+extern void SPL_EMITTER_PlaneHit(struct A *a, struct S *s, int unused, struct C *c);
 extern void SPL_EMITTER_BuildFrame(struct Obj *o, u8 *dst);
 extern void SPL_EMITTER_AddScaledVec(struct A *a, struct B *b, volatile int *c);
 extern void SPL_EMITTER_UpdateNode(struct Obj *o, struct Src *s, int *dst);
@@ -95,7 +95,7 @@ void *PARTICLE_EMITTER_FindBehaviorData(void *obj, int kind)
                 return e->data;
             break;
         case 4:
-            if (e->fn == (void *)SPL_EMITTER_InterpTarget)
+            if (e->fn == (void *)SPL_EMITTER_PlaneHit)
                 return e->data;
             break;
         case 5:

@@ -17,7 +17,7 @@
  *   ZUKAN_DETAIL_COMMON_SetBgScrollPacked  0x021BCA54  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_UnloadPokemonGraphics  0x021C2FEC  thumb
  *   ZUKAN_DETAIL_VOICE_ClearTimerWindow  0x021C32FC  thumb  ov208
- *   ZUKAN_DETAIL_VOICE_DeleteTimerWindow  0x021C3268  thumb  ov208
+ *   ZUKAN_DETAIL_VOICE_DeleteNameWindow  0x021C3268  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_NoOpC  0x021C337C  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_NoOpA  0x021C3374  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_DeleteNumberActors  0x021C2D88  thumb  ov208
@@ -43,7 +43,7 @@ extern void ZUKAN_DETAIL_COMMON_SetBgScrollPacked(u32 a, u32 packed);
 struct S;
 extern void ZUKAN_DETAIL_VOICE_UnloadPokemonGraphics(void *unused, struct S *p, u32 unused2, u32 i);
 extern void ZUKAN_DETAIL_VOICE_ClearTimerWindow(u16 *heap, u8 *p, int key);
-extern void ZUKAN_DETAIL_VOICE_DeleteTimerWindow(void *unused, char *p, void *a2);
+extern void ZUKAN_DETAIL_VOICE_DeleteNameWindow(void *unused, char *p, void *a2);
 extern void ZUKAN_DETAIL_VOICE_NoOpC(void *a0, void *st, void *a2);
 extern void ZUKAN_DETAIL_VOICE_NoOpA(void *a0, void *st, void *a2);
 extern void ZUKAN_DETAIL_VOICE_DeleteNumberActors(void *a0, u8 *st, void *a2);
@@ -69,7 +69,7 @@ u32 ZUKAN_DETAIL_VOICE_Exit(void *a0, u32 a1, void *a2, u8 *st, void *a4)
         ZUKAN_DETAIL_VOICE_UnloadPokemonGraphics(a2, (struct S *)st, (u32)a4, i);
     }
     ZUKAN_DETAIL_VOICE_ClearTimerWindow(a2, st, (int)a4);
-    ZUKAN_DETAIL_VOICE_DeleteTimerWindow(a2, (char *)st, a4);
+    ZUKAN_DETAIL_VOICE_DeleteNameWindow(a2, (char *)st, a4);
     ZUKAN_DETAIL_VOICE_NoOpC(a2, st, a4);
     ZUKAN_DETAIL_VOICE_NoOpA(a2, st, a4);
     ZUKAN_DETAIL_VOICE_DeleteNumberActors(a2, st, a4);

@@ -14,11 +14,11 @@
  *
  * Clears a mask out of the FIRST word of the channel-allocator global
  * (gNNSSndWaveOutState+0), a different word from SND_CHANNEL_UnlockChannels's +0x08 and from
- * NNS_SndWaveOutFreeChannel's +0x04.
+ * NNSi_SndWaveOutFreeAlarm's +0x04.
  *
  * The parameter is already a MASK, not an index: the image complements the
  * PARAMETER itself (`mvn r0, r0` at 0x020729A8) before the load, whereas
- * NNS_SndWaveOutFreeChannel's free-by-index complements a shifted 1 (`mvn r0, r2, lsl r0`).
+ * NNSi_SndWaveOutFreeAlarm's free-by-index complements a shifted 1 (`mvn r0, r2, lsl r0`).
  * That one instruction is the whole distinction between the two functions.
  *
  * NO PIN NEEDED: EXACT under both dsi/1.1p1 and ../2.0/sp2 (the base pool word

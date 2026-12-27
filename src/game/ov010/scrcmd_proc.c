@@ -356,7 +356,7 @@ extern struct PokemonParam *POKE_TOOL_Create(u32 species, u32 level, u64 otId, u
 #include "../arm9/msgdata.h"
 
 #ifdef __MWERKS__
-extern void SAVE_EVENT_Write(void *gameData, u32 mode, struct MyStatus *record, u32 eventId, u32 index); /* original prototype; the definition differs in argument width */
+extern void SAVE_EVENT_Write(void *mon, u32 mode, struct MyStatus *record, u32 eventId, u32 index); /* original prototype; the definition differs in argument width */
 #else
 #include "../arm9/save_event.h"
 #endif

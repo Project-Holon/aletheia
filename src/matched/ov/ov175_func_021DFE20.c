@@ -1,5 +1,5 @@
 /*
- * function: scCleanupServiceUrl
+ * function: scGetServiceUrl
  * address:  0x021DFE20
  * packet:   pkt_021DFE20
  * region:   ov175
@@ -18,7 +18,7 @@
 
 extern char *sciGetServiceUrl(void);
 
-void scCleanupServiceUrl(void)
+void scGetServiceUrl(void)
 {
     sciGetServiceUrl();
 }

@@ -19,7 +19,7 @@
  *   BTL_SERVER_FLOW_ProcDamageTargets 0x021C0D90 thumb ov093
  *   BTL_SERVER_FLOW_ProcDamageAbsorbRecovery 0x021C2048 thumb ov093
  *   BTL_SERVER_FLOW_ProcMoveAfterDamageEvents 0x021C1A54 thumb ov093
- *   BTL_SERVER_FLOW_PushPendingHpRecovery 0x021BFBD0 thumb ov093
+ *   BTL_SERVER_FLOW_PushMoveAnim 0x021BFBD0 thumb ov093
  */
 #include "../include/Obj00003.h"
 #include "../include/Obj04358.h"
@@ -38,7 +38,7 @@ extern u32 BTL_SERVER_FLOW_ProcMultiHitDamage(u8 *, u8 *, u8 *, u8 *, u32);
 extern u32 BTL_SERVER_FLOW_ProcDamageTargets(u8 *, u8 *, u8 *, u8 *, u32, u32 *, u32);
 extern void BTL_SERVER_FLOW_ProcDamageAbsorbRecovery(u8 *, u8 *, u32, u32);
 extern void BTL_SERVER_FLOW_ProcMoveAfterDamageEvents(u8 *, u8 *, u8 *, u8 *, u32, u32);
-extern void BTL_SERVER_FLOW_PushPendingHpRecovery(u8 *, u32, u8 *, u32);
+extern void BTL_SERVER_FLOW_PushMoveAnim(u8 *, u32, u8 *, u32);
 void BTL_SERVER_FLOW_ProcMoveHitTargets(u8 *p, u8 *q, u8 *a, u8 *b, u32 c, u32 d)
 {
     u32 result = 0;
@@ -65,6 +65,6 @@ void BTL_SERVER_FLOW_ProcMoveHitTargets(u8 *p, u8 *q, u8 *a, u8 *b, u32 c, u32 d
             s->a = 1;
             s->b = 1;
         }
-        BTL_SERVER_FLOW_PushPendingHpRecovery(p, ((struct Obj04358 *)q)->f0, *(u8 * *)&((struct Obj00003 *)p)->f4A8, out);
+        BTL_SERVER_FLOW_PushMoveAnim(p, ((struct Obj04358 *)q)->f0, *(u8 * *)&((struct Obj00003 *)p)->f4A8, out);
     }
 }

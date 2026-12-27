@@ -30,7 +30,7 @@
  *   g_renderState     0x02148B4C  data
  *   gTexImageParamCmd     0x020A82B8  data
  *   NNS_G3dGeBufferOP_N  0x0206DDA4  arm
- *   NNS_G3dGeResetGX  0x0206DE88  arm
+ *   NNS_G3dGetCurrentMtx  0x0206DE88  arm
  *   NNS_G3dGeFlushBuffer  0x0206DB80  arm
  *   G3X_GetClipMtx  0x0207DC98  arm
  *   NNS_G3dGlbGetInvCameraMtx  0x0206AAD4  arm
@@ -114,7 +114,7 @@ struct RS {
 };
 
 extern void NNS_G3dGeBufferOP_N(u32 cmd, const void *params, u32 n);
-extern void NNS_G3dGeResetGX(void *a, void *b);
+extern void NNS_G3dGetCurrentMtx(void *a, void *b);
 extern void NNS_G3dGeFlushBuffer(void);
 extern int  G3X_GetClipMtx(MtxFx44 *m);
 extern u32 *NNS_G3dGlbGetInvCameraMtx(void);
@@ -183,7 +183,7 @@ void NNSi_G3dFuncSbc_PRJMAP(RS *rs, u32 opt)
         MtxFx44 clip;
         u32 timing;
 
-        NNS_G3dGeResetGX(&m, 0);
+        NNS_G3dGetCurrentMtx(&m, 0);
         {
             u32 arg = 30;
             NNS_G3dGeBufferOP_N(0x13, &arg, 1);

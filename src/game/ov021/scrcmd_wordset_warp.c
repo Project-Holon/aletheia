@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_wordset_warp.c
  * unit:     yes
- * function: SCRCMD_BufferPlayerName, SCRCMD_BufferEntryCommon, SCRCMD_BufferItemName, SCRCMD_BufferItemNameAlt, SCRCMD_BufferItemNameWithCount, SCRCMD_BufferConvertedEntryName, SCRCMD_BufferGroupEntryName, SCRCMD_BufferCategoryEntryName, SCRCMD_BufferSpeciesNameCommon, SCRCMD_BufferSpeciesName, SCRCMD_BufferSpeciesEntryName, SCRCMD_BufferShortEntryName, SCRCMD_BufferPartyMonSpeciesName, SCRCMD_BufferPartyMonNickname, SCRCMD_BufferDaycareMonSpeciesName, SCRCMD_BufferDaycareMonNickname, SCRCMD_BufferNumber, SCRCMD_BufferPlaceName, SCRCMD_BufferEasyChatWord, SCRCMD_BufferGroupedEntryName, SCRCMD_BufferByteEntryNameA, SCRCMD_BufferByteEntryNameB, SCRCMD_BufferSignedEntryName, SCRCMD_BufferByteEntryCommon, SCRCMD_BufferMapEntryNameA, SCRCMD_BufferMapEntryNameB, SCRCMD_BufferBeaconPassByCount, SCRCMD_BufferBeaconThankedCount, SCRCMD_WarpToPosition, SCRCMD_WarpToPositionPlain, SCRCMD_WarpToPositionEvent, SCRCMD_WarpToPositionFixedExit, SCRCMD_WarpToFixedZone, SCRCMD_WarpToPosition3D, SCRCMD_WarpToRailLocation, SCRCMD_WarpToRailLocationWithTransition
+ * function: SCRCMD_BufferPlayerName, SCRCMD_BufferEntryCommon, SCRCMD_BufferItemName, SCRCMD_BufferItemNameAlt, SCRCMD_BufferItemNameWithCount, SCRCMD_BufferMachineMoveName, SCRCMD_BufferGroupEntryName, SCRCMD_BufferCategoryEntryName, SCRCMD_BufferSpeciesNameCommon, SCRCMD_BufferSpeciesName, SCRCMD_BufferSpeciesEntryName, SCRCMD_BufferShortEntryName, SCRCMD_BufferPartyMonSpeciesName, SCRCMD_BufferPartyMonNickname, SCRCMD_BufferDaycareMonSpeciesName, SCRCMD_BufferDaycareMonNickname, SCRCMD_BufferNumber, SCRCMD_BufferPlaceName, SCRCMD_BufferEasyChatWord, SCRCMD_BufferGroupedEntryName, SCRCMD_BufferByteEntryNameA, SCRCMD_BufferByteEntryNameB, SCRCMD_BufferPassPowerName, SCRCMD_BufferByteEntryCommon, SCRCMD_BufferTrainerClassName, SCRCMD_BufferMapEntryNameB, SCRCMD_BufferBeaconPassByCount, SCRCMD_BufferBeaconThankedCount, SCRCMD_WarpToPosition, SCRCMD_WarpToPositionPlain, SCRCMD_WarpToPositionEvent, SCRCMD_WarpToPositionFixedExit, SCRCMD_WarpToFixedZone, SCRCMD_WarpToPosition3D, SCRCMD_WarpToRailLocation, SCRCMD_WarpToRailLocationWithTransition
  * address:  0x021AF75C
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -132,7 +132,7 @@ int SCRCMD_BufferEntryCommon(ScriptVm *vm, ScrcmdWork *cmdWork, WordSetRegisterF
 int SCRCMD_BufferItemName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferItemNameAlt(ScriptVm *vm, ScrcmdWork *cmdWork);
 void SCRCMD_BufferItemNameWithCount(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_BufferConvertedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_BufferMachineMoveName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferGroupEntryName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferCategoryEntryName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferSpeciesNameCommon(ScriptVm *vm, ScrcmdWork *cmdWork, WordSetRegisterFn registerFn);
@@ -149,9 +149,9 @@ int SCRCMD_BufferEasyChatWord(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferGroupedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferByteEntryNameA(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferByteEntryNameB(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_BufferSignedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_BufferPassPowerName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferByteEntryCommon(ScriptVm *vm, ScrcmdWork *cmdWork, WordSetRegisterFn registerFn);
-int SCRCMD_BufferMapEntryNameA(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_BufferTrainerClassName(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferMapEntryNameB(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferBeaconPassByCount(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_BufferBeaconThankedCount(ScriptVm *vm, ScrcmdWork *cmdWork);
@@ -242,7 +242,7 @@ void SCRCMD_BufferItemNameWithCount(ScriptVm *vm, ScrcmdWork *cmdWork)
 #endif
 
 /* Script command: register the item name with the converted item value (slot byte, value). */
-int SCRCMD_BufferConvertedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_BufferMachineMoveName(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     WordSet *wordSet = SCRIPT_WORK_GetWordSet(SCRCMD_WORK_GetScriptWork(cmdWork));
     u8 slot = ScriptVm_ReadU8(vm);
@@ -434,7 +434,7 @@ int SCRCMD_BufferByteEntryNameB(ScriptVm *vm, ScrcmdWork *cmdWork)
 }
 
 /* The slot byte comes first, then the value; the word set is looked up last. */
-int SCRCMD_BufferSignedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_BufferPassPowerName(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     u8 slot = ScriptVm_ReadU8(vm);
     u32 entryIndex = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
@@ -445,7 +445,7 @@ int SCRCMD_BufferSignedEntryName(ScriptVm *vm, ScrcmdWork *cmdWork)
 
 #if LANGUAGE == LANGUAGE_JAPANESE
 /* Script command: register a map entry name (slot byte, one script value truncated to a byte). */
-int SCRCMD_BufferMapEntryNameA(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_BufferTrainerClassName(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     int slot = ScriptVm_ReadU8(vm);
     int entryIndex;
@@ -467,7 +467,7 @@ int SCRCMD_BufferByteEntryCommon(ScriptVm *vm, ScrcmdWork *cmdWork, WordSetRegis
     return 0;
 }
 
-int SCRCMD_BufferMapEntryNameA(ScriptVm *vm, ScrcmdWork *cmdWork) { return SCRCMD_BufferByteEntryCommon(vm, cmdWork, WORDSET_SetSlotFromMsgBF); }
+int SCRCMD_BufferTrainerClassName(ScriptVm *vm, ScrcmdWork *cmdWork) { return SCRCMD_BufferByteEntryCommon(vm, cmdWork, WORDSET_SetSlotFromMsgBF); }
 #if LANGUAGE == LANGUAGE_JAPANESE
 int SCRCMD_BufferMapEntryNameB(ScriptVm *vm, ScrcmdWork *cmdWork) { return SCRCMD_BufferByteEntryCommon(vm, cmdWork, WORDSET_SetSlotFromMsgBE); }
 #else

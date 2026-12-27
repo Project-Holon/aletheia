@@ -11,7 +11,7 @@
  *
  * symbols:
  *   WIFICLUB_LoadPickedRegulation  0x021BCBD8  thumb  ov099
- *   WIFICLUB_HasRuleViolation  0x021BDDF4  thumb  ov099
+ *   WIFICLUB_HasUsableParty  0x021BDDF4  thumb  ov099
  *   WIFICLUB_ShowStreamedMessage  0x021BAAB8  thumb  ov099
  *   WIFICLUB_SetPartnerNameWord  0x021BA874  thumb  ov099
  *   WIFICLUB_ResetTimeIcon  0x021BC090  thumb  ov099
@@ -23,7 +23,7 @@ typedef unsigned short u16;
 typedef unsigned long  u32;
 
 extern u32 WIFICLUB_LoadPickedRegulation(char *p, int m);
-extern int WIFICLUB_HasRuleViolation(char *p);
+extern int WIFICLUB_HasUsableParty(char *p);
 extern void WIFICLUB_ShowStreamedMessage(char *p, int a, int b);
 extern void WIFICLUB_SetPartnerNameWord(char *p, int id);
 extern void WIFICLUB_ResetTimeIcon(char *p);
@@ -39,7 +39,7 @@ int WIFICLUB_StateCheckRules(char *p, int v)
     } else {
         WIFICLUB_LoadPickedRegulation(p, 0);
     }
-    if (WIFICLUB_HasRuleViolation(p) == 0) {
+    if (WIFICLUB_HasUsableParty(p) == 0) {
         WIFICLUB_ShowStreamedMessage(p, 0x68, 0);
         ((struct Obj03732 *)p)->f1CC = 0x63;
         return v;

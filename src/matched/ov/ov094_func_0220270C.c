@@ -10,7 +10,7 @@
  * status:   EXACT
  * symbols:
  *   BTLV_INPUT_ClearButtonState  0x022056B4  thumb  ov094
- *   BTLV_INPUT_StartBgScrollTask  0x022043C0  thumb  ov094
+ *   BTLV_INPUT_StartBgZoomTask  0x022043C0  thumb  ov094
  *   BTLV_INPUT_StartBgScrollOffsetTask  0x02204960  thumb  ov094
  *   PALANM_RequestFade  0x0202173C  thumb
  *   func_02030734  0x02030734  arm
@@ -153,7 +153,7 @@ struct Slots;
 struct U16Vec;
 struct Work;
 extern void BTLV_INPUT_ClearButtonState(struct Main *m);
-extern void BTLV_INPUT_StartBgScrollTask(struct Main *m, int a1, int a2, int a3, int a4);
+extern void BTLV_INPUT_StartBgZoomTask(struct Main *m, int a1, int a2, int a3, int a4);
 extern void BTLV_INPUT_StartBgScrollOffsetTask(struct Main *m, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 extern int PALANM_RequestFade(void *, u16, u16, s16, u8, u8, u16, void *);
 extern int PALANM_RequestFadeOverwrite(void *, u16, u16, s16, u8, u8, u16, void *);
@@ -223,7 +223,7 @@ void BTLV_INPUT_ChangeScreen(char *s, int mode, void *arg)
     case 0:
         S_INT(0x70) = -1;
         if (S_INT(0x58) == 0) {
-            BTLV_INPUT_StartBgScrollTask((struct Main *)s, 0x3000, 0x3000, 0, 0x98);
+            BTLV_INPUT_StartBgZoomTask((struct Main *)s, 0x3000, 0x3000, 0, 0x98);
             BTLV_INPUT_StartBgScrollOffsetTask((struct Main *)s, -1, 0, 0, 0, 0, 2, 1);
             PALANM_RequestFade(S_PTR(0x64), 2, 3, 1, 12, 12, 0x842, S_PTR(0));
         } else {

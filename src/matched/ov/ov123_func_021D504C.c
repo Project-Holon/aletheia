@@ -10,7 +10,7 @@
  * symbols:
  *   MSGDATA_ReadString 0x02045CAC arm
  *   BG_SYS_ClearSlot 0x020414EC arm
- *   GSYNC_MENU_PrintMessageNoStream 0x021D4FAC thumb ov123
+ *   GSYNC_MENU_PrintStreamMessage 0x021D4FAC thumb ov123
  *   GSYNC_MENU_ChangeState 0x021D4244 thumb ov123
  *   GSYNC_MENU_PrintMessage 0x021D4EF0 thumb ov123
  *   GSYNC_MENU_RestartTimeIcon 0x021D4384 thumb ov123
@@ -37,7 +37,7 @@ extern int func_020071F0(struct Sub020071E4Ctrl *ctrl);
 extern void MSGDATA_ReadString(struct MsgBank *bank, u32 index, void *dest);
 extern void BG_SYS_ClearSlot(u32 i);
 extern void APP_TASKMENU_CloseMenu(struct TaskMenu *m);
-extern void GSYNC_MENU_PrintMessageNoStream(char *);
+extern void GSYNC_MENU_PrintStreamMessage(char *);
 extern void GSYNC_MENU_ChangeState(char *,void *,int);
 extern void GSYNC_MENU_PrintMessage(char *,int,int);
 extern void GSYNC_MENU_RestartTimeIcon(u8 *p);
@@ -51,7 +51,7 @@ void GSYNC_MENU_StateConfirmSelect(char *p)
         if (!APP_TASKMENU_GetCursorPos(((struct Obj00273 *)p)->f238)) {
             if (func_020071F0(GAME_DATA_GetSaveControl(((struct Obj00273 *)p)->f260))) {
                 MSGDATA_ReadString(((struct Obj00273 *)p)->f24,46,((struct Obj00273 *)p)->f38);
-                GSYNC_MENU_PrintMessageNoStream(p);
+                GSYNC_MENU_PrintStreamMessage(p);
                 GSYNC_MENU_ChangeState(p,GSYNC_MENU_StateWaitTouchAfterMessage,0x50d);
             } else {
                 MSGDATA_ReadString(((struct Obj00273 *)p)->f24,6,((struct Obj00273 *)p)->f38);

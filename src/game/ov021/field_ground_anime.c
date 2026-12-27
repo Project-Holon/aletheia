@@ -1,7 +1,7 @@
 /*
  * file:     field_ground_anime.c
  * unit:     yes
- * function: FIELD_GROUND_ANIME_Create, FIELD_GROUND_ANIME_Delete, FIELD_GROUND_ANIME_Update, FIELD_GROUND_ANIME_GetAnmEntry, FIELD_GROUND_ANIME_BindAnm, FIELD_GROUND_ANIME_UnbindAnm, FIELD_GROUND_ANIME_AnmSetInit, FIELD_GROUND_ANIME_AnmSetFree, FIELD_GROUND_ANIME_AnmSetUpdate, FIELD_GROUND_ANIME_AnmSetGetEntry, FIELD_GROUND_ANIME_AnmEntryInit, FIELD_GROUND_ANIME_AnmEntryFree, FIELD_GROUND_ANIME_AnmEntryBind, FIELD_GROUND_ANIME_AnmEntryUnbind, FIELD_GROUND_ANIME_AnmEntryUpdate, FIELD_GROUND_ANIME_TexAnmSetInit, FIELD_GROUND_ANIME_TexAnmSetFree, FIELD_GROUND_ANIME_TexAnmSetUpdate, FIELD_GROUND_ANIME_TexAnmInit, FIELD_GROUND_ANIME_TexAnmFree, FIELD_GROUND_ANIME_TexAnmUpdate, FIELD_GROUND_ANIME_TexAnmIsActive, FIELD_GROUND_ANIME_GetModelTexVramOffset, FIELD_GROUND_ANIME_GetTexSize, FIELD_GROUND_ANIME_GetTexData, FIELD_GROUND_ANIME_GetTexAnmKeyData, FIELD_GROUND_ANIME_GetTexAnmFile, FIELD_GROUND_ANIME_KeyTableGetKey, FIELD_GROUND_ANIME_KeyTableGetGroupCount, FIELD_GROUND_ANIME_KeyTableGetDuration, FIELD_GROUND_ANIME_KeyTableGetLastKeyFrame, FIELD_GROUND_ANIME_KeyTableUnpack, FIELD_GROUND_ANIME_GetEntryPos, FIELD_GROUND_ANIME_FreePlayerAcmd, FIELD_GROUND_ANIME_CreateA, FIELD_GROUND_ANIME_SetupStepsA, FIELD_GROUND_ANIME_MainA, FIELD_GROUND_ANIME_CreateB, FIELD_GROUND_ANIME_SetupStepsB, FIELD_GROUND_ANIME_MainB, FIELD_GROUND_ANIME_GetPlayerMoveMode, FIELD_GROUND_ANIME_GetPlayerPos, FIELD_GROUND_ANIME_GetEntryPosByMapKind, FIELD_GROUND_ANIME_GetGridEntryPos, FIELD_GROUND_ANIME_GetRailEntryPos, FIELD_GROUND_ANIME_GetCurrentStep, FIELD_GROUND_ANIME_GetNextStep, FIELD_GROUND_ANIME_AdvanceStep, FIELD_GROUND_ANIME_CreateBuildModel, FIELD_GROUND_ANIME_DeleteBuildModel, FIELD_GROUND_ANIME_IsBuildModelDone, FIELD_GROUND_ANIME_HasBuildModel, FIELD_GROUND_ANIME_PlayBuildModelForward, FIELD_GROUND_ANIME_PlayBuildModelReverse, FIELD_GROUND_ANIME_CallEnterEvent, FIELD_GROUND_ANIME_CallExitEvent, FIELD_GROUND_ANIME_ShouldPlayDoorSe
+ * function: FIELD_GROUND_ANIME_Create, FIELD_GROUND_ANIME_Delete, FIELD_GROUND_ANIME_Update, FIELD_GROUND_ANIME_GetAnmEntry, FIELD_GROUND_ANIME_BindAnm, FIELD_GROUND_ANIME_UnbindAnm, FIELD_GROUND_ANIME_AnmSetInit, FIELD_GROUND_ANIME_AnmSetFree, FIELD_GROUND_ANIME_AnmSetUpdate, FIELD_GROUND_ANIME_AnmSetGetEntry, FIELD_GROUND_ANIME_AnmEntryInit, FIELD_GROUND_ANIME_AnmEntryFree, FIELD_GROUND_ANIME_AnmEntryBind, FIELD_GROUND_ANIME_AnmEntryUnbind, FIELD_GROUND_ANIME_AnmEntryUpdate, FIELD_GROUND_ANIME_TexAnmSetInit, FIELD_GROUND_ANIME_TexAnmSetFree, FIELD_GROUND_ANIME_TexAnmSetUpdate, FIELD_GROUND_ANIME_TexAnmInit, FIELD_GROUND_ANIME_TexAnmFree, FIELD_GROUND_ANIME_TexAnmUpdate, FIELD_GROUND_ANIME_TexAnmIsActive, FIELD_GROUND_ANIME_GetModelTexVramOffset, FIELD_GROUND_ANIME_GetTexSize, FIELD_GROUND_ANIME_GetTexData, FIELD_GROUND_ANIME_GetTexAnmKeyData, FIELD_GROUND_ANIME_GetTexAnmFile, FIELD_GROUND_ANIME_KeyTableGetKey, FIELD_GROUND_ANIME_KeyTableGetGroupCount, FIELD_GROUND_ANIME_KeyTableGetDuration, FIELD_GROUND_ANIME_KeyTableGetLastKeyFrame, FIELD_GROUND_ANIME_KeyTableUnpack, FIELD_GROUND_ANIME_GetEntryPos, FIELD_GROUND_ANIME_FreePlayerAcmd, FIELD_GROUND_ANIME_CreateA, FIELD_GROUND_ANIME_SetupStepsA, FIELD_GROUND_ANIME_MainA, FIELD_GROUND_ANIME_CreateB, FIELD_GROUND_ANIME_SetupStepsB, FIELD_GROUND_ANIME_MainB, FIELD_GROUND_ANIME_GetPlayerDir, FIELD_GROUND_ANIME_GetPlayerPos, FIELD_GROUND_ANIME_GetEntryPosByMapKind, FIELD_GROUND_ANIME_GetGridEntryPos, FIELD_GROUND_ANIME_GetRailEntryPos, FIELD_GROUND_ANIME_GetCurrentStep, FIELD_GROUND_ANIME_GetNextStep, FIELD_GROUND_ANIME_AdvanceStep, FIELD_GROUND_ANIME_CreateBuildModel, FIELD_GROUND_ANIME_DeleteBuildModel, FIELD_GROUND_ANIME_IsBuildModelDone, FIELD_GROUND_ANIME_HasBuildModel, FIELD_GROUND_ANIME_PlayBuildModelForward, FIELD_GROUND_ANIME_PlayBuildModelSecond, FIELD_GROUND_ANIME_CallEnterEvent, FIELD_GROUND_ANIME_CallExitEvent, FIELD_GROUND_ANIME_ShouldPlayDoorSe
  * address:  0x021A7360
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -38,7 +38,7 @@
  *   GAME_EVENT_Create  0x020122C0  thumb
  *   GAME_EVENT_GetWork  0x020124E8  thumb
  *   GAME_DATA_GetBgmInfo  0x02012A30  thumb
- *   FIELD_GROUND_ANIME_GetPlayerMoveMode  0x021A80FC  thumb  ov021
+ *   FIELD_GROUND_ANIME_GetPlayerDir  0x021A80FC  thumb  ov021
  *   ENTRANCE_CAMERA_Create  0x021BDC94  thumb  ov021
  *   FIELD_GROUND_ANIME_GetPlayerPos  0x021A810C  thumb  ov021
  *   FIELD_GROUND_ANIME_CreateBuildModel  0x021A8214  thumb  ov021
@@ -249,7 +249,7 @@ typedef struct GroundAnimeWork {
     void *entrance;
     EntranceCameraRequest entranceRequest;
     u16 frameCounter;
-    u8 playerMoveMode;
+    u8 playerDir;
     u8 reserved1B;
     VecFx32 entryPos;
     void *buildModel;
@@ -344,7 +344,7 @@ int FIELD_GROUND_ANIME_MainA(struct GameEvent *task, int *state, void *work);
 void *FIELD_GROUND_ANIME_CreateB(GroundAnimeArgs *args);
 void FIELD_GROUND_ANIME_SetupStepsB(GroundAnimeWork *work);
 int FIELD_GROUND_ANIME_MainB(struct GameEvent *task, int *state, void *work);
-int FIELD_GROUND_ANIME_GetPlayerMoveMode(void *fieldMap);
+int FIELD_GROUND_ANIME_GetPlayerDir(void *fieldMap);
 void FIELD_GROUND_ANIME_GetPlayerPos(void *fieldMap, VecFx32 *out);
 void FIELD_GROUND_ANIME_GetEntryPosByMapKind(void *fieldMap, VecFx32 *out);
 void FIELD_GROUND_ANIME_GetGridEntryPos(void *fieldMap, VecFx32 *out);
@@ -357,7 +357,7 @@ void FIELD_GROUND_ANIME_DeleteBuildModel(GroundAnimeWork *work);
 int FIELD_GROUND_ANIME_IsBuildModelDone(GroundAnimeWork *work);
 int FIELD_GROUND_ANIME_HasBuildModel(GroundAnimeWork *work);
 void FIELD_GROUND_ANIME_PlayBuildModelForward(GroundAnimeWork *work);
-void FIELD_GROUND_ANIME_PlayBuildModelReverse(GroundAnimeWork *work);
+void FIELD_GROUND_ANIME_PlayBuildModelSecond(GroundAnimeWork *work);
 void FIELD_GROUND_ANIME_CallEnterEvent(void *task, GroundAnimeWork *work);
 void FIELD_GROUND_ANIME_CallExitEvent(void *task, GroundAnimeWork *work);
 int FIELD_GROUND_ANIME_ShouldPlayDoorSe(GroundAnimeWork *work);
@@ -911,7 +911,7 @@ void *FIELD_GROUND_ANIME_CreateA(GroundAnimeArgs *args)
     w->bgmInfo = GAME_DATA_GetBgmInfo(args->gameData);
     w->buildModel = 0;
     w->frameCounter = 0;
-    w->playerMoveMode = FIELD_GROUND_ANIME_GetPlayerMoveMode(args->fieldMap);
+    w->playerDir = FIELD_GROUND_ANIME_GetPlayerDir(args->fieldMap);
     w->stepIndex = 0;
     w->entrance = ENTRANCE_CAMERA_Create(args->fieldMap);
     w->entranceRequest.entranceType = args->enterEntranceParam;
@@ -935,7 +935,7 @@ void FIELD_GROUND_ANIME_SetupStepsA(GroundAnimeWork *w)
     args = w->args;
     fieldMap = args->fieldMap;
     if (FIELD_GROUND_ANIME_HasBuildModel(w) != 0) {
-        switch (FIELD_GROUND_ANIME_GetPlayerMoveMode(fieldMap)) {
+        switch (FIELD_GROUND_ANIME_GetPlayerDir(fieldMap)) {
         case 0:
         case 1:
         default:
@@ -970,7 +970,7 @@ void FIELD_GROUND_ANIME_SetupStepsA(GroundAnimeWork *w)
         w->steps[4] = 8;
         return;
     } else {
-        switch (FIELD_GROUND_ANIME_GetPlayerMoveMode(fieldMap)) {
+        switch (FIELD_GROUND_ANIME_GetPlayerDir(fieldMap)) {
         case 0:
         case 1:
         default:
@@ -1063,7 +1063,7 @@ int FIELD_GROUND_ANIME_MainA(struct GameEvent *task, int *state, void *workPtr)
         }
         break;
     case GROUND_A_PLAY_MODEL_REVERSE:
-        FIELD_GROUND_ANIME_PlayBuildModelReverse(work);
+        FIELD_GROUND_ANIME_PlayBuildModelSecond(work);
         *state = FIELD_GROUND_ANIME_GetNextStep(work);
         FIELD_GROUND_ANIME_AdvanceStep(work);
         break;
@@ -1110,7 +1110,7 @@ void *FIELD_GROUND_ANIME_CreateB(GroundAnimeArgs *args)
     work->bgmInfo = GAME_DATA_GetBgmInfo(args->gameData);
     work->buildModel = 0;
     work->frameCounter = 0;
-    work->playerMoveMode = FIELD_GROUND_ANIME_GetPlayerMoveMode(args->fieldMap);
+    work->playerDir = FIELD_GROUND_ANIME_GetPlayerDir(args->fieldMap);
     work->stepIndex = 0;
     work->entrance = ENTRANCE_CAMERA_Create(args->fieldMap);
     work->entranceRequest.entranceType = args->exitEntranceParam;
@@ -1262,7 +1262,7 @@ int FIELD_GROUND_ANIME_MainB(struct GameEvent *task, int *state, void *workPtr)
 }
 
 /* Movement mode of the player object (grid or rail), as a byte. */
-int FIELD_GROUND_ANIME_GetPlayerMoveMode(void *fieldMap)
+int FIELD_GROUND_ANIME_GetPlayerDir(void *fieldMap)
 {
     return (u8)FIELD_PLAYER_GetDirDisp(FIELDMAP_GetFieldPlayer(fieldMap));
 }
@@ -1385,7 +1385,7 @@ void FIELD_GROUND_ANIME_PlayBuildModelForward(GroundAnimeWork *work)
 }
 
 /* Starts the build model animation in reverse and plays its sound. */
-void FIELD_GROUND_ANIME_PlayBuildModelReverse(GroundAnimeWork *work)
+void FIELD_GROUND_ANIME_PlayBuildModelSecond(GroundAnimeWork *work)
 {
     u16 seId;
     if (FIELD_GROUND_ANIME_HasBuildModel(work)) {

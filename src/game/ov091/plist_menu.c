@@ -49,7 +49,7 @@
  *   BG_SYS_FillTileMap  0x020413B0  arm
  *   BMP_Clear  0x02043B5C  arm
  *   BMP_MENUWORK_DrawWindow  0x0201F73C  thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   APP_ICON_GetArchiveId  0x020275E4  thumb
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
  *   ARC_UTIL_LoadBgCharDataFromArchive  0x02049DB4  arm
@@ -798,7 +798,7 @@ void PLIST_MENU_UpdateLevelUp(PokelistWork *work)
         } break;
     case 5:
         if ((KEY_GetTrg() & 1) || (KEY_GetTrg() & 2) || TOUCHPANEL_GetTrg() == 1) {
-            work->inputStage = 6; GFL_USE_PlaySeDefaultVolume(0x547); BMP_WIN_ClearScreen((struct BmpWin *)DESC); BMP_MENUWORK_DrawWindowBorder((struct BmpWin *)DESC, 1); BMP_WIN_Delete((struct BmpWin *)DESC); work->descriptor = 0;
+            work->inputStage = 6; GFL_USE_PlaySeDefaultVolume(0x547); BMP_WIN_ClearScreen((struct BmpWin *)DESC); BMP_MENUWORK_ClearWindowBorder((struct BmpWin *)DESC, 1); BMP_WIN_Delete((struct BmpWin *)DESC); work->descriptor = 0;
         } break;
     case 6:
         result = POKE_TOOL_LearnLevelUpMove(work->selectedMon, &work->arg->levelUpCursor, work->heapId); PLIST_MESSAGE_CloseWindow(work, work->messageWindow);

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_INPUT_BgScrollTaskEnd",
+   "name": "BTLV_INPUT_BgZoomTaskEnd",
    "address": "0x022044A0",
    "kind": "game",
    "region": "ov094",

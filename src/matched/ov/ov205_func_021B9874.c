@@ -8,7 +8,7 @@
  * lang: c99
  * isa: thumb
  * status: EXACT
- * blocker: ARM9 0204363C is inside src/matched/arm9/unit_0204361C.c but omitted from function:. Owner must list BG_SYS_ResetSubDisplay,BG_SYS_SetLcdSwap,BG_SYS_GetMainVisiblePlanes and regenerate its shard. tu --suggest-split leaves this caller out.
+ * blocker: ARM9 0204363C is inside src/matched/arm9/unit_0204361C.c but omitted from function:. Owner must list BG_SYS_DispOn,BG_SYS_SetLcdSwap,BG_SYS_GetMainVisiblePlanes and regenerate its shard. tu --suggest-split leaves this caller out.
  * blocker: verified EXACT 28-byte ARM C copied from ov204_func_021BDC18.c, which cites wave62 B4 blocker-1.log:
  *   typedef unsigned short u16; typedef unsigned int u32;
  *   void BG_SYS_SetLcdSwap(u32 swap) {

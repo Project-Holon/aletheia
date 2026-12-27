@@ -16,7 +16,7 @@
  *   +0034  bl GAME_EVENT_Control   -> pkt_02012380
  *   +003A  bl GAME_COMM_Update   -> pkt_0202627C
  *   +0052  bl ISS_SYS_Update   -> pkt_0202B500
- *   +0058  bl PALANM_UpdateTimer   -> pkt_02021464
+ *   +0058  bl PALANM_UpdatePlayTimer   -> pkt_02021464
  *
  * Each reports `no witness outside 02011FCC..02012060`, i.e. the only branch
  * anywhere in the image reaching them is the call in this function, so the
@@ -48,7 +48,7 @@
  *   GAME_DATA_GetBgmInfo  0x02012A30  thumb
  *   FIELD_SOUND_SYSTEM_Update  0x02028A14  thumb
  *   ISS_SYS_Update  0x0202B500  thumb
- *   PALANM_UpdateTimer  0x02021464  thumb
+ *   PALANM_UpdatePlayTimer  0x02021464  thumb
  *   GFL_NET_ERR_ShowScreen  0x0200F7B8  thumb
  */
 #include "../include/Obj01458.h"
@@ -70,7 +70,7 @@ extern unsigned int PROCSYS_Main(void *p);
 extern unsigned int GAME_DATA_GetBgmInfo(const struct BigObj *p);
 extern void FIELD_SOUND_SYSTEM_Update(struct T *p);
 extern void ISS_SYS_Update(unsigned char *p);
-extern void PALANM_UpdateTimer(unsigned char *p);
+extern void PALANM_UpdatePlayTimer(unsigned char *p);
 extern u32 GFL_NET_ERR_ShowScreen(u32 a0);
 
 int GAMESYSTEM_Main(char *p)
@@ -87,7 +87,7 @@ int GAMESYSTEM_Main(char *p)
     ((struct Obj01458 *)p)->fC = PROCSYS_Main((void *)((struct Obj01458 *)p)->f8);
     FIELD_SOUND_SYSTEM_Update((struct T *)GAME_DATA_GetBgmInfo((const struct BigObj *)((struct Obj01458 *)p)->f1C));
     ISS_SYS_Update((unsigned char *)((struct Obj01458 *)p)->f2C);
-    PALANM_UpdateTimer((unsigned char *)((struct Obj01458 *)p)->f1C);
+    PALANM_UpdatePlayTimer((unsigned char *)((struct Obj01458 *)p)->f1C);
     if (GAME_DATA_IsWalkCountEnabled((const struct BigObj *)((struct Obj01458 *)p)->f1C) != 0)
         func_02035614(0x3c);
     if (((struct Obj01458 *)p)->fC == 2 || ((struct Obj01458 *)p)->fC == 0)

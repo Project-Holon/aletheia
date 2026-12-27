@@ -1,7 +1,7 @@
 /*
  * file:     mb_parent_sys.c
  * unit:     yes
- * function: MB_COMM_SYS_Init, MB_COMM_SYS_Exit, MB_COMM_SYS_Main, MB_COMM_SYS_VBlank, MB_COMM_SYS_VBlankRefreshBg, MB_COMM_SYS_VBlankRefreshBgStandalone, MB_COMM_SYS_InitDisplay, MB_COMM_SYS_ExitDisplay, MB_COMM_SYS_InitBgLayer, MB_COMM_SYS_LoadGraphics, MB_COMM_SYS_DrawTitle, MB_COMM_SYS_BuildGameStrings, MB_COMM_SYS_FreeGameStrings, MB_COMM_SYS_MainWireless, MB_COMM_SYS_StartParent, MB_COMM_SYS_MainRecruit, MB_COMM_SYS_WmEndCallback, MB_COMM_SYS_UpdateSaveState, MB_COMM_SYS_ResetHook, MB_COMM_SYS_FinishReceive, MB_COMM_SYS_RegisterReceivedMons, MB_COMM_SYS_NoOp, MB_COMM_SYS_MainSave, MB_COMM_SYS_MainChildFlow, MB_COMM_SYS_ShowTextPlane, MB_COMM_SYS_ProcInit, MB_COMM_SYS_ProcExit, MB_COMM_SYS_ProcMain
+ * function: MB_COMM_SYS_Init, MB_COMM_SYS_Exit, MB_COMM_SYS_Main, MB_COMM_SYS_VBlank, MB_COMM_SYS_VBlankScrollBg, MB_COMM_SYS_VBlankScrollBgStandalone, MB_COMM_SYS_InitDisplay, MB_COMM_SYS_ExitDisplay, MB_COMM_SYS_InitBgLayer, MB_COMM_SYS_LoadGraphics, MB_COMM_SYS_DrawTitle, MB_COMM_SYS_BuildGameStrings, MB_COMM_SYS_FreeGameStrings, MB_COMM_SYS_MainWireless, MB_COMM_SYS_StartParent, MB_COMM_SYS_MainRecruit, MB_COMM_SYS_WmEndCallback, MB_COMM_SYS_UpdateSaveState, MB_COMM_SYS_ResetHook, MB_COMM_SYS_FinishReceive, MB_COMM_SYS_RegisterReceivedMons, MB_COMM_SYS_NoOp, MB_COMM_SYS_MainSave, MB_COMM_SYS_MainChildFlow, MB_COMM_SYS_ShowTextPlane, MB_COMM_SYS_ProcInit, MB_COMM_SYS_ProcExit, MB_COMM_SYS_ProcMain
  * address:  0x021EE740
  * region:   ov107
  * compiler: dsi/1.1p1
@@ -486,8 +486,8 @@ void MB_COMM_SYS_Init(MbCommSysWork *p);
 void MB_COMM_SYS_Exit(MbCommSysWork *p);
 int MB_COMM_SYS_Main(MbCommSysWork *p);
 void MB_COMM_SYS_VBlank(struct TcbTask *unused0, void *unused1);
-void MB_COMM_SYS_VBlankRefreshBg(void *unused0);
-void MB_COMM_SYS_VBlankRefreshBgStandalone(void *unused0);
+void MB_COMM_SYS_VBlankScrollBg(void *unused0);
+void MB_COMM_SYS_VBlankScrollBgStandalone(void *unused0);
 void MB_COMM_SYS_InitDisplay(MbCommSysWork *p);
 void MB_COMM_SYS_ExitDisplay(MbCommSysWork *p);
 void MB_COMM_SYS_InitBgLayer(const void *bgTemplate, u32 layer, u32 mode);
@@ -538,9 +538,9 @@ void MB_COMM_SYS_Init(MbCommSysWork *p)
     }
     p->vblankTask = GFL_USE_AddMainTask(MB_COMM_SYS_VBlank, (void *)p, 8);
     if (!p->standalone) {
-        GFL_USE_SetVBlankHook(MB_COMM_SYS_VBlankRefreshBg, 0);
+        GFL_USE_SetVBlankHook(MB_COMM_SYS_VBlankScrollBg, 0);
     } else {
-        GFL_USE_SetVBlankHook(MB_COMM_SYS_VBlankRefreshBgStandalone, 0);
+        GFL_USE_SetVBlankHook(MB_COMM_SYS_VBlankScrollBgStandalone, 0);
         GFL_USE_CancelChangeAndPlayBgm(1154, 0xffff);
     }
     p->wmActive = 0;
@@ -882,7 +882,7 @@ void MB_COMM_SYS_VBlank(struct TcbTask *unused0, void *unused1)
 }
 
 /* VBlank hook, in-game mode: refreshes the BG planes of both engines every third frame. */
-void MB_COMM_SYS_VBlankRefreshBg(void *unused0)
+void MB_COMM_SYS_VBlankScrollBg(void *unused0)
 {
     if (gMbParentUi.vblankDivider > 1) {
         gMbParentUi.vblankDivider = 0;
@@ -899,7 +899,7 @@ void MB_COMM_SYS_VBlankRefreshBg(void *unused0)
  * volatile: 021EEF02 re-reads counter after 021EEF00 store.
  */
 /* VBlank hook, standalone mode: refreshes plane 5 of both engines every fifth frame. */
-void MB_COMM_SYS_VBlankRefreshBgStandalone(void *unused0)
+void MB_COMM_SYS_VBlankScrollBgStandalone(void *unused0)
 {
     gMbParentUi.vblankCounter++;
     if (gMbParentUi.vblankCounter >= 5) {

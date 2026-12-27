@@ -1,5 +1,5 @@
 /*
- * function: BTLV_EFFVM_CmdWaitFrames
+ * function: BTLV_EFFVM_CmdWaitEffects
  * address:  0x021FBCEC
  * packet:   pkt_ov094_021FBCEC
  * region:   ov094
@@ -23,7 +23,7 @@ extern u32 VM_GetU32(struct Cursor *p);
 extern void VM_SetWait(char *p, int val);
 extern int BTLV_EFFVM_IsAllIdle(void *, void *);
 
-int BTLV_EFFVM_CmdWaitFrames(void *a, char *s)
+int BTLV_EFFVM_CmdWaitEffects(void *a, char *s)
 {
     ((struct Obj13592 *)s)->f240 = VM_GetU32(a);
     VM_SetWait(a, (int)BTLV_EFFVM_IsAllIdle);

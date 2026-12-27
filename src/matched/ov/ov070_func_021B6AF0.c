@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_TryStartUse
+ * function: ITEMMENU_StartBicycle
  * address:  0x021B6AF0
  * packet:   pkt_ov070_021B6AF0
  * region:   ov070
@@ -32,7 +32,7 @@ extern void WORDSET_CopyTaggedText(struct WordSet *ws, void *dst, void *src);
 extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_ShowMessageThenWait(int p);
 
-u32 ITEMMENU_TryStartUse(u8 *p)
+u32 ITEMMENU_StartBicycle(u8 *p)
 {
     if (((struct Obj00002 *)p)->f848 == 0) {
         if (func_02028754(((struct Obj00002 *)p)->fC, 0)) {

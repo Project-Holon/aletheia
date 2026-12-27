@@ -11,7 +11,7 @@
  *
  * ARM tail call: ldr ip, =target; bx ip (mwcc's same-module tail call,
  * docs/idioms/tail-call-is-a-pool-word-and-bx.md).  The listing labels the
- * two-instruction body func_02072788 between NNS_SndBoot and
+ * two-instruction body func_02072788 between NNS_SndMain and
  * NNS_SndSetMasterPan; the C is the volume setter of nns_snd_system.c.
  *
  * symbols:

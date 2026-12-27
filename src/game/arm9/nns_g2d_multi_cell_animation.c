@@ -50,7 +50,7 @@
  *   NNS_G2dResetCellAnimation  0x02062F90  arm
  *   _u32_div_f          0x0209C2B0  arm
  *   NNS_G2dGetAnimSequenceByIdx       0x020627D8  arm
- *   NNS_G2dIsCellAnimationBoundingBox       0x02063030  arm
+ *   NNSi_G2dIsCellAnimationLoop       0x02063030  arm
  *   NNS_G2dSetSRTTranslate       0x020640DC  arm
  *   NNS_G2dGetMultiCellDataByIdx  0x020629E8  arm
  *   NNSi_G2dGetCellAnimationCurrentSequence   0x02062D40  arm
@@ -330,7 +330,7 @@ static inline void SetNodeDataToCellAnim_(CellAnim *pCellAnim, const HierData *p
     if (GetPlayMode(pNodeData) == 1) {
         const u32 animSeqLength = CalcTotal(pAnimSeq);
 
-        if (NNS_G2dIsCellAnimationBoundingBox((CellAnim *)(&pCellAnim->animCtrl))) {
+        if (NNSi_G2dIsCellAnimationLoop((CellAnim *)(&pCellAnim->animCtrl))) {
             const u32 frameToMove = (mcTotalFrame % animSeqLength);
             NNS_G2dTickCellAnimation(pCellAnim, (fx32)(frameToMove << 12));
         } else {
@@ -349,7 +349,7 @@ static inline void SetNodeDataToCellAnim_(CellAnim *pCellAnim, const HierData *p
  * { NNSG2dCellAnimation, bInited } array; otherwise a 0x28-byte node array
  * whose pContent is the cell animation.  Callees: NNS_G2dGetAnimSequenceByIdx
  * GetAnimSequenceByIdx, NNS_G2dSetCellAnimationSequence SetCellAnimationSequence,
- * NNS_G2dIsCellAnimationBoundingBox IsAnimCtrlLoopAnim, NNS_G2dTickCellAnimation TickCellAnimation,
+ * NNSi_G2dIsCellAnimationLoop IsAnimCtrlLoopAnim, NNS_G2dTickCellAnimation TickCellAnimation,
  * NNS_G2dSetSRTTranslate SrtcSetTrans.
  *
  * Closed in wave 12 by writing the library's own shape: ONE u16 counter at

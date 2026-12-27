@@ -1,7 +1,7 @@
 /*
  * file:     move_pokemon_save.c
  * unit:     yes
- * function: MOVE_POKEMON_SAVE_GetSize, MOVE_POKEMON_SAVE_GetBlock, MOVE_POKEMON_SAVE_Init, MOVE_POKEMON_SAVE_RollStartLocation, MOVE_POKEMON_SAVE_GetStartLocation, MOVE_POKEMON_SAVE_SetCommonArea, MOVE_POKEMON_SAVE_GetEntryState, MOVE_POKEMON_SAVE_SetEntryState, MOVE_POKEMON_SAVE_GetEntryLocation, MOVE_POKEMON_SAVE_SetEntryLocation, MOVE_POKEMON_SAVE_IsEntryActive, MOVE_POKEMON_SAVE_InitEntry, MOVE_POKEMON_SAVE_GetEntry, MOVE_POKEMON_SAVE_GetEntryField, MOVE_POKEMON_SAVE_SetEntryField, MOVE_POKEMON_SAVE_SetCooldown, MOVE_POKEMON_SAVE_TickCooldown, MOVE_POKEMON_SAVE_IsCooldownDone
+ * function: MOVE_POKEMON_SAVE_GetSize, MOVE_POKEMON_SAVE_GetBlock, MOVE_POKEMON_SAVE_Init, MOVE_POKEMON_SAVE_RollStartLocation, MOVE_POKEMON_SAVE_GetStartLocation, MOVE_POKEMON_SAVE_SetCommonArea, MOVE_POKEMON_SAVE_GetEntryState, MOVE_POKEMON_SAVE_SetEntryState, MOVE_POKEMON_SAVE_GetEntryLocation, MOVE_POKEMON_SAVE_SetEntryLocation, MOVE_POKEMON_SAVE_IsEntryActive, MOVE_POKEMON_SAVE_InitEntry, MOVE_POKEMON_SAVE_GetEntry, MOVE_POKEMON_SAVE_GetEntryField, MOVE_POKEMON_SAVE_SetEntryField, MOVE_POKEMON_SAVE_SetRepelStepCount, MOVE_POKEMON_SAVE_TickRepelStepCount, MOVE_POKEMON_SAVE_IsRepelDone
  * address:  0x0200D414
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -41,7 +41,7 @@ struct MovePokemonSave {
     u8  entryLocation[2];               /* +0x2C */
     u8  entryState[2];                  /* +0x2E */
     u8  startLocation;                  /* +0x30 */
-    volatile u8 moveCooldown;           /* +0x31 */
+    volatile u8 repelStepCount;           /* +0x31 */
     u8  pad32[2];
 };                                      /* 0x34 */
 
@@ -82,11 +82,11 @@ u32 MOVE_POKEMON_SAVE_GetEntryField(const struct MovePokemonEntry *pEntry, u32 f
 
 void MOVE_POKEMON_SAVE_SetEntryField(struct MovePokemonEntry *pEntry, u32 field, u32 value);
 
-void MOVE_POKEMON_SAVE_SetCooldown(struct MovePokemonSave *pSave, u8 cooldown);
+void MOVE_POKEMON_SAVE_SetRepelStepCount(struct MovePokemonSave *pSave, u8 cooldown);
 
-u32 MOVE_POKEMON_SAVE_TickCooldown(struct MovePokemonSave *pSave);
+u32 MOVE_POKEMON_SAVE_TickRepelStepCount(struct MovePokemonSave *pSave);
 
-u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct MovePokemonSave *pSave);
+u32 MOVE_POKEMON_SAVE_IsRepelDone(struct MovePokemonSave *pSave);
 
 /*
  * A whole translation unit, matched as one byte range.  Written from the
@@ -94,8 +94,8 @@ u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct MovePokemonSave *pSave);
  *
  *           MOVE_POKEMON_SAVE_GetStartLocation, MOVE_POKEMON_SAVE_SetCommonArea, MOVE_POKEMON_SAVE_GetEntryState, MOVE_POKEMON_SAVE_SetEntryState,
  *           MOVE_POKEMON_SAVE_GetEntryLocation, MOVE_POKEMON_SAVE_SetEntryLocation, MOVE_POKEMON_SAVE_IsEntryActive, MOVE_POKEMON_SAVE_InitEntry,
- *           MOVE_POKEMON_SAVE_GetEntry, MOVE_POKEMON_SAVE_GetEntryField, MOVE_POKEMON_SAVE_SetEntryField, MOVE_POKEMON_SAVE_SetCooldown,
- *           MOVE_POKEMON_SAVE_TickCooldown, MOVE_POKEMON_SAVE_IsCooldownDone
+ *           MOVE_POKEMON_SAVE_GetEntry, MOVE_POKEMON_SAVE_GetEntryField, MOVE_POKEMON_SAVE_SetEntryField, MOVE_POKEMON_SAVE_SetRepelStepCount,
+ *           MOVE_POKEMON_SAVE_TickRepelStepCount, MOVE_POKEMON_SAVE_IsRepelDone
  *
  * 392 bytes, 0x0200D414..0x0200D59C, 18 functions, sixteen of which carry no
  * label in the generated listing: everything here but the constructor and
@@ -120,11 +120,11 @@ u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct MovePokemonSave *pSave);
  *    the source wrote rather than a gap: without it the labels are 1..10 and
  *    this front end emits a compare chain instead of a table.  See
  *    docs/idioms/empty-switch-arms-are-what-make-the-table.md.
- *  - MOVE_POKEMON_SAVE_TickCooldown reads +0x31 three times and stores it once with the
+ *  - MOVE_POKEMON_SAVE_TickRepelStepCount reads +0x31 three times and stores it once with the
  *    address recomputed before each access, and nothing that leaves the field
  *    ordinary reproduces that: every spelling folds the three reads into one.
  *    Declaring it `volatile` keeps them, and it costs nothing in
- *    MOVE_POKEMON_SAVE_SetCooldown or MOVE_POKEMON_SAVE_IsCooldownDone, which touch it once each.  The same
+ *    MOVE_POKEMON_SAVE_SetRepelStepCount or MOVE_POKEMON_SAVE_IsRepelDone, which touch it once each.  The same
  *    reading as `volatile u16 unkE0` in src/matched/unit_0200C0E8.c.
  */
 u32 MOVE_POKEMON_SAVE_GetSize(void)
@@ -141,7 +141,7 @@ void MOVE_POKEMON_SAVE_Init(struct MovePokemonSave *pSave)
 {
     MI_CpuFill8(pSave, 0, sizeof(struct MovePokemonSave));
     pSave->startLocation = 0;
-    pSave->moveCooldown = 0;
+    pSave->repelStepCount = 0;
 }
 
 void MOVE_POKEMON_SAVE_RollStartLocation(void *saveControl)
@@ -267,25 +267,25 @@ void MOVE_POKEMON_SAVE_SetEntryField(struct MovePokemonEntry *pEntry, u32 field,
     }
 }
 
-void MOVE_POKEMON_SAVE_SetCooldown(struct MovePokemonSave *pSave, u8 cooldown)
+void MOVE_POKEMON_SAVE_SetRepelStepCount(struct MovePokemonSave *pSave, u8 cooldown)
 {
-    pSave->moveCooldown = cooldown;
+    pSave->repelStepCount = cooldown;
 }
 
-u32 MOVE_POKEMON_SAVE_TickCooldown(struct MovePokemonSave *pSave)
+u32 MOVE_POKEMON_SAVE_TickRepelStepCount(struct MovePokemonSave *pSave)
 {
-    if (pSave->moveCooldown != 0) {
-        pSave->moveCooldown = pSave->moveCooldown - 1;
-        if (pSave->moveCooldown == 0) {
+    if (pSave->repelStepCount != 0) {
+        pSave->repelStepCount = pSave->repelStepCount - 1;
+        if (pSave->repelStepCount == 0) {
             return 1;
         }
     }
     return 0;
 }
 
-u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct MovePokemonSave *pSave)
+u32 MOVE_POKEMON_SAVE_IsRepelDone(struct MovePokemonSave *pSave)
 {
-    if (pSave->moveCooldown == 0) {
+    if (pSave->repelStepCount == 0) {
         return 1;
     }
     return 0;

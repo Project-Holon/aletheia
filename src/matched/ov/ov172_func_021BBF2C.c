@@ -65,7 +65,7 @@
  *   BMP_WIN_GetBmp  0x02045770  arm  arm9
  *   BMP_WIN_Delete  0x020452E8  arm  arm9
  *   BG_SYS_ChangeScroll  0x02041EE4  arm  arm9
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb  arm9
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb  arm9
  *   BG_SYS_PushTile  0x020409B4  arm  arm9
  */
 typedef unsigned char  u8;
@@ -117,7 +117,7 @@ extern void APP_TASKMENU_WIN_Update(u8 *p);
 extern void GFL_USE_StopAllSe(void);
 extern void GFL_USE_PlaySeDefaultVolume(u32 id);
 extern void GFL_USE_PlaySeInSlot(void *arg, int i);
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 extern void BMP_WIN_ClearScreen(struct Descriptor *d);
 extern u8 BMP_WIN_GetBgLayer(struct Descriptor *p);
 extern void BG_SYS_PushTile(u32 index);
@@ -286,7 +286,7 @@ int CTVT_CALL_Update(void *a0, char *p)
                     B(i) = 0xff;
                 W(8) = 5;
                 B(3) = 0xff;
-                BMP_MENUWORK_DrawWindowBorder((void *)W(0x30), 1);
+                BMP_MENUWORK_ClearWindowBorder((void *)W(0x30), 1);
                 d = (struct Descriptor *)W(0x30);
                 BMP_WIN_ClearScreen(d);
                 BG_SYS_PushTile(BMP_WIN_GetBgLayer(d));
@@ -310,7 +310,7 @@ int CTVT_CALL_Update(void *a0, char *p)
         }
         if (TOUCHPANEL_GetTrg() == 1 || COMM_TVT_SYS_GetEndRequested(a0) == 1) {
             GFL_USE_PlaySeDefaultVolume(0x54c);
-            BMP_MENUWORK_DrawWindowBorder((void *)W(0x2c), 1);
+            BMP_MENUWORK_ClearWindowBorder((void *)W(0x2c), 1);
             d = (struct Descriptor *)W(0x2c);
             BMP_WIN_ClearScreen(d);
             BG_SYS_PushTile(BMP_WIN_GetBgLayer(d));

@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_fldmmdl.c
  * unit:     yes
- * function: SCRCMD_FLDMMDL_GetMmdlByScriptId, SCRCMD_FLDMMDL_StartMmdlAnime, SCRCMD_FLDMMDL_CheckAnimeTasksDone, SCRCMD_FLDMMDL_WaitAnimeTasks, SCRCMD_FLDMMDL_GetMmdlMoveCode, SCRCMD_FLDMMDL_ChangeMmdlMoveCode, SCRCMD_FLDMMDL_GetMmdlGridPos, SCRCMD_FLDMMDL_GetPlayerGridPos, SCRCMD_FLDMMDL_GetPlayerDir, SCRCMD_FLDMMDL_AddMmdl, SCRCMD_FLDMMDL_DeleteMmdl, SCRCMD_FLDMMDL_AddPartyFollowerMmdl, SCRCMD_FLDMMDL_InitMmdlGridPosition, SCRCMD_FLDMMDL_GetMmdlEventFlag, SCRCMD_FLDMMDL_GetMmdlParam, SCRCMD_FLDMMDL_SetMmdlZoneDeleteOff, SCRCMD_FLDMMDL_CheckMmdlPauseRelease, SCRCMD_FLDMMDL_PauseMmdlsReleaseActive, SCRCMD_FLDMMDL_PauseMmdls, SCRCMD_FLDMMDL_UnpauseAllMmdls, SCRCMD_FLDMMDL_TurnTargetMmdlToPlayer, SCRCMD_FLDMMDL_SearchMmdlAtGrid, SCRCMD_FLDMMDL_SearchMmdlInFrontOfPlayer, SCRCMD_FLDMMDL_CheckPlayerFormChangeDone, SCRCMD_FLDMMDL_StartPlayerFormChangeAndWait, SCRCMD_FLDMMDL_StartPlayerPosOffsetTween, SCRCMD_FLDMMDL_StartPlayerOffsetTaskAgain, SCRCMD_FLDMMDL_GetPlayerMmdl, SCRCMD_FLDMMDL_TurnPlayerToFrontEvent, SCRCMD_FLDMMDL_GetPlayerForm, SCRCMD_FLDMMDL_StartMmdlMoveToGrid, SCRCMD_FLDMMDL_CheckPlayerFormModel, SCRCMD_FLDMMDL_GetPlayerRailLocation, SCRCMD_FLDMMDL_GetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlRailSlipDown, SCRCMD_FLDMMDL_SetPlayerRailLocation, SCRCMD_FLDMMDL_SetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlSpinRise, SCRCMD_FLDMMDL_StartMmdlDropIn
+ * function: SCRCMD_FLDMMDL_GetMmdlByScriptId, SCRCMD_FLDMMDL_StartMmdlAnime, SCRCMD_FLDMMDL_CheckAnimeTasksDone, SCRCMD_FLDMMDL_WaitAnimeTasks, SCRCMD_FLDMMDL_GetMmdlMoveCode, SCRCMD_FLDMMDL_ChangeMmdlMoveCode, SCRCMD_FLDMMDL_GetMmdlGridPos, SCRCMD_FLDMMDL_GetPlayerGridPos, SCRCMD_FLDMMDL_GetPlayerDir, SCRCMD_FLDMMDL_AddMmdl, SCRCMD_FLDMMDL_DeleteMmdl, SCRCMD_FLDMMDL_AddNpcMmdl, SCRCMD_FLDMMDL_InitMmdlGridPosition, SCRCMD_FLDMMDL_GetMmdlEventFlag, SCRCMD_FLDMMDL_GetMmdlParam, SCRCMD_FLDMMDL_SetMmdlZoneDeleteOff, SCRCMD_FLDMMDL_CheckMmdlPauseRelease, SCRCMD_FLDMMDL_PauseMmdlsReleaseActive, SCRCMD_FLDMMDL_PauseMmdls, SCRCMD_FLDMMDL_UnpauseAllMmdls, SCRCMD_FLDMMDL_TurnTargetMmdlToPlayer, SCRCMD_FLDMMDL_SearchMmdlAtGrid, SCRCMD_FLDMMDL_SearchMmdlInFrontOfPlayer, SCRCMD_FLDMMDL_CheckPlayerFormChangeDone, SCRCMD_FLDMMDL_StartPlayerFormChangeAndWait, SCRCMD_FLDMMDL_StartPlayerPosOffsetTween, SCRCMD_FLDMMDL_StartPlayerOffsetTaskAgain, SCRCMD_FLDMMDL_GetPlayerMmdl, SCRCMD_FLDMMDL_TurnPlayerToFrontEvent, SCRCMD_FLDMMDL_GetPlayerForm, SCRCMD_FLDMMDL_StartMmdlMoveToGrid, SCRCMD_FLDMMDL_CheckPlayerFormModel, SCRCMD_FLDMMDL_GetPlayerRailLocation, SCRCMD_FLDMMDL_GetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlRailSlipDown, SCRCMD_FLDMMDL_SetPlayerRailLocation, SCRCMD_FLDMMDL_SetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlSpinRise, SCRCMD_FLDMMDL_StartMmdlDropIn
  * address:  0x021B1668
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -187,7 +187,7 @@ int SCRCMD_FLDMMDL_GetPlayerGridPos(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetPlayerDir(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_AddMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_DeleteMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_FLDMMDL_AddPartyFollowerMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_FLDMMDL_AddNpcMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_InitMmdlGridPosition(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetMmdlEventFlag(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetMmdlParam(ScriptVm *vm, ScrcmdWork *cmdWork);
@@ -379,7 +379,7 @@ int SCRCMD_FLDMMDL_DeleteMmdl(ScriptVm *vm, ScrcmdWork *cmdWork)
 }
 
 /* Script command: add the model of the party follower (header from the event data). */
-int SCRCMD_FLDMMDL_AddPartyFollowerMmdl(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_FLDMMDL_AddNpcMmdl(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     GameData *gameData;
     MmdlSys *mmdlSys;

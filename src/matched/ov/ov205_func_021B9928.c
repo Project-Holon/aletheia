@@ -10,7 +10,7 @@
  * symbols:
  *   TCBL_DeleteAllTasks 0x0203115C arm
  *   TCBL_Destroy 0x02031140 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_Delete 0x020452E8 arm
  *   STRBUF_Delete 0x02045808 arm
  *   WORDSET_Delete 0x0201ED04 thumb
@@ -28,7 +28,7 @@ struct U16Vec;
 struct WordSet;
 extern void TCBL_DeleteAllTasks(struct Tcbl *p);
 extern void TCBL_Destroy(struct S02031140 *p);
-extern void BMP_MENUWORK_DrawWindowBorder(void *,unsigned);
+extern void BMP_MENUWORK_ClearWindowBorder(void *,unsigned);
 extern unsigned int BMP_WIN_Delete(struct Descriptor *d);
 extern void STRBUF_Delete(struct U16Vec *vec);
 extern unsigned int WORDSET_Delete(struct WordSet *p);
@@ -42,7 +42,7 @@ void SAVE_SCREEN_Delete(char *p)
     TCBL_DeleteAllTasks(((struct Obj03359 *)p)->f24);
     TCBL_Destroy(((struct Obj03359 *)p)->f24);
     ((struct Obj03359 *)p)->f24=0;
-    BMP_MENUWORK_DrawWindowBorder(((struct Obj03359 *)p)->f1C,0);
+    BMP_MENUWORK_ClearWindowBorder(((struct Obj03359 *)p)->f1C,0);
     BMP_WIN_Delete(((struct Obj03359 *)p)->f1C);
     STRBUF_Delete(((struct Obj03359 *)p)->fC);
     WORDSET_Delete(((struct Obj03359 *)p)->f18);

@@ -9,7 +9,7 @@
  * isa:      thumb
  * status:   EXACT
  *
- * Same ARC_UTIL_LoadMemberWithSize lookup as SCRCMD_POKEMON_FLD_AddTableValueToPoints; the table is const so its
+ * Same ARC_UTIL_LoadMemberWithSize lookup as SCRCMD_POKEMON_FLD_AddTableValueToMoney; the table is const so its
  * byte load is scheduled ahead of the `str r0,[sp]` that passes &cnt.
  *
  * symbols:

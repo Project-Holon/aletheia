@@ -48,13 +48,11 @@
 
 #define BTL_CMD_KIND_APPLY_GRAVITY 0x35 /* guess: grounds the Pokemon that were in the air */
 
-#define BTL_CMD_KIND_SIDE_EFFECTS_REMOVED 0x3a
+#define BTL_CMD_KIND_SET_ANIM_VARIANT 0x3a
 
 /* Slot of the factor work words that move handlers share. */
 #define HAND_WORK_ACTIVATED 6 /* set once the move took effect; unset factors are cleaned up by the event module */
 
-/* Header flag of the HP delta command (guess: the loss is not a hit). */
-#define BTL_CMD_FLAG_SELF_INFLICTED (1u << 24)
 
 /* Message string types. */
 
@@ -92,8 +90,6 @@
 
 #define BTL_MOVE_SKY_DROP 0x1fb
 
-/* Failure reason shown when Follow Me is used outside a multi battle (guess). */
-#define BTL_FAIL_REASON_NEEDS_MULTI_BATTLE 26
 
 /* Status ids. */
 #define BTL_SICK_NO_ESCAPE 0x16 /* set by the trapping moves */
@@ -523,10 +519,8 @@ enum {
 
 #define HANDEX_KIND_SWAP_ITEM 0x24
 
-#define HANDEX_KIND_FLAG_RECORD 0x3a
+#define HANDEX_KIND_SET_ANIM_VARIANT 0x3a
 
-/* Header flag of a record (guess: the record is shown as an item event). */
-#define HANDEX_FLAG_ITEM_EVENT (1u << 24)
 
 /* HANDEX_KIND_SWAP_ITEM: three messages for an item change between two Pokemon. */
 typedef struct {
@@ -538,11 +532,11 @@ typedef struct {
     BtlStrParam userGetsMessage;   /* the user received the target's item */
 } HandExSwapItem;
 
-/* HANDEX_KIND_FLAG_RECORD: a small flag record that Thief pushes after it stole an item. */
+/* HANDEX_KIND_SET_ANIM_VARIANT (0x3a): the byte that the move animation command gets as its variant. */
 typedef struct {
     u32 header;
     u8 flag;
-} HandExFlagRecord;
+} HandExSetAnimVariant;
 
 /* Magnitude: the power thresholds (percent roll below which the row applies) and powers. */
 typedef struct {
@@ -622,11 +616,8 @@ struct BtlPokeParam;
 
 #define HANDEX_KIND_REMOVE_SIDE_EFFECT 0x1A
 
-#define HANDEX_KIND_REFRESH_HP_GAUGE 0x21
 
 
-/* Header flag (guess): the record plays no animation. */
-#define HANDEX_FLAG_SILENT (1u << 24)
 
 /* A message under construction: kind 1 is a standard string, kind 2 a string set; up to 8 arguments. */
 #define BTL_MSG_KIND_STD 1
@@ -672,13 +663,6 @@ struct HandExTurnFlag {
     u8 pokeId;
 };
 
-/* Kind 0x21: refresh the HP gauge of a Pokemon (mode 1 after a loss or exchange, 3 after a recovery). */
-struct HandExRefreshHpGauge {
-    u32 header;
-    u8 pokeId;
-    u8 pad5[3];
-    u32 mode;
-};
 
 /* Work areas of the factors (the handler's fourth argument). */
 struct EndureWork {
@@ -905,9 +889,7 @@ struct HandExAddFieldEffect {
 
 #define HAND_WAZA_KIND_ESCAPE 0x28
 
-#define HAND_WAZA_KIND_MESSAGE_ANIM 0x29
-
-#define HAND_WAZA_KIND_SWITCH_OUT 0x37
+#define HAND_WAZA_KIND_FORCE_MEMBER_OUT 0x29
 
 /* Event variables (guesses are listed in the lane review notes). */
 
@@ -921,8 +903,6 @@ struct HandExAddFieldEffect {
 
 #define BTL_EVENT_MOVE_EFFECT 0xa0       /* the effect of a status move */
 
-/* Record header flag set by U-turn, Volt Switch and Baton Pass (meaning guessed: no wait after the message). */
-#define HANDEX_FLAG_NO_WAIT (1 << 24)
 
 /* Position effects (kind 0x1e, field effectKind). */
 #define BTL_POS_EFFECT_WISH 0
@@ -997,8 +977,8 @@ struct HandExRemoveItem {
     s32 consumeKind;
 };
 
-/* Kind 0x29: show a message and play the matching animation for pokeId. */
-struct HandExMessageAnim {
+/* Kind 0x29: force a Pokemon out of battle (ProcHandExForceMemberOut), with a message. */
+struct HandExForceMemberOut {
     u32 header;
     BtlStrParam message;
     u8 pad28[0x24];
@@ -1006,13 +986,6 @@ struct HandExMessageAnim {
     u8 animMode;
 };
 
-/* Kind 0x37: send a Pokemon back to its ball after a move (U-turn, Volt Switch). */
-struct HandExSwitchOut {
-    u32 header;
-    u16 messageId;
-    u8 position;
-    u8 replacementSlot;
-};
 
 /* Kind 0xc with an announcement text: add a status condition and show a message. */
 struct HandExAddSickAnnounce {
@@ -1167,7 +1140,7 @@ struct BtlPokeParam;
 #define HAND_WAZA_KIND_LOSE_WEIGHT 0x2d
 #define HAND_WAZA_KIND_FORCE_SWITCH 0x2e
 #define HAND_WAZA_KIND_MOVE_NEXT 0x2f
-#define HAND_WAZA_KIND_ROUND_USED 0x30
+#define HAND_WAZA_KIND_PROMOTE_BY_MOVE 0x30
 #define HAND_WAZA_KIND_MOVE_LAST 0x31
 #define HAND_WAZA_KIND_DROP_FROM_SKY 0x36
 
@@ -1259,7 +1232,7 @@ struct HandWazaCmdTurnOrder {
 };
 
 /* Kind 0x30: tell the flow that a move of this factor was used (Round). */
-struct HandWazaCmdRoundUsed {
+struct HandWazaCmdPromoteByMove {
     u32 header;
     u16 factorKey;
 };

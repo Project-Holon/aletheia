@@ -16,7 +16,7 @@
  * symbols:
  *   GF_FONT_SetDefaultTextColor  0x0201DD68  thumb
  *   BMP_WIN_ClearScreen  0x020456F8  arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   BMP_WIN_Delete  0x020452E8  arm
  *   func_02049B40  0x02049B40  arm
  *   BMP_WIN_Create  0x020450F0  arm
@@ -49,7 +49,7 @@ struct Descriptor;
 struct MsgBank;
 struct StrObj;
 extern void BMP_WIN_ClearScreen(struct Descriptor *d);
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 extern u32 BMP_WIN_Delete(struct Descriptor *d);
 extern void func_02049B40(u32 h, u32 a, u32 c, u32 d, u32 e, u16 heap);
 extern u32 BMP_WIN_Create(u32 layer, u32 a, u32 b, u32 tiles, u8 c, u8 d, u8 slot);
@@ -92,7 +92,7 @@ void GSYNC_MENU_CreateButtonWindows(int count, u32 *tbl, Own *owner, Rec *recs, 
     for (i = 0; i < 4; i++) {
         if (owner->obj[i] != 0) {
             BMP_WIN_ClearScreen(owner->obj[i]);
-            BMP_MENUWORK_DrawWindowBorder(owner->obj[i], 2);
+            BMP_MENUWORK_ClearWindowBorder(owner->obj[i], 2);
             BMP_WIN_Delete(owner->obj[i]);
         }
         owner->obj[i] = 0;

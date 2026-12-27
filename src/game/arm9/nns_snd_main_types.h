@@ -30,7 +30,7 @@ typedef struct NNSSndStrm {
     int isStarted : 1;
     int flagsRest : 30;
     u8  pad30[0x10];
-    u32 pendingFrames;
+    u32 frameIdx;
     u32 pad44;
     u32 alarmNo;
     u32 channelMask;

@@ -1,7 +1,7 @@
 /*
  * file:     intro_cmd.c
  * unit:     yes
- * function: INTRO_CMD_CmdFade, INTRO_CMD_CmdBrightnessSet, INTRO_CMD_CmdBrightnessChange, INTRO_CMD_CmdBrightnessWait, INTRO_CMD_CmdBgmChange, INTRO_CMD_CmdBgmWait, INTRO_CMD_CmdBgmFadeOut, INTRO_CMD_CmdBgmFadeIn, INTRO_CMD_CmdSe, INTRO_CMD_CmdSeStop, INTRO_CMD_CmdWaitInput, INTRO_CMD_CmdSetMsgBank, INTRO_CMD_CmdSub, INTRO_CMD_CmdPrintText, INTRO_CMD_CmdDrawWindowBorder, INTRO_CMD_CmdAddSlot, INTRO_CMD_CmdSetVanishFlag, INTRO_CMD_CmdSetSlotAnim, INTRO_CMD_CmdGetSlotAnimFinished, INTRO_CMD_CmdClearSlotAnimFinished, INTRO_CMD_CmdMoveSlot, INTRO_CMD_CmdSlotAlpha, INTRO_CMD_CmdPrintAndMepachi, INTRO_CMD_CmdSaveStart, INTRO_CMD_CmdSavePause, INTRO_CMD_CmdSaveResume, INTRO_CMD_CmdSaveNoOp, INTRO_CMD_CmdSaveTimeIcon, INTRO_CMD_CmdSetAppliedFlag, INTRO_CMD_CmdSetConfig, INTRO_CMD_CmdMoveVoice, INTRO_CMD_CmdParticle, INTRO_CMD_CmdSetVisible, INTRO_CMD_CmdSetAnimFrame, INTRO_CMD_CmdUpdateIntro, INTRO_CMD_CmdAnimMode, INTRO_CMD_CmdUpdateAnimFrame, INTRO_CMD_CmdDrawTile, INTRO_CMD_CmdSetTile, INTRO_CMD_CreateActors, INTRO_CMD_DeleteActors, INTRO_CMD_CmdActorFadeIn, INTRO_CMD_CmdActorFadeOut, INTRO_CMD_CmdCheckConfig, INTRO_CMD_CmdSetWordSet, INTRO_CMD_Create, INTRO_CMD_Delete, INTRO_CMD_Main, INTRO_CMD_AddCommand, INTRO_CMD_RunCommands, INTRO_CMD_ClearCommand, INTRO_CMD_GetScenarioRow
+ * function: INTRO_CMD_CmdFade, INTRO_CMD_CmdBrightnessSet, INTRO_CMD_CmdBrightnessChange, INTRO_CMD_CmdBrightnessWait, INTRO_CMD_CmdBgmChange, INTRO_CMD_CmdBgmWait, INTRO_CMD_CmdBgmFadeOut, INTRO_CMD_CmdBgmFadeIn, INTRO_CMD_CmdSe, INTRO_CMD_CmdSeStop, INTRO_CMD_CmdWaitInput, INTRO_CMD_CmdSetMsgBank, INTRO_CMD_CmdSub, INTRO_CMD_CmdPrintText, INTRO_CMD_CmdClearWindowBorder, INTRO_CMD_CmdAddSlot, INTRO_CMD_CmdSetVanishFlag, INTRO_CMD_CmdSetSlotAnim, INTRO_CMD_CmdGetSlotAnimFinished, INTRO_CMD_CmdClearSlotAnimFinished, INTRO_CMD_CmdMoveSlot, INTRO_CMD_CmdSlotAlpha, INTRO_CMD_CmdPrintAndMepachi, INTRO_CMD_CmdSaveStart, INTRO_CMD_CmdSavePause, INTRO_CMD_CmdSaveResume, INTRO_CMD_CmdSaveNoOp, INTRO_CMD_CmdSaveTimeIcon, INTRO_CMD_CmdSetAppliedFlag, INTRO_CMD_CmdSetConfig, INTRO_CMD_CmdMoveVoice, INTRO_CMD_CmdParticle, INTRO_CMD_CmdSetVisible, INTRO_CMD_CmdSetAnimFrame, INTRO_CMD_CmdUpdateIntro, INTRO_CMD_CmdAnimMode, INTRO_CMD_CmdUpdateAnimFrame, INTRO_CMD_CmdDrawTile, INTRO_CMD_CmdSetTile, INTRO_CMD_CreateActors, INTRO_CMD_DeleteActors, INTRO_CMD_CmdActorFadeIn, INTRO_CMD_CmdActorFadeOut, INTRO_CMD_CmdCheckConfig, INTRO_CMD_CmdSetWordSet, INTRO_CMD_Create, INTRO_CMD_Delete, INTRO_CMD_Main, INTRO_CMD_AddCommand, INTRO_CMD_RunCommands, INTRO_CMD_ClearCommand, INTRO_CMD_GetScenarioRow
  * address:  0x021BE328
  * region:   ov204
  * compiler: dsi/1.1p1
@@ -91,7 +91,7 @@
  *   INTRO_MSG_SetMsgBank 0x021BF204 thumb ov204
  *   INTRO_MSG_Main 0x021BF228 thumb ov204
  *   INTRO_MSG_PrintText 0x021BF23C thumb ov204
- *   INTRO_MSG_DrawWindowBorder 0x021BF2D4 thumb ov204
+ *   INTRO_MSG_ClearWindowBorder 0x021BF2D4 thumb ov204
  *   INTRO_MSG_GetPrintState 0x021BF2E0 thumb ov204
  *   INTRO_MSG_UpdatePrint 0x021BF2F4 thumb ov204
  *   INTRO_MSG_GetWordSet 0x021BF55C thumb ov204
@@ -228,7 +228,7 @@ int INTRO_CMD_CmdSub(char *p,int *state,int *q);
 
 int INTRO_CMD_CmdPrintText(char *p,int *state,unsigned *q);
 
-int INTRO_CMD_CmdDrawWindowBorder(char *p,int *state,int *q);
+int INTRO_CMD_CmdClearWindowBorder(char *p,int *state,int *q);
 
 int INTRO_CMD_CmdAddSlot(char *p, int unused, unsigned *q);
 
@@ -398,7 +398,7 @@ struct IntroCmdPrintTextArgs { void *text; u32 speed; };
 
 int INTRO_CMD_CmdPrintText(char *p,int *state,unsigned *q){IntroCmdWork *work=(IntroCmdWork *)p;switch(*state){case 0:INTRO_MSG_PrintText(work->msg,((struct IntroCmdPrintTextArgs *)q)->text,((struct IntroCmdPrintTextArgs *)q)->speed);(*state)++;break;case 1:if(INTRO_MSG_UpdatePrint(work->msg))return 1;break;}return 0;}
 
-int INTRO_CMD_CmdDrawWindowBorder(char *p,int *state,int *q){IntroCmdWork *work=(IntroCmdWork *)p;INTRO_MSG_DrawWindowBorder((u8 *)work->msg);return 1;}
+int INTRO_CMD_CmdClearWindowBorder(char *p,int *state,int *q){IntroCmdWork *work=(IntroCmdWork *)p;INTRO_MSG_ClearWindowBorder((u8 *)work->msg);return 1;}
 
 int INTRO_CMD_CmdAddSlot(char *p, int unused, unsigned *q)
 {

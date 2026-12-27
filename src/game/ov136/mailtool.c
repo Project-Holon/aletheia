@@ -43,7 +43,7 @@
  *   D_021C775C 0x021C775C data
  *   PROCSYS_Delete 0x0203133C arm
  *   PROCSYS_FreeProcWork 0x020315D4 arm
- *   GFL_HEAP_GetHeapHeadChecked 0x0203084C arm
+ *   GFL_HEAP_IsHeapValidChecked 0x0203084C arm
  *   GFL_HEAP_DeleteChecked 0x020306F0 arm
  *   PMSI_PARAM_ClearSentence 0x0202428C thumb
  *   PMSI_PARAM_Create 0x02024044 thumb
@@ -260,7 +260,7 @@ int MAILTOOL_ProcExit(struct Proc *a, void *b, void *c, struct MailToolProc *pro
     MAILSYS_DeleteMessage(proc->draft);
     h = (u16)proc->heapId;
     PROCSYS_FreeProcWork((struct Proc *)a);
-    GFL_HEAP_GetHeapHeadChecked(h);
+    GFL_HEAP_IsHeapValidChecked(h);
     GFL_HEAP_DeleteChecked(h);
     return 1;
 }

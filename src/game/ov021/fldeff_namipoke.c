@@ -54,7 +54,7 @@
  *   FIELD_G3DOBJ_LoopAnimeFrame  0x021C66EC  thumb  ov021
  *   FLDMMDL_GetPos  0x0216D88C  thumb  ov010
  *   FIELD_G3DOBJ_DrawObject  0x021C67F4  thumb  ov021
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  *   VEC_Fx16Normalize  0x0207CDB8  arm
  *   VEC_Distance  0x0207CF3C  arm
  *   BUTTON_MAN_MakeLookAtMtx  0x020521BC  arm
@@ -565,8 +565,8 @@ void FLDEFF_NAMIPOKE_UpdateRail(FieldEffectObj *effect, NamipokeWork *work)
     if (work->followMode == NAMIPOKE_MODE_STATIC)
         return;
     work->facing = FLDMMDL_GetDirDisp(work->param.mmdl);
-    FLDMMDL_RAIL_GetDrawOffsetByDir(work->param.mmdl, 0, (s16 *)&baseDir);
-    FLDMMDL_RAIL_GetDrawOffsetByDir(work->param.mmdl, work->facing, (s16 *)&faceDir);
+    FLDMMDL_RAIL_GetDirVectorByDir(work->param.mmdl, 0, (s16 *)&baseDir);
+    FLDMMDL_RAIL_GetDirVectorByDir(work->param.mmdl, work->facing, (s16 *)&faceDir);
     baseDir.y = 0;
     VEC_Fx16Normalize(&baseDir, &baseDir);
     faceDir.y = 0;
@@ -652,7 +652,7 @@ void FLDEFF_NAMIPOKE_DrawRail(FieldEffectObj *effect, NamipokeWork *work)
     FieldG3dObjSys *g3dObjSys;
     G3dObjectStatus *status;
 
-    FLDMMDL_RAIL_GetDrawOffsetByDir(work->param.mmdl, work->facing, (s16 *)&faceDir);
+    FLDMMDL_RAIL_GetDirVectorByDir(work->param.mmdl, work->facing, (s16 *)&faceDir);
     forward.x = faceDir.x;
     forward.y = 0;
     forward.z = faceDir.z;

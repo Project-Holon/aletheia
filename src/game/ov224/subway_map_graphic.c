@@ -61,7 +61,7 @@
  *   BG_SYS_ClearGraphicsMemory 0x0204335C arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   GF_FONT_InitTextColor 0x0201DD60 thumb
  *   sSubwayMapGraphicFile 0x021B9D58 data ov224 a1
@@ -161,7 +161,7 @@ struct G3dLight;
 extern void BG_SYS_ClearGraphicsMemory(u32);
 extern void BG_SYS_SetVramBanks(const struct DispVram *c);
 extern void BG_SYS_SetLcdSwap(u32);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 extern void BG_SYS_ClearMainPlanes(void);
 /* The DS code was built against other parameter widths for BG_SYS_Create (the original prototypes); the header differs. The host build uses the header. */
 #ifdef __MWERKS__
@@ -390,7 +390,7 @@ void *SUBWAY_MAP_GRAPHIC_CreateScreen(u32 swap, u32 heap)
     BG_SYS_ClearGraphicsMemory(0);
     BG_SYS_SetVramBanks((const struct DispVram *)sSubwayMapGraphicVram);
     BG_SYS_SetLcdSwap(swap);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     GF_FONT_InitTextColor();

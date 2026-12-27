@@ -18,7 +18,7 @@
  *   APP_ICON_GetStatusFrameFileId  0x02027628  thumb
  *   func_02049740  0x02049740  arm
  *   APP_ICON_GetStatusDataFileId  0x0202762C  thumb
- *   TOUCHBAR_LoadCharToBg  0x021B6738  thumb  ov067
+ *   TOUCHBAR_LoadScreenToBg  0x021B6738  thumb  ov067
  *   APP_ICON_GetMoveKindPaletteFileId  0x02027614  thumb
  *   CLACT_RegisterPaletteEx  0x0204AC18  arm
  *   APP_ICON_GetMoveKindAnimFileId  0x02027618  thumb
@@ -49,7 +49,7 @@ extern void func_02049B68(void *h, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 APP_ICON_GetStatusFrameFileId(void);
 extern u32 func_02049740(void *h, u32 id, u32 layer, u32 ofs, u32 size, u32 heap);
 extern u32 APP_ICON_GetStatusDataFileId(void);
-extern void TOUCHBAR_LoadCharToBg(void *a0, u32 a1, u32 a2, u16 a3,
+extern void TOUCHBAR_LoadScreenToBg(void *a0, u32 a1, u32 a2, u16 a3,
                           u8 k0, u8 k1, u8 k2, u8 k3, u8 k4, u8 k5, u8 k6, u8 k7,
                           u8 k8, u32 k9, u32 k10);
 extern u32 APP_ICON_GetMoveKindPaletteFileId(void);
@@ -73,7 +73,7 @@ void TOUCHBAR_LoadGfx(S *p, u32 a1, u32 a2, u32 a3, u32 a4, u8 a5, u8 a6, u32 a7
     if (a7 == 0) {
         func_02049B68(h, APP_ICON_GetStatusAnimFileId(), a3, a5 << 5, 0x20, heap);
         p->f10 = func_02049740(h, APP_ICON_GetStatusFrameFileId(), p->fC, 0x800, 0, heap);
-        TOUCHBAR_LoadCharToBg(h, APP_ICON_GetStatusDataFileId(), p->fC, p->f10,
+        TOUCHBAR_LoadScreenToBg(h, APP_ICON_GetStatusDataFileId(), p->fC, p->f10,
                       0, 0x15, 0x20, 0x18, 0, 0x15, 0x20, 3, a5, 0, heap);
     }
     p->f0 = CLACT_RegisterPaletteEx(h, APP_ICON_GetMoveKindPaletteFileId(), a2, (u16)(a6 << 5), 0, 3, heap);

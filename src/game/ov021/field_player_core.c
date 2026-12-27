@@ -27,7 +27,7 @@
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   FIELDMAP_GetGameSystem  0x02188C80  thumb  ov021
  *   FLDMMDL_SysSearchObjId  0x0216DE94  thumb  ov010
- *   GAME_DATA_GetPlayerPalaceZoneId  0x02012B34  thumb
+ *   GAME_DATA_GetPlayerObjCodeOverride  0x02012B34  thumb
  *   FLDMMDL_AddMmdl  0x0216CE60  thumb  ov010
  *   FLDMMDL_SetGridNowX  0x0216D844  thumb  ov010
  *   FLDMMDL_SetGridNowY  0x0216D85C  thumb  ov010
@@ -41,7 +41,7 @@
  *   FLDMMDL_SetGridOldX  0x0216D80C  thumb  ov010
  *   FLDMMDL_SetGridOldY  0x0216D818  thumb  ov010
  *   FLDMMDL_SetGridOldZ  0x0216D824  thumb  ov010
- *   GAME_DATA_SetPlayerPalaceZoneId  0x02012B30  thumb
+ *   GAME_DATA_SetPlayerObjCodeOverride  0x02012B30  thumb
  *   GAME_DATA_GetPlayerObjectCode  0x02012B28  thumb
  *   GAME_DATA_SetPlayerObjectCode  0x02012B2C  thumb
  *   FLDMMDL_GetObjCode  0x0216D598  thumb  ov010
@@ -103,12 +103,12 @@ struct Mmdl;
 #include "../arm9/gamesystem.h"
 /* DS-original prototypes: the DS code was built against narrower or wider integer parameters than the header; the host build uses the header. */
 #ifdef __MWERKS__
-#define GAME_DATA_SetPlayerPalaceZoneId GAME_DATA_SetPlayerPalaceZoneId_header
+#define GAME_DATA_SetPlayerObjCodeOverride GAME_DATA_SetPlayerPalaceZoneId_header
 #endif
 #include "../arm9/game_data.h"
 #ifdef __MWERKS__
-#undef GAME_DATA_SetPlayerPalaceZoneId
-extern u32 GAME_DATA_SetPlayerPalaceZoneId(struct PlayerWork *, u32);
+#undef GAME_DATA_SetPlayerObjCodeOverride
+extern u32 GAME_DATA_SetPlayerObjCodeOverride(struct PlayerWork *, u32);
 #endif
 struct MmdlHeader;
 struct BlactSys;
@@ -201,7 +201,7 @@ FieldPlayerCore *FIELD_PLAYER_CORE_Create(struct PlayerWork *playerWork, FieldMa
     mmdlSys = FIELDMAP_GetMmdlSys(fieldMap);
     core->mmdl = FLDMMDL_SysSearchObjId(mmdlSys, 0xff);
     core->sex = sex;
-    objCodeOverride = GAME_DATA_GetPlayerPalaceZoneId(core->playerWork);
+    objCodeOverride = GAME_DATA_GetPlayerObjCodeOverride(core->playerWork);
     mmdl = core->mmdl;
     if (mmdl == 0) {
         FieldPlayerMmdlHeader header = gFieldPlayerAvatarHeaderTemplate;
@@ -318,13 +318,13 @@ void FIELD_PLAYER_CORE_SetDirDisp(FieldPlayerCore *core, int dir)
 void FIELD_PLAYER_CORE_SetObjCode(FieldPlayerCore *core, u32 objCode)
 {
     FIELD_PLAYER_CORE_ChangeModel(core, objCode);
-    GAME_DATA_SetPlayerPalaceZoneId(core->playerWork, objCode);
+    GAME_DATA_SetPlayerObjCodeOverride(core->playerWork, objCode);
 }
 
 /* Forgets the remembered model (0xFFFF). */
 void FIELD_PLAYER_CORE_ClearRememberedObjCode(FieldPlayerCore *core)
 {
-    GAME_DATA_SetPlayerPalaceZoneId(core->playerWork, 0xFFFF);
+    GAME_DATA_SetPlayerObjCodeOverride(core->playerWork, 0xFFFF);
 }
 
 FieldMap *FIELD_PLAYER_CORE_GetFieldMap(FieldPlayerCore *core)

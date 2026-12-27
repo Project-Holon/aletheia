@@ -1,7 +1,7 @@
 /*
  * file:     bmp_menuwork.c
  * unit:     yes
- * function: BMP_MENUWORK_GetCharFileId, BMP_MENUWORK_GetPlttFileId, BMP_MENUWORK_LoadChar, BMP_MENUWORK_LoadPltt, BMP_MENUWORK_LoadCharAndPltt, BMP_MENUWORK_LoadFrameGfx, BMP_MENUWORK_FreeTileRun, BMP_MENUWORK_DrawFrame, BMP_MENUWORK_DrawWindow, BMP_MENUWORK_DrawWindowEx, BMP_MENUWORK_DrawWindowBorder, BMP_MENUWORK_Create, BMP_MENUWORK_Delete, BMP_MENUWORK_AddMsgItem, BMP_MENUWORK_AddStrItem, BMP_MENUWORK_FindFreeEntry, BMP_MENUWORK_ReleaseItems, BMP_MENUWORK_CountItems
+ * function: BMP_MENUWORK_GetCharFileId, BMP_MENUWORK_GetPlttFileId, BMP_MENUWORK_LoadChar, BMP_MENUWORK_LoadPltt, BMP_MENUWORK_LoadCharAndPltt, BMP_MENUWORK_LoadFrameGfx, BMP_MENUWORK_FreeTileRun, BMP_MENUWORK_DrawFrame, BMP_MENUWORK_DrawWindow, BMP_MENUWORK_DrawWindowEx, BMP_MENUWORK_ClearWindowBorder, BMP_MENUWORK_Create, BMP_MENUWORK_Delete, BMP_MENUWORK_AddMsgItem, BMP_MENUWORK_AddStrItem, BMP_MENUWORK_FindFreeEntry, BMP_MENUWORK_ReleaseItems, BMP_MENUWORK_CountItems
  * address:  0x0201F53C
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -86,7 +86,7 @@ void BMP_MENUWORK_DrawWindow(struct BmpWin *win, int commitMode, u16 tileBase, u
 
 void BMP_MENUWORK_DrawWindowEx(struct BmpWin *desc, u32 commitMode, u32 tileBase, u32 palette);
 
-void BMP_MENUWORK_DrawWindowBorder(struct BmpWin *desc, u32 commitMode);
+void BMP_MENUWORK_ClearWindowBorder(struct BmpWin *desc, u32 commitMode);
 
 void *BMP_MENUWORK_Create(u32 count, u32 heapId);
 
@@ -259,7 +259,7 @@ void BMP_MENUWORK_FreeTileRun(int layer, u32 packedOffsets)
  *    top-of-function argument spill issued one slot late, and narrowing the
  *    first parameter moves all four.  The narrowing is real, not a trick --
  *    BMP_MENUWORK_DrawWindow hands this the result of BMP_WIN_GetBgLayer, which
- *    src/matched/BMP_MENUWORK_DrawWindowBorder.c (the sibling that calls BG_SYS_SetTileEntry
+ *    src/matched/BMP_MENUWORK_ClearWindowBorder.c (the sibling that calls BG_SYS_SetTileEntry
  *    directly) already declares as a narrow byte accessor, so the caller
  *    side agrees.  With u32 the value is a fresh full-word value in mwccarm's
  *    value numbering and is created before the three stack-argument stores;
@@ -358,10 +358,10 @@ void BMP_MENUWORK_DrawWindowEx(struct BmpWin *desc, u32 commitMode, u32 tileBase
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/BMP_MENUWORK_DrawWindowBorder.c \
- *       --func BMP_MENUWORK_DrawWindowBorder --addr 0x0201F7A8 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/BMP_MENUWORK_ClearWindowBorder.c \
+ *       --func BMP_MENUWORK_ClearWindowBorder --addr 0x0201F7A8 --cc 1.1p1 --thumb
  */
-void BMP_MENUWORK_DrawWindowBorder(struct BmpWin *desc, u32 commitMode)
+void BMP_MENUWORK_ClearWindowBorder(struct BmpWin *desc, u32 commitMode)
 {
     u8 bgId;
     u8 x;

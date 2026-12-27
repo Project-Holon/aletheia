@@ -18,7 +18,7 @@
  *   BG_SYS_ClearGraphicsMemory 0x0204335C arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   BG_SYS_ClearSubPlanes 0x02043588 arm
  *   GF_FONT_InitTextColor 0x0201DD60 thumb
@@ -246,7 +246,7 @@ Demo3dGraphic *DEMO3D_GRAPHIC_Create(unsigned swap, u32 id, u8 heap)
     BG_SYS_ClearGraphicsMemory(0);
     BG_SYS_SetVramBanks((const struct DispVram *)d_021BFBC4[ctx->engineOn]);
     BG_SYS_SetLcdSwap(swap);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     GF_FONT_InitTextColor();

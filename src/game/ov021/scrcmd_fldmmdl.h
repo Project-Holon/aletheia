@@ -22,7 +22,7 @@ int SCRCMD_FLDMMDL_GetPlayerGridPos(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetPlayerDir(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_AddMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_DeleteMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_FLDMMDL_AddPartyFollowerMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_FLDMMDL_AddNpcMmdl(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_InitMmdlGridPosition(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetMmdlEventFlag(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetMmdlParam(ScriptVm *vm, ScrcmdWork *cmdWork);

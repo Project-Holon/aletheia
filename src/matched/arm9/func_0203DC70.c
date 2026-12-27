@@ -17,7 +17,7 @@
  * OS_GetMacAddress(mac) call (the image's `mov sb, r8` precedes the `bl`).
  *
  * blocker:  the two remaining sites, GFL_NET_ConnectMacAddressParent (+0x484) and
- *           GFL_NET_ConnectMacAddressChild (+0x4F0), are ARM tail-call wrappers (both now
+ *           GFL_NET_ConnectMacAddressWithoutScan (+0x4F0), are ARM tail-call wrappers (both now
  *           EXACT in pkt_0203DC70) that layout/symbols_sdk.txt/.json list as
  *           DWC_IsSendableReliable and FATFS_FormatDrive with a THUMB flag, a
  *           false libmatch signature hit.  With `arm` on those two lines
@@ -38,7 +38,7 @@
  *   GFL_NET_GetScanResult  0x0203CF10  arm
  *   GFL_NET_GetScanResultMac  0x0203CF3C  arm
  *   GFL_NET_ConnectMacAddressParent  0x0203CFF0  arm
- *   GFL_NET_ConnectMacAddressChild  0x0203D000  arm
+ *   GFL_NET_ConnectMacAddressWithoutScan  0x0203D000  arm
  *   GFL_NET_BeaconScanStart  0x0203D010  arm
  *   GFL_NET_StartByNetType  0x0203D01C  arm
  *   GFL_NET_StartChangeoverChild  0x0203D0DC  arm
@@ -87,7 +87,7 @@ extern int GFL_NET_Exit(int a0);
 extern u32 GFL_NET_GetScanResult(u32 a);
 extern void *GFL_NET_GetScanResultMac(u32 a);
 extern void GFL_NET_ConnectMacAddressParent(void *p);
-extern void GFL_NET_ConnectMacAddressChild(void *p);
+extern void GFL_NET_ConnectMacAddressWithoutScan(void *p);
 extern void GFL_NET_BeaconScanStart(void);
 extern void GFL_NET_StartByNetType(void);
 extern int GFL_NET_StartChangeoverChild(int a0);
@@ -239,7 +239,7 @@ void GFL_NET_IRC_WIRELESS_Main(void)
                 return;
             for (j = 0; j < 4; j++) {
                 if (GF_STANDARD_CompareBytes(mac, q + 4 + j * 8, 6) == 0) {
-                    GFL_NET_ConnectMacAddressChild(GFL_NET_GetScanResultMac((u32)i));
+                    GFL_NET_ConnectMacAddressWithoutScan(GFL_NET_GetScanResultMac((u32)i));
                     GFL_NET_IRC_WIRELESS_SetState(p, 0xC);
                     break;
                 }

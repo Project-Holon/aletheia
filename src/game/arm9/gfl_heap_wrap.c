@@ -1,7 +1,7 @@
 /*
  * file:     gfl_heap_wrap.c
  * unit:     yes
- * function: GFL_HEAP_DeleteChecked, GFL_HEAP_Alloc, GFL_HEAP_Free, GFL_HEAP_InitAllocatorChecked, GFL_HEAP_ResizeMemoryChecked, GFL_HEAP_GetHeapHead, GFL_HEAP_GetHeapHeadChecked, GFL_HEAP_StampAllocSite, GFL_HEAP_ReadAllocSiteName, GFL_HEAP_ReportOutOfMemory, GFL_HEAP_AuditAlloc, GFL_HEAP_AuditFree, GFL_HEAP_NotifyAlloc, GFL_HEAP_NotifyFree, GFL_HEAP_DumpIfLive, GFL_HEAP_WalkBlocksCallback, GFL_HEAP_DumpReport, GFL_HEAP_InitSystemHeapChecked, GFL_HEAP_AllocSystemChecked, GFL_HEAP_FreeSystemChecked
+ * function: GFL_HEAP_DeleteChecked, GFL_HEAP_Alloc, GFL_HEAP_Free, GFL_HEAP_InitAllocatorChecked, GFL_HEAP_ResizeMemoryChecked, GFL_HEAP_GetTotalFreeSizeChecked, GFL_HEAP_IsHeapValidChecked, GFL_HEAP_StampAllocSite, GFL_HEAP_ReadAllocSiteName, GFL_HEAP_ReportOutOfMemory, GFL_HEAP_AuditAlloc, GFL_HEAP_AuditFree, GFL_HEAP_NotifyAlloc, GFL_HEAP_NotifyFree, GFL_HEAP_DumpIfLive, GFL_HEAP_WalkBlocksCallback, GFL_HEAP_DumpReport, GFL_HEAP_InitSystemHeapChecked, GFL_HEAP_AllocSystemChecked, GFL_HEAP_FreeSystemChecked
  * address:  0x020306F0
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -109,9 +109,9 @@ void GFL_HEAP_InitAllocatorChecked(void *block, u32 heapId, s32 newSize);
 
 void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size);
 
-u32 GFL_HEAP_GetHeapHead(u32 heapId);
+u32 GFL_HEAP_GetTotalFreeSizeChecked(u32 heapId);
 
-u32 GFL_HEAP_GetHeapHeadChecked(u32 heapId);
+u32 GFL_HEAP_IsHeapValidChecked(u32 heapId);
 
 void GFL_HEAP_StampAllocSite(void *payload, const char *site, u16 tag);
 
@@ -151,7 +151,7 @@ extern const char kSystemAllocName[];
  * Heap teardown: run the pre-destroy hook, then destroy.  On failure ask
  * GFL_HEAP_GetLastError for the current error policy and terminate under policies 1
  * and 2, the same policy read the rest of the heap layer does (see
- * src/matched/GFL_HEAP_GetHeapHeadChecked.c, which spells the complementary
+ * src/matched/GFL_HEAP_IsHeapValidChecked.c, which spells the complementary
  * `!= 1 && != 2 && == 3` shape).
  *
  * The two arms each carry their own `bl OS_Terminate` and their own
@@ -369,7 +369,7 @@ void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size)
  * Asserting wrapper around GFL_HEAP_GetTotalFreeSize: forwards its single argument,
  * terminates if the result is NULL, and hands the result back either way.
  *
- *   void *GFL_HEAP_GetHeapHead(u32 heapId)
+ *   void *GFL_HEAP_GetTotalFreeSizeChecked(u32 heapId)
  *
  * The `movs r4, r0` that both saves and tests the result is the tell that
  * the value is bound to a local before being compared, not compared as a
@@ -377,10 +377,10 @@ void GFL_HEAP_ResizeMemoryChecked(void *block, u32 size)
  * is what spends r4.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_HEAP_GetHeapHead.c \
- *       --func GFL_HEAP_GetHeapHead --addr 0x02030830 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_HEAP_GetTotalFreeSizeChecked.c \
+ *       --func GFL_HEAP_GetTotalFreeSizeChecked --addr 0x02030830 --cc 1.1p1 --arm
  */
-u32 GFL_HEAP_GetHeapHead(u32 heapId)
+u32 GFL_HEAP_GetTotalFreeSizeChecked(u32 heapId)
 {
     u32 heapHead;
 
@@ -397,10 +397,10 @@ u32 GFL_HEAP_GetHeapHead(u32 heapId)
  * the image is this call, so no `label` witness exists. It closed when
  * src/matched/GFL_HEAP_IsHeapValid.c landed EXACT, which makes the site `matched`.
  *
- * Asserting wrapper around GFL_HEAP_IsHeapValid, the same shape as GFL_HEAP_GetHeapHead
+ * Asserting wrapper around GFL_HEAP_IsHeapValid, the same shape as GFL_HEAP_GetTotalFreeSizeChecked
  * but with the assertion itself gated on the heap-layer state word.
  *
- *   void *GFL_HEAP_GetHeapHeadChecked(u32 heapId)
+ *   void *GFL_HEAP_IsHeapValidChecked(u32 heapId)
  *
  * The guard is one three-term conjunction, and the way it splits across
  * the instructions is what pins that reading: `cmp r0, #1` / `cmpne r0,
@@ -412,10 +412,10 @@ u32 GFL_HEAP_GetHeapHead(u32 heapId)
  * evidence that the original spelled three named state constants.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_HEAP_GetHeapHeadChecked.c \
- *       --func GFL_HEAP_GetHeapHeadChecked --addr 0x0203084C --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_HEAP_IsHeapValidChecked.c \
+ *       --func GFL_HEAP_IsHeapValidChecked --addr 0x0203084C --cc 1.1p1 --arm
  */
-u32 GFL_HEAP_GetHeapHeadChecked(u32 heapId)
+u32 GFL_HEAP_IsHeapValidChecked(u32 heapId)
 {
     u32 heapHead;
     u32 errorPolicy;

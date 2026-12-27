@@ -12,7 +12,7 @@ int BATTLE_EXAMINATION_IsDeliveryValid(void *delivery);
 int BATTLE_EXAMINATION_IsDeliveryUnused(void *delivery);
 u16 BATTLE_EXAMINATION_GetDeliveryId(void *delivery);
 void *BATTLE_EXAMINATION_GetTrainerSlot(void *base, u32 index);
-void BATTLE_EXAMINATION_LoadDelivery(void *gameData, void *dst, u32 heap);
+void BATTLE_EXAMINATION_SaveDelivery(void *gameData, void *src, u32 heap);
 void BATTLE_EXAMINATION_RefreshMarker(void *delivery);
 /* END mkheaders: generated region */
 

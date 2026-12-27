@@ -1001,7 +1001,7 @@ int MYSTERY_NET_BuildPokemonFromRecord(struct MysteryNetRec *r, void *gs, u16 he
                 month = (u8)(w >> 8);
                 day = w;
                 loc = r->isEgg ? r->eggLocation : r->metLocation;
-                SAVE_EVENT_WriteWithDate((struct SaveData *)POKE_TOOL_CastToBoxParam((struct PokemonParam *)mon), loc, year - 2000, month, day);
+                SAVE_EVENT_WriteWithDate(POKE_TOOL_CastToBoxParam((struct PokemonParam *)mon), loc, year - 2000, month, day);
             }
             POKE_TOOL_RecalcParam(mon);
             res = 0;

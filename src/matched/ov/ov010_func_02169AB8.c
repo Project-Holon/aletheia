@@ -28,7 +28,7 @@
  *   APP_KEYCURSOR_CreateDefault  0x02028590  thumb
  *   PRINTSYS_QUE_Create  0x0201C440  thumb
  *   func_020071F0  0x020071F0  thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetTrainerRecord  0x02012F2C  thumb
  *   func_02008DF0  0x02008DF0  thumb
@@ -140,7 +140,7 @@ extern struct Tcbl *TCBL_Create(u16 heap, u16 tag, u32 count, u32 workSize);
 extern void *APP_KEYCURSOR_CreateDefault(u32 a0, u32 a1, u32 a2, u32 heap);
 extern u32 PRINTSYS_QUE_Create(void *p);
 extern int func_020071F0(struct Sub020071E4Ctrl *ctrl);
-extern void BMP_MENUWORK_DrawWindowBorder(void *p, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *p, u32 kind);
 extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern void *GAME_DATA_GetTrainerRecord(int *p);
 extern u32 func_02008DF0(struct Sub02008C20Obj *obj, int i);
@@ -204,7 +204,7 @@ int REPORT_EVENT_Main(Work *w, u32 *state)
                 REPORT_EVENT_PrintMessage(w, 8);
                 *state = 0xE;
             } else {
-                BMP_MENUWORK_DrawWindowBorder(w->f18->f08, 1);
+                BMP_MENUWORK_ClearWindowBorder(w->f18->f08, 1);
                 *state = 5;
             }
             break;

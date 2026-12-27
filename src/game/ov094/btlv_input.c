@@ -1,7 +1,7 @@
 /*
  * file:     btlv_input.c
  * unit:     yes
- * function: BTLV_INPUT_CreateDefault, BTLV_INPUT_CreateWithMode, BTLV_INPUT_Create, BTLV_INPUT_Delete, BTLV_INPUT_UpdateInfoWindow, BTLV_INPUT_InfoWindowTask, BTLV_INPUT_LoadScreenResources, BTLV_INPUT_ReleaseScreenResources, BTLV_INPUT_InitBgLayers, BTLV_INPUT_ReleaseBgLayers, BTLV_INPUT_StartPaletteFadeTask, BTLV_INPUT_StartScreenFadeTask, BTLV_INPUT_IsScreenBusy, BTLV_INPUT_ChangeScreen, BTLV_INPUT_ProcessTouchInput, BTLV_INPUT_StepFingerDemo, BTLV_INPUT_ProcessKeyInput, BTLV_INPUT_IsInputBlocked, BTLV_INPUT_GetScreen, BTLV_INPUT_LoadCommonGraphics, BTLV_INPUT_ActionScreenOpenTask, BTLV_INPUT_WazaScreenOpenTask, BTLV_INPUT_WazaScreenOpenInstantTask, BTLV_INPUT_ActionScreenOpenInstantTask, BTLV_INPUT_TargetScreenOpenTask, BTLV_INPUT_WazaScreenCloseTask, BTLV_INPUT_WaitScreenOpenTask, BTLV_INPUT_WaitScreenOpenInstantTask, BTLV_INPUT_MessageScreenOpenTask, BTLV_INPUT_ListScreenOpenTask, BTLV_INPUT_SelectScreenOpenTask, BTLV_INPUT_ConfirmScreenOpenTask, BTLV_INPUT_ListScreenOpenInstantTask, BTLV_INPUT_ScreenResetTask, BTLV_INPUT_TaskEndClearBusyBit, BTLV_INPUT_StartBgScrollTask, BTLV_INPUT_BgScrollTaskMain, BTLV_INPUT_BgScrollTaskEnd, BTLV_INPUT_StartBgWipeTask, BTLV_INPUT_BgWipeTaskMain, BTLV_INPUT_BgWipeTaskEnd, BTLV_INPUT_StartPaletteCycleTask, BTLV_INPUT_PaletteCycleTaskMain, BTLV_INPUT_PaletteCycleTaskEnd, BTLV_INPUT_CreateCursorActors, BTLV_INPUT_CursorActorTaskMain, BTLV_INPUT_CursorActorTaskEnd, BTLV_INPUT_StartPaletteFlashTask, BTLV_INPUT_PaletteFlashTaskMain, BTLV_INPUT_PaletteFlashTaskEnd, BTLV_INPUT_StartBgScrollOffsetTask, BTLV_INPUT_BgScrollOffsetTaskMain, BTLV_INPUT_WaitFadeTaskMain, BTLV_INPUT_WaitFadeTaskEnd, BTLV_INPUT_CursorMoveTaskMain, BTLV_INPUT_CursorMoveTaskEnd, BTLV_INPUT_StartScreenTransition, BTLV_INPUT_VisibilityTaskMain, BTLV_INPUT_WindowOpenTaskMain, BTLV_INPUT_WindowCloseTaskMain, BTLV_INPUT_GetTextBlockSize, BTLV_INPUT_DrawWazaButtons, BTLV_INPUT_DrawTargetButtons, BTLV_INPUT_DrawMessageText, BTLV_INPUT_InitButtonState, BTLV_INPUT_DrawSelectScreenText, BTLV_INPUT_ClearButtonState, BTLV_INPUT_GetPpTextColor, BTLV_INPUT_CreateActionButtons, BTLV_INPUT_DeleteActionButtonActors, BTLV_INPUT_SetActionUnitVisible, BTLV_INPUT_CreateStatusIcons, BTLV_INPUT_DeleteStatusIcons, BTLV_INPUT_CreateWazaCursorActors, BTLV_INPUT_DeleteWazaCursorActors, BTLV_INPUT_CreateTargetActors, BTLV_INPUT_DeleteTargetActors, BTLV_INPUT_DeleteWazaActors, BTLV_INPUT_CreateBackActor, BTLV_INPUT_DeleteBackActor, BTLV_INPUT_ProcessButtonSelection, BTLV_INPUT_ProcessKeyRepeat, BTLV_INPUT_UpdateButtonActors, BTLV_INPUT_SetSelection, BTLV_INPUT_ButtonFlashTaskMain, BTLV_INPUT_ButtonFlashTaskEnd, BTLV_INPUT_DrawRunButtonText, BTLV_INPUT_PrepareCommandSelect, BTLV_INPUT_ClearSlotEvents, BTLV_INPUT_RegisterTask, BTLV_INPUT_FindTask, BTLV_INPUT_DeleteTask, BTLV_INPUT_AllocTaskSlot, BTLV_INPUT_DeleteAllTasks, BTLV_INPUT_IsWazaSelectable, BTLV_INPUT_UpdateWazaRow, BTLV_INPUT_BlendWindowPalette, BTLV_INPUT_RestoreWindowPalette, BTLV_INPUT_GetMessageBoxMode, BTLV_INPUT_PlayConfirmSe, BTLV_INPUT_PlayCancelSe, BTLV_INPUT_PlaySelectSe, BTLV_INPUT_PlayCursorSe, BTLV_INPUT_PlayPageSe, BTLV_INPUT_PlayOpenSe, BTLV_INPUT_PlayBackSe
+ * function: BTLV_INPUT_CreateDefault, BTLV_INPUT_CreateWithMode, BTLV_INPUT_Create, BTLV_INPUT_Delete, BTLV_INPUT_UpdateInfoWindow, BTLV_INPUT_InfoWindowTask, BTLV_INPUT_LoadScreenResources, BTLV_INPUT_ReleaseScreenResources, BTLV_INPUT_InitBgLayers, BTLV_INPUT_ReleaseBgLayers, BTLV_INPUT_StartPaletteFadeTask, BTLV_INPUT_StartScreenFadeTask, BTLV_INPUT_IsScreenBusy, BTLV_INPUT_ChangeScreen, BTLV_INPUT_ProcessTouchInput, BTLV_INPUT_StepFingerDemo, BTLV_INPUT_ProcessKeyInput, BTLV_INPUT_IsInputBlocked, BTLV_INPUT_GetScreen, BTLV_INPUT_LoadCommonGraphics, BTLV_INPUT_ActionScreenOpenTask, BTLV_INPUT_WazaScreenOpenTask, BTLV_INPUT_WazaScreenOpenInstantTask, BTLV_INPUT_ActionScreenOpenInstantTask, BTLV_INPUT_TargetScreenOpenTask, BTLV_INPUT_WazaScreenCloseTask, BTLV_INPUT_WaitScreenOpenTask, BTLV_INPUT_WaitScreenOpenInstantTask, BTLV_INPUT_MessageScreenOpenTask, BTLV_INPUT_ListScreenOpenTask, BTLV_INPUT_SelectScreenOpenTask, BTLV_INPUT_ConfirmScreenOpenTask, BTLV_INPUT_ListScreenOpenInstantTask, BTLV_INPUT_ScreenResetTask, BTLV_INPUT_TaskEndClearBusyBit, BTLV_INPUT_StartBgZoomTask, BTLV_INPUT_BgZoomTaskMain, BTLV_INPUT_BgZoomTaskEnd, BTLV_INPUT_StartBgWipeTask, BTLV_INPUT_BgWipeTaskMain, BTLV_INPUT_BgWipeTaskEnd, BTLV_INPUT_StartBgShakeTask, BTLV_INPUT_BgShakeTaskMain, BTLV_INPUT_BgShakeTaskEnd, BTLV_INPUT_CreateCursorActors, BTLV_INPUT_CursorActorTaskMain, BTLV_INPUT_CursorActorTaskEnd, BTLV_INPUT_StartCursorHeightTask, BTLV_INPUT_CursorHeightTaskMain, BTLV_INPUT_CursorHeightTaskEnd, BTLV_INPUT_StartBgScrollOffsetTask, BTLV_INPUT_BgScrollOffsetTaskMain, BTLV_INPUT_WaitFadeTaskMain, BTLV_INPUT_WaitFadeTaskEnd, BTLV_INPUT_CursorMoveTaskMain, BTLV_INPUT_CursorMoveTaskEnd, BTLV_INPUT_StartScreenTransition, BTLV_INPUT_VisibilityTaskMain, BTLV_INPUT_WindowOpenTaskMain, BTLV_INPUT_WindowCloseTaskMain, BTLV_INPUT_GetTextBlockSize, BTLV_INPUT_DrawWazaButtons, BTLV_INPUT_DrawTargetButtons, BTLV_INPUT_DrawMessageText, BTLV_INPUT_InitButtonState, BTLV_INPUT_DrawSelectScreenText, BTLV_INPUT_ClearButtonState, BTLV_INPUT_GetPpTextColor, BTLV_INPUT_CreateActionButtons, BTLV_INPUT_DeleteActionButtonActors, BTLV_INPUT_SetActionUnitVisible, BTLV_INPUT_CreateStatusIcons, BTLV_INPUT_DeleteStatusIcons, BTLV_INPUT_CreateWazaCursorActors, BTLV_INPUT_DeleteWazaCursorActors, BTLV_INPUT_CreateTargetActors, BTLV_INPUT_DeleteTargetActors, BTLV_INPUT_DeleteWazaActors, BTLV_INPUT_CreateBackActor, BTLV_INPUT_DeleteBackActor, BTLV_INPUT_ProcessButtonSelection, BTLV_INPUT_ProcessKeyRepeat, BTLV_INPUT_UpdateButtonActors, BTLV_INPUT_SetSelection, BTLV_INPUT_ButtonFlashTaskMain, BTLV_INPUT_ButtonFlashTaskEnd, BTLV_INPUT_DrawRunButtonText, BTLV_INPUT_PrepareCommandSelect, BTLV_INPUT_ClearSlotEvents, BTLV_INPUT_RegisterTask, BTLV_INPUT_FindTask, BTLV_INPUT_DeleteTask, BTLV_INPUT_AllocTaskSlot, BTLV_INPUT_DeleteAllTasks, BTLV_INPUT_IsWazaSelectable, BTLV_INPUT_UpdateWazaRow, BTLV_INPUT_BlendWindowPalette, BTLV_INPUT_RestoreWindowPalette, BTLV_INPUT_GetMessageBoxMode, BTLV_INPUT_PlayConfirmSe, BTLV_INPUT_PlayCancelSe, BTLV_INPUT_PlaySelectSe, BTLV_INPUT_PlayCursorSe, BTLV_INPUT_PlayPageSe, BTLV_INPUT_PlayOpenSe, BTLV_INPUT_PlayBackSe
  * address:  0x02202058
  * region:   ov094
  * compiler: dsi/1.1p1
@@ -317,19 +317,19 @@ typedef struct BtlvInputSectionData {
 
 typedef struct { int start, end; } BtlvInputWipeOffset;
 
-/* Work of the palette cycle task (allocated by BTLV_INPUT_StartPaletteCycleTask). */
-typedef struct BtlvInputPaletteCycleTask {
+/* Work of the palette cycle task (allocated by BTLV_INPUT_StartBgShakeTask). */
+typedef struct BtlvInputBgShakeTask {
     BtlvInput *input;
     int tab;                /* palette pair index, 0 or 1 */
     int palSet;             /* which colour set to cycle */
     int count;              /* frames left before the next palette step */
-} BtlvInputPaletteCycleTask;
+} BtlvInputBgShakeTask;
 
 /* One step of d_0220A46C: the two colours written to BG palette 5. */
-typedef struct BtlvInputPaletteCycleEntry {
+typedef struct BtlvInputBgShakeEntry {
     int color0;
     int color1;
-} BtlvInputPaletteCycleEntry;
+} BtlvInputBgShakeEntry;
 
 /* Work of the cursor actor task (allocated by BTLV_INPUT_CreateCursorActors). */
 typedef struct BtlvInputCursorActorTask {
@@ -347,11 +347,11 @@ typedef struct BtlvInputWindowTask { BtlvInput *input; int count; } BtlvInputWin
 /* One row of d_0220A85C: six cursor positions and the animation sequence per slot. */
 typedef struct BtlvInputCursorRow { BtlvInputPoint point[6]; int animSeq[2]; } BtlvInputCursorRow;
 
-/* Work of the palette flash task (allocated by BTLV_INPUT_StartPaletteFlashTask). */
-typedef struct BtlvInputPaletteFlashTask {
+/* Work of the palette flash task (allocated by BTLV_INPUT_StartCursorHeightTask). */
+typedef struct BtlvInputCursorHeightTask {
     BtlvInput *input;
     int kind;
-} BtlvInputPaletteFlashTask;
+} BtlvInputCursorHeightTask;
 
 /* Work of the background scroll-offset task (allocated by BTLV_INPUT_StartBgScrollOffsetTask). */
 typedef struct BtlvInputBgScrollOffsetTask {
@@ -711,11 +711,11 @@ void BTLV_INPUT_ScreenResetTask(struct TcbTask *h, void *arg);
 
 void BTLV_INPUT_TaskEndClearBusyBit(void *h);
 
-void BTLV_INPUT_StartBgScrollTask(BtlvInput *input, int startScale, int goalScale, int step, int scrollY);
+void BTLV_INPUT_StartBgZoomTask(BtlvInput *input, int startScale, int goalScale, int step, int scrollY);
 
-void BTLV_INPUT_BgScrollTaskMain(struct TcbTask *task, void *arg);
+void BTLV_INPUT_BgZoomTaskMain(struct TcbTask *task, void *arg);
 
-void BTLV_INPUT_BgScrollTaskEnd(void *h);
+void BTLV_INPUT_BgZoomTaskEnd(void *h);
 
 void BTLV_INPUT_StartBgWipeTask(BtlvInput *input, int x, int y, int dy, int count);
 
@@ -723,11 +723,11 @@ void BTLV_INPUT_BgWipeTaskMain(struct TcbTask *task, void *arg);
 
 void BTLV_INPUT_BgWipeTaskEnd(void *h);
 
-void BTLV_INPUT_StartPaletteCycleTask(BtlvInput *input, int unused, int palSet);
+void BTLV_INPUT_StartBgShakeTask(BtlvInput *input, int unused, int palSet);
 
-void BTLV_INPUT_PaletteCycleTaskMain(struct TcbTask *task, void *arg);
+void BTLV_INPUT_BgShakeTaskMain(struct TcbTask *task, void *arg);
 
-void BTLV_INPUT_PaletteCycleTaskEnd(void *h);
+void BTLV_INPUT_BgShakeTaskEnd(void *h);
 
 void BTLV_INPUT_CreateCursorActors(BtlvInput *input, int rowIndex, int animIndex);
 
@@ -735,11 +735,11 @@ void BTLV_INPUT_CursorActorTaskMain(struct TcbTask *a, void *arg);
 
 void BTLV_INPUT_CursorActorTaskEnd(void *h);
 
-void BTLV_INPUT_StartPaletteFlashTask(BtlvInput *input, int kind);
+void BTLV_INPUT_StartCursorHeightTask(BtlvInput *input, int kind);
 
-void BTLV_INPUT_PaletteFlashTaskMain(struct TcbTask *task, void *arg);
+void BTLV_INPUT_CursorHeightTaskMain(struct TcbTask *task, void *arg);
 
-void BTLV_INPUT_PaletteFlashTaskEnd(void *h);
+void BTLV_INPUT_CursorHeightTaskEnd(void *h);
 
 void BTLV_INPUT_StartBgScrollOffsetTask(BtlvInput *input, int bg, int scrollX, int scrollY, int bg4, int bg5, int bg6, int bg7);
 
@@ -879,7 +879,7 @@ extern void *const d_0220AEA4[];
 
 extern const BtlvInputWipeOffset d_0220A4EC[];
 
-extern const BtlvInputPaletteCycleEntry d_0220A46C[][2];
+extern const BtlvInputBgShakeEntry d_0220A46C[][2];
 
 extern const struct ActorInitParam d_0220A53C;
 
@@ -1201,7 +1201,7 @@ void BTLV_INPUT_ChangeScreen(BtlvInput *input, int mode, void *arg)
     case 0:
         input->pending = -1;
         if (input->screen == 0) {
-            BTLV_INPUT_StartBgScrollTask(input, 0x3000, 0x3000, 0, 0x98);
+            BTLV_INPUT_StartBgZoomTask(input, 0x3000, 0x3000, 0, 0x98);
             BTLV_INPUT_StartBgScrollOffsetTask((void *)input, -1, 0, 0, 0, 0, 2, 1);
             PALANM_RequestFade(input->palAnm, 2, 3, 1, 12, 12, 0x842, input->taskMgr);
         } else {
@@ -1651,7 +1651,7 @@ void BTLV_INPUT_ActionScreenOpenTask(struct TcbTask *task, void *arg)
         ARC_UTIL_UploadBgPaletteFromHandle((void *)ctx->input->arc, 0x68, 5, 0, 0, 0, ctx->input->heap);
         BTLV_INPUT_PlayConfirmSe((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, 5, 0, 0, 1, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
         BTLV_INPUT_StartBgWipeTask(ctx->input, 0, 0x1c0, 8, 8);
         BTLV_INPUT_BlendWindowPalette((void *)ctx->input);
         BMP_WIN_MakeScreen(ctx->input->bmpWinB);
@@ -1682,7 +1682,7 @@ void BTLV_INPUT_WazaScreenOpenTask(struct TcbTask *task, void *arg)
         ARC_UTIL_UploadBgPaletteFromHandle((void *)ctx->input->arc, 0x6f, 5, 0, 0, 0, ctx->input->heap);
         BTLV_INPUT_PlayConfirmSe((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, 5, 0, 0, 0, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
         BG_SYS_PushTile(6);
         PALANM_RequestFadeOverwrite(ctx->input->palAnm, 2, 3, 1, 12, 0, 0x842, ctx->input->taskMgr);
         ctx->state++;
@@ -1697,8 +1697,8 @@ void BTLV_INPUT_WazaScreenOpenTask(struct TcbTask *task, void *arg)
             BMP_WIN_MakeScreen(ctx->input->bmpWinA);
             BG_SYS_PushTile(6);
             BTLV_INPUT_StartBgWipeTask(ctx->input, 0x100, 0x1c0, 8, 8);
-            BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 0);
-            BTLV_INPUT_StartPaletteFlashTask((void *)ctx->input, 0);
+            BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 0);
+            BTLV_INPUT_StartCursorHeightTask((void *)ctx->input, 0);
             BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, -1, 0, 0, 1, 1, 2, 0);
             ctx->timer = 4;
             ctx->state++;
@@ -1736,8 +1736,8 @@ void BTLV_INPUT_WazaScreenOpenInstantTask(struct TcbTask *task, void *arg)
         BMP_WIN_MakeScreen(ctx->input->bmpWinA);
         BG_SYS_PushTile(6);
         BTLV_INPUT_StartBgWipeTask(ctx->input, 0x100, 0x1c0, 8, 8);
-        BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 0);
-        BTLV_INPUT_StartPaletteFlashTask((void *)ctx->input, 0);
+        BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 0);
+        BTLV_INPUT_StartCursorHeightTask((void *)ctx->input, 0);
         BTLV_INPUT_RestoreWindowPalette((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, -1, 0, 0, 1, 1, 2, 0);
         ctx->timer = 4;
@@ -1783,8 +1783,8 @@ void BTLV_INPUT_ActionScreenOpenInstantTask(struct TcbTask *task, void *arg)
     case 2:
         if (--ctx->timer == 0) {
             BTLV_INPUT_StartBgWipeTask(ctx->input, 0, 0x1c0, 8, 8);
-            BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 1);
-            BTLV_INPUT_StartPaletteFlashTask((void *)ctx->input, 1);
+            BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 1);
+            BTLV_INPUT_StartCursorHeightTask((void *)ctx->input, 1);
             ctx->state++;
         }
         break;
@@ -1846,7 +1846,7 @@ void BTLV_INPUT_WaitScreenOpenTask(struct TcbTask *task, void *arg)
 
     switch (ctx->state) {
     case 0:
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x1000, 0x3000, 0x400, 0xa8);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x1000, 0x3000, 0x400, 0xa8);
         ctx->state = ctx->state + 1;
         break;
     case 1:
@@ -1882,13 +1882,13 @@ void BTLV_INPUT_WaitScreenOpenInstantTask(struct TcbTask *task, void *arg)
         break;
     case 2:
         if (--ctx->timer == 0) {
-            BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 1);
+            BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 1);
             ctx->state++;
         }
         break;
     case 3:
         if (ctx->input->flags.animTasks == 0) {
-            BTLV_INPUT_StartBgScrollTask(ctx->input, 0x1000, 0x3000, 0x400, 0xa8);
+            BTLV_INPUT_StartBgZoomTask(ctx->input, 0x1000, 0x3000, 0x400, 0xa8);
             ctx->state++;
         }
         break;
@@ -1914,14 +1914,14 @@ void BTLV_INPUT_MessageScreenOpenTask(struct TcbTask *task, void *arg)
     case 0:
         BTLV_INPUT_PlayConfirmSe((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, 5, 0, 0, 0, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
         BTLV_INPUT_RestoreWindowPalette((void *)ctx->input);
         PALANM_RequestFade(ctx->input->palAnm, 2, 3, 1, 0xc, 0, 0x842, ctx->input->taskMgr);
         ctx->state++;
         break;
     case 1:
         if (ctx->input->flags.animTasks == 0) {
-            BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 0);
+            BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 0);
             BG_SYS_SetPlaneVisible(5, 1);
             BG_SYS_SetPlaneVisible(7, 0);
             ctx->state++;
@@ -1950,7 +1950,7 @@ void BTLV_INPUT_ListScreenOpenTask(struct TcbTask *task, void *arg)
         ARC_UTIL_UploadBgPaletteFromHandle((void *)ctx->input->arc, 0x6f, 5, 0, 0, 0, ctx->input->heap);
         BTLV_INPUT_PlayConfirmSe((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, 5, 0, 0, 0, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
         BG_SYS_PushTile(6);
         PALANM_RequestFadeOverwrite(ctx->input->palAnm, 2, 3, 1, 0xc, 0, 0x842, ctx->input->taskMgr);
         ctx->state++;
@@ -1961,8 +1961,8 @@ void BTLV_INPUT_ListScreenOpenTask(struct TcbTask *task, void *arg)
             BMP_WIN_MakeScreen(ctx->input->bmpWinA);
             BG_SYS_PushTile(6);
             BTLV_INPUT_StartBgWipeTask(ctx->input, d_0220A4EC[ctx->input->flags.slotIndex].start, d_0220A4EC[ctx->input->flags.slotIndex].end, 8, 8);
-            BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 0);
-            BTLV_INPUT_StartPaletteFlashTask((void *)ctx->input, 0);
+            BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 0);
+            BTLV_INPUT_StartCursorHeightTask((void *)ctx->input, 0);
             BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, -1, 0, 0, 1, 1, 2, 0);
             ctx->timer = 4;
             ctx->state++;
@@ -1996,7 +1996,7 @@ void BTLV_INPUT_SelectScreenOpenTask(struct TcbTask *task, void *arg)
         ARC_UTIL_UploadBgPaletteFromHandle((void *)ctx->input->arc, 0x6d, 5, 0, 0, 0, ctx->input->heap);
         BTLV_INPUT_PlayConfirmSe((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, 5, 0, 0, 1, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
         BTLV_INPUT_StartBgWipeTask(ctx->input, 0, 0x1c0, 8, 8);
         PALANM_RequestFade(ctx->input->palAnm, 2, 3, 1, 0xc, 0, 0x842, ctx->input->taskMgr);
         ctx->state++;
@@ -2028,7 +2028,7 @@ void BTLV_INPUT_ConfirmScreenOpenTask(struct TcbTask *task, void *arg)
         ARC_UTIL_UploadBgPaletteFromHandle((void *)ctx->input->arc, 0x6b, 5, 0, 0, 0, ctx->input->heap);
         BTLV_INPUT_PlayConfirmSe((void *)ctx->input);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, 5, 0, 0, 1, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(ctx->input, 0x3000, 0x1000, -0x400, 0x98);
         BTLV_INPUT_StartBgWipeTask(ctx->input, 0, 0x1c0, 8, 8);
         PALANM_RequestFade(ctx->input->palAnm, 2, 3, 1, 0xc, 0, 0x842, ctx->input->taskMgr);
         ctx->state++;
@@ -2056,8 +2056,8 @@ void BTLV_INPUT_ListScreenOpenInstantTask(struct TcbTask *task, void *arg)
         BTLV_INPUT_RestoreWindowPalette((void *)ctx->input);
         BG_SYS_PushTile(6);
         BTLV_INPUT_StartBgWipeTask(ctx->input, d_0220A4EC[ctx->input->flags.slotIndex].start, d_0220A4EC[ctx->input->flags.slotIndex].end, 8, 8);
-        BTLV_INPUT_StartPaletteCycleTask((void *)ctx->input, 0, 0);
-        BTLV_INPUT_StartPaletteFlashTask((void *)ctx->input, 0);
+        BTLV_INPUT_StartBgShakeTask((void *)ctx->input, 0, 0);
+        BTLV_INPUT_StartCursorHeightTask((void *)ctx->input, 0);
         BTLV_INPUT_StartBgScrollOffsetTask((void *)ctx->input, -1, 0, 0, 1, 1, 2, 0);
         ctx->timer = 4;
         ctx->state++;
@@ -2109,14 +2109,14 @@ void BTLV_INPUT_ScreenResetTask(struct TcbTask *task, void *arg)
     }
 }
 
-/* Work of the vertical slide task (allocated by BTLV_INPUT_StartBgScrollTask). */
-typedef struct BtlvInputSlideTask {
+/* Work of the vertical slide task (allocated by BTLV_INPUT_StartBgZoomTask). */
+typedef struct BtlvInputBgZoomTask {
     BtlvInput *input;
     int cur;                /* current scroll position */
     int goal;               /* position at which the task ends */
     int step;               /* signed change per frame */
     int scroll;             /* second scroll register value */
-} BtlvInputSlideTask;
+} BtlvInputBgZoomTask;
 
 /* Work of the background scroll task (allocated by BTLV_INPUT_StartBgWipeTask). */
 typedef struct BtlvInputScrollTask {
@@ -2134,9 +2134,9 @@ void BTLV_INPUT_TaskEndClearBusyBit(void *task)
     input->flags.busy = 0;
 }
 
-void BTLV_INPUT_StartBgScrollTask(BtlvInput *input, int startScale, int goalScale, int step, int scrollY)
+void BTLV_INPUT_StartBgZoomTask(BtlvInput *input, int startScale, int goalScale, int step, int scrollY)
 {
-    BtlvInputSlideTask *o;
+    BtlvInputBgZoomTask *o;
 
     o = GFL_HEAP_Alloc((u16)((input->heap & 0x7fff) | 0x8000), sizeof(*o), 0, d_0220AEB0, PM_SRC_LINE(0xb97, 0xb84));
     o->input = input;
@@ -2144,13 +2144,13 @@ void BTLV_INPUT_StartBgScrollTask(BtlvInput *input, int startScale, int goalScal
     o->goal = goalScale;
     o->step = step;
     o->scroll = scrollY;
-    BTLV_INPUT_RegisterTask((void *)input, GFL_USE_AddMainTask(BTLV_INPUT_BgScrollTaskMain, o, 0), BTLV_INPUT_BgScrollTaskEnd);
+    BTLV_INPUT_RegisterTask((void *)input, GFL_USE_AddMainTask(BTLV_INPUT_BgZoomTaskMain, o, 0), BTLV_INPUT_BgZoomTaskEnd);
     input->flags.animTasks = input->flags.animTasks + 1;
 }
 
-void BTLV_INPUT_BgScrollTaskMain(struct TcbTask *task, void *arg)
+void BTLV_INPUT_BgZoomTaskMain(struct TcbTask *task, void *arg)
 {
-    BtlvInputSlideTask *o = arg;
+    BtlvInputBgZoomTask *o = arg;
     MtxFx22 m;
 
     o->cur = o->cur + o->step;
@@ -2165,7 +2165,7 @@ void BTLV_INPUT_BgScrollTaskMain(struct TcbTask *task, void *arg)
         BTLV_INPUT_DeleteTask((void *)o->input, (void *)task);
 }
 
-void BTLV_INPUT_BgScrollTaskEnd(void *task)
+void BTLV_INPUT_BgZoomTaskEnd(void *task)
 {
     BtlvInput *input = *(BtlvInput **)TCBL_GetOwnedWork(task);
     input->flags.animTasks--;
@@ -2209,25 +2209,25 @@ void BTLV_INPUT_BgWipeTaskEnd(void *task)
     input->flags.animTasks--;
 }
 
-void BTLV_INPUT_StartPaletteCycleTask(BtlvInput *input, int unused, int palSet)
+void BTLV_INPUT_StartBgShakeTask(BtlvInput *input, int unused, int palSet)
 {
-    BtlvInputPaletteCycleTask *t;
+    BtlvInputBgShakeTask *t;
 
     t = GFL_HEAP_Alloc(HEAPID(input->heap), sizeof(*t), 0, d_0220AEB0, PM_SRC_LINE(0xc10, 0xbfd));
     t->input = input;
     t->tab = 0;
     t->palSet = palSet;
     t->count = 2;
-    BTLV_INPUT_RegisterTask((void *)input, GFL_USE_AddMainTask(BTLV_INPUT_PaletteCycleTaskMain, t, 0), BTLV_INPUT_PaletteCycleTaskEnd);
+    BTLV_INPUT_RegisterTask((void *)input, GFL_USE_AddMainTask(BTLV_INPUT_BgShakeTaskMain, t, 0), BTLV_INPUT_BgShakeTaskEnd);
     input->flags.animTasks = input->flags.animTasks + 1;
 }
 
 /*
  * lever:    the table extern is `const` (non-const put the count store before the address add)
  */
-void BTLV_INPUT_PaletteCycleTaskMain(struct TcbTask *task, void *arg)
+void BTLV_INPUT_BgShakeTaskMain(struct TcbTask *task, void *arg)
 {
-    BtlvInputPaletteCycleTask *t = arg;
+    BtlvInputBgShakeTask *t = arg;
 
     int i;
 
@@ -2243,7 +2243,7 @@ void BTLV_INPUT_PaletteCycleTaskMain(struct TcbTask *task, void *arg)
     }
 }
 
-void BTLV_INPUT_PaletteCycleTaskEnd(void *task)
+void BTLV_INPUT_BgShakeTaskEnd(void *task)
 {
     BtlvInput *input = *(BtlvInput **)TCBL_GetOwnedWork(task);
     input->flags.animTasks--;
@@ -2312,20 +2312,20 @@ void BTLV_INPUT_CursorActorTaskEnd(void *task)
     t->input->flags.animTasks = t->input->flags.animTasks - 1;
 }
 
-void BTLV_INPUT_StartPaletteFlashTask(BtlvInput *input, int kind)
+void BTLV_INPUT_StartCursorHeightTask(BtlvInput *input, int kind)
 {
-    BtlvInputPaletteFlashTask *t;
+    BtlvInputCursorHeightTask *t;
 
     t = GFL_HEAP_Alloc(HEAPID(input->heap), sizeof(*t), 0, d_0220AEB0, PM_SRC_LINE(0xcc9, 0xcb6));
     t->input = input;
     t->kind = kind;
-    BTLV_INPUT_RegisterTask((void *)input, TCB_AddTask(input->taskMgr, BTLV_INPUT_PaletteFlashTaskMain, t, 0), BTLV_INPUT_PaletteFlashTaskEnd);
+    BTLV_INPUT_RegisterTask((void *)input, TCB_AddTask(input->taskMgr, BTLV_INPUT_CursorHeightTaskMain, t, 0), BTLV_INPUT_CursorHeightTaskEnd);
     input->flags.animTasks = input->flags.animTasks + 1;
 }
 
-void BTLV_INPUT_PaletteFlashTaskMain(struct TcbTask *task, void *arg)
+void BTLV_INPUT_CursorHeightTaskMain(struct TcbTask *task, void *arg)
 {
-    BtlvInputPaletteFlashTask *t = arg;
+    BtlvInputCursorHeightTask *t = arg;
 
     int k;
     int changed = 0;
@@ -2361,7 +2361,7 @@ void BTLV_INPUT_PaletteFlashTaskMain(struct TcbTask *task, void *arg)
     }
 }
 
-void BTLV_INPUT_PaletteFlashTaskEnd(void *task)
+void BTLV_INPUT_CursorHeightTaskEnd(void *task)
 {
     BtlvInput *input = *(BtlvInput **)TCBL_GetOwnedWork(task);
     input->flags.animTasks--;

@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_POKEMON_FLD_GetRandomBagPocketValue
+ * function: SCRCMD_POKEMON_FLD_GetRandomMachineMove
  * address:  0x021B6590
  * packet:   pkt_ov021_021B6590
  * region:   ov021
@@ -33,7 +33,7 @@ extern u32 func_020056EC(u32);
 extern u16 *func_020081DC(void *, int, u16);
 extern u16 FILE_UTIL_GetMachineMove(u16);
 
-u32 SCRCMD_POKEMON_FLD_GetRandomBagPocketValue(void *a, void *b)
+u32 SCRCMD_POKEMON_FLD_GetRandomMachineMove(void *a, void *b)
 {
     u16 *out = SCRIPT_WORK_ReadWorkPointer(a, b);
     void *sv = GAME_DATA_GetMyItem(SCRCMD_WORK_GetGameData(b));

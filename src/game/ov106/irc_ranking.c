@@ -90,7 +90,7 @@
  *   BG_SYS_ClearGraphicsMemory 0x0204335C arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   GF_FONT_InitTextColor 0x0201DD60 thumb
  *   GFL_USE_AddMainTask 0x020056A0 thumb
@@ -817,7 +817,7 @@ void IRC_RANKING_DisplayInit(IrcRankingDisplay *display, struct GameData *gameDa
     BG_SYS_ClearGraphicsMemory(0);
     BG_SYS_SetVramBanks((struct DispVram *)(&gIrcRankingVramConfig));
     BG_SYS_SetLcdSwap(1);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     GF_FONT_InitTextColor();
     IRC_RANKING_GfxInit(&display->gfx, gameData, heapId);

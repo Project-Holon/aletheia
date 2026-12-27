@@ -1,7 +1,7 @@
 /*
  * file:     mcss.c
  * unit:     yes
- * function: MCSS_Init, MCSS_Exit, MCSS_Main, MCSS_OpenHandle, MCSS_CloseHandle, MCSS_SetTaskSystem, MCSS_SetLoadHook, MCSS_ReloadResource, MCSS_Draw, MCSS_DrawShadow, MCSS_Add, MCSS_Del, MCSS_SetOrthoMode, MCSS_ResetOrthoMode, MCSS_SetOrthoBillboardFlag, MCSS_ResetOrthoBillboardFlag, MCSS_GetPosition, MCSS_SetPosition, MCSS_GetOfsPosition, MCSS_SetOfsPosition, MCSS_GetScale, MCSS_SetScale, MCSS_GetShadowScale, MCSS_SetShadowScale, MCSS_GetRotate, MCSS_SetRotate, MCSS_SetOfsScale, MCSS_GetDrawScale, MCSS_SetDrawScale, MCSS_SetShadowRotateX, MCSS_SetShadowRotateZ, MCSS_SetShadowOffset, MCSS_SetMepachiFlag, MCSS_ResetMepachiFlag, MCSS_FlipMepachiFlag, MCSS_GetAnmStopFlag, MCSS_SetAnmStopFlag, MCSS_SetAnmStopFlagAlways, MCSS_ResetAnmStopFlag, MCSS_ResetAnmStopFlagAlways, MCSS_GetVanishFlag, MCSS_SetVanishFlag, MCSS_ResetVanishFlag, MCSS_FlipVanishFlag, MCSS_GetAnimCtrl, MCSS_GetAnimSeqNum, MCSS_GetStopCellNum, MCSS_GetStopCellIndex, MCSS_GetSizeX, MCSS_GetSizeY, MCSS_GetOfsX, MCSS_GetOfsY, MCSS_GetStopCellFlags, MCSS_SetAnimCallback, MCSS_SetCellCallback, MCSS_SetPaletteFade, MCSS_GetAlpha, MCSS_SetAlpha, MCSS_SetShadowAlpha, MCSS_SetShadowVanishFlag, MCSS_CheckPaletteFade, MCSS_SetTextureTransAdrs, MCSS_SetPaletteTransAdrs, MCSS_SetAnimeIndex, MCSS_GetMosaic, MCSS_SetMosaic, MCSS_SetGlobalScale, MCSS_SetAnimeSpeed, MCSS_GetAnimSeqNumEx, MCSS_CreatePaletteTransTask, MCSS_CreatePaletteCopyTask, MCSS_RestartAnime, MCSS_RequestAnimeStopAtStart, MCSS_SetMepachiDrawLast, MCSS_SetDepthStep, MCSS_SetNearDepthRange, MCSS_LoadResource, MCSS_LoadResourceShared, MCSS_TransTextureTask, MCSS_TransPaletteTask, MCSS_InitAnimCtrl, MCSS_InitMaterialColor, MCSS_UpdatePaletteFade, MCSS_FreeResource, MCSS_DeleteTextureTask, MCSS_DeletePaletteTask, MCSS_ApplyMosaic, MCSS_MulVecMtx44, MCSS_TOOL_MakeAddWorkFromPP, MCSS_TOOL_MakeAddWorkFromPPP, MCSS_TOOL_MakeAddWorkFromParam, MCSS_TOOL_MakeAddWorkFromTrainer, MCSS_TOOL_AddPokeMcss, MCSS_TOOL_SetSpindaSpotHook, MCSS_TOOL_SpindaSpotHook, MCSS_TOOL_DrawSpindaSpots, MCSS_TOOL_SetAnimeStopCallback, MCSS_TOOL_AnimeStopCallback
+ * function: MCSS_Init, MCSS_Exit, MCSS_Main, MCSS_OpenHandle, MCSS_CloseHandle, MCSS_SetTaskSystem, MCSS_SetLoadHook, MCSS_ReloadResource, MCSS_Draw, MCSS_DrawCell, MCSS_Add, MCSS_Del, MCSS_SetOrthoMode, MCSS_ResetOrthoMode, MCSS_SetOrthoBillboardFlag, MCSS_ResetOrthoBillboardFlag, MCSS_GetPosition, MCSS_SetPosition, MCSS_GetOfsPosition, MCSS_SetOfsPosition, MCSS_GetScale, MCSS_SetScale, MCSS_GetShadowScale, MCSS_SetShadowScale, MCSS_GetRotate, MCSS_SetRotate, MCSS_SetOfsScale, MCSS_GetDrawScale, MCSS_SetDrawScale, MCSS_SetShadowRotateX, MCSS_SetShadowRotateZ, MCSS_SetShadowOffset, MCSS_SetMepachiFlag, MCSS_ResetMepachiFlag, MCSS_FlipMepachiFlag, MCSS_GetAnmStopFlag, MCSS_SetAnmStopFlag, MCSS_SetAnmStopFlagAlways, MCSS_ResetAnmStopFlag, MCSS_ResetAnmStopFlagAlways, MCSS_GetVanishFlag, MCSS_SetVanishFlag, MCSS_ResetVanishFlag, MCSS_FlipVanishFlag, MCSS_GetAnimCtrl, MCSS_GetAnimSeqNum, MCSS_GetStopCellNum, MCSS_GetStopCellIndex, MCSS_GetSizeX, MCSS_GetSizeY, MCSS_GetOfsX, MCSS_GetOfsY, MCSS_GetStopCellFlags, MCSS_SetAnimCallback, MCSS_SetCellCallback, MCSS_SetPaletteFade, MCSS_GetAlpha, MCSS_SetAlpha, MCSS_SetShadowAlpha, MCSS_SetShadowVanishFlag, MCSS_CheckPaletteFade, MCSS_SetTextureTransAdrs, MCSS_SetPaletteTransAdrs, MCSS_SetAnimeIndex, MCSS_GetMosaic, MCSS_SetMosaic, MCSS_SetGlobalScale, MCSS_SetAnimeSpeed, MCSS_GetAnimSeqNumEx, MCSS_CreatePaletteTransTask, MCSS_CreatePaletteCopyTask, MCSS_RestartAnime, MCSS_RequestAnimeStopAtStart, MCSS_SetMepachiDrawLast, MCSS_SetDepthStep, MCSS_SetNearDepthRange, MCSS_LoadResource, MCSS_LoadResourceShared, MCSS_TransTextureTask, MCSS_TransPaletteTask, MCSS_InitAnimCtrl, MCSS_InitMaterialColor, MCSS_UpdatePaletteFade, MCSS_FreeResource, MCSS_DeleteTextureTask, MCSS_DeletePaletteTask, MCSS_ApplyMosaic, MCSS_MulVecMtx44, MCSS_TOOL_MakeAddWorkFromPP, MCSS_TOOL_MakeAddWorkFromPPP, MCSS_TOOL_MakeAddWorkFromParam, MCSS_TOOL_MakeAddWorkFromTrainer, MCSS_TOOL_AddPokeMcss, MCSS_TOOL_SetSpindaSpotHook, MCSS_TOOL_SpindaSpotHook, MCSS_TOOL_DrawSpindaSpots, MCSS_TOOL_SetAnimeStopCallback, MCSS_TOOL_AnimeStopCallback
  * address:  0x02014B08
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -502,7 +502,7 @@ void MCSS_ReloadResource(McssSys *sys, McssWork *work, const McssAddWork *addWor
 
 void MCSS_Draw(McssSys *sys);
 
-void MCSS_DrawShadow(McssSys *sys, McssWork *work, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t, McssPose *pose, u16 *frameIndex, McssPlttProxy *shadowPltt, int cellId, int ortho, u32 *depth, u8 flip);
+void MCSS_DrawCell(McssSys *sys, McssWork *work, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t, McssPose *pose, u16 *frameIndex, McssPlttProxy *shadowPltt, int cellId, int ortho, u32 *depth, u8 flip);
 
 McssWork *MCSS_Add(McssSys *sys, fx32 x, fx32 y, fx32 z, const McssAddWork *addWork);
 
@@ -1128,17 +1128,17 @@ void MCSS_Draw(McssSys *sys)
             rec = &work->cellHeader->cells[part.index];
             if (rec->eye.w != 0 && work->flags.bits.mepachiDrawLast == 0) {
                 if (work->flags.bits.mepachiFlag) {
-                    MCSS_DrawShadow(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t + rec->eye.h, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
+                    MCSS_DrawCell(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t + rec->eye.h, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
                 } else {
-                    MCSS_DrawShadow(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
+                    MCSS_DrawCell(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
                 }
             }
-            MCSS_DrawShadow(sys, work, rec->body.x, rec->body.y, rec->body.w, rec->body.h, rec->body.s, rec->body.t, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
+            MCSS_DrawCell(sys, work, rec->body.x, rec->body.y, rec->body.w, rec->body.h, rec->body.s, rec->body.t, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
             if (rec->eye.w != 0 && work->flags.bits.mepachiDrawLast == 1) {
                 if (work->flags.bits.mepachiFlag) {
-                    MCSS_DrawShadow(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t + rec->eye.h, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
+                    MCSS_DrawCell(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t + rec->eye.h, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
                 } else {
-                    MCSS_DrawShadow(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
+                    MCSS_DrawCell(sys, work, rec->eye.x, rec->eye.y, rec->eye.w, rec->eye.h, rec->eye.s, rec->eye.t, &part, &pose.index, &sys->shadowPltt, cellId, billboard, &depth, flip);
                 }
             }
         }
@@ -1181,7 +1181,7 @@ void MCSS_Draw(McssSys *sys)
  *     bytes over four tails that 547 hill and 2000 anneal permuter compiles
  *     could not move, closed by the declaration alone (wave-10 lesson).
  */
-void MCSS_DrawShadow(McssSys *sys, McssWork *work, fx32 x, fx32 y,
+void MCSS_DrawCell(McssSys *sys, McssWork *work, fx32 x, fx32 y,
                    fx32 width, fx32 height, fx32 s, fx32 t,
                    McssPose *pose, u16 *frameIndex, McssPlttProxy *shadowPltt, int cellId,
                    int ortho, u32 *depth, u8 flip)

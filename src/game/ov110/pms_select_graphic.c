@@ -148,7 +148,7 @@
  *   PMS_WORD_SetSaveEntry 0x02024918 thumb
  *   PMSI_PARAM_Delete 0x020240FC thumb
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   GF_FONT_InitTextColor 0x0201DD60 thumb
  *   gPmsSelectGraphicSceneFileName 0x021C3C98 data a1
  *   gPmsSelectGraphicVramBanks 0x021C3A44 data a4
@@ -1191,7 +1191,7 @@ struct PmsSelectGraphicScene *PMS_SELECT_GRAPHIC_CreateScene(unsigned arg, u16 h
     BG_SYS_ClearGraphicsMemory(0);
     BG_SYS_SetVramBanks((struct DispVram *)gPmsSelectGraphicVramBanks);
     BG_SYS_SetLcdSwap(arg);
-    BG_SYS_ResetSubDisplay(); BG_SYS_ClearMainPlanes(); BG_SYS_ClearSubPlanes();
+    BG_SYS_DispOn(); BG_SYS_ClearMainPlanes(); BG_SYS_ClearSubPlanes();
     GF_FONT_InitTextColor();
     PMS_SELECT_GRAPHIC_InitSceneBgs(scene, heap);
     PMS_SELECT_GRAPHIC_InitSceneActors(&scene->actorUnit, (struct DispVramCfg *)gPmsSelectGraphicVramBanks, heap);

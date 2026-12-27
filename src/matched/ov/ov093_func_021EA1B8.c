@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BTLV_CORE_GetTaskWork  0x021E9100  thumb  ov093
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTLV_CORE_ProcHitAnim  0x021EA230  thumb  ov093
  */
 #include "../include/Obj07843.h"
@@ -30,14 +30,14 @@ struct S {
 };
 
 extern u8 *BTLV_CORE_GetTaskWork(u8 *p, int n);
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern int BTLV_CORE_ProcHitAnim(int *st, char *ctx);
 
 void BTLV_CORE_StartHitAnim(struct S *s, u32 a, int b, int c)
 {
     u8 *t;
 
-    if (BTL_CLIENT_IsMainStepActive(s->f04) == 0) {
+    if (BTL_CLIENT_IsRemoteStepActive(s->f04) == 0) {
         t = BTLV_CORE_GetTaskWork((u8 *)s, 0xc);
         ((struct Obj07843 *)t)->f4 = c;
         t[0xa] = b;

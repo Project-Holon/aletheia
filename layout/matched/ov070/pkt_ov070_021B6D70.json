@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "ITEMMENU_TryStartSort",
+   "name": "ITEMMENU_CastSuperRod",
    "address": "0x021B6D70",
    "kind": "game",
    "region": "ov070",

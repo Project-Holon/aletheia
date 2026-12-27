@@ -24,7 +24,7 @@
  *   BTL_SERVER_FLOW_BeginHandExScope 0x021CC8D8 thumb ov093
  *   BTL_CALC_HasDefaultSickCont 0x021D7D6C thumb ov093
  *   BTL_SERVER_FLOW_RunSickAddedContEvent 0x021C2BF0 thumb ov093
- *   BTL_SERVER_FLOW_RunSickEndEvent 0x021C2CA8 thumb ov093
+ *   BTL_SERVER_FLOW_RunAbilitySuppressedEvent 0x021C2CA8 thumb ov093
  *   BTL_SERVER_FLOW_RecheckOpponentAbilityEffects 0x021C3FDC thumb ov093
  *   BTL_SERVER_FLOW_RunSickAddedEvent 0x021C2C50 thumb ov093
  *   BTL_SERVER_FLOW_EndHandExScope 0x021CC95C thumb ov093
@@ -53,7 +53,7 @@ extern void BTL_SERVER_FLOW_PushMsgSetPoke(u8 *, u8 *, int);
 extern u32 BTL_SERVER_FLOW_BeginHandExScope(void *, int);
 extern int BTL_CALC_HasDefaultSickCont(int);
 extern void BTL_SERVER_FLOW_RunSickAddedContEvent(u8 *, u8 *, u8 *, u32, u32);
-extern void BTL_SERVER_FLOW_RunSickEndEvent(u8 *p, u8 *a);
+extern void BTL_SERVER_FLOW_RunAbilitySuppressedEvent(u8 *p, u8 *a);
 extern void BTL_SERVER_FLOW_RecheckOpponentAbilityEffects(u8 *, u8 *);
 extern void BTL_SERVER_FLOW_RunSickAddedEvent(u8 *, u8 *, u8 *, u32);
 extern void BTL_SERVER_FLOW_EndHandExScope(u32 *p, u32 v, int line);
@@ -88,7 +88,7 @@ void BTL_SERVER_FLOW_ProcSickAdded(u8 *p, u8 *a, u8 *b, int kind, S value, int f
     if (BTL_CALC_HasDefaultSickCont(kind)) {
         BTL_SERVER_FLOW_RunSickAddedContEvent(p, a, b, kind, value.x);
     } else if (kind == 16) {
-        BTL_SERVER_FLOW_RunSickEndEvent(p, (u8 *)((int)a));
+        BTL_SERVER_FLOW_RunAbilitySuppressedEvent(p, (u8 *)((int)a));
         if (BTL_POKEPARAM_GetValue(a, 17) == 127) BTL_SERVER_FLOW_RecheckOpponentAbilityEffects(p, a);
     } else BTL_SERVER_FLOW_RunSickAddedEvent(p, a, b, kind);
     BTL_SERVER_FLOW_EndHandExScope((u32 *)(p + 0x1d74), lock, 7951);

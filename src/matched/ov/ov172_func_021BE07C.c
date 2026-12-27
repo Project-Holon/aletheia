@@ -7,12 +7,12 @@
  * flags: -O4,p
  * isa: thumb
  * symbols:
- *   CTVT_COMM_SendSlotHit 0x021B8720 thumb ov172
+ *   CTVT_COMM_SendHalfRes 0x021B8720 thumb ov172
  * status: EXACT
  */
 typedef unsigned int u32;
-extern void CTVT_COMM_SendSlotHit(void *a0, u32 *a1, u32 a2);
+extern void CTVT_COMM_SendHalfRes(void *a0, u32 *a1, u32 a2);
 void COMM_TVT_SYS_ApplyHalfRes(u32 *p, u32 v)
 {
-    CTVT_COMM_SendSlotHit(p, (u32 *)p[0x79], v);
+    CTVT_COMM_SendHalfRes(p, (u32 *)p[0x79], v);
 }

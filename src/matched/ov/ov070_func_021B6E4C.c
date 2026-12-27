@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_TryStartSell
+ * function: ITEMMENU_LeaveByEscapeRope
  * address:  0x021B6E4C
  * packet:   pkt_ov070_021B6E4C
  * region:   ov070
@@ -34,7 +34,7 @@ extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_ShowMessageThenWait(int p);
 extern void ITEMMENU_RemoveSelectedItems(struct Obj *o, int x);
 
-u32 ITEMMENU_TryStartSell(u8 *p)
+u32 ITEMMENU_LeaveByEscapeRope(u8 *p)
 {
     if (((struct Obj00002 *)p)->f848 == 0) {
         if (func_02028754(((struct Obj00002 *)p)->fC, 3)) {

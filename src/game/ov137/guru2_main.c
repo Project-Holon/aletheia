@@ -92,7 +92,7 @@
  *   WORDSET_CopyTaggedText 0x0201F250 thumb
  *   MYSTATUS_GetId 0x02008530 thumb
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   GAME_DATA_GetMyParty 0x02012934 thumb
  *   G3D_UTIL_Create 0x02047CFC arm
  *   TCB_GetSystemSize 0x02030CB0 arm
@@ -1984,7 +1984,7 @@ void GURU2_MAIN_PrintMessageWithNumber(struct Guru2Game *p,int message,unsigned 
     BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(window));
 }
 
-void GURU2_MAIN_ClearMessageWindow(struct Guru2Game *p){struct Guru2ReceiptDescriptor *w=(struct Guru2ReceiptDescriptor *)p->windows.mainWindow;BMP_MENUWORK_DrawWindowBorder((struct BmpWin *)w,0);BMP_Clear(BMP_WIN_GetBmp((struct BmpWin *)w),0);BMP_WIN_TransferChars((struct BmpWin *)w);BMP_WIN_MakeScreen((struct BmpWin *)w);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)w));}
+void GURU2_MAIN_ClearMessageWindow(struct Guru2Game *p){struct Guru2ReceiptDescriptor *w=(struct Guru2ReceiptDescriptor *)p->windows.mainWindow;BMP_MENUWORK_ClearWindowBorder((struct BmpWin *)w,0);BMP_Clear(BMP_WIN_GetBmp((struct BmpWin *)w),0);BMP_WIN_TransferChars((struct BmpWin *)w);BMP_WIN_MakeScreen((struct BmpWin *)w);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)w));}
 
 /*
  * lever: Store the call result directly into its slot, then reuse that slot; declare counter before section base.
@@ -2028,7 +2028,7 @@ void GURU2_MAIN_PrintNameWindow(struct Guru2Game *p,void *text,int index,int col
 
 void GURU2_MAIN_PrintPlayerName(struct Guru2Game *p,void *text,int index,int aid){int color=0x440;if(aid==GFL_NET_SYSTEM_GetCurrentAid())color=0xc80;GURU2_MAIN_PrintNameWindow(p,text,index,color);}
 
-void GURU2_MAIN_ClearNameWindow(struct Guru2Game *p,u32 index){struct Guru2ReceiptDescriptor *w=(struct Guru2ReceiptDescriptor *)p->windows.window[index];BMP_MENUWORK_DrawWindowBorder((struct BmpWin *)w,0);BMP_Clear(BMP_WIN_GetBmp((struct BmpWin *)w),0);BMP_WIN_TransferChars((struct BmpWin *)w);BMP_WIN_MakeScreen((struct BmpWin *)w);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)w));}
+void GURU2_MAIN_ClearNameWindow(struct Guru2Game *p,u32 index){struct Guru2ReceiptDescriptor *w=(struct Guru2ReceiptDescriptor *)p->windows.window[index];BMP_MENUWORK_ClearWindowBorder((struct BmpWin *)w,0);BMP_Clear(BMP_WIN_GetBmp((struct BmpWin *)w),0);BMP_WIN_TransferChars((struct BmpWin *)w);BMP_WIN_MakeScreen((struct BmpWin *)w);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)w));}
 
 void GURU2_MAIN_DeleteCamera(struct Guru2Game *p){G3D_CAMERA_Delete((void *)p->light);}
 

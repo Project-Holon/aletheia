@@ -1812,7 +1812,7 @@ void MYSTERY_CreateReceivedMon(MysteryCardView *out,void *owner,const u8 *desc,s
         }
         year=(u16)((int)D(172)>>16);month=(u8)((int)D(172)>>8);day=(u8)D(172);
         if(desc[92]) place=H(56);else place=H(58);
-        SAVE_EVENT_WriteWithDate((struct SaveData *)POKE_TOOL_CastToBoxParam(allocated),place,year-2000,month,day);
+        SAVE_EVENT_WriteWithDate(POKE_TOOL_CastToBoxParam(allocated),place,year-2000,month,day);
         POKE_TOOL_RecalcParam(allocated);
         if(POKE_TOOL_GetPartyValue(allocated,3,0)!=0) {GFL_HEAP_Free(allocated);mon=0;}
         else mon=allocated;

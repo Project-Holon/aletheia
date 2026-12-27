@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_symbol.c
  * unit:     yes
- * function: SCRCMD_SYMBOL_StartViewEvent, SCRCMD_SYMBOL_ApplyLinkRecord, SCRCMD_SYMBOL_SelectObjectEntry, SCRCMD_SYMBOL_MoveObjectEntryToPairedBand, SCRCMD_SYMBOL_SetObjectPokemonWord, SCRCMD_SYMBOL_GetState, SCRCMD_SYMBOL_StartEntryEvent, SCRCMD_SYMBOL_GetMmdl, SCRCMD_SYMBOL_GetTargetObjectKey, SCRCMD_SYMBOL_CreateObjectPokemon, SCRCMD_SYMBOL_SendEntryFlag, SCRCMD_SYMBOL_CreateViewEvent, SCRCMD_SYMBOL_ViewEventMain
+ * function: SCRCMD_SYMBOL_StartViewEvent, SCRCMD_SYMBOL_ApplyLinkRecord, SCRCMD_SYMBOL_RemoveObjectEntry, SCRCMD_SYMBOL_MoveObjectEntryToPairedBand, SCRCMD_SYMBOL_SetObjectPokemonWord, SCRCMD_SYMBOL_GetState, SCRCMD_SYMBOL_StartEntryEvent, SCRCMD_SYMBOL_GetMmdl, SCRCMD_SYMBOL_GetTargetObjectKey, SCRCMD_SYMBOL_CreateObjectPokemon, SCRCMD_SYMBOL_SendEntryFlag, SCRCMD_SYMBOL_CreateViewEvent, SCRCMD_SYMBOL_ViewEventMain
  * address:  0x0216ABD8
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -48,7 +48,7 @@
  *   SYMBOL_MAP_MoveRecordToPairedBand  0x0216628C  thumb  ov010
  *   SCRIPT_WORK_GetWordSet  0x02158F74  thumb  ov010
  *   WORDSET_SetSlotMonSpeciesName  0x0201EE84  thumb
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   GAME_DATA_GetSymbolMapFlag  0x02012FB0  thumb
  *   SYMBOL_MAP_IsHomeCell  0x02166618  thumb  ov010
  *   SYMBOL_MAP_IsBlankCell  0x0216662C  thumb  ov010
@@ -265,7 +265,7 @@ int SCRCMD_SYMBOL_StartViewEvent(ScriptVm *vm, ScrcmdWork *cmdWork);
 
 int SCRCMD_SYMBOL_ApplyLinkRecord(ScriptVm *vm, ScrcmdWork *cmdWork);
 
-int SCRCMD_SYMBOL_SelectObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_SYMBOL_RemoveObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork);
 
 int SCRCMD_SYMBOL_MoveObjectEntryToPairedBand(ScriptVm *vm, ScrcmdWork *cmdWork);
 
@@ -296,7 +296,7 @@ extern u8 ov227_id[];
 
 #define SCRIPT_WORK_TARGET_OBJ_ID 0x8011  /* script work holding the object id the script talks to */
 
-#define SYMBOL_MARKER_EFFECT_ID 0x117
+#define SYMBOL_BLANK_CELL_WARP_ZONE_ID 0x117
 
 #define SYMBOL_MARKER_OFFSET_X (0x3E << 14)
 
@@ -354,7 +354,7 @@ int SCRCMD_SYMBOL_ApplyLinkRecord(ScriptVm *vm, ScrcmdWork *cmdWork)
 }
 
 /* Symbol script command: moves a field model's symbol entry to the symbol save index of its key. */
-int SCRCMD_SYMBOL_SelectObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_SYMBOL_RemoveObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     int objId;
     struct SymbolSave *symbolSave;
@@ -436,7 +436,7 @@ int SCRCMD_SYMBOL_GetState(ScriptVm *vm, ScrcmdWork *cmdWork)
     comm = GAMESYSTEM_GetGameComm(gameSystem);
     switch (query) {
     case 0:
-        if (INTRUDE_COMM_GetPartnerSlot(comm, gameData) == 4)
+        if (INTRUDE_COMM_GetVisitedIntrudeId(comm, gameData) == 4)
             *result = 1;
         else
             *result = 0;
@@ -486,7 +486,7 @@ int SCRCMD_SYMBOL_StartEntryEvent(ScriptVm *vm, ScrcmdWork *cmdWork)
         FIELD_PLAYER_GetPos(player, &playerPos);
         INTRUDE_COMM_GetMarkerPosForPartner(comm, gameData, &markerPos);
         markerPos.x = markerPos.x + (playerPos.x - SYMBOL_MARKER_OFFSET_X);
-        event = EVENT_MAPCHANGE_CreateWarpEvent(gameSystem, fieldMap, SYMBOL_MARKER_EFFECT_ID, &markerPos, 1, 0);
+        event = EVENT_MAPCHANGE_CreateWarpEvent(gameSystem, fieldMap, SYMBOL_BLANK_CELL_WARP_ZONE_ID, &markerPos, 1, 0);
     } else {
         if (direction != 9)
             cell = SYMBOL_MAP_GetSelectedNeighborCell(gameSystem, GAME_DATA_GetSymbolMapFlag(gameData), direction);

@@ -1,7 +1,7 @@
 /*
  * file:     screentex.c
  * unit:     yes
- * function: SCREENTEX_Create, SCREENTEX_CaptureDisplay, SCREENTEX_SetupCamera
+ * function: SCREENTEX_Create, SCREENTEX_CaptureDisplay, SCREENTEX_Draw
  * address:  0x0202E560
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -60,11 +60,6 @@ struct CaptureBank {
 
 #include "../sdk_fx.h"
 
-/* Camera setup block: six parameter words, then a 3x3 rotation. */
-typedef struct {
-    u32      params[6];
-    MtxFx33  rotation;
-} CameraBlock;
 
 #include "nns_g3d_anm_calc_types.h"
 #include "nns_g3d_anm_types.h"
@@ -72,6 +67,7 @@ typedef struct {
 #include "gfl_heap_wrap.h"
 
 #include "g3d_system.h"
+#include "g3d_system_types.h"
 
 #include "mi_memory.h"
 struct G3dResource;
@@ -104,7 +100,7 @@ void *SCREENTEX_Create(u32 heapId, u32 slotCount);
 
 void SCREENTEX_CaptureDisplay(u32 captureIndex, u32 copyIndex);
 
-void SCREENTEX_SetupCamera(void *dst);
+void SCREENTEX_Draw(void *dst);
 
 extern char SCREENTEX_WorkTemplate[];
 
@@ -116,7 +112,7 @@ extern VecFx32 SCREENTEX_CameraPosition;
 
 extern VecFx32 SCREENTEX_CameraTarget;
 
-extern CameraBlock SCREENTEX_CameraBlockTemplate;
+extern G3dObjectStatus SCREENTEX_CameraBlockTemplate;
 
 extern const s16 FX_SinCosTable_[];
 
@@ -276,15 +272,15 @@ static inline void MTX_Perspective(fx32 fovySin, fx32 fovyCos, fx32 aspect,
  * pool words is carried by sole-ref/self now.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/SCREENTEX_SetupCamera.c \
- *       --func SCREENTEX_SetupCamera --addr 0x0202E688 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/SCREENTEX_Draw.c \
+ *       --func SCREENTEX_Draw --addr 0x0202E688 --cc 1.1p1 --thumb
  */
-void SCREENTEX_SetupCamera(void *dst)
+void SCREENTEX_Draw(void *dst)
 {
     VecFx32 cam = SCREENTEX_CameraPosition;
     VecFx32 up = { 0, 0, 0 };
     VecFx32 tgt = SCREENTEX_CameraTarget;
-    CameraBlock block = SCREENTEX_CameraBlockTemplate;
+    G3dObjectStatus block = SCREENTEX_CameraBlockTemplate;
 
     MTX_Perspective(FX_SinIdx(0xE38), FX_CosIdx(0xE38), 0x1555, 0x1000,
                     0x400000, SCREENTEX_ProjectionMatrix);
@@ -294,6 +290,6 @@ void SCREENTEX_SetupCamera(void *dst)
     SCREENTEX_CameraUpOut = up;
     MTX_LookAt(&cam, &tgt, &up, (MtxFx43 *)g_renderStateDrawParams);
     SCREENTEX_CameraState[31] &= ~0xe8u;
-    MTX_RotX33_(&block.rotation, SCREENTEX_RotationSinCos[0], SCREENTEX_RotationSinCos[1]);
-    G3D_SYSTEM_DrawObject((void *)dst, (struct G3dObjectStatus *)block.params);
+    MTX_RotX33_(&block.rotate, SCREENTEX_RotationSinCos[0], SCREENTEX_RotationSinCos[1]);
+    G3D_SYSTEM_DrawObject((void *)dst, &block);
 }

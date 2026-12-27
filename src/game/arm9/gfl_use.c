@@ -176,7 +176,7 @@
  *   NNS_SndHandleSetTrackPitch   0x02073018  arm
  *   NNS_SndHandleSetTrackVolume  0x02072FE8  arm
  *   NNS_SndHandleSetVolume       0x02072F34  arm
- *   NNS_SndHandleStop            0x02073098  arm
+ *   NNS_SndHandleSetTempoRatio            0x02073098  arm
  *   _SeSlots                     0x020AA294  data
  *   _SndTrackInfo                0x020AA414  data
  */
@@ -467,7 +467,7 @@ extern void  NNS_SndHandleSetTrackVolume(struct SndHandle *handle, u32 trackMask
 extern void  NNS_SndHandleStopSeq(struct SndHandle *handle, int fadeFrames);
 extern void NNS_SndPlayerSetPlayableSeqCount(int playerNo, int count);
 extern void  NNS_SndHandlePauseSeq(struct SndHandle *handle, u32 value); /* original prototype; the definition differs in argument width */
-extern void  NNS_SndHandleStop(struct SndHandle *handle, u32 tempoRatio);
+extern void  NNS_SndHandleSetTempoRatio(struct SndHandle *handle, u32 tempoRatio);
 extern void  NNS_SndHandleSetTrackPause(struct SndHandle *handle, u32 trackMask, u32 mute);
 extern void  NNS_SndHandleSetTrackMute(struct SndHandle *handle, u32 trackMask, u32 mute);
 extern void  NNS_SndHandleSetVolume(struct SndHandle *handle, int volume);
@@ -1691,7 +1691,7 @@ void GFL_USE_UpdateSound(void)
     u32 remaining;
 
     GFL_USE_UpdateBgmChange();
-    NNS_SndBoot();
+    NNS_SndMain();
     NNS_SndReadDriverInfo();
     handle = GFL_USE_GetBgmHandle();
     _SndState.activeMask = 0;
@@ -1979,7 +1979,7 @@ void GFL_USE_SetBgmTrackParams(u32 trackMask, u32 tempoRatio, u32 pitch, u32 pan
     struct SndHandle *handle = GFL_USE_GetCurrentSndHandle();
 
     if (tempoRatio != -1) {
-        NNS_SndHandleStop(handle, tempoRatio);
+        NNS_SndHandleSetTempoRatio(handle, tempoRatio);
     }
     if (pitch != -1) {
         NNS_SndHandleSetTrackPitch(handle, trackMask, pitch);
@@ -2283,7 +2283,7 @@ int GFL_USE_IsSeqPlaying(u32 seqNo)
 void GFL_USE_SetSeSlotParams(int slot, u32 tempoRatio, u32 pitch, u32 pan)
 {
     if (tempoRatio != -1) {
-        NNS_SndHandleStop(&_SeSlots[slot].handle, tempoRatio);
+        NNS_SndHandleSetTempoRatio(&_SeSlots[slot].handle, tempoRatio);
     }
     if (pitch != -1) {
         NNS_SndHandleSetTrackPitch(&_SeSlots[slot].handle, 0xFFFF, pitch);

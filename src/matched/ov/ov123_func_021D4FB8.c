@@ -75,7 +75,7 @@
  *   GSYNC_MENU_SetPaletteFade 0x021D4D40 thumb ov123
  *   BG_SYS_ClearLayerEx 0x02041570 arm
  *   MSGDATA_ReadString 0x02045CAC arm
- *   GSYNC_MENU_PrintMessageNoStream 0x021D4FAC thumb ov123
+ *   GSYNC_MENU_PrintStreamMessage 0x021D4FAC thumb ov123
  *   GSYNC_MENU_ChangeState 0x021D4244 thumb ov123
  *   GSYNC_MENU_StateOpenConfirmMenu 0x021D50F8 thumb ov123
  */
@@ -86,7 +86,7 @@ extern void GSYNC_MENU_SetPaletteFade(char *,int);
 struct MsgBank;
 extern void BG_SYS_ClearLayerEx(int channel, u16 val);
 extern void MSGDATA_ReadString(struct MsgBank *bank, u32 index, void *dest);
-extern void GSYNC_MENU_PrintMessageNoStream(char *);
+extern void GSYNC_MENU_PrintStreamMessage(char *);
 extern void GSYNC_MENU_ChangeState(char *,void *,int);
 extern void GSYNC_MENU_StateOpenConfirmMenu(char *);
-void GSYNC_MENU_StatePrintConfirmMessage(char *p) { GSYNC_MENU_SetPaletteFade(p,1); BG_SYS_ClearLayerEx(5,0); MSGDATA_ReadString(*(void **)(p+36),3,*(void **)(p+56)); GSYNC_MENU_PrintMessageNoStream(p); GSYNC_MENU_ChangeState(p,GSYNC_MENU_StateOpenConfirmMenu,0x4d0); }
+void GSYNC_MENU_StatePrintConfirmMessage(char *p) { GSYNC_MENU_SetPaletteFade(p,1); BG_SYS_ClearLayerEx(5,0); MSGDATA_ReadString(*(void **)(p+36),3,*(void **)(p+56)); GSYNC_MENU_PrintStreamMessage(p); GSYNC_MENU_ChangeState(p,GSYNC_MENU_StateOpenConfirmMenu,0x4d0); }

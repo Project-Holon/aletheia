@@ -37,7 +37,7 @@
  *   GFL_USE_CancelChangeAndPlayBgm 0x02005D90 thumb
  *   BG_SYS_ClearGraphicsMemory 0x0204335C arm
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
  *   GFL_USE_AddMainTask 0x020056A0 thumb
  *   IRC_COMPATIBLE_MENU_VramBankConfig 0x021B8B2C data a4
@@ -533,7 +533,7 @@ void IRC_COMPATIBLE_MENU_InitDisplay(IrcMenuWork *work, u16 heapId)
     REG_DB_DISPCNT &= ~0xe000;
     BG_SYS_ClearGraphicsMemory(0);
     BG_SYS_SetLcdSwap(0);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_SetVramBanks((struct DispVram *)IRC_COMPATIBLE_MENU_VramBankConfig);
     IRC_COMPATIBLE_MENU_InitSprites(&work->sprites, IRC_COMPATIBLE_MENU_VramBankConfig, heapId);
     work->vblankTask = GFL_USE_AddMainTask(IRC_COMPATIBLE_MENU_VBlankTask, work, 0);

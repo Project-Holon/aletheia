@@ -25,7 +25,7 @@
  *   NNS_SndHandleSetVolume        0x02072F34  arm
  *   NNS_SndHandleSetTrackPitch        0x02073018  arm
  *   NNS_SndHandleSetTrackPan        0x02073038  arm
- *   NNS_SndHandleStop        0x02073098  arm
+ *   NNS_SndHandleSetTempoRatio        0x02073098  arm
  *   OS_CreateThread        0x020853C0  arm
  *   NNS_SndArcLoadSeqEx        0x02074AC4  arm
  *   OS_WakeupThreadDirect        0x02085868  arm
@@ -76,7 +76,7 @@ extern void NNS_SndHandleSetVolume(u32 *req, u32 level);
 struct Obj;
 extern void NNS_SndHandleSetTrackPitch(struct Obj *o, u32 v, u32 w);
 extern void NNS_SndHandleSetTrackPan(struct Obj *o, u32 v, u32 w);
-extern void NNS_SndHandleStop(struct Obj *o, u32 v);
+extern void NNS_SndHandleSetTempoRatio(struct Obj *o, u32 v);
 extern u32 NNS_SndArcLoadSeqEx(u32 a, u32 b, u32 c);
 extern void OS_CreateThread(u32 *thread, void (*entry)(void *), void *arg,
                           u32 *stack, u32 size, u32 prio);
@@ -108,7 +108,7 @@ int GFL_USE_IsSeqPlaying(u32 a)
 void GFL_USE_SetSeSlotParams(int i, u32 a, u32 b, u32 c)
 {
     if (a != -1) {
-        NNS_SndHandleStop((struct Obj *)(&sub_02006238_Table[i].unk04), a);
+        NNS_SndHandleSetTempoRatio((struct Obj *)(&sub_02006238_Table[i].unk04), a);
     }
     if (b != -1) {
         NNS_SndHandleSetTrackPitch((struct Obj *)(&sub_02006238_Table[i].unk04), 0xFFFF, b);

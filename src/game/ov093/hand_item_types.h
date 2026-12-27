@@ -103,7 +103,7 @@ enum {
     BTL_ITEM_EVENT_RESIST_NOTICE = 0x44,       /* resist berry: show that it was eaten */
     BTL_ITEM_EVENT_RESIST_DAMAGE = 0x47,       /* resist berry: halve the damage */
     BTL_ITEM_EVENT_HIT_REACTION = 0x4B,        /* the holder was hit */
-    BTL_ITEM_EVENT_STAT_DROP_CHECK = 0x57,
+    BTL_ITEM_EVENT_MEMBER_IN_END = 0x57,
     BTL_ITEM_EVENT_FLINCH_CHANCE = 0x6C,       /* King's Rock */
     BTL_ITEM_EVENT_USE_ITEM = 0x72,            /* the item acts */
     BTL_ITEM_EVENT_USE_ITEM_FORCED = 0x73,     /* the item acts although it was used from outside (Fling) */
@@ -166,7 +166,7 @@ typedef struct HandExUseHeldItem {
 } HandExUseHeldItem;
 
 /* useFlags: the record keeps the item (the berry only remembers the attacker). */
-#define HANDEX_USE_ITEM_KEEP_ITEM 2
+#define HANDEX_USE_ITEM_ALLOW_FAINTED 2
 
 
 /* Kind 0xc with a message: add a status condition, then show a string. */
@@ -249,7 +249,7 @@ typedef struct {
 typedef struct {
     u32 header;
     u8 pokeId;
-} HandExStealItem;
+} HandExSwapHeldItems;
 
 /* Deprecated names of event variable keys, kept for files not yet cleaned. */
 
@@ -288,10 +288,10 @@ struct BtlPokeParam;
 enum {
     BTL_ITEM_EVENT_ESCAPE_MESSAGE = 0xD,
     BTL_ITEM_EVENT_MEMBER_ENTER = 0x55,
-    BTL_ITEM_EVENT_MEMBER_ENTER_DONE = 0x58,
+    BTL_ITEM_EVENT_ROTATION_END = 0x58,
     BTL_ITEM_EVENT_FLING_EFFECT = 0x73,
     BTL_ITEM_EVENT_TURN_END = 0x77,
-    BTL_ITEM_EVENT_WEATHER_TURNS = 0x7C
+    BTL_ITEM_EVENT_WEATHER_POKE = 0x7C
 };
 
 /* Command kinds that these handlers queue on the battle flow. */

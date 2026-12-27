@@ -16,7 +16,7 @@
  *
  * symbols:
  *   MUSICAL_EVENT_CheckNetError  0x02156BAC  thumb  ov010
- *   MUSICAL_EVENT_SpawnSeatEffect  0x021567D8  thumb  ov010
+ *   MUSICAL_EVENT_CallWarpToSeat  0x021567D8  thumb  ov010
  *   MUSICAL_EVENT_CreateLocalPerformer  0x02155F24  thumb  ov010
  *   MUSICAL_EVENT_ShowMessage  0x02156888  thumb  ov010
  *   MUSICAL_EVENT_RunEnterSequence  0x02156770  thumb  ov010
@@ -29,7 +29,7 @@
  *   MUSICAL_EVENT_RollProgramRewards  0x02156530  thumb  ov010
  *   MUSICAL_EVENT_ApplyResults  0x02156420  thumb  ov010
  *   MUSICAL_EVENT_Free  0x02155F4C  thumb  ov010
- *   MUSICAL_EVENT_SpawnExitEffect  0x02156824  thumb  ov010
+ *   MUSICAL_EVENT_CallWarpToExit  0x02156824  thumb  ov010
  *   MUSICAL_EVENT_ReceiveShowProgram  0x02156B74  thumb  ov010
  *   MUSICAL_PROGRAM_Create  0x02157028  thumb  ov010
  *   MUSICAL_PROGRAM_PackBonus  0x02157260  thumb  ov010
@@ -101,7 +101,7 @@ struct Src;
 struct Sub0200852CObj;
 struct Work;
 extern void MUSICAL_EVENT_CheckNetError(void *p);
-extern void MUSICAL_EVENT_SpawnSeatEffect(void *evt, Seq *s);
+extern void MUSICAL_EVENT_CallWarpToSeat(void *evt, Seq *s);
 extern void MUSICAL_EVENT_CreateLocalPerformer(int *p);
 extern void MUSICAL_EVENT_ShowMessage(void *a0, void *a1, int a2);
 extern int MUSICAL_EVENT_RunEnterSequence(void *evt, Seq *s);
@@ -115,7 +115,7 @@ extern void MUSICAL_EVENT_CreateShowRecord(struct Work *w);
 extern void MUSICAL_EVENT_RollProgramRewards(struct Work *w);
 extern void MUSICAL_EVENT_ApplyResults(struct Work *w);
 extern int MUSICAL_EVENT_Free(int a0);
-extern void MUSICAL_EVENT_SpawnExitEffect(void *evt, Seq *s);
+extern void MUSICAL_EVENT_CallWarpToExit(void *evt, Seq *s);
 extern void MUSICAL_EVENT_ReceiveShowProgram(struct Work *w);
 extern struct Deal *MUSICAL_PROGRAM_Create(u32 heap, struct Src *src, u16 lim);
 extern u32 MUSICAL_PROGRAM_PackBonus(const u8 *p);
@@ -181,7 +181,7 @@ int MUSICAL_EVENT_Main(void *evt, void *unused, Seq *s)
         }
         break;
     case 13:
-        MUSICAL_EVENT_SpawnSeatEffect(evt, s);
+        MUSICAL_EVENT_CallWarpToSeat(evt, s);
         s->state = 14;
         break;
     case 14:
@@ -273,7 +273,7 @@ int MUSICAL_EVENT_Main(void *evt, void *unused, Seq *s)
             s->state = 0x17;
         } else {
             MUSICAL_EVENT_Free((int)s);
-            MUSICAL_EVENT_SpawnExitEffect(evt, s);
+            MUSICAL_EVENT_CallWarpToExit(evt, s);
             s->state = 9;
         }
         break;
@@ -295,7 +295,7 @@ int MUSICAL_EVENT_Main(void *evt, void *unused, Seq *s)
         break;
     case 24:
         MUSICAL_EVENT_Free((int)s);
-        MUSICAL_EVENT_SpawnExitEffect(evt, s);
+        MUSICAL_EVENT_CallWarpToExit(evt, s);
         s->state = 0x19;
         break;
     case 25:

@@ -8,8 +8,8 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   GSYNC_DOWNLOAD_ClearResult 0x021D5C0C thumb ov123
- *   GSYNC_DOWNLOAD_Reset 0x021D5C2C thumb ov123
+ *   GSYNC_DOWNLOAD_IsDone 0x021D5C0C thumb ov123
+ *   GSYNC_DOWNLOAD_HasFailed 0x021D5C2C thumb ov123
  *   GSYNC_DOWNLOAD_SetAttr 0x021D5C64 thumb ov123
  *   GSYNC_STATE_ChangeState 0x021D6EE0 thumb ov123
  *   GSYNC_STATE_StateErrorMessage 0x021D6FF0 thumb ov123
@@ -21,8 +21,8 @@
 #include "../include/Obj01934.h"
 typedef unsigned char u8;
 typedef unsigned int   u32;
-extern int GSYNC_DOWNLOAD_ClearResult(char *p);
-extern int GSYNC_DOWNLOAD_Reset(char *p);
+extern int GSYNC_DOWNLOAD_IsDone(char *p);
+extern int GSYNC_DOWNLOAD_HasFailed(char *p);
 extern int GSYNC_DOWNLOAD_SetAttr(char *p, void *arg, int value);
 extern void GSYNC_STATE_ChangeState(u8 *p, u32 v, int unused);
 extern void GSYNC_STATE_StateErrorMessage(char *p);
@@ -30,8 +30,8 @@ extern void GSYNC_STATE_StateRequestFileList(int a);
 extern const char gGsyncCgearSkinName[], gGsyncMusicalSaveName[], gGsyncZukanSkinName[];
 void GSYNC_STATE_StateSetFileAttribute(u8 *p)
 {
-    if (GSYNC_DOWNLOAD_ClearResult(((struct Obj01934 *)p)->f8)) {
-        if (GSYNC_DOWNLOAD_Reset(((struct Obj01934 *)p)->f8)) {
+    if (GSYNC_DOWNLOAD_IsDone(((struct Obj01934 *)p)->f8)) {
+        if (GSYNC_DOWNLOAD_HasFailed(((struct Obj01934 *)p)->f8)) {
             ((struct Obj01934 *)p)->f80 = 0xfff0;
             GSYNC_STATE_ChangeState(p, (int)GSYNC_STATE_StateErrorMessage, 0x424);
             return;

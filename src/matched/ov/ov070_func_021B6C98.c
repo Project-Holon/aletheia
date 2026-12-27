@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_TryStartCheck
+ * function: ITEMMENU_OpenVsRecorder
  * address:  0x021B6C98
  * packet:   pkt_ov070_021B6C98
  * region:   ov070
@@ -32,7 +32,7 @@ extern void WORDSET_CopyTaggedText(struct WordSet *ws, void *dst, void *src);
 extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_ShowMessageThenWait(int p);
 
-u32 ITEMMENU_TryStartCheck(u8 *p)
+u32 ITEMMENU_OpenVsRecorder(u8 *p)
 {
     if (func_02028754(((struct Obj00002 *)p)->fC, 6)) {
         ((struct Obj00002 *)p)->f844 = 0x11;

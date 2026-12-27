@@ -11,7 +11,7 @@
  *   func_020498F4 0x020498F4 arm
  *   BTLV_INPUT_PlayConfirmSe 0x02206AF8 thumb ov094
  *   BTLV_INPUT_StartBgScrollOffsetTask 0x02204960 thumb ov094
- *   BTLV_INPUT_StartBgScrollTask 0x022043C0 thumb ov094
+ *   BTLV_INPUT_StartBgZoomTask 0x022043C0 thumb ov094
  *   BTLV_INPUT_StartBgWipeTask 0x022044C0 thumb ov094
  *   PALANM_RequestFade 0x0202173C thumb
  *   func_02040588 0x02040588 arm
@@ -35,7 +35,7 @@ typedef struct { Main *main; int state; } Ctx;
 extern void func_020498F4(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u16 g);
 extern void BTLV_INPUT_PlayConfirmSe(char *p);
 extern void BTLV_INPUT_StartBgScrollOffsetTask(Main *, int, int, int, int, int, int, int);
-extern void BTLV_INPUT_StartBgScrollTask(Main *, int, int, int, int);
+extern void BTLV_INPUT_StartBgZoomTask(Main *, int, int, int, int);
 extern void BTLV_INPUT_StartBgWipeTask(Main *, int, int, int, int);
 extern int PALANM_RequestFade(void *, u16, u16, s16, u8, u8, u16, void *);
 extern void func_02040588(unsigned char which, unsigned char enable);
@@ -48,7 +48,7 @@ void BTLV_INPUT_ConfirmScreenOpenTask(void *h, Ctx *c)
         func_020498F4((void *)c->main->f48, 0x6b, 5, 0, 0, 0, c->main->h240);
         BTLV_INPUT_PlayConfirmSe((char *)c->main);
         BTLV_INPUT_StartBgScrollOffsetTask(c->main, 5, 0, 0, 1, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(c->main, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(c->main, 0x3000, 0x1000, -0x400, 0x98);
         BTLV_INPUT_StartBgWipeTask(c->main, 0, 0x1c0, 8, 8);
         PALANM_RequestFade(c->main->pal64, 2, 3, 1, 0xc, 0, 0x842, c->main->owner);
         c->state++;

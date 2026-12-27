@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_SCU_PrepareNamePlate",
+   "name": "BTLV_SCU_PrepareAbilityPlate",
    "address": "0x021EDC28",
    "kind": "game",
    "region": "ov093",

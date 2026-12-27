@@ -11,7 +11,7 @@
  *
  * symbols:
  *   ITEMMENU_PocketToSortFlag  0x021BB368  thumb  ov070
- *   ITEMMENU_UpdateInputGuardAnim  0x021BB5A4  thumb  ov070
+ *   ITEMMENU_UpdatePocketSortActor  0x021BB5A4  thumb  ov070
  *   ITEMMENU_SetBackButtonAnim  0x021BB580  thumb  ov070
  *   GAME_DATA_ContainsRecentId  0x02012BF8  thumb
  *   func_020056BC  0x020056BC  thumb
@@ -31,7 +31,7 @@ typedef unsigned int u32;
 extern int ITEMMENU_PocketToSortFlag(int);
 struct Obj;
 struct PalAnmSlot;
-extern void ITEMMENU_UpdateInputGuardAnim(char *p);
+extern void ITEMMENU_UpdatePocketSortActor(char *p);
 extern void ITEMMENU_SetBackButtonAnim(char *p, int v);
 extern int GAME_DATA_ContainsRecentId(int, int);
 extern u32 func_020056BC(void);
@@ -54,7 +54,7 @@ void ITEMMENU_UpdateSideButtons(int p, int mode)
         PALANM_RequestFade(((struct Obj00002 *)p)->f854, 4, 0x23CF, 0, 0, 0, 0, func_020056BC());
         PALANM_RequestFade(((struct Obj00002 *)p)->f854, 1, 1, 0, 0, 0, 0, func_020056BC());
         G2x_SetBlendBrightness_(0x04000050, 6, 0);
-        ITEMMENU_UpdateInputGuardAnim((char *)p);
+        ITEMMENU_UpdatePocketSortActor((char *)p);
         CLACT_SetActorAnimSeq((struct Obj *)(((struct Obj00002 *)p)->f710), 4);
         CLACT_SetActorAnimSeq((struct Obj *)(((struct Obj00002 *)p)->f714), 5);
         CLACT_SetActorAnimSeq((struct Obj *)(((struct Obj00002 *)p)->f71C), 0);

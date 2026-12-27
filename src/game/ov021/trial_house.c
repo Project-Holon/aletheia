@@ -51,7 +51,7 @@
  *   DELIVERY_BEACON_TryComplete  0x02157910  thumb  ov010
  *   TRIAL_HOUSE_SAVE_GetFromSave  0x0200E8F8  thumb
  *   BATTLE_EXAMINATION_GetDeliveryId  0x0200E5E4  thumb
- *   BATTLE_EXAMINATION_LoadDelivery  0x0200E608  thumb
+ *   BATTLE_EXAMINATION_SaveDelivery  0x0200E608  thumb
  *   DELIVERY_BEACON_Delete  0x02157938  thumb  ov010
  *   GFL_NET_IsIdle  0x0203D210  arm
  *   RECORD_GetFromSave  0x02008C58  thumb
@@ -502,7 +502,7 @@ int TRIAL_HOUSE_DeliveryTaskMain(struct GameEvent *event, int *seq, void *work)
         isKnown = TRIAL_HOUSE_IsDeliveryIdReceived(save, deliveryId);
         if (isValid != 0 && (isKnown == 0 || deliveryId == 0)) {
             TRIAL_HOUSE_MarkDeliveryIdReceived(save, deliveryId);
-            BATTLE_EXAMINATION_LoadDelivery(gameData, task->trialHouse->delivery, TRIAL_HOUSE_SAVE_HEAP_ID);
+            BATTLE_EXAMINATION_SaveDelivery(gameData, task->trialHouse->delivery, TRIAL_HOUSE_SAVE_HEAP_ID);
             *task->result = TRIAL_HOUSE_DELIVERY_RESULT_RECEIVED;
         } else if (isKnown != 0) {
             *task->result = TRIAL_HOUSE_DELIVERY_RESULT_KNOWN;

@@ -75,7 +75,7 @@
  *   TPOKE_DATA_Create 0x0202A128 thumb
  *   POKE_TOOL_GetPersonalParam 0x02019C90 thumb
  *   POKE_TOOL_FilterSpecies 0x02019D58 thumb
- *   TPOKE_DATA_IsRecordKindTwo 0x0202A19C thumb
+ *   TPOKE_DATA_IsBigModel 0x0202A19C thumb
  *   SYMBOL_SAVE_GetBlock 0x0200E0B0 thumb
  *   SYMBOL_SAVE_WriteRecord 0x0200E1A8 thumb
  *   TPOKE_Delete 0x0202A170 thumb
@@ -133,10 +133,10 @@
  *   GSYNC_DOWNLOAD_FreeWork 0x021D5B70 thumb ov123
  *   GSYNC_DOWNLOAD_GetFileBuffer 0x021D5BA0 thumb ov123
  *   GSYNC_DOWNLOAD_InitAsync 0x021D5BD4 thumb ov123
- *   GSYNC_DOWNLOAD_ClearResult 0x021D5C0C thumb ov123
- *   GSYNC_DOWNLOAD_Reset 0x021D5C2C thumb ov123
+ *   GSYNC_DOWNLOAD_IsDone 0x021D5C0C thumb ov123
+ *   GSYNC_DOWNLOAD_HasFailed 0x021D5C2C thumb ov123
  *   GSYNC_DOWNLOAD_SetAttr 0x021D5C64 thumb ov123
- *   GSYNC_DOWNLOAD_IsBusy 0x021D5C9C thumb ov123
+ *   GSYNC_DOWNLOAD_ClearTimeout 0x021D5C9C thumb ov123
  *   GSYNC_DOWNLOAD_GetFileListAsync 0x021D5CF8 thumb ov123
  *   GSYNC_DOWNLOAD_GetFileAsync 0x021D5D24 thumb ov123
  *   GSYNC_DOWNLOAD_CleanupOnce 0x021D5D58 thumb ov123
@@ -334,12 +334,12 @@ struct DreamWorldSave;
 
 
 #ifdef __MWERKS__
-#define TPOKE_DATA_IsRecordKindTwo TPOKE_DATA_IsRecordKindTwo_hdr
+#define TPOKE_DATA_IsBigModel TPOKE_DATA_IsRecordKindTwo_hdr
 #endif
 #include "../arm9/tpoke_data.h"
 #ifdef __MWERKS__
-#undef TPOKE_DATA_IsRecordKindTwo
-int TPOKE_DATA_IsRecordKindTwo(u32, struct Container *, u16, u16, int);
+#undef TPOKE_DATA_IsBigModel
+int TPOKE_DATA_IsBigModel(u32, struct Container *, u16, u16, int);
 #endif
 
 #ifdef __MWERKS__
@@ -713,7 +713,7 @@ void GSYNC_STATE_StateFadeOutAfterMessage(GsyncStateWork *state)
     }
 }
 
-void GSYNC_STATE_StateFreeDownloadAndExit(GsyncStateWork *state){if(GSYNC_DOWNLOAD_ClearResult((GsyncDownloadWork *)((char *)(state->downloadWork)))){GSYNC_DOWNLOAD_FreeWork((GsyncDownloadWork *)((char *)(state->downloadWork)));state->downloadWork=0;GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateSetErrorExit,PM_SRC_LINE(0x17c, 0x17b));}}
+void GSYNC_STATE_StateFreeDownloadAndExit(GsyncStateWork *state){if(GSYNC_DOWNLOAD_IsDone((GsyncDownloadWork *)((char *)(state->downloadWork)))){GSYNC_DOWNLOAD_FreeWork((GsyncDownloadWork *)((char *)(state->downloadWork)));state->downloadWork=0;GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateSetErrorExit,PM_SRC_LINE(0x17c, 0x17b));}}
 
 void GSYNC_STATE_StateWaitInputCancelSave(GsyncStateWork *state)
 {
@@ -1045,8 +1045,8 @@ void GSYNC_STATE_StateMusicalSaveCreate(GsyncStateWork *state,int dataSize)
 
 void GSYNC_STATE_StateDownloadReset(GsyncStateWork *state)
 {
-    if(GSYNC_DOWNLOAD_ClearResult((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
-        if(GSYNC_DOWNLOAD_Reset((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
+    if(GSYNC_DOWNLOAD_IsDone((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
+        if(GSYNC_DOWNLOAD_HasFailed((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
             state->errorCode=0xfff0;
             GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateErrorMessage,PM_SRC_LINE(0x3b6, 0x39d));
             return;
@@ -1070,13 +1070,13 @@ void GSYNC_STATE_StateMusicalSaveRetry(GsyncStateWork *state)
 
 void GSYNC_STATE_StateWaitDownloadIdle(GsyncStateWork *state)
 {
-    if(GSYNC_DOWNLOAD_Reset((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
+    if(GSYNC_DOWNLOAD_HasFailed((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
         state->errorCode=0xfff0;
         GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateErrorMessage,PM_SRC_LINE(0x3dd, 0x3c4));
         return;
     }
-    if(GSYNC_DOWNLOAD_ClearResult((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
-        GSYNC_DOWNLOAD_IsBusy((GsyncDownloadWork *)((char *)(state->downloadWork)));
+    if(GSYNC_DOWNLOAD_IsDone((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
+        GSYNC_DOWNLOAD_ClearTimeout((GsyncDownloadWork *)((char *)(state->downloadWork)));
         GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateMusicalSaveRetry,PM_SRC_LINE(0x3e8, 0x3cf));
     }
 }
@@ -1093,18 +1093,18 @@ void GSYNC_STATE_StateRequestFile(GsyncStateWork *state)
 
 void GSYNC_STATE_StateWaitDownloadIdleThenRequest(GsyncStateWork *state)
 {
-    if(GSYNC_DOWNLOAD_Reset((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
+    if(GSYNC_DOWNLOAD_HasFailed((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
         state->errorCode=0xfff0;
         GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateErrorMessage,PM_SRC_LINE(0x3fe, 0x3e5));
         return;
     }
-    if(GSYNC_DOWNLOAD_ClearResult((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
+    if(GSYNC_DOWNLOAD_IsDone((GsyncDownloadWork *)((char *)(state->downloadWork)))) {
         if(GSYNC_DOWNLOAD_GetFileSize((struct GsyncDownloadWork *)((u8 *)(((u8 *)(state->downloadWork)))))==0) {
             state->errorCode=0xfff0;
             GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateErrorMessage,PM_SRC_LINE(0x407, 0x3ee));
             return;
         }
-        GSYNC_DOWNLOAD_IsBusy((GsyncDownloadWork *)((char *)(state->downloadWork)));
+        GSYNC_DOWNLOAD_ClearTimeout((GsyncDownloadWork *)((char *)(state->downloadWork)));
         GSYNC_STATE_ChangeState(state,GSYNC_STATE_StateRequestFile,PM_SRC_LINE(0x40d, 0x3f4));
     }
 }
@@ -1121,8 +1121,8 @@ void GSYNC_STATE_StateRequestFileList(GsyncStateWork *state)
 
 void GSYNC_STATE_StateSetFileAttribute(GsyncStateWork *state)
 {
-    if (GSYNC_DOWNLOAD_ClearResult((GsyncDownloadWork *)((*(void * *)&state->downloadWork)))) {
-        if (GSYNC_DOWNLOAD_Reset((GsyncDownloadWork *)((*(void * *)&state->downloadWork)))) {
+    if (GSYNC_DOWNLOAD_IsDone((GsyncDownloadWork *)((*(void * *)&state->downloadWork)))) {
+        if (GSYNC_DOWNLOAD_HasFailed((GsyncDownloadWork *)((*(void * *)&state->downloadWork)))) {
             state->errorCode = 0xfff0;
             GSYNC_STATE_ChangeState(state, GSYNC_STATE_StateErrorMessage, PM_SRC_LINE(0x424, 0x40b));
             return;
@@ -1234,7 +1234,7 @@ void GSYNC_STATE_BuildMonEntry(GsyncStateWork *state, void *unused, int species,
     case 255: gender = 2; break;
     default: if (gender > 1) gender = GFL_USE_GetRandom(2); break;
     }
-    if (TPOKE_DATA_IsRecordKindTwo((uptr)(state->saveData), pokeData, species, gender, mapped)) kind = 2;
+    if (TPOKE_DATA_IsBigModel((uptr)(state->saveData), pokeData, species, gender, mapped)) kind = 2;
     if (valueByte > 8) valueByte = 0;
     SYMBOL_SAVE_WriteRecord(SYMBOL_SAVE_GetBlock(state->saveControl), species, entryArg, gender, mapped, valueByte, kind);
     TPOKE_Delete(pokeData);

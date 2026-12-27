@@ -20,7 +20,7 @@
  *   GFL_HEAP_CreateChildHeap 0x0203064C arm
  *   PROCSYS_AllocProcWork 0x0203159C arm
  *   PROCSYS_FreeProcWork 0x020315D4 arm
- *   GFL_HEAP_GetHeapHeadChecked 0x0203084C arm
+ *   GFL_HEAP_IsHeapValidChecked 0x0203084C arm
  *   GFL_HEAP_DeleteChecked 0x020306F0 arm
  *   PMSI_PARAM_Copy 0x02024570 thumb
  *   PMSI_PARAM_IsEnabled 0x02024450 thumb
@@ -95,7 +95,7 @@
  *   PRINTSYS_PrintStreamGetState 0x0201CE30 thumb
  *   PRINTSYS_PrintStreamDelete 0x0201CE48 thumb
  *   APP_TASKMENU_UpdateMenu 0x02027974 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   APP_TASKMENU_WIN_TransChar 0x02028454 thumb
  *   APP_TASKMENU_WIN_ClearScreen  0x0202843C  thumb  arm9
  *   PRINTSYS_PrintStream  0x0201CCE4  thumb  arm9
@@ -113,12 +113,12 @@ typedef int (*MailEditModeHandler)(struct MailEditProc *proc);
 
 #include "../arm9/palanm.h"
 #ifdef __MWERKS__
-#define GFL_HEAP_GetHeapHeadChecked GFL_HEAP_GetHeapHeadChecked_hdr
+#define GFL_HEAP_IsHeapValidChecked GFL_HEAP_GetHeapHeadChecked_hdr
 #endif
 #include "../arm9/gfl_heap_wrap.h"
 #ifdef __MWERKS__
-#undef GFL_HEAP_GetHeapHeadChecked
-void * GFL_HEAP_GetHeapHeadChecked(u16);
+#undef GFL_HEAP_IsHeapValidChecked
+void * GFL_HEAP_IsHeapValidChecked(u16);
 #endif
 #include "../arm9/mi_memory.h"
 #include "../arm9/mail.h"
@@ -283,7 +283,7 @@ int MAILSYS_ProcExit(void *a, void *b, void *c, struct MailEditProc *proc)
     GF_FONT_Delete(proc->font);
     h = proc->heapId;
     PROCSYS_FreeProcWork(a);
-    GFL_HEAP_GetHeapHeadChecked(h);
+    GFL_HEAP_IsHeapValidChecked(h);
     GFL_HEAP_DeleteChecked((u16)h);
     return 1;
 }
@@ -585,7 +585,7 @@ int MAILSYS_StepIncompleteNotice(struct MailEditProc *proc)
         }
         break;
     case 3:
-        BMP_MENUWORK_DrawWindowBorder(proc->win[6], 2);
+        BMP_MENUWORK_ClearWindowBorder(proc->win[6], 2);
         win = proc->win[6];
         BMP_WIN_ClearScreen(win);
         BG_SYS_PushTile(BMP_WIN_GetBgLayer(win));
@@ -665,7 +665,7 @@ int MAILSYS_StepQuitConfirm(struct MailEditProc *proc)
         r = MAILSYS_PollConfirmMenu(proc);
         if (r < 0)
             return 0;
-        BMP_MENUWORK_DrawWindowBorder(proc->win[6], 2);
+        BMP_MENUWORK_ClearWindowBorder(proc->win[6], 2);
         win = proc->win[6];
         BMP_WIN_ClearScreen(win);
         BG_SYS_PushTile(BMP_WIN_GetBgLayer(win));

@@ -1,5 +1,5 @@
 /*
- * function: GFL_NET_COMMAND_GetSizeFunc
+ * function: GFL_NET_COMMAND_GetBufferFunc
  * address:  0x0203A748
  * packet:   pkt_0203A748
  * region:   arm9
@@ -18,7 +18,7 @@ typedef unsigned int u32;
 struct BaseTable;
 extern struct BaseTable *GFL_NET_COMMAND_GetCommandTable(u32 cmd);
 
-int GFL_NET_COMMAND_GetSizeFunc(u32 idx)
+int GFL_NET_COMMAND_GetBufferFunc(u32 idx)
 {
     int *p = (int *)GFL_NET_COMMAND_GetCommandTable(idx);
     if (p != 0) {

@@ -82,7 +82,7 @@
  *   POKE_PERSONAL_Create 0x0201ADE4 thumb
  *   POKE_PERSONAL_GetParam 0x0201AE1C thumb
  *   POKE_PERSONAL_Delete 0x0201AE14 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   WORLDTRADE_ADAPTER_PrintQueColor  0x022028C8  thumb
  *   tbl_02202EB0   0x02202EB0  data
  *   WORLDTRADE_ADAPTER_CreateString  0x02202670  thumb
@@ -690,7 +690,7 @@ int WORLDTRADE_DEPOSIT_StateCategoryMenuInput(WorldtradeWork *p)
         BMP_MENULIST_Delete(p->speciesMenuList, &((DepositState *)p->st)->menuScroll, &((DepositState *)p->st)->menuRow);
         BMP_MENUWORK_Delete(p->de8);
         WORLDTRADE_ADAPTER_ClearWindowScreen((p->side_p2[0]), 0);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         BMP_WIN_Delete(p->side_p2[0]);
         BMP_WIN_Delete(p->win3);
         WORLDTRADE_SetStateAndReturn(p, 5, 5);
@@ -741,7 +741,7 @@ int WORLDTRADE_DEPOSIT_StateSpeciesMenuInput(WorldtradeWork *p)
     DepositState *target;
     switch(result) {
     case (u32)-2:
-        BMP_MENUWORK_DrawWindowBorder(p->d40,0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40,0);
         WORLDTRADE_SetStateAndReturn(p,5,5);
         p->state=2;
         target=(DepositState *)p->st;
@@ -796,7 +796,7 @@ int WORLDTRADE_DEPOSIT_StateGenderMenuInput(WorldtradeWork *p)
     unsigned result = WORLDTRADE_INPUT_MenuUpdate(p->menu);
     switch (result) {
     case (unsigned)-2:
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         p->state = 0;
         break;
     case 0: case 1: case 2:
@@ -831,7 +831,7 @@ int WORLDTRADE_DEPOSIT_StateLevelMenuInput(WorldtradeWork *p)
     unsigned result = WORLDTRADE_INPUT_MenuUpdate(p->menu);
     switch (result) {
     case 12: case (unsigned)-2:
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         if (WORLDTRADE_DEPOSIT_SetGenderFromEvent((u8 *)&((struct WorldtradeWork *)p)->wantSpecies, ((DepositState *)p->st)->genderEvent)) {
             p->state = 0;
         } else {

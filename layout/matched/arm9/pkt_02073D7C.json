@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "NNS_SndMain",
+   "name": "NNSi_SndCaptureMain",
    "address": "0x02073D7C",
    "kind": "game",
    "region": "arm9",

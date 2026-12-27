@@ -1,5 +1,5 @@
 /*
- * function: TOUCHBAR_LoadCharToBg
+ * function: TOUCHBAR_LoadScreenToBg
  * address:  0x021B6738
  * packet:   pkt_ov067_021B6738
  * region:   ov067
@@ -43,7 +43,7 @@ extern void BG_SYS_FillTileMap(u8 index, u8 x0, u8 y0, u8 w, u8 h, u8 pal);
 extern void BG_SYS_PushTile(u8 a);
 extern u32 func_020307B0(void *p);
 
-void TOUCHBAR_LoadCharToBg(u32 a0, u32 a1, u32 a2, u32 a3,
+void TOUCHBAR_LoadScreenToBg(u32 a0, u32 a1, u32 a2, u32 a3,
                    u8 k0, u8 k1, u8 k2, u8 k3, u8 k4, u8 k5, u8 k6, u8 k7,
                    u8 k8, u32 k9, u16 k10)
 {

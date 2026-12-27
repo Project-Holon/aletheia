@@ -68,7 +68,7 @@
  *   SPL_EMITTER_UpdateAll  0x02052770  arm
  *   d_02146A88  0x02146A88  data
  *   SPL_EMITTER_LerpVec  0x02057EF8  arm
- *   SPL_EMITTER_InterpTarget  0x02057F8C  arm
+ *   SPL_EMITTER_PlaneHit  0x02057F8C  arm
  *   SPL_EMITTER_BuildFrame  0x020580A8  arm
  *   SPL_EMITTER_AddScaledVec  0x02058180  arm
  *   SPL_EMITTER_UpdateNode  0x02058204  arm
@@ -1251,12 +1251,12 @@ struct LerpSource;
 #ifdef __MWERKS__
 extern void SPL_EMITTER_LerpVec(struct LerpSource *a, struct LerpDest *b);
 #endif
-struct InterpState;
-struct InterpTrack;
-struct InterpTargetParam;
+struct CollisionPlaneEmitter;
+struct SPLParticle;
+struct CollisionPlaneParam;
 
 #ifdef __MWERKS__
-extern void SPL_EMITTER_InterpTarget(struct InterpTargetParam *a, struct InterpTrack *s, s32 unused, struct InterpState *c);
+extern void SPL_EMITTER_PlaneHit(struct CollisionPlaneParam *a, struct SPLParticle *s, s32 unused, struct CollisionPlaneEmitter *c);
 #endif
 struct AxisAngleKey;
 
@@ -1510,7 +1510,7 @@ void *PARTICLE_EMITTER_FindBehaviorData(struct Obj3D *obj, int kind)
                 return e->data;
             break;
         case 4:
-            if (e->fn == (void *)SPL_EMITTER_InterpTarget)
+            if (e->fn == (void *)SPL_EMITTER_PlaneHit)
                 return e->data;
             break;
         case 5:

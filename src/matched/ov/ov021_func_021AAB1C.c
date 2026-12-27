@@ -1,5 +1,5 @@
 /*
- * function: EFFECT_ENCOUNT_SetEffectFlag
+ * function: EFFECT_ENCOUNT_HideSpotEffect
  * address:  0x021AAB1C
  * packet:   pkt_ov021_021AAB1C
  * region:   ov021
@@ -42,7 +42,7 @@ extern u32 GAME_DATA_GetFieldGimmick(const struct BigObj *p);
 
 extern void FLDEFF_ENCOUNT_SetDrawHidden(int a, int b);
 
-void EFFECT_ENCOUNT_SetEffectFlag(S *s, int b)
+void EFFECT_ENCOUNT_HideSpotEffect(S *s, int b)
 {
     T *t = (T *)GAME_DATA_GetFieldGimmick((const struct BigObj *)s->f8);
     D *d = s->f10;

@@ -1,5 +1,5 @@
 /*
- * function: BTLV_SCU_ProcNamePlate
+ * function: BTLV_SCU_ProcAbilityPlate
  * address: 0x021EDCA8
  * packet: pkt_ov093_021EDCA8
  * region: ov093
@@ -35,7 +35,7 @@ extern int BTLV_EFFECT_GetPalanm(void);
 extern void *BTLV_EFFECT_GetOwner(void);
 extern int PALANM_RequestFade(void *, u16, u16, s16, u8, u8, u16, void *);
 extern u32 PALANM_GetFadeRequestBits(const char *ptr);
-int BTLV_SCU_ProcNamePlate(u8 *p)
+int BTLV_SCU_ProcAbilityPlate(u8 *p)
 {
     u32 i;
     u8 *src;

@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_BufferConvertedEntryName
+ * function: SCRCMD_BufferMachineMoveName
  * address:  0x021AF844
  * packet:   pkt_ov021_021AF844
  * region:   ov021
@@ -40,7 +40,7 @@ extern unsigned int SCRIPT_WORK_ReadWorkValue(void *a, void *b);
 extern u32 FILE_UTIL_GetMachineMove(u32 a);
 extern void WORDSET_SetSlotFromMsgCB(struct WordSet *p, u32 i, u32 v);
 
-int SCRCMD_BufferConvertedEntryName(Ctx *s, u32 b)
+int SCRCMD_BufferMachineMoveName(Ctx *s, u32 b)
 {
     u32 w = (u32)SCRIPT_WORK_GetWordSet(SCRCMD_WORK_GetScriptWork((void *)b));
     u8 c = Ctx_ReadByte(s);

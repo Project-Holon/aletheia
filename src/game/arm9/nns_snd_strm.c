@@ -1,7 +1,7 @@
 /*
  * file:     nns_snd_strm.c
  * unit:     yes
- * function: NNS_SndStrmInit, NNS_SndStrmAllocChannel, NNS_SndStrmFreeChannel, NNS_SndStrmSetup, NNS_SndStrmStart, NNSi_SndStrmStopIfSetup, NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmReleaseTimer, NNSi_SndStrmTimerCallback, NNSi_SndStrmUpdate, NNSi_SndStrmAlarmHandler
+ * function: NNS_SndStrmInit, NNS_SndStrmAllocChannel, NNS_SndStrmFreeChannel, NNS_SndStrmSetup, NNS_SndStrmStart, NNSi_SndStrmStopIfSetup, NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmReleaseTimer, NNSi_SndStrmTimerCallback, NNSi_SndStrmUpdate, NNSi_SndStrmPreSleepCallback
  * address:  0x020737C0
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -21,9 +21,9 @@
  *   gSndStrmList     0x0214E8E8  data
  *   gSndStrmBufferTable     0x0214E8F4  data
  *   gSndStrmChannels     0x0214E934  data
- *   NNSi_SndStrmStart  0x02073CEC  arm
+ *   NNSi_SndStrmPostSleepCallback  0x02073CEC  arm
  *   NNS_FndInitList  0x02060468  arm
- *   NNSi_SndWaveOutAllocSlot  0x020729C0  arm
+ *   NNSi_SndWaveOutAllocAlarm  0x020729C0  arm
  *   SND_SetupChannelPcm  0x02089660  arm
  *   SND_SetupAlarm  0x02089540  arm
  *   NNS_FndAppendListObject  0x020604AC  arm
@@ -42,7 +42,7 @@
  *   SND_WaitForCommandProc  0x02089CD4  arm
  *   NNSi_SndWaveOutLockChannels  0x0207292C  arm
  *   SND_CHANNEL_UnlockChannels  0x02072974  arm
- *   NNS_SndWaveOutFreeChannel  0x02072A08  arm
+ *   NNSi_SndWaveOutFreeAlarm  0x02072A08  arm
  *   NNS_FndRemoveListObject  0x020605B4  arm
  *   _u32_div_f                   0x0209C2B0  arm
  */
@@ -76,7 +76,7 @@ void NNS_SndStrmStop(SndStrm *strm);
 void NNSi_SndStrmReleaseTimer(SndStrm *strm);
 void NNSi_SndStrmTimerCallback(void * strmArg);
 void NNSi_SndStrmUpdate(SndStrm *strm, u32 isTimerCall);
-void NNSi_SndStrmAlarmHandler(void * strmArg);
+void NNSi_SndStrmPreSleepCallback(void * strmArg);
 
 /* Set once the list of streams exists. */
 extern u32  gSndStrmListReady;
@@ -89,7 +89,7 @@ extern SndStrmChannel gSndStrmChannels[];
 
 /*
  * Constructor: lazily initialise the stream list behind the one-shot latch
- * gSndStrmListReady, install the two alarm handlers (NNSi_SndStrmAlarmHandler and NNSi_SndStrmStart)
+ * gSndStrmListReady, install the two alarm handlers (NNSi_SndStrmPreSleepCallback and NNSi_SndStrmPostSleepCallback)
  * each with the stream itself as argument, clear the channel mask and count,
  * and clear the setup and started bits of the flags word.
  *
@@ -105,10 +105,10 @@ void NNS_SndStrmInit(SndStrm *strm)
         NNS_FndInitList(&gSndStrmList, 0);
         gSndStrmListReady = 1;
     }
-    strm->alarm[0].handler = NNSi_SndStrmAlarmHandler;
-    strm->alarm[0].arg = strm;
-    strm->alarm[1].handler = NNSi_SndStrmStart;
-    strm->alarm[1].arg = strm;
+    strm->sleepInfo[0].callback = NNSi_SndStrmPreSleepCallback;
+    strm->sleepInfo[0].arg = strm;
+    strm->sleepInfo[1].callback = NNSi_SndStrmPostSleepCallback;
+    strm->sleepInfo[1].arg = strm;
     strm->channelMask = 0;
     strm->numChannels = 0;
     strm->flags &= ~1;
@@ -148,7 +148,7 @@ void NNS_SndStrmFreeChannel(SndStrm *strm)
 
 /*
  * Sets the stream up: tear down a stream already set up, size the per-channel
- * buffer (_u32_div_f is the divide), claim a timer through NNSi_SndWaveOutAllocSlot
+ * buffer (_u32_div_f is the divide), claim a timer through NNSi_SndWaveOutAllocAlarm
  * (negative = none, answer 0), set up one PCM channel per locked channel with
  * its buffer address recorded in gSndStrmChannels, arm the timer SND_SetupAlarm with
  * NNSi_SndStrmTimerCallback as its callback, link the stream into gSndStrmList, latch the
@@ -172,8 +172,8 @@ int NNS_SndStrmSetup(SndStrm *strm, int format, u32 bufferAddr, u32 length,
     strm->bufferSize = size;
     if (format == 1) size >>= 1;
     period = (rate * size) / frames;
-    strm->timerNo = NNSi_SndWaveOutAllocSlot();
-    if (strm->timerNo < 0) return 0;
+    strm->alarmNo = NNSi_SndWaveOutAllocAlarm();
+    if (strm->alarmNo < 0) return 0;
     for (i = 0; i < strm->numChannels; i++) {
         u8 channelNo = strm->channel[i];
         gSndStrmChannels[channelNo].bufferAddr = strm->bufferSize * i + bufferAddr;
@@ -181,7 +181,7 @@ int NNS_SndStrmSetup(SndStrm *strm, int format, u32 bufferAddr, u32 length,
         SND_SetupChannelPcm(channelNo, format, (void *)gSndStrmChannels[channelNo].bufferAddr, 1, 0, strm->bufferSize >> 2,
                       0x7f, 0, rate << 5, 0x40);
     }
-    SND_SetupAlarm(strm->timerNo, period, period, NNSi_SndStrmTimerCallback, strm);
+    SND_SetupAlarm(strm->alarmNo, period, period, NNSi_SndStrmTimerCallback, strm);
     NNS_FndAppendListObject(&gSndStrmList, strm);
     strm->format = format;
     strm->frames = frames;
@@ -203,10 +203,10 @@ int NNS_SndStrmSetup(SndStrm *strm, int format, u32 bufferAddr, u32 length,
  * time, starts the two alarms and raises the started bit.
  */
 void NNS_SndStrmStart(SndStrm *strm) {
-    SND_StartTimer(strm->channelMask, 0, 1u << strm->timerNo, 0);
+    SND_StartTimer(strm->channelMask, 0, 1u << strm->alarmNo, 0);
     if (strm->isStarted) return;
-    PM_PrependPreSleepCallback(&strm->alarm[0]);
-    PM_AppendPostSleepCallback(&strm->alarm[1]);
+    PM_PrependPreSleepCallback(&strm->sleepInfo[0]);
+    PM_AppendPostSleepCallback(&strm->sleepInfo[1]);
     strm->flags |= 2u;
 }
 
@@ -256,7 +256,7 @@ void NNS_SndStrmSetVolume(SndStrm *strm, s32 volume)
  * NNSi_SndStrmReleaseTimer runs either way.
  *
  * PINNED ../2.0/sp2 on the repeated-small-constant tell: the literal 1 is live
- * twice (the `1 << timerNo` shift argument and the SND_FlushCommand argument), and
+ * twice (the `1 << alarmNo` shift argument and the SND_FlushCommand argument), and
  * 1.1p1 pools it into a callee-saved register where the image rematerialises
  * it.  The guard is a SIGNED one-bit bitfield: the image reads it
  * `lsl #30 / asrs #31`.
@@ -265,9 +265,9 @@ void NNS_SndStrmStop(SndStrm *strm)
 {
     if (strm->isStarted) {
         u32 saved;
-        SND_StopTimer(strm->channelMask, 0, 1u << strm->timerNo, 0);
-        PM_DeletePreSleepCallback((PMGenCallbackInfo *)&strm->alarm[0]);
-        PM_DeletePostSleepCallback((PMGenCallbackInfo *)&strm->alarm[1]);
+        SND_StopTimer(strm->channelMask, 0, 1u << strm->alarmNo, 0);
+        PM_DeletePreSleepCallback(&strm->sleepInfo[0]);
+        PM_DeletePostSleepCallback(&strm->sleepInfo[1]);
         strm->isStarted = 0;
         saved = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
@@ -283,7 +283,7 @@ void NNS_SndStrmStop(SndStrm *strm)
  */
 void NNSi_SndStrmReleaseTimer(SndStrm *strm)
 {
-    NNS_SndWaveOutFreeChannel(strm->timerNo);
+    NNSi_SndWaveOutFreeAlarm(strm->alarmNo);
     NNS_FndRemoveListObject((struct DList *)(&gSndStrmList), strm);
     strm->flags &= ~1;
 }
@@ -329,12 +329,12 @@ void NNSi_SndStrmUpdate(SndStrm *strm, u32 isTimerCall)
  * PINNED ../2.0/sp2 on the repeated-small-constant tell, as NNS_SndStrmSetVolume and
  * NNS_SndStrmStop are.
  */
-void NNSi_SndStrmAlarmHandler(void * strmArg)
+void NNSi_SndStrmPreSleepCallback(void * strmArg)
 {
     SndStrm * strm = (SndStrm *)strmArg;
     u32 saved;
     if (!strm->isStarted) return;
-    SND_StopTimer(strm->channelMask, 0, 1u << strm->timerNo, 0);
+    SND_StopTimer(strm->channelMask, 0, 1u << strm->alarmNo, 0);
     saved = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(saved);

@@ -59,7 +59,7 @@
  *   MSGDATA_ReadString  0x02045CAC  arm
  *   WIPE_SYS_Start 0x0202208C thumb
  *   BMP_WIN_Create 0x020450F0 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   WORLDTRADE_ADAPTER_PrintQueColor  0x022028C8  thumb
  *   TOUCHPANEL_HitTrg  0x02035C08  arm  arm9
  *   BG_SYS_SetSubPlaneVisible  0x02043598  arm  arm9
@@ -770,7 +770,7 @@ int WORLDTRADE_TITLE_StateConfirmYesNoInput(WorldtradeWork *p)
     state = WORLDTRADE_UpdateTaskMenuYesNo((WorldtradeWork *)p);
     if (state == 1) {
         WORLDTRADE_CloseTaskMenu((WorldtradeWork *)p);
-        BMP_MENUWORK_DrawWindowBorder(*(void **)&p->dd0, 2);
+        BMP_MENUWORK_ClearWindowBorder(*(void **)&p->dd0, 2);
         w = *(u32 *)&p->dd0;
         BMP_WIN_ClearScreen((struct BmpWin *)w);
         BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)w));
@@ -783,7 +783,7 @@ int WORLDTRADE_TITLE_StateConfirmYesNoInput(WorldtradeWork *p)
         p->state = 7;
     } else if (state == 2) {
         WORLDTRADE_CloseTaskMenu((WorldtradeWork *)p);
-        BMP_MENUWORK_DrawWindowBorder(*(void **)&p->dd0, 2);
+        BMP_MENUWORK_ClearWindowBorder(*(void **)&p->dd0, 2);
         w = *(u32 *)&p->dd0;
         BMP_WIN_ClearScreen((struct BmpWin *)w);
         BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)w));

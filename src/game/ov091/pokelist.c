@@ -345,7 +345,7 @@
  *   APP_KEYCURSOR_Animate 0x0202865C thumb
  *   TIME_ICON_CreateNode 0x0202EE8C thumb
  *   BMP_MENUWORK_DrawWindow  0x0201F73C  thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   PRINTSYS_CTRL_Init  0x02028470  thumb
  *   MSG_SPEED_GetWait  0x02012FFC  thumb
  *   PRINTSYS_PrintStreamCallBack  0x0201CD10  thumb

@@ -19,7 +19,7 @@
    "status": "EXACT",
    "functions": [
     "BTL_REC_SEL_DrawWindow",
-    "BTL_REC_SEL_DrawWindowBorder"
+    "BTL_REC_SEL_ClearWindowBorder"
    ],
    "addresses": [
     "0x021BA074",

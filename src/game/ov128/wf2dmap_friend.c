@@ -188,7 +188,7 @@
  *   WF2DMAP_TOUCH_SetScreenBrightness 0x021CA3E8 thumb ov128
  *   TOUCHPANEL_GetTrg 0x02035C60 arm
  *   KEY_GetCont 0x0203630C arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   WF2DMAP_TOUCH_SetActorAnimSeq 0x021CA40C thumb ov128
  *   WF2DMAP_TOUCH_StepItemBarBlink 0x021CA320 thumb ov128
  *   WIFILIST_RemoveFriendSlot 0x02009A74 thumb
@@ -1249,7 +1249,7 @@ int Wf2dmapFriend_UpdatePrintStream(void *p, int *q)
 
 int Wf2dmapFriend_CheckPrintStream(void *p,int *q,u8 *r) {if(Wf2dmapFriend_UpdatePrintStream(((Wf2dmapTouchGfx *)r)->printStream,&((Wf2dmapTouchGfx *)r)->printState)==0) {*q=0;return 1;}return 0;}
 
-void Wf2dmapFriend_ResetListWindow(u8 *p, void *ctx) {void *q;WF2DMAP_TOUCH_SetScreenBrightness(1);BMP_MENUWORK_DrawWindowBorder(((Wf2dmapFriendListScreen *)p)->windowB,0);q=((Wf2dmapFriendListScreen *)p)->windowB;BMP_WIN_ClearScreen(q);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(q));}
+void Wf2dmapFriend_ResetListWindow(u8 *p, void *ctx) {void *q;WF2DMAP_TOUCH_SetScreenBrightness(1);BMP_MENUWORK_ClearWindowBorder(((Wf2dmapFriendListScreen *)p)->windowB,0);q=((Wf2dmapFriendListScreen *)p)->windowB;BMP_WIN_ClearScreen(q);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(q));}
 
 int Wf2dmapFriend_HasFreeFriendSlot(int *p,u8 *q) {int i;void *v;if(*p==1) {v=(void *)GAME_DATA_GetWifiList(((Wf2dmapTouchFriendData *)q)->saveData);for(i=0;i<32;i++) {if(WIFILIST_IsFriendDataValid(v,i)==0) return 1;}}else return 1;return 0;}
 
@@ -1792,7 +1792,7 @@ void Wf2dmapFriend_PrintEntryMessage(u8 *p, u8 *a, int n, int heap)
 
 int Wf2dmapFriend_CheckEntryPrintStream(void *p,int *state,u8 *q) {if(Wf2dmapFriend_UpdatePrintStream(((Wf2dmapTouchGfx *)q)->printStream,&((Wf2dmapTouchGfx *)q)->printState)==0) {*state=0;return 1;}return 0;}
 
-void Wf2dmapFriend_ShowEntryDetail(char *p,char *q) {BMP_MENUWORK_DrawWindowBorder(((Wf2dmapFriendItemScreen *)p)->window,1);WF2DMAP_TOUCH_MakeScreen(q);WF2DMAP_TOUCH_UpdateItemBar(p);WF2DMAP_TOUCH_SetScreenBrightness(1);}
+void Wf2dmapFriend_ShowEntryDetail(char *p,char *q) {BMP_MENUWORK_ClearWindowBorder(((Wf2dmapFriendItemScreen *)p)->window,1);WF2DMAP_TOUCH_MakeScreen(q);WF2DMAP_TOUCH_UpdateItemBar(p);WF2DMAP_TOUCH_SetScreenBrightness(1);}
 
 void Wf2dmapFriend_ClearEntryWindow(char *p)
 {

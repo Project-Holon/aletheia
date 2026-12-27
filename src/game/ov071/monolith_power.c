@@ -237,7 +237,7 @@
  *   d_021BAB28     0x021BAB28  data  ov071  a4
  *   d_021BAB48     0x021BAB48  data  ov071  a4
  *   d_021BAB68     0x021BAB68  data  a4
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   TOWN_MAP_SPOT_Classify  0x0216FE2C  thumb  ov010
  *   PRINTSYS_PrintColor  0x0201C7D0  thumb
  *   d_021BAAF8     0x021BAAF8  data  a2
@@ -1117,7 +1117,7 @@ void MONOLITH_TOOL_LIST_HideMessage(MonolithListWork *work)
     work->messagePrinter = 0;
     STRBUF_Delete(work->messageText);
     work->messageText = 0;
-    BMP_MENUWORK_DrawWindowBorder(work->messageWindow, 0);
+    BMP_MENUWORK_ClearWindowBorder(work->messageWindow, 0);
     BMP_Clear((struct Bmp *)bitmap, 0xff);
     BMP_WIN_TransferChars(work->messageWindow);
     GF_FONT_SetTextColor(0xf, 2, 0);

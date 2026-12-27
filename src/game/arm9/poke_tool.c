@@ -33,7 +33,7 @@
  *   SAVE_EVENT_WriteMode  0x0202F1B4  thumb
  *   POKE_PERSONAL_IsFixedGender  0x0201AF6C  thumb
  *   POKE_CRYPTO_Checksum  0x02019A9C  thumb
- *   POKE_PERSONAL_LoadDataDirect  0x0201ADD0  thumb
+ *   POKE_PERSONAL_LoadLevelUpMoves  0x0201ADD0  thumb
  *   gLevelUpMoveBuf      0x02146330  data
  *   WAZA_TOOL_GetParam  0x0201BD28  thumb
  *   WAZA_TOOL_GetMaxPP  0x0201C158  thumb
@@ -974,7 +974,7 @@ u32 POKE_TOOL_HatchBoxEgg(struct BoxPokemon *box, PokeToolArg trainer, u32 locat
     POKE_TOOL_SetBoxValue(box, POKE_TOOL_PARAM_FRIENDSHIP, 0x78);
     MSGDATA_ReadUnits((struct MsgBank *)gSpeciesNameBank, species, gNameBuf, 0x20);
     POKE_TOOL_SetBoxValue(box, POKE_TOOL_PARAM_NICKNAME, (uptr)gNameBuf);
-    SAVE_EVENT_WriteMode((struct SaveData *)box, 2, (const struct MyStatus *)trainer, location, arg);
+    SAVE_EVENT_WriteMode(box, 2, (const struct MyStatus *)trainer, location, arg);
     return POKE_TOOL_EncodeBoxParam(box, didDecode);
 }
 
@@ -1346,7 +1346,7 @@ u32 POKE_TOOL_SetBoxDefaultMoves(struct BoxPokemon *box)
     species = POKE_TOOL_GetBoxValue(box, POKE_TOOL_PARAM_SPECIES, 0);
     form = POKE_TOOL_GetBoxValue(box, POKE_TOOL_PARAM_FORM, 0);
     level = POKE_TOOL_CalcBoxLevel(box);
-    POKE_PERSONAL_LoadDataDirect(species, (u16)form, gLevelUpMoveBuf);
+    POKE_PERSONAL_LoadLevelUpMoves(species, (u16)form, gLevelUpMoveBuf);
 
     for (i = 0; i < 4; i++) {
         POKE_TOOL_SetBoxValue(box, POKE_TOOL_PARAM_MOVE1 + i, 0);
@@ -1679,7 +1679,7 @@ void POKE_TOOL_ReplaceBoxMoveSlot(struct BoxPokemon *box, u16 move, u8 slot)
 }
 
 /*
- * Level-up learnset scan: load the species/form learnset (POKE_PERSONAL_LoadDataDirect) into
+ * Level-up learnset scan: load the species/form learnset (POKE_PERSONAL_LoadLevelUpMoves) into
  * a 0x68-byte heap block (poke_tool.c line 0x644), then walk it from *idx
  * until the {0xFFFF, 0xFFFF} terminator.  For an entry at the record's
  * level, try to teach it (POKE_TOOL_AddMove): 0xFFFF (no free slot) answers the
@@ -1689,7 +1689,7 @@ void POKE_TOOL_ReplaceBoxMoveSlot(struct BoxPokemon *box, u16 move, u8 slot)
  * Load-bearing, found by hand after the permuter's hill (800, --types) and
  * the r12 lane's register swap:
  *   - `species` is u16 (truncated at the assignment) but `form` is u32 and
- *     the (u16) lands at the POKE_PERSONAL_LoadDataDirect call; `level` is u8.
+ *     the (u16) lands at the POKE_PERSONAL_LoadLevelUpMoves call; `level` is u8.
  *   - FIVE 4-byte struct copies live in the frame, in this declaration
  *     order (later declaration at the lower address): e, d, f, t, cur.
  *     They are by-value copies of the entry (e for the level test, d for the
@@ -1718,7 +1718,7 @@ u16 POKE_TOOL_LearnLevelUpMove(struct PokemonParam *pp, u32 *tableIndex, u32 hea
     species = POKE_TOOL_GetPartyValue(pp, POKE_TOOL_PARAM_SPECIES, 0);
     form = POKE_TOOL_GetPartyValue(pp, POKE_TOOL_PARAM_FORM, 0);
     level = POKE_TOOL_GetPartyValue(pp, POKE_TOOL_PARAM_LEVEL, 0);
-    POKE_PERSONAL_LoadDataDirect(species, (u16)form, table);
+    POKE_PERSONAL_LoadLevelUpMoves(species, (u16)form, table);
 
     while (cur = table[*tableIndex], endCheck = cur, !POKE_TOOL_IsLevelUpMoveEnd(&endCheck)) {
         levelEntry = cur;
@@ -2259,7 +2259,7 @@ u32 POKE_TOOL_GetHiddenPowerPower(struct PokemonParam *pp)
 /*
  * Eight byte tail-call thunk to POKE_TOOL_CheckBoxTmCompat
  * (docs/idioms/tail-call-is-a-pool-word-and-bx.md). Filed as the relocation
- * witness for ov021 SCRCMD_POKEMON_FLD_GetMonTypeForTm (wave A1).
+ * witness for ov021 SCRCMD_POKEMON_FLD_GetMonHiddenPowerType (wave A1).
  */
 u32 POKE_TOOL_CheckTmCompat(struct PokemonParam *pp, int tmIndex)
 {

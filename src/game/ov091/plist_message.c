@@ -55,7 +55,7 @@
  *   TIME_ICON_CreateNode 0x0202EE8C thumb
  *   PRINTSYS_QUE_Main 0x0201C4E4 thumb
  *   BMP_MENUWORK_DrawWindow  0x0201F73C  thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   PRINTSYS_CTRL_Init  0x02028470  thumb
  *   MSG_SPEED_GetWait  0x02012FFC  thumb
  *   PRINTSYS_PrintStreamCallBack  0x0201CD10  thumb
@@ -256,7 +256,7 @@ void PLIST_MESSAGE_CloseWindow(PokelistWork *work, PlistMessage *msg)
             TIME_ICON_Delete((struct TimeIcon *)msg->prompt);
             msg->prompt = 0;
         }
-        BMP_MENUWORK_DrawWindowBorder(msg->window, 1);
+        BMP_MENUWORK_ClearWindowBorder(msg->window, 1);
         BMP_WIN_Delete(msg->window);
 #if LANGUAGE != LANGUAGE_JAPANESE
         PRINTSYS_QUE_Clear((struct PrintQueue *)msg->printSys);

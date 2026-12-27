@@ -1,7 +1,7 @@
 /*
  * file:     zukan_detail_voice.c
  * unit:     yes
- * function: ZUKAN_DETAIL_VOICE_SetHeapId, ZUKAN_DETAIL_VOICE_Init, ZUKAN_DETAIL_VOICE_Exit, ZUKAN_DETAIL_VOICE_Main, ZUKAN_DETAIL_VOICE_HandleKeyEvent, ZUKAN_DETAIL_VOICE_ApplyPendingDisplay, ZUKAN_DETAIL_VOICE_FadeOutBgm, ZUKAN_DETAIL_VOICE_RestoreBgm, ZUKAN_DETAIL_VOICE_UpdateBgmFade, ZUKAN_DETAIL_VOICE_CreateNumberActors, ZUKAN_DETAIL_VOICE_DeleteNumberActors, ZUKAN_DETAIL_VOICE_SetNumberDigits, ZUKAN_DETAIL_VOICE_LoadPokemonGraphics, ZUKAN_DETAIL_VOICE_UnloadPokemonGraphics, ZUKAN_DETAIL_VOICE_UpdatePokemonScaleAnim, ZUKAN_DETAIL_VOICE_ResetPokemonTransform, ZUKAN_DETAIL_VOICE_FinishScaleAnim, ZUKAN_DETAIL_VOICE_CreateTimerWindow, ZUKAN_DETAIL_VOICE_DeleteTimerWindow, ZUKAN_DETAIL_VOICE_DrawSpeciesName, ZUKAN_DETAIL_VOICE_ClearTimerWindow, ZUKAN_DETAIL_VOICE_FlushTimerWindow, ZUKAN_DETAIL_VOICE_LoadWindowPalette, ZUKAN_DETAIL_VOICE_NoOpA, ZUKAN_DETAIL_VOICE_NoOpB, ZUKAN_DETAIL_VOICE_NoOpC, ZUKAN_DETAIL_VOICE_UpdatePlaybackTimer, ZUKAN_DETAIL_VOICE_StopVoice, ZUKAN_DETAIL_VOICE_SwitchPokemonSlot, ZUKAN_DETAIL_VOICE_HandlePlayInput, ZUKAN_DETAIL_VOICE_CreateWaveformWindow, ZUKAN_DETAIL_VOICE_DeleteWaveformWindow, ZUKAN_DETAIL_VOICE_UpdateWaveformDelay, ZUKAN_DETAIL_VOICE_InitWaveformState, ZUKAN_DETAIL_VOICE_ScrollWaveform, ZUKAN_DETAIL_VOICE_DrawWaveform, ZUKAN_DETAIL_VOICE_UpdateWaveformTiles, ZUKAN_DETAIL_VOICE_SetActorsNormalMode, ZUKAN_DETAIL_VOICE_SetActorsAlphaMode
+ * function: ZUKAN_DETAIL_VOICE_SetHeapId, ZUKAN_DETAIL_VOICE_Init, ZUKAN_DETAIL_VOICE_Exit, ZUKAN_DETAIL_VOICE_Main, ZUKAN_DETAIL_VOICE_HandleKeyEvent, ZUKAN_DETAIL_VOICE_ApplyPendingDisplay, ZUKAN_DETAIL_VOICE_FadeOutBgm, ZUKAN_DETAIL_VOICE_RestoreBgm, ZUKAN_DETAIL_VOICE_UpdateBgmFade, ZUKAN_DETAIL_VOICE_CreateNumberActors, ZUKAN_DETAIL_VOICE_DeleteNumberActors, ZUKAN_DETAIL_VOICE_SetNumberDigits, ZUKAN_DETAIL_VOICE_LoadPokemonGraphics, ZUKAN_DETAIL_VOICE_UnloadPokemonGraphics, ZUKAN_DETAIL_VOICE_UpdatePokemonScaleAnim, ZUKAN_DETAIL_VOICE_ResetPokemonTransform, ZUKAN_DETAIL_VOICE_FinishScaleAnim, ZUKAN_DETAIL_VOICE_CreateTimerWindow, ZUKAN_DETAIL_VOICE_DeleteNameWindow, ZUKAN_DETAIL_VOICE_DrawSpeciesName, ZUKAN_DETAIL_VOICE_ClearTimerWindow, ZUKAN_DETAIL_VOICE_FlushTimerWindow, ZUKAN_DETAIL_VOICE_LoadWindowPalette, ZUKAN_DETAIL_VOICE_NoOpA, ZUKAN_DETAIL_VOICE_NoOpB, ZUKAN_DETAIL_VOICE_NoOpC, ZUKAN_DETAIL_VOICE_UpdatePlaybackTimer, ZUKAN_DETAIL_VOICE_StopVoice, ZUKAN_DETAIL_VOICE_SwitchPokemonSlot, ZUKAN_DETAIL_VOICE_HandlePlayInput, ZUKAN_DETAIL_VOICE_CreateWaveformWindow, ZUKAN_DETAIL_VOICE_DeleteWaveformWindow, ZUKAN_DETAIL_VOICE_UpdateWaveformDelay, ZUKAN_DETAIL_VOICE_InitWaveformState, ZUKAN_DETAIL_VOICE_ScrollWaveform, ZUKAN_DETAIL_VOICE_DrawWaveform, ZUKAN_DETAIL_VOICE_UpdateWaveformTiles, ZUKAN_DETAIL_VOICE_SetActorsNormalMode, ZUKAN_DETAIL_VOICE_SetActorsAlphaMode
  * address:  0x021C255C
  * region:   ov208
  * compiler: dsi/1.1p1
@@ -102,7 +102,7 @@
  *   ZUKAN_DETAIL_VOICE_DeleteWaveformWindow  0x021C3638  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_SetBgScrollPacked  0x021BCA54  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_ClearTimerWindow  0x021C32FC  thumb  ov208
- *   ZUKAN_DETAIL_VOICE_DeleteTimerWindow  0x021C3268  thumb  ov208
+ *   ZUKAN_DETAIL_VOICE_DeleteNameWindow  0x021C3268  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_NoOpC  0x021C337C  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_NoOpA  0x021C3374  thumb  ov208
  *   ZUKAN_DETAIL_VOICE_CreateTimerWindow 0x021C3218 thumb ov208
@@ -113,11 +113,11 @@
  *   ZUKAN_DETAIL_COMMON_LoadBgPaletteAlloc 0x021BC844 thumb ov208
  *   ZUKAN_DETAIL_VOICE_CreateWaveformWindow 0x021C35DC thumb ov208
  *   ZUKAN_DETAIL_COMMON_CopyHwPalettesToSlots 0x021BC758 thumb ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeIn 0x021BC718 thumb ov208
+ *   ZUKAN_DETAIL_COMMON_SetBlack 0x021BC718 thumb ov208
  *   ZUKAN_DETAIL_VOICE_SetActorsNormalMode 0x021C3AA8 thumb ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeOut 0x021BC6D8 thumb ov208
+ *   ZUKAN_DETAIL_COMMON_StartFadeIn 0x021BC6D8 thumb ov208
  *   ZUKAN_DETAIL_COMMON_IsFadeBusy 0x021BC6C8 thumb ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeOutAlt 0x021BC6F8 thumb ov208
+ *   ZUKAN_DETAIL_COMMON_StartFadeOut 0x021BC6F8 thumb ov208
  *   ZUKAN_DETAIL_VOICE_HandlePlayInput 0x021C3514 thumb ov208
  *   ZUKAN_DETAIL_VOICE_SetActorsAlphaMode 0x021C3B14 thumb ov208
  *   ZUKAN_DETAIL_VOICE_UpdatePlaybackTimer 0x021C3380 thumb ov208
@@ -396,7 +396,7 @@ void ZUKAN_DETAIL_VOICE_UpdatePokemonScaleAnim(u16 *heapIdPtr, struct ZukanDetai
 void ZUKAN_DETAIL_VOICE_ResetPokemonTransform(u16 *heapIdPtr, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
 void ZUKAN_DETAIL_VOICE_FinishScaleAnim(u16 *heapIdPtr, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
 void ZUKAN_DETAIL_VOICE_CreateTimerWindow(u16 *heapIdPtr, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
-void ZUKAN_DETAIL_VOICE_DeleteTimerWindow(void *unused, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
+void ZUKAN_DETAIL_VOICE_DeleteNameWindow(void *unused, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
 void ZUKAN_DETAIL_VOICE_DrawSpeciesName(u16 *heapIdPtr, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
 void ZUKAN_DETAIL_VOICE_ClearTimerWindow(u16 *heapIdPtr, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
 void ZUKAN_DETAIL_VOICE_FlushTimerWindow(u16 *heapIdPtr, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx);
@@ -472,7 +472,7 @@ u32 ZUKAN_DETAIL_VOICE_Exit(void *workAlloc, u32 unused, void *heapIdPtr, struct
         ZUKAN_DETAIL_VOICE_UnloadPokemonGraphics(heapIdPtr, voice, ctx, i);
     }
     ZUKAN_DETAIL_VOICE_ClearTimerWindow(heapIdPtr, voice, ctx);
-    ZUKAN_DETAIL_VOICE_DeleteTimerWindow(heapIdPtr, voice, ctx);
+    ZUKAN_DETAIL_VOICE_DeleteNameWindow(heapIdPtr, voice, ctx);
     ZUKAN_DETAIL_VOICE_NoOpC(heapIdPtr, voice, ctx);
     ZUKAN_DETAIL_VOICE_NoOpA(heapIdPtr, voice, ctx);
     ZUKAN_DETAIL_VOICE_DeleteNumberActors(heapIdPtr, voice, ctx);
@@ -524,7 +524,7 @@ int ZUKAN_DETAIL_VOICE_Main(void *unused, int *seq, u16 *heapIdPtr, struct Zukan
         ZUKAN_DETAIL_VOICE_SetNumberDigits(heapIdPtr, voice, ctx, 0, 0);
         ZUKAN_DETAIL_VOICE_CreateWaveformWindow(heapIdPtr, voice, ctx);
         ZUKAN_DETAIL_COMMON_CopyHwPalettesToSlots(voice->palFade);
-        ZUKAN_DETAIL_COMMON_StartFadeIn(voice->palFade);
+        ZUKAN_DETAIL_COMMON_SetBlack(voice->palFade);
         break;
     case 1:
         *seq = 2;
@@ -534,7 +534,7 @@ int ZUKAN_DETAIL_VOICE_Main(void *unused, int *seq, u16 *heapIdPtr, struct Zukan
         break;
     case 2:
         *seq = 3;
-        ZUKAN_DETAIL_COMMON_StartFadeOut(voice->palFade);
+        ZUKAN_DETAIL_COMMON_StartFadeIn(voice->palFade);
         if (ZUKAN_DETAIL_TOUCHBAR_GetMode(scene) != 2) {
             ZUKAN_DETAIL_TOUCHBAR_SetMode(scene, 0, 2, ZUKAN_DETAIL_COMMON_GetEntryCount(ctx) > 1);
             ZUKAN_DETAIL_TOUCHBAR_SetEnabled(scene, 0);
@@ -556,7 +556,7 @@ int ZUKAN_DETAIL_VOICE_Main(void *unused, int *seq, u16 *heapIdPtr, struct Zukan
     case 4:
         if (voice->exitMode != 0) {
             *seq = 5;
-            ZUKAN_DETAIL_COMMON_StartFadeOutAlt(voice->palFade);
+            ZUKAN_DETAIL_COMMON_StartFadeOut(voice->palFade);
             ZUKAN_DETAIL_HEADBAR_SetIconForm(icon);
             if (voice->exitMode == 2) ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled((struct Ov208Scene *)scene, 0);
             ZUKAN_DETAIL_VOICE_RestoreBgm(heapIdPtr, voice, ctx);
@@ -927,7 +927,7 @@ void ZUKAN_DETAIL_VOICE_CreateTimerWindow(u16 *heapIdPtr, struct ZukanDetailVoic
 /*
  * Clears namePending and releases the print queue and the name window.
  */
-void ZUKAN_DETAIL_VOICE_DeleteTimerWindow(void *unused, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx)
+void ZUKAN_DETAIL_VOICE_DeleteNameWindow(void *unused, struct ZukanDetailVoice *voice, struct Ov208Ctx *ctx)
 {
     voice->namePending = 0;
     PRINTSYS_QUE_Clear(voice->printQue);

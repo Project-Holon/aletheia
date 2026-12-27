@@ -261,9 +261,9 @@ typedef struct BeaconViewPowerAnimTask {
     int powerId; /* 0x0C */
     u16 nameStringId; /* 0x10 */
     u16 cost; /* 0x12 */
-    u16 minutesLeft; /* 0x14 */
-    u16 hours; /* 0x16 */
-    u16 minutes; /* 0x18 */
+    u16 secondsLeft; /* 0x14 */
+    u16 minutes; /* 0x16 */
+    u16 seconds; /* 0x18 */
     u8 pad1A[0x2];
     BeaconViewWork *work; /* 0x1C */
     int *busyCounter; /* 0x20 */

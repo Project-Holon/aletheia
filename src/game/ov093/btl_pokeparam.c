@@ -345,7 +345,7 @@ BtlPokeParam *BTL_POKEPARAM_Create(struct PokemonParam *mon, u8 pokeId, u32 heap
     pp->baseForm = POKE_TOOL_GetPartyValue(mon, 0x6f, 0);
     pp->baseAbility = POKE_TOOL_GetPartyValue(mon, 0xa, 0);
     pp->level = POKE_TOOL_GetPartyValue(mon, 0x9e, 0);
-    pp->genderRatio = POKE_TOOL_GetPersonalParam(pp->species, pp->baseForm, 1);
+    pp->baseAttack = POKE_TOOL_GetPersonalParam(pp->species, pp->baseForm, 1);
     BTL_POKEPARAM_ReloadFromMon(pp, mon, 1, 1);
     pp->moveCount = BTL_POKEPARAM_LoadMoves(pp, mon, 1);
     pp->usedMoveCount = 0;
@@ -986,7 +986,7 @@ int BTL_POKEPARAM_GetValue(BtlPokeParam *pp, int valueId)
     case 14:
         return pp->maxHp;
     case 21:
-        return pp->genderRatio;
+        return pp->baseAttack;
     case 17:
         if (BTL_POKEPARAM_HasSick(pp, 0x10) != 0)
             return 0;

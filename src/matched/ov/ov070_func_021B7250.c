@@ -27,7 +27,7 @@
  *   ITEMMENU_IsBrowseMode  0x021B811C  thumb  ov070
  *   ITEMMENU_ToggleRegisteredItem  0x021B8134  thumb  ov070
  *   ITEMMENU_TogglePocketSortFlag  0x021B81B8  thumb  ov070
- *   ITEMMENU_ShowInputGuardError  0x021B8080  thumb  ov070
+ *   ITEMMENU_PlayPocketSortActorPress  0x021B8080  thumb  ov070
  *   ITEMMENU_SetTask  0x021B6100  thumb  ov070
  *   ITEMMENU_TaskInputGuardMessage  0x021B8EA8  thumb  ov070
  *   ITEMMENU_TaskSelectItemFlash  0x021B8B7C  thumb  ov070
@@ -99,7 +99,7 @@ extern void ITEMMENU_StartSideButtonPress(int p, int a, int b);
 extern int ITEMMENU_IsBrowseMode(u8 *p);
 extern int ITEMMENU_ToggleRegisteredItem(struct Obj *o, int k);
 extern void ITEMMENU_TogglePocketSortFlag(u8 *p);
-extern void ITEMMENU_ShowInputGuardError(u8 *p);
+extern void ITEMMENU_PlayPocketSortActorPress(u8 *p);
 extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_TaskInputGuardMessage(int p);
 extern void ITEMMENU_TaskSelectItemFlash(int p);
@@ -183,7 +183,7 @@ void ITEMMENU_TaskBagMain(Obj *o)
         return;
     }
     if ((KEY_GetTrg() & 8) && o->f80C != 2 && o->f80C != 3 && ITEMMENU_GetItemCount((u8 *)o) > 1) {
-        ITEMMENU_ShowInputGuardError((u8 *)o);
+        ITEMMENU_PlayPocketSortActorPress((u8 *)o);
         ITEMMENU_SetCursorActive(o, 1);
         o->f818 = 0xFFFF;
         ITEMMENU_RedrawList((char *)o);

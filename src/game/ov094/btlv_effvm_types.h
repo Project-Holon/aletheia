@@ -204,12 +204,12 @@ typedef struct BtlvEffVmParticleResHeader {
 } BtlvEffVmParticleResHeader;
 
 /* Task record of the BGM volume ramp (0x10 bytes, allocated by BTLV_EFFVM_StartBgmVolumeTweenTask, run by BTLV_EFFVM_BgmVolumeTweenTaskMain). */
-typedef struct BtlvEffVmFadeJob {
+typedef struct BtlvEffVmBgmVolumeTweenJob {
     BtlvEffVmFlags *flags; /* flags word of the work area */
     int current; /* fx32 volume, steps toward target */
     int target; /* fx32 volume at the end */
     int step; /* fx32 step per frame */
-} BtlvEffVmFadeJob;
+} BtlvEffVmBgmVolumeTweenJob;
 
 /* Task record that waits for the cry voices to end before the second fade (4 bytes). */
 typedef struct BtlvEffVmFadeWaitJob {

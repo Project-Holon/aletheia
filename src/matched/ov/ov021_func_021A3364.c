@@ -18,7 +18,7 @@
  *   FIELD_NOGRID_MAPPER_GetRailMan  0x021BB480  thumb  ov021
  *   FLDMMDL_RAIL_GetNextLocation  0x0219E2F4  thumb  ov021
  *   FIELD_RAIL_GetLocationPos  0x021B7D38  thumb  ov021
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  *   FIELD_RAIL_GetUnitScale  0x021B7C38  thumb  ov021
  *   _ll_mul        0x0209C054  arm
  * Addresses are Black-image addresses.
@@ -37,7 +37,7 @@ extern u32 FIELDMAP_GetNogridMapper(u8 *p);
 extern void *FIELD_NOGRID_MAPPER_GetRailMan(void *p);
 extern void FLDMMDL_RAIL_GetNextLocation(void *o, void *out);
 extern void FIELD_RAIL_GetLocationPos(u32, s16 *, int *);
-extern void FLDMMDL_RAIL_GetDrawOffsetByDir(u32 o, u32 idx, s16 *v);
+extern void FLDMMDL_RAIL_GetDirVectorByDir(u32 o, u32 idx, s16 *v);
 extern int FIELD_RAIL_GetUnitScale(u8 *o);
 
 void FIELD_PLAYER_GetPosInDir(u32 *a, int b, int *out)
@@ -62,7 +62,7 @@ void FIELD_PLAYER_GetPosInDir(u32 *a, int b, int *out)
     h = (u32)FIELD_NOGRID_MAPPER_GetRailMan((void *)FIELDMAP_GetNogridMapper((u8 *)a[0]));
     FLDMMDL_RAIL_GetNextLocation(e, r);
     FIELD_RAIL_GetLocationPos(h, r, v);
-    FLDMMDL_RAIL_GetDrawOffsetByDir((u32)e, b, d);
+    FLDMMDL_RAIL_GetDirVectorByDir((u32)e, b, d);
     m = FIELD_RAIL_GetUnitScale((u8 *)h);
     out[0] = v[0] + (int)(((long long)d[0] * m + 0x800) >> 12);
     out[1] = v[1] + (int)(((long long)d[1] * m + 0x800) >> 12);

@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_ShowInputGuardError
+ * function: ITEMMENU_PlayPocketSortActorPress
  * address: 0x021B8080
  * packet: pkt_ov070_021B8080
  * region: ov070
@@ -19,4 +19,4 @@ typedef unsigned short u16;
 extern void GFL_USE_PlaySeDefaultVolume(unsigned int id);
 struct Obj;
 extern void CLACT_SetActorAnimSeq(struct Obj *p, u16 value);
-void ITEMMENU_ShowInputGuardError(u8 *p) { GFL_USE_PlaySeDefaultVolume(0x663); CLACT_SetActorAnimSeq(((struct Obj20665 *)p)->f72C,2); }
+void ITEMMENU_PlayPocketSortActorPress(u8 *p) { GFL_USE_PlaySeDefaultVolume(0x663); CLACT_SetActorAnimSeq(((struct Obj20665 *)p)->f72C,2); }

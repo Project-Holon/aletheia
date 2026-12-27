@@ -129,7 +129,7 @@
  *   CURSOR_MOVE_GetCurrent 0x020260E0 thumb
  *   MSGDATA_ReadString 0x02045CAC arm
  *   FILE_UTIL_GetItemParam 0x02020FE4 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   PRINTSYS_PrintStreamGetState 0x0201CE30 thumb
  *   PRINTSYS_PrintStreamShortWait 0x0201CE5C thumb
  *   PRINTSYS_PrintStreamReleasePause 0x0201CE38 thumb
@@ -1760,7 +1760,7 @@ int B_BAG_MAIN_StateWaitPrintSetMode(char *p){if(PRINTSYS_QUE_IsFinished((struct
 
 int B_BAG_MAIN_StateStartMessage(char *a)
 {
-    BMP_MENUWORK_DrawWindowBorder((void *)(((struct BagWork *)a)->itemMsgWin), 0);
+    BMP_MENUWORK_ClearWindowBorder((void *)(((struct BagWork *)a)->itemMsgWin), 0);
     return 6;
 }
 

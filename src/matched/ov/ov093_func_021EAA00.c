@@ -1,5 +1,5 @@
 /*
- * function: BTLV_CORE_InitInputWork
+ * function: BTLV_CORE_ShowRotateScreen
  * address:  0x021EAA00
  * packet:   pkt_ov093_021EAA00
  * region:   ov093
@@ -21,7 +21,7 @@ extern u8 *BTLV_CORE_GetTaskWork(u8 *p, int n);
 extern char *BTL_SIDE_GetSlotOfClientThunk(char *p, int i);
 extern void func_021EAA24(void *a, u8 *t);
 
-void BTLV_CORE_InitInputWork(u8 *p, u8 v)
+void BTLV_CORE_ShowRotateScreen(u8 *p, u8 v)
 {
     u8 *t;
 

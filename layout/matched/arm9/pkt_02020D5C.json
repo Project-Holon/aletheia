@@ -212,7 +212,7 @@
    "status": "EXACT"
   },
   {
-   "name": "PALANM_StopTimer",
+   "name": "PALANM_StopPlayTimer",
    "address": "0x02021438",
    "kind": "game",
    "region": "arm9",

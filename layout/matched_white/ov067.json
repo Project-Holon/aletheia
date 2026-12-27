@@ -35,7 +35,7 @@
   {"name": "TOUCHBAR_LoadGfx", "black_address": "0x021B6608", "white_address": "0x021B6628", "size": 244, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
   {"name": "TOUCHBAR_FreeGfx", "black_address": "0x021B66FC", "white_address": "0x021B671C", "size": 52, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
   {"name": "TOUCHBAR_GetGfxWord", "black_address": "0x021B6730", "white_address": "0x021B6750", "size": 8, "diff": "same", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
-  {"name": "TOUCHBAR_LoadCharToBg", "black_address": "0x021B6738", "white_address": "0x021B6758", "size": 192, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
+  {"name": "TOUCHBAR_LoadScreenToBg", "black_address": "0x021B6738", "white_address": "0x021B6758", "size": 192, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
   {"name": "TOUCHBAR_InitButton", "black_address": "0x021B67F8", "white_address": "0x021B6818", "size": 292, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
   {"name": "TOUCHBAR_FreeButton", "black_address": "0x021B691C", "white_address": "0x021B693C", "size": 24, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},
   {"name": "TOUCHBAR_PollButtonPress", "black_address": "0x021B6934", "white_address": "0x021B6954", "size": 112, "diff": "constant", "source": "src/game/ov067/touchbar.c", "version_switch": false, "status": "EXACT"},

@@ -1,7 +1,7 @@
 /*
  * file:     ircbattlemenu.c
  * unit:     yes
- * function: IRCBATTLEMENU_StoreSeqFunc, IRCBATTLEMENU_SetSeq, IRCBATTLEMENU_InitBgLayers, IRCBATTLEMENU_FadePaletteBank, IRCBATTLEMENU_SetSubPaletteActive, IRCBATTLEMENU_CreateTimeIcon, IRCBATTLEMENU_ClearMessageWindow, IRCBATTLEMENU_DeleteMsgWin, IRCBATTLEMENU_CreateButtonWindows, IRCBATTLEMENU_DeleteButtonWindows, IRCBATTLEMENU_TouchCallback, IRCBATTLEMENU_BrightenPalette, IRCBATTLEMENU_LoadMenuGraphics, IRCBATTLEMENU_LoadSubBgScreen, IRCBATTLEMENU_SeqSetupTopMenu, IRCBATTLEMENU_FreeMenuGraphics, IRCBATTLEMENU_SeqWaitFadeEnd, IRCBATTLEMENU_SeqStartFadeOut, IRCBATTLEMENU_HookTopMenuPressed, IRCBATTLEMENU_SeqIdleTop, IRCBATTLEMENU_SeqPressTopButton, IRCBATTLEMENU_SeqWaitNotEnoughMsg, IRCBATTLEMENU_TouchTopMenu, IRCBATTLEMENU_SeqUpdateTouchTop, IRCBATTLEMENU_SeqSetupKindMenu, IRCBATTLEMENU_HookKindMenuPressed, IRCBATTLEMENU_SeqIdleKind, IRCBATTLEMENU_SeqPressKindButton, IRCBATTLEMENU_HookKindBackPressed, IRCBATTLEMENU_SeqIdleKindBack, IRCBATTLEMENU_SeqPressKindBack, IRCBATTLEMENU_TouchKindMenu, IRCBATTLEMENU_SeqSetupRuleMenu, IRCBATTLEMENU_HookPartyMenuPressed, IRCBATTLEMENU_SeqIdleParty, IRCBATTLEMENU_SeqPressPartyButton, IRCBATTLEMENU_SeqUpdateTouchParty, IRCBATTLEMENU_TouchPartyMenu, IRCBATTLEMENU_SeqSetupPartyMenu, IRCBATTLEMENU_HookRuleMenuPressed, IRCBATTLEMENU_SeqIdleRule, IRCBATTLEMENU_SeqPressRuleButton, IRCBATTLEMENU_TouchRuleMenu, IRCBATTLEMENU_SeqUpdateTouchSub, IRCBATTLEMENU_LoadActorResources, IRCBATTLEMENU_DeleteMenuActors, IRCBATTLEMENU_CreateTopMenuActors, IRCBATTLEMENU_CreateKindMenuActors, IRCBATTLEMENU_CreateMainMenuActors, IRCBATTLEMENU_CreateSubMenuActors, IRCBATTLEMENU_CreateDecoration, IRCBATTLEMENU_DeleteClact, IRCBATTLEMENU_OpenYesNoMenu, IRCBATTLEMENU_IsMessageEnd, IRCBATTLEMENU_PrintMessage, IRCBATTLEMENU_SeqSaveQuestion, IRCBATTLEMENU_SeqSaveMain, IRCBATTLEMENU_SeqSaveStart, IRCBATTLEMENU_SeqWaitTouchExit, IRCBATTLEMENU_SeqSaveYesNo, IRCBATTLEMENU_SeqSaveQuestionWait, IRCBATTLEMENU_VBlankTask, IRCBATTLEMENU_Init, IRCBATTLEMENU_Main, IRCBATTLEMENU_Exit, IRCBATTLEMENU_CreateMainMenuActors, IRCBATTLEMENU_CreateSubMenuActors, IRCBATTLEMENU_CreateDecoration, IRCBATTLEMENU_DeleteClact, IRCBATTLEMENU_OpenYesNoMenu, IRCBATTLEMENU_IsMessageEnd, IRCBATTLEMENU_PrintMessage, IRCBATTLEMENU_SeqSaveQuestion, IRCBATTLEMENU_SeqSaveMain, IRCBATTLEMENU_SeqSaveStart, IRCBATTLEMENU_SeqWaitTouchExit, IRCBATTLEMENU_SeqSaveYesNo, IRCBATTLEMENU_SeqSaveQuestionWait, IRCBATTLEMENU_VBlankTask, IRCBATTLEMENU_Init, IRCBATTLEMENU_Main, IRCBATTLEMENU_Exit
+ * function: IRCBATTLEMENU_StoreSeqFunc, IRCBATTLEMENU_SetSeq, IRCBATTLEMENU_InitBgLayers, IRCBATTLEMENU_FadePaletteBank, IRCBATTLEMENU_SetSubPaletteActive, IRCBATTLEMENU_CreateTimeIcon, IRCBATTLEMENU_ClearMessageWindow, IRCBATTLEMENU_DeleteMsgWin, IRCBATTLEMENU_CreateButtonWindows, IRCBATTLEMENU_DeleteButtonWindows, IRCBATTLEMENU_TouchCallback, IRCBATTLEMENU_BrightenPalette, IRCBATTLEMENU_LoadMenuGraphics, IRCBATTLEMENU_LoadSubBgScreen, IRCBATTLEMENU_SeqSetupTopMenu, IRCBATTLEMENU_FreeMenuGraphics, IRCBATTLEMENU_SeqWaitFadeEnd, IRCBATTLEMENU_SeqStartFadeOut, IRCBATTLEMENU_HookTopMenuPressed, IRCBATTLEMENU_SeqIdleTop, IRCBATTLEMENU_SeqPressTopButton, IRCBATTLEMENU_SeqWaitNotEnoughMsg, IRCBATTLEMENU_TouchTopMenu, IRCBATTLEMENU_SeqUpdateTouchTop, IRCBATTLEMENU_SeqSetupKindMenu, IRCBATTLEMENU_HookKindMenuPressed, IRCBATTLEMENU_SeqIdleKind, IRCBATTLEMENU_SeqPressKindButton, IRCBATTLEMENU_HookKindBackPressed, IRCBATTLEMENU_SeqIdleKindBack, IRCBATTLEMENU_SeqPressKindBack, IRCBATTLEMENU_TouchKindMenu, IRCBATTLEMENU_SeqSetupRuleMenu, IRCBATTLEMENU_HookPartyMenuPressed, IRCBATTLEMENU_SeqIdleParty, IRCBATTLEMENU_SeqPressPartyButton, IRCBATTLEMENU_SeqUpdateTouchParty, IRCBATTLEMENU_TouchPartyMenu, IRCBATTLEMENU_SeqSetupPartyMenu, IRCBATTLEMENU_HookRuleMenuPressed, IRCBATTLEMENU_SeqIdleRule, IRCBATTLEMENU_SeqPressRuleButton, IRCBATTLEMENU_TouchRuleMenu, IRCBATTLEMENU_SeqUpdateTouchSub, IRCBATTLEMENU_LoadActorResources, IRCBATTLEMENU_DeleteMenuActors, IRCBATTLEMENU_CreateTopMenuActors, IRCBATTLEMENU_CreateKindMenuActors, IRCBATTLEMENU_CreateRuleMenuActors, IRCBATTLEMENU_CreatePartyMenuActors, IRCBATTLEMENU_CreateDecoration, IRCBATTLEMENU_DeleteClact, IRCBATTLEMENU_OpenYesNoMenu, IRCBATTLEMENU_IsMessageEnd, IRCBATTLEMENU_PrintMessage, IRCBATTLEMENU_SeqSaveQuestion, IRCBATTLEMENU_SeqSaveMain, IRCBATTLEMENU_SeqSaveStart, IRCBATTLEMENU_SeqWaitTouchExit, IRCBATTLEMENU_SeqSaveYesNo, IRCBATTLEMENU_SeqSaveQuestionWait, IRCBATTLEMENU_VBlankTask, IRCBATTLEMENU_Init, IRCBATTLEMENU_Main, IRCBATTLEMENU_Exit, IRCBATTLEMENU_CreateRuleMenuActors, IRCBATTLEMENU_CreatePartyMenuActors, IRCBATTLEMENU_CreateDecoration, IRCBATTLEMENU_DeleteClact, IRCBATTLEMENU_OpenYesNoMenu, IRCBATTLEMENU_IsMessageEnd, IRCBATTLEMENU_PrintMessage, IRCBATTLEMENU_SeqSaveQuestion, IRCBATTLEMENU_SeqSaveMain, IRCBATTLEMENU_SeqSaveStart, IRCBATTLEMENU_SeqWaitTouchExit, IRCBATTLEMENU_SeqSaveYesNo, IRCBATTLEMENU_SeqSaveQuestionWait, IRCBATTLEMENU_VBlankTask, IRCBATTLEMENU_Init, IRCBATTLEMENU_Main, IRCBATTLEMENU_Exit
  * address:  0x02196030
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -50,7 +50,7 @@
  *   GXS_LoadBGPltt  0x0207E468  arm
  *   TIME_ICON_Delete  0x0202F038  thumb
  *   TIME_ICON_CreateNode  0x0202EE8C  thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   BG_SYS_MarkTileDirty  0x02041B6C  arm
  *   GF_FONT_SetTextColor  0x0201DD78  thumb
  *   MSGDATA_ReadString  0x02045CAC  arm
@@ -476,8 +476,8 @@ void IRCBATTLEMENU_LoadActorResources(IrcBattleMenuWork *work);
 void IRCBATTLEMENU_DeleteMenuActors(IrcBattleMenuWork *work);
 void IRCBATTLEMENU_CreateTopMenuActors(IrcBattleMenuWork *work);
 void IRCBATTLEMENU_CreateKindMenuActors(IrcBattleMenuWork *work);
-void IRCBATTLEMENU_CreateMainMenuActors(IrcBattleMenuWork *work);
-void IRCBATTLEMENU_CreateSubMenuActors(IrcBattleMenuWork *work);
+void IRCBATTLEMENU_CreateRuleMenuActors(IrcBattleMenuWork *work);
+void IRCBATTLEMENU_CreatePartyMenuActors(IrcBattleMenuWork *work);
 void IRCBATTLEMENU_CreateDecoration(IrcBattleMenuWork *work, u32 posX, u32 posY, u32 index, u32 anim);
 void IRCBATTLEMENU_DeleteClact(IrcBattleMenuWork *work);
 void IRCBATTLEMENU_OpenYesNoMenu(IrcBattleMenuWork *work);
@@ -601,7 +601,7 @@ void IRCBATTLEMENU_ClearMessageWindow(IrcBattleMenuWork *work)
         TIME_ICON_Delete(work->timeIcon);
         work->timeIcon = 0;
     }
-    BMP_MENUWORK_DrawWindowBorder(work->msgWin, 2);
+    BMP_MENUWORK_ClearWindowBorder(work->msgWin, 2);
     BMP_WIN_ClearScreen(work->msgWin);
     BG_SYS_MarkTileDirty(5);
 }
@@ -636,7 +636,7 @@ void IRCBATTLEMENU_CreateButtonWindows(int count, u32 *msgIds, IrcBattleMenuWork
     for (i = 0; i < 4; i++) {
         if (work->menuWins[i] != 0) {
             BMP_WIN_ClearScreen(work->menuWins[i]);
-            BMP_MENUWORK_DrawWindowBorder(work->menuWins[i], 2);
+            BMP_MENUWORK_ClearWindowBorder(work->menuWins[i], 2);
             BMP_WIN_Delete(work->menuWins[i]);
         }
         work->menuWins[i] = 0;
@@ -684,7 +684,7 @@ void IRCBATTLEMENU_DeleteButtonWindows(IrcBattleMenuWork *work)
         if (work->menuWins[i] != 0) {
             BMP_WIN_ClearScreen(work->menuWins[i]);
             BG_SYS_MarkTileDirty(5);
-            BMP_MENUWORK_DrawWindowBorder(work->menuWins[i], 2);
+            BMP_MENUWORK_ClearWindowBorder(work->menuWins[i], 2);
             BMP_WIN_Delete(work->menuWins[i]);
         }
         work->menuWins[i] = 0;
@@ -1072,7 +1072,7 @@ void IRCBATTLEMENU_SeqSetupRuleMenu(IrcBattleMenuWork *work)
 {
     MsgIdRow4 msgIds = sRuleMenuMsgIds;
 
-    IRCBATTLEMENU_CreateMainMenuActors(work);
+    IRCBATTLEMENU_CreateRuleMenuActors(work);
     IRCBATTLEMENU_LoadSubBgScreen(work, 0xD);
 #if LANGUAGE == LANGUAGE_JAPANESE
     IRCBATTLEMENU_CreateButtonWindows(4, msgIds.id, work, sRuleMenuWinDescs);
@@ -1161,7 +1161,7 @@ void IRCBATTLEMENU_SeqSetupPartyMenu(IrcBattleMenuWork *work)
 {
     MsgIdRow2 msgIds = sPartyMenuMsgIds;
 
-    IRCBATTLEMENU_CreateSubMenuActors(work);
+    IRCBATTLEMENU_CreatePartyMenuActors(work);
     IRCBATTLEMENU_LoadSubBgScreen(work, 0xD);
 #if LANGUAGE == LANGUAGE_JAPANESE
     IRCBATTLEMENU_CreateButtonWindows(2, msgIds.id, work, sKindMenuWinDescs);
@@ -1346,7 +1346,7 @@ void IRCBATTLEMENU_CreateKindMenuActors(IrcBattleMenuWork *work)
  * Creates the five actors of the main menu screen from the position and
  * animation rows sMainMenuActorPosX (x), sMainMenuActorPosY (y) and sMainMenuActorAnim (animation).
  */
-void IRCBATTLEMENU_CreateMainMenuActors(IrcBattleMenuWork *work)
+void IRCBATTLEMENU_CreateRuleMenuActors(IrcBattleMenuWork *work)
 {
     ActorRow5 posX = sMainMenuActorPosX;
     ActorRow5 posY = sMainMenuActorPosY;
@@ -1368,8 +1368,8 @@ void IRCBATTLEMENU_CreateMainMenuActors(IrcBattleMenuWork *work)
     }
 }
 
-/* Same as IRCBATTLEMENU_CreateMainMenuActors for the three actors of the second menu screen. */
-void IRCBATTLEMENU_CreateSubMenuActors(IrcBattleMenuWork *work)
+/* Same as IRCBATTLEMENU_CreateRuleMenuActors for the three actors of the second menu screen. */
+void IRCBATTLEMENU_CreatePartyMenuActors(IrcBattleMenuWork *work)
 {
     ActorRow3 posX = sSubMenuActorPosX;
     ActorRow3 posY = sSubMenuActorPosY;
@@ -1524,7 +1524,7 @@ void IRCBATTLEMENU_SeqSaveMain(IrcBattleMenuWork *work)
 {
     if (GAME_DATA_SaveMain(work->gameData) == 2) {
         IRCBATTLEMENU_SetSubPaletteActive(work, 0);
-        BMP_MENUWORK_DrawWindowBorder(work->msgWin, 2);
+        BMP_MENUWORK_ClearWindowBorder(work->msgWin, 2);
         BMP_WIN_ClearScreen(work->msgWin);
         BG_SYS_MarkTileDirty(5);
         if (work->mode == 1) {

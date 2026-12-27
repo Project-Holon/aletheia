@@ -174,14 +174,14 @@ void BTL_SERVER_FLOW_RecordSpecialMoveUse(BtlServerFlow *flow,struct BtlPokePara
 int BTL_SERVER_FLOW_ProcMoveExecute(BtlServerFlow *flow, struct BtlPokeParam *pokeParam, u16 moveId, struct BtlPokeSet *targetSet);
 void BTL_SERVER_FLOW_RemoveOutOfRangeTargets(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *pokeParam, struct BtlPokeSet *targetSet);
 void BTL_SERVER_FLOW_RemoveSelfTarget(BtlServerFlow *flow, struct BtlPokeParam *pokeParam, struct BtlPokeSet *targetSet, struct BtlMoveParam *moveParam, int forced);
-int BTL_SERVER_FLOW_CheckAccuracyCheckRequired(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *pokeParam);
+int BTL_SERVER_FLOW_CheckTypeEffectivenessRequired(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *pokeParam);
 void BTL_SERVER_FLOW_RemoveSubstituteTargets(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *userPoke, struct BtlPokeSet *targetSet, int forced);
 void BTL_SERVER_FLOW_NotifyMoveSucceeded(BtlServerFlow *flow, u32 pokeId, u32 moveId);
 void BTL_SERVER_FLOW_NotifyMoveFailed(BtlServerFlow *flow, u32 pokeId, u32 moveId);
 void BTL_SERVER_FLOW_NotifyMoveFinished(BtlServerFlow *flow, u32 pokeId, u32 moveId);
 void BTL_SERVER_FLOW_DispatchMoveResultEvent(BtlServerFlow *flow, u32 pokeId, u32 moveId, int eventId);
 int BTL_SERVER_FLOW_CheckNoGuardHit(BtlServerFlow *flow, struct BtlPokeParam *userPoke, struct BtlPokeParam *targetPoke);
-void BTL_SERVER_FLOW_ProcAccuracyCheck(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *userPoke, struct BtlPokeSet *targetSet, u32 *hitTable);
+void BTL_SERVER_FLOW_ProcTypeEffectivenessCheck(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *userPoke, struct BtlPokeSet *targetSet, u32 *hitTable);
 void BTL_SERVER_FLOW_ProcNoEffectChecks(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *userPoke, struct BtlPokeSet *targetSet, u32 *hitTable);
 int BTL_SERVER_FLOW_ProcNoEffectCheck(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *userPoke, struct BtlPokeParam *targetPoke, u32 *hitTable, int eventId);
 int BTL_SERVER_FLOW_RunTargetNoEffectEvent(BtlServerFlow *flow, struct BtlMoveParam *moveRecord, int eventType, struct BtlPokeParam *attacker, struct BtlPokeParam *defender, void *affinityTable, void *msgParam, int *outAvoidFlag);
@@ -190,7 +190,7 @@ void BTL_SERVER_FLOW_RemoveMissedTargets(BtlServerFlow *flow, struct BtlMovePara
 int BTL_SERVER_FLOW_CheckNeverMissEvent(BtlServerFlow *flow, struct BtlPokeParam *attacker, struct BtlPokeParam *defender, struct BtlMoveParam *moveParam);
 int BTL_SERVER_FLOW_CheckAllyMoveAutoHit(BtlServerFlow *flow, struct BtlPokeParam *attacker, struct BtlPokeParam *defender, u32 moveId);
 int BTL_SERVER_FLOW_RollMoveAccuracy(BtlServerFlow *flow, struct BtlPokeParam *attacker, struct BtlPokeParam *defender, struct BtlMoveParam *moveParam);
-void BTL_SERVER_FLOW_PushPendingHpRecovery(BtlServerFlow *flow, u32 fallback, u8 *record, u32 pos);
+void BTL_SERVER_FLOW_PushMoveAnim(BtlServerFlow *flow, u32 fallback, u8 *record, u32 pos);
 int BTL_SERVER_FLOW_ProcChargeMove(BtlServerFlow *flow, struct BtlPokeParam *pokeParam, struct BtlPokeSet *target, u16 moveId);
 int BTL_SERVER_FLOW_ProcChargeTurn(BtlServerFlow *flow, struct BtlPokeParam *pokeParam, u16 slotPos, struct BtlPokeSet *target, u16 moveId);
 void BTL_SERVER_FLOW_ClearMoveLockSicks(BtlServerFlow *flow, struct BtlPokeParam *pokeParam);
@@ -276,7 +276,7 @@ int BTL_SERVER_FLOW_QuerySickBlockedEvent(BtlServerFlow *flow, struct BtlPokePar
 void BTL_SERVER_FLOW_RunSickAppliedEvent(BtlServerFlow *flow, struct BtlPokeParam *target, struct BtlPokeParam *source, u32 sickId);
 void BTL_SERVER_FLOW_RunSickAddedContEvent(BtlServerFlow *flow, struct BtlPokeParam *target, struct BtlPokeParam *source, u32 sickId, u32 sickCont);
 void BTL_SERVER_FLOW_RunSickAddedEvent(BtlServerFlow *flow, struct BtlPokeParam *target, struct BtlPokeParam *source, u32 sickId);
-void BTL_SERVER_FLOW_RunSickEndEvent(BtlServerFlow *flow, struct BtlPokeParam *pokeParam);
+void BTL_SERVER_FLOW_RunAbilitySuppressedEvent(BtlServerFlow *flow, struct BtlPokeParam *pokeParam);
 void BTL_SERVER_FLOW_ProcMoveAddedRankEffect(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *attacker, struct BtlPokeParam *target);
 int BTL_SERVER_FLOW_RollMoveAddedEffectChance(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *attacker, struct BtlPokeParam *target);
 void BTL_SERVER_FLOW_ProcMoveRankEffectAllTargets(BtlServerFlow *flow, struct BtlMoveParam *moveParam, struct BtlPokeParam *attacker, struct BtlPokeSet *targetSet);

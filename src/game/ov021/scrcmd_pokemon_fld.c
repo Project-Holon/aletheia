@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_pokemon_fld.c
  * unit:     yes
- * function: SCRCMD_POKEMON_FLD_SelectPartyMon, SCRCMD_POKEMON_FLD_StoreMonRecord, SCRCMD_POKEMON_FLD_StorePartySpeciesRecord, SCRCMD_POKEMON_FLD_RegisterRecordSpecies, SCRCMD_POKEMON_FLD_GetMonIvStat, SCRCMD_POKEMON_FLD_LookupThreshold, SCRCMD_POKEMON_FLD_GetPokedexRating, SCRCMD_POKEMON_FLD_GetPokedexComplete, SCRCMD_POKEMON_FLD_GetTutorMoveId, SCRCMD_POKEMON_FLD_GetTutorFriendship, SCRCMD_POKEMON_FLD_CheckTutorGroup, SCRCMD_POKEMON_FLD_FindTutorCandidates, SCRCMD_POKEMON_FLD_GetTutorAvailability, SCRCMD_POKEMON_FLD_GetMonTutorMove, SCRCMD_POKEMON_FLD_CheckMonTutorStatus, SCRCMD_POKEMON_FLD_SelectTutorMon, SCRCMD_POKEMON_FLD_CheckPartyFlagged, SCRCMD_POKEMON_FLD_GetMonTypeForTm, SCRCMD_POKEMON_FLD_StartSelectEvent, SCRCMD_POKEMON_FLD_SelectMonMove, SCRCMD_POKEMON_FLD_StartEggHatch, SCRCMD_POKEMON_FLD_CheckTradeMon, SCRCMD_POKEMON_FLD_StartTradeEvent, SCRCMD_POKEMON_FLD_GetRandomBagPocketValue, SCRCMD_POKEMON_FLD_StoreMonName, SCRCMD_POKEMON_FLD_RegisterStoredName, SCRCMD_POKEMON_FLD_ControlLegendMon, SCRCMD_POKEMON_FLD_SwapPartyMonWithBoxedLegend, SCRCMD_POKEMON_FLD_FindBoxedLegend, SCRCMD_POKEMON_FLD_MoveLegendToFront, SCRCMD_POKEMON_FLD_FindPartyLegend, SCRCMD_POKEMON_FLD_StartOv55SubProc, SCRCMD_POKEMON_FLD_RegisterBirthdayEntry, SCRCMD_POKEMON_FLD_GetMysteryEntryCount, SCRCMD_POKEMON_FLD_GetWarpEntry, SCRCMD_POKEMON_FLD_NoopWarpEntry, SCRCMD_POKEMON_FLD_CountWarpEntries, SCRCMD_POKEMON_FLD_SetWarpTable, SCRCMD_POKEMON_FLD_AddWarpMenuItems, SCRCMD_POKEMON_FLD_WarpToEntry, SCRCMD_POKEMON_FLD_HandleMysteryGift, SCRCMD_POKEMON_FLD_CheckGiftCanReceive, SCRCMD_POKEMON_FLD_PrepareGiftReceiveMessage, SCRCMD_POKEMON_FLD_PrepareGiftFollowUpMessage, SCRCMD_POKEMON_FLD_ReceiveGift, SCRCMD_POKEMON_FLD_GetGiftReceiveType, SCRCMD_POKEMON_FLD_GetDeliveryNpcId, SCRCMD_POKEMON_FLD_CheckDeliveryNpcLoaded, SCRCMD_POKEMON_FLD_FindDeliveryMmdl, SCRCMD_POKEMON_FLD_FindDeliveryNpcObjId, SCRCMD_POKEMON_FLD_IsLibertyPassGift, SCRCMD_POKEMON_FLD_CreateGiftMon, SCRCMD_POKEMON_FLD_CheckGiftMonCanReceive, SCRCMD_POKEMON_FLD_ReceiveGiftMon, SCRCMD_POKEMON_FLD_GetGiftMonReceiveType, SCRCMD_POKEMON_FLD_PrepareGiftMonMessage, SCRCMD_POKEMON_FLD_PrepareGiftMonFollowUpMessage, SCRCMD_POKEMON_FLD_CheckGiftItemCanReceive, SCRCMD_POKEMON_FLD_ReceiveGiftItem, SCRCMD_POKEMON_FLD_GetGiftItemReceiveType, SCRCMD_POKEMON_FLD_PrepareGiftItemMessage, SCRCMD_POKEMON_FLD_PrepareGiftItemFollowUpMessage, SCRCMD_POKEMON_FLD_CheckGiftFlagCanReceive, SCRCMD_POKEMON_FLD_ReceiveGiftFlag, SCRCMD_POKEMON_FLD_GetGiftFlagReceiveType, SCRCMD_POKEMON_FLD_PrepareGiftFlagMessage, SCRCMD_POKEMON_FLD_PrepareGiftFlagFollowUpMessage, SCRCMD_POKEMON_FLD_LookupTableValue, SCRCMD_POKEMON_FLD_CheckTableItemInBag, SCRCMD_POKEMON_FLD_RegisterTableValueNumber, SCRCMD_POKEMON_FLD_AddTableValueToPoints, SCRCMD_POKEMON_FLD_GetDailyGift, SCRCMD_POKEMON_FLD_IsSpecialDate, SCRCMD_POKEMON_FLD_GetDailyGiftIndex
+ * function: SCRCMD_POKEMON_FLD_SelectPartyMon, SCRCMD_POKEMON_FLD_StoreMonRecord, SCRCMD_POKEMON_FLD_StorePartySpeciesRecord, SCRCMD_POKEMON_FLD_RegisterRecordSpecies, SCRCMD_POKEMON_FLD_GetMonIvStat, SCRCMD_POKEMON_FLD_LookupThreshold, SCRCMD_POKEMON_FLD_GetPokedexRating, SCRCMD_POKEMON_FLD_GetPokedexComplete, SCRCMD_POKEMON_FLD_GetTutorMoveId, SCRCMD_POKEMON_FLD_GetTutorFriendship, SCRCMD_POKEMON_FLD_CheckTutorGroup, SCRCMD_POKEMON_FLD_FindTutorCandidates, SCRCMD_POKEMON_FLD_GetTutorAvailability, SCRCMD_POKEMON_FLD_GetMonTutorMove, SCRCMD_POKEMON_FLD_CheckMonTutorStatus, SCRCMD_POKEMON_FLD_SelectTutorMon, SCRCMD_POKEMON_FLD_CheckPartyFlagged, SCRCMD_POKEMON_FLD_GetMonHiddenPowerType, SCRCMD_POKEMON_FLD_StartNicknameEvent, SCRCMD_POKEMON_FLD_SelectMonMove, SCRCMD_POKEMON_FLD_StartEggHatch, SCRCMD_POKEMON_FLD_CheckTradeMon, SCRCMD_POKEMON_FLD_StartTradeEvent, SCRCMD_POKEMON_FLD_GetRandomMachineMove, SCRCMD_POKEMON_FLD_StoreMonSnapshot, SCRCMD_POKEMON_FLD_RegisterStoredName, SCRCMD_POKEMON_FLD_ControlLegendMon, SCRCMD_POKEMON_FLD_SwapPartyMonWithBoxedLegend, SCRCMD_POKEMON_FLD_FindBoxedLegend, SCRCMD_POKEMON_FLD_MoveLegendToFront, SCRCMD_POKEMON_FLD_FindPartyLegend, SCRCMD_POKEMON_FLD_StartOv55SubProc, SCRCMD_POKEMON_FLD_RegisterBirthdayEntry, SCRCMD_POKEMON_FLD_GetMysteryEntryCount, SCRCMD_POKEMON_FLD_GetWarpEntry, SCRCMD_POKEMON_FLD_NoopWarpEntry, SCRCMD_POKEMON_FLD_CountWarpEntries, SCRCMD_POKEMON_FLD_SetWarpTable, SCRCMD_POKEMON_FLD_AddWarpMenuItems, SCRCMD_POKEMON_FLD_WarpToEntry, SCRCMD_POKEMON_FLD_HandleMysteryGift, SCRCMD_POKEMON_FLD_CheckGiftCanReceive, SCRCMD_POKEMON_FLD_PrepareGiftReceiveMessage, SCRCMD_POKEMON_FLD_PrepareGiftFollowUpMessage, SCRCMD_POKEMON_FLD_ReceiveGift, SCRCMD_POKEMON_FLD_GetGiftReceiveType, SCRCMD_POKEMON_FLD_GetDeliveryNpcId, SCRCMD_POKEMON_FLD_CheckDeliveryNpcLoaded, SCRCMD_POKEMON_FLD_FindDeliveryMmdl, SCRCMD_POKEMON_FLD_FindDeliveryNpcObjId, SCRCMD_POKEMON_FLD_IsLibertyPassGift, SCRCMD_POKEMON_FLD_CreateGiftMon, SCRCMD_POKEMON_FLD_CheckGiftMonCanReceive, SCRCMD_POKEMON_FLD_ReceiveGiftMon, SCRCMD_POKEMON_FLD_GetGiftMonReceiveType, SCRCMD_POKEMON_FLD_PrepareGiftMonMessage, SCRCMD_POKEMON_FLD_PrepareGiftMonFollowUpMessage, SCRCMD_POKEMON_FLD_CheckGiftItemCanReceive, SCRCMD_POKEMON_FLD_ReceiveGiftItem, SCRCMD_POKEMON_FLD_GetGiftItemReceiveType, SCRCMD_POKEMON_FLD_PrepareGiftItemMessage, SCRCMD_POKEMON_FLD_PrepareGiftItemFollowUpMessage, SCRCMD_POKEMON_FLD_CheckGiftFlagCanReceive, SCRCMD_POKEMON_FLD_ReceiveGiftFlag, SCRCMD_POKEMON_FLD_GetGiftFlagReceiveType, SCRCMD_POKEMON_FLD_PrepareGiftFlagMessage, SCRCMD_POKEMON_FLD_PrepareGiftFlagFollowUpMessage, SCRCMD_POKEMON_FLD_LookupTableValue, SCRCMD_POKEMON_FLD_CheckTableItemInBag, SCRCMD_POKEMON_FLD_RegisterTableValueNumber, SCRCMD_POKEMON_FLD_AddTableValueToMoney, SCRCMD_POKEMON_FLD_GetDailyGift, SCRCMD_POKEMON_FLD_IsSpecialDate, SCRCMD_POKEMON_FLD_GetDailyGiftIndex
  * address:  0x021B5B4C
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -363,7 +363,7 @@ int SCRCMD_POKEMON_FLD_PrepareGiftFlagFollowUpMessage(struct WordSet *wordSet, M
 int SCRCMD_POKEMON_FLD_LookupTableValue(struct ScriptVm *vm, ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_CheckTableItemInBag(struct ScriptVm *vm, ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_RegisterTableValueNumber(struct ScriptVm *vm, ScrcmdWork *work);
-int SCRCMD_POKEMON_FLD_AddTableValueToPoints(struct ScriptVm *vm, ScrcmdWork *work);
+int SCRCMD_POKEMON_FLD_AddTableValueToMoney(struct ScriptVm *vm, ScrcmdWork *work);
 extern const u8 sScrcmdTableFileIds[];
 int SCRCMD_POKEMON_FLD_GetDailyGift(void *core, void *work);
 int SCRCMD_POKEMON_FLD_IsSpecialDate(u32 month, int day);
@@ -388,14 +388,14 @@ int SCRCMD_POKEMON_FLD_GetMonTutorMove(struct ScriptVm *vm, struct ScrcmdWork *w
 int SCRCMD_POKEMON_FLD_CheckMonTutorStatus(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_SelectTutorMon(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_CheckPartyFlagged(struct ScriptVm *vm, struct ScrcmdWork *work);
-int SCRCMD_POKEMON_FLD_GetMonTypeForTm(struct ScriptVm *vm, struct ScrcmdWork *work);
-int SCRCMD_POKEMON_FLD_StartSelectEvent(struct ScriptVm *vm, struct ScrcmdWork *work);
+int SCRCMD_POKEMON_FLD_GetMonHiddenPowerType(struct ScriptVm *vm, struct ScrcmdWork *work);
+int SCRCMD_POKEMON_FLD_StartNicknameEvent(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_SelectMonMove(struct ScriptVm *vm, struct ScrcmdWork *work);
 u32 SCRCMD_POKEMON_FLD_StartEggHatch(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_CheckTradeMon(struct ScriptVm *vm, struct ScrcmdWork *work);
 u32 SCRCMD_POKEMON_FLD_StartTradeEvent(struct ScriptVm *vm, struct ScrcmdWork *work);
-u32 SCRCMD_POKEMON_FLD_GetRandomBagPocketValue(struct ScriptVm *vm, struct ScrcmdWork *work);
-u32 SCRCMD_POKEMON_FLD_StoreMonName(struct ScriptVm *vm, struct ScrcmdWork *work);
+u32 SCRCMD_POKEMON_FLD_GetRandomMachineMove(struct ScriptVm *vm, struct ScrcmdWork *work);
+u32 SCRCMD_POKEMON_FLD_StoreMonSnapshot(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_RegisterStoredName(struct ScriptVm *vm, struct ScrcmdWork *work);
 u32 SCRCMD_POKEMON_FLD_ControlLegendMon(struct ScriptVm *vm, struct ScrcmdWork *work);
 void SCRCMD_POKEMON_FLD_SwapPartyMonWithBoxedLegend(struct ScrcmdWork *work, int partySlot);
@@ -914,7 +914,7 @@ int SCRCMD_POKEMON_FLD_CheckPartyFlagged(struct ScriptVm *vm, struct ScrcmdWork 
 }
 
 /* Script command: type of the signature move check of a party member (0xFFFF when it does not qualify). */
-int SCRCMD_POKEMON_FLD_GetMonTypeForTm(struct ScriptVm *vm, struct ScrcmdWork *work)
+int SCRCMD_POKEMON_FLD_GetMonHiddenPowerType(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     u16 *typeOut;
     u32 partySlot;
@@ -935,7 +935,7 @@ int SCRCMD_POKEMON_FLD_GetMonTypeForTm(struct ScriptVm *vm, struct ScrcmdWork *w
 }
 
 /* Script command: start a selection event with two script arguments and a result variable. */
-int SCRCMD_POKEMON_FLD_StartSelectEvent(struct ScriptVm *vm, struct ScrcmdWork *work)
+int SCRCMD_POKEMON_FLD_StartNicknameEvent(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     void *scriptWork;
     void *gameSystem;
@@ -1063,7 +1063,7 @@ u32 SCRCMD_POKEMON_FLD_StartTradeEvent(struct ScriptVm *vm, struct ScrcmdWork *w
 }
 
 /* Script command: pick a random entry of bag pocket 2 and return its value (0 when the pocket is empty). */
-u32 SCRCMD_POKEMON_FLD_GetRandomBagPocketValue(struct ScriptVm *vm, struct ScrcmdWork *work)
+u32 SCRCMD_POKEMON_FLD_GetRandomMachineMove(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     u16 *valueOut = SCRIPT_WORK_ReadWorkPointer(vm, work);
     void *bag = GAME_DATA_GetMyItem(SCRCMD_WORK_GetGameData(work));
@@ -1081,7 +1081,7 @@ u32 SCRCMD_POKEMON_FLD_GetRandomBagPocketValue(struct ScriptVm *vm, struct Scrcm
 }
 
 /* Script command: store the name of a party member in a slot of the stored name save block. */
-u32 SCRCMD_POKEMON_FLD_StoreMonName(struct ScriptVm *vm, struct ScrcmdWork *work)
+u32 SCRCMD_POKEMON_FLD_StoreMonSnapshot(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     void *gameData;
     void *nameStore;
@@ -1923,7 +1923,7 @@ int SCRCMD_POKEMON_FLD_RegisterTableValueNumber(struct ScriptVm *vm, ScrcmdWork 
  * Same archive lookup as SCRCMD_POKEMON_FLD_LookupTableValue / SCRCMD_POKEMON_FLD_CheckTableItemInBag; the const table byte
  * is scheduled ahead of the `str r0,[sp]` that passes &count (see SCRCMD_POKEMON_FLD_RegisterTableValueNumber).
  */
-int SCRCMD_POKEMON_FLD_AddTableValueToPoints(struct ScriptVm *vm, ScrcmdWork *work)
+int SCRCMD_POKEMON_FLD_AddTableValueToMoney(struct ScriptVm *vm, ScrcmdWork *work)
 {
     struct GameData *gameData;
     u32 heapId;

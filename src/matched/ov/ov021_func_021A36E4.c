@@ -14,7 +14,7 @@
  *   FIELDMAP_GetGameSystem  0x02188C80  thumb  ov021
  *   FIELDMAP_GetMmdlSys  0x02188C7C  thumb  ov021
  *   FLDMMDL_SysSearchObjId  0x0216DE94  thumb  ov010
- *   GAME_DATA_GetPlayerPalaceZoneId  0x02012B34  thumb
+ *   GAME_DATA_GetPlayerObjCodeOverride  0x02012B34  thumb
  *   FIELD_PLAYER_CORE_GetFormCode  0x021A3974  thumb  ov021
  *   FIELD_PLAYER_GetObjCodeOfFormCode  0x021A31A4  thumb  ov021
  *   FLDMMDL_AddMmdl  0x0216CE60  thumb  ov010
@@ -72,7 +72,7 @@ struct Rec44;
 extern void *FIELDMAP_GetGameSystem(void *p);
 extern void *FIELDMAP_GetMmdlSys(unsigned char *p);
 extern void *FLDMMDL_SysSearchObjId(void *a, u32 b);
-extern u16 GAME_DATA_GetPlayerPalaceZoneId(const struct Rec44 *p);
+extern u16 GAME_DATA_GetPlayerObjCodeOverride(const struct Rec44 *p);
 extern u32 FIELD_PLAYER_CORE_GetFormCode(u8 *p);
 extern int FIELD_PLAYER_GetObjCodeOfFormCode(int i, int v);
 extern void *FLDMMDL_AddMmdl(void *a, Tmpl021A36E4 *b, int c);
@@ -99,7 +99,7 @@ Obj021A36E4 *FIELD_PLAYER_CORE_Create(u32 a, u32 b, const Vec021A36E4 *pos, u32 
     m = FIELDMAP_GetMmdlSys((void *)b);
     o->f1c = FLDMMDL_SysSearchObjId(m, 0xff);
     o->f18 = d;
-    k = GAME_DATA_GetPlayerPalaceZoneId((const struct Rec44 *)o->fc);
+    k = GAME_DATA_GetPlayerObjCodeOverride((const struct Rec44 *)o->fc);
     h = o->f1c;
     if (h == 0) {
         Tmpl021A36E4 t = gFieldPlayerAvatarHeaderTemplate;

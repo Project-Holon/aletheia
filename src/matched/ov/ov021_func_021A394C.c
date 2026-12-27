@@ -13,7 +13,7 @@
  * filed as the sole blocker of ov021 FIELD_PLAYER_ClearRememberedObjCode (itself a blocker of
  * ov018 func_0217BCDC): tail call on the object's word at +0xC.
  * symbols:
- *   GAME_DATA_SetPlayerPalaceZoneId  0x02012B30  thumb
+ *   GAME_DATA_SetPlayerObjCodeOverride  0x02012B30  thumb
  */
 #include "../include/Obj19777.h"
 
@@ -22,9 +22,9 @@ typedef unsigned int u32;
 
 typedef unsigned short u16;
 struct Rec44;
-extern void GAME_DATA_SetPlayerPalaceZoneId(struct Rec44 *p, u16 v);
+extern void GAME_DATA_SetPlayerObjCodeOverride(struct Rec44 *p, u16 v);
 
 void FIELD_PLAYER_CORE_ClearRememberedObjCode(u8 *p)
 {
-    GAME_DATA_SetPlayerPalaceZoneId((struct Rec44 *)(((struct Obj19777 *)p)->fC), 0xFFFF);
+    GAME_DATA_SetPlayerObjCodeOverride((struct Rec44 *)(((struct Obj19777 *)p)->fC), 0xFFFF);
 }

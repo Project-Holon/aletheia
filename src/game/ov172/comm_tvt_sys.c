@@ -77,7 +77,7 @@
  *   MYSTATUS_CreateNameStrbuf 0x02008510 thumb
  *   PRINTSYS_MeasureWidestLine 0x0201D304 thumb
  *   CTVT_TALK_GetMic  0x021B9F98  thumb
- *   CTVT_COMM_SendSlotHit 0x021B8720 thumb ov172
+ *   CTVT_COMM_SendHalfRes 0x021B8720 thumb ov172
  *   APP_ENV_IsRunOnTwl  0x0202EB0C  thumb
  *   APP_ENV_HasParentalControlBits  0x0202EB14  thumb
  *   APP_TASKMENU_OpenMenu 0x02027778 thumb
@@ -279,7 +279,7 @@ s32 COMM_TVT_SYS_GetHalfRes(CtvtWork *work)
 /* Sends the new resolution mode to the comm record. */
 void COMM_TVT_SYS_ApplyHalfRes(CtvtWork *work, s32 halfRes)
 {
-    CTVT_COMM_SendSlotHit(work, (unsigned int *)work->comm, halfRes);
+    CTVT_COMM_SendHalfRes(work, (unsigned int *)work->comm, halfRes);
 }
 
 /* Toggles the resolution mode. */

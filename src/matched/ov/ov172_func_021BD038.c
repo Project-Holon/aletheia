@@ -14,7 +14,7 @@
  *   BMP_WIN_ClearScreen  0x020456F8  arm
  *   BMP_WIN_GetBgLayer  0x02045730  arm
  *   func_02041B6C  0x02041B6C  arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   CTVT_CALL_PrintMessage  0x021BD0C4  thumb  ov172
  *   COMM_TVT_SYS_DeleteTimeIcon  0x021BE34C  thumb  ov172
  *   BG_SYS_PushTile  0x020409B4  arm
@@ -31,7 +31,7 @@ struct Descriptor;
 extern void BMP_WIN_ClearScreen(struct Descriptor *d);
 extern u8 BMP_WIN_GetBgLayer(struct Descriptor *p);
 extern void func_02041B6C(u32 bit);
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 extern void CTVT_CALL_PrintMessage(void *ctx, char *st, int msgId);
 extern void COMM_TVT_SYS_DeleteTimeIcon(void *p);
 extern void BG_SYS_PushTile(u32 index);
@@ -50,11 +50,11 @@ void CTVT_CALL_UpdateTimeWindow(void *ctx, char *st)
         CTVT_CALL_PrintTimeMessage(ctx, st, 0x1c);
         ((struct Obj01266 *)st)->f38 = 1;
         func_02041B6C(func_021BD038_show(((struct Obj01266 *)st)->f2C));
-        BMP_MENUWORK_DrawWindowBorder((void *)(((struct Obj01266 *)st)->f2C), 1);
+        BMP_MENUWORK_ClearWindowBorder((void *)(((struct Obj01266 *)st)->f2C), 1);
     } else if (((struct Obj01266 *)st)->f15 == 0 && ((struct Obj01266 *)st)->f14 != 0) {
         CTVT_CALL_PrintMessage(ctx, st, 0x11);
         COMM_TVT_SYS_DeleteTimeIcon(ctx);
-        BMP_MENUWORK_DrawWindowBorder((void *)(((struct Obj01266 *)st)->f30), 1);
+        BMP_MENUWORK_ClearWindowBorder((void *)(((struct Obj01266 *)st)->f30), 1);
         BG_SYS_PushTile(func_021BD038_show(((struct Obj01266 *)st)->f30));
     }
     ((struct Obj01266 *)st)->f15 = ((struct Obj01266 *)st)->f14;

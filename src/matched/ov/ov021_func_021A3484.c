@@ -15,7 +15,7 @@
  *   FLDMMDL_MOVE_GetDirAddGridX  0x021641E8  thumb  ov010
  *   FLDMMDL_MOVE_GetDirAddGridZ  0x021641F8  thumb  ov010
  *   VEC_Normalize  0x0207CCA4  arm
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb
  * Addresses are Black-image addresses.
  */
 
@@ -30,7 +30,7 @@ extern u32 FIELDMAP_GetMoveKind(u8 *p);
 extern int FLDMMDL_MOVE_GetDirAddGridX(int a);
 extern int FLDMMDL_MOVE_GetDirAddGridZ(int a);
 extern void VEC_Normalize();
-extern void FLDMMDL_RAIL_GetDrawOffsetByDir(u32 o, u32 idx, s16 *v);
+extern void FLDMMDL_RAIL_GetDirVectorByDir(u32 o, u32 idx, s16 *v);
 
 void FIELD_PLAYER_GetMoveOffsetInDir(unsigned char **a, int b, s32 *c)
 {
@@ -51,7 +51,7 @@ void FIELD_PLAYER_GetMoveOffsetInDir(unsigned char **a, int b, s32 *c)
         VEC_Normalize(c, c);
         return;
     }
-    FLDMMDL_RAIL_GetDrawOffsetByDir((u32)h, b, v);
+    FLDMMDL_RAIL_GetDirVectorByDir((u32)h, b, v);
     t3 = v[2];
     t2 = v[1];
     t1 = v[0];

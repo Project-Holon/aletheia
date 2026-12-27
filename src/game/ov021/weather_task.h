@@ -66,7 +66,7 @@ void WEATHER_TASK_ShiftParticles(WeatherTaskSys *task, int dx, int dy);
 void WEATHER_TASK_PlaySe(WeatherTaskSys *task, u16 seId);
 void WEATHER_TASK_StopSe(WeatherTaskSys *task);
 void WEATHER_TASK_PlaySeDirect(WeatherTaskSys *task, int seId);
-void WEATHER_TASK_PlaySeWithVoice(WeatherTaskSys *task, int seId, int who);
+void WEATHER_TASK_PlaySoundAtVolume(WeatherTaskSys *task, int seId, int who);
 u8 *WEATHER_TASK_GetParticleWork(WeatherParticle *particle);
 Actor *WEATHER_TASK_GetParticleActor(WeatherParticle *particle);
 void WEATHER_TASK_GetParticlePos(WeatherParticle *particle, WeatherScreenPos *out);

@@ -14,7 +14,7 @@
  * symbols:
  *   WIFICLUB_SyncPresenceLists  0x021BF084  thumb  ov099
  *   WIFICLUB_RequestSelectionRefresh  0x021BF24C  thumb  ov099
- *   WIFICLUB_DropActorsOfMissingPeers  0x021BF1CC  thumb  ov099
+ *   WIFICLUB_SpawnMissingPeerActors  0x021BF1CC  thumb  ov099
  *
  * Three-step update of the block.
  */
@@ -29,11 +29,11 @@ typedef int BOOL;
 
 extern int WIFICLUB_SyncPresenceLists(char *p);
 extern void WIFICLUB_RequestSelectionRefresh(u8 *p, int v);
-extern void WIFICLUB_DropActorsOfMissingPeers(char *p);
+extern void WIFICLUB_SpawnMissingPeerActors(char *p);
 
 void WIFICLUB_UpdatePeerActors(void *a, void *b)
 {
     WIFICLUB_SyncPresenceLists(a);
     WIFICLUB_RequestSelectionRefresh(a, (int)b);
-    WIFICLUB_DropActorsOfMissingPeers(a);
+    WIFICLUB_SpawnMissingPeerActors(a);
 }

@@ -68,7 +68,7 @@
  *   STRBUF_Create 0x020457B0 arm
  *   GFL_HEAP_Alloc 0x02030734 arm
  *   str_02203B54 0x02203B54 data a1
- *   WORLDTRADE_ADAPTER_CreateMonFromBox  0x022025E4  thumb
+ *   WORLDTRADE_ADAPTER_SetSlotMonNickname  0x022025E4  thumb
  *   tbl_02202E24  0x02202E24  data  a1
  *   tbl_02202DA4  0x02202DA4  data  a1
  *   d_02203B68 0x02203B68 data a4
@@ -98,7 +98,7 @@
  *   POKE_TOOL_GetPartyValue  0x02017E1C  thumb
  *   WIPE_SYS_Start 0x0202208C thumb
  *   BMP_WIN_Create 0x020450F0 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   POKE_TOOL_ChangeBoxForm  0x020179B8  thumb  arm9
  *   POKE_TOOL_CalcBoxLevel  0x02018438  thumb  arm9
  *   BMP_MENUWORK_Create  0x0201F81C  thumb  arm9
@@ -762,7 +762,7 @@ void WORLDTRADE_BOX_SelectMonForOffer(WorldtradeWork *p)
     case 1:
         GFL_USE_PlaySeDefaultVolume(0x54C);
         if (WORLDTRADE_BOX_CanRemoveMon(p->ctx->party, p->ctx->save, p->box, p->slot) != 0) {
-            WORLDTRADE_ADAPTER_CreateMonFromBox(p->words, 0, WORLDTRADE_BOX_GetPartyMon(p->ctx->party, p->ctx->save, p->box, p->slot));
+            WORLDTRADE_ADAPTER_SetSlotMonNickname(p->words, 0, WORLDTRADE_BOX_GetPartyMon(p->ctx->party, p->ctx->save, p->box, p->slot));
             WORLDTRADE_BOX_PrintMessage(p, 0x16, 1, 0, 0xF0F, 0);
             WORLDTRADE_SetNextState(p, 3, 7);
         } else {
@@ -796,7 +796,7 @@ void WORLDTRADE_BOX_SelectMonForRequest(WorldtradeWork *p)
         mon = WORLDTRADE_BOX_GetPartyMon(p->ctx->party, p->ctx->save, p->box, p->slot);
         if (WORLDTRADE_BOX_MonMatchesRequest(mon, (WantTag *)(p->arr_entry1[p->cur].key)) != 0) {
             if (WORLDTRADE_BOX_CanRemoveMon(p->ctx->party, p->ctx->save, p->box, p->slot) != 0) {
-                WORLDTRADE_ADAPTER_CreateMonFromBox(p->words, 0, mon);
+                WORLDTRADE_ADAPTER_SetSlotMonNickname(p->words, 0, mon);
                 WORLDTRADE_BOX_PrintMessage(p, 0x12, 1, 0, 0xF0F, 0);
                 WORLDTRADE_SetNextState(p, 3, 9);
                 GFL_USE_PlaySeDefaultVolume(0x54C);
@@ -1002,7 +1002,7 @@ int WORLDTRADE_BOX_StateOfferMenuInput(WorldtradeWork *p)
     case 1:
         WORLDTRADE_CloseTaskMenuList(p);
         BMP_MENUWORK_Delete(p->de8);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         p->state = 2;
         WORLDTRADE_SetStateAndReturn(p, 8, 5);
         break;
@@ -1036,7 +1036,7 @@ int WORLDTRADE_BOX_StateOfferMenuInput(WorldtradeWork *p)
     case (u32)-2:
         WORLDTRADE_CloseTaskMenuList(p);
         BMP_MENUWORK_Delete(p->de8);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         p->state = 0;
         break;
     }
@@ -1071,7 +1071,7 @@ int WORLDTRADE_BOX_StateRequestMenuInput(WorldtradeWork *p)
     case 2:
         WORLDTRADE_CloseTaskMenuList(p);
         BMP_MENUWORK_Delete(p->de8);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         mon = WORLDTRADE_BOX_GetPartyMon(p->ctx->party, p->ctx->save, p->box, p->slot);
         if (WORLDTRADE_BOX_GetBoxCount(mon) != 0) {
             WORLDTRADE_BOX_PrintMessage(p, 0x2B, 1, 0, 0xF0F, 1);
@@ -1100,7 +1100,7 @@ int WORLDTRADE_BOX_StateRequestMenuInput(WorldtradeWork *p)
     case (u32)-2:
         WORLDTRADE_CloseTaskMenuList(p);
         BMP_MENUWORK_Delete(p->de8);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         p->state = 0;
         break;
     }
@@ -1176,7 +1176,7 @@ int WORLDTRADE_BOX_StateDepositConfirmInput(WorldtradeWork *p)
         WORLDTRADE_BOX_TryConfirmDeposit((WorldtradeWork *)((WorldtradeWork *)p));
     } else if (k == 2) {
         WORLDTRADE_CloseTaskMenu(p);
-        BMP_MENUWORK_DrawWindowBorder(*(void **)&p->dd0, 0);
+        BMP_MENUWORK_ClearWindowBorder(*(void **)&p->dd0, 0);
         p->state = 1;
     }
     return 2;
@@ -1226,7 +1226,7 @@ int WORLDTRADE_BOX_StateSelectConfirmInput(WorldtradeWork *p)
         WORLDTRADE_SetStateAndReturn(p, 6, 0);
     } else if (result == 2) {
         WORLDTRADE_CloseTaskMenu(p);
-        BMP_MENUWORK_DrawWindowBorder(p->dd0, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->dd0, 0);
         p->state_un = 1;
     }
     return 2;
@@ -1261,7 +1261,7 @@ int WORLDTRADE_BOX_StateWaitMessageOrKey(WorldtradeWork *p)
 {
     if (WORLDTRADE_ADAPTER_IsStreamBusy(&p->printCtx) == 0) {
         if (KEY_GetTrg() != 0 || TOUCHPANEL_GetTrg() != 0) {
-            BMP_MENUWORK_DrawWindowBorder(*(void **)&p->dd0, 0);
+            BMP_MENUWORK_ClearWindowBorder(*(void **)&p->dd0, 0);
             p->state = p->returnState;
         }
     }

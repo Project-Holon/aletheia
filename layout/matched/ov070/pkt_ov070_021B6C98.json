@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "ITEMMENU_TryStartCheck",
+   "name": "ITEMMENU_OpenVsRecorder",
    "address": "0x021B6C98",
    "kind": "game",
    "region": "ov070",

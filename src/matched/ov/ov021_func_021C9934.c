@@ -27,7 +27,7 @@
  *   BSUBWAY_SCR_SetWinCount  0x021CA238  thumb  ov021
  *   BSUBWAY_PLAYDATA_SetField  0x0200D914  thumb
  *   BSUBWAY_PLAYDATA_GetField  0x0200D884  thumb
- *   BSUBWAY_SCR_LoadPartyCopy  0x021CA1E4  thumb  ov021
+ *   BSUBWAY_SCR_CopyBattleBoxMembers  0x021CA1E4  thumb  ov021
  *   GAME_DATA_GetMyPlayerWork  0x020127A4  thumb
  *   BSUBWAY_SCR_CreatePartnerMons  0x021CBF38  thumb  ov021
  *   BSUBWAY_PLAYDATA_GetRound  0x0200DA54  thumb
@@ -87,7 +87,7 @@ extern u16 BSUBWAY_SCOREDATA_GetWinCount(struct Blk1AC *p, u32 i);
 extern void BSUBWAY_SCR_SetWinCount(u8 *p, u16 v);
 extern void BSUBWAY_PLAYDATA_SetField(struct Blk3C *p, u32 id, const void *src);
 extern u32 BSUBWAY_PLAYDATA_GetField(struct Blk3C *p, u32 id, void *out);
-extern void BSUBWAY_SCR_LoadPartyCopy(u8 *p);
+extern void BSUBWAY_SCR_CopyBattleBoxMembers(u8 *p);
 extern u8 *GAME_DATA_GetMyPlayerWork(void *p);
 extern void BSUBWAY_SCR_CreatePartnerMons(Obj *p, void *a, u16 b, u32 c, void *d, u16 e);
 extern u16 BSUBWAY_PLAYDATA_GetRound(struct Blk3C *p);
@@ -136,7 +136,7 @@ Obj *BSUBWAY_SCR_CreateWork(void *arg, int mode, u8 kind)
         p->kind = BSUBWAY_PLAYDATA_GetField(p->f70, 0, 0);
         p->f8 = BSUBWAY_SCR_GetMemberNum(p->kind);
         if (BSUBWAY_PLAYDATA_GetField(p->f70, 10, 0) != 0)
-            BSUBWAY_SCR_LoadPartyCopy((u8 *)p);
+            BSUBWAY_SCR_CopyBattleBoxMembers((u8 *)p);
         BSUBWAY_PLAYDATA_GetField(p->f70, 5, p->f1e);
         BSUBWAY_PLAYDATA_GetField(p->f70, 8, p->f32);
         if (p->kind == 2 || p->kind == 7) {

@@ -1,5 +1,5 @@
 /*
- * function: FLDMMDL_RAIL_GetDrawOffsetByDir
+ * function: FLDMMDL_RAIL_GetDirVectorByDir
  * address:  0x0219E784
  * packet:   pkt_ov021_0219E784
  * region:   ov021
@@ -56,7 +56,7 @@ extern void func_0207AF1C();
 extern void MTX_MultVec33();
 extern void VEC_Normalize();
 
-void FLDMMDL_RAIL_GetDrawOffsetByDir(u32 o, u32 idx, s16 *v)
+void FLDMMDL_RAIL_GetDirVectorByDir(u32 o, u32 idx, s16 *v)
 {
     u32 t;
     u32 n;

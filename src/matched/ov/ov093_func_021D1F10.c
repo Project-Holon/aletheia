@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTLV_CORE_PrintTaggedMessage  0x021EA694  thumb  ov093
  *   BTLV_CORE_WaitMessage  0x021EA710  thumb  ov093
  */
@@ -24,7 +24,7 @@ typedef struct {
     void *win;            /* 0x54 */
 } Seq;
 
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern void BTLV_CORE_PrintTaggedMessage(char *p, u16 k, int *c);
 extern int BTLV_CORE_WaitMessage(u32 *p);
 
@@ -32,7 +32,7 @@ int BTL_CLIENT_StepShowTaggedMessage(Seq *s, int *state, u32 *a)
 {
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive((u8 *)s)) {
+        if (BTL_CLIENT_IsRemoteStepActive((u8 *)s)) {
             return 1;
         }
         BTLV_CORE_PrintTaggedMessage(s->win, a[0], (int *)(a + 1));

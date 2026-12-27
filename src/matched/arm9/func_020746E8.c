@@ -17,7 +17,7 @@
  * aligned offset.
  *
  * PINNED ../2.0/sp2, the pin five cluster siblings carry (NNS_SndStrmInit,
- * NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmAlarmHandler, NNS_SndHeapSaveState).
+ * NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmPreSleepCallback, NNS_SndHeapSaveState).
  * docs/notes/pkt_020746E8.c.txt recorded this body as 116 bytes against 112
  * with 77 concrete bytes out under dsi/1.1p1, which pools the constant 0 into
  * a callee-saved register and shifts every subsequent register by one

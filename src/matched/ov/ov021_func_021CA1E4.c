@@ -1,5 +1,5 @@
 /*
- * function: BSUBWAY_SCR_LoadPartyCopy
+ * function: BSUBWAY_SCR_CopyBattleBoxMembers
  * address:  0x021CA1E4
  * packet:   pkt_ov021_021CA1E4
  * region:   ov021
@@ -30,7 +30,7 @@ extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *BATTLE_BOX_GetFromSave(void *p);
 extern void *func_0200BAF4(int a0, int a1);
 
-void BSUBWAY_SCR_LoadPartyCopy(u8 *p)
+void BSUBWAY_SCR_CopyBattleBoxMembers(u8 *p)
 {
     if (((struct Obj07584 *)p)->f7C8 != 0)
         func_020307B0(((struct Obj07584 *)p)->f7C8);

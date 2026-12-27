@@ -1,7 +1,7 @@
 /*
  * file:     nns_g2d_cell_animation.c
  * unit:     yes
- * function: NNS_G2dResetCellAnimation, NNS_G2dSetCellAnimationBank, NNS_G2dSetAnimCtrlCallBackFunctor, NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame, NNS_G2dIsCellAnimationBoundingBox
+ * function: NNS_G2dResetCellAnimation, NNS_G2dSetCellAnimationBank, NNS_G2dSetAnimCtrlCallBackFunctor, NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame, NNSi_G2dIsCellAnimationLoop
  * address:  0x02062F90
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -36,7 +36,7 @@ void NNS_G2dResetCellAnimation(AnimCtrl *pAnimCtrl);
 void NNS_G2dSetCellAnimationBank(CellAnim *anim, void *bank);
 void NNS_G2dSetAnimCtrlCallBackFunctor(AnimCtrl *ctrl, int type, void *param, AnimCallBackFunc func);
 void NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame(AnimCtrl *ctrl, void *param, AnimCallBackFunc func, u16 frameIdx);
-s32 NNS_G2dIsCellAnimationBoundingBox(CellAnim *anim);
+s32 NNSi_G2dIsCellAnimationLoop(CellAnim *anim);
 
 static inline BOOL IsForward_(const AnimCtrl *pAnimCtrl)
 {
@@ -111,9 +111,9 @@ void NNS_G2dSetAnimCtrlCallBackFunctorAtAnimFrame(AnimCtrl *ctrl, void *param, A
  * from the bound cell data bank's +0x08 field.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/NNS_G2dIsCellAnimationBoundingBox.c  *       --func NNS_G2dIsCellAnimationBoundingBox --addr 0x02063030 --cc 1.1p1
+ *   python tools/match.py one --src src/matched/NNSi_G2dIsCellAnimationLoop.c  *       --func NNSi_G2dIsCellAnimationLoop --addr 0x02063030 --cc 1.1p1
  */
-s32 NNS_G2dIsCellAnimationBoundingBox(CellAnim *anim)
+s32 NNSi_G2dIsCellAnimationLoop(CellAnim *anim)
 {
     u32 attr = anim->animCtrl.overriddenPlayMode;
 

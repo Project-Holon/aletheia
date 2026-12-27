@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BG_SYS_SetLcdSwap  0x0204363C  arm
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   func_02030EAC  0x02030EAC  arm
  *   TCBL_Destroy  0x02031140  arm
  *   G3D_SYSTEM_Exit  0x02046788  arm
@@ -21,7 +21,7 @@
 
 typedef unsigned int   u32;
 extern void BG_SYS_SetLcdSwap(u32 swap);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 struct Node;
 struct S02031140;
 extern void func_02030EAC(struct Node *n);
@@ -33,7 +33,7 @@ extern void BG_SYS_Delete(void);
 void STARTMENU_CaptureDelete(int *p)
 {
     BG_SYS_SetLcdSwap(1);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     func_02030EAC((struct Node *)p[1]);
     TCBL_Destroy((struct S02031140 *)p[0]);
     G3D_SYSTEM_Exit();

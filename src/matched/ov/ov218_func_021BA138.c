@@ -13,7 +13,7 @@
  *   APP_TASKMENU_GetCursorPos 0x02027A04 thumb
  *   UN_SELECT_SetMode 0x021B9F98 thumb ov218
  *   UN_SELECT_RequestBrightness 0x021B9944 thumb ov218
- *   UN_SELECT_DrawWindowBorder 0x021B9C74 thumb ov218
+ *   UN_SELECT_ClearWindowBorder 0x021B9C74 thumb ov218
  *   UN_SELECT_CloseTaskMenu 0x021B9914 thumb ov218
  *   UI_SCENE_SetNextScene 0x021B61F8 thumb ov067
  */
@@ -26,7 +26,7 @@ extern u32 APP_TASKMENU_IsFinish(struct TaskMenu *m);
 extern unsigned char APP_TASKMENU_GetCursorPos(const unsigned char *);
 extern void UN_SELECT_SetMode(u8 *p, int mode);
 extern void UN_SELECT_RequestBrightness(void);
-extern void UN_SELECT_DrawWindowBorder(u8 *p);
+extern void UN_SELECT_ClearWindowBorder(u8 *p);
 extern void UN_SELECT_CloseTaskMenu(struct TaskMenu *p);
 extern void UI_SCENE_SetNextScene(unsigned char *task, int value);
 int UN_SELECT_SceneStepMenu(unsigned char *task, char *ctx)
@@ -37,13 +37,13 @@ int UN_SELECT_SceneStepMenu(unsigned char *task, char *ctx)
         case 0:
             UN_SELECT_SetMode((u8 *)ctx, 0);
             UN_SELECT_RequestBrightness();
-            UN_SELECT_DrawWindowBorder(((struct Obj04644 *)ctx)->f28);
+            UN_SELECT_ClearWindowBorder(((struct Obj04644 *)ctx)->f28);
             UN_SELECT_CloseTaskMenu(((struct Obj04644 *)ctx)->f1C);
             UI_SCENE_SetNextScene(task, 65534);
             break;
         case 1:
             UN_SELECT_RequestBrightness();
-            UN_SELECT_DrawWindowBorder(((struct Obj04644 *)ctx)->f28);
+            UN_SELECT_ClearWindowBorder(((struct Obj04644 *)ctx)->f28);
             UN_SELECT_CloseTaskMenu(((struct Obj04644 *)ctx)->f1C);
             UI_SCENE_SetNextScene(task, 0);
             break;

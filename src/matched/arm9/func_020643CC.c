@@ -14,7 +14,7 @@
  *   NNS_G2dGetAnimSequenceByIdx       0x020627D8  arm
  *   func_0206434C       0x0206434C  arm
  *   NNS_G2dTickCellAnimation       0x02064364  arm
- *   NNS_G2dIsCellAnimationBoundingBox       0x02063030  arm
+ *   NNSi_G2dIsCellAnimationLoop       0x02063030  arm
  *   NNS_G2dSetSRTTranslate       0x020640DC  arm
  *
  * NitroSystem g2d SetMCDataToMCInstanceImpl_ (g2d_MultiCellAnimation.c):
@@ -25,7 +25,7 @@
  * { NNSG2dCellAnimation, bInited } array; otherwise a 0x28-byte node array
  * whose pContent is the cell animation.  Callees: NNS_G2dGetAnimSequenceByIdx
  * GetAnimSequenceByIdx, func_0206434C SetCellAnimationSequence,
- * NNS_G2dIsCellAnimationBoundingBox IsAnimCtrlLoopAnim, NNS_G2dTickCellAnimation TickCellAnimation,
+ * NNSi_G2dIsCellAnimationLoop IsAnimCtrlLoopAnim, NNS_G2dTickCellAnimation TickCellAnimation,
  * NNS_G2dSetSRTTranslate SrtcSetTrans.
  *
  * Closed in wave 12 by writing the library's own shape: ONE u16 counter at
@@ -74,7 +74,7 @@ struct AnimSequence;
 struct CellAnim;
 extern struct AnimSequence *NNS_G2dGetAnimSequenceByIdx(struct AnimBank *bank, u32 idx);
 extern void func_0206434C(CellAnimation *p, const AnimSequenceData *seq);
-extern s32 NNS_G2dIsCellAnimationBoundingBox(struct CellAnim *anim);
+extern s32 NNSi_G2dIsCellAnimationLoop(struct CellAnim *anim);
 extern void NNS_G2dTickCellAnimation(struct CellAnim *anim, s32 frames);
 extern void NNS_G2dSetSRTTranslate(SRTControl *s, s16 x, s16 y);
 
@@ -113,7 +113,7 @@ static inline void SetNodeDataToCellAnim_(CellAnimation *pCellAnim, const HierDa
     if (GetPlayMode(pNodeData) == 1) {
         const u32 animSeqLength = CalcTotal(pAnimSeq);
 
-        if (NNS_G2dIsCellAnimationBoundingBox((struct CellAnim *)(&pCellAnim->animCtrl))) {
+        if (NNSi_G2dIsCellAnimationLoop((struct CellAnim *)(&pCellAnim->animCtrl))) {
             const u32 frameToMove = (mcTotalFrame % animSeqLength);
             NNS_G2dTickCellAnimation((struct CellAnim *)pCellAnim, (fx32)(frameToMove << 12));
         } else {

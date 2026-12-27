@@ -11,7 +11,7 @@
  *
  * Byte-correct; the only wildcard is the bl to GPOWER_GetPowerCost (blocker: no
  * witness outside the range for an unlabelled arm9 leaf, the integrator's; it sits
- * in the word run after GPOWER_GetActiveIdOfSameType/GPOWER_GetSelectedMinutesLeft). Verified leaf C
+ * in the word run after GPOWER_GetActiveIdOfSameType/GPOWER_GetSelectedSecondsLeft). Verified leaf C
  * (EXACT, arm9 0x02010FA0, thumb, `one --thumb` with no --region):
  *   typedef unsigned short u16;
  *   u16 GPOWER_GetPowerCost(unsigned char *rec, int slot)
@@ -33,7 +33,7 @@
  *   func_02007FB8 0x02007FB8 thumb
  *   WORDSET_SetSlotNumber 0x0201EFA4 thumb
  *   GPOWER_GetActiveIdOfSameType 0x02010EA0 thumb
- *   GPOWER_GetSelectedMinutesLeft 0x02010EEC thumb
+ *   GPOWER_GetSelectedSecondsLeft 0x02010EEC thumb
  */
 
 typedef unsigned char u8;
@@ -56,7 +56,7 @@ extern unsigned int GPOWER_GetPowerCost(struct Rec02010FA0 *p, int idx);
 extern u32 func_02007FB8(u8 *base, u16 id, u16 d);
 extern void WORDSET_SetSlotNumber(struct WordSet *p, u32 i, u32 a, u32 b, u32 c, u32 d);
 extern u8 GPOWER_GetActiveIdOfSameType(int slot, u8 *rec);
-extern int GPOWER_GetSelectedMinutesLeft(void);
+extern int GPOWER_GetSelectedSecondsLeft(void);
 
 void BEACON_VIEW_StartPowerAnim(char *p, int b, u8 c, int *r)
 {
@@ -83,7 +83,7 @@ void BEACON_VIEW_StartPowerAnim(char *p, int b, u8 c, int *r)
         WORDSET_SetSlotNumber((struct WordSet *)(*(u32 *)(p + 0x110)), 2, *(u16 *)(t + 0x12), 3, 0, 1);
         WORDSET_SetSlotNumber((struct WordSet *)(*(u32 *)(p + 0x110)), 3, *(u16 *)(t + 0x10), 3, 0, 1);
         if (b == GPOWER_GetActiveIdOfSameType(b, (u8 *)(*(u32 *)(p + 0x24)))) {
-            *(u16 *)(t + 0x14) = GPOWER_GetSelectedMinutesLeft();
+            *(u16 *)(t + 0x14) = GPOWER_GetSelectedSecondsLeft();
             if (*(u16 *)(t + 0x14) != 0) {
                 *(u16 *)(t + 0x16) = *(u16 *)(t + 0x14) / 60;
                 *(u16 *)(t + 0x18) = *(u16 *)(t + 0x14) % 60;

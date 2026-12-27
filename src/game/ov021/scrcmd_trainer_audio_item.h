@@ -29,7 +29,7 @@ int SCRCMD_GetTrainerBattleKind(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_PlayTrainerEncounterBgm(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FadeInField(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_ClassifyTrainer(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_GetTrainerBattleParam(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_GetTrainerGiftItem(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_StartTrainerBattleWithMon(ScriptVm *vm, ScrcmdWork *cmdWork);
 void SCRCMD_IncrementTrainerRecord(ScrcmdWork *cmdWork);
 int SCRCMD_FadeOutPlayBgm(ScriptVm *vm, ScrcmdWork *cmdWork);

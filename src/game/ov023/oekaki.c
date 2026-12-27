@@ -153,7 +153,7 @@
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb
  *   G2x_SetBlendBrightness_  0x0207D658  arm
  *   APP_TASKMENU_TransWinAfterPrint  0x020278F4  thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   OEKAKI_OpenGroup  0x02184560  thumb  ov023
  *   GFL_NET_HANDLE_GetCurrentHandle  0x020399A8  arm
  *   GFL_NET_SendToHandle  0x0203D3A8  arm
@@ -1338,7 +1338,7 @@ int OEKAKI_StepQuitMenuResult(OekakiWork *p, int procState)
             OEKAKI_PrintMessage(p, 4, 1);
         } else {
             OEKAKI_SetNextScene(p, 8);
-            BMP_MENUWORK_DrawWindowBorder(p->messageWindow, 2);
+            BMP_MENUWORK_ClearWindowBorder(p->messageWindow, 2);
         }
         window = p->canvasWindow;
         BMP_WIN_TransferChars(window);
@@ -1348,7 +1348,7 @@ int OEKAKI_StepQuitMenuResult(OekakiWork *p, int procState)
     case 1:
         OEKAKI_SetNextScene(p, 4);
         OEKAKI_SetQuitButtonPressed(p->quitButton, 0);
-        BMP_MENUWORK_DrawWindowBorder(p->messageWindow, 2);
+        BMP_MENUWORK_ClearWindowBorder(p->messageWindow, 2);
         window = p->canvasWindow;
         BMP_WIN_TransferChars(window);
         BMP_WIN_MakeScreen(window);
@@ -1475,7 +1475,7 @@ int OEKAKI_StepFinishMenuResult(OekakiWork *p, int procState)
     case 1:
         OEKAKI_SetNextScene(p, 4);
         OEKAKI_SetQuitButtonPressed(p->quitButton, 0);
-        BMP_MENUWORK_DrawWindowBorder(p->messageWindow, 2);
+        BMP_MENUWORK_ClearWindowBorder(p->messageWindow, 2);
         if (GFL_NET_SYSTEM_GetCurrentAid() == 0) {
             OEKAKI_OpenGroup(p, 1);
             p->syncMode = 1;
@@ -2014,7 +2014,7 @@ int OEKAKI_IsMessageDone(OekakiWork *p)
 
 void OEKAKI_ClearMessageWindow(OekakiWork *p)
 {
-    BMP_MENUWORK_DrawWindowBorder(p->messageWindow, 0);
+    BMP_MENUWORK_ClearWindowBorder(p->messageWindow, 0);
 }
 
 /*

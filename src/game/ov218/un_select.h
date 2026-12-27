@@ -33,7 +33,7 @@ void UN_SELECT_DeleteRecord(char *p);
 void UN_SELECT_Main(char *p);
 void UN_SELECT_DrawMessage(char *p, u32 id);
 int UN_SELECT_UpdateMessage(char *p);
-void UN_SELECT_DrawWindowBorder(u8 *p);
+void UN_SELECT_ClearWindowBorder(u8 *p);
 void *UN_SELECT_GetMsgData(u8 *p);
 void *UN_SELECT_GetPrintQue(u8 *p);
 struct MsgBank *UN_SELECT_GetFont(char *p);

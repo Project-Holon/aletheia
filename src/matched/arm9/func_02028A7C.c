@@ -14,7 +14,7 @@
  * slot's owner 0xFFFF
  *
  * The two slot tables at +0xAC and +0xB0 are two halfwords each; the loop in
- * FIELD_SOUND_SYSTEM_TransferSlot is what fixes the count at two.  Both are past the Thumb
+ * FIELD_SOUND_SYSTEM_SetSlotVolume is what fixes the count at two.  Both are past the Thumb
  * halfword immediate's reach of 62, so each access recomputes
  * `base + index*2` and then adds 0xAC or 0xB0
  * (docs/idioms/thumb-immediate-reach-costs-an-adds.md).

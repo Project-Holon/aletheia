@@ -1,6 +1,6 @@
 /*
  * unit:     no
- * function: BG_SYS_DrawTileRegion
+ * function: BG_SYS_GetSourceMapEntryIndex
  * address:  0x02040F84
  * packet:   pkt_02040F84
  * region:   arm9
@@ -40,8 +40,8 @@
  *    `mov ip, r6`), not the other way round.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/BG_SYS_DrawTileRegion.c \
- *       --func BG_SYS_DrawTileRegion --addr 0x02040F84 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/BG_SYS_GetSourceMapEntryIndex.c \
+ *       --func BG_SYS_GetSourceMapEntryIndex --addr 0x02040F84 --cc 1.1p1 --arm
  */
 
 typedef unsigned char  u8;
@@ -49,7 +49,7 @@ typedef unsigned short u16;
 typedef signed short   s16;
 typedef unsigned int   u32;
 
-u16 BG_SYS_DrawTileRegion(u32 x, u32 y, u8 w, u32 h)
+u16 BG_SYS_GetSourceMapEntryIndex(u32 x, u32 y, u8 w, u32 h)
 {
     u16 base;
     s16 w2 = w - 32;

@@ -19,7 +19,7 @@
  *   MSGDATA_ReadString 0x02045CAC arm
  *   GF_FONT_SetDefaultTextColor  0x0201DD68  thumb
  *   BMP_WIN_ClearScreen  0x020456F8  arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
  *   BMP_WIN_Create  0x020450F0  arm
  *   BMP_WIN_GetBmp  0x02045770  arm
@@ -315,7 +315,7 @@ void PDWACC_MESSAGE_ClearStream(PdwaccMessageWork *work)
         work->timeIcon = 0;
     }
     if (work->mainWin) {
-        BMP_MENUWORK_DrawWindowBorder(work->mainWin, 2);
+        BMP_MENUWORK_ClearWindowBorder(work->mainWin, 2);
         BMP_WIN_ClearScreen(work->mainWin);
         BG_SYS_MarkTileDirty(5);
         BMP_WIN_Delete(work->mainWin);
@@ -368,7 +368,7 @@ void PDWACC_MESSAGE_PrintInWindow(PdwaccMessageWork *work, int msgId)
 
 void PDWACC_MESSAGE_ClearWindow(PdwaccMessageWork *work)
 {
-    BMP_MENUWORK_DrawWindowBorder(work->subWin, 2);
+    BMP_MENUWORK_ClearWindowBorder(work->subWin, 2);
     BMP_WIN_ClearScreen(work->subWin);
     BG_SYS_MarkTileDirty(6);
 }
@@ -447,9 +447,9 @@ void PDWACC_MESSAGE_PrintNumberWindows(PdwaccMessageWork *work, int value, int u
 void PDWACC_MESSAGE_DeleteNumberWindows(PdwaccMessageWork *work)
 {
     if (work->codeWin) {
-        BMP_MENUWORK_DrawWindowBorder(work->codeWin, 2);
+        BMP_MENUWORK_ClearWindowBorder(work->codeWin, 2);
         BMP_WIN_ClearScreen(work->codeWin);
-        BMP_MENUWORK_DrawWindowBorder(work->labelWin, 2);
+        BMP_MENUWORK_ClearWindowBorder(work->labelWin, 2);
         BMP_WIN_ClearScreen(work->labelWin);
         BMP_WIN_Delete(work->codeWin);
         BMP_WIN_Delete(work->labelWin);

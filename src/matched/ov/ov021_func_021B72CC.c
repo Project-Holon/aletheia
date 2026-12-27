@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_POKEMON_FLD_AddTableValueToPoints
+ * function: SCRCMD_POKEMON_FLD_AddTableValueToMoney
  * address:  0x021B72CC
  * packet:   pkt_ov021_021B72CC
  * region:   ov021
@@ -48,7 +48,7 @@ extern int ARC_UTIL_LoadMemberWithSize(int a0, int a1, int a2, int a3, u32 *out)
 extern u32 func_020307B0(void *p);
 extern const u8 sScrcmdTableFileIds[];
 
-int SCRCMD_POKEMON_FLD_AddTableValueToPoints(u32 a, u32 b)
+int SCRCMD_POKEMON_FLD_AddTableValueToMoney(u32 a, u32 b)
 {
     void *h;
     u32 v;

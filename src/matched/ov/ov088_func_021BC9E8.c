@@ -30,7 +30,7 @@
  *   func_02049B40  0x02049B40  arm
  *   func_02040588  0x02040588  arm
  *   BG_SYS_SetLcdSwap  0x0204363C  arm
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   FADE_Start  0x0204E720  arm
  *   FADE_IsActive  0x0204E804  arm
  *   KEY_GetTrg  0x020362DC  arm
@@ -85,7 +85,7 @@ extern void func_0204989C(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u16 fl
 extern void func_02049B40(u32 a, u32 b, u32 c, u32 d, u32 e, u16 f);
 extern void func_02040588(unsigned char which, unsigned char enable);
 extern void BG_SYS_SetLcdSwap(u32 swap);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 extern void FADE_Start(u32 a, s32 b, s32 c, s32 d);
 extern int FADE_IsActive(void);
 extern u32 KEY_GetTrg(void);
@@ -135,7 +135,7 @@ int STARTMENU_LogoScreenMain(int a0, int a1, int *mode, St *st)
         func_02040588(1, 1);
         func_02040588(5, 1);
         BG_SYS_SetLcdSwap(1);
-        BG_SYS_ResetSubDisplay();
+        BG_SYS_DispOn();
         FADE_Start(0xc, 0x10, z, 2);
         st->state = 2;
         break;
@@ -179,7 +179,7 @@ int STARTMENU_LogoScreenMain(int a0, int a1, int *mode, St *st)
         func_02040588(1, 1);
         func_02040588(5, 1);
         BG_SYS_SetLcdSwap(1);
-        BG_SYS_ResetSubDisplay();
+        BG_SYS_DispOn();
         FADE_Start(3, 0x10, 0, 2);
         st->state = 8;
         break;

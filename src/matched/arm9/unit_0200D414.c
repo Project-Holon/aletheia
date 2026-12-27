@@ -14,8 +14,8 @@
  * function: MOVE_POKEMON_SAVE_GetSize, MOVE_POKEMON_SAVE_GetBlock, MOVE_POKEMON_SAVE_Init, MOVE_POKEMON_SAVE_RollStartLocation,
  *           MOVE_POKEMON_SAVE_GetStartLocation, MOVE_POKEMON_SAVE_SetCommonArea, MOVE_POKEMON_SAVE_GetEntryState, MOVE_POKEMON_SAVE_SetEntryState,
  *           MOVE_POKEMON_SAVE_GetEntryLocation, MOVE_POKEMON_SAVE_SetEntryLocation, MOVE_POKEMON_SAVE_IsEntryActive, MOVE_POKEMON_SAVE_InitEntry,
- *           MOVE_POKEMON_SAVE_GetEntry, MOVE_POKEMON_SAVE_GetEntryField, MOVE_POKEMON_SAVE_SetEntryField, MOVE_POKEMON_SAVE_SetCooldown,
- *           MOVE_POKEMON_SAVE_TickCooldown, MOVE_POKEMON_SAVE_IsCooldownDone
+ *           MOVE_POKEMON_SAVE_GetEntry, MOVE_POKEMON_SAVE_GetEntryField, MOVE_POKEMON_SAVE_SetEntryField, MOVE_POKEMON_SAVE_SetRepelStepCount,
+ *           MOVE_POKEMON_SAVE_TickRepelStepCount, MOVE_POKEMON_SAVE_IsRepelDone
  *
  * 392 bytes, 0x0200D414..0x0200D59C, 18 functions, sixteen of which carry no
  * label in the generated listing: everything here but the constructor and
@@ -40,11 +40,11 @@
  *    the source wrote rather than a gap: without it the labels are 1..10 and
  *    this front end emits a compare chain instead of a table.  See
  *    docs/idioms/empty-switch-arms-are-what-make-the-table.md.
- *  - MOVE_POKEMON_SAVE_TickCooldown reads +0x31 three times and stores it once with the
+ *  - MOVE_POKEMON_SAVE_TickRepelStepCount reads +0x31 three times and stores it once with the
  *    address recomputed before each access, and nothing that leaves the field
  *    ordinary reproduces that: every spelling folds the three reads into one.
  *    Declaring it `volatile` keeps them, and it costs nothing in
- *    MOVE_POKEMON_SAVE_SetCooldown or MOVE_POKEMON_SAVE_IsCooldownDone, which touch it once each.  The same
+ *    MOVE_POKEMON_SAVE_SetRepelStepCount or MOVE_POKEMON_SAVE_IsRepelDone, which touch it once each.  The same
  *    reading as `volatile u16 unkE0` in src/matched/unit_0200C0E8.c.
  *
  * symbols:
@@ -225,12 +225,12 @@ void MOVE_POKEMON_SAVE_SetEntryField(struct GdsEnt *e, u32 i, u32 v)
     }
 }
 
-void MOVE_POKEMON_SAVE_SetCooldown(struct Blk38 *p, u8 v)
+void MOVE_POKEMON_SAVE_SetRepelStepCount(struct Blk38 *p, u8 v)
 {
     p->unk31 = v;
 }
 
-u32 MOVE_POKEMON_SAVE_TickCooldown(struct Blk38 *p)
+u32 MOVE_POKEMON_SAVE_TickRepelStepCount(struct Blk38 *p)
 {
     if (p->unk31 != 0) {
         p->unk31 = p->unk31 - 1;
@@ -241,7 +241,7 @@ u32 MOVE_POKEMON_SAVE_TickCooldown(struct Blk38 *p)
     return 0;
 }
 
-u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct Blk38 *p)
+u32 MOVE_POKEMON_SAVE_IsRepelDone(struct Blk38 *p)
 {
     if (p->unk31 == 0) {
         return 1;

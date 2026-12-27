@@ -47,7 +47,7 @@
  *   FIELD_SOUND_SYSTEM_ClaimSlot 0x02028A7C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   GFL_USE_GetSeSlot 0x02006148 thumb
- *   FIELD_SOUND_SYSTEM_TransferSlot 0x02028B18 thumb
+ *   FIELD_SOUND_SYSTEM_SetSlotVolume 0x02028B18 thumb
  *   GFL_USE_GetSeHandle 0x02006138 thumb
  *   NNS_SndHandleSetVolume 0x02072F34 arm
  *   FLD_EXP_OBJ_GetAnimeFrame 0x021BE6E8 thumb ov021
@@ -232,7 +232,7 @@ void FIELD_GIMMICK_CART_LANES_Setup(struct FieldMap *fieldMap)
     work->rideLane = -1;
     work->selectedCart = FIELD_GIMMICK_CART_LANES_NO_CART;
     FIELD_SOUND_SYSTEM_ClaimSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP);
-    FIELD_SOUND_SYSTEM_TransferSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0);
+    FIELD_SOUND_SYSTEM_SetSlotVolume(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0);
 }
 
 /*
@@ -321,7 +321,7 @@ void FIELD_GIMMICK_CART_LANES_UpdateTask(struct TcbTask *tcb, void *arg)
                     FIELD_SOUND_SYSTEM_ClaimSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP);
                     GFL_USE_PlaySeDefaultVolume(FIELD_GIMMICK_CART_LANES_SE_CART_RUN);
                     seSlot = GFL_USE_GetSeSlot(FIELD_GIMMICK_CART_LANES_SE_CART_RUN);
-                    FIELD_SOUND_SYSTEM_TransferSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0x7f);
+                    FIELD_SOUND_SYSTEM_SetSlotVolume(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0x7f);
                     NNS_SndHandleSetVolume(GFL_USE_GetSeHandle(seSlot), 0);
                 }
 #ifdef __MWERKS__
@@ -394,7 +394,7 @@ void FIELD_GIMMICK_CART_LANES_TransferSound(struct GameSystem *gameSystem)
 
     soundSys = GAME_DATA_GetBgmInfo(GAMESYSTEM_GetGameData(gameSystem));
     FIELD_SOUND_SYSTEM_ClaimSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP);
-    FIELD_SOUND_SYSTEM_TransferSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0);
+    FIELD_SOUND_SYSTEM_SetSlotVolume(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0);
 }
 
 /* The cart in use on the lane of a dock. */
@@ -702,7 +702,7 @@ int FIELD_GIMMICK_CART_LANES_RideEventMain(struct GameEvent *event, int *seq, vo
         FIELD_SOUND_SYSTEM_ClaimSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP);
         GFL_USE_PlaySeDefaultVolume(FIELD_GIMMICK_CART_LANES_SE_CART_RUN);
         NNS_SndHandleSetVolume(GFL_USE_GetSeHandle(seSlot), 0);
-        FIELD_SOUND_SYSTEM_TransferSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0x7f);
+        FIELD_SOUND_SYSTEM_SetSlotVolume(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0x7f);
         work->rideActive = 1;
         *seq = *seq + 1;
         break;
@@ -761,7 +761,7 @@ int FIELD_GIMMICK_CART_LANES_RideEventMain(struct GameEvent *event, int *seq, vo
         work->rideLane = -1;
         work->selectedCart = FIELD_GIMMICK_CART_LANES_NO_CART;
         FIELD_SOUND_SYSTEM_ClaimSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP);
-        FIELD_SOUND_SYSTEM_TransferSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0);
+        FIELD_SOUND_SYSTEM_SetSlotVolume(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, 0);
         GFL_USE_StopSeSlot(seSlot);
         return 1;
     }
@@ -1195,5 +1195,5 @@ void FIELD_GIMMICK_CART_LANES_UpdateCartSound(struct FieldMap *fieldMap, FieldGi
         else if (distance >= 0x8000)
             volume = 0x3C;
     }
-    FIELD_SOUND_SYSTEM_TransferSlot(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, volume);
+    FIELD_SOUND_SYSTEM_SetSlotVolume(soundSys, FIELD_GIMMICK_CART_LANES_SLOT_CART_LOOP, volume);
 }

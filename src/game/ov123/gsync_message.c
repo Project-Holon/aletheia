@@ -19,7 +19,7 @@
  *   MSGDATA_ReadString 0x02045CAC arm
  *   GF_FONT_SetDefaultTextColor  0x0201DD68  thumb
  *   BMP_WIN_ClearScreen  0x020456F8  arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
  *   BMP_WIN_Create  0x020450F0  arm
  *   BMP_WIN_GetBmp  0x02045770  arm
@@ -358,7 +358,7 @@ void GSYNC_MESSAGE_ClearStream(GsyncMessageWork *work)
         work->printStream = 0;
     }
     if (work->mainWindow) {
-        BMP_MENUWORK_DrawWindowBorder(work->mainWindow, 2);
+        BMP_MENUWORK_ClearWindowBorder(work->mainWindow, 2);
         BMP_WIN_ClearScreen(work->mainWindow);
         BG_SYS_MarkTileDirty(5);
     }
@@ -435,7 +435,7 @@ void GSYNC_MESSAGE_PrintInSubWindow(GsyncMessageWork *work)
 
 void GSYNC_MESSAGE_ClearWindow(GsyncMessageWork *work)
 {
-    BMP_MENUWORK_DrawWindowBorder(work->subWindow, 2);
+    BMP_MENUWORK_ClearWindowBorder(work->subWindow, 2);
     BMP_WIN_ClearScreen(work->subWindow);
     BG_SYS_MarkTileDirty(6);
 }

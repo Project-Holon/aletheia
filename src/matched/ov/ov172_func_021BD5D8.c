@@ -11,7 +11,7 @@
  * 2026-10-05: EXACT once the contested ov172 token is dropped from the d_021C70x0 data lines.
  *
  * symbols:
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   BG_SYS_ClearMainPlanes  0x020434CC  arm
  *   BG_SYS_ClearSubPlanes  0x02043588  arm
  *   WIPE_SetBrightnessFadeOut  0x0202223C  thumb
@@ -49,7 +49,7 @@ struct Bank;
 struct DispConfig;
 struct BgTemplate;
 
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 extern void BG_SYS_ClearMainPlanes(void);
 extern void BG_SYS_ClearSubPlanes(void);
 extern void WIPE_SetBrightnessFadeOut(u32 a, u32 b);
@@ -111,7 +111,7 @@ void CTVT_CALL_InitDisplay(u8 *p)
     struct Bank *bank;
     Cfg7 cfg;
 
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     *(volatile u32 *)0x04000000 &= 0xFFFFE0FF;

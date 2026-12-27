@@ -17,7 +17,7 @@
  *   EVENT_MAPCHANGE_CheckSeasonChange  0x0218403C  thumb  ov020
  *   EVENT_MAPCHANGE_CreateChangeFieldEvent  0x02184360  thumb  ov020
  *   EVENT_MAPCHANGE_ResetPlayerObjectCode  0x02185F48  thumb  ov020
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   FIELDMAP_GetPlaceName  0x02188D20  thumb  ov021
  *   FIELD_PLACE_NAME_OnZoneChange  0x021BC550  thumb  ov021
  *   EVENT_APPEAR_CreateSpinZoomAlt  0x021BF5E8  thumb  ov021
@@ -50,7 +50,7 @@ void FIELD_SOUND_SYSTEM_PostFadeIn(int a, int b);
 void EVENT_MAPCHANGE_CheckSeasonChange(u8 *p);
 void *EVENT_MAPCHANGE_CreateChangeFieldEvent(u8 *p, int value);
 void EVENT_MAPCHANGE_ResetPlayerObjectCode(void *p);
-void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 u32 FIELDMAP_GetPlaceName(u8 *p);
 void FIELD_PLACE_NAME_OnZoneChange(void *p, int v);
 u32 EVENT_APPEAR_CreateSpinZoomAlt(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
@@ -66,7 +66,7 @@ int EVENT_MAPCHANGE_SeasonEffectBEvent(void *a, int *state, Obj *o)
     switch (*state) {
     case 0:
         EVENT_MAPCHANGE_CheckSeasonChange((u8 *)o);
-        GAME_EVENT_CallEvent(a, EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)f0, (void *)f8));
+        GAME_EVENT_CallEvent(a, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)f0, (void *)f8));
         (*state)++;
         break;
     case 1:

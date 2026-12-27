@@ -10,15 +10,15 @@
  * status:   EXACT
  *
  * symbols:
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb  ov170
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb  ov170
  *
  * Forward the i-th entry word with flag 1.
  */
 
-extern void BMP_MENUWORK_DrawWindowBorder(void *, int);
+extern void BMP_MENUWORK_ClearWindowBorder(void *, int);
 
 void BOX2_SEQ_ShowWindowObject(char *p, int i)
 {
-    BMP_MENUWORK_DrawWindowBorder(*(void **)(p + i * 8 + 0x94), 1);
+    BMP_MENUWORK_ClearWindowBorder(*(void **)(p + i * 8 + 0x94), 1);
 }
 

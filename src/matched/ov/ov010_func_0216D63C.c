@@ -10,7 +10,7 @@
  * status:   EXACT*
  *
  * Recursive MATCH unblocker: dependency of INTRUDE_FIELD_GetMmdlParam0 (ov018 tail-call
- * thunk), which unblocks SCRCMD_SYMBOL_SelectObjectEntry and SCRCMD_SYMBOL_MoveObjectEntryToPairedBand.
+ * thunk), which unblocks SCRCMD_SYMBOL_RemoveObjectEntry and SCRCMD_SYMBOL_MoveObjectEntryToPairedBand.
  */
 #include "../include/Obj00113.h"
 

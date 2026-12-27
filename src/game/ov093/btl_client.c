@@ -1,7 +1,7 @@
 /*
  * file:     btl_client.c
  * unit:     yes
- * function: BTL_CLIENT_Create, BTL_CLIENT_Delete, BTL_CLIENT_MarkCommandIssued, BTL_CLIENT_ReadRecorderEntry, BTL_CLIENT_AttachRemoteLink, BTL_CLIENT_SetView, BTL_CLIENT_SetRequestParam, BTL_CLIENT_GetNetChannel, BTL_CLIENT_RunTick, BTL_CLIENT_StartRemoteStep, BTL_CLIENT_StartMainStep, BTL_CLIENT_IsRemote, BTL_CLIENT_GetQueuedCommandWord, BTL_CLIENT_IsMainStepActive, BTL_CLIENT_AddPoints, BTL_CLIENT_SetStepFn, BTL_CLIENT_StepMain, BTL_CLIENT_StepRemote, BTL_CLIENT_ResetSendWord, BTL_CLIENT_FindCommandStepFn, BTL_CLIENT_GetEscapedClients, BTL_CLIENT_IsWindowWaiting, BTL_CLIENT_IsWindowDone, BTL_CLIENT_StepOpenBattleWindow, BTL_CLIENT_PollWindowStep, BTL_CLIENT_StoreMonParam, BTL_CLIENT_HasMonParamDropped, BTL_CLIENT_GetLeadPartyMon, BTL_CLIENT_StepWindowModeSelect, BTL_CLIENT_PickWindowMode, BTL_CLIENT_ReturnTrue, BTL_CLIENT_StartWindowModeSend, BTL_CLIENT_StartTimeLimit, BTL_CLIENT_PollTimeLimitReady, BTL_CLIENT_PollTimeLimitAndSetSub, BTL_CLIENT_StopTimeLimit, BTL_CLIENT_BuildActionPromptMessage, BTL_CLIENT_SetSubFn, BTL_CLIENT_RunSubFn, BTL_CLIENT_StepStartActionSelection, BTL_CLIENT_StepPlaybackRecordedAction, BTL_CLIENT_ResetActionCursor, BTL_CLIENT_InitActionSelection, BTL_CLIENT_ShowMessage, BTL_CLIENT_StepAutoSelectActions, BTL_CLIENT_StepSelectAction, BTL_CLIENT_StepShowSupportItemMessage, BTL_CLIENT_FindSupportItem, BTL_CLIENT_StepSelectMove, BTL_CLIENT_BuildMoveUsableTable, BTL_CLIENT_StepMoveHighlight, BTL_CLIENT_StepSelectSwitchTarget, BTL_CLIENT_StepSelectItem, BTL_CLIENT_IsLoneFoeSemiInvulnerable, BTL_CLIENT_StepSelectRun, BTL_CLIENT_StepAdvanceSlot, BTL_CLIENT_StepSendActions, BTL_CLIENT_ClearSlotLinkWords, BTL_CLIENT_SetSlotLinkWord, BTL_CLIENT_FlushSlotLinkWord, BTL_CLIENT_FlushSlotLinkWords, BTL_CLIENT_ClearSlotFlags, BTL_CLIENT_SetSlotFlag, BTL_CLIENT_GetSlotFlag, BTL_CLIENT_SumSlotFlagsBeforeCurrent, BTL_CLIENT_IsActionForced, BTL_CLIENT_SetStruggleIfNoMoves, BTL_CLIENT_SetStruggleAction, BTL_CLIENT_IsMoveSelectionBlocked, BTL_CLIENT_BuildUsableMoveMask, BTL_CLIENT_IsHeldItemEffective, BTL_CLIENT_GetEscapeBlocker, BTL_CLIENT_GetEscapeBlockerForSide, BTL_CLIENT_FindTrapper, BTL_CLIENT_CanShadowTagTrap, BTL_CLIENT_CanArenaTrapTrap, BTL_CLIENT_CanMagnetPullTrap, BTL_CLIENT_ClearSlotOrder, BTL_CLIENT_HasSlotInOrder, BTL_CLIENT_SetSlotOrder, BTL_CLIENT_ChooseAiSwitchTarget, BTL_CLIENT_PickRandomFoe, BTL_CLIENT_IsCountdownEndingNext, BTL_CLIENT_ShouldSwitchVsWonderGuard, BTL_CLIENT_ShouldSwitchNoEffectiveMove, BTL_CLIENT_ShouldSwitchWhileLocked, BTL_CLIENT_FindSwitchFromHitHistory, BTL_CLIENT_FindNaturalCureSwitch, BTL_CLIENT_FindSwitchByTypeMatchup, BTL_CLIENT_FindMemberWithAbility, BTL_CLIENT_AnyMemberHasMoveVsTarget, BTL_CLIENT_FindMemberResistingType, BTL_CLIENT_HasMoveWithAffinityVsTarget, BTL_CLIENT_PickRotationPosition, BTL_CLIENT_StepAutoChooseActions, BTL_CLIENT_ListAbleMons, BTL_CLIENT_SortMonsByMovePower, BTL_CLIENT_BuildSlotChoices, BTL_CLIENT_SetChangeActionsFromChoice, BTL_CLIENT_SetChangeActionsFirstAble, BTL_CLIENT_CollectOwnReceivedIds, BTL_CLIENT_StepAskYesNo, BTL_CLIENT_StepChoiceMode2, BTL_CLIENT_StepChoiceMode1, BTL_CLIENT_ChooseReplacementsAuto, BTL_CLIENT_StepForwardToSubFn, BTL_CLIENT_StepChooseReplacement, BTL_CLIENT_IsDoubleBattleLeadAlive, BTL_CLIENT_TrySetRotateAction, BTL_CLIENT_StepAskSwitchBeforeSendOut, BTL_CLIENT_RecordReceivedPacket, BTL_CLIENT_StepShowResultIfView, BTL_CLIENT_StepShowResultMessage, BTL_CLIENT_GetOutcomeForClient, BTL_CLIENT_StepShowTrainerResultIfView, BTL_CLIENT_StepShowTrainerResult, BTL_CLIENT_StepShowEndSpeechIfView, BTL_CLIENT_StepShowEndSpeech, BTL_CLIENT_ShowEndSpeech, BTL_CLIENT_StepShowPrizeMoneyMessage, BTL_CLIENT_StepShowBlackoutMessages, BTL_CLIENT_StepShowFixedMessage, BTL_CLIENT_StepRunServerCommandsIfView, BTL_CLIENT_StepRunServerCommands, BTL_CLIENT_StepShowRecallMessage, BTL_CLIENT_PickRecallMessageId, BTL_CLIENT_StepPlayRecallAnim, BTL_CLIENT_StepSendOutMon, BTL_CLIENT_PickSendOutMessageId, BTL_CLIENT_StepShowSideMessage, BTL_CLIENT_StepShowSideMessageWithSound, BTL_CLIENT_StepShowTaggedMessage, BTL_CLIENT_StepShowTaggedMessageWithSound, BTL_CLIENT_StepShowItemUseMessage, BTL_CLIENT_GetMoveAnimTarget, BTL_CLIENT_StepPlayMoveAnim, BTL_CLIENT_StepSetMonVisibility, BTL_CLIENT_StepPlayMonTaskAnim, BTL_CLIENT_StepPlayMultiMonAnim, BTL_CLIENT_StepUpdateMonGaugeThenMessage, BTL_CLIENT_StepStartEffectForMon, BTL_CLIENT_StepPlaySubstituteAnim, BTL_CLIENT_StepFaintMon, BTL_CLIENT_StepReviveMon, BTL_CLIENT_StepPlayMonEffect262, BTL_CLIENT_StepPlayMonEffect261, BTL_CLIENT_StepStartWeather, BTL_CLIENT_StepEndWeather, BTL_CLIENT_StepUpdateMonGauge, BTL_CLIENT_StepPlayMonAnim, BTL_CLIENT_StepUpdateMonGaugeCopy, BTL_CLIENT_StepRotatePositions, BTL_CLIENT_StepRotatePositionsTwice, BTL_CLIENT_StepPlayEffectOnMon, BTL_CLIENT_StepPlayEffectOnMonFast, BTL_CLIENT_StepTransformMon, BTL_CLIENT_StepPlayHitEffect, BTL_CLIENT_StepChangeBgm, BTL_CLIENT_StepPlayViewSequence, BTL_CLIENT_StepAddEffortValues, BTL_CLIENT_StepGiveExp, BTL_CLIENT_ForgetMoveSoundCallback, BTL_CLIENT_StepLearnLevelUpMoves, BTL_CLIENT_StepThrowBall, BTL_CLIENT_StepShowBallBlocked, BTL_CLIENT_StepClearSidePosition, BTL_CLIENT_StepSetAbilityWithPopup, BTL_CLIENT_StepSwapAbilitiesWithPopup, BTL_CLIENT_StepClearIllusion, BTL_CLIENT_StepPlayEffectById, BTL_CLIENT_StepPlayMonSimpleEffect, BTL_CLIENT_CmdSwapViewPositions, BTL_CLIENT_CmdChangeForm, BTL_CLIENT_CmdShowStatusPanel, BTL_CLIENT_CmdHideStatusPanel, BTL_CLIENT_CmdHpMinus, BTL_CLIENT_CmdHpPlus, BTL_CLIENT_CmdPpMinus, BTL_CLIENT_CmdRealPpMinus, BTL_CLIENT_CmdMarkMoveUsed, BTL_CLIENT_CmdHpZero, BTL_CLIENT_CmdPpPlus, BTL_CLIENT_CmdRealPpPlus, BTL_CLIENT_CmdStatStageUp, BTL_CLIENT_CmdStatStageDown, BTL_CLIENT_CmdSetStatStages, BTL_CLIENT_CmdRecoverStatStages, BTL_CLIENT_CmdResetStatStages, BTL_CLIENT_CmdAddCritStage, BTL_CLIENT_CmdSetSick, BTL_CLIENT_CmdCureMajorSick, BTL_CLIENT_CmdCureSick, BTL_CLIENT_CmdMemberIn, BTL_CLIENT_CmdSetPokeType, BTL_CLIENT_CmdCureSickMulti, BTL_CLIENT_StepConsumeHeldItem, BTL_CLIENT_StepRecordMoveUse, BTL_CLIENT_StepSetContFlag, BTL_CLIENT_StepClearContFlag, BTL_CLIENT_StepSetTurnFlag, BTL_CLIENT_StepClearTurnFlag, BTL_CLIENT_StepSetAbility, BTL_CLIENT_StepSetItem, BTL_CLIENT_StepReplaceMove, BTL_CLIENT_StepResetEffectsOnSwitchOut, BTL_CLIENT_StepRegisterFieldSlot, BTL_CLIENT_StepAddFieldSlotHolder, BTL_CLIENT_StepRemoveFieldHolder, BTL_CLIENT_StepRemoveFieldSlot, BTL_CLIENT_StepSetPokeCounter, BTL_CLIENT_StepPassEffects, BTL_CLIENT_StepSetSubstituteHp, BTL_CLIENT_StepClearSubstitute, BTL_CLIENT_StepAddClientPoints, BTL_CLIENT_StepUpdateIllusion, BTL_CLIENT_StepClearConsumedItem, BTL_CLIENT_StepCureSickBySource, BTL_CLIENT_StepAddHitRecord, BTL_CLIENT_StepAdvanceTurn, BTL_CLIENT_StepTickFieldSlots, BTL_CLIENT_StepSetStat, BTL_CLIENT_StepSetWeight, BTL_CLIENT_GetClientId, BTL_CLIENT_GetSideData, BTL_CLIENT_GetFieldCountdownByte, BTL_CLIENT_GetPointCounter, BTL_CLIENT_LoadTrainerItems, BTL_CLIENT_TakeTrainerItemToUse, BTL_CLIENT_IsStatItemUsable, BTL_CLIENT_IsSickItemUsable, BTL_CLIENT_ResetCounter, BTL_CLIENT_SetCounterMaximum, BTL_CLIENT_IsCounterFadeDone, BTL_CLIENT_RequestCounterAdvance, BTL_CLIENT_GetCounterMode, BTL_CLIENT_StartCounterReplay, BTL_CLIENT_StopCounterReplay, BTL_CLIENT_IsCounterReplayDone, BTL_CLIENT_GetCounterTarget, BTL_CLIENT_TryLockCounter, BTL_CLIENT_UnlockCounter, BTL_CLIENT_DisableCounter, BTL_CLIENT_TickCounter
+ * function: BTL_CLIENT_Create, BTL_CLIENT_Delete, BTL_CLIENT_MarkCommandIssued, BTL_CLIENT_ReadRecorderEntry, BTL_CLIENT_AttachRemoteLink, BTL_CLIENT_SetView, BTL_CLIENT_SetRequestParam, BTL_CLIENT_GetNetChannel, BTL_CLIENT_RunTick, BTL_CLIENT_StartRemoteStep, BTL_CLIENT_StartMainStep, BTL_CLIENT_IsRemote, BTL_CLIENT_GetQueuedCommandWord, BTL_CLIENT_IsRemoteStepActive, BTL_CLIENT_AddPoints, BTL_CLIENT_SetStepFn, BTL_CLIENT_StepMain, BTL_CLIENT_StepRemote, BTL_CLIENT_ResetSendWord, BTL_CLIENT_FindCommandStepFn, BTL_CLIENT_GetEscapedClients, BTL_CLIENT_IsWindowWaiting, BTL_CLIENT_IsWindowDone, BTL_CLIENT_StepOpenBattleWindow, BTL_CLIENT_PollWindowStep, BTL_CLIENT_StoreMonParam, BTL_CLIENT_HasMonParamDropped, BTL_CLIENT_GetLeadPartyMon, BTL_CLIENT_StepWindowModeSelect, BTL_CLIENT_PickWindowMode, BTL_CLIENT_ReturnTrue, BTL_CLIENT_StartWindowModeSend, BTL_CLIENT_StartTimeLimit, BTL_CLIENT_PollTimeLimitReady, BTL_CLIENT_PollTimeLimitAndSetSub, BTL_CLIENT_StopTimeLimit, BTL_CLIENT_BuildActionPromptMessage, BTL_CLIENT_SetSubFn, BTL_CLIENT_RunSubFn, BTL_CLIENT_StepStartActionSelection, BTL_CLIENT_StepPlaybackRecordedAction, BTL_CLIENT_ResetActionCursor, BTL_CLIENT_InitActionSelection, BTL_CLIENT_ShowMessage, BTL_CLIENT_StepAutoSelectActions, BTL_CLIENT_StepSelectAction, BTL_CLIENT_StepShowTrainerLine, BTL_CLIENT_FindTrainerLine, BTL_CLIENT_StepSelectMove, BTL_CLIENT_BuildMoveUsableTable, BTL_CLIENT_StepMoveHighlight, BTL_CLIENT_StepSelectSwitchTarget, BTL_CLIENT_StepSelectItem, BTL_CLIENT_IsLoneFoeSemiInvulnerable, BTL_CLIENT_StepSelectRun, BTL_CLIENT_StepAdvanceSlot, BTL_CLIENT_StepSendActions, BTL_CLIENT_ClearSlotLinkWords, BTL_CLIENT_SetSlotLinkWord, BTL_CLIENT_FlushSlotLinkWord, BTL_CLIENT_FlushSlotLinkWords, BTL_CLIENT_ClearSlotFlags, BTL_CLIENT_SetSlotFlag, BTL_CLIENT_GetSlotFlag, BTL_CLIENT_SumSlotFlagsBeforeCurrent, BTL_CLIENT_IsActionForced, BTL_CLIENT_SetStruggleIfNoMoves, BTL_CLIENT_SetStruggleAction, BTL_CLIENT_IsMoveSelectionBlocked, BTL_CLIENT_BuildUsableMoveMask, BTL_CLIENT_IsHeldItemEffective, BTL_CLIENT_GetEscapeBlocker, BTL_CLIENT_GetEscapeBlockerForSide, BTL_CLIENT_FindTrapper, BTL_CLIENT_CanShadowTagTrap, BTL_CLIENT_CanArenaTrapTrap, BTL_CLIENT_CanMagnetPullTrap, BTL_CLIENT_ClearSlotOrder, BTL_CLIENT_HasSlotInOrder, BTL_CLIENT_SetSlotOrder, BTL_CLIENT_ChooseAiSwitchTarget, BTL_CLIENT_PickRandomFoe, BTL_CLIENT_IsCountdownEndingNext, BTL_CLIENT_ShouldSwitchVsWonderGuard, BTL_CLIENT_ShouldSwitchNoEffectiveMove, BTL_CLIENT_ShouldSwitchWhileLocked, BTL_CLIENT_FindSwitchFromHitHistory, BTL_CLIENT_FindNaturalCureSwitch, BTL_CLIENT_FindSwitchByTypeMatchup, BTL_CLIENT_FindMemberWithAbility, BTL_CLIENT_AnyMemberHasMoveVsTarget, BTL_CLIENT_FindMemberResistingType, BTL_CLIENT_HasMoveWithAffinityVsTarget, BTL_CLIENT_PickRotationPosition, BTL_CLIENT_StepAutoChooseActions, BTL_CLIENT_ListAbleMons, BTL_CLIENT_SortMonsByMovePower, BTL_CLIENT_BuildSlotChoices, BTL_CLIENT_SetChangeActionsFromChoice, BTL_CLIENT_SetChangeActionsFirstAble, BTL_CLIENT_CollectOwnReceivedIds, BTL_CLIENT_StepAskYesNo, BTL_CLIENT_StepChoiceMode2, BTL_CLIENT_StepChoiceMode1, BTL_CLIENT_ChooseReplacementsAuto, BTL_CLIENT_StepForwardToSubFn, BTL_CLIENT_StepChooseReplacement, BTL_CLIENT_IsDoubleBattleLeadAlive, BTL_CLIENT_TrySetRotateAction, BTL_CLIENT_StepAskSwitchBeforeSendOut, BTL_CLIENT_RecordReceivedPacket, BTL_CLIENT_StepShowResultIfView, BTL_CLIENT_StepShowResultMessage, BTL_CLIENT_GetOutcomeForClient, BTL_CLIENT_StepShowTrainerResultIfView, BTL_CLIENT_StepShowTrainerResult, BTL_CLIENT_StepShowEndSpeechIfView, BTL_CLIENT_StepShowEndSpeech, BTL_CLIENT_ShowEndSpeech, BTL_CLIENT_StepShowPrizeMoneyMessage, BTL_CLIENT_StepShowBlackoutMessages, BTL_CLIENT_StepShowFixedMessage, BTL_CLIENT_StepRunServerCommandsIfView, BTL_CLIENT_StepRunServerCommands, BTL_CLIENT_StepShowRecallMessage, BTL_CLIENT_PickRecallMessageId, BTL_CLIENT_StepPlayRecallAnim, BTL_CLIENT_StepSendOutMon, BTL_CLIENT_PickSendOutMessageId, BTL_CLIENT_StepShowSideMessage, BTL_CLIENT_StepShowSideMessageWithSound, BTL_CLIENT_StepShowTaggedMessage, BTL_CLIENT_StepShowTaggedMessageWithSound, BTL_CLIENT_StepShowItemUseMessage, BTL_CLIENT_GetMoveAnimTarget, BTL_CLIENT_StepPlayMoveAnim, BTL_CLIENT_StepSetMonVisibility, BTL_CLIENT_StepPlayMonTaskAnim, BTL_CLIENT_StepPlayMultiMonAnim, BTL_CLIENT_StepUpdateMonGaugeThenMessage, BTL_CLIENT_StepStartEffectForMon, BTL_CLIENT_StepPlaySubstituteAnim, BTL_CLIENT_StepFaintMon, BTL_CLIENT_StepReviveMon, BTL_CLIENT_StepPlayMonEffect262, BTL_CLIENT_StepPlayMonEffect261, BTL_CLIENT_StepStartWeather, BTL_CLIENT_StepEndWeather, BTL_CLIENT_StepUpdateMonGauge, BTL_CLIENT_StepPlayMonAnim, BTL_CLIENT_StepUpdateMonGaugeCopy, BTL_CLIENT_StepRotatePositions, BTL_CLIENT_StepRotatePositionsTwice, BTL_CLIENT_StepPlayEffectOnMon, BTL_CLIENT_StepPlayEffectOnMonFast, BTL_CLIENT_StepTransformMon, BTL_CLIENT_StepPlayHitEffect, BTL_CLIENT_StepChangeBgm, BTL_CLIENT_StepPlayViewSequence, BTL_CLIENT_StepAddEffortValues, BTL_CLIENT_StepGiveExp, BTL_CLIENT_ForgetMoveSoundCallback, BTL_CLIENT_StepLearnLevelUpMoves, BTL_CLIENT_StepThrowBall, BTL_CLIENT_StepShowBallBlocked, BTL_CLIENT_StepClearSidePosition, BTL_CLIENT_StepSetAbilityWithPopup, BTL_CLIENT_StepSwapAbilitiesWithPopup, BTL_CLIENT_StepClearIllusion, BTL_CLIENT_StepPlayEffectById, BTL_CLIENT_StepPlayMonSimpleEffect, BTL_CLIENT_CmdSwapViewPositions, BTL_CLIENT_CmdChangeForm, BTL_CLIENT_CmdShowStatusPanel, BTL_CLIENT_CmdHideStatusPanel, BTL_CLIENT_CmdHpMinus, BTL_CLIENT_CmdHpPlus, BTL_CLIENT_CmdPpMinus, BTL_CLIENT_CmdRealPpMinus, BTL_CLIENT_CmdMarkMoveUsed, BTL_CLIENT_CmdHpZero, BTL_CLIENT_CmdPpPlus, BTL_CLIENT_CmdRealPpPlus, BTL_CLIENT_CmdStatStageUp, BTL_CLIENT_CmdStatStageDown, BTL_CLIENT_CmdSetStatStages, BTL_CLIENT_CmdRecoverStatStages, BTL_CLIENT_CmdResetStatStages, BTL_CLIENT_CmdAddCritStage, BTL_CLIENT_CmdSetSick, BTL_CLIENT_CmdCureMajorSick, BTL_CLIENT_CmdCureSick, BTL_CLIENT_CmdMemberIn, BTL_CLIENT_CmdSetPokeType, BTL_CLIENT_CmdCureSickMulti, BTL_CLIENT_StepConsumeHeldItem, BTL_CLIENT_StepRecordMoveUse, BTL_CLIENT_StepSetContFlag, BTL_CLIENT_StepClearContFlag, BTL_CLIENT_StepSetTurnFlag, BTL_CLIENT_StepClearTurnFlag, BTL_CLIENT_StepSetAbility, BTL_CLIENT_StepSetItem, BTL_CLIENT_StepReplaceMove, BTL_CLIENT_StepResetEffectsOnSwitchOut, BTL_CLIENT_StepRegisterFieldSlot, BTL_CLIENT_StepAddFieldSlotHolder, BTL_CLIENT_StepRemoveFieldHolder, BTL_CLIENT_StepRemoveFieldSlot, BTL_CLIENT_StepSetPokeCounter, BTL_CLIENT_StepPassEffects, BTL_CLIENT_StepSetSubstituteHp, BTL_CLIENT_StepClearSubstitute, BTL_CLIENT_StepAddClientPoints, BTL_CLIENT_StepUpdateIllusion, BTL_CLIENT_StepClearConsumedItem, BTL_CLIENT_StepCureSickBySource, BTL_CLIENT_StepAddHitRecord, BTL_CLIENT_StepAdvanceTurn, BTL_CLIENT_StepTickFieldSlots, BTL_CLIENT_StepSetStat, BTL_CLIENT_StepSetWeight, BTL_CLIENT_GetClientId, BTL_CLIENT_GetSideData, BTL_CLIENT_GetFieldCountdownByte, BTL_CLIENT_GetPointCounter, BTL_CLIENT_LoadTrainerItems, BTL_CLIENT_TakeTrainerItemToUse, BTL_CLIENT_IsStatItemUsable, BTL_CLIENT_IsSickItemUsable, BTL_CLIENT_ResetCounter, BTL_CLIENT_SetCounterMaximum, BTL_CLIENT_IsCounterFadeDone, BTL_CLIENT_RequestCounterAdvance, BTL_CLIENT_GetCounterMode, BTL_CLIENT_StartCounterReplay, BTL_CLIENT_StopCounterReplay, BTL_CLIENT_IsCounterReplayDone, BTL_CLIENT_GetCounterTarget, BTL_CLIENT_TryLockCounter, BTL_CLIENT_UnlockCounter, BTL_CLIENT_DisableCounter, BTL_CLIENT_TickCounter
  * address:  0x021CD6F0
  * region:   ov093
  * compiler: dsi/1.1p1
@@ -454,7 +454,7 @@
  *   BTLV_EFFECT_TimerSetVisible  0x021F8504  thumb  ov094
  *   BTLV_CORE_ShowCounterValue  0x021EAEA8  thumb  ov093
  *   BTL_REC_ReadSkipFlag  0x021EE688  thumb  ov093
- *   BTLV_CORE_InitInputWork  0x021EAA00  thumb  ov093
+ *   BTLV_CORE_ShowRotateScreen  0x021EAA00  thumb  ov093
  *   BTLV_CORE_CancelWindowModeSelect  0x021EAA5C  thumb  ov093
  *   BTLV_CORE_PollWindowModeSelect  0x021EAA34  thumb  ov093
  *   BTLV_SCU_InitMessage  0x021EAF18  thumb  ov093
@@ -486,7 +486,7 @@
  *   BTLV_EFFECT_IsBusy 0x021F7EB4 thumb ov094
  *   TPOKE_DATA_FindRecord 0x0202A298 thumb
  *   BTL_CALC_DivideMaxHp 0x021D7B60 thumb ov093
- *   gBtlClientSupportItemKeys 0x021EFF78 data ov093 a2
+ *   gBtlClientTrainerLineKeys 0x021EFF78 data ov093 a2
  *   BTLV_CORE_StartMoveMenu 0x021E97BC thumb ov093
  *   BTLV_CORE_StartMoveMenuForEntry 0x021E9808 thumb ov093
  *   BTLV_CORE_AbortMoveMenu 0x021E98AC thumb ov093
@@ -1062,7 +1062,7 @@ void BTL_CLIENT_StartRemoteStep(BtlClient *client, u16 n);
 void BTL_CLIENT_StartMainStep(BtlClient *client);
 u32 BTL_CLIENT_IsRemote(BtlClient *client);
 u16 BTL_CLIENT_GetQueuedCommandWord(BtlClient *client);
-u32 BTL_CLIENT_IsMainStepActive(BtlClient *client);
+u32 BTL_CLIENT_IsRemoteStepActive(BtlClient *client);
 void BTL_CLIENT_AddPoints(BtlClient *client, u8 n);
 void BTL_CLIENT_SetStepFn(BtlClient *client, BtlClientTickFn v);
 int BTL_CLIENT_StepMain(BtlClient *client);
@@ -1095,8 +1095,8 @@ u32 BTL_CLIENT_InitActionSelection(BtlClient *client);
 void BTL_CLIENT_ShowMessage(BtlClient *client, struct BtlvMessage *q);
 int BTL_CLIENT_StepAutoSelectActions(BtlClient *client, int *state);
 int BTL_CLIENT_StepSelectAction(BtlClient *client, u32 *state);
-u32 BTL_CLIENT_StepShowSupportItemMessage(BtlClient *client, int *state);
-u32 BTL_CLIENT_FindSupportItem(BtlClient *client, u16 *outItemKey);
+u32 BTL_CLIENT_StepShowTrainerLine(BtlClient *client, int *state);
+u32 BTL_CLIENT_FindTrainerLine(BtlClient *client, u16 *outItemKey);
 int BTL_CLIENT_StepSelectMove(BtlClient *client, u32 *state);
 void BTL_CLIENT_BuildMoveUsableTable(BtlClient *client, BtlClientMoveUsableEntry *out);
 u32 BTL_CLIENT_StepMoveHighlight(BtlClient *client, s32 *st);
@@ -1296,7 +1296,7 @@ extern BtlEffortValueStat gEffortValueStatTable[];
 extern struct SizeEntry gHandExRecordSizeTable[0x3B];
 extern u8 gBtlClientFileName[];
 extern const BtlCommandEntry gBtlClientCommandTable[15];
-extern const u16 gBtlClientSupportItemKeys[4];
+extern const u16 gBtlClientTrainerLineKeys[4];
 extern const struct Row gBtlClientAiHitKindRows[4];
 extern const CodeEntry gServerCommandHandlers[];
 extern Pair16 gWeatherEffects[5];
@@ -1433,7 +1433,7 @@ u16 BTL_CLIENT_GetQueuedCommandWord(BtlClient *client) { return client->counter.
 /*
  * 8 instructions, 16 bytes: ldr r1, [r0, #0x28]; ldr r0, pool_021CD9F0; cmp r1, r0; bne loc_021CD9EC; movs r0, #1; bx lr; movs r0, #0; bx lr.
  */
-u32 BTL_CLIENT_IsMainStepActive(BtlClient *client)
+u32 BTL_CLIENT_IsRemoteStepActive(BtlClient *client)
 {
     return ((uptr)client->tickFn == 0x021CDC0D);
 }
@@ -1648,7 +1648,7 @@ int BTL_CLIENT_StepOpenBattleWindow(BtlClient *client, int *state)
             }
         }
         BTL_CLIENT_StoreMonParam(client);
-        if (BTL_CLIENT_IsMainStepActive(client) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) != 0) {
             BTLV_CORE_ShowCounterValue(client->view, (u16)((u32)BTL_CLIENT_GetCounterTarget(&client->counter)));
         }
         return 1;
@@ -1695,7 +1695,7 @@ int BTL_CLIENT_StepWindowModeSelect(BtlClient *client, int *state)
 
     switch (*state) {
     case 0:
-        BTLV_CORE_InitInputWork(client->view, client->windowMode);
+        BTLV_CORE_ShowRotateScreen(client->view, client->windowMode);
         BTL_CLIENT_StartTimeLimit(client);
         *state = *state + 1;
         break;
@@ -1974,8 +1974,8 @@ int BTL_CLIENT_StepSelectAction(BtlClient *client, u32 *state)
             BTL_CLIENT_SetSubFn(client, (void *)(BTL_CLIENT_StepAdvanceSlot));
             break;
         }
-        if (BTL_CLIENT_FindSupportItem(client, &client->receivedCode) == 1) {
-            BTL_CLIENT_SetSubFn(client, (void *)(BTL_CLIENT_StepShowSupportItemMessage));
+        if (BTL_CLIENT_FindTrainerLine(client, &client->receivedCode) == 1) {
+            BTL_CLIENT_SetSubFn(client, (void *)(BTL_CLIENT_StepShowTrainerLine));
             break;
         }
         ++*state; break;
@@ -2067,7 +2067,7 @@ int BTL_CLIENT_StepSelectAction(BtlClient *client, u32 *state)
     return 0;
 }
 
-u32 BTL_CLIENT_StepShowSupportItemMessage(BtlClient *client, int *state)
+u32 BTL_CLIENT_StepShowTrainerLine(BtlClient *client, int *state)
 {
     u32 opponentClientId;
     u16 trainerId;
@@ -2128,7 +2128,7 @@ static inline void initOffset(Off *value)
  * --lang c: the output bytes do not change. Older text in this header that
  * asks for the double assignment is superseded.
  */
-u32 BTL_CLIENT_FindSupportItem(BtlClient *client, u16 *outItemKey)
+u32 BTL_CLIENT_FindTrainerLine(BtlClient *client, u16 *outItemKey)
 {
     struct BtlSideSlot *partyEntry;
     int result;
@@ -2176,7 +2176,7 @@ u32 BTL_CLIENT_FindSupportItem(BtlClient *client, u16 *outItemKey)
         flagRow = (u8 *)&client->slotOrder[2] + i;
 #endif
         if (!flagRow[triedFlagOffset]) {
-            itemKey = gBtlClientSupportItemKeys[i];
+            itemKey = gBtlClientTrainerLineKeys[i];
             if (TPOKE_DATA_FindRecord(trainerId,itemKey,client->heapId)) {
                 switch (itemKey - 0x11) {
                 case 1:
@@ -2199,7 +2199,7 @@ u32 BTL_CLIENT_FindSupportItem(BtlClient *client, u16 *outItemKey)
             } else flagRow[unusableFlagOffset] = 1;
         }
     }
-    if (result >= 0) { *outItemKey = gBtlClientSupportItemKeys[result]; return 1; }
+    if (result >= 0) { *outItemKey = gBtlClientTrainerLineKeys[result]; return 1; }
 fail:
     return 0;
 }
@@ -4551,7 +4551,7 @@ int BTL_CLIENT_StepShowSideMessage(BtlClient *client, int *state, u32 *args)
 {
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             return 1;
         }
         BTLV_CORE_PrintSideMessage(client->view, args[0], (u32 *)(args + 1));
@@ -4570,7 +4570,7 @@ int BTL_CLIENT_StepShowSideMessageWithSound(BtlClient *client, int *state, u32 *
 {
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             return 1;
         }
         BTLV_CORE_PrintSideMessage(client->view, args[0], (u32 *)(args + 2));
@@ -4592,7 +4592,7 @@ int BTL_CLIENT_StepShowTaggedMessage(BtlClient *client, int *state, u32 *args)
 {
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             return 1;
         }
         BTLV_CORE_PrintTaggedMessage(client->view, args[0], (u32 *)(args + 1));
@@ -4611,7 +4611,7 @@ int BTL_CLIENT_StepShowTaggedMessageWithSound(BtlClient *client, int *state, u32
 {
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             return 1;
         }
         BTLV_CORE_PrintTaggedMessage(client->view, args[0], (u32 *)(args + 2));
@@ -4633,7 +4633,7 @@ int BTL_CLIENT_StepShowItemUseMessage(BtlClient *client, int *state, u32 *args)
 {
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             return 1;
         }
         BTLV_CORE_PrintItemUseMessage(client->view, args[0], args[1]);
@@ -4680,7 +4680,7 @@ int BTL_CLIENT_StepPlayMoveAnim(BtlClient *client, int *state, const u32 *args)
     u32 targetKind;
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             return 1;
         }
         if (BTL_MAIN_CheckSceneOff((struct BtlMain *)client->main)) {
@@ -4814,7 +4814,7 @@ int BTL_CLIENT_StepPlaySubstituteAnim(BtlClient *client, int *state, u32 *args)
 
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client) == 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) == 0) {
             t = BTL_MAIN_GetTrainerSlotOfPoke(client->main, client->side, (u8)args[0]);
             BTLV_CORE_StartSceneEffect(client->view, t, t, 1, WAZA_TOOL_GetParam(1, 0x1B), 0, 0);
         }
@@ -4823,7 +4823,7 @@ int BTL_CLIENT_StepPlaySubstituteAnim(BtlClient *client, int *state, u32 *args)
     case 1:
         if (BTLV_CORE_WaitSceneEffect(client->view)) {
             t = BTL_MAIN_GetTrainerSlotOfPoke(client->main, client->side, (u8)args[0]);
-            if (BTL_CLIENT_IsMainStepActive(client) == 0) {
+            if (BTL_CLIENT_IsRemoteStepActive(client) == 0) {
                 GFL_USE_PlaySeDefaultVolume(0x564);
             }
             BTLV_CORE_StartDamageEffect(client->view, 1, t, 1);
@@ -4877,7 +4877,7 @@ int BTL_CLIENT_StepPlayMonEffect262(BtlClient *client, int *state, u32 *args)
 
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client))
+        if (BTL_CLIENT_IsRemoteStepActive(client))
             return 1;
         if (!BTL_MAIN_CheckSceneOff(client->main))
             return 1;
@@ -4898,7 +4898,7 @@ int BTL_CLIENT_StepPlayMonEffect261(BtlClient *client, int *state, u32 *args)
 
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client))
+        if (BTL_CLIENT_IsRemoteStepActive(client))
             return 1;
         if (!BTL_MAIN_CheckSceneOff(client->main))
             return 1;
@@ -4924,7 +4924,7 @@ int BTL_CLIENT_StepPrintMessageUpdateMons(BtlClient *client, int *state, u32 *ar
         u8 count = (u8)args[1];
         u8 i;
 
-        if (BTL_CLIENT_IsMainStepActive(client) == 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) == 0) {
             switch (messageKind) {
             case 4:
                 BTLV_CORE_PrintSideMessage(client->view, 0x5f, 0);
@@ -4957,7 +4957,7 @@ int BTL_CLIENT_StepStartWeather(BtlClient *client, int *state, u32 *args)
     switch (*state) {
     case 0:
         BTL_FIELD_StoreCountdown(&client->battleField->countdown, (u8)weatherId, (u16)args[1]);
-        if (BTL_CLIENT_IsMainStepActive(client))
+        if (BTL_CLIENT_IsRemoteStepActive(client))
             return 1;
         if (weatherId < 5)
             BTLV_EFFECT_StartEffect(gWeatherEffects[weatherId].b);
@@ -5033,7 +5033,7 @@ int BTL_CLIENT_StepPlayMonAnim(BtlClient *client, int *state, u32 *args)
 
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client))
+        if (BTL_CLIENT_IsRemoteStepActive(client))
             return 1;
         if (!BTL_MAIN_CheckSceneOff(client->main))
             return 1;
@@ -5152,7 +5152,7 @@ int BTL_CLIENT_StepPlayEffectOnMonFast(BtlClient *client, int *state, u32 *args)
     switch (*state) {
     case 0: {
         u32 t = BTL_MAIN_GetViewPosOfSlot(client->main, (u8)(*args));
-        if (BTL_CLIENT_IsMainStepActive(client))
+        if (BTL_CLIENT_IsRemoteStepActive(client))
             BTLV_EFFECT_SetSeSuppressed(1);
         BTLV_EFFECT_StartPokeEffectId26F(t);
         (*state)++;
@@ -5160,7 +5160,7 @@ int BTL_CLIENT_StepPlayEffectOnMonFast(BtlClient *client, int *state, u32 *args)
     }
     case 1:
         if (!BTLV_EFFECT_IsBusy()) {
-            if (BTL_CLIENT_IsMainStepActive(client))
+            if (BTL_CLIENT_IsRemoteStepActive(client))
                 BTLV_EFFECT_SetSeSuppressed(0);
             return 1;
         }
@@ -5196,7 +5196,7 @@ int BTL_CLIENT_StepPlayHitEffect(BtlClient *client, int *state, u32 *args)
 
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client) == 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) == 0) {
             monSlot = BTL_MAIN_GetTrainerSlotOfPoke(client->main, client->side, (u8)args[0]);
             BTLV_CORE_StartHitAnim(client->view, (u16)args[2], monSlot, BTL_CALC_SummarizeTypeAffinity(args[1]));
             (*state)++;
@@ -5672,7 +5672,7 @@ int BTL_CLIENT_StepSetAbilityWithPopup(BtlClient *client, int *state, u32 *args)
     monSlot = BTL_MAIN_GetTrainerSlotOfPoke(client->main, client->side, pokeId);
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) != 0) {
             BTL_POKEPARAM_SetAbility(BTL_SIDE_GetPokeByIdThunk(client->side, pokeId), args[1]);
             return 1;
         }
@@ -5723,7 +5723,7 @@ int BTL_CLIENT_StepSwapAbilitiesWithPopup(BtlClient *client, int *state, u32 *ar
     pokeParamB = BTL_SIDE_GetPokeByIdThunk(client->side, pokeIdB);
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client)) {
+        if (BTL_CLIENT_IsRemoteStepActive(client)) {
             BTL_POKEPARAM_SetAbility(pokeParamA, abilityA);
             BTL_POKEPARAM_SetAbility(pokeParamB, abilityB);
             return 1;
@@ -5792,7 +5792,7 @@ int BTL_CLIENT_StepClearIllusion(BtlClient *client, int *state, u32 *args)
         pokeId = (u8)args[0];
         monSlot = BTL_MAIN_GetTrainerSlotOfPoke(client->main, client->side, pokeId);
         pokeParam = BTL_SIDE_GetPokeByIdThunk(client->side, pokeId);
-        mainStepActive = BTL_CLIENT_IsMainStepActive(client);
+        mainStepActive = BTL_CLIENT_IsRemoteStepActive(client);
         BTL_POKEPARAM_ClearIllusion((struct BtlPokeParam *)pokeParam);
         BTLV_CORE_StartMonSpriteLoad(client->view, monSlot, mainStepActive);
         (*state)++;
@@ -5814,7 +5814,7 @@ int BTL_CLIENT_StepClearIllusion(BtlClient *client, int *state, u32 *args)
 int BTL_CLIENT_StepPlayEffectById(BtlClient *client, int *state, unsigned int *args)
 {
     if (*state == 0) {
-        if (BTL_CLIENT_IsMainStepActive(client) != 0) return 1;
+        if (BTL_CLIENT_IsRemoteStepActive(client) != 0) return 1;
         BTLV_EFFECT_StartEffect(args[0]);
         (*state)++;
     } else {
@@ -5829,7 +5829,7 @@ int BTL_CLIENT_StepPlayMonSimpleEffect(BtlClient *client, int *state, u32 *args)
 
     monSlot = BTL_MAIN_GetViewPosOfSlot(client->main, (u8)args[0]);
     if (*state == 0) {
-        if (BTL_CLIENT_IsMainStepActive(client) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) != 0) {
             return 1;
         }
         if (BTL_MAIN_CheckSceneOff((struct BtlMain *)client->main) == 0) {
@@ -5854,7 +5854,7 @@ int BTL_CLIENT_CmdSwapViewPositions(struct BtlClient *client, int *seq, u32 *arg
     int viewPosB;
 
     if (*seq == 0) {
-        if (BTL_CLIENT_IsMainStepActive(client) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) != 0) {
             return 1;
         }
         viewPosA = BTL_MAIN_GetViewPosOfSlot(client->main, (u8)args[0]);
@@ -5900,7 +5900,7 @@ int BTL_CLIENT_CmdShowStatusPanel(struct BtlClient *client, int *seq, u32 *args)
     position = BTL_MAIN_GetTrainerSlotOfPoke(client->main, client->side, (u8)args[0]);
     switch (*seq) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive(client) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(client) != 0) {
             return 1;
         }
         BTLV_CORE_ShowPortrait(client->view, position, 1);

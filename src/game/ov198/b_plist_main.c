@@ -59,7 +59,7 @@
  *   KEY_GetCont  0x0203630C  arm
  *   KEY_GetTrg  0x020362DC  arm
  *   TOUCHPANEL_GetTrg  0x02035C60  arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   PRINTSYS_QUE_IsFinished 0x0201C6B4 thumb
  *   PRINTSYS_QUE_Clear 0x0201C6EC thumb
  *   WIPE_SYS_ExeEnd 0x020221B8 thumb
@@ -1219,7 +1219,7 @@ u32 B_PLIST_MAIN_RefreshAndState16(struct B_PlistWork *p)
 
 u32 B_PLIST_MAIN_ClearPrintStream(struct B_PlistWork *p)
 {
-    BMP_MENUWORK_DrawWindowBorder((void *)(p->win[1].handle), 0);
+    BMP_MENUWORK_ClearWindowBorder((void *)(p->win[1].handle), 0);
     return 4;
 }
 
@@ -1264,7 +1264,7 @@ int B_PLIST_MAIN_HandleSkipKey(struct B_PlistWork *p)
     if (B_PLIST_MAIN_CheckCancel(p)==1) return 0x1f;
     if ((KEY_GetTrg()&3)!=0 || TOUCHPANEL_GetTrg()==1) {
         if (p->flag2193==1) {
-            BMP_MENUWORK_DrawWindowBorder(p->win[1].handle,0);
+            BMP_MENUWORK_ClearWindowBorder(p->win[1].handle,0);
             p->flag2193=0;
         }
         return p->nextState;
@@ -2026,7 +2026,7 @@ int B_PLIST_MAIN_ConfirmSwap(struct B_PlistWork *p)
 
 int B_PLIST_MAIN_EndSwap(struct B_PlistWork *p)
 {
-    BMP_MENUWORK_DrawWindowBorder(p->win[1].handle, 0);
+    BMP_MENUWORK_ClearWindowBorder(p->win[1].handle, 0);
     B_PLIST_DRAW_PrintHeader10(p);
     B_PLIST_DRAW_ShowSubWindow(p);
     return 8;

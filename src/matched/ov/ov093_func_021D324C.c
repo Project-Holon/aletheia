@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BTL_MAIN_GetTrainerSlotOfPoke  0x021B8D8C  thumb  ov093
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTL_SIDE_GetPokeByIdThunk  0x021B9934  thumb  ov093
  *   BTL_POKEPARAM_SetAbility  0x021D66D0  thumb  ov093
  *   BTLV_CORE_ShowPortrait  0x021EA768  thumb  ov093
@@ -25,7 +25,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern int BTL_MAIN_GetTrainerSlotOfPoke(void *p, void *a, u32 b);
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern u8 *BTL_SIDE_GetPokeByIdThunk(char *p, int i);
 struct QJ;
 extern void BTL_POKEPARAM_SetAbility(struct QJ *p, u32 v);
@@ -43,7 +43,7 @@ int BTL_CLIENT_StepSetAbilityWithPopup(u32 *a, int *b, u32 *c)
     s = BTL_MAIN_GetTrainerSlotOfPoke((void *)a[0], (void *)a[1], u);
     switch (*b) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive((u8 *)a) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive((u8 *)a) != 0) {
             BTL_POKEPARAM_SetAbility((struct QJ *)BTL_SIDE_GetPokeByIdThunk((char *)a[1], u), c[1]);
             return 1;
         }

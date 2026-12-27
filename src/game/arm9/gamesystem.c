@@ -36,7 +36,7 @@
  *   GAME_COMM_Delete  0x02026250  thumb
  *   ZONEDATA_Exit  0x02013A48  thumb
  *   GAME_BEACON_Setup     0x020267BC  thumb
- *   PALANM_StopTimer     0x02021438  thumb
+ *   PALANM_StopPlayTimer     0x02021438  thumb
  *   GAME_DATA_IsWalkCountEnabled  0x02012A24  thumb
  *   UI_SetFrameRate  0x02035614  arm
  *   GAME_DATA_IncWalkCount  0x020129FC  thumb
@@ -46,7 +46,7 @@
  *   GAME_DATA_GetBgmInfo  0x02012A30  thumb
  *   FIELD_SOUND_SYSTEM_Update  0x02028A14  thumb
  *   ISS_SYS_Update  0x0202B500  thumb
- *   PALANM_UpdateTimer  0x02021464  thumb
+ *   PALANM_UpdatePlayTimer  0x02021464  thumb
  *   GFL_NET_ERR_ShowScreen  0x0200F7B8  thumb
  *   FIELDMAP_IsReady     0x02188BE8  thumb  ov021
  *   PROCSYS_Delete  0x0203133C  arm
@@ -638,7 +638,7 @@ void GAMESYSTEM_Setup(struct GameSystem *gameSystem, u16 heapId, struct GameInit
 {
     GAMESYSTEM_Init(gameSystem, heapId, initParam);
     GAME_BEACON_Setup(gameSystem->gameData);
-    PALANM_StopTimer();
+    PALANM_StopPlayTimer();
 }
 
 /*
@@ -649,7 +649,7 @@ void GAMESYSTEM_Setup(struct GameSystem *gameSystem, u16 heapId, struct GameInit
  *   +0034  bl GAME_EVENT_Control   -> pkt_02012380
  *   +003A  bl GAME_COMM_Update   -> pkt_0202627C
  *   +0052  bl ISS_SYS_Update   -> pkt_0202B500
- *   +0058  bl PALANM_UpdateTimer   -> pkt_02021464
+ *   +0058  bl PALANM_UpdatePlayTimer   -> pkt_02021464
  *
  * Each reports `no witness outside 02011FCC..02012060`, i.e. the only branch
  * anywhere in the image reaching them is the call in this function, so the
@@ -682,7 +682,7 @@ int GAMESYSTEM_Main(struct GameSystem *gameSystem)
     gameSystem->procStatus = PROCSYS_Main(gameSystem->procSys);
     FIELD_SOUND_SYSTEM_Update(GAME_DATA_GetBgmInfo(gameSystem->gameData));
     ISS_SYS_Update(gameSystem->issSystem);
-    PALANM_UpdateTimer((u8 *)gameSystem->gameData);
+    PALANM_UpdatePlayTimer((u8 *)gameSystem->gameData);
     if (GAME_DATA_IsWalkCountEnabled(gameSystem->gameData) != 0)
         UI_SetFrameRate(0x3c);
     if (gameSystem->procStatus == 2 || gameSystem->procStatus == 0)
@@ -719,7 +719,7 @@ void GAMESYSTEM_UpdateAutoComm(struct GameSystem *gameSystem)
 /*
  * The tail of the packet's small table walkers: two loads off the
  * _GPowerState tables and one store, 18 bytes, every relocation a label outside
- * the range.  It re-verified EXACT after GPOWER_ClearType and GPOWER_GetSelectedMinutesLeft were
+ * the range.  It re-verified EXACT after GPOWER_ClearType and GPOWER_GetSelectedSecondsLeft were
  * filed in pkt_02010EEC (the same two tables), so the entry is a chain payoff.
  *
  * Verified with:

@@ -16,7 +16,7 @@ typedef struct PartnerCandidates PartnerCandidates;
 #include "../types.h"
 
 void SCRCMD_FillPartnerCandidates(struct GameSystem *gameSystem, int language, u32 mode);
-void SCRCMD_CollectPartnersByLanguage(struct WifiHistory *history, PartnerCandidates *out, u32 language, u32 mode);
+void SCRCMD_CollectPartnersByNation(struct WifiHistory *history, PartnerCandidates *out, u32 language, u32 mode);
 u8 SCRCMD_GetPartnerCandidateHistoryIndex(PartnerCandidates *candidates, u32 index);
 int SCRCMD_GetPartnerGreetingMessage(struct WordSet *wordSet, struct GameSystem *gameSystem, PartnerCandidates *candidates, int index, u32 variant);
 int SCRCMD_CalcPartnerGreetingIndex(int outfitVariant, u32 trainerId, u32 tier, int variant, int isSpecialLanguage);
@@ -30,7 +30,7 @@ int SCRCMD_SetWifiHistoryGreetingSet(struct ScriptVm *vm, struct ScrcmdWork *cmd
 int SCRCMD_GetWifiHistoryGreetingSet(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_FillPartnerCandidatesFromScript(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 int SCRCMD_GetPartnerGreetingMessageFromScript(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
-int SCRCMD_HasPlayerLanguage(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
+int SCRCMD_HasPlayerNation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork);
 /* END mkheaders: generated region */
 
 #endif

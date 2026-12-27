@@ -1,7 +1,7 @@
 /*
  * file:     net_system.c
  * unit:     yes
- * function: GFL_NET_SYSTEM_SetDebugByte, GFL_NET_SYSTEM_InitRecvState, GFL_NET_SYSTEM_GetSendSize, GFL_NET_SYSTEM_InitWork, GFL_NET_SYSTEM_ResetBuffers, GFL_NET_SYSTEM_ResetRecvBuffer, GFL_NET_SYSTEM_InitDevice, GFL_NET_SYSTEM_SetDeviceOption, GFL_NET_SYSTEM_RecvCallback, GFL_NET_SYSTEM_ConnectDevice, GFL_NET_SYSTEM_ParentConnectHook, GFL_NET_SYSTEM_ChildConnectHook, GFL_NET_SYSTEM_StartParent, GFL_NET_SYSTEM_StartBeaconScan, GFL_NET_SYSTEM_StartAutoSearch, GFL_NET_SYSTEM_SetDeviceMode, GFL_NET_SYSTEM_ConnectToParent, GFL_NET_SYSTEM_FreeWork, GFL_NET_SYSTEM_FreeWorkIfAuto, GFL_NET_SYSTEM_ResetMachineBuffer, GFL_NET_SYSTEM_Main, GFL_NET_SYSTEM_ResetAll, GFL_NET_SYSTEM_PackSendData, GFL_NET_SYSTEM_SendParentData, GFL_NET_SYSTEM_SendWireless, GFL_NET_SYSTEM_SendWifi, GFL_NET_SYSTEM_RecvData, GFL_NET_SYSTEM_RecvParentCallback, GFL_NET_SYSTEM_SendIrc, GFL_NET_SYSTEM_SendMP, GFL_NET_SYSTEM_SendMPParent, GFL_NET_SYSTEM_CheckAllChildRecv, GFL_NET_SYSTEM_ClearChildRecv, GFL_NET_SYSTEM_UpdateMPParent, GFL_NET_SYSTEM_RecvChildData, GFL_NET_SYSTEM_RecvParentData, GFL_NET_SYSTEM_SendCallback, GFL_NET_SYSTEM_SendEndCallback, GFL_NET_SYSTEM_BuildSendPacket, GFL_NET_SYSTEM_SetSendQueue, GFL_NET_SYSTEM_GetChildRingDataSize, GFL_NET_SYSTEM_GetParentRingDataSize, GFL_NET_SYSTEM_DispatchRecv, GFL_NET_SYSTEM_ProcessRecvRing, GFL_NET_SYSTEM_ProcessParentRecv, GFL_NET_SYSTEM_ProcessChildRecv, GFL_NET_SYSTEM_IsConnectMember, GFL_NET_SYSTEM_GetConnectNum, GFL_NET_SYSTEM_IsDeviceReady, GFL_NET_SYSTEM_GetCurrentAid, GFL_NET_SYSTEM_GetChildBitmap, GFL_NET_SYSTEM_IsError, GFL_NET_SYSTEM_CheckError, GFL_NET_SYSTEM_IsSendQueueEntry, GFL_NET_SYSTEM_IsSendQueueEmpty, GFL_NET_SYSTEM_SetNoChildError, GFL_NET_SYSTEM_SetWaitMode, GFL_NET_SYSTEM_SetError, GFL_NET_SYSTEM_ResetError, GFL_NET_SYSTEM_SetNoSend, GFL_NET_SYSTEM_IsSendEnable, GFL_NET_SYSTEM_ClampNetId
+ * function: GFL_NET_SYSTEM_SetDebugByte, GFL_NET_SYSTEM_InitRecvState, GFL_NET_SYSTEM_GetSendSize, GFL_NET_SYSTEM_InitWork, GFL_NET_SYSTEM_ResetBuffers, GFL_NET_SYSTEM_ResetRecvBuffer, GFL_NET_SYSTEM_InitDevice, GFL_NET_SYSTEM_SetDeviceOption, GFL_NET_SYSTEM_RecvCallback, GFL_NET_SYSTEM_ConnectDevice, GFL_NET_SYSTEM_ParentConnectHook, GFL_NET_SYSTEM_ChildConnectHook, GFL_NET_SYSTEM_StartParent, GFL_NET_SYSTEM_StartBeaconScan, GFL_NET_SYSTEM_StartAutoSearch, GFL_NET_SYSTEM_SetDeviceMode, GFL_NET_SYSTEM_ConnectToParent, GFL_NET_SYSTEM_FreeWork, GFL_NET_SYSTEM_FreeWorkIfAuto, GFL_NET_SYSTEM_ResetMachineBuffer, GFL_NET_SYSTEM_Main, GFL_NET_SYSTEM_ResetAll, GFL_NET_SYSTEM_PackSendData, GFL_NET_SYSTEM_SendParentData, GFL_NET_SYSTEM_SendWireless, GFL_NET_SYSTEM_SendIrc, GFL_NET_SYSTEM_RecvData, GFL_NET_SYSTEM_RecvParentCallback, GFL_NET_SYSTEM_SendWifi, GFL_NET_SYSTEM_SendMP, GFL_NET_SYSTEM_SendMPParent, GFL_NET_SYSTEM_CheckAllChildRecv, GFL_NET_SYSTEM_ClearChildRecv, GFL_NET_SYSTEM_UpdateMPParent, GFL_NET_SYSTEM_RecvChildData, GFL_NET_SYSTEM_RecvParentData, GFL_NET_SYSTEM_SendCallback, GFL_NET_SYSTEM_SendEndCallback, GFL_NET_SYSTEM_BuildSendPacket, GFL_NET_SYSTEM_SetSendQueue, GFL_NET_SYSTEM_GetChildRingDataSize, GFL_NET_SYSTEM_GetParentRingDataSize, GFL_NET_SYSTEM_DispatchRecv, GFL_NET_SYSTEM_ProcessRecvRing, GFL_NET_SYSTEM_ProcessParentRecv, GFL_NET_SYSTEM_ProcessChildRecv, GFL_NET_SYSTEM_IsConnectMember, GFL_NET_SYSTEM_GetConnectNum, GFL_NET_SYSTEM_IsDeviceReady, GFL_NET_SYSTEM_GetCurrentAid, GFL_NET_SYSTEM_GetChildBitmap, GFL_NET_SYSTEM_IsError, GFL_NET_SYSTEM_CheckError, GFL_NET_SYSTEM_IsSendQueueEntry, GFL_NET_SYSTEM_IsSendQueueEmpty, GFL_NET_SYSTEM_SetNoChildError, GFL_NET_SYSTEM_SetWaitMode, GFL_NET_SYSTEM_SetError, GFL_NET_SYSTEM_ResetError, GFL_NET_SYSTEM_SetNoSend, GFL_NET_SYSTEM_IsSendEnable, GFL_NET_SYSTEM_ClampNetId
  * address:  0x02037224
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -103,7 +103,7 @@
  *   GFL_NET_GetInitParam 0x0203D798 arm
  *   GFL_NET_IRC_WIRELESS_IsActive 0x0203DA4C arm
  *   GFL_NET_IRC_WIRELESS_AddMacAddress 0x0203DAC4 arm
- *   GFL_NET_COMMAND_GetHeaderSize  0x0203A634  arm
+ *   GFL_NET_COMMAND_CheckDestMask  0x0203A634  arm
  *   GFL_NET_COMMAND_CallCommand  0x0203A770  arm
  *   GFL_NET_COMMAND_IsCommandValid  0x0203A7EC  arm
  *   GFL_NET_COMMAND_IsHugeCommand  0x0203A804  arm
@@ -231,13 +231,13 @@ void GFL_NET_SYSTEM_SendParentData(void);
 
 void GFL_NET_SYSTEM_SendWireless(void);
 
-void GFL_NET_SYSTEM_SendWifi(void);
+void GFL_NET_SYSTEM_SendIrc(void);
 
 u32 GFL_NET_SYSTEM_RecvData(u32 netId, u8 *packet, u32 length);
 
 void GFL_NET_SYSTEM_RecvParentCallback(u8 *buffer, u32 size);
 
-void GFL_NET_SYSTEM_SendIrc(void);
+void GFL_NET_SYSTEM_SendWifi(void);
 
 void GFL_NET_SYSTEM_SendMP(void);
 
@@ -886,9 +886,9 @@ int GFL_NET_SYSTEM_Main(void)
     if (initParam->init.bMPMode == 0 && (initParam->init.bNetType == 0 || initParam->init.bNetType == 5)) {
         GFL_NET_SYSTEM_SendWireless();
     } else if ((u8)(initParam->init.bNetType + 0xfd) <= 1) {
-        GFL_NET_SYSTEM_SendWifi();
-    } else if ((u8)(initParam->init.bNetType + 0xff) <= 1) {
         GFL_NET_SYSTEM_SendIrc();
+    } else if ((u8)(initParam->init.bNetType + 0xff) <= 1) {
+        GFL_NET_SYSTEM_SendWifi();
     } else {
         GFL_NET_SYSTEM_SendMP();
         GFL_NET_SYSTEM_ProcessParentRecv();
@@ -1052,10 +1052,10 @@ fail:
  * callee-saved register on the transfer value.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendWifi.c \
- *       --func GFL_NET_SYSTEM_SendWifi --addr 0x0203802C --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendIrc.c \
+ *       --func GFL_NET_SYSTEM_SendIrc --addr 0x0203802C --cc 1.1p1 --arm
  */
-void GFL_NET_SYSTEM_SendWifi(void)
+void GFL_NET_SYSTEM_SendIrc(void)
 {
     GFLNetSession *session;
     void (*resetLink)(void);
@@ -1185,10 +1185,10 @@ void GFL_NET_SYSTEM_RecvParentCallback(u8 *buffer, u32 size)
  * returns non-zero.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendIrc.c \
- *       --func GFL_NET_SYSTEM_SendIrc --addr 0x02038298 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendWifi.c \
+ *       --func GFL_NET_SYSTEM_SendWifi --addr 0x02038298 --cc 1.1p1 --arm
  */
-void GFL_NET_SYSTEM_SendIrc(void)
+void GFL_NET_SYSTEM_SendWifi(void)
 {
     GFLNetSession *session;
     u32 childSendSize;
@@ -1751,7 +1751,7 @@ void GFL_NET_SYSTEM_ProcessRecvRing(NetRingBuff *ring, s32 senderID, u8 *buf, st
             cursor->commandOption = GFL_NET_RING_BUFF_ReadByte(ring);
         }
         savedReadPos = ring->readPos;
-        if (GFL_NET_COMMAND_IsHugeCommand(command) && GFL_NET_COMMAND_GetHeaderSize(cursor->commandOption)) {
+        if (GFL_NET_COMMAND_IsHugeCommand(command) && GFL_NET_COMMAND_CheckDestMask(cursor->commandOption)) {
             if (cursor->dest == 0)
                 cursor->dest = GFL_NET_COMMAND_GetHugeBuffer(command, cursor->senderID, cursor->totalSize);
             dest = cursor->dest + cursor->copied;
@@ -1759,7 +1759,7 @@ void GFL_NET_SYSTEM_ProcessRecvRing(NetRingBuff *ring, s32 senderID, u8 *buf, st
             dest = buf;
             cursor->dest = buf;
         }
-        if (!GFL_NET_COMMAND_GetHeaderSize(cursor->commandOption))
+        if (!GFL_NET_COMMAND_CheckDestMask(cursor->commandOption))
             dest = 0;
         if (!GFL_NET_COMMAND_IsHugeCommand(command))
             len = GFL_NET_RING_BUFF_Read(ring, buf, cursor->remaining, cursor->remaining);
@@ -1783,7 +1783,7 @@ void GFL_NET_SYSTEM_ProcessRecvRing(NetRingBuff *ring, s32 senderID, u8 *buf, st
             return;
         if (GFL_NET_COMMAND_IsHugeCommand(command))
             return;
-        if (!GFL_NET_COMMAND_GetHeaderSize(cursor->commandOption))
+        if (!GFL_NET_COMMAND_CheckDestMask(cursor->commandOption))
             return;
         cursor->remaining += (u16)len;
         ring->readPos = savedReadPos;

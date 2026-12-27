@@ -24,10 +24,10 @@
  *   ZUKAN_DETAIL_VOICE_SetNumberDigits 0x021C2DE0 thumb ov208
  *   ZUKAN_DETAIL_VOICE_CreateWaveformWindow 0x021C35DC thumb ov208
  *   func_021BC758 0x021BC758 thumb ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeIn 0x021BC718 thumb ov208
+ *   ZUKAN_DETAIL_COMMON_SetBlack 0x021BC718 thumb ov208
  *   ZUKAN_DETAIL_COMMON_SetBrightnessFull 0x021BC4F4 thumb ov208
  *   ZUKAN_DETAIL_VOICE_SetActorsNormalMode 0x021C3AA8 thumb ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeOut 0x021BC6D8 thumb ov208
+ *   ZUKAN_DETAIL_COMMON_StartFadeIn 0x021BC6D8 thumb ov208
  *   func_021BDAD0 0x021BDAD0 thumb ov208
  *   ZUKAN_DETAIL_TOUCHBAR_SetMode 0x021BDAAC thumb ov208
  *   func_021BDAD4 0x021BDAD4 thumb ov208
@@ -39,7 +39,7 @@
  *   func_021BE844 0x021BE844 thumb ov208
  *   ZUKAN_DETAIL_COMMON_IsFadeBusy 0x021BC6C8 thumb ov208
  *   func_021BDBA0 0x021BDBA0 thumb ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeOutAlt 0x021BC6F8 thumb ov208
+ *   ZUKAN_DETAIL_COMMON_StartFadeOut 0x021BC6F8 thumb ov208
  *   func_021BE854 0x021BE854 thumb ov208
  *   ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled 0x021BDAE8 thumb ov208
  *   ZUKAN_DETAIL_VOICE_RestoreBgm 0x021C2BF4 thumb ov208
@@ -85,10 +85,10 @@ extern struct Ov208Win *func_021BC844(u16,u32,u8,u8,u8);
 extern void ZUKAN_DETAIL_VOICE_SetNumberDigits(void *,u8 *,void *,int,u16);
 extern void ZUKAN_DETAIL_VOICE_CreateWaveformWindow(u16 *,u8 *,int);
 extern void func_021BC758(struct Ov208PalFade *);
-extern void ZUKAN_DETAIL_COMMON_StartFadeIn(char *p);
+extern void ZUKAN_DETAIL_COMMON_SetBlack(char *p);
 extern void ZUKAN_DETAIL_COMMON_SetBrightnessFull(int flag, int *p);
 extern void ZUKAN_DETAIL_VOICE_SetActorsNormalMode(void *,u8 *,int);
-extern void ZUKAN_DETAIL_COMMON_StartFadeOut(char *p);
+extern void ZUKAN_DETAIL_COMMON_StartFadeIn(char *p);
 extern int func_021BDAD0(struct Ov208Fade *);
 extern void ZUKAN_DETAIL_TOUCHBAR_SetMode(struct Ov208Scene *,u32,u32,u32);
 extern void func_021BDAD4(struct Ov208Fade *,int);
@@ -100,7 +100,7 @@ extern void func_021BE82C(struct Ov208Icon *,int);
 extern void func_021BE844(struct Ov208Icon *);
 extern int ZUKAN_DETAIL_COMMON_IsFadeBusy(char *p);
 extern void func_021BDBA0(struct Ov208Scene *);
-extern void ZUKAN_DETAIL_COMMON_StartFadeOutAlt(char *p);
+extern void ZUKAN_DETAIL_COMMON_StartFadeOut(char *p);
 extern void func_021BE854(struct Ov208Icon *);
 extern void ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled(char *p, int v);
 extern void ZUKAN_DETAIL_VOICE_RestoreBgm(void *unused, char *p, void *a2);
@@ -153,7 +153,7 @@ int ZUKAN_DETAIL_VOICE_Main(void *unused,int *seq,u16 *heap,u8 *p,int key)
         ZUKAN_DETAIL_VOICE_SetNumberDigits(heap,p,(void *)key,0,0);
         ZUKAN_DETAIL_VOICE_CreateWaveformWindow(heap,p,key);
         func_021BC758((struct Ov208PalFade *)W(0xc8));
-        ZUKAN_DETAIL_COMMON_StartFadeIn((char *)W(0xc8));
+        ZUKAN_DETAIL_COMMON_SetBlack((char *)W(0xc8));
         break;
     case 1:
         *seq=2;
@@ -163,7 +163,7 @@ int ZUKAN_DETAIL_VOICE_Main(void *unused,int *seq,u16 *heap,u8 *p,int key)
         break;
     case 2:
         *seq=3;
-        ZUKAN_DETAIL_COMMON_StartFadeOut((char *)W(0xc8));
+        ZUKAN_DETAIL_COMMON_StartFadeIn((char *)W(0xc8));
         if(func_021BDAD0(scene)!=2){
             ZUKAN_DETAIL_TOUCHBAR_SetMode(scene,0,2,func_021BC3BC((char *)key)>1);
             func_021BDAD4(scene,0);
@@ -185,7 +185,7 @@ int ZUKAN_DETAIL_VOICE_Main(void *unused,int *seq,u16 *heap,u8 *p,int key)
     case 4:
         if(W(0xcc)!=0){
             *seq=5;
-            ZUKAN_DETAIL_COMMON_StartFadeOutAlt((char *)W(0xc8));
+            ZUKAN_DETAIL_COMMON_StartFadeOut((char *)W(0xc8));
             func_021BE854(icon);
             if(W(0xcc)==2)ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled(scene,0);
             ZUKAN_DETAIL_VOICE_RestoreBgm(heap,(char *)p,(void *)key);

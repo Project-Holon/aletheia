@@ -129,7 +129,7 @@ struct BtlPokeParam {
     u16 baseAbility;                    /* 0x16 */
     u8 level;                           /* 0x18 */
     u8 partyIndex;                      /* 0x19 battle-wide id of the Pokemon */
-    u8 genderRatio;                     /* 0x1a */
+    u8 baseAttack;                     /* 0x1a */
     u8 baseForm : 5;                    /* 0x1b form to restore after the battle */
     u8 isTransformed : 1;
     u8 illusionActive : 1;

@@ -16,7 +16,7 @@
  *   BMP_WIN_ClearScreen  0x020456F8  arm
  *   BMP_WIN_GetBgLayer  0x02045730  arm
  *   func_02041B6C  0x02041B6C  arm
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   APP_TASKMENU_WIN_Delete  0x02028148  thumb
  *   func_02045EC0  0x02045EC0  arm
  *   APP_TASKMENU_WIN_Create  0x02027FEC  thumb
@@ -47,7 +47,7 @@ struct U16Vec;
 extern void BMP_WIN_ClearScreen(struct Descriptor *d);
 extern u8 BMP_WIN_GetBgLayer(struct Descriptor *p);
 extern void func_02041B6C(u32 bit);
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 extern void APP_TASKMENU_WIN_Delete(u8 *p);
 extern void *func_02045EC0(struct MsgBank *bank, u32 index);
 extern u32 APP_TASKMENU_WIN_Create(u32 a0, u32 a1, u32 a2, u32 a3, u8 a4, u16 a5);
@@ -77,7 +77,7 @@ void CTVT_CALL_UpdatePrompt(void *ctx, u8 *st)
             struct Prompt p = {0};
 
             func_02041B6C(func_021BCEF8_show(((struct Obj00543 *)st)->f2C));
-            BMP_MENUWORK_DrawWindowBorder((void *)(((struct Obj00543 *)st)->f2C), 1);
+            BMP_MENUWORK_ClearWindowBorder((void *)(((struct Obj00543 *)st)->f2C), 1);
             if (((struct Obj00543 *)st)->f1C != 0) {
                 APP_TASKMENU_WIN_Delete((u8 *)(((struct Obj00543 *)st)->f1C));
                 ((struct Obj00543 *)st)->f1C = 0;
@@ -94,7 +94,7 @@ void CTVT_CALL_UpdatePrompt(void *ctx, u8 *st)
             struct Prompt p = {0};
 
             func_02041B6C(func_021BCEF8_show(((struct Obj00543 *)st)->f2C));
-            BMP_MENUWORK_DrawWindowBorder((void *)(((struct Obj00543 *)st)->f2C), 1);
+            BMP_MENUWORK_ClearWindowBorder((void *)(((struct Obj00543 *)st)->f2C), 1);
             if (((struct Obj00543 *)st)->f1C != 0) {
                 APP_TASKMENU_WIN_Delete((u8 *)(((struct Obj00543 *)st)->f1C));
                 ((struct Obj00543 *)st)->f1C = 0;

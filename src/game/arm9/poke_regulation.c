@@ -1,7 +1,7 @@
 /*
  * file:     poke_regulation.c
  * unit:     yes
- * function: POKE_REGULATION_IsInSpeciesTable, POKE_REGULATION_CheckPokemon, POKE_REGULATION_CheckSelection, POKE_REGULATION_CheckPartyUsable, POKE_REGULATION_CheckPokemonFlags, POKE_REGULATION_CheckParty, POKE_REGULATION_AdjustLevel, POKE_REGULATION_AdjustPartyLevels, POKE_REGULATION_ResetPartyNicknames, POKE_REGULATION_Load, POKE_REGULATION_LoadInto, POKE_REGULATION_BuildPartySizeLine, POKE_REGULATION_BuildLevelLine, POKE_REGULATION_GetBannedSpeciesLine, POKE_REGULATION_GetSpeciesClauseLine, POKE_REGULATION_GetItemClauseLine, POKE_REGULATION_GetBattleModeLine, POKE_REGULATION_CreateText, POKE_REGULATION_DeleteText, POKE_REGULATION_FindValidOrder, POKE_REGULATION_CheckOrder, POKE_REGULATION_NextOrder, POKE_REGULATION_GetDataSize
+ * function: POKE_REGULATION_IsInSpeciesTable, POKE_REGULATION_CheckPokemon, POKE_REGULATION_CheckSelection, POKE_REGULATION_CheckPartyUsable, POKE_REGULATION_CheckPokemonFlags, POKE_REGULATION_CheckParty, POKE_REGULATION_AdjustLevel, POKE_REGULATION_AdjustPartyLevels, POKE_REGULATION_ResetPartyNicknames, POKE_REGULATION_Load, POKE_REGULATION_LoadInto, POKE_REGULATION_BuildPartySizeLine, POKE_REGULATION_BuildLevelLine, POKE_REGULATION_GetBannedSpeciesLine, POKE_REGULATION_GetSpeciesClauseLine, POKE_REGULATION_GetItemClauseLine, POKE_REGULATION_GetShooterLine, POKE_REGULATION_CreateText, POKE_REGULATION_DeleteText, POKE_REGULATION_FindValidOrder, POKE_REGULATION_CheckOrder, POKE_REGULATION_NextOrder, POKE_REGULATION_GetDataSize
  * address:  0x02019D84
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -58,7 +58,7 @@ struct RegulationText {
     struct MsgBank *bank;
     struct Strbuf  *labels[6];
     struct Strbuf  *lines[6];
-    u8              battleMode;
+    u8              shooterMode;
 };
 
 /* Builds one rule line: (regulation, word set, text, scratch, heap). */
@@ -132,7 +132,7 @@ struct Strbuf *POKE_REGULATION_GetSpeciesClauseLine(const struct Regulation *reg
 
 struct Strbuf *POKE_REGULATION_GetItemClauseLine(const struct Regulation *reg, struct WordSet *wordSet, struct RegulationText *text, struct Strbuf *scratch, u16 heapId);
 
-struct Strbuf *POKE_REGULATION_GetBattleModeLine(const struct Regulation *reg, struct WordSet *wordSet, struct RegulationText *text, struct Strbuf *scratch, u16 heapId);
+struct Strbuf *POKE_REGULATION_GetShooterLine(const struct Regulation *reg, struct WordSet *wordSet, struct RegulationText *text, struct Strbuf *scratch, u16 heapId);
 
 struct RegulationText *POKE_REGULATION_CreateText(const struct Regulation *reg, struct WordSet *wordSet, u16 heapId, u32 battleMode);
 
@@ -709,16 +709,16 @@ struct Strbuf *POKE_REGULATION_GetItemClauseLine(const struct Regulation *reg, s
     return MSGDATA_AllocString(text->bank, messageId);
 }
 
-struct Strbuf *POKE_REGULATION_GetBattleModeLine(const struct Regulation *reg, struct WordSet *wordSet, struct RegulationText *text, struct Strbuf *scratch, u16 heapId)
+struct Strbuf *POKE_REGULATION_GetShooterLine(const struct Regulation *reg, struct WordSet *wordSet, struct RegulationText *text, struct Strbuf *scratch, u16 heapId)
 {
     u32 messageId;
-    u8 battleMode = text->battleMode;
+    u8 shooterMode = text->shooterMode;
 
-    if (battleMode == 1) {
+    if (shooterMode == 1) {
         messageId = 0x16;
     } else {
         messageId = 0x17;
-        if (battleMode != 0)
+        if (shooterMode != 0)
             messageId = 0x16;
     }
     return MSGDATA_AllocString(text->bank, messageId);
@@ -742,9 +742,9 @@ struct RegulationText *POKE_REGULATION_CreateText(const struct Regulation *reg, 
     scratch = STRBUF_Create(0x40, heapId);
     regulationMode = reg->shooter;
     if (regulationMode == 2)
-        text->battleMode = battleMode;
+        text->shooterMode = battleMode;
     else
-        text->battleMode = regulationMode;
+        text->shooterMode = regulationMode;
     for (i = 0; i < 6; i++) {
         text->labels[i] = MSGDATA_AllocString(text->bank, i);
         text->lines[i] = POKE_REGULATION_LineFns[i](reg, wordSet, text, scratch, heapId);

@@ -8,7 +8,7 @@
  * symbols:
  *   NNSi_SndStrmStopIfSetup  0x02073AB4  arm
  *   func_0209C2B0  0x0209C2B0  arm
- *   NNSi_SndWaveOutAllocSlot  0x020729C0  arm
+ *   NNSi_SndWaveOutAllocAlarm  0x020729C0  arm
  *   SND_SetupChannelPcm  0x02089660  arm
  *   SND_SetupAlarm  0x02089540  arm
  *   NNS_FndAppendListObject  0x020604AC  arm
@@ -21,7 +21,7 @@
  *
  * The sound object's start: tear down a running instance, size the per-slot
  * buffer (func_0209C2B0 is the divide), claim a hardware channel through
- * NNSi_SndWaveOutAllocSlot (negative = none, answer 0), set up one PCM channel per slot
+ * NNSi_SndWaveOutAllocAlarm (negative = none, answer 0), set up one PCM channel per slot
  * byte at +0x54 with its buffer address recorded in gSndStrmChannels, arm the timer
  * SND_SetupAlarm with the callback NNSi_SndStrmTimerCallback (a 16-byte tail-call leaf,
  * filed EXACT alongside this so the pool word has a `matched` witness), link
@@ -62,7 +62,7 @@ extern u8 gSndStrmList[];
 
 extern void NNSi_SndStrmStopIfSetup(struct SndObj *o);
 extern u32  func_0209C2B0(u32 a, s32 b);
-extern s32  NNSi_SndWaveOutAllocSlot(void);
+extern s32  NNSi_SndWaveOutAllocAlarm(void);
 extern void SND_SetupChannelPcm(u32 chan, int fmt, u32 data, int loopmode,
                           int a, int b, int vol, int pan, u32 period, int e);
 extern void SND_SetupAlarm(s32 chan, u32 a, u32 b, void (*cb)(void *), void *arg);
@@ -86,7 +86,7 @@ int NNS_SndStrmSetup(struct SndObj *o, int fmt, u32 base, u32 len,
     o->f30 = size;
     if (fmt == 1) size >>= 1;
     period = func_0209C2B0(rate * size, frames);
-    o->f48 = NNSi_SndWaveOutAllocSlot();
+    o->f48 = NNSi_SndWaveOutAllocAlarm();
     if (o->f48 < 0) return 0;
     for (i = 0; i < o->f50; i++) {
         u8 slot = o->f54[i];

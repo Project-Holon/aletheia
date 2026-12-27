@@ -14,7 +14,7 @@
  *
  * sdk:      taskSound (libdwcutil.TWL.HYB.a sound.o, static)
  * Task callback DWCi_SNDlInit (DWCi_SNDlInit) registers: a tail call to
- * NNS_SndBoot.
+ * NNS_SndMain.
  *
  * symbols:
  *   DWCi_HEAPlAllocEx  0x021D6414  arm  ov016
@@ -34,7 +34,7 @@
  *   DWCi_HEAPlFree_  0x021D6438  arm  ov016
  *   NNS_SndHandleSetVolume  0x02072F34  arm  arm9
  *   NNS_SndHandleSetTrackPitch  0x02073018  arm  arm9
- *   NNS_SndBoot  0x02072758  arm
+ *   NNS_SndMain  0x02072758  arm
  *   NNS_SndHandleStopSeq  0x02072E7C  arm  arm9
  *   NNS_SndArcPlayerStartSeqArc  0x02075618  arm  arm9
  */
@@ -142,5 +142,5 @@ void DWCi_SNDlStop(void)
 
 void taskSound(void * unused0, void * unused1)
 {
-    NNS_SndBoot();
+    NNS_SndMain();
 }

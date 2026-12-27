@@ -89,7 +89,7 @@
  *   G3D_SYSTEM_Init 0x02046440 arm
  *   BG_SYS_EnableBg0WithPriority 0x0204044C arm
  *   BMP_WIN_Init 0x02045088 arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   d_02185F18 0x02185F18 data ov219 a4
  *   BMP_WIN_Exit  0x020450C8  arm
  *   G3D_SYSTEM_Exit  0x02046788  arm
@@ -150,7 +150,7 @@
  *   BMP_MENULIST_Create 0x0201FF30 thumb
  *   BMP_MENULIST_ResetCursorTile 0x02020CF8 thumb
  *   d_02185F7C 0x02185F7C data a4
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_MENULIST_Delete 0x0202020C thumb
  *   BMP_MENUWORK_Delete 0x0201F868 thumb
  *   WORDSET_SetSlotFromMsgE7 0x0201F048 thumb
@@ -469,7 +469,7 @@ extern void BG_SYS_Create(unsigned),BG_SYS_SetGraphicsMode(struct DispConfig *);
 #undef G3D_SYSTEM_Init
 extern void G3D_SYSTEM_Init(unsigned,unsigned,unsigned,unsigned,u16,unsigned,void (*)(void));
 #endif
-extern void BG_SYS_EnableBg0WithPriority(unsigned),BMP_WIN_Init(unsigned),BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_EnableBg0WithPriority(unsigned),BMP_WIN_Init(unsigned),BG_SYS_DispOn(void);
 extern void BG_SYS_Delete(void);
 #include "../arm9/gfl_heap_wrap.h"
 extern u32 NATION_AREA_GetAreaListArcMember(u32),NATION_AREA_GetNationIdByIndex(u32);
@@ -1043,7 +1043,7 @@ void BEACON_DETAIL_InitGraphics(unsigned heap)
     struct DispConfig cfg=d_02185F18;
     BG_SYS_Create(heap);BG_SYS_SetGraphicsMode(&cfg);
     G3D_SYSTEM_Init(0,3,0,2,0,heap,0);
-    BG_SYS_EnableBg0WithPriority(1);BMP_WIN_Init(heap);BG_SYS_ResetSubDisplay();
+    BG_SYS_EnableBg0WithPriority(1);BMP_WIN_Init(heap);BG_SYS_DispOn();
 }
 
 /*
@@ -1600,7 +1600,7 @@ void BEACON_DETAIL_CreateMenuItemsFromIds(char *p,const unsigned char *descripto
 }
 #endif
 
-void BEACON_DETAIL_CloseMenu(u8*p){BMP_MENUWORK_DrawWindowBorder(*(void* *)&((BeaconDetailWork *)p)->bmp18,0);BMP_WIN_Delete((struct BmpWin *)(*(struct Descriptor* *)&((BeaconDetailWork *)p)->bmp18));BMP_MENULIST_Delete((struct BmpMenuList *)(*(struct BmpMenuList* *)&((BeaconDetailWork *)p)->menuList),0,0);BMP_MENUWORK_Delete(*(void* *)&((BeaconDetailWork *)p)->menuWork);}
+void BEACON_DETAIL_CloseMenu(u8*p){BMP_MENUWORK_ClearWindowBorder(*(void* *)&((BeaconDetailWork *)p)->bmp18,0);BMP_WIN_Delete((struct BmpWin *)(*(struct Descriptor* *)&((BeaconDetailWork *)p)->bmp18));BMP_MENULIST_Delete((struct BmpMenuList *)(*(struct BmpMenuList* *)&((BeaconDetailWork *)p)->menuList),0,0);BMP_MENUWORK_Delete(*(void* *)&((BeaconDetailWork *)p)->menuWork);}
 
 /*
  * prototype: 457B0 heap input is explicitly narrowed to u16 in original;
@@ -1645,7 +1645,7 @@ void BEACON_DETAIL_DrawEntryDetail(char *p,unsigned key,unsigned member)
 void BEACON_DETAIL_CloseDetailWin(char *p)
 {
     void **q = &((BeaconDetailWork *)p)->bmp40;
-    BMP_MENUWORK_DrawWindowBorder(*q, 0);
+    BMP_MENUWORK_ClearWindowBorder(*q, 0);
     BMP_WIN_Delete(*q);
 }
 

@@ -12,7 +12,7 @@
  * MI_CpuFill8 0x02082BCC arm
  * BG_SYS_ClearGraphicsMemory 0x0204335C arm
  * BG_SYS_SetLcdSwap 0x0204363C arm
- * BG_SYS_ResetSubDisplay 0x0204361C arm
+ * BG_SYS_DispOn 0x0204361C arm
  * BG_SYS_SetVramBanks 0x020433E0 arm
  * IRC_COMPATIBLE_MENU_InitSprites 0x021B7AB4 thumb ov102
  * IRC_COMPATIBLE_MENU_VBlankTask 0x021B78FC thumb ov102
@@ -23,7 +23,7 @@
 extern void MI_CpuFill8(void *,int,unsigned);
 extern void BG_SYS_ClearGraphicsMemory(unsigned);
 extern void BG_SYS_SetLcdSwap(unsigned);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 struct DispVram;
 extern void BG_SYS_SetVramBanks(const struct DispVram *c);
 extern void IRC_COMPATIBLE_MENU_InitSprites(void *,const void *,unsigned);
@@ -38,7 +38,7 @@ void IRC_COMPATIBLE_MENU_InitDisplay(char *p,unsigned b) {
  *(volatile unsigned *)0x04001000 &= ~0xe000;
  BG_SYS_ClearGraphicsMemory(0);
  BG_SYS_SetLcdSwap(0);
- BG_SYS_ResetSubDisplay();
+ BG_SYS_DispOn();
  BG_SYS_SetVramBanks((const struct DispVram *)IRC_COMPATIBLE_MENU_VramBankConfig);
  IRC_COMPATIBLE_MENU_InitSprites(p,IRC_COMPATIBLE_MENU_VramBankConfig,b);
  ((struct Obj22140 *)p)->f90=func_020056A0(IRC_COMPATIBLE_MENU_VBlankTask,p,0);

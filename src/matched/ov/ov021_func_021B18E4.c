@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_FLDMMDL_AddPartyFollowerMmdl
+ * function: SCRCMD_FLDMMDL_AddNpcMmdl
  * address:  0x021B18E4
  * packet:   pkt_ov021_021B18E4
  * region:   ov021
@@ -41,7 +41,7 @@ u32 EVENTDATA_SYSTEM_GetNpcHeaders(u8 *p);
 int FLDMMDL_AddMmdlHeaderById(int a, int b, int c, int d, void *e, int f);
 void FLDMMDL_OnMoveBitMovePause(void *a0);
 
-int SCRCMD_FLDMMDL_AddPartyFollowerMmdl(int a, int b)
+int SCRCMD_FLDMMDL_AddNpcMmdl(int a, int b)
 {
     void *r4;
     int r5;

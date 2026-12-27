@@ -15,7 +15,7 @@
  *   BTL_MAIN_PokeIdToClientIdThunk  0x021B8DDC  thumb  ov093
  *   BTL_SERVER_FLOW_GetClientIdBySide  0x021C8300  thumb  ov093
  *   BTL_MAIN_GetOwnLanePos  0x021B8C38  thumb  ov093
- *   BTL_MAIN_IsBackRowPos  0x021B99F0  thumb  ov093
+ *   BTL_MAIN_IsMiddleLanePos  0x021B99F0  thumb  ov093
  *   BTL_SERVER_FLOW_GetPokeIdAtFieldIndex  0x021C8020  thumb  ov093
  *   BTL_SERVER_FLOW_AllocCmdRecord  0x021C88A4  thumb  ov093
  *   BTL_SERVER_FLOW_InitMsgRecord  0x021C8838  thumb  ov093
@@ -29,7 +29,7 @@ extern int BTL_SERVER_FLOW_GetRule(int *p);
 extern u8 BTL_MAIN_PokeIdToClientIdThunk(u32 x);
 extern u32 BTL_SERVER_FLOW_GetClientIdBySide(int *p, u8 k);
 extern u8 BTL_MAIN_GetOwnLanePos(u32 flags, u32 v);
-extern u32 BTL_MAIN_IsBackRowPos(u32 x);
+extern u32 BTL_MAIN_IsMiddleLanePos(u32 x);
 extern int BTL_SERVER_FLOW_GetPokeIdAtFieldIndex(void *p, int k);
 extern void *BTL_SERVER_FLOW_AllocCmdRecord(char *p, int a, int b);
 extern void BTL_SERVER_FLOW_InitMsgRecord(void *l, int a, int b);
@@ -55,7 +55,7 @@ void HAND_WAZA_AllySwitchSwapPositions(int a, u8 *b, int c)
         }
         break;
     case 2:
-        if (BTL_MAIN_IsBackRowPos(x) == 0) {
+        if (BTL_MAIN_IsMiddleLanePos(x) == 0) {
             k = BTL_MAIN_GetOwnLanePos(x, 0);
             if (k == x)
                 k = BTL_MAIN_GetOwnLanePos(x, 2);

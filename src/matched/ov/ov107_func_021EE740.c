@@ -21,8 +21,8 @@
  *   GFL_USE_CancelChangeAndPlayBgm 0x02005D90 thumb
  *   UI_SetKeepAwakeFlagsGlobal 0x02034F84 arm
  *   MB_COMM_SYS_VBlank 0x021EEEAC thumb ov107
- *   MB_COMM_SYS_VBlankRefreshBg 0x021EEEB4 thumb ov107
- *   MB_COMM_SYS_VBlankRefreshBgStandalone 0x021EEEF8 thumb ov107
+ *   MB_COMM_SYS_VBlankScrollBg 0x021EEEB4 thumb ov107
+ *   MB_COMM_SYS_VBlankScrollBgStandalone 0x021EEEF8 thumb ov107
  *   gMbParentUi 0x021F6EA0 data a4
  */
 #include "../include/Obj00057.h"
@@ -48,8 +48,8 @@ extern int func_02005654(int,int);
 extern void GFL_USE_CancelChangeAndPlayBgm(u32,u16);
 extern void UI_SetKeepAwakeFlagsGlobal(u32);
 extern void MB_COMM_SYS_VBlank(void);
-extern void MB_COMM_SYS_VBlankRefreshBg(void);
-extern void MB_COMM_SYS_VBlankRefreshBgStandalone(void);
+extern void MB_COMM_SYS_VBlankScrollBg(void);
+extern void MB_COMM_SYS_VBlankScrollBgStandalone(void);
 extern struct Counter gMbParentUi;
 void MB_COMM_SYS_Init(u8 *p) {
  p[0x25]=0;
@@ -71,8 +71,8 @@ void MB_COMM_SYS_Init(u8 *p) {
   *(u16 *)(((u8 *)&gMbParentUi)+2)=0;
  }
  ((struct Obj00057 *)p)->f4=func_020056A0((u32)MB_COMM_SYS_VBlank,(u32)p,8);
- if(!p[0x28]) func_02005654((int)MB_COMM_SYS_VBlankRefreshBg,0);
- else { func_02005654((int)MB_COMM_SYS_VBlankRefreshBgStandalone,0); GFL_USE_CancelChangeAndPlayBgm(1154,0xffff); }
+ if(!p[0x28]) func_02005654((int)MB_COMM_SYS_VBlankScrollBg,0);
+ else { func_02005654((int)MB_COMM_SYS_VBlankScrollBgStandalone,0); GFL_USE_CancelChangeAndPlayBgm(1154,0xffff); }
  ((struct Obj00057 *)p)->f1C=0;
  ((struct Obj00057 *)p)->f44=0;
  ((struct Obj00057 *)p)->f48=0;

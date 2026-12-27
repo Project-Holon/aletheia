@@ -17,7 +17,7 @@
  *
  * 116 bytes, three functions: the setter, the 28-byte leaf that clears the
  * same flag, and the four-byte `bx lr` stub the card task is handed as a
- * callback (src/pending/GFL_NET_STATE_EndDevice.c passes it at 0x0203C00C).
+ * callback (src/pending/GFL_NET_STATE_StartAutoSearch.c passes it at 0x0203C00C).
  *
  * The two leaves carry no label in the generated listing - neither saves `lr`
  * - so this range used to stop at 0x0203BF9C with an `EXACT*`, the inferred

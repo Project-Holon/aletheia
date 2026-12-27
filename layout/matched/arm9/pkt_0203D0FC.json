@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "GFL_NET_EndDeviceWrapper",
+   "name": "GFL_NET_StartAutoSearch",
    "address": "0x0203D0FC",
    "kind": "game",
    "region": "arm9",

@@ -19,7 +19,7 @@ typedef struct SymbolKey SymbolKey;
 
 int SCRCMD_SYMBOL_StartViewEvent(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_SYMBOL_ApplyLinkRecord(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_SYMBOL_SelectObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_SYMBOL_RemoveObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_SYMBOL_MoveObjectEntryToPairedBand(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_SYMBOL_SetObjectPokemonWord(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_SYMBOL_GetState(ScriptVm *vm, ScrcmdWork *cmdWork);

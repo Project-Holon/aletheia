@@ -35,7 +35,7 @@ TouchBarButton *TOUCHBAR_GetButton(TouchBar *bar, unsigned int buttonId);
 void TOUCHBAR_LoadGfx(TouchBarGfx *gfx, u8 bgLayer, u32 screen, u32 bgPlttTarget, u32 iconSet, u8 bgPlttSlot, u8 actorPlttSlot, u32 skipBgGfx, u32 heapId);
 void TOUCHBAR_FreeGfx(TouchBarGfx *gfx);
 int TOUCHBAR_GetGfxWord(const TouchBarGfx *gfx, int index);
-void TOUCHBAR_LoadCharToBg(void *arc, u32 fileId, u32 bgLayer, u32 tileOffset, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 dstX, u8 dstY, u8 dstWidth, u8 dstHeight, u8 plttSlot, u32 loadMode, u32 heapId);
+void TOUCHBAR_LoadScreenToBg(void *arc, u32 fileId, u32 bgLayer, u32 tileOffset, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 dstX, u8 dstY, u8 dstWidth, u8 dstHeight, u8 plttSlot, u32 loadMode, u32 heapId);
 void TOUCHBAR_InitButton(TouchBarButton *button, struct Unit *actorSys, const TouchBarGfx *gfx, const TouchBarButtonDef *def, u32 screen, u16 heapId);
 void TOUCHBAR_FreeButton(TouchBarButton *button);
 int TOUCHBAR_PollButtonPress(TouchBarButton *button);

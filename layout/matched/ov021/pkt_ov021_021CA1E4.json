@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BSUBWAY_SCR_LoadPartyCopy",
+   "name": "BSUBWAY_SCR_CopyBattleBoxMembers",
    "address": "0x021CA1E4",
    "kind": "game",
    "region": "ov021",

@@ -24,7 +24,7 @@
  *   BMP_WIN_TransferChars 0x02045334 arm
  *   BTLV_SCU_InitMsgWinFade 0x021ED76C thumb ov093
  *   BTLV_SCU_InitMonSlots 0x021ED930 thumb ov093
- *   BTLV_SCU_InitNamePlates 0x021EDB3C thumb ov093
+ *   BTLV_SCU_InitAbilityPlates 0x021EDB3C thumb ov093
  *   BG_SYS_PushTile 0x020409B4 arm
  *   func_02040588 0x02040588 arm
  *   BG_SYS_SetMainPlaneVisible 0x020434DC arm
@@ -61,7 +61,7 @@ extern void BMP_Clear(struct CharBuf *buf, u8 value);
 extern void BMP_WIN_TransferChars(struct Descriptor *d);
 extern void BTLV_SCU_InitMsgWinFade(struct S *s, int a);
 extern void BTLV_SCU_InitMonSlots(char *s);
-extern void BTLV_SCU_InitNamePlates(struct S *s, char *a1);
+extern void BTLV_SCU_InitAbilityPlates(struct S *s, char *a1);
 extern void BG_SYS_PushTile(u32 index);
 extern void func_02040588(unsigned char which, unsigned char enable);
 extern void BG_SYS_SetMainPlaneVisible(u32 mask, u32 enable);
@@ -94,7 +94,7 @@ void BTLV_SCU_SetupDisplay(u8 *p)
     ((struct Obj00970 *)p)->fC = BMP_WIN_GetBmp(((struct Obj00970 *)p)->f8);
     BTLV_SCU_InitMsgWinFade((struct S *)(p + 0x154), (int)(((struct Obj00970 *)p)->f0));
     BTLV_SCU_InitMonSlots((char *)p);
-    BTLV_SCU_InitNamePlates((struct S *)p, ((struct Obj00970 *)p)->f14);
+    BTLV_SCU_InitAbilityPlates((struct S *)p, ((struct Obj00970 *)p)->f14);
     BG_SYS_PushTile(1);
     BG_SYS_PushTile(2);
     BG_SYS_PushTile(3);

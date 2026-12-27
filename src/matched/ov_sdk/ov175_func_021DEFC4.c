@@ -11,10 +11,10 @@
  *
  * symbols:
  *   wsGetServiceUrl  0x021E22E4  arm  ov175
- *   scCleanupServiceUrl  0x021DFE20  arm  ov175
+ *   scGetServiceUrl  0x021DFE20  arm  ov175
  *   DWC_GHTTPCleanupRootCAList  0x021BF540  arm  ov114
  *
- * Build/teardown pair: wsGetServiceUrl (ov175) and scCleanupServiceUrl, each
+ * Build/teardown pair: wsGetServiceUrl (ov175) and scGetServiceUrl, each
  *  *  separated by a 0x021BF540 (ov114) step -- the overlay re-arms its state
  *  *  between the two halves.
  */
@@ -22,13 +22,13 @@
 typedef signed int     s32;
 extern s32 wsGetServiceUrl(void);
 extern int DWC_GHTTPCleanupRootCAList(void);
-extern void scCleanupServiceUrl(void);
+extern void scGetServiceUrl(void);
 
 void DWCi_ScCleanupRootCAList(void)
 {
     wsGetServiceUrl();
     DWC_GHTTPCleanupRootCAList();
-    scCleanupServiceUrl();
+    scGetServiceUrl();
     DWC_GHTTPCleanupRootCAList();
 }
 

@@ -17,7 +17,7 @@
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   SYMBOL_SAVE_GetBlock  0x0200E0B0  thumb
  *   GAMESYSTEM_GetGameComm  0x02012138  thumb
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   SYMBOL_MAP_GetSymbolIndex  0x021673C4  thumb  ov010
  *   SYMBOL_MAP_GetGroup  0x021673A8  thumb  ov010
  *   INTRUDE_COMM_GetWorkIfRunning  0x02158344  thumb  ov010
@@ -581,7 +581,7 @@ int SYMBOL_MAP_GetSelection(void *gameSystem, u32 *outSymbolIndex, u32 *outSymbo
     gameData = GAMESYSTEM_GetGameData(gameSystem);
     saveData = SYMBOL_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData));
     comm = (void *)GAMESYSTEM_GetGameComm(gameSystem);
-    if (INTRUDE_COMM_GetPartnerSlot(comm, gameData) == 4) {
+    if (INTRUDE_COMM_GetVisitedIntrudeId(comm, gameData) == 4) {
         *outSymbolIndex = SYMBOL_MAP_GetSymbolIndex(saveData);
         *outSymbolGroup = SYMBOL_MAP_GetGroup(saveData);
         return 1;
@@ -626,7 +626,7 @@ u8 *SYMBOL_MAP_GetSelectionGrid(void *gameSystem) {
  * derive 530 from the held 0x1DC; a constant local did not change the schedule.
  * Twin search: grep -rl -E "SYMBOL_MAP_GetEntryPage|SYMBOL_MAP_GetSymbolIndex|SYMBOL_MAP_GetGroup" src/matched src/pending
  * (hits ov010 02166434, 021673C4, 021673A8, 0216749C, ov011 02174D5C); ov010 02166434 has
- * the same front half and was the shape source. Callees return real types: INTRUDE_COMM_GetPartnerSlot u8,
+ * the same front half and was the shape source. Callees return real types: INTRUDE_COMM_GetVisitedIntrudeId u8,
  * GAME_DATA_GetSymbolMapFlag int, SYMBOL_MAP_GetEntryPage u16, SYMBOL_MAP_GetSymbolIndex/A8 u8, GFL_HEAP_Alloc void *.
  */
 SymbolMapLinkRecord *SYMBOL_MAP_CreateLinkRecord(u16 heapId, void *gameSystem, u32 *outStart)
@@ -642,7 +642,7 @@ SymbolMapLinkRecord *SYMBOL_MAP_CreateLinkRecord(u16 heapId, void *gameSystem, u
     gameData = GAMESYSTEM_GetGameData(gameSystem);
     saveData = SYMBOL_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData));
     comm = (void *)GAMESYSTEM_GetGameComm(gameSystem);
-    if (INTRUDE_COMM_GetPartnerSlot(comm, gameData) == 4) {
+    if (INTRUDE_COMM_GetVisitedIntrudeId(comm, gameData) == 4) {
         page = GAME_DATA_GetSymbolMapFlag(gameData);
         record = GFL_HEAP_Alloc(heapId, sizeof(SymbolMapLinkRecord), 1, g_SymbolMapFileName, 0x1C9);
         *outStart = SYMBOL_MAP_GetEntryPage((struct Entry32 *)saveData, (struct Entry32 *)record->entries, 20, page, &count);

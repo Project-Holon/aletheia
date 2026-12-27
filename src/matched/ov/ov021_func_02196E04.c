@@ -15,7 +15,7 @@
  *   IRCBATTLEMENU_SetSeq  0x02196034  thumb  ov021
  *   IRCBATTLEMENU_CreateButtonWindows  0x0219630C  thumb  ov021
  *   IRCBATTLEMENU_LoadSubBgScreen  0x021966B0  thumb  ov021
- *   IRCBATTLEMENU_CreateSubMenuActors  0x021973A0  thumb  ov021
+ *   IRCBATTLEMENU_CreatePartyMenuActors  0x021973A0  thumb  ov021
  *   IRCBATTLEMENU_TouchCallback  0x0219649C  thumb  ov021
  *   IRCBATTLEMENU_TouchPartyMenu  0x02196D94  thumb  ov021
  *   IRCBATTLEMENU_SeqUpdateTouchParty  0x02196D88  thumb  ov021
@@ -38,7 +38,7 @@ struct Rec8 { u32 a; u32 b; };
 extern void IRCBATTLEMENU_SetSeq(u8 *p, void *fn, u32 n);
 extern void IRCBATTLEMENU_CreateButtonWindows(u32 a, void *b, u8 *c, void *d, u32 e, u32 f);
 extern void IRCBATTLEMENU_LoadSubBgScreen(u8 *p, u32 n);
-extern void IRCBATTLEMENU_CreateSubMenuActors(u8 *p);
+extern void IRCBATTLEMENU_CreatePartyMenuActors(u8 *p);
 struct Cb;
 extern void IRCBATTLEMENU_TouchCallback(void *a, int b, struct Cb *c);
 extern int IRCBATTLEMENU_TouchPartyMenu(u32 v, u8 *p);
@@ -52,7 +52,7 @@ void IRCBATTLEMENU_SeqSetupPartyMenu(u8 *p)
 {
     struct Rec8 loc = sPartyMenuMsgIds;
 
-    IRCBATTLEMENU_CreateSubMenuActors(p);
+    IRCBATTLEMENU_CreatePartyMenuActors(p);
     IRCBATTLEMENU_LoadSubBgScreen(p, 0xD);
     IRCBATTLEMENU_CreateButtonWindows(2, &loc, p, sKindMenuWinDescs, 0, 0);
     ((struct Obj00093 *)p)->f24 = BUTTON_MAN_Create(sPartyMenuTouchRects, (int)IRCBATTLEMENU_TouchCallback, (int)p, ((struct Obj00093 *)p)->f10);

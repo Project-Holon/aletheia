@@ -139,7 +139,7 @@
  *   ARC_UTIL_UploadPaletteFromArchiveWhole  0x02049B40  arm
  *   BMP_MENUWORK_LoadCharAndPltt  0x0201F5BC  thumb
  *   TALKMSGWIN_ReloadFrameGraphics  0x02195588  thumb  ov021
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   BMP_MENUWORK_GetPlttFileId  0x0201F548  thumb  arm9
  *   MSG_SPEED_GetWait  0x02012FFC  thumb  arm9
  *   MSG_SPEED_GetWaitForSpeed  0x02013080  thumb  arm9
@@ -2507,7 +2507,7 @@ struct BmpWin *FIELD_MSGBG_CreateWindow(int frame, int unusedHeapId, int x, int 
 
 int FIELD_MSGBG_DeleteWindow(struct BmpWin *bmpWin)
 {
-    BMP_MENUWORK_DrawWindowBorder(bmpWin, 0);
+    BMP_MENUWORK_ClearWindowBorder(bmpWin, 0);
     return BMP_WIN_Delete(bmpWin);
 }
 

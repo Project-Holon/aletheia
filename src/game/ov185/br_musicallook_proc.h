@@ -22,7 +22,7 @@ void BR_POKESEARCH_RefreshTask(struct BrUtilTask *task,int *state,struct BrPokeS
 void BR_POKESEARCH_EnterListTask(struct BrUtilTask *task,int *state,struct BrPokeSearchWork *work);
 void BR_POKESEARCH_ChangePageTask(struct BrUtilTask *task,int *state,struct BrPokeSearchWork *work);
 void BR_POKESEARCH_ChangeCategoryTask(struct BrUtilTask *task,int *state,struct BrPokeSearchWork *work);
-void BR_POKESEARCH_CreateSidebar(struct BrPokeSearchWork *work, struct BrDownloadOwner *owner);
+void BR_POKESEARCH_CreateScene(struct BrPokeSearchWork *work, struct BrDownloadOwner *owner);
 void BR_POKESEARCH_ShowBg(struct BrPokeSearchWork *work,struct BrDownloadOwner *owner);
 void BR_POKESEARCH_CreateDetail(struct BrPokeSearchWork *work,struct BrDownloadOwner *owner);
 void BR_POKESEARCH_DestroyDetail(struct BrPokeSearchWork *work,struct BrDownloadOwner *owner);

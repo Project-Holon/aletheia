@@ -11,15 +11,15 @@
  *
  * symbols:
  *   BG_SYS_GetScreenSizeInTiles  0x020422D4  arm
- *   BG_SYS_DrawTileRegion  0x02040F84  arm
+ *   BG_SYS_GetSourceMapEntryIndex  0x02040F84  arm
  *
  * The halfword sibling of BG_SYS_BlitPixels: copies a cw x ch block of u16
  * source cells into a linear w-wide screen buffer at dx/dy.  mode 0 clips
  * each row and cell with u8-wrapped coordinates and skips (the source row
  * index itself is the unwrapped sy + y); any other mode clips with plain
  * int sums, stops at the first miss, and indexes the source through
- * BG_SYS_DrawTileRegion.  Closed in wave 11 with the same declarations as
- * BG_SYS_BlitPixels (ch, sw, sh are u8 stack parameters; BG_SYS_DrawTileRegion takes
+ * BG_SYS_GetSourceMapEntryIndex.  Closed in wave 11 with the same declarations as
+ * BG_SYS_BlitPixels (ch, sw, sh are u8 stack parameters; BG_SYS_GetSourceMapEntryIndex takes
  * u8 w/h; `u8 w, h;` puts w at sp+0x1d) and the loop counters declared
  * `u8 y, x;`.
  */
@@ -35,7 +35,7 @@ struct Screen {
 };
 
 extern void BG_SYS_GetScreenSizeInTiles(u32 mode, u8 *a, u8 *b);
-extern u16 BG_SYS_DrawTileRegion(u32 x, u32 y, u8 w, u32 h);
+extern u16 BG_SYS_GetSourceMapEntryIndex(u32 x, u32 y, u8 w, u32 h);
 
 void BG_SYS_BlitTilesEx(struct Screen *s, u8 dx, u8 dy, u8 cw, u8 ch,
                    const u16 *src, u8 sx, u8 sy, u8 sw, u8 sh, u8 mode)
@@ -66,7 +66,7 @@ void BG_SYS_BlitTilesEx(struct Screen *s, u8 dx, u8 dy, u8 cw, u8 ch,
             for (x = 0; x < cw; x++) {
                 if (dx + x >= w || sx + x >= sw)
                     break;
-                dst[dx + x + w * (dy + y)] = src[BG_SYS_DrawTileRegion((u8)(sx + x), (u8)(sy + y), sw, (u8)sh)];
+                dst[dx + x + w * (dy + y)] = src[BG_SYS_GetSourceMapEntryIndex((u8)(sx + x), (u8)(sy + y), sw, (u8)sh)];
             }
         }
     }

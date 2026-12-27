@@ -1,5 +1,5 @@
 /*
- * function: GSYNC_MENU_UpdateCursorAnimFromKeys
+ * function: GSYNC_MENU_UpdateWirelessAnim
  * address: 0x021D4C4C
  * packet: pkt_ov123_021D4C4C
  * region: ov123
@@ -14,7 +14,7 @@
 typedef unsigned int u32;
 typedef unsigned char  u8;
 extern void GSYNC_MENU_SetCursorAnimIfChanged(u8 *p, int v);
-void GSYNC_MENU_UpdateCursorAnimFromKeys(char *p)
+void GSYNC_MENU_UpdateWirelessAnim(char *p)
 {
     u32 keys = ((struct Obj05360 *)p)->f278;
     if (keys != ((struct Obj05360 *)p)->f27C) {

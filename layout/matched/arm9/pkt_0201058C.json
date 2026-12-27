@@ -161,7 +161,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GPOWER_GetMinutesLeftByType",
+   "name": "GPOWER_GetSecondsLeftByType",
    "address": "0x02010EC0",
    "kind": "game",
    "region": "arm9",

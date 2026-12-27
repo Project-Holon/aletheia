@@ -47,7 +47,7 @@
  *   G3_MultMtx33  0x0207D934  arm
  *   G3X_GetVectorMtx  0x0207DCC8  arm
  *   G3_LoadMtx43  0x0207D8E0  arm
- *   NNS_G3dGeResetGX  0x0206DE88  arm
+ *   NNS_G3dGetCurrentMtx  0x0206DE88  arm
  *   NNS_G3dGlb                   0x02148B4C  data
  */
 #include "nns_g3d_sbc_types.h"
@@ -1278,7 +1278,7 @@ void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *pRS, u32 opt)
                 u32 arg = 2;
                 NNS_G3dGeBufferOP_N(0x10, &arg, 1);
             }
-            NNS_G3dGeResetGX(0, &n);
+            NNS_G3dGetCurrentMtx(0, &n);
             {
                 u32 arg = 3;
                 NNS_G3dGeBufferOP_N(0x10, &arg, 1);
@@ -1325,7 +1325,7 @@ void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *pRS, u32 opt)
         MtxFx44 clip;
         u32 timing;
 
-        NNS_G3dGeResetGX(&m, 0);
+        NNS_G3dGetCurrentMtx(&m, 0);
         {
             u32 arg = 30;
             NNS_G3dGeBufferOP_N(0x13, &arg, 1);

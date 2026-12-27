@@ -123,7 +123,7 @@
  *   GAMESYSTEM_CallProc  0x020120B4  thumb
  *   GAMESYSTEM_GetProcStatus  0x020120F0  thumb
  *   d_02172548     0x02172548  data  ov010  a4
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   FIELD_SOUND_SYSTEM_StartPushOrFadeOutAndPlayTask  0x02029BCC  thumb
  *   FIELDMAP_GetEncount  0x02188CE8  thumb  ov021
  *   EFFECT_ENCOUNT_ConsumeSpot  0x021AAABC  thumb  ov021
@@ -1173,7 +1173,7 @@ int NAMEIN_SETUP_RunSceneEvent(struct GameEvent *event, int *state, void *workPt
     FieldMap *fieldMap = work->fieldMap;
     switch (*state) {
     case 0:
-        GAME_EVENT_CallEvent(event, EVENT_FIELD_PROCLINK_CreateAnimEvent(gameSystem, fieldMap));
+        GAME_EVENT_CallEvent(event, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(gameSystem, fieldMap));
         (*state)++;
         break;
     case 1:

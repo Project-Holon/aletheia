@@ -24,7 +24,7 @@
  *   BTLV_EFFECT_TimerStart  0x021F84E8  thumb  ov094
  *   BTLV_EFFECT_TimerSetVisible  0x021F8504  thumb  ov094
  *   BTL_CLIENT_StoreMonParam  0x021CDECC  thumb  ov093
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTL_CLIENT_GetCounterTarget  0x021D3FA8  thumb  ov093
  *   BTLV_CORE_ShowCounterValue  0x021EAEA8  thumb  ov093
  */
@@ -42,7 +42,7 @@ extern u16 BTL_MAIN_GetLimitTimeGame(struct Q3 *p);
 extern void BTLV_EFFECT_TimerStart(int a, int b);
 extern void BTLV_EFFECT_TimerSetVisible(u32 a, u32 b, u32 c);
 extern void BTL_CLIENT_StoreMonParam(u8 *p);
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern u16 BTL_CLIENT_GetCounterTarget(u8 *p);
 extern void BTLV_CORE_ShowCounterValue(u8 *p, int v);
 
@@ -70,7 +70,7 @@ int BTL_CLIENT_StepOpenBattleWindow(u8 *p, int *st)
             }
         }
         BTL_CLIENT_StoreMonParam(p);
-        if (BTL_CLIENT_IsMainStepActive(p) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive(p) != 0) {
             BTLV_CORE_ShowCounterValue(((struct Obj01689 *)p)->f54, (u16)((u32)BTL_CLIENT_GetCounterTarget(p + 0x18)));
         }
         return 1;

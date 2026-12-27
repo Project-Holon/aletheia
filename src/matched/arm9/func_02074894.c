@@ -16,7 +16,7 @@
  * answers -1.
  *
  * PINNED ../2.0/sp2, the same pin three cluster siblings carry
- * (NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmAlarmHandler). docs/notes/NNS_SndHeapSaveState.c.txt
+ * (NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmPreSleepCallback). docs/notes/NNS_SndHeapSaveState.c.txt
  * recorded this exact C as a 30-byte DIFF (76 vs 80) under dsi/1.1p1 and listed
  * six rejected respellings of the tail. The residue was never in the C: 1.1p1
  * shares the constant 0 between NNS_FndFreeByStateToFrmHeap's second argument and the `-1`

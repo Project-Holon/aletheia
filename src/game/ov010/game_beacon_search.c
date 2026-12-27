@@ -43,7 +43,7 @@
  *   GAME_COMM_RequestExit  0x0202640C  thumb
  *   NET_WHPIPE_ReleaseEntry  0x02177BF4  thumb  ov014
  *   WIH_DWC_TickTimers  0x02010498  thumb
- *   GFL_NET_EndDeviceWrapper  0x0203D0FC  arm
+ *   GFL_NET_StartAutoSearch  0x0203D0FC  arm
  *   GFL_NET_GetScanResultMac  0x0203CF3C  arm
  *   GAME_BEACON_ReceiveInfo  0x02026A60  thumb
  *   NET_WHPIPE_GetEntryKind  0x02178098  thumb ov014
@@ -373,7 +373,7 @@ GameBeaconSearchTarget *GAME_BEACON_SEARCH_PollScanResult(GameBeaconSearchWork *
         return 0;
     }
     if (work->state == 1) {
-        GFL_NET_EndDeviceWrapper(0);
+        GFL_NET_StartAutoSearch(0);
         work->state = 2;
         return 0;
     }

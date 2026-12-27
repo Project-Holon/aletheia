@@ -17,7 +17,7 @@
  *   BTLV_SCD_PushTask  0x06899E48  thumb  ov095
  *   BTLV_SCD_OpenActionMenuStep  0x0689A030  thumb  ov095
  *   BTLV_SCD_WaitActionTouchStep  0x0689A76C  thumb  ov095
- *   BTLV_SCD_WaitBackTouchStep  0x0689A84C  thumb  ov095
+ *   BTLV_SCD_WaitFingerDemoStep  0x0689A84C  thumb  ov095
  */
 
 typedef unsigned char u8;
@@ -39,7 +39,7 @@ typedef struct Obj {
 struct Q;
 extern int BTLV_SCD_OpenActionMenuStep(int unused, u8 *p);
 extern int BTLV_SCD_WaitActionTouchStep(int *st, u8 *s);
-extern int BTLV_SCD_WaitBackTouchStep(u32 unused, u32 p);
+extern int BTLV_SCD_WaitFingerDemoStep(u32 unused, u32 p);
 extern void BTLV_SCD_PushTask(struct Q *p, void *a, void *b);
 
 void BTLV_SCD_StartActionMenu(Obj *o, int a, u8 b, u8 c, int d)
@@ -58,5 +58,5 @@ void BTLV_SCD_StartActionMenuBackOnly(Obj *o, int a, u8 b, int c)
     o->f70 = c;
     o->f98 = 0;
     o->f8b = b;
-    BTLV_SCD_PushTask((struct Q *)o, BTLV_SCD_OpenActionMenuStep, (void (*)(void))BTLV_SCD_WaitBackTouchStep);
+    BTLV_SCD_PushTask((struct Q *)o, BTLV_SCD_OpenActionMenuStep, (void (*)(void))BTLV_SCD_WaitFingerDemoStep);
 }

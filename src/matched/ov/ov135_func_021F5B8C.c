@@ -16,7 +16,7 @@
  *   WORLDTRADE_BOX_CanRemoveMon  0x021F6BA4  thumb
  *   WORLDTRADE_BOX_GetPartyMon  0x021F6B40  thumb
  *   WORLDTRADE_BOX_MonMatchesRequest  0x021F6CDC  thumb
- *   WORLDTRADE_ADAPTER_CreateMonFromBox  0x022025E4  thumb
+ *   WORLDTRADE_ADAPTER_SetSlotMonNickname  0x022025E4  thumb
  *   WORLDTRADE_BOX_PrintMessage  0x021F663C  thumb
  *   WORLDTRADE_SetNextState  0x021F4E98  thumb
  *   CLACT_RestartActorAnim  0x0204B9A0  arm  arm9
@@ -68,7 +68,7 @@ extern int WORLDTRADE_BOX_GetMonTradeState(void *party, void *save, int box, int
 extern int WORLDTRADE_BOX_CanRemoveMon(void *party, void *save, int box, int slot);
 extern void *WORLDTRADE_BOX_GetPartyMon(void *party, void *save, int box, int slot);
 extern int WORLDTRADE_BOX_MonMatchesRequest(void *mon, void *want);
-extern void WORLDTRADE_ADAPTER_CreateMonFromBox(u32 a, u32 b, u32 c);
+extern void WORLDTRADE_ADAPTER_SetSlotMonNickname(u32 a, u32 b, u32 c);
 extern void WORLDTRADE_BOX_PrintMessage(u8 *p, u32 b, u32 c, u32 d, u32 e, u32 sel);
 extern void WORLDTRADE_SetNextState(u8 *p, u32 a, u32 b);
 
@@ -90,7 +90,7 @@ void WORLDTRADE_BOX_SelectMonForRequest(Work *p)
         mon = WORLDTRADE_BOX_GetPartyMon(p->ctx->party, p->ctx->save, p->box, p->slot);
         if (WORLDTRADE_BOX_MonMatchesRequest(mon, p->list[p->sel].want) != 0) {
             if (WORLDTRADE_BOX_CanRemoveMon(p->ctx->party, p->ctx->save, p->box, p->slot) != 0) {
-                WORLDTRADE_ADAPTER_CreateMonFromBox((u32)p->msg, 0, (u32)mon);
+                WORLDTRADE_ADAPTER_SetSlotMonNickname((u32)p->msg, 0, (u32)mon);
                 WORLDTRADE_BOX_PrintMessage((u8 *)p, 0x12, 1, 0, 0xF0F, 0);
                 WORLDTRADE_SetNextState((u8 *)p, 3, 9);
                 GFL_USE_PlaySeDefaultVolume(0x54C);

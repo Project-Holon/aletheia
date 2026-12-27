@@ -1,7 +1,7 @@
 /*
  * file:     spl_emitter.c
  * unit:     yes
- * function: SPL_EMITTER_DeleteAll, SPL_EMITTER_DeleteEmitter, SPL_EMITTER_CreateEmitterWithCallback, SPL_EMITTER_CreateEmitter, SPL_EMITTER_DrawAll, SPL_EMITTER_UpdateAll, SPL_EMITTER_AllocPlttVramDefault, SPL_EMITTER_AllocTexVramDefault, SPL_EMITTER_AllocPlttVramList, SPL_EMITTER_AllocTexVramList, SPL_EMITTER_LoadResources, SPL_EMITTER_CreateManager, SPL_EMITTER_AllocPlttVram, SPL_EMITTER_AllocTexVram, SPL_EMITTER_DrawEmitter, SPL_EMITTER_DrawChildParticles, SPL_EMITTER_DrawParticles, SPL_EMITTER_UpdateParticles, SPL_EMITTER_SetupResource, SPL_EMITTER_Noop, SPL_EMITTER_SetTextureParam, SPL_EMITTER_DrawChildDirectionalPolygon, SPL_EMITTER_DrawDirectionalPolygon, SPL_EMITTER_DrawChildPolygon, SPL_EMITTER_DrawPolygon, SPL_EMITTER_DrawChildDirectionalBillboard, SPL_EMITTER_DrawDirectionalBillboard, SPL_EMITTER_DrawChildBillboard, SPL_EMITTER_DrawBillboard, SPL_EMITTER_SetRotMtx, SPL_EMITTER_CalcRotMtx, SPLUtil_DrawXZPlane, SPLUtil_DrawXYPlane, SPLEmitter_EmitChildren, SPLEmitter_EmitParticles, SPLUtil_TiltCoordinates, SPLEmitter_ComputeOrthogonalAxes, SPLAnim_ChildAlpha, SPLAnim_ChildScale, SPLAnim_Texture, SPLAnim_Alpha, SPLAnim_Color, SPLAnim_Scale, SPL_EMITTER_LerpVec, SPL_EMITTER_InterpTarget, SPL_EMITTER_BuildFrame, SPL_EMITTER_AddScaledVec, SPL_EMITTER_UpdateNode, SPL_EMITTER_AddVec, SPLList_Erase, SPLList_PopFront, SPLList_PushFront
+ * function: SPL_EMITTER_DeleteAll, SPL_EMITTER_DeleteEmitter, SPL_EMITTER_CreateEmitterWithCallback, SPL_EMITTER_CreateEmitter, SPL_EMITTER_DrawAll, SPL_EMITTER_UpdateAll, SPL_EMITTER_AllocPlttVramDefault, SPL_EMITTER_AllocTexVramDefault, SPL_EMITTER_AllocPlttVramList, SPL_EMITTER_AllocTexVramList, SPL_EMITTER_LoadResources, SPL_EMITTER_CreateManager, SPL_EMITTER_AllocPlttVram, SPL_EMITTER_AllocTexVram, SPL_EMITTER_DrawEmitter, SPL_EMITTER_DrawChildParticles, SPL_EMITTER_DrawParticles, SPL_EMITTER_UpdateParticles, SPL_EMITTER_SetupResource, SPL_EMITTER_Noop, SPL_EMITTER_SetTextureParam, SPL_EMITTER_DrawChildDirectionalPolygon, SPL_EMITTER_DrawDirectionalPolygon, SPL_EMITTER_DrawChildPolygon, SPL_EMITTER_DrawPolygon, SPL_EMITTER_DrawChildDirectionalBillboard, SPL_EMITTER_DrawDirectionalBillboard, SPL_EMITTER_DrawChildBillboard, SPL_EMITTER_DrawBillboard, SPL_EMITTER_SetRotMtx, SPL_EMITTER_CalcRotMtx, SPLUtil_DrawXZPlane, SPLUtil_DrawXYPlane, SPLEmitter_EmitChildren, SPLEmitter_EmitParticles, SPLUtil_TiltCoordinates, SPLEmitter_ComputeOrthogonalAxes, SPLAnim_ChildAlpha, SPLAnim_ChildScale, SPLAnim_Texture, SPLAnim_Alpha, SPLAnim_Color, SPLAnim_Scale, SPL_EMITTER_LerpVec, SPL_EMITTER_PlaneHit, SPL_EMITTER_BuildFrame, SPL_EMITTER_AddScaledVec, SPL_EMITTER_UpdateNode, SPL_EMITTER_AddVec, SPLList_Erase, SPLList_PopFront, SPLList_PushFront
  * address:  0x020524C8
  * region:   arm9
  * compiler: dsi/../1.2/sp2
@@ -130,7 +130,7 @@ struct RenderNode;
 struct SPLManager;
 struct SPLTexture;
 struct ScaledVecSource;
-struct InterpState;
+struct CollisionPlaneEmitter;
 struct RandomVecSource;
 struct VramHeapNode;
 struct SplEmitterCfg;
@@ -177,28 +177,16 @@ struct AxisAngleKey {
     u16 axis;
 };
 
-struct InterpTargetParam {
+struct CollisionPlaneParam {
     int target;
     s16 speed;
     u16 mode : 2;
     u16 rest : 14;
 };
 
-struct InterpState {
+struct CollisionPlaneEmitter {
     char _00[0x74];
     int target;
-};
-
-struct InterpTrack {
-    char reserved0[0xc];
-    int step;
-    char reserved1[8];
-    int value;
-    char reserved2[8];
-    u16 hold;
-    u16 state;
-    char reserved3[0x14];
-    int position;
 };
 
 struct LerpSource {
@@ -1018,7 +1006,7 @@ struct VramAnim {
         void (*updateNode)(struct RandomVecRange *o, struct RandomVecSource *s, int *dst);
         void (*addScaledVec)(struct ScaledVecSource *a, struct RigOffsetPair *b, volatile int *c);
         void (*buildFrame)(struct AxisAngleKey *o, u8 *dst);
-        void (*interpTarget)(struct InterpTargetParam *a, struct InterpTrack *s, int unused, struct InterpState *c);
+        void (*interpTarget)(struct CollisionPlaneParam *a, struct SPLParticle *s, int unused, struct CollisionPlaneEmitter *c);
         void (*lerpVec)(struct LerpSource *a, struct LerpDest *b);
     } fn;
     void *data;
@@ -1166,7 +1154,7 @@ void SPL_EMITTER_AddVec(struct RandomVecRange *o, void *s, int *dst);
 void SPL_EMITTER_UpdateNode(struct RandomVecRange *o, struct RandomVecSource *s, int *dst);
 void SPL_EMITTER_AddScaledVec(struct ScaledVecSource *a, struct RigOffsetPair *b, volatile int *c);
 void SPL_EMITTER_BuildFrame(struct AxisAngleKey *o, u8 *dst);
-void SPL_EMITTER_InterpTarget(struct InterpTargetParam *a, struct InterpTrack *s, int unused, struct InterpState *c);
+void SPL_EMITTER_PlaneHit(struct CollisionPlaneParam *a, struct SPLParticle *s, int unused, struct CollisionPlaneEmitter *c);
 void SPL_EMITTER_LerpVec(struct LerpSource *a, struct LerpDest *b);
 void SPLAnim_Scale(SPLParticle *ptcl, SPLResource *res, int lifeRate);
 void SPLAnim_Color(SPLParticle *ptcl, SPLResource *res, int lifeRate);
@@ -1404,7 +1392,7 @@ void SPL_EMITTER_BuildFrame(struct AxisAngleKey *o, u8 *dst)
  * `if (v < target) return;` after it is what makes the shared tail block
  * exist at all.
  */
-void SPL_EMITTER_InterpTarget(struct InterpTargetParam *a, struct InterpTrack *s, int unused, struct InterpState *c)
+void SPL_EMITTER_PlaneHit(struct CollisionPlaneParam *a, struct SPLParticle *s, int unused, struct CollisionPlaneEmitter *c)
 {
     int target;
     int v;
@@ -1414,33 +1402,33 @@ void SPL_EMITTER_InterpTarget(struct InterpTargetParam *a, struct InterpTrack *s
 
     switch (a->mode) {
     case 0:
-        v = s->position;
+        v = s->emitterPos.y;
         if (v < target) {
-            if (v + s->step > target) {
-                s->step = target - v;
-                s->state = s->hold;
+            if (v + s->position.y > target) {
+                s->position.y = target - v;
+                s->age = s->lifeTime;
                 return;
             }
         }
         if (v < target) return;
-        if (v + s->step < target) {
-            s->step = target - v;
-            s->state = s->hold;
+        if (v + s->position.y < target) {
+            s->position.y = target - v;
+            s->age = s->lifeTime;
         }
         return;
     case 1:
-        v = s->position;
+        v = s->emitterPos.y;
         if (v < target) {
-            if (v + s->step > target) {
-                s->step = target - v;
-                s->value = -(int)(((long long)s->value * a->speed + 0x800) >> 12);
+            if (v + s->position.y > target) {
+                s->position.y = target - v;
+                s->velocity.y = -(int)(((long long)s->velocity.y * a->speed + 0x800) >> 12);
                 return;
             }
         }
         if (v < target) return;
-        if (v + s->step < target) {
-            s->step = target - v;
-            s->value = -(int)(((long long)s->value * a->speed + 0x800) >> 12);
+        if (v + s->position.y < target) {
+            s->position.y = target - v;
+            s->velocity.y = -(int)(((long long)s->velocity.y * a->speed + 0x800) >> 12);
         }
         return;
     }
@@ -4255,7 +4243,7 @@ void SPL_EMITTER_LoadResources(struct VramTexHeap *h, struct VramHeapHeader *d)
             if (fl.anim1) { p->data = (char *)d + off; p->fn.updateNode = SPL_EMITTER_UpdateNode; off += 8; p++; }
             if (fl.anim2) { p->data = (char *)d + off; p->fn.addScaledVec = SPL_EMITTER_AddScaledVec; off += 0x10; p++; }
             if (fl.anim3) { p->data = (char *)d + off; p->fn.buildFrame = SPL_EMITTER_BuildFrame; off += 4; p++; }
-            if (fl.anim4) { p->data = (char *)d + off; p->fn.interpTarget = SPL_EMITTER_InterpTarget; off += 8; p++; }
+            if (fl.anim4) { p->data = (char *)d + off; p->fn.interpTarget = SPL_EMITTER_PlaneHit; off += 8; p++; }
             if (fl.anim5) { p->data = (char *)d + off; p->fn.lerpVec = SPL_EMITTER_LerpVec; off += 0x10; }
         } else {
             rec->anims = 0;

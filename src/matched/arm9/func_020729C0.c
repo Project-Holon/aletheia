@@ -1,5 +1,5 @@
 /*
- * function: NNSi_SndWaveOutAllocSlot
+ * function: NNSi_SndWaveOutAllocAlarm
  * address:  0x020729C0
  * packet:   pkt_020729C0
  * region:   arm9
@@ -15,7 +15,7 @@
  * Channel allocator, allocate-by-index over the 8-bit bitmap at gNNSSndWaveOutState+4.
  * Walks i = 0..7 with a running bit that starts at 1 and doubles, sets and
  * returns the first free index, returns -1 (`mvn r0,#0`) when all eight are
- * taken.  Matched src/matched/NNS_SndWaveOutFreeChannel.c is the matching free.
+ * taken.  Matched src/matched/NNSi_SndWaveOutFreeAlarm.c is the matching free.
  *
  * Two levers, both visible in the image:
  *   - the loop bound is a LITERAL 8 (`cmp r0,#8` / `blt`), signed, not a
@@ -36,15 +36,15 @@
  * same C is 72 bytes, 0 mismatches.
  *
  * Verified with:
- *   python3 tools/match.py one --src src/matched/NNSi_SndWaveOutAllocSlot.c \
- *       --func NNSi_SndWaveOutAllocSlot --addr 0x020729C0 --cc ../2.0/sp2 --arm
+ *   python3 tools/match.py one --src src/matched/NNSi_SndWaveOutAllocAlarm.c \
+ *       --func NNSi_SndWaveOutAllocAlarm --addr 0x020729C0 --cc ../2.0/sp2 --arm
  */
 
 #include "../include/G_Global0214DEC0.h"
 
 extern struct Global0214DEC0 gNNSSndWaveOutState;
 
-int NNSi_SndWaveOutAllocSlot(void)
+int NNSi_SndWaveOutAllocAlarm(void)
 {
     int bit = 1;
     int flags = gNNSSndWaveOutState.flags4;

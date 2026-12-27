@@ -73,7 +73,7 @@
  *   GFL_USE_GetMainTaskList 0x020056BC thumb
  *   TIME_ICON_Create 0x0202EE30 thumb
  *   PRINTSYS_CTRL_Update 0x02028484 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_ClearScreen 0x020456F8 arm
  *   PRINTSYS_PrintColor 0x0201C7D0 thumb
  *   APP_TASKMENU_OpenMenu 0x02027778 thumb
@@ -459,7 +459,7 @@ void WIFILOGIN_MSG_SetMessageWithIcon(u8 *p, struct MsgBank *a, int b) {
 
 int WIFILOGIN_MSG_IsPrintDone(u8 *p) { int result=1; if(((struct WifiloginMsg *)p)->printStream) { result=PRINTSYS_CTRL_Update((struct PrintStreamCtrl *)((struct WifiloginMsg *)p)->printCtrl,((struct WifiloginMsg *)p)->printStream); if(result) { PRINTSYS_PrintStreamDelete(((struct WifiloginMsg *)p)->printStream); ((struct WifiloginMsg *)p)->printStream=0; } } return result; }
 
-void WIFILOGIN_MSG_RedrawWindow(u8 *p) { if(*(u8 * *)&((struct WifiloginMsg *)p)->timeIcon) { TIME_ICON_Delete((struct TimeIcon *)(*(u8 * *)&((struct WifiloginMsg *)p)->timeIcon)); *(u8 * *)&((struct WifiloginMsg *)p)->timeIcon=0; } if(((struct WifiloginMsg *)p)->window) { BMP_MENUWORK_DrawWindowBorder(((struct WifiloginMsg *)p)->window,2); BMP_WIN_ClearScreen(((struct WifiloginMsg *)p)->window); BG_SYS_MarkTileDirty(WIFILOGIN_MSG_GetFrameIdA(((struct WifiloginMsg *)p)->mode)); } }
+void WIFILOGIN_MSG_RedrawWindow(u8 *p) { if(*(u8 * *)&((struct WifiloginMsg *)p)->timeIcon) { TIME_ICON_Delete((struct TimeIcon *)(*(u8 * *)&((struct WifiloginMsg *)p)->timeIcon)); *(u8 * *)&((struct WifiloginMsg *)p)->timeIcon=0; } if(((struct WifiloginMsg *)p)->window) { BMP_MENUWORK_ClearWindowBorder(((struct WifiloginMsg *)p)->window,2); BMP_WIN_ClearScreen(((struct WifiloginMsg *)p)->window); BG_SYS_MarkTileDirty(WIFILOGIN_MSG_GetFrameIdA(((struct WifiloginMsg *)p)->mode)); } }
 
 void WIFILOGIN_MSG_ShowMessage(u8 *p, u32 n) {
     void *w;
@@ -544,7 +544,7 @@ void WIFILOGIN_MSG_PrintMessage(u8 *p,u32 n) {
     STRBUF_Delete(s);
 }
 
-void WIFILOGIN_MSG_RedrawBorder(u8 *p) { if(((struct WifiloginMsg *)p)->window2){BMP_MENUWORK_DrawWindowBorder(((struct WifiloginMsg *)p)->window2,2);BMP_WIN_ClearScreen(((struct WifiloginMsg *)p)->window2);BG_SYS_MarkTileDirty(WIFILOGIN_MSG_GetFrameIdB(((struct WifiloginMsg *)p)->mode));} }
+void WIFILOGIN_MSG_RedrawBorder(u8 *p) { if(((struct WifiloginMsg *)p)->window2){BMP_MENUWORK_ClearWindowBorder(((struct WifiloginMsg *)p)->window2,2);BMP_WIN_ClearScreen(((struct WifiloginMsg *)p)->window2);BG_SYS_MarkTileDirty(WIFILOGIN_MSG_GetFrameIdB(((struct WifiloginMsg *)p)->mode));} }
 
 u32 WIFILOGIN_MSG_GetFrameIdA(u32 a) { switch(a){case 1:return 1;case 0:return 5;default:GF_PANIC_Fail(PM_LANG_JA(d_021D663C, str_ja_021D6540),PM_SRC_LINE(0, 0x29A),PM_LANG_JA(d_021D663C, str_ja_021D6554));return 0;} }
 

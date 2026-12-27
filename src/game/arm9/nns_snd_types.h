@@ -10,6 +10,7 @@
 #include "../arm9/nns_snd_arc_types.h"
 
 #include "../types.h"
+#include "../arm9/pm.h"
 
 /* Linear volume fader: step counts up to duration (same layout as nns_snd_fader.c). */
 typedef struct SndFader {
@@ -85,17 +86,10 @@ typedef struct SndHandle {
  * buffer address table, length, format, user data). */
 typedef void (*NNSSndStrmCallback)(u32 isTimerCall, s32 numChannels, u32 *bufferTable, u32 length, u32 format, u32 userData);
 
-/* Hardware alarm slot of a stream: handler and its argument, then alarm state. */
-typedef struct SndStrmAlarm {
-    void (*handler)(void *arg);
-    void *arg;
-    u8 reserved08[8];
-} SndStrmAlarm;
-
 /* One stream (0x58 bytes).  Embedded at offset 0 of each SndTrack slot. */
 typedef struct SndStrm {
     NNSFndLink link;
-    SndStrmAlarm alarm[2];
+    PMGenCallbackInfo sleepInfo[2]; /* [0] runs before sleep, [1] after it */
     u32 format;
     union {
         u32 flags;
@@ -111,7 +105,7 @@ typedef struct SndStrm {
     u32 userData;
     s32 frameIdx;
     s32 volume;
-    s32 timerNo;
+    s32 alarmNo;
     u32 channelMask;
     s32 numChannels;
     u8 channel[4];

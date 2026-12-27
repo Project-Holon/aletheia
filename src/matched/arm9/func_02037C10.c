@@ -22,8 +22,8 @@
  *   GFL_NET_WM_ICON_EasySetLevel  0x020370F4  arm
  *   GFL_NET_SYSTEM_IsError  0x020393D0  arm
  *   GFL_NET_SYSTEM_SendWireless  0x02037F48  arm
- *   GFL_NET_SYSTEM_SendWifi  0x0203802C  arm
- *   GFL_NET_SYSTEM_SendIrc  0x02038298  arm
+ *   GFL_NET_SYSTEM_SendIrc  0x0203802C  arm
+ *   GFL_NET_SYSTEM_SendWifi  0x02038298  arm
  *   GFL_NET_SYSTEM_SendMP  0x02038340  arm
  *   GFL_NET_SYSTEM_ProcessParentRecv  0x02039050  arm
  *   GFL_NET_SYSTEM_GetCurrentAid  0x02039338  arm
@@ -60,8 +60,8 @@ extern void *GFL_NET_GetInitParam(void);
 extern u32  GFL_NET_WM_ICON_EasySetLevel(u32 a);
 extern int  GFL_NET_SYSTEM_IsError(void);
 extern void GFL_NET_SYSTEM_SendWireless(void);
-extern void GFL_NET_SYSTEM_SendWifi(void);
 extern void GFL_NET_SYSTEM_SendIrc(void);
+extern void GFL_NET_SYSTEM_SendWifi(void);
 extern void GFL_NET_SYSTEM_SendMP(void);
 extern void GFL_NET_SYSTEM_ProcessParentRecv(void);
 extern u16 GFL_NET_SYSTEM_GetCurrentAid(void);
@@ -97,9 +97,9 @@ int GFL_NET_SYSTEM_Main(void)
     if (o->f64 == 0 && (o->f65 == 0 || o->f65 == 5)) {
         GFL_NET_SYSTEM_SendWireless();
     } else if ((u8)(o->f65 + 0xfd) <= 1) {
-        GFL_NET_SYSTEM_SendWifi();
-    } else if ((u8)(o->f65 + 0xff) <= 1) {
         GFL_NET_SYSTEM_SendIrc();
+    } else if ((u8)(o->f65 + 0xff) <= 1) {
+        GFL_NET_SYSTEM_SendWifi();
     } else {
         GFL_NET_SYSTEM_SendMP();
         GFL_NET_SYSTEM_ProcessParentRecv();

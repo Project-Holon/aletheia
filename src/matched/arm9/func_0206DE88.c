@@ -1,5 +1,5 @@
 /*
- * function: NNS_G3dGeResetGX
+ * function: NNS_G3dGetCurrentMtx
  * address:  0x0206DE88
  * packet:   pkt_0206BEA0
  * region:   arm9
@@ -27,8 +27,8 @@
  * src/matched/NNS_G3dGeFlushBuffer.c).
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/NNS_G3dGeResetGX.c \
- *       --func NNS_G3dGeResetGX --addr 0x0206DE88 --cc ../2.0/sp2 --arm
+ *   python tools/match.py one --src src/matched/NNS_G3dGetCurrentMtx.c \
+ *       --func NNS_G3dGetCurrentMtx --addr 0x0206DE88 --cc ../2.0/sp2 --arm
  */
 
 typedef unsigned int u32;
@@ -38,7 +38,7 @@ extern u32  G3X_GetClipMtx(void *p);
 extern void MTX_Copy44To43_(void *p, void *q);
 extern u32  G3X_GetVectorMtx(void *p);
 
-void NNS_G3dGeResetGX(void *a, void *b)
+void NNS_G3dGetCurrentMtx(void *a, void *b)
 {
     u32 tmp[0x10];
 

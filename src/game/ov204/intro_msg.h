@@ -13,7 +13,7 @@ void INTRO_MSG_Delete(char *p);
 void INTRO_MSG_SetMsgBank(char *p, unsigned a, unsigned short b);
 void INTRO_MSG_Main(u8*p);
 void INTRO_MSG_PrintText(char *p, void *a, int flag);
-void INTRO_MSG_DrawWindowBorder(u8*p);
+void INTRO_MSG_ClearWindowBorder(u8*p);
 u32 INTRO_MSG_GetPrintState(u8*p);
 int INTRO_MSG_UpdatePrint(char *a);
 int *INTRO_MSG_InitMenuDesc(char *p, void *v);

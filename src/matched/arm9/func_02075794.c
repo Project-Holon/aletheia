@@ -15,7 +15,7 @@
  *   NNSi_SndPlayerFreeSeqPlayer  0x020733DC  arm
  *   NNSi_SndPlayerStartSeqPlayer  0x020733E8  arm
  *   NNS_SndHandleSetInitialVolume  0x02072F48  arm
- *   NNS_SndHandlePause  0x02072F88  arm
+ *   NNS_SndHandleSetChannelPriority  0x02072F88  arm
  *   NNSi_SndHandleSetSeqArc  0x020730DC  arm
  *
  * The four-step open/bind path behind NNS_SndArcPlayerStartSeqArc and NNSi_SndArcPlayerStartSeq: take a
@@ -66,7 +66,7 @@ extern u32   NNSi_SndArcLoadBank(u32 a, u32 b, u32 c, u32 d, u32 *out);
 extern void  NNSi_SndPlayerFreeSeqPlayer(void *h);
 extern void NNSi_SndPlayerStartSeqPlayer(struct Obj *o, const void *seqBase, u32 seqOffset, const void *bankData);
 extern void NNS_SndHandleSetInitialVolume(struct Obj *o, u8 v);
-extern void NNS_SndHandlePause(struct Obj *o, u32 v);
+extern void NNS_SndHandleSetChannelPriority(struct Obj *o, u32 v);
 extern void NNSi_SndHandleSetSeqArc(struct Obj *o, u32 a, u32 b);
 
 u32 NNSi_SndArcPlayerStartSeqArc(u32 a0, u32 a1, u32 a2, u32 a3, u8 *s0, u8 *s1, u32 s2, u32 s3)
@@ -89,7 +89,7 @@ u32 NNSi_SndArcPlayerStartSeqArc(u32 a0, u32 a1, u32 a2, u32 a3, u8 *s0, u8 *s1,
 
     NNSi_SndPlayerStartSeqPlayer(h, (u32 *)(s1 + ((struct Obj16687 *)s1)->f18), ((struct Obj08953 *)s0)->f0, (const void *)slot);
     NNS_SndHandleSetInitialVolume((struct Obj *)a0, s0[6]);
-    NNS_SndHandlePause((struct Obj *)a0, s0[7]);
+    NNS_SndHandleSetChannelPriority((struct Obj *)a0, s0[7]);
     NNSi_SndHandleSetSeqArc((struct Obj *)a0, s2, s3);
     return 1;
 }

@@ -52,39 +52,39 @@ struct BoxPokemon;
 
 
 
-void SAVE_EVENT_Write(void *gameData, u32 mode, const struct MyStatus *record, u32 eventId, u16 index);
+void SAVE_EVENT_Write(struct PokemonParam *mon, u32 mode, const struct MyStatus *record, u32 eventId, u16 index);
 
-void SAVE_EVENT_WriteMode(struct SaveData *save, u32 mode, const struct MyStatus *record, u32 eventId, u32 index);
+void SAVE_EVENT_WriteMode(struct BoxPokemon *mon, u32 mode, const struct MyStatus *record, u32 eventId, u32 index);
 
-void SAVE_EVENT_SetMetDateToday(struct SaveData *save);
+void SAVE_EVENT_SetMetDateToday(struct BoxPokemon *mon);
 
-void SAVE_EVENT_WriteWithDate(struct SaveData *save, u32 eventId, u32 year, u32 month, u32 day);
+void SAVE_EVENT_WriteWithDate(struct BoxPokemon *mon, u32 eventId, u32 year, u32 month, u32 day);
 
-void SAVE_EVENT_ClearVariant(struct SaveData *save, u32 variant);
+void SAVE_EVENT_ClearVariant(struct BoxPokemon *mon, u32 variant);
 
-void SAVE_EVENT_WriteEventIdWithDate(struct SaveData *save, u32 eventId, u32 variant);
+void SAVE_EVENT_WriteEventIdWithDate(struct BoxPokemon *mon, u32 eventId, u32 variant);
 
-void SAVE_EVENT_SetPlaceAndDate(struct SaveData *save, u32 eventId, u32 year, u32 month, u32 day, u32 variant);
+void SAVE_EVENT_SetPlaceAndDate(struct BoxPokemon *mon, u32 eventId, u32 year, u32 month, u32 day, u32 variant);
 
-void SAVE_EVENT_CopyVariant(struct SaveData *save, u32 variant);
+void SAVE_EVENT_CopyVariant(struct BoxPokemon *mon, u32 variant);
 
-void SAVE_EVENT_SetOriginalTrainer(struct SaveData *save, const struct MyStatus *record, u32 index);
+void SAVE_EVENT_SetOriginalTrainer(struct BoxPokemon *mon, const struct MyStatus *record, u32 index);
 
-void SAVE_EVENT_SetMetLevel(struct SaveData *save);
+void SAVE_EVENT_SetMetLevel(struct BoxPokemon *mon);
 
-void SAVE_EVENT_SetOriginGame(struct SaveData *save);
+void SAVE_EVENT_SetOriginGame(struct BoxPokemon *mon);
 
-int SAVE_EVENT_IsStageDone(void *gameData, int stage);
+int SAVE_EVENT_IsStageDone(struct PokemonParam *mon, int stage);
 
-int SAVE_EVENT_IsEventPokemon(struct SaveData *save, int stage);
+int SAVE_EVENT_IsEventPokemon(struct BoxPokemon *mon, int stage);
 
-void SAVE_EVENT_CommitStage(void *gameData, u32 stage);
+void SAVE_EVENT_CommitStage(struct PokemonParam *mon, u32 stage);
 
-void SAVE_EVENT_AdvanceStage(struct SaveData *save, u32 stage);
+void SAVE_EVENT_AdvanceStage(struct BoxPokemon *mon, u32 stage);
 
-void SAVE_EVENT_Write(void *gameData, u32 mode, const struct MyStatus *record, u32 eventId, u16 index)
+void SAVE_EVENT_Write(struct PokemonParam *mon, u32 mode, const struct MyStatus *record, u32 eventId, u16 index)
 {
-    SAVE_EVENT_WriteMode((struct SaveData *)POKE_TOOL_CastToBoxParam(gameData), mode, record, eventId, index);
+    SAVE_EVENT_WriteMode(POKE_TOOL_CastToBoxParam(mon), mode, record, eventId, index);
 }
 
 /*
@@ -101,87 +101,87 @@ void SAVE_EVENT_Write(void *gameData, u32 mode, const struct MyStatus *record, u
  * The call at +0x58 is attested by SAVE_EVENT_SetOriginGame (same shard).  0x7532 is
  * a plain constant.
  */
-void SAVE_EVENT_WriteMode(struct SaveData *save, u32 mode, const struct MyStatus *record, u32 eventId, u32 index)
+void SAVE_EVENT_WriteMode(struct BoxPokemon *mon, u32 mode, const struct MyStatus *record, u32 eventId, u32 index)
 {
-    u32 savedFlag = POKE_TOOL_DecodeBoxParam((struct BoxPokemon *)save);
+    u32 savedFlag = POKE_TOOL_DecodeBoxParam(mon);
 
     switch (mode) {
     case 0:
-        SAVE_EVENT_ClearVariant(save, 0);
-        SAVE_EVENT_WriteEventIdWithDate(save, eventId, 1);
-        SAVE_EVENT_SetOriginalTrainer(save, record, index);
-        SAVE_EVENT_SetMetLevel(save);
-        SAVE_EVENT_SetOriginGame(save);
+        SAVE_EVENT_ClearVariant(mon, 0);
+        SAVE_EVENT_WriteEventIdWithDate(mon, eventId, 1);
+        SAVE_EVENT_SetOriginalTrainer(mon, record, index);
+        SAVE_EVENT_SetMetLevel(mon);
+        SAVE_EVENT_SetOriginGame(mon);
         break;
     case 1:
-        SAVE_EVENT_WriteEventIdWithDate(save, 0x7532, 1);
-        SAVE_EVENT_SetMetLevel(save);
-        SAVE_EVENT_SetOriginGame(save);
+        SAVE_EVENT_WriteEventIdWithDate(mon, 0x7532, 1);
+        SAVE_EVENT_SetMetLevel(mon);
+        SAVE_EVENT_SetOriginGame(mon);
         break;
     case 2:
-        if (POKE_TOOL_IsBoxOwnedByPlayer((struct BoxPokemon *)save, (struct MyStatus *)record) == 1) {
-            SAVE_EVENT_WriteEventIdWithDate(save, eventId, 1);
-            SAVE_EVENT_SetOriginalTrainer(save, record, index);
+        if (POKE_TOOL_IsBoxOwnedByPlayer(mon, (struct MyStatus *)record) == 1) {
+            SAVE_EVENT_WriteEventIdWithDate(mon, eventId, 1);
+            SAVE_EVENT_SetOriginalTrainer(mon, record, index);
         } else {
-            SAVE_EVENT_CopyVariant(save, 1);
-            SAVE_EVENT_WriteEventIdWithDate(save, eventId, 1);
-            SAVE_EVENT_SetOriginalTrainer(save, record, index);
+            SAVE_EVENT_CopyVariant(mon, 1);
+            SAVE_EVENT_WriteEventIdWithDate(mon, eventId, 1);
+            SAVE_EVENT_SetOriginalTrainer(mon, record, index);
         }
-        SAVE_EVENT_SetOriginGame(save);
+        SAVE_EVENT_SetOriginGame(mon);
         break;
     case 3:
     case 4:
         break;
     case 5:
-        SAVE_EVENT_WriteEventIdWithDate(save, eventId, 0);
-        SAVE_EVENT_SetOriginalTrainer(save, record, index);
-        SAVE_EVENT_SetOriginGame(save);
+        SAVE_EVENT_WriteEventIdWithDate(mon, eventId, 0);
+        SAVE_EVENT_SetOriginalTrainer(mon, record, index);
+        SAVE_EVENT_SetOriginGame(mon);
         break;
     case 6:
-        SAVE_EVENT_WriteEventIdWithDate(save, eventId, 1);
+        SAVE_EVENT_WriteEventIdWithDate(mon, eventId, 1);
         break;
     }
-    POKE_TOOL_EncodeBoxParam((struct BoxPokemon *)save, savedFlag);
+    POKE_TOOL_EncodeBoxParam(mon, savedFlag);
 }
 
 /* Stores today's date as the Pokemon's met date (fields 0x92 to 0x94). */
-void SAVE_EVENT_SetMetDateToday(struct SaveData *save)
+void SAVE_EVENT_SetMetDateToday(struct BoxPokemon *mon)
 {
     RTCDate date;
 
     GF_STANDARD_GetCachedDate(&date);
 
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x92, date.year);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x93, date.month);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x94, date.day);
+    POKE_TOOL_SetBoxValue(mon, 0x92, date.year);
+    POKE_TOOL_SetBoxValue(mon, 0x93, date.month);
+    POKE_TOOL_SetBoxValue(mon, 0x94, date.day);
 }
 
-void SAVE_EVENT_WriteWithDate(struct SaveData *save, u32 eventId, u32 year, u32 month, u32 day)
+void SAVE_EVENT_WriteWithDate(struct BoxPokemon *mon, u32 eventId, u32 year, u32 month, u32 day)
 {
-    if (POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0xAA, 0) == 1)
-        SAVE_EVENT_SetPlaceAndDate(save, eventId, year, month, day, 0);
+    if (POKE_TOOL_GetBoxValue(mon, 0xAA, 0) == 1)
+        SAVE_EVENT_SetPlaceAndDate(mon, eventId, year, month, day, 0);
     else
-        SAVE_EVENT_SetPlaceAndDate(save, eventId, year, month, day, 1);
-    SAVE_EVENT_SetMetLevel(save);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x6D, 1);
+        SAVE_EVENT_SetPlaceAndDate(mon, eventId, year, month, day, 1);
+    SAVE_EVENT_SetMetLevel(mon);
+    POKE_TOOL_SetBoxValue(mon, 0x6D, 1);
 }
 
-void SAVE_EVENT_ClearVariant(struct SaveData *save, u32 variant)
+void SAVE_EVENT_ClearVariant(struct BoxPokemon *mon, u32 variant)
 {
-    SAVE_EVENT_SetPlaceAndDate(save, 0, 0, 0, 0, variant);
+    SAVE_EVENT_SetPlaceAndDate(mon, 0, 0, 0, 0, variant);
 }
 
 /* Stores the location with today's date as the egg data (variant 0) or the met data (variant 1). */
-void SAVE_EVENT_WriteEventIdWithDate(struct SaveData *save, u32 eventId, u32 variant)
+void SAVE_EVENT_WriteEventIdWithDate(struct BoxPokemon *mon, u32 eventId, u32 variant)
 {
     RTCDate date;
 
     GF_STANDARD_GetCachedDate(&date);
 
     if (ZONEDATA_IsRawZoneGroup4CTo69((u16)eventId) == 1)
-        SAVE_EVENT_SetPlaceAndDate(save, 0x753E, date.year, date.month, date.day, variant);
+        SAVE_EVENT_SetPlaceAndDate(mon, 0x753E, date.year, date.month, date.day, variant);
     else
-        SAVE_EVENT_SetPlaceAndDate(save, eventId, date.year, date.month, date.day, variant);
+        SAVE_EVENT_SetPlaceAndDate(mon, eventId, date.year, date.month, date.day, variant);
 }
 
 /*
@@ -191,58 +191,58 @@ void SAVE_EVENT_WriteEventIdWithDate(struct SaveData *save, u32 eventId, u32 var
  * flag plus 0x95 for the location, then that same flag times three plus
  * 0x8f/0x90/0x91 for the date.
  */
-void SAVE_EVENT_SetPlaceAndDate(struct SaveData *save, u32 eventId, u32 year, u32 month, u32 day, u32 variant)
+void SAVE_EVENT_SetPlaceAndDate(struct BoxPokemon *mon, u32 eventId, u32 year, u32 month, u32 day, u32 variant)
 {
     u8 base = (variant == 1);
 
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, base + 0x95, eventId);
+    POKE_TOOL_SetBoxValue(mon, base + 0x95, eventId);
     base = (u8)(base * 3);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, base + 0x8F, year);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, base + 0x90, month);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, base + 0x91, day);
+    POKE_TOOL_SetBoxValue(mon, base + 0x8F, year);
+    POKE_TOOL_SetBoxValue(mon, base + 0x90, month);
+    POKE_TOOL_SetBoxValue(mon, base + 0x91, day);
 }
 
 /*
  * Reads the location and date of one variant (egg or met data) and stores
  * them as the other one through SAVE_EVENT_SetPlaceAndDate.
  */
-void SAVE_EVENT_CopyVariant(struct SaveData *save, u32 variant)
+void SAVE_EVENT_CopyVariant(struct BoxPokemon *mon, u32 variant)
 {
     u8 base = (variant == 1);
     u32 eventId, year, month, otherVariant, day;
 
-    eventId = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, base + 0x95, 0);
+    eventId = POKE_TOOL_GetBoxValue(mon, base + 0x95, 0);
     base = (u8)(base * 3);
-    year = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, base + 0x8F, 0);
-    month = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, base + 0x90, 0);
-    day = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, base + 0x91, 0);
+    year = POKE_TOOL_GetBoxValue(mon, base + 0x8F, 0);
+    month = POKE_TOOL_GetBoxValue(mon, base + 0x90, 0);
+    day = POKE_TOOL_GetBoxValue(mon, base + 0x91, 0);
 
     otherVariant = (variant == 0);
-    SAVE_EVENT_SetPlaceAndDate(save, eventId, year, month, day, otherVariant);
+    SAVE_EVENT_SetPlaceAndDate(mon, eventId, year, month, day, otherVariant);
 }
 
 /*
  * Makes the trainer in `record` the Pokemon's original trainer: name
  * (field 0x8d), gender (0x9a) and trainer id (7), then frees the name string.
  */
-void SAVE_EVENT_SetOriginalTrainer(struct SaveData *save, const struct MyStatus *record, u32 index)
+void SAVE_EVENT_SetOriginalTrainer(struct BoxPokemon *mon, const struct MyStatus *record, u32 index)
 {
     struct Strbuf *name = (struct Strbuf *)MYSTATUS_CreateNameStrbuf((u16 *)record, index);
     u32 kind = MYSTATUS_GetId((struct MyStatus *)record);
     u32 key = MYSTATUS_GetSex((struct MyStatus *)record);
 
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x8d, (uptr)name);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x9a, key);
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 7, kind);
+    POKE_TOOL_SetBoxValue(mon, 0x8d, (uptr)name);
+    POKE_TOOL_SetBoxValue(mon, 0x9a, key);
+    POKE_TOOL_SetBoxValue(mon, 7, kind);
     STRBUF_Delete(name);
 }
 
 /* Stores the Pokemon's level (field 0x9e) as its met level (0x99). */
-void SAVE_EVENT_SetMetLevel(struct SaveData *save)
+void SAVE_EVENT_SetMetLevel(struct BoxPokemon *mon)
 {
-    u32 value = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x9e, 0);
+    u32 value = POKE_TOOL_GetBoxValue(mon, 0x9e, 0);
 
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x99, value);
+    POKE_TOOL_SetBoxValue(mon, 0x99, value);
 }
 
 /*
@@ -252,14 +252,14 @@ void SAVE_EVENT_SetMetLevel(struct SaveData *save)
  * witness for SAVE_EVENT_WriteMode's call at +0x58, the only branch to it
  * image-wide.
  */
-void SAVE_EVENT_SetOriginGame(struct SaveData *save)
+void SAVE_EVENT_SetOriginGame(struct BoxPokemon *mon)
 {
-    POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x77, PM_VERSION_ID);
+    POKE_TOOL_SetBoxValue(mon, 0x77, PM_VERSION_ID);
 }
 
-int SAVE_EVENT_IsStageDone(void *gameData, int stage)
+int SAVE_EVENT_IsStageDone(struct PokemonParam *mon, int stage)
 {
-    return SAVE_EVENT_IsEventPokemon((struct SaveData *)POKE_TOOL_CastToBoxParam(gameData), stage);
+    return SAVE_EVENT_IsEventPokemon(POKE_TOOL_CastToBoxParam(mon), stage);
 }
 
 /*
@@ -268,22 +268,22 @@ int SAVE_EVENT_IsStageDone(void *gameData, int stage)
  * (0x6d), whether it is shiny (POKE_TOOL_IsBoxShiny), and no egg data (any
  * of the egg date and egg location fields 0x8f to 0x91 and 0x95 set).
  */
-int SAVE_EVENT_IsEventPokemon(struct SaveData *save, int stage)
+int SAVE_EVENT_IsEventPokemon(struct BoxPokemon *mon, int stage)
 {
-    u32 savedFlag = POKE_TOOL_DecodeBoxParam((struct BoxPokemon *)save);
-    int variable5 = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 5, 0);
-    int eventId = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x96, 0);
-    int done = POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x6d, 0);
-    int count = POKE_TOOL_IsBoxShiny((struct BoxPokemon *)save);
+    u32 savedFlag = POKE_TOOL_DecodeBoxParam(mon);
+    int variable5 = POKE_TOOL_GetBoxValue(mon, 5, 0);
+    int eventId = POKE_TOOL_GetBoxValue(mon, 0x96, 0);
+    int done = POKE_TOOL_GetBoxValue(mon, 0x6d, 0);
+    int count = POKE_TOOL_IsBoxShiny(mon);
     int anyDate = 0;
 
-    if (POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x8f, anyDate) != 0
-        || POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x90, anyDate) != 0
-        || POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x91, anyDate) != 0
-        || POKE_TOOL_GetBoxValue((struct BoxPokemon *)save, 0x95, anyDate) != 0) {
+    if (POKE_TOOL_GetBoxValue(mon, 0x8f, anyDate) != 0
+        || POKE_TOOL_GetBoxValue(mon, 0x90, anyDate) != 0
+        || POKE_TOOL_GetBoxValue(mon, 0x91, anyDate) != 0
+        || POKE_TOOL_GetBoxValue(mon, 0x95, anyDate) != 0) {
         anyDate = 1;
     }
-    POKE_TOOL_EncodeBoxParam((struct BoxPokemon *)save, savedFlag);
+    POKE_TOOL_EncodeBoxParam(mon, savedFlag);
 
     switch (stage) {
     case 0:
@@ -336,9 +336,9 @@ int SAVE_EVENT_IsEventPokemon(struct SaveData *save, int stage)
  * Promoted out of src/pending: the callee SAVE_EVENT_AdvanceStage became a manifest
  * entry this pass, so the second call site resolves on `matched`.
  */
-void SAVE_EVENT_CommitStage(void *gameData, u32 stage)
+void SAVE_EVENT_CommitStage(struct PokemonParam *mon, u32 stage)
 {
-    SAVE_EVENT_AdvanceStage((struct SaveData *)POKE_TOOL_CastToBoxParam(gameData), stage);
+    SAVE_EVENT_AdvanceStage(POKE_TOOL_CastToBoxParam(mon), stage);
 }
 
 /*
@@ -350,19 +350,19 @@ void SAVE_EVENT_CommitStage(void *gameData, u32 stage)
  * bytes against the worklist's 62 code bytes; the listing extent runs to the
  * end of the packet.  All four call sites resolve on `label`.
  */
-void SAVE_EVENT_AdvanceStage(struct SaveData *save, u32 stage)
+void SAVE_EVENT_AdvanceStage(struct BoxPokemon *mon, u32 stage)
 {
-    u32 savedFlag = POKE_TOOL_DecodeBoxParam((struct BoxPokemon *)save);
+    u32 savedFlag = POKE_TOOL_DecodeBoxParam(mon);
 
-    if (SAVE_EVENT_IsEventPokemon(save, stage) == 1) {
+    if (SAVE_EVENT_IsEventPokemon(mon, stage) == 1) {
         switch (stage) {
         case 0:
-            POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x96, 0x753B);
+            POKE_TOOL_SetBoxValue(mon, 0x96, 0x753B);
             break;
         case 2:
-            POKE_TOOL_SetBoxValue((struct BoxPokemon *)save, 0x96, 0x753D);
+            POKE_TOOL_SetBoxValue(mon, 0x96, 0x753D);
             break;
         }
     }
-    POKE_TOOL_EncodeBoxParam((struct BoxPokemon *)save, savedFlag);
+    POKE_TOOL_EncodeBoxParam(mon, savedFlag);
 }

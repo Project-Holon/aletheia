@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "POKE_REGULATION_GetBattleModeLine",
+   "name": "POKE_REGULATION_GetShooterLine",
    "address": "0x0201A4B4",
    "kind": "game",
    "region": "arm9",

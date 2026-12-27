@@ -33,7 +33,7 @@
  *   scReportAddIntValue  0x021DFDFC  arm  ov175
  *   scReportAddByteValue  0x021DFE08  arm  ov175
  *   scDestroyReport  0x021DFE14  arm  ov175
- *   scCleanupServiceUrl  0x021DFE20  arm  ov175
+ *   scGetServiceUrl  0x021DFE20  arm  ov175
  *   sciCreateReport  0x021DFE2C  arm  ov175
  *   sciDestroyReport  0x021DFF30  arm  ov175
  *   sciReportSetPlayerConnectionId  0x021DFF78  arm  ov175
@@ -259,6 +259,6 @@ int scReportSetPlayerData(SCIReport *theReport, unsigned int thePlayerIndex, uns
 int scReportAddIntValue(SCIReport *theReport, int theKey, int theValue);
 int scReportAddByteValue(SCIReport *theReport, int theKey, int theValue);
 int scDestroyReport(SCIReport *theReport);
-char *scCleanupServiceUrl(void);
+char *scGetServiceUrl(void);
 
 #endif

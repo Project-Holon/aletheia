@@ -15,8 +15,8 @@
  *   CLACT_SetUnitDrawEnable 0x0204B22C arm
  *   BTLV_INPUT_RestoreWindowPalette 0x02206A58 thumb ov094
  *   BTLV_INPUT_StartBgWipeTask 0x022044C0 thumb ov094
- *   BTLV_INPUT_StartPaletteCycleTask 0x022045A8 thumb ov094
- *   BTLV_INPUT_StartPaletteFlashTask 0x02204838 thumb ov094
+ *   BTLV_INPUT_StartBgShakeTask 0x022045A8 thumb ov094
+ *   BTLV_INPUT_StartCursorHeightTask 0x02204838 thumb ov094
  *   BTLV_INPUT_CreateCursorActors 0x02204698 thumb ov094
  *   BTLV_INPUT_StartBgScrollOffsetTask 0x02204960 thumb ov094
  *   BTLV_INPUT_DeleteTask 0x0220687C thumb ov094
@@ -50,8 +50,8 @@ extern void CLACT_SetUnitDrawEnable(struct Bank *bank, u32 mode);
 struct Obj;
 extern void BTLV_INPUT_RestoreWindowPalette(char *p);
 extern void BTLV_INPUT_StartBgWipeTask(Main *, int, int, int, int);
-extern void BTLV_INPUT_StartPaletteCycleTask(Main *, int, int);
-extern void BTLV_INPUT_StartPaletteFlashTask(Main *, int);
+extern void BTLV_INPUT_StartBgShakeTask(Main *, int, int);
+extern void BTLV_INPUT_StartCursorHeightTask(Main *, int);
 extern void BTLV_INPUT_CreateCursorActors(struct Obj *p, int a, int b);
 extern void BTLV_INPUT_StartBgScrollOffsetTask(Main *, int, int, int, int, int, int, int);
 extern void BTLV_INPUT_DeleteTask(char *p, void *q);
@@ -64,8 +64,8 @@ void BTLV_INPUT_ListScreenOpenInstantTask(void *h, Ctx *c)
         BTLV_INPUT_RestoreWindowPalette((char *)c->main);
         BG_SYS_PushTile(6);
         BTLV_INPUT_StartBgWipeTask(c->main, d_0220A4EC[c->main->mode].a, d_0220A4EC[c->main->mode].b, 8, 8);
-        BTLV_INPUT_StartPaletteCycleTask(c->main, 0, 0);
-        BTLV_INPUT_StartPaletteFlashTask(c->main, 0);
+        BTLV_INPUT_StartBgShakeTask(c->main, 0, 0);
+        BTLV_INPUT_StartCursorHeightTask(c->main, 0);
         BTLV_INPUT_StartBgScrollOffsetTask(c->main, -1, 0, 0, 1, 1, 2, 0);
         c->timer = 4;
         c->state++;

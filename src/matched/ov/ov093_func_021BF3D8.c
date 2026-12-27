@@ -1,5 +1,5 @@
 /*
- * function: BTL_SERVER_FLOW_ProcAccuracyCheck
+ * function: BTL_SERVER_FLOW_ProcTypeEffectivenessCheck
  * address:  0x021BF3D8
  * packet:   pkt_ov093_021BF3D8
  * region:   ov093
@@ -39,7 +39,7 @@ extern u8 BTL_MAIN_PokeIdToClientIdThunk(u32 x);
 extern u8 BTL_MAIN_GetOwnClientId(u8 *p);
 extern void BTL_MAIN_TrainerRecordAdd(char **p, int i);
 
-void BTL_SERVER_FLOW_ProcAccuracyCheck(u8 *p, int b, u8 *a, int d, void *arr)
+void BTL_SERVER_FLOW_ProcTypeEffectivenessCheck(u8 *p, int b, u8 *a, int d, void *arr)
 {
     u8 *x;
     int r;

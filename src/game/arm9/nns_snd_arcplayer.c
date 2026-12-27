@@ -22,7 +22,7 @@
  *   NNSi_SndPlayerFreeSeqPlayer  0x020733DC  arm
  *   NNSi_SndPlayerStartSeqPlayer  0x020733E8  arm
  *   NNS_SndHandleSetInitialVolume  0x02072F48  arm
- *   NNS_SndHandlePause  0x02072F88  arm
+ *   NNS_SndHandleSetChannelPriority  0x02072F88  arm
  *   NNSi_SndHandleSetSeqNo  0x020730B8  arm
  *   NNSi_SndHandleSetSeqArc  0x020730DC  arm
  *   data_0214EAC0  0x0214EAC0  data
@@ -106,7 +106,7 @@ struct SndArcPlayerEntry {
     u32 seqOffset;      /* 0x0: FAT offset, 0xffffffff marks a free record */
     u16 bankNo;         /* 0x4 */
     u8  initialVolume;  /* 0x6 */
-    u8  pauseFlag;      /* 0x7 */
+    u8  channelPriority;      /* 0x7 */
     u8  priority;       /* 0x8 */
     u8  playerNo;       /* 0x9 */
     u8  padA[2];
@@ -263,7 +263,7 @@ u32 NNSi_SndArcPlayerStartSeq(struct SndHandle *handle, u32 playerNo, u32 bankNo
     }
     NNSi_SndPlayerStartSeqPlayer(seqPlayer, (void *)((u8 *)block + block->dataOffset), 0, slot);
     NNS_SndHandleSetInitialVolume(handle, entry->initialVolume);
-    NNS_SndHandlePause(handle, entry->pauseFlag);
+    NNS_SndHandleSetChannelPriority(handle, entry->channelPriority);
     NNSi_SndHandleSetSeqNo(handle, seqNo);
     return 1;
 }
@@ -327,7 +327,7 @@ u32 NNSi_SndArcPlayerStartSeqArc(struct SndHandle *handle, u32 playerNo, u32 ban
 
     NNSi_SndPlayerStartSeqPlayer(seqPlayer, (void *)((u8 *)block + block->dataOffset), entry->seqOffset, slot);
     NNS_SndHandleSetInitialVolume(handle, entry->initialVolume);
-    NNS_SndHandlePause(handle, entry->pauseFlag);
+    NNS_SndHandleSetChannelPriority(handle, entry->channelPriority);
     NNSi_SndHandleSetSeqArc(handle, arcIndex, index);
     return 1;
 }
@@ -361,9 +361,9 @@ u32 NNSi_SndArcPlayerStartSeqArc(struct SndHandle *handle, u32 playerNo, u32 ban
  * 0x02075960 (inside the 272-byte compared range), so `literal` refuses it.
  * Filing NNSi_SndTrackStop EXACT clears the two PC24 sites but not the ABS32.
  *
- * NOTE for src/pending/NNS_SndBoot.c: that file names 0x02075858 as one
+ * NOTE for src/pending/NNS_SndMain.c: that file names 0x02075858 as one
  * of its three blocking PC24 sites. This file is byte-correct but stays
- * MATCH, so it does NOT promote NNS_SndBoot -- only a `matched` entry can.
+ * MATCH, so it does NOT promote NNS_SndMain -- only a `matched` entry can.
  */
 void NNSi_SndArcPlayerUpdate(void)
 {

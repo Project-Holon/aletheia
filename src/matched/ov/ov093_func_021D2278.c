@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTL_MAIN_GetTrainerSlotOfPoke  0x021B8D8C  thumb  ov093
  *   WAZA_TOOL_GetParam  0x0201BD28  thumb
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb
@@ -31,7 +31,7 @@ typedef struct {
     void *win;            /* 0x54 */
 } Seq;
 
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern int BTL_MAIN_GetTrainerSlotOfPoke(void *p, void *a, u32 b);
 struct S;
 extern u32 WAZA_TOOL_GetParam(u16 id, u32 field);
@@ -47,7 +47,7 @@ int BTL_CLIENT_StepPlaySubstituteAnim(Seq *s, int *state, u32 *a)
 
     switch (*state) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive((u8 *)s) == 0) {
+        if (BTL_CLIENT_IsRemoteStepActive((u8 *)s) == 0) {
             t = BTL_MAIN_GetTrainerSlotOfPoke((void *)s->unk00, (void *)s->unk04, (u8)a[0]);
             BTLV_CORE_StartSceneEffect(s->win, t, t, 1, WAZA_TOOL_GetParam(1, 0x1B), 0, 0);
         }
@@ -56,7 +56,7 @@ int BTL_CLIENT_StepPlaySubstituteAnim(Seq *s, int *state, u32 *a)
     case 1:
         if (BTLV_CORE_WaitSceneEffect(s->win)) {
             t = BTL_MAIN_GetTrainerSlotOfPoke((void *)s->unk00, (void *)s->unk04, (u8)a[0]);
-            if (BTL_CLIENT_IsMainStepActive((u8 *)s) == 0) {
+            if (BTL_CLIENT_IsRemoteStepActive((u8 *)s) == 0) {
                 GFL_USE_PlaySeDefaultVolume(0x564);
             }
             BTLV_CORE_StartDamageEffect(s->win, 1, t, 1);

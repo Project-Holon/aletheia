@@ -61,7 +61,7 @@
  *   POKE_TOOL_GetPartyValue  0x02017E1C  thumb
  *   WIPE_SYS_Start 0x0202208C thumb
  *   BMP_WIN_Create 0x020450F0 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   tbl_02202EB0   0x02202EB0  data
  *   WORLDTRADE_ADAPTER_CreateString  0x02202670  thumb
  *   BMP_MENUWORK_Create  0x0201F81C  thumb  arm9
@@ -546,7 +546,7 @@ int WORLDTRADE_DETAIL_StateConfirmYesNoInput(WorldtradeWork *p)
     } else if (r == 2) {
         WORLDTRADE_CloseTaskMenu((WorldtradeWork *)p);
         p->state_i = 0;
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         WORLDTRADE_DETAIL_DrawRequestWindow(p);
     }
     return 2;

@@ -119,7 +119,7 @@ struct BtlServerFlow;
 
 /* Record kinds. The two window kinds carry no record: they open and close the ability window. */
 
-#define HANDEX_KIND_CHANGE_FORM 0x14
+#define HANDEX_KIND_CHANGE_TYPE 0x14
 
 #define HANDEX_KIND_CHANGE_ABILITY 0x1f
 
@@ -130,7 +130,7 @@ struct BtlServerFlow;
 /* Header flags (guessed from the abilities that set them). */
 #define HANDEX_FLAG_SHOW_ABILITY (1 << 23)
 
-#define HANDEX_FLAG_SHOW_CURE_MESSAGE (1 << 25)
+#define HANDEX_FLAG_SKIP_IF_FAINTED (1 << 25)
 
 /* Event variables a handler reads with the event-variable getter. */
 
@@ -324,7 +324,7 @@ enum {
     HANDEX_TOKWIN_OUT = 3,
     HANDEX_MESSAGE = 4,
     HANDEX_DAMAGE = 7,
-    HANDEX_POKE_NOTICE = 0x21,
+    HANDEX_KIND_ITEM_REACTION = 0x21,
     HANDEX_CHANGE_FORM = 0x39
 };
 
@@ -337,11 +337,14 @@ typedef struct HandExChangeForm {
     BtlStrParam message;
 } HandExChangeForm;
 
-/* HANDEX_POKE_NOTICE: names one poke and nothing else. */
-typedef struct HandExPokeNotice {
+/* HANDEX_KIND_ITEM_REACTION (0x21): run the held item reaction of pokeId (ExecCmdProcItemReaction).
+ * mode is 1 after a loss or exchange, 3 after a recovery. */
+typedef struct HandExItemReaction {
     u32 header;
     u8 pokeId;
-} HandExPokeNotice;
+    u8 pad5[3];
+    u32 mode;
+} HandExItemReaction;
 
 
 #include "../ov093/btl_server_flow.h"
@@ -414,7 +417,6 @@ enum {
 
 /* Header flags of the commands that the handlers queue. */
 
-#define BTL_CMD_FLAG_ABILITY_ON_ALLY (1u << 25)   /* guess: Healer sets it with the ability flag */
 
 /* Command kinds that BTL_SERVER_FLOW_AllocCmdRecord reserves. */
 enum {

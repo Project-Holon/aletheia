@@ -1,5 +1,5 @@
 /*
- * function: BTL_SERVER_FLOW_RunSickEndEvent
+ * function: BTL_SERVER_FLOW_RunAbilitySuppressedEvent
  * address: 0x021C2CA8
  * packet: pkt_ov093_021C2CA8
  * region: ov093
@@ -22,7 +22,7 @@ extern u8 BTL_POKEPARAM_GetPokeId(u8 *p);
 extern void BTL_EVENT_SetVarReadOnly(int, u32);
 extern void BTL_EVENT_DispatchEvent(void *a, int id);
 extern void BTL_EVENT_PopVarFrame(int);
-void BTL_SERVER_FLOW_RunSickEndEvent(u8 *p, u8 *a)
+void BTL_SERVER_FLOW_RunAbilitySuppressedEvent(u8 *p, u8 *a)
 {
     BTL_EVENT_PushVarFrame(8105);
     BTL_EVENT_SetVarReadOnly(2, BTL_POKEPARAM_GetPokeId(a));

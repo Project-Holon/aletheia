@@ -1,5 +1,5 @@
 /*
- * function: MUSICAL_EVENT_SpawnSeatEffect
+ * function: MUSICAL_EVENT_CallWarpToSeat
  * address:  0x021567D8
  * packet:   pkt_ov010_021567D8
  * region:   ov010
@@ -49,7 +49,7 @@ typedef signed short   s16;
 extern void *EVENT_MAPCHANGE_CreateWarpEventDefaultTransition(void *p, int u, s16 a, const int *s, u16 x);
 extern const Pos d_0216FEFC;
 
-void MUSICAL_EVENT_SpawnSeatEffect(void *evt, Seq *s)
+void MUSICAL_EVENT_CallWarpToSeat(void *evt, Seq *s)
 {
     void *x;
     Pos pos;

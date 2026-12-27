@@ -21,7 +21,7 @@ u32 INTRO_CMD_CmdWaitInput(void);
 int INTRO_CMD_CmdSetMsgBank(char *p,int *state,unsigned *q);
 int INTRO_CMD_CmdSub(char *p,int *state,int *q);
 int INTRO_CMD_CmdPrintText(char *p,int *state,unsigned *q);
-int INTRO_CMD_CmdDrawWindowBorder(char *p,int *state,int *q);
+int INTRO_CMD_CmdClearWindowBorder(char *p,int *state,int *q);
 int INTRO_CMD_CmdAddSlot(char *p, int unused, unsigned *q);
 int INTRO_CMD_CmdSetVanishFlag(char *p,int *state,int *q);
 int INTRO_CMD_CmdSetSlotAnim(char *p,int *state,unsigned *q);

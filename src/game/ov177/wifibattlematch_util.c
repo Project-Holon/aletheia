@@ -37,7 +37,7 @@
  *   TIME_ICON_Delete 0x0202F038 thumb
  *   APP_KEYCURSOR_Delete 0x02028604 thumb
  *   TCBL_Destroy 0x02031140 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   PRINTSYS_QUE_Delete 0x0201C4C0 thumb
  *   PRINTSYS_QUE_Main 0x0201C4E4 thumb
  *   APP_KEYCURSOR_Update 0x020286C4 thumb
@@ -418,7 +418,7 @@ void WIFIBATTLEMATCH_UTIL_Delete(WifibattlematchUtilWork *p)
     if (p->keyCursor != 0)
         APP_KEYCURSOR_Delete(p->keyCursor);
     TCBL_Destroy(p->tcbl);
-    BMP_MENUWORK_DrawWindowBorder(p->win, 0);
+    BMP_MENUWORK_ClearWindowBorder(p->win, 0);
     BMP_WIN_Delete(p->win);
     STRBUF_Delete(p->strbuf);
     PRINTSYS_QUE_Delete(p->printQue);
@@ -594,7 +594,7 @@ void WIFIBATTLEMATCH_UTIL_DeleteMenu(WifibattlematchMenu *p)
 {
     BMP_MENULIST_Delete(p->menu, 0, 0);
     BMP_MENUWORK_Delete(p->entries);
-    BMP_MENUWORK_DrawWindowBorder(p->win, 0);
+    BMP_MENUWORK_ClearWindowBorder(p->win, 0);
     BMP_WIN_ClearScreen(p->win);
     BMP_WIN_Delete(p->win);
     GFL_HEAP_Free(p);

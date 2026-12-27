@@ -24,7 +24,7 @@
  *   FIELD_SUBPROC_MGR_RunDraw    0x021BB954  thumb  ov021
  *   WEATHER_Draw    0x021A1B38  thumb  ov021
  *   FLD_EXP_OBJ_Draw    0x021BE4F8  thumb  ov021
- *   FLD_PARTICLE_Exit    0x021C1AEC  thumb  ov021
+ *   FLD_PARTICLE_Main    0x021C1AEC  thumb  ov021
  *   FLD3D_CI_DrawEffect    0x021C1C4C  thumb  ov021
  *   g_DefaultProjectionMtx       0x02148B54  data
  *   SCREENTEX_CameraState       0x02148BCC  data
@@ -62,7 +62,7 @@ extern void UNION_EFF_Draw(char *p);
 extern void FIELD_SUBPROC_MGR_RunDraw(u8 *p);
 extern void WEATHER_Draw(u32 *p);
 extern void FLD_EXP_OBJ_Draw(char *p);
-extern void FLD_PARTICLE_Exit(void);
+extern void FLD_PARTICLE_Main(void);
 extern void FLD3D_CI_DrawEffect(char *p);
 
 #define FX_MUL(a, b) ((fx32)(((fx64)(a) * (b) + 0x800) >> 12))
@@ -106,6 +106,6 @@ void FIELDMAP_Draw3dNormal(u8 *p)
     FIELD_SUBPROC_MGR_RunDraw((u8 *)(((struct Obj00704 *)p)->fBC));
     WEATHER_Draw((u32 *)(((struct Obj00704 *)p)->f20));
     FLD_EXP_OBJ_Draw((char *)(((struct Obj00704 *)p)->f34));
-    FLD_PARTICLE_Exit();
+    FLD_PARTICLE_Main();
     FLD3D_CI_DrawEffect((char *)(((struct Obj00704 *)p)->f124));
 }

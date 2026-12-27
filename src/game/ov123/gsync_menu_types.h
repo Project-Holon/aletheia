@@ -5,10 +5,10 @@
 #include "../ov123/gsync_common_types.h"
 
 /* Key bits of the pad word read in the main loop (DS pad register layout). */
-#define GSYNC_KEY_UP    0x40
-#define GSYNC_KEY_DOWN  0x80
-#define GSYNC_KEY_R     0x100
-#define GSYNC_KEY_L     0x200
+#define GSYNC_WIRELESS_KNOWN_GAME    0x40
+#define GSYNC_WIRELESS_TAGGED_GAME  0x80
+#define GSYNC_WIRELESS_OPEN_NETWORK     0x100
+#define GSYNC_WIRELESS_SECURED_NETWORK     0x200
 
 /* Values of GsyncMenuWork.exitMode. */
 #define GSYNC_MENU_EXIT_NONE     0
@@ -65,8 +65,8 @@ typedef struct GsyncMenuWork {
     u8 unknown_26C[4];                                  /* 0x26C */
     int pressedButton;                                  /* 0x270 */
     u8 unknown_274[4];                                  /* 0x274 */
-    u32 keyNow;                                         /* 0x278 */
-    u32 keyPrev;                                        /* 0x27C */
+    u32 wirelessNow;                                         /* 0x278 */
+    u32 wirelessPrev;                                        /* 0x27C */
     void *palBufMain;                                   /* 0x280, 0x200 byte copy of the main palette RAM */
     void *palBufSub;                                    /* 0x284, 0x200 byte copy of the sub palette RAM */
     u8 *timeIcon;                                       /* 0x288 */

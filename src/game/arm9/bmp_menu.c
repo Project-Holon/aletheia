@@ -44,7 +44,7 @@
  *   PRINTSYS_QUE_Clear  0x0201C6EC  thumb
  *   BMP_WIN_Delete  0x020452E8  arm
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb arm9
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb arm9
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb arm9
  *   BMP_MENUWORK_Create 0x0201F81C thumb arm9
  *   BMP_MENUWORK_Delete 0x0201F868 thumb arm9
  *   BMP_MENUWORK_AddMsgItem 0x0201F878 thumb arm9
@@ -556,7 +556,7 @@ void BMP_MENU_DeleteYesNo(BmpMenu *menu)
     PRINTSYS_QUE_Clear(menu->header.que);
     PRINTSYS_QUE_Delete(menu->header.que);
     GFL_HEAP_Free(menu->header.util);
-    BMP_MENUWORK_DrawWindowBorder(menu->header.win, 0);
+    BMP_MENUWORK_ClearWindowBorder(menu->header.win, 0);
     GF_FONT_Delete(menu->header.fontH);
     BMP_MENUWORK_Delete(menu->header.items);
     BMP_WIN_Delete(menu->header.win);

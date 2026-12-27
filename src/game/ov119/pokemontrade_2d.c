@@ -215,7 +215,7 @@
  *   _fsub          0x0209CB8C  arm
  *   _ffix          0x0209C494  arm
  *   FILE_UTIL_IsMailItem  0x0202136C  thumb  arm9
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb  arm9
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb  arm9
  *   APP_ICON_GetMoveKindPaletteFileId  0x02027614  thumb  arm9
  *   APP_ICON_GetMoveKindAnimFileId  0x02027618  thumb  arm9
  *   APP_ICON_GetStatusCellFileId  0x0202761C  thumb  arm9
@@ -1610,7 +1610,7 @@ void POKETRADE_2D_ClearSubScreen(TradeWork *p)
     for (i = 0; i < PM_LANG_JA(26, 44); i++) {
         if (p->subScreenWin[i]) {
             BMP_WIN_ClearScreen((struct BmpWin *)(p->subScreenWin[i]));
-            BMP_MENUWORK_DrawWindowBorder(p->subScreenWin[i], 2);
+            BMP_MENUWORK_ClearWindowBorder(p->subScreenWin[i], 2);
             BMP_WIN_Delete(p->subScreenWin[i]);
             p->subScreenWin[i] = 0;
         }

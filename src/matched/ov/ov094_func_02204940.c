@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_PaletteFlashTaskEnd
+ * function: BTLV_INPUT_CursorHeightTaskEnd
  * address:  0x02204940
  * packet:   pkt_ov094_02204940
  * region:   ov094
@@ -16,7 +16,7 @@ typedef unsigned int   u32;
 struct S02030EE8;
 extern u32 TCBL_GetOwnedWork(struct S02030EE8 *p);
 
-void BTLV_INPUT_PaletteFlashTaskEnd(void *h)
+void BTLV_INPUT_CursorHeightTaskEnd(void *h)
 {
     char *p = *((char **)TCBL_GetOwnedWork(h));
     ((Bits *)(p + 0x68))->n--;

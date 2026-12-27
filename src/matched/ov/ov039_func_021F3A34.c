@@ -32,7 +32,7 @@
  *   FIELD_SOUND_SYSTEM_ClaimSlot 0x02028A7C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   GFL_USE_GetSeSlot 0x02006148 thumb
- *   FIELD_SOUND_SYSTEM_TransferSlot 0x02028B18 thumb
+ *   FIELD_SOUND_SYSTEM_SetSlotVolume 0x02028B18 thumb
  *   GFL_USE_GetSeHandle 0x02006138 thumb
  *   NNS_SndHandleSetVolume 0x02072F34 arm
  *   FLD_EXP_OBJ_GetAnimeFrame 0x021BE6E8 thumb ov021
@@ -102,7 +102,7 @@ extern void FLD_EXP_OBJ_SetAnimePaused(unsigned char *p, int v);
 extern void FIELD_SOUND_SYSTEM_ClaimSlot(struct SoundSys2 *s, u32 id);
 extern void GFL_USE_PlaySeDefaultVolume(u32 a);
 extern int GFL_USE_GetSeSlot(u32 a);
-extern void FIELD_SOUND_SYSTEM_TransferSlot(struct SoundSys2 *s, u32 id, u32 who);
+extern void FIELD_SOUND_SYSTEM_SetSlotVolume(struct SoundSys2 *s, u32 id, u32 who);
 extern u32 *GFL_USE_GetSeHandle(int i);
 struct Obj;
 struct Rec;
@@ -184,7 +184,7 @@ void FIELD_GIMMICK_CART_LANES_UpdateTask(int a0, void *a1)
                     FIELD_SOUND_SYSTEM_ClaimSlot((struct SoundSys2 *)w, 0x68A);
                     GFL_USE_PlaySeDefaultVolume(0x6DB);
                     snd = GFL_USE_GetSeSlot(0x6DB);
-                    FIELD_SOUND_SYSTEM_TransferSlot((struct SoundSys2 *)w, 0x68A, 0x7f);
+                    FIELD_SOUND_SYSTEM_SetSlotVolume((struct SoundSys2 *)w, 0x68A, 0x7f);
                     NNS_SndHandleSetVolume((struct Obj *)GFL_USE_GetSeHandle(snd), 0);
                 }
                 sr[0x21F0] = -1;

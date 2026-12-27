@@ -24,7 +24,7 @@ int WORLDTRADE_ADAPTER_CheckPartyHasOther(WorldtradeWork *p, void *mon);
 void WORLDTRADE_ADAPTER_SetPair(WorldtradeWork *p, u16 stateAfterSaveWait, u16 stateAfterSave);
 u32 WORLDTRADE_ADAPTER_CanProceed(WorldtradeWork *p);
 void WORLDTRADE_ADAPTER_CreateMail(void *mon, u32 heap);
-void WORLDTRADE_ADAPTER_CreateMonFromBox(void *wordSet, u32 slot, void *boxMon);
+void WORLDTRADE_ADAPTER_SetSlotMonNickname(void *wordSet, u32 slot, void *boxMon);
 void *WORLDTRADE_ADAPTER_AllocHeapBuf(u32 heap);
 void WORLDTRADE_ADAPTER_CopyMon(const void *src, struct PokemonParam *dst);
 void WORLDTRADE_ADAPTER_ClearWindowScreen(void *win, int kind);

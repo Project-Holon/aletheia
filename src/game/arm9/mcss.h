@@ -39,7 +39,7 @@ void MCSS_CloseHandle(McssSys *sys);
 void MCSS_SetTaskSystem(McssSys *sys, void *taskSys);
 void MCSS_ReloadResource(McssSys *sys, McssWork *work, const McssAddWork *addWork);
 void MCSS_Draw(McssSys *sys);
-void MCSS_DrawShadow(McssSys *sys, McssWork *work, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t, McssPose *pose, u16 *frameIndex, McssPlttProxy *shadowPltt, int cellId, int ortho, u32 *depth, u8 flip);
+void MCSS_DrawCell(McssSys *sys, McssWork *work, fx32 x, fx32 y, fx32 width, fx32 height, fx32 s, fx32 t, McssPose *pose, u16 *frameIndex, McssPlttProxy *shadowPltt, int cellId, int ortho, u32 *depth, u8 flip);
 McssWork *MCSS_Add(McssSys *sys, fx32 x, fx32 y, fx32 z, const McssAddWork *addWork);
 void MCSS_Del(McssSys *sys, McssWork *work);
 void MCSS_SetOrthoMode(McssSys *sys);

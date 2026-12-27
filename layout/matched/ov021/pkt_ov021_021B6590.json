@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "SCRCMD_POKEMON_FLD_GetRandomBagPocketValue",
+   "name": "SCRCMD_POKEMON_FLD_GetRandomMachineMove",
    "address": "0x021B6590",
    "kind": "game",
    "region": "ov021",

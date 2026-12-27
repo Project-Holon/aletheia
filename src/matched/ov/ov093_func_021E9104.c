@@ -15,7 +15,7 @@
  *   func_020307B0  0x020307B0  arm
  *   BTLV_SCU_SetupDisplay  0x021EB028  thumb  ov093
  *   func_021E91C8  0x021E91C8  thumb  ov093
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTLV_SCU_StartEntryScene  0x021EB32C  thumb  ov093
  *   BTLV_SCU_RunProc  0x021EB52C  thumb  ov093
  *   BTL_CLIENT_IsRemote  0x021CD9C8  thumb  ov093
@@ -34,7 +34,7 @@ extern void BTLV_EFFECT_Init(void *p, int arg, u16 heap);
 extern u32 func_020307B0(void *p);
 extern void BTLV_SCU_SetupDisplay(u8 *p);
 extern void func_021E91C8(void *p);
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern void BTLV_SCU_StartEntryScene(u8 *p, u32 flag);
 extern int BTLV_SCU_RunProc(u8 *p);
 extern u32 BTL_CLIENT_IsRemote(u8 *p);
@@ -56,7 +56,7 @@ int BTLV_CORE_StepOpeningEntry(u8 *p, int *st)
         (*st)++;
         break;
     case 1:
-        BTLV_SCU_StartEntryScene(*(u8 * *)&((struct Obj01136 *)p)->f17C, BTL_CLIENT_IsMainStepActive(*(u8 * *)&((struct Obj01136 *)p)->f4));
+        BTLV_SCU_StartEntryScene(*(u8 * *)&((struct Obj01136 *)p)->f17C, BTL_CLIENT_IsRemoteStepActive(*(u8 * *)&((struct Obj01136 *)p)->f4));
         (*st)++;
         break;
     case 2:
@@ -66,7 +66,7 @@ int BTLV_CORE_StepOpeningEntry(u8 *p, int *st)
                 ((struct Obj01136 *)p)->f164 = 1;
                 ((struct Obj01136 *)p)->f168 = BTL_CLIENT_GetQueuedCommandWord((struct QD *)(*(u8 * *)&((struct Obj01136 *)p)->f4));
                 ((struct Obj01136 *)p)->f16C = 0;
-                if (BTL_CLIENT_IsMainStepActive(*(u8 * *)&((struct Obj01136 *)p)->f4) == 0) {
+                if (BTL_CLIENT_IsRemoteStepActive(*(u8 * *)&((struct Obj01136 *)p)->f4) == 0) {
                     func_021E91D8(((struct Obj01136 *)p)->f180, p + 0x160);
                 }
             }

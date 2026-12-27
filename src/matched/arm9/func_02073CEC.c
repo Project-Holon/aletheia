@@ -1,5 +1,5 @@
 /*
- * function: NNSi_SndStrmStart
+ * function: NNSi_SndStrmPostSleepCallback
  * address:  0x02073CEC
  * packet:   pkt_02073BF0
  * region:   arm9
@@ -36,7 +36,7 @@ extern void NNSi_SndStrmUpdate(struct A *, u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void SND_StartTimer(u32, u32, u32, u32);
-void NNSi_SndStrmStart(struct A *a) {
+void NNSi_SndStrmPostSleepCallback(struct A *a) {
     u32 r;
     if (!a->b1) return;
     while (a->f40 != 0) {

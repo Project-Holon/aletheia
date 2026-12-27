@@ -23,7 +23,7 @@
  *   FIELD_PLAYER_SetRideEffect  0x021A2F8C  thumb  ov021
  *   FIELDMAP_GetEncount  0x02188CE8  thumb  ov021
  *   EFFECT_ENCOUNT_IsSpotAt  0x021AA900  thumb  ov021
- *   EFFECT_ENCOUNT_SetEffectFlag  0x021AAB1C  thumb  ov021
+ *   EFFECT_ENCOUNT_HideSpotEffect  0x021AAB1C  thumb  ov021
  *   FLDMMDL_ACMD_ConvertCodeByDir  0x02197E7C  thumb  ov021
  *   FLDMMDL_SetAcmd  0x0216D410  thumb  ov010
  *   FLDMMDL_CheckEndAcmd  0x0216D454  thumb  ov010
@@ -71,7 +71,7 @@ extern void FIELD_PLAYER_SetRideEffect(u8 *a, u32 b);
 extern u32 FIELDMAP_GetEncount(u8 *p);
 struct Self;
 extern int EFFECT_ENCOUNT_IsSpotAt(struct Self *self, short *pos);
-extern void EFFECT_ENCOUNT_SetEffectFlag(void *p, int b);
+extern void EFFECT_ENCOUNT_HideSpotEffect(void *p, int b);
 extern int FLDMMDL_ACMD_ConvertCodeByDir(int a, int b);
 extern void FLDMMDL_SetAcmd(void *obj, u32 a);
 extern int FLDMMDL_CheckEndAcmd(void *obj);
@@ -116,7 +116,7 @@ void FIELD_PLAYER_GRID_EVENT_HopTask(u32 task, Work *w)
         pos[1] = (v.y >> 4) / 0x1000;
         pos[2] = (v.z >> 4) / 0x1000;
         if (EFFECT_ENCOUNT_IsSpotAt(q, pos))
-            EFFECT_ENCOUNT_SetEffectFlag(q, 1);
+            EFFECT_ENCOUNT_HideSpotEffect(q, 1);
         w->state++;
         break;
     case 1:

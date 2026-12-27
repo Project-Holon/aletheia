@@ -17,7 +17,7 @@
  *   POKE_TOOL_GetPersonalParam 0x02019C90 thumb
  *   POKE_TOOL_FilterSpecies 0x02019D58 thumb
  *   func_020056EC 0x020056EC thumb
- *   TPOKE_DATA_IsRecordKindTwo 0x0202A19C thumb
+ *   TPOKE_DATA_IsBigModel 0x0202A19C thumb
  *   SYMBOL_SAVE_GetBlock 0x0200E0B0 thumb
  *   SYMBOL_SAVE_WriteRecord 0x0200E1A8 thumb
  *   func_0202A170 0x0202A170 thumb
@@ -31,7 +31,7 @@ extern u32 POKE_TOOL_NormalizeForm(u32 a, u32 n);
 extern int POKE_TOOL_GetPersonalParam(u16, int, int);
 extern int POKE_TOOL_FilterSpecies(u16, int);
 extern u32 func_020056EC(u32 range);
-extern int TPOKE_DATA_IsRecordKindTwo(u32, void *, u16, u16, int);
+extern int TPOKE_DATA_IsBigModel(u32, void *, u16, u16, int);
 extern void *SYMBOL_SAVE_GetBlock(void *);
 extern void SYMBOL_SAVE_WriteRecord(void *, u16, u16, u8, int, u8, u32);
 extern void func_0202A170(void *);
@@ -55,7 +55,7 @@ void GSYNC_STATE_BuildMonEntry(u8 *p, int unused, int species, int gender, int f
     case 255: gender = 2; break;
     default: if (gender > 1) gender = func_020056EC(2); break;
     }
-    if (TPOKE_DATA_IsRecordKindTwo(((struct Obj10446 *)p)->f2C, h, species, gender, mapped)) kind = 2;
+    if (TPOKE_DATA_IsBigModel(((struct Obj10446 *)p)->f2C, h, species, gender, mapped)) kind = 2;
     if (v > 8) v = 0;
     SYMBOL_SAVE_WriteRecord(SYMBOL_SAVE_GetBlock(((struct Obj10446 *)p)->f28), species, n, gender, mapped, v, kind);
     func_0202A170(h);

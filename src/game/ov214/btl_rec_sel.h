@@ -26,7 +26,7 @@ void BTL_REC_SEL_InitWindows(void *unused, struct BtlRecSel *work);
 void BTL_REC_SEL_DeleteWindows(int unused,char*work);
 void BTL_REC_SEL_MainTcbl(int unused,char *work);
 void BTL_REC_SEL_DrawWindow(int unused,char *work);
-void BTL_REC_SEL_DrawWindowBorder(int unused,char *work);
+void BTL_REC_SEL_ClearWindowBorder(int unused,char *work);
 void BTL_REC_SEL_ClearWindowWhite(int unused, char *work);
 void BTL_REC_SEL_ClearWindowClear(int unused,char *work);
 void BTL_REC_SEL_PrintEntry(int unused,char*work,unsigned entry,int v);

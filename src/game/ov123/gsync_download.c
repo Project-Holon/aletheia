@@ -1,7 +1,7 @@
 /*
  * file:     gsync_download.c
  * unit:     yes
- * function: GSYNC_DOWNLOAD_SetRequestMode, GSYNC_DOWNLOAD_AllocWork, GSYNC_DOWNLOAD_FreeWork, GSYNC_DOWNLOAD_GetFileBuffer, GSYNC_DOWNLOAD_CleanupAsync, GSYNC_DOWNLOAD_InitAsync, GSYNC_DOWNLOAD_ClearResult, GSYNC_DOWNLOAD_Reset, GSYNC_DOWNLOAD_SetAttr, GSYNC_DOWNLOAD_IsBusy, GSYNC_DOWNLOAD_CancelAsync, GSYNC_DOWNLOAD_GetFileListAsync, GSYNC_DOWNLOAD_GetFileAsync, GSYNC_DOWNLOAD_CleanupOnce, GSYNC_DOWNLOAD_Process, GSYNC_DOWNLOAD_GetFileSize
+ * function: GSYNC_DOWNLOAD_NdDoneCallback, GSYNC_DOWNLOAD_AllocWork, GSYNC_DOWNLOAD_FreeWork, GSYNC_DOWNLOAD_GetFileBuffer, GSYNC_DOWNLOAD_CleanupAsync, GSYNC_DOWNLOAD_InitAsync, GSYNC_DOWNLOAD_IsDone, GSYNC_DOWNLOAD_HasFailed, GSYNC_DOWNLOAD_SetAttr, GSYNC_DOWNLOAD_ClearTimeout, GSYNC_DOWNLOAD_TickTimeout, GSYNC_DOWNLOAD_GetFileListAsync, GSYNC_DOWNLOAD_GetFileAsync, GSYNC_DOWNLOAD_CleanupOnce, GSYNC_DOWNLOAD_Process, GSYNC_DOWNLOAD_GetFileSize
  * address:  0x021D5AC0
  * region:   ov123
  * compiler: dsi/1.1p1
@@ -61,7 +61,7 @@ extern const char str_ja_021DA920[];
 
 
 
-void GSYNC_DOWNLOAD_SetRequestMode(int reason, int err, int serverError);
+void GSYNC_DOWNLOAD_NdDoneCallback(int reason, int err, int serverError);
 
 GsyncDownloadWork *GSYNC_DOWNLOAD_AllocWork(int heap, int fileBufferSize);
 
@@ -73,15 +73,15 @@ int GSYNC_DOWNLOAD_CleanupAsync(void *arg, u32 errorCode, u32 errorType, int dwc
 
 int GSYNC_DOWNLOAD_InitAsync(GsyncDownloadWork *work);
 
-int GSYNC_DOWNLOAD_ClearResult(GsyncDownloadWork *work);
+int GSYNC_DOWNLOAD_IsDone(GsyncDownloadWork *work);
 
-int GSYNC_DOWNLOAD_Reset(GsyncDownloadWork *work);
+int GSYNC_DOWNLOAD_HasFailed(GsyncDownloadWork *work);
 
 int GSYNC_DOWNLOAD_SetAttr(GsyncDownloadWork *work, void *attrName, int attrValue);
 
-void GSYNC_DOWNLOAD_IsBusy(GsyncDownloadWork *work);
+void GSYNC_DOWNLOAD_ClearTimeout(GsyncDownloadWork *work);
 
-int GSYNC_DOWNLOAD_CancelAsync(GsyncDownloadWork *work);
+int GSYNC_DOWNLOAD_TickTimeout(GsyncDownloadWork *work);
 
 int GSYNC_DOWNLOAD_GetFileListAsync(GsyncDownloadWork *work);
 
@@ -131,7 +131,7 @@ static inline u32 filterCallbackError(u32 err)
 }
 
 /* DWC nd completion callback: records that the request finished and how. */
-void GSYNC_DOWNLOAD_SetRequestMode(int reason, int err, int serverError)
+void GSYNC_DOWNLOAD_NdDoneCallback(int reason, int err, int serverError)
 {
     u32 result = filterCallbackError(err);
     gGsyncDownloadWork->requestDone = 1;
@@ -180,14 +180,14 @@ int GSYNC_DOWNLOAD_CleanupAsync(void *arg, u32 errorCode, u32 errorType, int dwc
 int GSYNC_DOWNLOAD_InitAsync(GsyncDownloadWork *work)
 {
     work->requestDone = 0;
-    if (!DWC_NdInitAsync(GSYNC_DOWNLOAD_SetRequestMode, (char *)sGsyncDownloadGameCode, (char *)sGsyncDownloadPassword))
+    if (!DWC_NdInitAsync(GSYNC_DOWNLOAD_NdDoneCallback, (char *)sGsyncDownloadGameCode, (char *)sGsyncDownloadPassword))
         return 0;
     DWC_RAP_SetErrorHookCallback(GSYNC_DOWNLOAD_CleanupAsync, work);
     return 1;
 }
 
 /* Nonzero when the last request finished without an error code. */
-int GSYNC_DOWNLOAD_ClearResult(GsyncDownloadWork *work)
+int GSYNC_DOWNLOAD_IsDone(GsyncDownloadWork *work)
 {
     if (gGsyncDownloadWork->requestDone) {
         if (!work->callbackResult)
@@ -197,7 +197,7 @@ int GSYNC_DOWNLOAD_ClearResult(GsyncDownloadWork *work)
 }
 
 /* Nonzero when the download failed: timed out and cancel failed, or finished with an error code. */
-int GSYNC_DOWNLOAD_Reset(GsyncDownloadWork *work)
+int GSYNC_DOWNLOAD_HasFailed(GsyncDownloadWork *work)
 {
     if (work->timedOut && work->errorFlag)
         return 1;
@@ -217,14 +217,14 @@ int GSYNC_DOWNLOAD_SetAttr(GsyncDownloadWork *work, void *attrName, int attrValu
     return ok;
 }
 
-void GSYNC_DOWNLOAD_IsBusy(GsyncDownloadWork *work)
+void GSYNC_DOWNLOAD_ClearTimeout(GsyncDownloadWork *work)
 {
     work->timeoutFrames = 0;
     work->timedOut = 0;
 }
 
 /* Counts frames of a running request; after 3600 frames cancels it. Returns 0 once timed out. */
-int GSYNC_DOWNLOAD_CancelAsync(GsyncDownloadWork *work)
+int GSYNC_DOWNLOAD_TickTimeout(GsyncDownloadWork *work)
 {
     if (work->timedOut)
         return 0;
@@ -275,7 +275,7 @@ int GSYNC_DOWNLOAD_CleanupOnce(GsyncDownloadWork *work)
 
 void GSYNC_DOWNLOAD_Process(GsyncDownloadWork *work)
 {
-    if (GSYNC_DOWNLOAD_CancelAsync(work) != 0)
+    if (GSYNC_DOWNLOAD_TickTimeout(work) != 0)
         DWC_NdProcess();
 }
 

@@ -19,7 +19,7 @@
  *   BTL_MAIN_GetTrainerSlotOfPoke 0x021B8D8C thumb ov093
  *   BTL_SIDE_GetPokeByIdThunk 0x021B9934 thumb ov093
  *   BTL_MAIN_IsPokeSamePair 0x021B9A24 thumb ov093
- *   BTL_CLIENT_IsMainStepActive 0x021CD9E0 thumb ov093
+ *   BTL_CLIENT_IsRemoteStepActive 0x021CD9E0 thumb ov093
  *   BTL_POKEPARAM_SetAbility 0x021D66D0 thumb ov093
  *   BTLV_CORE_ShowPortrait 0x021EA768 thumb ov093
  *   BTLV_CORE_UpdatePortraitSlideIn 0x021EA778 thumb ov093
@@ -33,7 +33,7 @@ typedef unsigned int u32;
 extern int BTL_MAIN_GetTrainerSlotOfPoke(void *, void *, u32);
 extern u8 *BTL_SIDE_GetPokeByIdThunk(char *, int);
 extern int BTL_MAIN_IsPokeSamePair(u32, u32);
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *);
 struct QJ;
 extern void BTL_POKEPARAM_SetAbility(struct QJ *p, u32 v);
 extern void BTLV_CORE_ShowPortrait(u32 *p, u32 a2, u32 a3);
@@ -57,7 +57,7 @@ int BTL_CLIENT_StepSwapAbilitiesWithPopup(u32 *a, int *b, u32 *c)
     q = BTL_SIDE_GetPokeByIdThunk((char *)a[1], v);
     switch (*b) {
     case 0:
-        if (BTL_CLIENT_IsMainStepActive((u8 *)a)) {
+        if (BTL_CLIENT_IsRemoteStepActive((u8 *)a)) {
             BTL_POKEPARAM_SetAbility((struct QJ *)p, x);
             BTL_POKEPARAM_SetAbility((struct QJ *)q, y);
             return 1;

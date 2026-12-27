@@ -14,7 +14,7 @@ void NNS_G3dGeWaitSendDL(void);
 void NNSi_G3dGeSendDLDone(void *arg);
 void NNS_G3dGeSendDL(const u32 *src, u32 sz);
 void NNS_G3dGeBufferOP_N(u32 cmd, const void *params, u32 n);
-void NNS_G3dGeResetGX(void *clipMtxOut, void *vectorMtxOut);
+void NNS_G3dGetCurrentMtx(void *clipMtxOut, void *vectorMtxOut);
 /* END mkheaders: generated region */
 
 #endif

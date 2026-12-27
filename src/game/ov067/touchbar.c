@@ -1,7 +1,7 @@
 /*
  * file:     touchbar.c
  * unit:     yes
- * function: TOUCHBAR_Create, TOUCHBAR_Delete, TOUCHBAR_Update, TOUCHBAR_GetPressedButtonIdIfDone, TOUCHBAR_GetPressedButtonIdIfPressing, TOUCHBAR_IsBusy, TOUCHBAR_SetAllButtonsEnabled, TOUCHBAR_SetAllButtonsVisible, TOUCHBAR_SetAllButtonsBgPriority, TOUCHBAR_SetAllButtonsPriority, TOUCHBAR_SetButtonEnabled, TOUCHBAR_SetButtonVisible, TOUCHBAR_SetButtonSound, TOUCHBAR_SetButtonKeyMask, TOUCHBAR_SetButtonBgPriority, TOUCHBAR_SetButtonToggled, TOUCHBAR_IsButtonToggled, TOUCHBAR_ResetAndEnableButton, TOUCHBAR_FindButton, TOUCHBAR_GetButton, TOUCHBAR_LoadGfx, TOUCHBAR_FreeGfx, TOUCHBAR_GetGfxWord, TOUCHBAR_LoadCharToBg, TOUCHBAR_InitButton, TOUCHBAR_FreeButton, TOUCHBAR_PollButtonPress, TOUCHBAR_IsButtonActorIdle, TOUCHBAR_GetButtonId, TOUCHBAR_SetButtonActorVisible, TOUCHBAR_CallSetEnabled, TOUCHBAR_SetButtonSoundId, TOUCHBAR_SetButtonKeys, TOUCHBAR_SetButtonToggle, TOUCHBAR_IsButtonDown, TOUCHBAR_SetButtonActorPriority, TOUCHBAR_SetButtonActorBgPriority, TOUCHBAR_OnPressPlain, TOUCHBAR_OnPressToggle, TOUCHBAR_SetEnabledPlain, TOUCHBAR_SetEnabledToggle, TOUCHBAR_PrintAligned, TOUCHBAR_PrintYesNoCancelLabels, TOUCHBAR_GetStringAlignOffset
+ * function: TOUCHBAR_Create, TOUCHBAR_Delete, TOUCHBAR_Update, TOUCHBAR_GetPressedButtonIdIfDone, TOUCHBAR_GetPressedButtonIdIfPressing, TOUCHBAR_IsBusy, TOUCHBAR_SetAllButtonsEnabled, TOUCHBAR_SetAllButtonsVisible, TOUCHBAR_SetAllButtonsBgPriority, TOUCHBAR_SetAllButtonsPriority, TOUCHBAR_SetButtonEnabled, TOUCHBAR_SetButtonVisible, TOUCHBAR_SetButtonSound, TOUCHBAR_SetButtonKeyMask, TOUCHBAR_SetButtonBgPriority, TOUCHBAR_SetButtonToggled, TOUCHBAR_IsButtonToggled, TOUCHBAR_ResetAndEnableButton, TOUCHBAR_FindButton, TOUCHBAR_GetButton, TOUCHBAR_LoadGfx, TOUCHBAR_FreeGfx, TOUCHBAR_GetGfxWord, TOUCHBAR_LoadScreenToBg, TOUCHBAR_InitButton, TOUCHBAR_FreeButton, TOUCHBAR_PollButtonPress, TOUCHBAR_IsButtonActorIdle, TOUCHBAR_GetButtonId, TOUCHBAR_SetButtonActorVisible, TOUCHBAR_CallSetEnabled, TOUCHBAR_SetButtonSoundId, TOUCHBAR_SetButtonKeys, TOUCHBAR_SetButtonToggle, TOUCHBAR_IsButtonDown, TOUCHBAR_SetButtonActorPriority, TOUCHBAR_SetButtonActorBgPriority, TOUCHBAR_OnPressPlain, TOUCHBAR_OnPressToggle, TOUCHBAR_SetEnabledPlain, TOUCHBAR_SetEnabledToggle, TOUCHBAR_PrintAligned, TOUCHBAR_PrintYesNoCancelLabels, TOUCHBAR_GetStringAlignOffset
  * address:  0x021B62E0
  * region:   ov067
  * compiler: dsi/1.1p1
@@ -182,7 +182,7 @@ TouchBarButton *TOUCHBAR_GetButton(TouchBar *bar, unsigned int buttonId);
 void TOUCHBAR_LoadGfx(TouchBarGfx *gfx, u8 bgLayer, u32 screen, u32 bgPlttTarget, u32 iconSet, u8 bgPlttSlot, u8 actorPlttSlot, u32 skipBgGfx, u32 heapId);
 void TOUCHBAR_FreeGfx(TouchBarGfx *gfx);
 int TOUCHBAR_GetGfxWord(const TouchBarGfx *gfx, int index);
-void TOUCHBAR_LoadCharToBg(void *arc, u32 fileId, u32 bgLayer, u32 tileOffset, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 dstX, u8 dstY, u8 dstWidth, u8 dstHeight, u8 plttSlot, u32 loadMode, u32 heapId);
+void TOUCHBAR_LoadScreenToBg(void *arc, u32 fileId, u32 bgLayer, u32 tileOffset, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 dstX, u8 dstY, u8 dstWidth, u8 dstHeight, u8 plttSlot, u32 loadMode, u32 heapId);
 void TOUCHBAR_InitButton(TouchBarButton *button, struct Unit *actorSys, const TouchBarGfx *gfx, const TouchBarButtonDef *def, u32 screen, u16 heapId);
 void TOUCHBAR_FreeButton(TouchBarButton *button);
 int TOUCHBAR_PollButtonPress(TouchBarButton *button);
@@ -405,7 +405,7 @@ void TOUCHBAR_LoadGfx(TouchBarGfx *gfx, u8 bgLayer, u32 screen, u32 bgPlttTarget
     if (skipBgGfx == 0) {
         ARC_UTIL_UploadPaletteFromHandleWhole(arc, APP_ICON_GetStatusAnimFileId(), bgPlttTarget, bgPlttSlot << 5, 0x20, heapId);
         gfx->tileAlloc = ARC_UTIL_RegisterObjCharFromHandle(arc, APP_ICON_GetStatusFrameFileId(), gfx->bgLayer, 0x800, 0, heapId);
-        TOUCHBAR_LoadCharToBg(arc, APP_ICON_GetStatusDataFileId(), gfx->bgLayer, (u16)gfx->tileAlloc,
+        TOUCHBAR_LoadScreenToBg(arc, APP_ICON_GetStatusDataFileId(), gfx->bgLayer, (u16)gfx->tileAlloc,
                       0, 0x15, 0x20, 0x18, 0, 0x15, 0x20, 3, bgPlttSlot, 0, heapId);
     }
     gfx->plttHandle = CLACT_RegisterPaletteEx(arc, APP_ICON_GetMoveKindPaletteFileId(), screen, (u16)(actorPlttSlot << 5), 0, 3, heapId);
@@ -449,7 +449,7 @@ int TOUCHBAR_GetGfxWord(const TouchBarGfx *gfx, int index)
  * argument as a full word, so both are u32 in the prototype; the body reads
  * the low half of the last stack word with ldrh (`*(u16 *)&heapId`).
  */
-void TOUCHBAR_LoadCharToBg(void *arc, u32 fileId, u32 bgLayer, u32 tileOffset,
+void TOUCHBAR_LoadScreenToBg(void *arc, u32 fileId, u32 bgLayer, u32 tileOffset,
                    u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
                    u8 dstX, u8 dstY, u8 dstWidth, u8 dstHeight,
                    u8 plttSlot, u32 loadMode, u32 heapId)

@@ -17,7 +17,7 @@
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   SYMBOL_SAVE_GetBlock  0x0200E0B0  thumb
  *   GAMESYSTEM_GetGameComm  0x02012138  thumb
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   GAME_DATA_GetSymbolMapFlag  0x02012FB0  thumb
  *   SYMBOL_MAP_IsHomeCell  0x02166618  thumb  ov010
  *   SYMBOL_MAP_IsBlankCell  0x0216662C  thumb  ov010
@@ -45,7 +45,7 @@ extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *SYMBOL_SAVE_GetBlock(void *p);
 struct Ctx;
 extern u32 GAMESYSTEM_GetGameComm(const struct Ctx *p);
-extern u8 INTRUDE_COMM_GetPartnerSlot(void *a, void *b);
+extern u8 INTRUDE_COMM_GetVisitedIntrudeId(void *a, void *b);
 extern int GAME_DATA_GetSymbolMapFlag(unsigned char *base);
 extern int SYMBOL_MAP_IsHomeCell(int a0);
 extern int SYMBOL_MAP_IsBlankCell(int a0);
@@ -69,7 +69,7 @@ int SCRCMD_SYMBOL_GetState(int a0, int a1)
     t = GAMESYSTEM_GetGameComm(x);
     switch (kind) {
     case 0:
-        if (INTRUDE_COMM_GetPartnerSlot((void *)t, y) == 4)
+        if (INTRUDE_COMM_GetVisitedIntrudeId((void *)t, y) == 4)
             *out = 1;
         else
             *out = 0;

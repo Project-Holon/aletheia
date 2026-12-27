@@ -11,14 +11,14 @@
  *
  * Reads two 4-bit values (bitfields at bits 6..9 and 10..13 of the word at +0x50 of
  * the record behind INTRUDE_COMM_GetPartnerSymbolPage) into the out parameters, or takes them
- * from the two ov010 accessors when INTRUDE_COMM_GetPartnerSlot answers 4.
+ * from the two ov010 accessors when INTRUDE_COMM_GetVisitedIntrudeId answers 4.
  *
  * symbols:
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   SYMBOL_SAVE_GetBlock  0x0200E0B0  thumb
  *   GAMESYSTEM_GetGameComm  0x02012138  thumb
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   SYMBOL_MAP_GetSymbolIndex  0x021673C4  thumb  ov010
  *   SYMBOL_MAP_GetGroup  0x021673A8  thumb  ov010
  *   INTRUDE_COMM_GetWorkIfRunning  0x02158344  thumb  ov010
@@ -35,7 +35,7 @@ extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *SYMBOL_SAVE_GetBlock(void *p);
 extern u32 GAMESYSTEM_GetGameComm(const struct Ctx *p);
-extern u8 INTRUDE_COMM_GetPartnerSlot(void *a, void *b);
+extern u8 INTRUDE_COMM_GetVisitedIntrudeId(void *a, void *b);
 extern u8 SYMBOL_MAP_GetSymbolIndex(u8 *p);
 extern u8 SYMBOL_MAP_GetGroup(u8 *p);
 extern int INTRUDE_COMM_GetWorkIfRunning(int a0);
@@ -58,7 +58,7 @@ int SYMBOL_MAP_GetSelection(void *a, u32 *out0, u32 *out1)
     t = GAMESYSTEM_GetGameData(a);
     sav = SYMBOL_SAVE_GetBlock(GAME_DATA_GetSaveControl(t));
     r = (void *)GAMESYSTEM_GetGameComm(a);
-    if (INTRUDE_COMM_GetPartnerSlot(r, t) == 4) {
+    if (INTRUDE_COMM_GetVisitedIntrudeId(r, t) == 4) {
         *out0 = SYMBOL_MAP_GetSymbolIndex(sav);
         *out1 = SYMBOL_MAP_GetGroup(sav);
         return 1;

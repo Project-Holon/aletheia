@@ -10,17 +10,17 @@
  * status:   EXACT
  *
  * symbols:
- *   GSYNC_DOWNLOAD_CancelAsync  0x021D5CAC  thumb
+ *   GSYNC_DOWNLOAD_TickTimeout  0x021D5CAC  thumb
  *   DWC_NdProcess  0x021C5AB8  arm  ov114
  *
  * Addresses are Black-image addresses.
  */
 
-extern int GSYNC_DOWNLOAD_CancelAsync(char *p);
+extern int GSYNC_DOWNLOAD_TickTimeout(char *p);
 extern void DWC_NdProcess(void);
 
 void GSYNC_DOWNLOAD_Process(char *p)
 {
-    if (GSYNC_DOWNLOAD_CancelAsync(p) != 0)
+    if (GSYNC_DOWNLOAD_TickTimeout(p) != 0)
         DWC_NdProcess();
 }

@@ -1,5 +1,5 @@
 /*
- * function: BTL_CLIENT_StepShowSupportItemMessage
+ * function: BTL_CLIENT_StepShowTrainerLine
  * address: 0x021CE7D4
  * packet: pkt_ov093_021CE7D4
  * region: ov093
@@ -47,7 +47,7 @@ extern int BTLV_CORE_WaitMessage(u32 *p);
 extern void BTL_CLIENT_SetSubFn(u8 *p, void *q);
 extern int BTL_CLIENT_StepSelectAction(u8 *p, u32 *st);
 
-u32 BTL_CLIENT_StepShowSupportItemMessage(u8 *p, int *st)
+u32 BTL_CLIENT_StepShowTrainerLine(u8 *p, int *st)
 {
     u32 i;
     u16 k;

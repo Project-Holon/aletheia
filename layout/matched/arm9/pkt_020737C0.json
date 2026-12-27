@@ -70,7 +70,7 @@
    }
   },
   {
-   "name": "NNSi_SndStrmAlarmHandler",
+   "name": "NNSi_SndStrmPreSleepCallback",
    "address": "0x02073CA0",
    "kind": "game",
    "region": "arm9",

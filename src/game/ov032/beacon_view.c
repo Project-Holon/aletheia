@@ -105,7 +105,7 @@
  *   WORDSET_SetSlotFromMsgA0 0x0201F184 thumb
  *   GPOWER_GetPowerCost 0x02010FA0 thumb
  *   MYITEM_SAVEDATA_GetItemQuantity 0x02007FB8 thumb
- *   GPOWER_GetSelectedMinutesLeft 0x02010EEC thumb
+ *   GPOWER_GetSelectedSecondsLeft 0x02010EEC thumb
  *   d_021F352C 0x021F352C data ov032 a1
  *   GAME_BEACON_ACCESSOR_GetActionViewVariant 0x02165FC0 thumb ov010
  *   PRINTSYS_PrintColor 0x0201C7D0 thumb
@@ -1659,7 +1659,7 @@ void BEACON_VIEW_ShowPowerAnim(BeaconViewWork *work, int powerId)
 /*
  * Byte-correct; the only wildcard is the bl to GPOWER_GetPowerCost (blocker: no
  * witness outside the range for an unlabelled arm9 leaf, the integrator's; it sits
- * in the word run after GPOWER_GetActiveIdOfSameType/GPOWER_GetSelectedMinutesLeft). Verified leaf C
+ * in the word run after GPOWER_GetActiveIdOfSameType/GPOWER_GetSelectedSecondsLeft). Verified leaf C
  * (EXACT, arm9 0x02010FA0, thumb, `one --thumb` with no --region):
  *   typedef unsigned short u16;
  *   u16 GPOWER_GetPowerCost(unsigned char *rec, int slot)
@@ -1692,12 +1692,12 @@ void BEACON_VIEW_StartPowerAnim(BeaconViewWork *work, int powerId, u8 mode, int 
         WORDSET_SetSlotNumber(work->wordSet, 2, task->cost, 3, 0, PM_LANG_HALF_WIDTH_DIGITS);
         WORDSET_SetSlotNumber(work->wordSet, 3, task->nameStringId, 3, 0, PM_LANG_HALF_WIDTH_DIGITS);
         if (powerId == GPOWER_GetActiveIdOfSameType(powerId, work->powerRecord)) {
-            task->minutesLeft = GPOWER_GetSelectedMinutesLeft();
-            if (task->minutesLeft != 0) {
-                task->hours = task->minutesLeft / 60;
-                task->minutes = task->minutesLeft % 60;
-                WORDSET_SetSlotNumber(work->wordSet, 4, task->hours, 3, 0, PM_LANG_HALF_WIDTH_DIGITS);
-                WORDSET_SetSlotNumber(work->wordSet, 5, task->minutes, 2, 0, PM_LANG_HALF_WIDTH_DIGITS);
+            task->secondsLeft = GPOWER_GetSelectedSecondsLeft();
+            if (task->secondsLeft != 0) {
+                task->minutes = task->secondsLeft / 60;
+                task->seconds = task->secondsLeft % 60;
+                WORDSET_SetSlotNumber(work->wordSet, 4, task->minutes, 3, 0, PM_LANG_HALF_WIDTH_DIGITS);
+                WORDSET_SetSlotNumber(work->wordSet, 5, task->seconds, 2, 0, PM_LANG_HALF_WIDTH_DIGITS);
             }
         }
     }
@@ -1706,7 +1706,7 @@ void BEACON_VIEW_StartPowerAnim(BeaconViewWork *work, int powerId, u8 mode, int 
     BEACON_VIEW_SetArrowAnim(work, 1, 2);
     BEACON_VIEW_SetArrowAnim(work, 2, 2);
     BEACON_VIEW_SetArrowAnim(work, 3, 2);
-    if (task->minutesLeft != 0 || task->nameStringId < task->cost)
+    if (task->secondsLeft != 0 || task->nameStringId < task->cost)
         TCBL_SetTaskFunc(h, BEACON_VIEW_PowerAnimTaskB);
     task->busyCounter = busyCounter;
     (*busyCounter)++;
@@ -1798,8 +1798,8 @@ void BEACON_VIEW_PowerAnimTaskB(struct TcblTask *tcb, void *taskArg)
         return;
     switch (task->phase) {
     case 0:
-        if (task->minutesLeft != 0)
-            BEACON_VIEW_SetupMessageText(work, (u8)((task->hours != 0 ? 1 : 0) + 9));
+        if (task->secondsLeft != 0)
+            BEACON_VIEW_SetupMessageText(work, (u8)((task->minutes != 0 ? 1 : 0) + 9));
         else if (task->nameStringId < task->cost)
             BEACON_VIEW_SetupMessageText(work, (u8)8);
         BEACON_VIEW_ShowWindowText(work, work->formatBuffer, (int *)&task->timer);

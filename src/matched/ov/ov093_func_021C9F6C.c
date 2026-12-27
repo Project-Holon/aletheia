@@ -18,7 +18,7 @@
  *   func_021CA108 0x021CA108 thumb ov093
  *   BTL_SERVER_FLOW_PushMsgStdFailed 0x021C5718 thumb ov093
  *   BTL_SERVER_FLOW_RemoveImmuneTargets 0x021BF83C thumb ov093
- *   BTL_SERVER_FLOW_ProcAccuracyCheck 0x021BF3D8 thumb ov093
+ *   BTL_SERVER_FLOW_ProcTypeEffectivenessCheck 0x021BF3D8 thumb ov093
  *   BTL_SERVER_FLOW_ProcNoEffectChecks 0x021BF4AC thumb ov093
  *   BTL_SERVER_FLOW_RemoveMissedTargets 0x021BF8D4 thumb ov093
  *   func_021CA118 0x021CA118 thumb ov093
@@ -46,7 +46,7 @@ extern void func_021CA0F8(void *);
 extern int func_021CA108(void *);
 extern void BTL_SERVER_FLOW_PushMsgStdFailed(u8 *, u8 *, u32);
 extern void BTL_SERVER_FLOW_RemoveImmuneTargets(u8 *, u16 *, u8 *, int);
-extern void BTL_SERVER_FLOW_ProcAccuracyCheck(u8 *, int, u8 *, int, void *);
+extern void BTL_SERVER_FLOW_ProcTypeEffectivenessCheck(u8 *, int, u8 *, int, void *);
 extern void BTL_SERVER_FLOW_ProcNoEffectChecks(u8 *, u8 *, u8 *, void *, void *);
 extern void BTL_SERVER_FLOW_RemoveMissedTargets(u8 *, u16 *, u8 *, int);
 extern int func_021CA118(void *);
@@ -73,7 +73,7 @@ u8 BTL_SERVER_FLOW_ProcHandExUseMoveOnTarget(u8 *p, u8 *q)
         return 0;
     }
     BTL_SERVER_FLOW_RemoveImmuneTargets(p, (u16 *)out, a, *(int *)&((struct Obj00003 *)p)->f868);
-    BTL_SERVER_FLOW_ProcAccuracyCheck(p, (int)out, a, *(int *)&((struct Obj00003 *)p)->f868, p + 0x1f88);
+    BTL_SERVER_FLOW_ProcTypeEffectivenessCheck(p, (int)out, a, *(int *)&((struct Obj00003 *)p)->f868, p + 0x1f88);
     BTL_SERVER_FLOW_ProcNoEffectChecks(p, (u8 *)out, a, ((struct Obj00003 *)p)->f868, p + 0x1f88);
     BTL_SERVER_FLOW_RemoveMissedTargets(p, (u16 *)out, a, *(int *)&((struct Obj00003 *)p)->f868);
     if (func_021CA118(((struct Obj00003 *)p)->f868)) return 0;

@@ -17,7 +17,7 @@
  *
  * The tail of the packet's small table walkers: two loads off the
  * g_02146228 pair and one store, 18 bytes, every relocation a label outside
- * the range.  It re-verified EXACT after GPOWER_ClearType and GPOWER_GetSelectedMinutesLeft were
+ * the range.  It re-verified EXACT after GPOWER_ClearType and GPOWER_GetSelectedSecondsLeft were
  * filed in pkt_02010EEC (the same two tables), so the entry is a chain payoff.
  *
  * Verified with:

@@ -13,7 +13,7 @@
  * record at +0x74 is empty, picks an entry with GAME_BEACON_SEARCH_PickBestScanResult and copies it in.
  *
  * symbols:
- *   GFL_NET_EndDeviceWrapper  0x0203D0FC  arm
+ *   GFL_NET_StartAutoSearch  0x0203D0FC  arm
  *   GAME_BEACON_SEARCH_PickBestScanResult  0x02164E04  thumb ov010
  *   MI_CpuFill8  0x02082BCC  arm
  *   GFL_NET_GetScanResultMac  0x0203CF3C  arm
@@ -37,7 +37,7 @@ typedef struct Ent {
     u8 rest : 2;
 } Ent;
 
-extern void  GFL_NET_EndDeviceWrapper(int a);
+extern void  GFL_NET_StartAutoSearch(int a);
 extern Ent  *GAME_BEACON_SEARCH_PickBestScanResult(u8 *obj, int *out);
 extern void  MI_CpuFill8(void *dst, int v, int n);
 extern void *GFL_NET_GetScanResultMac(u32 a);
@@ -55,7 +55,7 @@ u8 *GAME_BEACON_SEARCH_PollScanResult(u8 *obj, int *arg)
         return 0;
     }
     if (((struct Obj09313 *)obj)->f4 == 1) {
-        GFL_NET_EndDeviceWrapper(0);
+        GFL_NET_StartAutoSearch(0);
         ((struct Obj09313 *)obj)->f4 = 2;
         return 0;
     }

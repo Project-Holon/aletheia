@@ -20,7 +20,7 @@
  *   FIELD_GIMMICK_CART_LANES_SampleJointTranslation 0x021F48C0 thumb ov039
  *   GAMESYSTEM_GetGameData 0x020120F4 thumb
  *   GAME_DATA_GetBgmInfo 0x02012A30 thumb
- *   FIELD_SOUND_SYSTEM_TransferSlot 0x02028B18 thumb
+ *   FIELD_SOUND_SYSTEM_SetSlotVolume 0x02028B18 thumb
  *   G3D_SYSTEM_GetObjectAnime 0x02047790 arm
  *   G3D_SYSTEM_GetAnimeObj 0x02047674 arm
  *   VEC_Add 0x0207C9D0 arm
@@ -64,7 +64,7 @@ extern int FIELD_GIMMICK_CART_LANES_GetAnimeFrame(void *p, u16 j, u16 k);
 extern void FIELD_GIMMICK_CART_LANES_SampleJointTranslation(u8 *a, int idx, int x, int *out);
 extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern u32 GAME_DATA_GetBgmInfo(const struct BigObj *p);
-extern void FIELD_SOUND_SYSTEM_TransferSlot(struct SoundSys2 *s, u32 id, u32 who);
+extern void FIELD_SOUND_SYSTEM_SetSlotVolume(struct SoundSys2 *s, u32 id, u32 who);
 extern int G3D_SYSTEM_GetObjectAnime(int a, u16 n);
 extern int G3D_SYSTEM_GetAnimeObj(int p);
 extern void VEC_Add(const Vec *a, const Vec *b, Vec *out);
@@ -148,5 +148,5 @@ void FIELD_GIMMICK_CART_LANES_UpdateCartSound(void *a0, Rec *a1)
         else if (d >= 0x8000)
             vol = 0x3C;
     }
-    FIELD_SOUND_SYSTEM_TransferSlot(snd, 0x68A, vol);
+    FIELD_SOUND_SYSTEM_SetSlotVolume(snd, 0x68A, vol);
 }

@@ -73,9 +73,9 @@
     "MOVE_POKEMON_SAVE_GetEntry",
     "MOVE_POKEMON_SAVE_GetEntryField",
     "MOVE_POKEMON_SAVE_SetEntryField",
-    "MOVE_POKEMON_SAVE_SetCooldown",
-    "MOVE_POKEMON_SAVE_TickCooldown",
-    "MOVE_POKEMON_SAVE_IsCooldownDone"
+    "MOVE_POKEMON_SAVE_SetRepelStepCount",
+    "MOVE_POKEMON_SAVE_TickRepelStepCount",
+    "MOVE_POKEMON_SAVE_IsRepelDone"
    ],
    "addresses": [
     "0x0200D414",

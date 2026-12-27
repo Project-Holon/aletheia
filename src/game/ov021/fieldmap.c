@@ -219,7 +219,7 @@
  *   BG_SYS_Create  0x0203F8F4  arm
  *   BG_SYS_LoadPltt  0x02040E78  arm
  *   BG_SYS_SetLcdSwap  0x0204363C  arm
- *   BG_SYS_ResetSubDisplay  0x0204361C  arm
+ *   BG_SYS_DispOn  0x0204361C  arm
  *   sClearPalette     0x021D3620  data
  *   BG_SYS_SetGraphicsMode  0x0203FC28  arm
  *   BUTTON_MAN_RotScaleMtx22  0x02051E74  arm
@@ -370,7 +370,7 @@
  *   FIELD_SUBPROC_MGR_RunDraw    0x021BB954  thumb  ov021
  *   WEATHER_Draw    0x021A1B38  thumb  ov021
  *   FLD_EXP_OBJ_Draw    0x021BE4F8  thumb  ov021
- *   FLD_PARTICLE_Exit    0x021C1AEC  thumb  ov021
+ *   FLD_PARTICLE_Main    0x021C1AEC  thumb  ov021
  *   FLD3D_CI_DrawEffect    0x021C1C4C  thumb  ov021
  *   g_DefaultProjectionMtx       0x02148B54  data
  *   SCREENTEX_CameraState       0x02148BCC  data
@@ -1436,7 +1436,7 @@ void FIELDMAP_InitBgSystem(FieldMap *fieldMap)
     BG_SYS_LoadPltt(0, sClearPalette, 0x20, 0);
     BG_SYS_LoadPltt(4, sClearPalette, 0x20, 0);
     BG_SYS_SetLcdSwap(1);
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     REG_DISPCNT &= ~0xE000;
 }
 
@@ -1970,14 +1970,14 @@ void FIELDMAP_Draw3dNormal(FieldMap *fieldMap)
     FIELD_SUBPROC_MGR_RunDraw((struct FieldSubprocMgr *)fieldMap->mapFunc);
     WEATHER_Draw(fieldMap->weather);
     FLD_EXP_OBJ_Draw(fieldMap->expObj);
-    FLD_PARTICLE_Exit();
+    FLD_PARTICLE_Main();
     FLD3D_CI_DrawEffect(fieldMap->fld3dCi);
 }
 
 void FIELDMAP_Draw3dParticle(FieldMap *fieldMap)
 {
     G3X_SetClearColor(0, 0, 0x7FFF, 0, 0);
-    FLD_PARTICLE_Exit();
+    FLD_PARTICLE_Main();
     FLD3D_CI_DrawEffect(fieldMap->fld3dCi);
 }
 

@@ -21,7 +21,7 @@
   {"name": "UN_SELECT_DrawFrameListRow", "black_address": "0x021B9AE4", "white_address": "0x021B9B04", "size": 148, "diff": "constant", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
   {"name": "UN_SELECT_DrawMessage", "black_address": "0x021B9B78", "white_address": "0x021B9B98", "size": 136, "diff": "constant", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
   {"name": "UN_SELECT_UpdateMessage", "black_address": "0x021B9C00", "white_address": "0x021B9C20", "size": 116, "diff": "constant", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
-  {"name": "UN_SELECT_DrawWindowBorder", "black_address": "0x021B9C74", "white_address": "0x021B9C94", "size": 12, "diff": "constant", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
+  {"name": "UN_SELECT_ClearWindowBorder", "black_address": "0x021B9C74", "white_address": "0x021B9C94", "size": 12, "diff": "constant", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
   {"name": "UN_SELECT_GetMsgData", "black_address": "0x021B9C80", "white_address": "0x021B9CA0", "size": 4, "diff": "same", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
   {"name": "UN_SELECT_GetPrintQue", "black_address": "0x021B9C84", "white_address": "0x021B9CA4", "size": 4, "diff": "same", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},
   {"name": "UN_SELECT_GetFont", "black_address": "0x021B9C88", "white_address": "0x021B9CA8", "size": 4, "diff": "same", "source": "src/game/ov218/un_select.c", "version_switch": false, "status": "EXACT"},

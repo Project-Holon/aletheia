@@ -1,5 +1,5 @@
 /*
- * function: BTLV_EFFVM_CmdStartWaitTask
+ * function: BTLV_EFFVM_CmdStartMultiPokeTask
  * address:  0x021FC3D8
  * packet:   pkt_ov094_021FC3D8
  * region:   ov094
@@ -38,7 +38,7 @@ extern void BTLV_EFFECT_RegisterTask(void *h, void (*cb)(void *), int arg);
 extern void BTLV_EFFVM_MultiPokeTaskMain(void *p);
 extern char d_0220AE68[];
 
-int BTLV_EFFVM_CmdStartWaitTask(struct Cursor *a, State *s)
+int BTLV_EFFVM_CmdStartMultiPokeTask(struct Cursor *a, State *s)
 {
     int v = VM_GetU32(a);
     int *p;

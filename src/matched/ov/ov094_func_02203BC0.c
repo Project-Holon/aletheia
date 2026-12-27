@@ -10,7 +10,7 @@
  * status:   EXACT*
  *
  * symbols:
- *   BTLV_INPUT_StartBgScrollTask  0x022043C0  thumb  ov094
+ *   BTLV_INPUT_StartBgZoomTask  0x022043C0  thumb  ov094
  *   func_02040588  0x02040588  arm
  *   BTLV_INPUT_DeleteTask  0x0220687C  thumb  ov094
  */
@@ -26,7 +26,7 @@ typedef struct Ctx {
     int state;
 } Ctx;
 
-extern void BTLV_INPUT_StartBgScrollTask(Main *m, int a1, int a2, int a3, int a4);
+extern void BTLV_INPUT_StartBgZoomTask(Main *m, int a1, int a2, int a3, int a4);
 typedef unsigned int   u32;
 extern void func_02040588(unsigned char which, unsigned char enable);
 extern void BTLV_INPUT_DeleteTask(char *p, void *q);
@@ -35,7 +35,7 @@ void BTLV_INPUT_WaitScreenOpenTask(int a0, Ctx *c)
 {
     switch (c->state) {
     case 0:
-        BTLV_INPUT_StartBgScrollTask(c->main, 0x1000, 0x3000, 0x400, 0xa8);
+        BTLV_INPUT_StartBgZoomTask(c->main, 0x1000, 0x3000, 0x400, 0xa8);
         c->state = c->state + 1;
         break;
     case 1:

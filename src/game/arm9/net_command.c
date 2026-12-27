@@ -1,7 +1,7 @@
 /*
  * file:     net_command.c
  * unit:     yes
- * function: GFL_NET_COMMAND_Init, GFL_NET_COMMAND_Exit, GFL_NET_COMMAND_AddCommandTable, GFL_NET_COMMAND_DeleteCommandTable, GFL_NET_COMMAND_GetHeaderSize, GFL_NET_COMMAND_GetCommandTable, GFL_NET_COMMAND_GetRecvFunc, GFL_NET_COMMAND_GetCommandWork, GFL_NET_COMMAND_GetSizeFunc, GFL_NET_COMMAND_CallCommand, GFL_NET_COMMAND_IsCommandValid, GFL_NET_COMMAND_IsHugeCommand, GFL_NET_COMMAND_GetHugeBuffer, GFL_NET_COMMAND_NoProc, GFL_NET_COMMAND_RecvHugeData, GFL_NET_COMMAND_RecvHugeBuffer, GFL_NET_COMMAND_SetSendSlot, GFL_NET_COMMAND_SendNextSlot, GFL_NET_COMMAND_Main
+ * function: GFL_NET_COMMAND_Init, GFL_NET_COMMAND_Exit, GFL_NET_COMMAND_AddCommandTable, GFL_NET_COMMAND_DeleteCommandTable, GFL_NET_COMMAND_CheckDestMask, GFL_NET_COMMAND_GetCommandTable, GFL_NET_COMMAND_GetRecvFunc, GFL_NET_COMMAND_GetCommandWork, GFL_NET_COMMAND_GetBufferFunc, GFL_NET_COMMAND_CallCommand, GFL_NET_COMMAND_IsCommandValid, GFL_NET_COMMAND_IsHugeCommand, GFL_NET_COMMAND_GetHugeBuffer, GFL_NET_COMMAND_NoProc, GFL_NET_COMMAND_RecvHugeData, GFL_NET_COMMAND_RecvHugeBuffer, GFL_NET_COMMAND_SetSendSlot, GFL_NET_COMMAND_SendNextSlot, GFL_NET_COMMAND_Main
  * address:  0x0203A494
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -162,7 +162,7 @@ void GFL_NET_COMMAND_AddCommandTable(u32 groupKey, NetCommandEntry *commandList,
 
 void GFL_NET_COMMAND_DeleteCommandTable(u32 groupKey);
 
-u32 GFL_NET_COMMAND_GetHeaderSize(u32 destMask);
+u32 GFL_NET_COMMAND_CheckDestMask(u32 destMask);
 
 struct NetCommandTable *GFL_NET_COMMAND_GetCommandTable(u32 command);
 
@@ -170,7 +170,7 @@ NetCommandRecvFunc GFL_NET_COMMAND_GetRecvFunc(u32 command);
 
 void *GFL_NET_COMMAND_GetCommandWork(u32 command);
 
-NetCommandSizeFunc GFL_NET_COMMAND_GetSizeFunc(u32 command);
+NetCommandBufferFunc GFL_NET_COMMAND_GetBufferFunc(u32 command);
 
 void GFL_NET_COMMAND_CallCommand(u32 netId, u32 destMask, int command, u32 size, void *data, struct GFLNetHandle *handle);
 
@@ -300,10 +300,10 @@ void GFL_NET_COMMAND_DeleteCommandTable(u32 groupKey)
  * Addresses are Black-image addresses.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_COMMAND_GetHeaderSize.c \
- *       --func GFL_NET_COMMAND_GetHeaderSize --addr 0x0203A634 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_COMMAND_CheckDestMask.c \
+ *       --func GFL_NET_COMMAND_CheckDestMask --addr 0x0203A634 --cc 1.1p1 --arm
  */
-u32 GFL_NET_COMMAND_GetHeaderSize(u32 destMask)
+u32 GFL_NET_COMMAND_CheckDestMask(u32 destMask)
 {
     if (destMask == 0xFF)
         return 1;
@@ -396,11 +396,11 @@ void *GFL_NET_COMMAND_GetCommandWork(u32 command)
     return table != 0 ? table->userData : 0;
 }
 
-NetCommandSizeFunc GFL_NET_COMMAND_GetSizeFunc(u32 command)
+NetCommandBufferFunc GFL_NET_COMMAND_GetBufferFunc(u32 command)
 {
     struct NetCommandTable *table = GFL_NET_COMMAND_GetCommandTable(command);
     if (table != 0) {
-        return table->list[command & 0xff].sizeFunc;
+        return table->list[command & 0xff].bufferFunc;
     }
     return 0;
 }
@@ -410,7 +410,7 @@ void GFL_NET_COMMAND_CallCommand(u32 netId, u32 destMask, int command, u32 size,
     u32 accepted;
     NetCommandRecvFunc recvFunc;
 
-    if (GFL_NET_COMMAND_GetHeaderSize(destMask) == 0) {
+    if (GFL_NET_COMMAND_CheckDestMask(destMask) == 0) {
         return;
     }
     accepted = 1;
@@ -436,12 +436,12 @@ int GFL_NET_COMMAND_IsCommandValid(unsigned int command)
 
 int GFL_NET_COMMAND_IsHugeCommand(unsigned int command)
 {
-    return GFL_NET_COMMAND_GetSizeFunc(command) != 0;
+    return GFL_NET_COMMAND_GetBufferFunc(command) != 0;
 }
 
 /*
  * Indirect dispatch: the first argument names a slot whose function pointer
- * comes back from GFL_NET_COMMAND_GetSizeFunc; a null slot answers 0 with the conditional
+ * comes back from GFL_NET_COMMAND_GetBufferFunc; a null slot answers 0 with the conditional
  * `moveq`/`popeq` pair, and otherwise the pointer is called with the second
  * argument, the current value GFL_NET_COMMAND_GetCommandWork reports and the third argument.
  * GFL_NET_COMMAND_GetCommandWork's own body ignores its parameter, but the caller still loads
@@ -455,7 +455,7 @@ int GFL_NET_COMMAND_IsHugeCommand(unsigned int command)
  */
 void *GFL_NET_COMMAND_GetHugeBuffer(u32 command, u32 netId, u32 size)
 {
-    NetCommandSizeFunc getBuffer = GFL_NET_COMMAND_GetSizeFunc(command);
+    NetCommandBufferFunc getBuffer = GFL_NET_COMMAND_GetBufferFunc(command);
 
     if (getBuffer == 0)
         return 0;

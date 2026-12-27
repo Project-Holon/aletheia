@@ -31,7 +31,7 @@
  *   gRailSlipdownSourceFile     0x021F3D80  data  a1
  *   TCB_DeleteTask  0x02030EAC  arm
  *   GFL_HEAP_Free  0x020307B0  arm
- *   FLDMMDL_RAIL_GetDrawOffset 0x0219E764 thumb ov021
+ *   FLDMMDL_RAIL_GetDirVector 0x0219E764 thumb ov021
  *   VEC_Fx16Normalize 0x0207CDB8 arm
  *   FIELD_RAIL_WORK_GetPos 0x021B8028 thumb ov021
  *   FIELD_NOGRID_MAPPER_GetRailMan 0x021BB480 thumb ov021
@@ -169,7 +169,7 @@ void RAIL_SLIPDOWN_TaskMain(struct TcbTask *tcb, void *work)
     int length;
     switch (slipdown->state) {
     case SLIPDOWN_STATE_FIND_LANDING:
-        FLDMMDL_RAIL_GetDrawOffset(slipdown->mmdl, (s16 *)(&facing));
+        FLDMMDL_RAIL_GetDirVector(slipdown->mmdl, (s16 *)(&facing));
         facing.y = 0;
         VEC_Fx16Normalize((const VecFx16 *)&facing, (VecFx16 *)&facing);
         FIELD_RAIL_WORK_GetPos(slipdown->railWork, &origin);

@@ -95,7 +95,7 @@
  *   FIELD_MSGBG_IsPrintQueFinished  0x0219049C  thumb  ov021
  *   FIELD_MSGBG_DrawMenuFuncFrame  0x02190B1C  thumb  ov021
  *   FIELD_MSGBG_MenuFuncMain  0x021909E4  thumb  ov021
- *   GFL_NET_ConnectMacAddressChild  0x0203D000  arm
+ *   GFL_NET_ConnectMacAddressWithoutScan  0x0203D000  arm
  *   COMM_ENTRY_MENU_PrintMessage  0x021CE9E4  thumb  ov021
  *   GFL_NET_GetScanResult  0x0203CF10  arm
  *   STRBUF_GetEosChar  0x02045A98  arm
@@ -1989,7 +1989,7 @@ int COMM_ENTRY_PollParentList(CommEntryMenu *menu)
     default:
         if (list->slots[choice].used == 1) {
             list->selected = &list->slots[choice];
-            GFL_NET_ConnectMacAddressChild(list->selected->mac);
+            GFL_NET_ConnectMacAddressWithoutScan(list->selected->mac);
             WORDSET_SetSlotMyStatus(menu->wordSet, 0, list->selected);
             COMM_ENTRY_MENU_PrintMessage(menu, COMM_ENTRY_MSG_LEAVE_REFUSED);
             list->waitFrames = 0;

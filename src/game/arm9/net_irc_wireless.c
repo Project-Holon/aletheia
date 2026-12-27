@@ -39,7 +39,7 @@
  *   GFL_NET_GetScanResult 0x0203CF10 arm arm9
  *   GFL_NET_GetScanResultMac 0x0203CF3C arm arm9
  *   GFL_NET_ConnectMacAddressParent 0x0203CFF0 arm arm9
- *   GFL_NET_ConnectMacAddressChild 0x0203D000 arm arm9
+ *   GFL_NET_ConnectMacAddressWithoutScan 0x0203D000 arm arm9
  *   GFL_NET_BeaconScanStart 0x0203D010 arm arm9
  *   GFL_NET_StartByNetType 0x0203D01C arm arm9
  *   GFL_NET_StartChangeoverChild 0x0203D0DC arm arm9
@@ -446,7 +446,7 @@ void GFL_NET_IRC_WIRELESS_Main(void)
                 return;
             for (slot = 0; slot < 4; slot++) {
                 if (GF_STANDARD_CompareBytes(ownMac, scanEntry + 4 + slot * 8, 6) == 0) {
-                    GFL_NET_ConnectMacAddressChild(GFL_NET_GetScanResultMac((u32)scanIndex));
+                    GFL_NET_ConnectMacAddressWithoutScan(GFL_NET_GetScanResultMac((u32)scanIndex));
                     GFL_NET_IRC_WIRELESS_SetState(link, 0xC);
                     break;
                 }

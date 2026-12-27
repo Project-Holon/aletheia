@@ -12,15 +12,15 @@
  * sdk:      taskSound (libdwcutil.TWL.HYB.a sound.o, static)
  *
  * symbols:
- *   NNS_SndBoot  0x02072758  arm
+ *   NNS_SndMain  0x02072758  arm
  *
  * Task callback DWCi_SNDlInit (DWCi_SNDlInit) registers: a tail call to
- * NNS_SndBoot.
+ * NNS_SndMain.
  */
 
-extern void NNS_SndBoot(void);
+extern void NNS_SndMain(void);
 
 void taskSound(void)
 {
-    NNS_SndBoot();
+    NNS_SndMain();
 }

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "SCREENTEX_SetupCamera",
+   "name": "SCREENTEX_Draw",
    "address": "0x0202E688",
    "kind": "game",
    "region": "arm9",

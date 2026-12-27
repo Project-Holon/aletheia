@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BTL_MAIN_GetViewPosOfSlot  0x021B8E70  thumb  ov093
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   BTL_MAIN_CheckSceneOff  0x021B8590  thumb  ov093
  *   func_021D3558  0x021D3558  thumb
  *   BTLV_CORE_StartViewEffect  0x021EA3B8  thumb  ov093
@@ -23,7 +23,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern u8 BTL_MAIN_GetViewPosOfSlot(u8 *p, u32 k);
-extern u32 BTL_CLIENT_IsMainStepActive(u8 *p);
+extern u32 BTL_CLIENT_IsRemoteStepActive(u8 *p);
 extern unsigned int BTL_MAIN_CheckSceneOff(unsigned char *p);
 extern int func_021D3558(u16 v);
 extern void BTLV_CORE_StartViewEffect(char *ctx, int a, int b);
@@ -35,7 +35,7 @@ int BTL_CLIENT_StepPlayMonSimpleEffect(u32 *a, int *b, u32 *c)
 
     k = BTL_MAIN_GetViewPosOfSlot((u8 *)a[0], (u8)c[0]);
     if (*b == 0) {
-        if (BTL_CLIENT_IsMainStepActive((u8 *)a) != 0) {
+        if (BTL_CLIENT_IsRemoteStepActive((u8 *)a) != 0) {
             return 1;
         }
         if (BTL_MAIN_CheckSceneOff((unsigned char *)a[0]) == 0) {

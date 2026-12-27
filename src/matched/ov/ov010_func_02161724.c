@@ -1,5 +1,5 @@
 /*
- * function: EVENT_FIELD_PROCLINK_AnimEventMain
+ * function: EVENT_FIELD_PROCLINK_PauseObjectsEventMain
  * address:  0x02161724
  * packet:   pkt_ov010_02161724
  * region:   ov010
@@ -49,7 +49,7 @@ extern char *FLDMMDL_OffMoveBitMovePause(void *a0);
 extern int FLDMMDL_CheckMoveBitMove(void *obj);
 extern void FLDMMDL_OnMoveBitMovePause(void *obj);
 
-int EVENT_FIELD_PROCLINK_AnimEventMain(void *task, u32 *seq, AnimWork *w)
+int EVENT_FIELD_PROCLINK_PauseObjectsEventMain(void *task, u32 *seq, AnimWork *w)
 {
     void *map;
     void *a;

@@ -1,5 +1,5 @@
 /*
- * function: CTVT_COMM_FindPeerName
+ * function: CTVT_COMM_FindPeerMac
  * address:  0x021B85D0
  * packet:   pkt_021B6868
  * region:   ov172
@@ -19,9 +19,9 @@ typedef unsigned short u16;
 typedef unsigned int   u32;
 typedef signed int     s32;
 
-extern int CTVT_COMM_FindPeerName(unsigned char *p, unsigned char *q);
+extern int CTVT_COMM_FindPeerMac(unsigned char *p, unsigned char *q);
 
-int CTVT_COMM_FindPeerName(unsigned char *p, unsigned char *q)
+int CTVT_COMM_FindPeerMac(unsigned char *p, unsigned char *q)
 {
     unsigned char i;
 

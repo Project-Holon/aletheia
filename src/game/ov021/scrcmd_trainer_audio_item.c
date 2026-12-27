@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_trainer_audio_item.c
  * unit:     yes
- * function: SCRCMD_CreateTrainerEye, SCRCMD_CallTrainerEyePairEvent, SCRCMD_GetTrainerHitKind, SCRCMD_GetTrainerEyeTrainerId, SCRCMD_GetTrainerEyeObjId, SCRCMD_GetScriptTrainerId, SCRCMD_StartTrainerBattle, SCRCMD_StartMultiTrainerBattle, SCRCMD_GetTrainerMessageIds, SCRCMD_GetTrainerBattleKind, SCRCMD_PlayTrainerEncounterBgm, SCRCMD_FadeInField, SCRCMD_ClassifyTrainer, SCRCMD_GetTrainerBattleParam, SCRCMD_StartTrainerBattleWithMon, SCRCMD_IncrementTrainerRecord, SCRCMD_FadeOutPlayBgm, SCRCMD_FadeOutPlayBgmWithFade, SCRCMD_FadeOutPlayFixedBgm, SCRCMD_IsBgmPlaying, SCRCMD_WaitBgmStopped, SCRCMD_StartWaitBgmStopped, SCRCMD_FadeBgmVolume, SCRCMD_RestoreBgmVolume, SCRCMD_RestoreBgmVolumeEvent, SCRCMD_ResumeZoneBgm, SCRCMD_ResumeZoneBgmWithFade, SCRCMD_PushBgmAndPlayWait, SCRCMD_PushBgm, SCRCMD_PopBgm, SCRCMD_PopBgmEvent, SCRCMD_ResumeBgmSlots, SCRCMD_ResumeBgmSlotsEvent, SCRCMD_ClearFinishedSeSlots, SCRCMD_MarkSeSlot, SCRCMD_IsMarkedSeBusy, SCRCMD_StopMarkedSeSlots, SCRCMD_PlaySe, SCRCMD_StopSe, SCRCMD_WaitSeStopped, SCRCMD_StartWaitSeStopped, SCRCMD_PushAndPlayBgm, SCRCMD_WaitBgmThenPop, SCRCMD_StartWaitBgmThenPop, SCRCMD_PlayPokeVoice, SCRCMD_PlayPerapVoice, SCRCMD_WaitPokeVoice, SCRCMD_StartWaitPokeVoice, SCRCMD_IssSwitchOn, SCRCMD_IssSwitchOff, SCRCMD_IsIssSwitchOn, SCRCMD_PokeVoiceEvent, SCRCMD_AddItem, SCRCMD_RemoveItem, SCRCMD_CanAddItem, SCRCMD_HasItem, SCRCMD_GetItemQuantity, SCRCMD_IsItemMachine, SCRCMD_GetItemPocket, SCRCMD_GetItemPartyUse, SCRCMD_GetItemMachineFlag
+ * function: SCRCMD_CreateTrainerEye, SCRCMD_CallTrainerEyePairEvent, SCRCMD_GetTrainerHitKind, SCRCMD_GetTrainerEyeTrainerId, SCRCMD_GetTrainerEyeObjId, SCRCMD_GetScriptTrainerId, SCRCMD_StartTrainerBattle, SCRCMD_StartMultiTrainerBattle, SCRCMD_GetTrainerMessageIds, SCRCMD_GetTrainerBattleKind, SCRCMD_PlayTrainerEncounterBgm, SCRCMD_FadeInField, SCRCMD_ClassifyTrainer, SCRCMD_GetTrainerGiftItem, SCRCMD_StartTrainerBattleWithMon, SCRCMD_IncrementTrainerRecord, SCRCMD_FadeOutPlayBgm, SCRCMD_FadeOutPlayBgmWithFade, SCRCMD_FadeOutPlayFixedBgm, SCRCMD_IsBgmPlaying, SCRCMD_WaitBgmStopped, SCRCMD_StartWaitBgmStopped, SCRCMD_FadeBgmVolume, SCRCMD_RestoreBgmVolume, SCRCMD_RestoreBgmVolumeEvent, SCRCMD_ResumeZoneBgm, SCRCMD_ResumeZoneBgmWithFade, SCRCMD_PushBgmAndPlayWait, SCRCMD_PushBgm, SCRCMD_PopBgm, SCRCMD_PopBgmEvent, SCRCMD_ResumeBgmSlots, SCRCMD_ResumeBgmSlotsEvent, SCRCMD_ClearFinishedSeSlots, SCRCMD_MarkSeSlot, SCRCMD_IsMarkedSeBusy, SCRCMD_StopMarkedSeSlots, SCRCMD_PlaySe, SCRCMD_StopSe, SCRCMD_WaitSeStopped, SCRCMD_StartWaitSeStopped, SCRCMD_PushAndPlayBgm, SCRCMD_WaitBgmThenPop, SCRCMD_StartWaitBgmThenPop, SCRCMD_PlayPokeVoice, SCRCMD_PlayPerapVoice, SCRCMD_WaitPokeVoice, SCRCMD_StartWaitPokeVoice, SCRCMD_IssSwitchOn, SCRCMD_IssSwitchOff, SCRCMD_IsIssSwitchOn, SCRCMD_PokeVoiceEvent, SCRCMD_AddItem, SCRCMD_RemoveItem, SCRCMD_CanAddItem, SCRCMD_HasItem, SCRCMD_GetItemQuantity, SCRCMD_IsItemMachine, SCRCMD_GetItemPocket, SCRCMD_GetItemPartyUse, SCRCMD_GetItemMachineFlag
  * address:  0x021AE948
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -185,7 +185,7 @@ int SCRCMD_GetTrainerBattleKind(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_PlayTrainerEncounterBgm(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FadeInField(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_ClassifyTrainer(ScriptVm *vm, ScrcmdWork *cmdWork);
-int SCRCMD_GetTrainerBattleParam(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_GetTrainerGiftItem(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_StartTrainerBattleWithMon(ScriptVm *vm, ScrcmdWork *cmdWork);
 void SCRCMD_IncrementTrainerRecord(ScrcmdWork *cmdWork);
 int SCRCMD_FadeOutPlayBgm(ScriptVm *vm, ScrcmdWork *cmdWork);
@@ -470,7 +470,7 @@ int SCRCMD_ClassifyTrainer(ScriptVm *vm, ScrcmdWork *cmdWork)
 }
 
 /* Script command: store trainer data field 11 of a trainer id. */
-int SCRCMD_GetTrainerBattleParam(ScriptVm *vm, ScrcmdWork *cmdWork)
+int SCRCMD_GetTrainerGiftItem(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     u32 trainerId = SCRIPT_WORK_ReadWorkValue(vm, cmdWork);
 

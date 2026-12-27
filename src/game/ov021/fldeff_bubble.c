@@ -51,7 +51,7 @@
  *   FLDMMDL_CheckStatusBit  0x0216D55C  thumb  ov010
  *   FLDMMDL_MOVE_GetDirAddGridX  0x021641E8  thumb  ov010
  *   FLDMMDL_MOVE_GetDirAddGridZ  0x021641F8  thumb  ov010
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  *   VEC_Fx16Normalize  0x0207CDB8  arm
  *   POKEPARTY_InitEx  0x0201A954  thumb
  *   FLD_BTL_INST_TOOL_LookupKeyValue  0x02168AEC  thumb  ov010
@@ -369,7 +369,7 @@ int FLDEFF_BUBBLE_GetFacingVector(Mmdl *mmdl, s16 *dirVec)
         dirVec[0] = dirVec[0] << 16;
         dirVec[2] = dirVec[2] << 16;
     } else {
-        FLDMMDL_RAIL_GetDrawOffsetByDir(mmdl, facing, dirVec);
+        FLDMMDL_RAIL_GetDirVectorByDir(mmdl, facing, dirVec);
         dirVec[1] = 0;
     }
     VEC_Fx16Normalize( (const VecFx16 *)dirVec, (VecFx16 *)dirVec);

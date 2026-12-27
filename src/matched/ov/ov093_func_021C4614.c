@@ -19,7 +19,7 @@
  *  func_021C4724 0x021C4724 thumb ov093
  *  func_021C4734 0x021C4734 thumb ov093
  *  BTL_MAIN_GetSlotNthOfClient 0x021B8DEC thumb ov093
- *  BTL_MAIN_IsBackRowPos 0x021B99F0 thumb ov093
+ *  BTL_MAIN_IsMiddleLanePos 0x021B99F0 thumb ov093
  *  BTL_SERVER_CMD_Push 0x021CD4B0 thumb ov093
  *  BTL_SERVER_FLOW_ShiftPokes 0x021BD43C thumb ov093
  *  BTL_SERVER_FLOW_DispatchShiftEvents 0x021BD4E4 thumb ov093
@@ -37,7 +37,7 @@ extern u8 BTL_POKEPARAM_GetPokeId(u8 *p);
 extern u32 func_021C4724(u8 *, u32);
 extern u32 func_021C4734(u8 *, u32);
 extern u8 BTL_MAIN_GetSlotNthOfClient(void *, int);
-extern u32 BTL_MAIN_IsBackRowPos(u32);
+extern u32 BTL_MAIN_IsMiddleLanePos(u32);
 extern void BTL_SERVER_CMD_Push(void *w, volatile u32 id, ...);
 extern void BTL_SERVER_FLOW_ShiftPokes(u8 *, int, u8, u8, int);
 extern void BTL_SERVER_FLOW_DispatchShiftEvents(u8 *, int, u8, u8);
@@ -67,7 +67,7 @@ void BTL_SERVER_FLOW_ProcTripleShift(u8 *p)
     v = BTL_MAIN_GetSlotNthOfClient(((struct Obj00003 *)p)->f4, s);
     w = BTL_MAIN_GetSlotNthOfClient(((struct Obj00003 *)p)->f4, t);
     if (v != w) return;
-    if (BTL_MAIN_IsBackRowPos(s) != 0) return;
+    if (BTL_MAIN_IsMiddleLanePos(s) != 0) return;
     BTL_SERVER_CMD_Push(((struct Obj00003 *)p)->fC, 0x50, first, v, b, w);
     BTL_SERVER_FLOW_ShiftPokes(p, first, v, 1, 1);
     BTL_SERVER_FLOW_ShiftPokes(p, b, w, 1, 1);

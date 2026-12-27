@@ -27,7 +27,7 @@
  *   BG_SYS_SetTileEntry 0x02041300 arm
  *   ARC_UTIL_UploadPaletteFromArchiveWhole 0x02049B40 arm
  *   BMP_WIN_ClearScreen 0x020456F8 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_Delete 0x020452E8 arm
  *   BMP_WIN_Create 0x020450F0 arm
  *   BMP_WIN_GetBmp 0x02045770 arm
@@ -450,7 +450,7 @@ void INTRUDE_COMM_VIEW_BuildRowList(int count, int *values, IntrudeCommView *p, 
     for (i = 0; i < 11; i++) {
         if (p->rows[i]) {
             BMP_WIN_ClearScreen(p->rows[i]);
-            BMP_MENUWORK_DrawWindowBorder(p->rows[i], 2);
+            BMP_MENUWORK_ClearWindowBorder(p->rows[i], 2);
             BMP_WIN_Delete(p->rows[i]);
         }
         p->rows[i] = 0;
@@ -488,7 +488,7 @@ void INTRUDE_COMM_VIEW_RebuildRow(int i, IntrudeCommView *p, Row *row, const int
     int x, y;
     if (p->rows[i]) {
         BMP_WIN_ClearScreen(p->rows[i]);
-        BMP_MENUWORK_DrawWindowBorder(p->rows[i], 2);
+        BMP_MENUWORK_ClearWindowBorder(p->rows[i], 2);
         BMP_WIN_Delete(p->rows[i]);
         p->rows[i] = 0;
     }
@@ -509,9 +509,9 @@ void INTRUDE_COMM_VIEW_RebuildRow(int i, IntrudeCommView *p, Row *row, const int
     BG_SYS_MarkTileDirty(7);
 }
 
-void INTRUDE_COMM_VIEW_DeleteRowSlot(u32 i,IntrudeCommView *p) {if(p->rows[i]) {BMP_WIN_ClearScreen(p->rows[i]);BMP_MENUWORK_DrawWindowBorder(p->rows[i],2);BMP_WIN_Delete(p->rows[i]);}p->rows[i]=0;BG_SYS_MarkTileDirty(5);}
+void INTRUDE_COMM_VIEW_DeleteRowSlot(u32 i,IntrudeCommView *p) {if(p->rows[i]) {BMP_WIN_ClearScreen(p->rows[i]);BMP_MENUWORK_ClearWindowBorder(p->rows[i],2);BMP_WIN_Delete(p->rows[i]);}p->rows[i]=0;BG_SYS_MarkTileDirty(5);}
 
-void INTRUDE_COMM_VIEW_ResetRowSlot(u32 i,IntrudeCommView *p) {if(p->rows[i]) {BMP_WIN_ClearScreen(p->rows[i]);BMP_MENUWORK_DrawWindowBorder(p->rows[i],2);BMP_WIN_Delete(p->rows[i]);}p->rows[i]=0;BG_SYS_MarkTileDirty(7);}
+void INTRUDE_COMM_VIEW_ResetRowSlot(u32 i,IntrudeCommView *p) {if(p->rows[i]) {BMP_WIN_ClearScreen(p->rows[i]);BMP_MENUWORK_ClearWindowBorder(p->rows[i],2);BMP_WIN_Delete(p->rows[i]);}p->rows[i]=0;BG_SYS_MarkTileDirty(7);}
 
 /*
  * extent: Two zero padding bytes after the return, next function 021D4630.
@@ -525,7 +525,7 @@ void INTRUDE_COMM_VIEW_DeleteRows(IntrudeCommView *p)
         if (p->rows[i]) {
             BMP_WIN_ClearScreen(p->rows[i]);
             BG_SYS_MarkTileDirty(5);
-            BMP_MENUWORK_DrawWindowBorder(p->rows[i], 2);
+            BMP_MENUWORK_ClearWindowBorder(p->rows[i], 2);
             BMP_WIN_Delete(p->rows[i]);
         }
         p->rows[i] = 0;

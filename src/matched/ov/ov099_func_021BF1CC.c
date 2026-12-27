@@ -1,5 +1,5 @@
 /*
- * function: WIFICLUB_DropActorsOfMissingPeers
+ * function: WIFICLUB_SpawnMissingPeerActors
  * address: 0x021BF1CC
  * packet: pkt_ov099_021BF1CC
  * region: ov099
@@ -26,7 +26,7 @@ extern void *WIFICLUBACTOR_SpawnSlotActor(char *, int, int);
 extern void WIFICLUB_SetSlotState(char *p, int i, u8 v);
 extern void WIFICLUB_AddPeerActor(char *, void *);
 extern void GFL_USE_PlaySeDefaultVolume(u32 a);
-void WIFICLUB_DropActorsOfMissingPeers(char *p)
+void WIFICLUB_SpawnMissingPeerActors(char *p)
 {
     int changed = 0;
     int i;

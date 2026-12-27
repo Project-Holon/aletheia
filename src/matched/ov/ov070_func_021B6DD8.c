@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_TryStartPlant
+ * function: ITEMMENU_UseDowsingMachine
  * address:  0x021B6DD8
  * packet:   pkt_ov070_021B6DD8
  * region:   ov070
@@ -32,7 +32,7 @@ extern void WORDSET_CopyTaggedText(struct WordSet *ws, void *dst, void *src);
 extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_ShowMessageThenWait(int p);
 
-u32 ITEMMENU_TryStartPlant(u8 *p)
+u32 ITEMMENU_UseDowsingMachine(u8 *p)
 {
     if (((struct Obj00002 *)p)->f848 == 0) {
         if (func_02028754(((struct Obj00002 *)p)->fC, 9)) {

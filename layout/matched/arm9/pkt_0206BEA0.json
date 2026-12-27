@@ -184,7 +184,7 @@
    "status": "EXACT"
   },
   {
-   "name": "NNS_G3dGeResetGX",
+   "name": "NNS_G3dGetCurrentMtx",
    "address": "0x0206DE88",
    "kind": "game",
    "region": "arm9",

@@ -19,7 +19,7 @@
  *   ITEMMENU_SetCursorActive  0x021B80C4  thumb  ov070
  *   ITEMMENU_StartPocketTabPress  0x021B8CE4  thumb  ov070
  *   ITEMMENU_ReturnToBagMainAlias  0x021B8F90  thumb  ov070
- *   ITEMMENU_ShowInputGuardError  0x021B8080  thumb  ov070
+ *   ITEMMENU_PlayPocketSortActorPress  0x021B8080  thumb  ov070
  *   ITEMMENU_RedrawList  0x021B6138  thumb  ov070
  *   ITEMMENU_SetTask  0x021B6100  thumb  ov070
  *   ITEMMENU_TaskInputGuardMessage  0x021B8EA8  thumb  ov070
@@ -35,7 +35,7 @@
  *   ITEMMENU_ToggleRegisteredItem  0x021B8134  thumb  ov070
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb
  *   ITEMMENU_SwitchPocketCursor  0x021B6288  thumb  ov070
- *   ITEMMENU_RefreshInputGuard  0x021B80BC  thumb  ov070
+ *   ITEMMENU_RefreshPocketSortActor  0x021B80BC  thumb  ov070
  *   d_021BB984     0x021BB984  data  a4
  */
 
@@ -70,7 +70,7 @@ typedef unsigned char  u8;
 extern void ITEMMENU_SetCursorActive(struct Obj *o, int flag);
 extern void ITEMMENU_StartPocketTabPress(int p, int u, int a, int b);
 extern void ITEMMENU_ReturnToBagMainAlias(void *o);
-extern void ITEMMENU_ShowInputGuardError(u8 *p);
+extern void ITEMMENU_PlayPocketSortActorPress(u8 *p);
 extern void ITEMMENU_RedrawList(char *p);
 extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_TaskInputGuardMessage(int p);
@@ -86,7 +86,7 @@ extern void ITEMMENU_TaskSelectItemFlash(int p);
 extern int ITEMMENU_ToggleRegisteredItem(struct Obj *o, int k);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned int se);
 extern void ITEMMENU_SwitchPocketCursor(struct Obj *o, int a, int b);
-extern void ITEMMENU_RefreshInputGuard(void *p);
+extern void ITEMMENU_RefreshPocketSortActor(void *p);
 
 void ITEMMENU_HandleTouchTarget(u32 idx, int flag, Obj *o)
 {
@@ -125,7 +125,7 @@ void ITEMMENU_HandleTouchTarget(u32 idx, int flag, Obj *o)
         return;
     } else if (idx == 7) {
         if (o->f80C != 2 && o->f80C != 3 && ITEMMENU_GetItemCount((unsigned char *)o) > 1) {
-            ITEMMENU_ShowInputGuardError((u8 *)o);
+            ITEMMENU_PlayPocketSortActorPress((u8 *)o);
             ITEMMENU_SetCursorActive(o, 0);
             o->f818 = 0xFFFF;
             ITEMMENU_RedrawList((char *)o);
@@ -182,7 +182,7 @@ void ITEMMENU_HandleTouchTarget(u32 idx, int flag, Obj *o)
         o->f80C = tab;
         GFL_USE_PlaySeDefaultVolume(0x7D9);
         ITEMMENU_SwitchPocketCursor(o, v, o->f80C);
-        ITEMMENU_RefreshInputGuard(o);
+        ITEMMENU_RefreshPocketSortActor(o);
         ITEMMENU_SetCursorActive(o, 0);
         o->f818 = 0xFFFF;
         ITEMMENU_RedrawList((char *)o);

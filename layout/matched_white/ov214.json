@@ -16,7 +16,7 @@
   {"name": "BTL_REC_SEL_DeleteWindows", "black_address": "0x021BA018", "white_address": "0x021BA038", "size": 64, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTL_REC_SEL_MainTcbl", "black_address": "0x021BA058", "white_address": "0x021BA078", "size": 28, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTL_REC_SEL_DrawWindow", "black_address": "0x021BA074", "white_address": "0x021BA094", "size": 48, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
-  {"name": "BTL_REC_SEL_DrawWindowBorder", "black_address": "0x021BA0A4", "white_address": "0x021BA0C4", "size": 12, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
+  {"name": "BTL_REC_SEL_ClearWindowBorder", "black_address": "0x021BA0A4", "white_address": "0x021BA0C4", "size": 12, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTL_REC_SEL_ClearWindowWhite", "black_address": "0x021BA0B0", "white_address": "0x021BA0D0", "size": 44, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTL_REC_SEL_ClearWindowClear", "black_address": "0x021BA0DC", "white_address": "0x021BA0FC", "size": 44, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTL_REC_SEL_PrintEntry", "black_address": "0x021BA108", "white_address": "0x021BA128", "size": 100, "diff": "constant", "source": "src/game/ov214/btl_rec_sel.c", "version_switch": false, "status": "EXACT"},

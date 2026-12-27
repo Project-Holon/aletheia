@@ -23,7 +23,7 @@
  *   FIELD_ENCOUNT_ApplyLeadAbility  0x021A9828  thumb  ov021
  *   GAME_DATA_GetEventWork  0x0201296C  thumb
  *   ZONEDATA_CheckEventFlag  0x020142E8  thumb
- *   MOVE_POKEMON_SAVE_IsCooldownDone  0x0200D58C  thumb
+ *   MOVE_POKEMON_SAVE_IsRepelDone  0x0200D58C  thumb
  *   POKEPARTY_GetBattleReadyCount  0x0201AA50  thumb
  *   FIELD_ENCOUNT_RandPercent  0x021A9DC8  thumb  ov021
  *   POKEPARTY_FindFirstBattleReady  0x0201AB08  thumb
@@ -78,7 +78,7 @@ extern u8 POKE_TOOL_GetNature(void *p);
 extern void FIELD_ENCOUNT_ApplyLeadAbility(struct Sel *s, u16 d);
 extern u32 GAME_DATA_GetEventWork(const struct BigObj *p);
 extern u32 ZONEDATA_CheckEventFlag(void *bitmap, s32 id);
-extern u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct Blk38 *p);
+extern u32 MOVE_POKEMON_SAVE_IsRepelDone(struct Blk38 *p);
 extern u32 POKEPARTY_GetBattleReadyCount(void *p);
 extern u32 FIELD_ENCOUNT_RandPercent(void);
 extern u32 POKEPARTY_FindFirstBattleReady(void *p);
@@ -111,7 +111,7 @@ void FIELD_ENCOUNT_SetupParam(struct Sel *s, void *a, int b, int c, u16 d)
         FIELD_ENCOUNT_ApplyLeadAbility(s, d);
     }
     s->b0 = ZONEDATA_CheckEventFlag((void *)GAME_DATA_GetEventWork(a), 0x960);
-    if (MOVE_POKEMON_SAVE_IsCooldownDone(MOVE_POKEMON_SAVE_GetBlock(t)) == 0)
+    if (MOVE_POKEMON_SAVE_IsRepelDone(MOVE_POKEMON_SAVE_GetBlock(t)) == 0)
         s->b2 = 1;
     if (s->f0C == 2) {
         s->b3 = 1;

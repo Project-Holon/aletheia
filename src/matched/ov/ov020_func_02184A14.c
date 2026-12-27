@@ -11,7 +11,7 @@
  *
  * symbols:
  *   GAME_EVENT_CallEvent  0x02012374  thumb
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   EVENT_MAPCHANGE_CreateChangeFieldEvent  0x02184360  thumb  ov020
  *   FIELDMAP_GetPlaceName  0x02188D20  thumb  ov021
  *   FIELDMAP_GetTaskManager  0x02188D38  thumb  ov021
@@ -28,7 +28,7 @@ typedef short s16;
 typedef unsigned int   u32;
 struct Evt;
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
-extern void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+extern void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 extern void *EVENT_MAPCHANGE_CreateChangeFieldEvent(u8 *p, int value);
 extern u32 FIELDMAP_GetPlaceName(u8 *p);
 extern u32 FIELDMAP_GetTaskManager(u8 *p);
@@ -50,7 +50,7 @@ int EVENT_MAPCHANGE_FadeWaitEvent(int ctx, int *state, u8 *p)
         break;
     case 1:
         if (FIELD_TASK_MANAGER_IsEmpty(t)) {
-            GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)x, (void *)z));
+            GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)x, (void *)z));
             (*state)++;
         }
         break;

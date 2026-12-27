@@ -13,7 +13,7 @@
  * p+0x6C slots, then two ov120 callbacks and a six-argument SDK call.
  *
  * symbols:
- *   BMP_MENUWORK_DrawWindowBorder    0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder    0x0201F7A8  thumb
  *   BMP_WIN_ClearScreen    0x020456F8  arm
  *   func_02041B6C    0x02041B6C  arm
  *   BMP_WIN_Delete    0x020452E8  arm
@@ -30,7 +30,7 @@ typedef unsigned short u16;
 typedef unsigned int   u32;
 typedef unsigned char  u8;
 struct Descriptor;
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 extern void BMP_WIN_ClearScreen(struct Descriptor *d);
 extern void func_02041B6C(u32 bit);
 extern u32 BMP_WIN_Delete(struct Descriptor *d);
@@ -44,7 +44,7 @@ void GTSNEGO_MSG_DeleteAll(char *p)
     int i;
 
     if (((struct Obj03260 *)p)->f68 != 0) {
-        BMP_MENUWORK_DrawWindowBorder(((struct Obj03260 *)p)->f68, 2);
+        BMP_MENUWORK_ClearWindowBorder(((struct Obj03260 *)p)->f68, 2);
         BMP_WIN_ClearScreen(((struct Obj03260 *)p)->f68);
         func_02041B6C(1);
         BMP_WIN_Delete(((struct Obj03260 *)p)->f68);

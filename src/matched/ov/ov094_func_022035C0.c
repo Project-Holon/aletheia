@@ -10,7 +10,7 @@
  * lever: case 1 and default share the completion arm.
  * symbols:
  *   BTLV_INPUT_PlayConfirmSe 0x02206AF8 thumb ov094
- *   BTLV_INPUT_StartBgScrollTask 0x022043C0 thumb ov094
+ *   BTLV_INPUT_StartBgZoomTask 0x022043C0 thumb ov094
  *   PALANM_RequestFadeOverwrite 0x02021848 thumb
  *   func_02040588 0x02040588 arm
  *   BTLV_INPUT_BlendWindowPalette 0x02206A14 thumb ov094
@@ -21,8 +21,8 @@
  *   BMP_WIN_TransferChars 0x02045334 arm
  *   CLACT_SetUnitDrawEnable 0x0204B22C arm
  *   BTLV_INPUT_StartBgWipeTask 0x022044C0 thumb ov094
- *   BTLV_INPUT_StartPaletteCycleTask 0x022045A8 thumb ov094
- *   BTLV_INPUT_StartPaletteFlashTask 0x02204838 thumb ov094
+ *   BTLV_INPUT_StartBgShakeTask 0x022045A8 thumb ov094
+ *   BTLV_INPUT_StartCursorHeightTask 0x02204838 thumb ov094
  *   BTLV_INPUT_RestoreWindowPalette 0x02206A58 thumb ov094
  *   BTLV_INPUT_CreateCursorActors 0x02204698 thumb ov094
  *   BTLV_INPUT_StartBgScrollOffsetTask 0x02204960 thumb ov094
@@ -68,8 +68,8 @@ extern void BG_SYS_PushTile(u32 index);
 extern void BMP_WIN_TransferChars(struct Descriptor *d);
 extern void CLACT_SetUnitDrawEnable(struct Bank *bank, u32 mode);
 extern void BTLV_INPUT_StartBgWipeTask(Main *, int, int, int, int);
-extern void BTLV_INPUT_StartPaletteCycleTask(Main *, int, int);
-extern void BTLV_INPUT_StartPaletteFlashTask(Main *, int);
+extern void BTLV_INPUT_StartBgShakeTask(Main *, int, int);
+extern void BTLV_INPUT_StartCursorHeightTask(Main *, int);
 extern void BTLV_INPUT_RestoreWindowPalette(char *p);
 extern void BTLV_INPUT_CreateCursorActors(struct Obj *p, int a, int b);
 extern void BTLV_INPUT_StartBgScrollOffsetTask(Main *, int, int, int, int, int, int, int);
@@ -79,7 +79,7 @@ extern void BTLV_INPUT_SetActionUnitVisible(char *p, int a);
 typedef unsigned char u8;
 typedef signed short s16;
 extern void BTLV_INPUT_PlayConfirmSe(char *p);
-extern void BTLV_INPUT_StartBgScrollTask(Main *, int, int, int, int);
+extern void BTLV_INPUT_StartBgZoomTask(Main *, int, int, int, int);
 extern int PALANM_RequestFadeOverwrite(void *, u16, u16, s16, u8, u8, u16, void *);
 extern void func_02040588(unsigned char which, unsigned char enable);
 void BTLV_INPUT_ActionScreenOpenTask(void *task, Ctx *c)
@@ -90,7 +90,7 @@ void BTLV_INPUT_ActionScreenOpenTask(void *task, Ctx *c)
         func_020498F4((void *)c->main->f48, 0x68, 5, 0, 0, 0, c->main->h240);
         BTLV_INPUT_PlayConfirmSe((char *)c->main);
         BTLV_INPUT_StartBgScrollOffsetTask(c->main, 5, 0, 0, 1, 0, 2, 1);
-        BTLV_INPUT_StartBgScrollTask(c->main, 0x3000, 0x1000, -0x400, 0x98);
+        BTLV_INPUT_StartBgZoomTask(c->main, 0x3000, 0x1000, -0x400, 0x98);
         BTLV_INPUT_StartBgWipeTask(c->main, 0, 0x1c0, 8, 8);
         BTLV_INPUT_BlendWindowPalette((char *)c->main);
         BMP_WIN_MakeScreen(c->main->obj230);

@@ -13,7 +13,7 @@
  *   func_020122C0  0x020122C0  thumb
  *   func_020124E8  0x020124E8  thumb
  *   GAME_DATA_GetBgmInfo  0x02012A30  thumb
- *   FIELD_GROUND_ANIME_GetPlayerMoveMode  0x021A80FC  thumb  ov021
+ *   FIELD_GROUND_ANIME_GetPlayerDir  0x021A80FC  thumb  ov021
  *   ENTRANCE_CAMERA_Create  0x021BDC94  thumb  ov021
  *   FIELD_GROUND_ANIME_GetEntryPosByMapKind  0x021A811C  thumb  ov021
  *   FIELD_GROUND_ANIME_CreateBuildModel  0x021A8214  thumb  ov021
@@ -57,7 +57,7 @@ extern struct Desc *func_020122C0(void *owner, void *a, void *b, u32 size);
 extern void *func_020124E8(struct Obj *p);
 struct BigObj;
 extern u32 GAME_DATA_GetBgmInfo(const struct BigObj *p);
-extern int FIELD_GROUND_ANIME_GetPlayerMoveMode(u32 a);
+extern int FIELD_GROUND_ANIME_GetPlayerDir(u32 a);
 extern void *ENTRANCE_CAMERA_Create(void *p);
 extern int FIELD_GROUND_ANIME_GetEntryPosByMapKind(u32 a, u32 b);
 extern void FIELD_GROUND_ANIME_CreateBuildModel(Work *w);
@@ -76,7 +76,7 @@ void *FIELD_GROUND_ANIME_CreateB(Args *a)
     w->f04 = (void *)GAME_DATA_GetBgmInfo(a->f08);
     w->f28 = 0;
     w->f18 = 0;
-    w->f1A = FIELD_GROUND_ANIME_GetPlayerMoveMode((u32)a->f0C);
+    w->f1A = FIELD_GROUND_ANIME_GetPlayerDir((u32)a->f0C);
     w->f36 = 0;
     w->f08 = ENTRANCE_CAMERA_Create(a->f0C);
     w->f0C = a->f10;

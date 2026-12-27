@@ -22,7 +22,7 @@
  *   INTRUDE_COMM_GetWorkIfRunning  0x02158344  thumb  ov010
  *   INTRUDE_COMM_RequestPartnerSymbolPage  0x02176850  thumb  ov011
  *   INTRUDE_COMM_IsPartnerSymbolPageReceived  0x02176870  thumb  ov011
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   GAMESYSTEM_GetFieldMap  0x0201210C  thumb
  *   FIELDMAP_GetFieldPlayer  0x02188CB4  thumb  ov021
  *   FIELD_PLAYER_GetMmdl  0x021A3074  thumb  ov021
@@ -219,7 +219,7 @@ struct GameEvent *FIELD_INTRUDE_EVENT_CreateSymbolEntryEvent(struct GameSystem *
     work->result = 0;
     work->cellId = cellId;
     work->playSe = playSe;
-    if (INTRUDE_COMM_GetPartnerSlot(GAMESYSTEM_GetGameComm(gameSystem), gameData) == 4)
+    if (INTRUDE_COMM_GetVisitedIntrudeId(GAMESYSTEM_GetGameComm(gameSystem), gameData) == 4)
         work->solo = 1;
     return event;
 }

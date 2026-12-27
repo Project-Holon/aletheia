@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_SCU_DrawNamePlate",
+   "name": "BTLV_SCU_DrawAbilityPlate",
    "address": "0x021EDE54",
    "kind": "game",
    "region": "ov093",

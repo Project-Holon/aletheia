@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_PaletteCycleTaskEnd
+ * function: BTLV_INPUT_BgShakeTaskEnd
  * address:  0x02204678
  * packet:   pkt_ov094_02204678
  * region:   ov094
@@ -16,7 +16,7 @@ typedef unsigned int   u32;
 struct S02030EE8;
 extern u32 TCBL_GetOwnedWork(struct S02030EE8 *p);
 
-void BTLV_INPUT_PaletteCycleTaskEnd(void *h)
+void BTLV_INPUT_BgShakeTaskEnd(void *h)
 {
     char *p = *((char **)TCBL_GetOwnedWork(h));
     ((Bits *)(p + 0x68))->n--;

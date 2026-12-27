@@ -327,11 +327,11 @@ typedef struct NetErrorInfo {
 
 /* One command: receive handler and size handler (both may be null). */
 typedef void (*NetCommandRecvFunc)(u32 netId, u32 size, void *data, void *userData, struct GFLNetHandle *handle);
-typedef void *(*NetCommandSizeFunc)(u32 netId, void *userData, u32 size);
+typedef void *(*NetCommandBufferFunc)(u32 netId, void *userData, u32 size);
 
 typedef struct NetCommandEntry {
     NetCommandRecvFunc recvFunc;
-    NetCommandSizeFunc sizeFunc;
+    NetCommandBufferFunc bufferFunc;
 } NetCommandEntry;
 
 typedef struct NetCommandTable {

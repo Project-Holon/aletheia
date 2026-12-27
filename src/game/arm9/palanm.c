@@ -1,7 +1,7 @@
 /*
  * file:     palanm.c
  * unit:     yes
- * function: ITEM_IsBerry, ITEM_IsNotJohtoBall, ITEM_LookupBallIdPair, ITEM_GetBallIdForItem, PALANM_StopTimer, PALANM_StartTimer, PALANM_UpdateTimer, PALANM_Create, PALANM_Delete, PALANM_SetSlotBuffers, PALANM_AllocSlotBuffers, PALANM_FreeSlotBuffers, PALANM_CopyToSlot, PALANM_LoadArcPaletteToSlotAt, PALANM_LoadArcPaletteToSlot, PALANM_LoadHandlePaletteToSlotAt, PALANM_LoadHandlePaletteToSlot, PALANM_CopyHwPaletteToSlot, PALANM_GetDefaultWork, PALANM_GetTransWork, PALANM_RequestFade, PALANM_RequestFadeOverwrite, PALANM_CheckBit, PALANM_SetTransBit, PALANM_MaskColorBits, PALANM_SetFadeParam, PALANM_FadeTask, PALANM_ForceStopFade, PALANM_StepBgFades, PALANM_StepObjFades, PALANM_StepFadeWait, PALANM_ApplyFade, PALANM_CalcFadeColors, PALANM_StepFadeValue, PALANM_TransferPalettes, PALANM_GetFadeRequestBits, PALANM_SetAutoTransfer, PALANM_RequestFullTransfer, PALANM_GetColor, PALANM_BlendColors, PALANM_BlendChannel, PALANM_BlendChannelMask, PALANM_ConvertGrayTable
+ * function: ITEM_IsBerry, ITEM_IsNotJohtoBall, ITEM_LookupBallIdPair, ITEM_GetBallIdForItem, PALANM_StopPlayTimer, PALANM_StartPlayTimer, PALANM_UpdatePlayTimer, PALANM_Create, PALANM_Delete, PALANM_SetSlotBuffers, PALANM_AllocSlotBuffers, PALANM_FreeSlotBuffers, PALANM_CopyToSlot, PALANM_LoadArcPaletteToSlotAt, PALANM_LoadArcPaletteToSlot, PALANM_LoadHandlePaletteToSlotAt, PALANM_LoadHandlePaletteToSlot, PALANM_CopyHwPaletteToSlot, PALANM_GetDefaultWork, PALANM_GetTransWork, PALANM_RequestFade, PALANM_RequestFadeOverwrite, PALANM_CheckBit, PALANM_SetTransBit, PALANM_MaskColorBits, PALANM_SetFadeParam, PALANM_FadeTask, PALANM_ForceStopFade, PALANM_StepBgFades, PALANM_StepObjFades, PALANM_StepFadeWait, PALANM_ApplyFade, PALANM_CalcFadeColors, PALANM_StepFadeValue, PALANM_TransferPalettes, PALANM_GetFadeRequestBits, PALANM_SetAutoTransfer, PALANM_RequestFullTransfer, PALANM_GetColor, PALANM_BlendColors, PALANM_BlendChannel, PALANM_BlendChannelMask, PALANM_ConvertGrayTable
  * address:  0x020213C0
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -15,7 +15,7 @@
  * symbols:
  *   sItemBerryTable  0x0209E968  data
  *   sItemBallIdTable  0x0209E904  data
- *   sPalAnmTimer  0x02146788  data
+ *   sPlayTimer  0x02146788  data
  *   OS_GetTick  0x020870D0  arm
  *   _ll_udiv    0x0209C00C  arm
  *   GFL_HEAP_Alloc      0x02030734  arm
@@ -55,7 +55,7 @@
 #include "../sdk_ioreg.h"
 #include "palanm.h"
 
-struct PalAnmTimer {
+struct PlayTimer {
     u32 active;
     u64 lastTick;
     u64 doneUnits;
@@ -79,9 +79,9 @@ int ITEM_IsBerry(u32 itemId);
 u32 ITEM_IsNotJohtoBall(u16 id);
 u16 ITEM_LookupBallIdPair(int value, int column);
 unsigned short ITEM_GetBallIdForItem(int value);
-void PALANM_StopTimer(void);
-void PALANM_StartTimer(void);
-void PALANM_UpdateTimer(u8 *target);
+void PALANM_StopPlayTimer(void);
+void PALANM_StartPlayTimer(void);
+void PALANM_UpdatePlayTimer(u8 *target);
 PaletteFade *PALANM_Create(u32 heapId);
 u32 PALANM_Delete(PaletteFade *ctx);
 void PALANM_SetSlotBuffers(PaletteFade *fade, u32 slotIdx, void *rawBuf, void *workBuf, u32 size);
@@ -95,7 +95,7 @@ void PALANM_LoadHandlePaletteToSlot(PaletteFade *fade, void *arcHandle, u32 file
 void PALANM_CopyHwPaletteToSlot(PaletteFade *fade, u32 bank, u32 dstOffset, u32 size);
 extern u16 sItemBerryTable[];
 extern u16 sItemBallIdTable[][2];
-extern struct PalAnmTimer sPalAnmTimer;
+extern struct PlayTimer sPlayTimer;
 extern const char sPalAnmFileName[];
 extern const char sPalAnmFileName[];
 
@@ -263,17 +263,17 @@ unsigned short ITEM_GetBallIdForItem(int value)
  * Clears the one word at 0x02146788.  Four bytes of code and its pool word.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PALANM_StopTimer.c \
- *       --func PALANM_StopTimer --addr 0x02021438 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PALANM_StopPlayTimer.c \
+ *       --func PALANM_StopPlayTimer --addr 0x02021438 --cc 1.1p1 --thumb
  */
-void PALANM_StopTimer(void)
+void PALANM_StopPlayTimer(void)
 {
-    sPalAnmTimer.active = 0;
+    sPlayTimer.active = 0;
 }
 
 /*
  * Reset the palette-animation module state block and stamp it with the
- * current tick.  The same global's first word is the one PALANM_StopTimer
+ * current tick.  The same global's first word is the one PALANM_StopPlayTimer
  * clears, so the block is a struct starting at 0x02146788, not five
  * unrelated globals.
  *
@@ -284,20 +284,20 @@ void PALANM_StopTimer(void)
  * split helper.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PALANM_StartTimer.c \
- *       --func PALANM_StartTimer --addr 0x02021444 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PALANM_StartPlayTimer.c \
+ *       --func PALANM_StartPlayTimer --addr 0x02021444 --cc 1.1p1 --thumb
  */
-void PALANM_StartTimer(void)
+void PALANM_StartPlayTimer(void)
 {
-    sPalAnmTimer.active = 1;
-    sPalAnmTimer.lastTick = 0;
-    sPalAnmTimer.doneUnits = 0;
-    sPalAnmTimer.baseTick = OS_GetTick();
+    sPlayTimer.active = 1;
+    sPlayTimer.lastTick = 0;
+    sPlayTimer.doneUnits = 0;
+    sPlayTimer.baseTick = OS_GetTick();
 }
 
 /*
- * Palette-animation tick pump.  sPalAnmTimer is the same state block
- * PALANM_StartTimer resets; unk_04, unk_0c and tick are 4-aligned u64 fields
+ * Palette-animation tick pump.  sPlayTimer is the same state block
+ * PALANM_StartPlayTimer resets; unk_04, unk_0c and tick are 4-aligned u64 fields
  * (docs/idioms/long-long-aligns-to-four.md).  The divisor 0x01FF6210 is the
  * OS tick-to-unit scale applied after a <<6, through _ll_udiv
  * (docs/idioms/runtime-helper-reloc.md).
@@ -307,35 +307,35 @@ void PALANM_StartTimer(void)
  * (docs/idioms/the-fall-through-arm-is-the-source-order.md).
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PALANM_UpdateTimer.c \
- *       --func PALANM_UpdateTimer --addr 0x02021464 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PALANM_UpdatePlayTimer.c \
+ *       --func PALANM_UpdatePlayTimer --addr 0x02021464 --cc 1.1p1 --thumb
  */
-void PALANM_UpdateTimer(u8 *target)
+void PALANM_UpdatePlayTimer(u8 *target)
 {
     u64 now;
     u64 units;
 
-    if (sPalAnmTimer.active == 0) {
+    if (sPlayTimer.active == 0) {
         return;
     }
     now = OS_GetTick();
-    if (now < sPalAnmTimer.lastTick) {
-        now = now + sPalAnmTimer.lastTick;
+    if (now < sPlayTimer.lastTick) {
+        now = now + sPlayTimer.lastTick;
     } else {
-        sPalAnmTimer.lastTick = now;
+        sPlayTimer.lastTick = now;
     }
-    units = ((now - sPalAnmTimer.baseTick) << 6) / 0x01FF6210;
-    if (sPalAnmTimer.doneUnits >= units) {
+    units = ((now - sPlayTimer.baseTick) << 6) / 0x01FF6210;
+    if (sPlayTimer.doneUnits >= units) {
         return;
     }
-    GAME_DATA_AddPlayTime((struct GameData *)target, (u32)(units - sPalAnmTimer.doneUnits));
-    if (sPalAnmTimer.lastTick == now) {
-        sPalAnmTimer.doneUnits = units;
+    GAME_DATA_AddPlayTime((struct GameData *)target, (u32)(units - sPlayTimer.doneUnits));
+    if (sPlayTimer.lastTick == now) {
+        sPlayTimer.doneUnits = units;
     } else {
         now = OS_GetTick();
-        sPalAnmTimer.baseTick = now;
-        sPalAnmTimer.doneUnits = (now << 6) / 0x01FF6210;
-        sPalAnmTimer.lastTick = now;
+        sPlayTimer.baseTick = now;
+        sPlayTimer.doneUnits = (now << 6) / 0x01FF6210;
+        sPlayTimer.lastTick = now;
     }
 }
 

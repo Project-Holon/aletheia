@@ -18,7 +18,7 @@
  *   GSYNC_MENU_PrintMessage 0x021D4EF0 thumb ov123
  *   GSYNC_MENU_SetPaletteFade 0x021D4D40 thumb ov123
  *   GSYNC_MENU_ChangeState 0x021D4244 thumb ov123
- *   GSYNC_MENU_PrintMessageNoStream 0x021D4FAC thumb ov123
+ *   GSYNC_MENU_PrintStreamMessage 0x021D4FAC thumb ov123
  *   GSYNC_MENU_StateWaitTouchAfterMessage 0x021D4AFC thumb ov123
  *   GSYNC_MENU_StateOpenYesNoAfterMessage 0x021D44F4 thumb ov123
  *   GSYNC_MENU_StatePrintConfirmMessage 0x021D4FB8 thumb ov123
@@ -38,7 +38,7 @@ extern void func_02045CAC(struct MsgBank *bank, u32 index, void *dest);
 extern void GSYNC_MENU_PrintMessage(char *, int, int);
 extern void GSYNC_MENU_SetPaletteFade(char *, int);
 extern void GSYNC_MENU_ChangeState(char *, void *, int);
-extern void GSYNC_MENU_PrintMessageNoStream(char *);
+extern void GSYNC_MENU_PrintStreamMessage(char *);
 extern void GSYNC_MENU_StateWaitTouchAfterMessage(char *p);
 extern void GSYNC_MENU_StateOpenYesNoAfterMessage(char *p);
 extern void GSYNC_MENU_StatePrintConfirmMessage(char *p);
@@ -59,7 +59,7 @@ void GSYNC_MENU_OnButtonAnimEnd(char *p)
             GSYNC_MENU_ChangeState(p, GSYNC_MENU_StateWaitTouchAfterMessage, 0x1df);
         } else {
             func_02045CAC(((struct Obj00273 *)p)->f24, 7, ((struct Obj00273 *)p)->f38);
-            GSYNC_MENU_PrintMessageNoStream(p);
+            GSYNC_MENU_PrintStreamMessage(p);
             GSYNC_MENU_SetPaletteFade(p, 1);
             GSYNC_MENU_ChangeState(p, GSYNC_MENU_StateOpenYesNoAfterMessage, 0x1e6);
         }

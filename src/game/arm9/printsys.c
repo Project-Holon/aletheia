@@ -250,7 +250,7 @@ void PRINTSYS_SetJobColor(struct PrintCtx *job, u16 color);
 
 void PRINTSYS_RunJob(struct PrintCtx *job, struct Strbuf *str);
 
-u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 stopAtPause);
+u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 skipWaitTags);
 
 void PRINTSYS_PutGlyph4bpp(struct Bmp *bmp, s32 x, s32 y, struct GfFont *font, u16 code, const u8 *glyphInfo);
 
@@ -828,7 +828,7 @@ void PRINTSYS_RunJob(struct PrintCtx *job, struct Strbuf *str)
  * it.  That is an inlined code-fetch helper, and collapsing it to a plain
  * `k = (u8)(p[1] >> 8)` loses the `bne`/`movs #0xff` pair.
  */
-u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 stopAtPause)
+u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 skipWaitTags)
 {
     u8 glyphInfo[4];
     s16 *penY = &job->penY;
@@ -863,7 +863,7 @@ u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 stopAtPause)
                 break;
 #if LANGUAGE != LANGUAGE_JAPANESE
             case 0xBE:
-                if (stopAtPause != 0) {
+                if (skipWaitTags != 0) {
                     if (code != 0xF000) {
                         continue;
                     }
@@ -879,7 +879,7 @@ u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 stopAtPause)
                 break;
 #else
             default:
-                if (stopAtPause != 0) {
+                if (skipWaitTags != 0) {
                     if (code != 0xF000) {
                         continue;
                     }

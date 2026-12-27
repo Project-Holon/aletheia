@@ -34,7 +34,7 @@
  *   BSUBWAY_RECORD_LIST_DeleteWindows  0x021B9CD8  thumb  ov069
  *   BSUBWAY_RECORD_LIST_DeleteActors  0x021B9BF0  thumb  ov069
  *   PROCSYS_FreeProcWork  0x020315D4  arm
- *   GFL_HEAP_GetHeapHeadChecked  0x0203084C  arm
+ *   GFL_HEAP_IsHeapValidChecked  0x0203084C  arm
  *   GFL_HEAP_DeleteChecked  0x020306F0  arm
  *   CLACT_VBlankSystem  0x0204A648  arm
  *   BG_SYS_Update  0x020419E4  arm
@@ -198,7 +198,7 @@ extern void BSUBWAY_RECORD_LIST_ExitText(BsubwayRecordListWork *work);
 extern void BSUBWAY_RECORD_LIST_DeleteWindows(BsubwayRecordListWork *work);
 extern void BSUBWAY_RECORD_LIST_DeleteActors(BsubwayRecordListWork *work);
 extern void PROCSYS_FreeProcWork(struct Proc *p);
-extern u32 GFL_HEAP_GetHeapHeadChecked(u32 heapId);
+extern u32 GFL_HEAP_IsHeapValidChecked(u32 heapId);
 extern void GFL_HEAP_DeleteChecked(unsigned int heap);
 #include "../arm9/arc_tool.h"
 extern struct MsgBank *MSGDATA_CreateFromArchive(u32 resident, u32 arcId, u16 fileId, u32 heapId);
@@ -432,7 +432,7 @@ int BSUBWAY_RECORD_LIST_Exit(void *proc, u32 unusedSeq, u32 unusedArgs, BsubwayR
     BSUBWAY_RECORD_LIST_ReleaseBgLayers(work);
     BSUBWAY_RECORD_LIST_FreeWork(work);
     PROCSYS_FreeProcWork(proc);
-    GFL_HEAP_GetHeapHeadChecked(0x80);
+    GFL_HEAP_IsHeapValidChecked(0x80);
     GFL_HEAP_DeleteChecked(0x80);
     return 1;
 }

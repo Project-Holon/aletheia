@@ -31,7 +31,7 @@ void GFL_NET_HANDLE_StartTimingSync(GFLNetHandle *handle, u16 timingNo);
 void GFL_NET_HANDLE_SetTimingSyncRange(GFLNetHandle *handle, u32 timingLow, u32 timingHigh);
 u32 GFL_NET_HANDLE_IsTimingSync(GFLNetHandle *handle, u32 timingNo);
 u32 GFL_NET_HANDLE_IsTimingSyncRange(GFLNetHandle *handle, u32 timingLow, u32 timingHigh);
-int GFL_NET_HANDLE_SendTimingSyncAll(GFLNetHandle *handle);
+int GFL_NET_HANDLE_SendNegotiationReturn(GFLNetHandle *handle);
 void GFL_NET_HANDLE_Main(void);
 void GFL_NET_HANDLE_RecvNegotiation(u32 netID, u32 size, const struct NetNegotiationMsg *msg, u32 work, GFLNetHandle *handle);
 void GFL_NET_HANDLE_SetNegotiationEnd(GFLNetHandle *handle);

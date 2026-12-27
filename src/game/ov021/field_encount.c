@@ -28,7 +28,7 @@
  *   POKE_TOOL_GetPartyValue  0x02017E1C  thumb
  *   POKE_TOOL_GetNature  0x02018598  thumb
  *   GAME_DATA_GetEventWork  0x0201296C  thumb
- *   MOVE_POKEMON_SAVE_IsCooldownDone  0x0200D58C  thumb
+ *   MOVE_POKEMON_SAVE_IsRepelDone  0x0200D58C  thumb
  *   POKEPARTY_GetBattleReadyCount  0x0201AA50  thumb
  *   POKEPARTY_FindFirstBattleReady  0x0201AB08  thumb
  *   GPOWER_ApplyEncountRate  0x02010FB0  thumb
@@ -309,7 +309,7 @@ void FIELD_ENCOUNT_SetupParam(FieldEncountParam *param, struct GameData *gameDat
         FIELD_ENCOUNT_ApplyLeadAbility(param, weather);
     }
     param->swarmEnabled = ZONEDATA_CheckEventFlag(GAME_DATA_GetEventWork(gameData), 0x960);
-    if (MOVE_POKEMON_SAVE_IsCooldownDone(MOVE_POKEMON_SAVE_GetBlock(saveControl)) == 0)
+    if (MOVE_POKEMON_SAVE_IsRepelDone(MOVE_POKEMON_SAVE_GetBlock(saveControl)) == 0)
         param->repelActive = 1;
     if (param->triggerMode == 2) {
         param->ignoreRepel = 1;

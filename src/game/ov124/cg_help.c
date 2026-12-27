@@ -22,7 +22,7 @@
  *   BMP_WIN_TransferChars 0x02045334 arm
  *   BG_SYS_ChangeScrollImmediate 0x02040618 arm
  *   CLACT_VBlankSystem 0x0204A648 arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   BG_SYS_ClearSubPlanes 0x02043588 arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
@@ -235,7 +235,7 @@ struct PrintQueue;
 #include "../arm9/clact.h"
 struct BmpWin;
 #include "../arm9/bmp_win.h"
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 extern void BG_SYS_ClearMainPlanes(void);
 extern void BG_SYS_ClearSubPlanes(void);
 extern void BG_SYS_Create(u16);
@@ -399,7 +399,7 @@ static inline void subvisible(int plane)
 void CG_HELP_InitDisplay(CgHelpWork *work)
 {
     CgHelpClactConfig cfg;
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     visible(0);

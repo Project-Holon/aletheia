@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  *   BUTTON_MAN_MakeLookAtMtx  0x020521BC  arm
  *   FIELD_EFFECT_GetFieldMapData  0x021ABE18  thumb  ov021
  *   FIELD_G3DOBJ_GetObjectTrans  0x021C6658  thumb  ov021
@@ -58,7 +58,7 @@ typedef struct B {
     Inner in;
 } B;
 
-extern void FLDMMDL_RAIL_GetDrawOffsetByDir(u32 o, u32 idx, s16 *v);
+extern void FLDMMDL_RAIL_GetDirVectorByDir(u32 o, u32 idx, s16 *v);
 struct Mtx33;
 struct Vec3;
 extern void BUTTON_MAN_MakeLookAtMtx(const struct Vec3 *v, struct Mtx33 *dst);
@@ -84,7 +84,7 @@ void FLDEFF_NAMIPOKE_DrawRail(u32 a, B *b)
     u32 obj;
     Node *n;
 
-    FLDMMDL_RAIL_GetDrawOffsetByDir(b->f20, b->fc, f);
+    FLDMMDL_RAIL_GetDirVectorByDir(b->f20, b->fc, f);
     va.x = f[0];
     va.y = 0;
     va.z = f[2];

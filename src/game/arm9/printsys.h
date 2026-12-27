@@ -35,7 +35,7 @@ void PRINTSYS_PrintColor(struct Bmp *bmp, u32 x, s16 y, struct Strbuf *str, stru
 void PRINTSYS_SetupJob(struct PrintCtx *job, struct GfFont *font, struct Bmp *bmp, u32 x, s16 y);
 void PRINTSYS_SetJobColor(struct PrintCtx *job, u16 color);
 void PRINTSYS_RunJob(struct PrintCtx *job, struct Strbuf *str);
-u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 stopAtPause);
+u16 *PRINTSYS_PrintStep(struct PrintCtx *job, u16 *cursor, u32 skipWaitTags);
 void PRINTSYS_PutGlyph4bpp(struct Bmp *bmp, s32 x, s32 y, struct GfFont *font, u16 code, const u8 *glyphInfo);
 void PRINTSYS_PutGlyph8bpp(struct Bmp *bmp, s32 x, s32 y, struct GfFont *font, u16 code, const u8 *glyphInfo);
 u16 *PRINTSYS_ProcGeneralTag(struct PrintCtx *job, u16 *cursor);

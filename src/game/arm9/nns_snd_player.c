@@ -1,7 +1,7 @@
 /*
  * file:     nns_snd_player.c
  * unit:     yes
- * function: NNS_SndPlayerSetPlayerVolume, NNS_SndPlayerSetPlayableSeqCount, NNS_SndPlayerSetAllocatableChannel, NNS_SndPlayerCreateHeap, NNS_SndHandleStopSeq, NNS_SndHandlePauseSeq, NNS_SndHandleInit, NNS_SndHandleReleaseSeq, NNS_SndPlayerGetActiveSeqCount, NNS_SndPlayerCountPlayingSeqBySeqNo, NNS_SndHandleSetVolume, NNS_SndHandleSetInitialVolume, NNS_SndHandleMoveVolume, NNS_SndHandlePause, NNS_SndHandleSetTrackPause, NNS_SndHandleSetTrackMute, NNS_SndHandleSetTrackVolume, NNS_SndHandleSetTrackPitch, NNS_SndHandleSetTrackPan, NNS_SndHandleSetTrackModDepth, NNS_SndHandleSetTrackModSpeed, NNS_SndHandleStop, NNSi_SndHandleSetSeqNo, NNSi_SndHandleSetSeqArc, NNS_SndHandleReadTrackInfo, NNS_SndPlayerInit, NNS_SndPlayerMain, NNSi_SndPlayerAllocSeqPlayer, NNSi_SndPlayerFreeSeqPlayer, NNSi_SndPlayerStartSeqPlayer, NNSi_SndSeqPlayerStop, NNSi_SndSeqPlayerPause, NNSi_SndPlayerAllocHeap, NNSi_SndSeqPlayerResetState, NNSi_SndPlayerInsertSeqPlayer, NNSi_SndInsertActiveSeqPlayer, NNSi_SndSeqPlayerStopNow, NNSi_SndAllocFreeSeqPlayer, NNSi_SndSeqPlayerRelease, NNSi_SndPlayerHeapDisposeCallback, NNSi_SndSeqPlayerSetPriority
+ * function: NNS_SndPlayerSetPlayerVolume, NNS_SndPlayerSetPlayableSeqCount, NNS_SndPlayerSetAllocatableChannel, NNS_SndPlayerCreateHeap, NNS_SndHandleStopSeq, NNS_SndHandlePauseSeq, NNS_SndHandleInit, NNS_SndHandleReleaseSeq, NNS_SndPlayerGetActiveSeqCount, NNS_SndPlayerCountPlayingSeqBySeqNo, NNS_SndHandleSetVolume, NNS_SndHandleSetInitialVolume, NNS_SndHandleMoveVolume, NNS_SndHandleSetChannelPriority, NNS_SndHandleSetTrackPause, NNS_SndHandleSetTrackMute, NNS_SndHandleSetTrackVolume, NNS_SndHandleSetTrackPitch, NNS_SndHandleSetTrackPan, NNS_SndHandleSetTrackModDepth, NNS_SndHandleSetTrackModSpeed, NNS_SndHandleSetTempoRatio, NNSi_SndHandleSetSeqNo, NNSi_SndHandleSetSeqArc, NNS_SndHandleReadTrackInfo, NNS_SndPlayerInit, NNS_SndPlayerMain, NNSi_SndPlayerAllocSeqPlayer, NNSi_SndPlayerFreeSeqPlayer, NNSi_SndPlayerStartSeqPlayer, NNSi_SndSeqPlayerStop, NNSi_SndSeqPlayerPause, NNSi_SndPlayerAllocHeap, NNSi_SndSeqPlayerResetState, NNSi_SndPlayerInsertSeqPlayer, NNSi_SndInsertActiveSeqPlayer, NNSi_SndSeqPlayerStopNow, NNSi_SndAllocFreeSeqPlayer, NNSi_SndSeqPlayerRelease, NNSi_SndPlayerHeapDisposeCallback, NNSi_SndSeqPlayerSetPriority
  * address:  0x02072D98
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -76,7 +76,7 @@ s32 NNS_SndPlayerCountPlayingSeqBySeqNo(u32 seqNo);
 void NNS_SndHandleSetVolume(SndHandle *handle, int volume);
 void NNS_SndHandleSetInitialVolume(SndHandle *handle, u8 volume);
 void NNS_SndHandleMoveVolume(SndHandle *handle, u32 volume, u32 frames);
-void NNS_SndHandlePause(SndHandle *handle, u32 value);
+void NNS_SndHandleSetChannelPriority(SndHandle *handle, u32 value);
 void NNS_SndHandleSetTrackPause(SndHandle *handle, u32 trackMask, u32 value);
 void NNS_SndHandleSetTrackMute(SndHandle *handle, u32 trackMask, u32 value);
 void NNS_SndHandleSetTrackVolume(SndHandle *handle, u32 trackMask, int volumeIndex);
@@ -84,7 +84,7 @@ void NNS_SndHandleSetTrackPitch(SndHandle *handle, u32 trackMask, u32 value);
 void NNS_SndHandleSetTrackPan(SndHandle *handle, u32 trackMask, u32 value);
 void NNS_SndHandleSetTrackModDepth(SndHandle *handle, u32 trackMask, u32 value);
 void NNS_SndHandleSetTrackModSpeed(SndHandle *handle, u32 trackMask, u32 value);
-void NNS_SndHandleStop(SndHandle *handle, u32 value);
+void NNS_SndHandleSetTempoRatio(SndHandle *handle, u32 value);
 void NNSi_SndHandleSetSeqNo(SndHandle *handle, u32 seqNo);
 void NNSi_SndHandleSetSeqArc(SndHandle *handle, u32 seqArcNo, u32 seqArcIndex);
 int NNS_SndHandleReadTrackInfo(SndHandle *handle, int trackNo, struct SNDTrackInfo *trackInfo);
@@ -283,7 +283,7 @@ void NNS_SndHandleMoveVolume(SndHandle *handle, u32 volume, u32 frames)
  * that is not in this family: the front end if-converts a two-statement arm
  * where the original used `bxeq lr`.
  */
-void NNS_SndHandlePause(SndHandle *handle, u32 value)
+void NNS_SndHandleSetChannelPriority(SndHandle *handle, u32 value)
 {
     if (handle->player == 0) return;
     SND_SetPlayerChannelPriority(handle->player->playerNo, value);
@@ -347,7 +347,7 @@ void NNS_SndHandleSetTrackModSpeed(SndHandle *handle, u32 trackMask, u32 value)
 
 
 
-void NNS_SndHandleStop(SndHandle *handle, u32 value)
+void NNS_SndHandleSetTempoRatio(SndHandle *handle, u32 value)
 {
     if (handle->player == 0) return;
     SND_SetPlayerTempoRatio(handle->player->playerNo, value);

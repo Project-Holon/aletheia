@@ -1,7 +1,7 @@
 /*
  * file:     btl_rec_sel.c
  * unit:     yes
- * function: BTL_REC_SEL_Create, BTL_REC_SEL_Delete, BTL_REC_SEL_Main, BTL_REC_SEL_StartFade, BTL_REC_SEL_StartEntryA, BTL_REC_SEL_SetEntryA, BTL_REC_SEL_StartEntryB, BTL_REC_SEL_SetEntryB, BTL_REC_SEL_VBlank, BTL_REC_SEL_InitWindows, BTL_REC_SEL_DeleteWindows, BTL_REC_SEL_MainTcbl, BTL_REC_SEL_DrawWindow, BTL_REC_SEL_DrawWindowBorder, BTL_REC_SEL_ClearWindowWhite, BTL_REC_SEL_ClearWindowClear, BTL_REC_SEL_PrintEntry, BTL_REC_SEL_WaitPrint, BTL_REC_SEL_PrintStep, BTL_REC_SEL_PrintQueEntry, BTL_REC_SEL_TryShowEntry, BTL_REC_SEL_InitPalette, BTL_REC_SEL_Noop, BTL_REC_SEL_CreateYesNo, BTL_REC_SEL_CreateWindows, BTL_REC_SEL_DeleteWindowList, BTL_REC_SEL_TickTimer, BTL_REC_SEL_ShowWindows, BTL_REC_SEL_PrintList, BTL_REC_SEL_ClearList, BTL_REC_SEL_StartTimer, BTL_REC_SEL_ResetTimer, BTL_REC_SEL_DrawCounter, BTL_REC_SEL_InitCells, BTL_REC_SEL_DeleteCellActors, BTL_REC_SEL_CreateActor, BTL_REC_SEL_DeleteActor, BTL_REC_SEL_SetMode, BTL_REC_SEL_InitBgRun, BTL_REC_SEL_DeleteBgRun, BTL_REC_SEL_InitBgGfx1, BTL_REC_SEL_InitBgGfx2, BTL_REC_SEL_InitBgGfx3, BTL_REC_SEL_ClearLayer, BTL_REC_SEL_InitSubBg, BTL_REC_SEL_DeleteSubBg, BTL_REC_SEL_CreateUiActor, BTL_REC_SEL_DeleteUiActor, BTL_REC_SEL_InitPalanm, BTL_REC_SEL_DeletePalanm, BTL_REC_SEL_FadeMain, BTL_REC_SEL_TransferPalettes, BTL_REC_SEL_InitG3dDisplay
+ * function: BTL_REC_SEL_Create, BTL_REC_SEL_Delete, BTL_REC_SEL_Main, BTL_REC_SEL_StartFade, BTL_REC_SEL_StartEntryA, BTL_REC_SEL_SetEntryA, BTL_REC_SEL_StartEntryB, BTL_REC_SEL_SetEntryB, BTL_REC_SEL_VBlank, BTL_REC_SEL_InitWindows, BTL_REC_SEL_DeleteWindows, BTL_REC_SEL_MainTcbl, BTL_REC_SEL_DrawWindow, BTL_REC_SEL_ClearWindowBorder, BTL_REC_SEL_ClearWindowWhite, BTL_REC_SEL_ClearWindowClear, BTL_REC_SEL_PrintEntry, BTL_REC_SEL_WaitPrint, BTL_REC_SEL_PrintStep, BTL_REC_SEL_PrintQueEntry, BTL_REC_SEL_TryShowEntry, BTL_REC_SEL_InitPalette, BTL_REC_SEL_Noop, BTL_REC_SEL_CreateYesNo, BTL_REC_SEL_CreateWindows, BTL_REC_SEL_DeleteWindowList, BTL_REC_SEL_TickTimer, BTL_REC_SEL_ShowWindows, BTL_REC_SEL_PrintList, BTL_REC_SEL_ClearList, BTL_REC_SEL_StartTimer, BTL_REC_SEL_ResetTimer, BTL_REC_SEL_DrawCounter, BTL_REC_SEL_InitCells, BTL_REC_SEL_DeleteCellActors, BTL_REC_SEL_CreateActor, BTL_REC_SEL_DeleteActor, BTL_REC_SEL_SetMode, BTL_REC_SEL_InitBgRun, BTL_REC_SEL_DeleteBgRun, BTL_REC_SEL_InitBgGfx1, BTL_REC_SEL_InitBgGfx2, BTL_REC_SEL_InitBgGfx3, BTL_REC_SEL_ClearLayer, BTL_REC_SEL_InitSubBg, BTL_REC_SEL_DeleteSubBg, BTL_REC_SEL_CreateUiActor, BTL_REC_SEL_DeleteUiActor, BTL_REC_SEL_InitPalanm, BTL_REC_SEL_DeletePalanm, BTL_REC_SEL_FadeMain, BTL_REC_SEL_TransferPalettes, BTL_REC_SEL_InitG3dDisplay
  * address:  0x021B95A0
  * region:   ov214
  * compiler: dsi/1.1p1
@@ -88,7 +88,7 @@
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb
  *   BMP_WIN_MakeScreen 0x02045374 arm
  *   BMP_WIN_GetBgLayer 0x02045730 arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   MSGDATA_AllocString 0x02045EC0 arm
  *   MSG_SPEED_GetWait 0x02012FFC thumb
  *   PRINTSYS_PrintStream 0x0201CCE4 thumb
@@ -424,7 +424,7 @@ void BTL_REC_SEL_InitWindows(void *unused, struct BtlRecSel *p);
 void BTL_REC_SEL_DeleteWindows(int unused,char*p);
 void BTL_REC_SEL_MainTcbl(int unused,char *p);
 void BTL_REC_SEL_DrawWindow(int unused,char *p);
-void BTL_REC_SEL_DrawWindowBorder(int unused,char *p);
+void BTL_REC_SEL_ClearWindowBorder(int unused,char *p);
 void BTL_REC_SEL_ClearWindowWhite(int unused, char *p);
 void BTL_REC_SEL_ClearWindowClear(int unused,char *p);
 void BTL_REC_SEL_PrintEntry(int unused,char*p,unsigned entry,int v);
@@ -575,7 +575,7 @@ int BTL_REC_SEL_Delete(void *mgr,int unused,int state,char *work)
  * BTL_REC_SEL_ClearList 0x021BA650 thumb ov214
  * BTL_REC_SEL_DeleteCellActors 0x021BAAB0 thumb ov214
  * BTL_REC_SEL_ClearWindowClear 0x021BA0DC thumb ov214
- * BTL_REC_SEL_DrawWindowBorder 0x021BA0A4 thumb ov214
+ * BTL_REC_SEL_ClearWindowBorder 0x021BA0A4 thumb ov214
  * BTL_REC_SEL_PrintQueEntry 0x021BA254 thumb ov214
  * BTL_REC_SEL_TryShowEntry 0x021BA2B8 thumb ov214
  * GFL_USE_GetMainTaskList 0x020056BC thumb
@@ -690,7 +690,7 @@ int BTL_REC_SEL_Main(void *unused,u32 *state,const char *mgr,char *work)
         BTL_REC_SEL_ClearList((sptr)mgr,work);BTL_REC_SEL_DeleteCellActors((sptr)mgr,(struct BtlRecSel *)work);BTL_REC_SEL_ClearLayer((void*)mgr,work);
         BTL_REC_SEL_StartFade((char*)state,(sptr)mgr,work,(((struct BtlRecSel *)work)->menuMode),1,16,0,-2,1);
         BTL_REC_SEL_ClearWindowWhite((sptr)mgr,work);
-        if((((struct BtlRecSel *)work)->menuMode)==15 && (((struct BtlRecSel *)work)->itemCount) && ((struct BtlRecSelMgr *)mgr)->recordExists && !((struct BtlRecSelMgr *)mgr)->isWifi){BTL_REC_SEL_ClearWindowClear((sptr)mgr,work);BTL_REC_SEL_DrawWindowBorder((sptr)mgr,work);}
+        if((((struct BtlRecSel *)work)->menuMode)==15 && (((struct BtlRecSel *)work)->itemCount) && ((struct BtlRecSelMgr *)mgr)->recordExists && !((struct BtlRecSelMgr *)mgr)->isWifi){BTL_REC_SEL_ClearWindowClear((sptr)mgr,work);BTL_REC_SEL_ClearWindowBorder((sptr)mgr,work);}
         BTL_REC_SEL_ResetTimer((void*)mgr,work);break;
     case 10:BTL_REC_SEL_PrintQueEntry((void*)mgr,work,9);*state=11;break;
     case 11:
@@ -829,7 +829,7 @@ void BTL_REC_SEL_MainTcbl(int unused,char *work){TCBL_Main(*(struct TcblSystem *
  */
 void BTL_REC_SEL_DrawWindow(int unused,char *work){struct Descriptor *d;BMP_MENUWORK_DrawWindow((struct BmpWin *)(((struct BtlRecSel *)work)->win1),1,(unsigned short)(((struct BtlRecSel *)work)->frameRun),10);d=*(struct Descriptor * *)&((struct BtlRecSel *)work)->win1;BMP_WIN_TransferChars((struct BmpWin *)d);BMP_WIN_MakeScreen((struct BmpWin *)d);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer((struct BmpWin *)d));}
 
-void BTL_REC_SEL_DrawWindowBorder(int unused,char *work){BMP_MENUWORK_DrawWindowBorder(((struct BtlRecSel *)work)->win1,(int)1);}
+void BTL_REC_SEL_ClearWindowBorder(int unused,char *work){BMP_MENUWORK_ClearWindowBorder(((struct BtlRecSel *)work)->win1,(int)1);}
 
 void BTL_REC_SEL_ClearWindowWhite(int unused, char *work)
 {

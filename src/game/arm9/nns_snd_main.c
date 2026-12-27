@@ -1,7 +1,7 @@
 /*
  * file:     nns_snd_main.c
  * unit:     yes
- * function: NNSi_SndStrmStart, NNSi_SndMainReset, NNS_SndMain, NNSi_SndShutdown, NNS_SndStartTimer, NNSi_SndCaptureReset, NNS_SndArcInit, NNSi_SndArcLoadTables, NNS_SndArcInitOnMemory
+ * function: NNSi_SndStrmPostSleepCallback, NNSi_SndMainReset, NNSi_SndCaptureMain, NNSi_SndShutdown, NNS_SndStartTimer, NNSi_SndCaptureReset, NNS_SndArcInit, NNSi_SndArcLoadTables, NNS_SndArcInitOnMemory
  * address:  0x02073CEC
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -34,7 +34,7 @@
  *   OS_ReceiveMessage  0x02085E50  arm
  *   SND_CHANNEL_ClearClaimedMask  0x020729A4  arm
  *   SND_CHANNEL_UnlockChannels  0x02072974  arm
- *   NNS_SndWaveOutFreeChannel  0x02072A08  arm
+ *   NNSi_SndWaveOutFreeAlarm  0x02072A08  arm
  *   SND_SetOutputSelector  0x0208972C  arm
  *   MIi_CpuClear32  0x02082A7C  arm
  *   DC_FlushRange  0x020862F0  arm
@@ -77,9 +77,9 @@ struct SndFader;
 #include "fs_file.h"
 struct NNSSndHeap;
 #include "nns_snd_arc.h"
-void NNSi_SndStrmStart(void *arg);
+void NNSi_SndStrmPostSleepCallback(void *arg);
 void NNSi_SndMainReset(void);
-void NNS_SndMain(void);
+void NNSi_SndCaptureMain(void);
 void NNSi_SndShutdown(void);
 void NNS_SndStartTimer(void);
 void NNSi_SndCaptureReset(void);
@@ -92,11 +92,11 @@ extern u8   gNNSSndMessageQueue[];
 extern NNSSndArc *gNNSSndCurrentArc;
 
 /* Drains the pending frames of a stream, then starts its channel timer. */
-void NNSi_SndStrmStart(void *arg) {
+void NNSi_SndStrmPostSleepCallback(void *arg) {
     NNSSndStrm *strm = arg;
     u32 savedIrq;
     if (!strm->isStarted) return;
-    while (strm->pendingFrames != 0) {
+    while (strm->frameIdx != 0) {
         savedIrq = OS_DisableInterrupts();
         NNSi_SndStrmUpdate((struct SndStrm *)strm, 1);
         OS_RestoreInterrupts(savedIrq);
@@ -116,7 +116,7 @@ void NNSi_SndMainReset(void)
  * volume to the timer channels; when the fade has finished it shuts the system
  * down through NNSi_SndShutdown.
  */
-void NNS_SndMain(void)
+void NNSi_SndCaptureMain(void)
 {
     NNSSndSystem *sndSystem;
     s32 volume;
@@ -186,7 +186,7 @@ void NNSi_SndShutdown(void)
         SND_CHANNEL_UnlockChannels(sndSystem->lockedChannelMask);
     }
     if (hasAlarm) {
-        NNS_SndWaveOutFreeChannel(sndSystem->timerAlarmNo);
+        NNSi_SndWaveOutFreeAlarm(sndSystem->timerAlarmNo);
     }
     if (sndSystem->mode == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);

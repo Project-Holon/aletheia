@@ -1,7 +1,7 @@
 /*
  * file:     weather_task.c
  * unit:     yes
- * function: WEATHER_TASK_Create, WEATHER_TASK_Delete, WEATHER_TASK_Update, WEATHER_TASK_Start, WEATHER_TASK_RequestEnd, WEATHER_TASK_ForceEnd, WEATHER_TASK_FadeLight, WEATHER_TASK_SetLight, WEATHER_TASK_ResetLight, WEATHER_TASK_FlashLight, WEATHER_TASK_IsLightFlashing, WEATHER_TASK_GetCameraSettingId, WEATHER_TASK_SetLightColor, WEATHER_TASK_SetBillboardVisible, WEATHER_TASK_SetBillboardScaleX, WEATHER_TASK_SetBillboardScaleY, WEATHER_TASK_SetBillboardTexOffsetX, WEATHER_TASK_SetBillboardTexOffsetY, WEATHER_TASK_GetPhase, WEATHER_TASK_GetWorkBuffer, WEATHER_TASK_GetParticleCount, WEATHER_TASK_AddParticle, WEATHER_TASK_RemoveParticle, WEATHER_TASK_SetupSpawner, WEATHER_TASK_RetargetSpawner, WEATHER_TASK_StepSpawner, WEATHER_TASK_StepSpawnTimer, WEATHER_TASK_PrewarmParticles, WEATHER_TASK_InitFog, WEATHER_TASK_DisableFog, WEATHER_TASK_ChangeFog, WEATHER_TASK_ChangeFogOffset, WEATHER_TASK_IsFogIdle, WEATHER_TASK_IsZoneFogActive, WEATHER_TASK_IsZoneFog, WEATHER_TASK_IsZoneFogLight, WEATHER_TASK_GetZoneFogOffset, WEATHER_TASK_GetZoneFogSlope, WEATHER_TASK_GetZoneFogLightId, WEATHER_TASK_SaveCameraPos, WEATHER_TASK_GetCameraScroll, WEATHER_TASK_ShiftParticles, WEATHER_TASK_PlaySe, WEATHER_TASK_StopSe, WEATHER_TASK_PlaySeDirect, WEATHER_TASK_PlaySeWithVoice, WEATHER_TASK_GetParticleWork, WEATHER_TASK_GetParticleActor, WEATHER_TASK_GetParticlePos, WEATHER_TASK_SetParticlePosWrapped, WEATHER_TASK_SetParticlePos, WEATHER_TASK_Reset, WEATHER_TASK_CallStageFunc, WEATHER_TASK_GetStagePhase, WEATHER_TASK_FindFreeParticle, WEATHER_TASK_LinkParticle, WEATHER_TASK_UnlinkParticle, WEATHER_TASK_UpdateParticles, WEATHER_TASK_LoadResources, WEATHER_TASK_UnloadResources, WEATHER_TASK_InitBillboards, WEATHER_TASK_FreeBillboards, WEATHER_TASK_AllocParticles, WEATHER_TASK_FreeParticles, WEATHER_TASK_MarkStarted, WEATHER_TASK_IsStarted, WEATHER_TASK_LoadArchive, WEATHER_TASK_FreeArchive, WEATHER_TASK_LoadSpriteResources, WEATHER_TASK_FreeSpriteResources, WEATHER_TASK_InitBillboard, WEATHER_TASK_FreeBillboard, WEATHER_TASK_InitSpawner, WEATHER_TASK_SetSpawnerTarget, WEATHER_TASK_TickSpawner, WEATHER_TASK_TickSpawnTimer, WEATHER_TASK_ClearParticle, WEATHER_TASK_IsParticleLinked, WEATHER_TASK_CreateParticleActor, WEATHER_TASK_DestroyParticleActor, WEATHER_TASK_GetParticleWorkPtr, WEATHER_TASK_GetParticleActorPtr, WEATHER_TASK_SetSoundUseSoundSys, WEATHER_TASK_PlaySound, WEATHER_TASK_StopSound, WEATHER_TASK_ResumeSound, WEATHER_TASK_QueueFogChange, WEATHER_TASK_ClearFogChange, WEATHER_TASK_HasFogChange, WEATHER_TASK_ApplyFogChange, WEATHER_TASK_GetViewScale
+ * function: WEATHER_TASK_Create, WEATHER_TASK_Delete, WEATHER_TASK_Update, WEATHER_TASK_Start, WEATHER_TASK_RequestEnd, WEATHER_TASK_ForceEnd, WEATHER_TASK_FadeLight, WEATHER_TASK_SetLight, WEATHER_TASK_ResetLight, WEATHER_TASK_FlashLight, WEATHER_TASK_IsLightFlashing, WEATHER_TASK_GetCameraSettingId, WEATHER_TASK_SetLightColor, WEATHER_TASK_SetBillboardVisible, WEATHER_TASK_SetBillboardScaleX, WEATHER_TASK_SetBillboardScaleY, WEATHER_TASK_SetBillboardTexOffsetX, WEATHER_TASK_SetBillboardTexOffsetY, WEATHER_TASK_GetPhase, WEATHER_TASK_GetWorkBuffer, WEATHER_TASK_GetParticleCount, WEATHER_TASK_AddParticle, WEATHER_TASK_RemoveParticle, WEATHER_TASK_SetupSpawner, WEATHER_TASK_RetargetSpawner, WEATHER_TASK_StepSpawner, WEATHER_TASK_StepSpawnTimer, WEATHER_TASK_PrewarmParticles, WEATHER_TASK_InitFog, WEATHER_TASK_DisableFog, WEATHER_TASK_ChangeFog, WEATHER_TASK_ChangeFogOffset, WEATHER_TASK_IsFogIdle, WEATHER_TASK_IsZoneFogActive, WEATHER_TASK_IsZoneFog, WEATHER_TASK_IsZoneFogLight, WEATHER_TASK_GetZoneFogOffset, WEATHER_TASK_GetZoneFogSlope, WEATHER_TASK_GetZoneFogLightId, WEATHER_TASK_SaveCameraPos, WEATHER_TASK_GetCameraScroll, WEATHER_TASK_ShiftParticles, WEATHER_TASK_PlaySe, WEATHER_TASK_StopSe, WEATHER_TASK_PlaySeDirect, WEATHER_TASK_PlaySoundAtVolume, WEATHER_TASK_GetParticleWork, WEATHER_TASK_GetParticleActor, WEATHER_TASK_GetParticlePos, WEATHER_TASK_SetParticlePosWrapped, WEATHER_TASK_SetParticlePos, WEATHER_TASK_Reset, WEATHER_TASK_CallStageFunc, WEATHER_TASK_GetStagePhase, WEATHER_TASK_FindFreeParticle, WEATHER_TASK_LinkParticle, WEATHER_TASK_UnlinkParticle, WEATHER_TASK_UpdateParticles, WEATHER_TASK_LoadResources, WEATHER_TASK_UnloadResources, WEATHER_TASK_InitBillboards, WEATHER_TASK_FreeBillboards, WEATHER_TASK_AllocParticles, WEATHER_TASK_FreeParticles, WEATHER_TASK_MarkStarted, WEATHER_TASK_IsStarted, WEATHER_TASK_LoadArchive, WEATHER_TASK_FreeArchive, WEATHER_TASK_LoadSpriteResources, WEATHER_TASK_FreeSpriteResources, WEATHER_TASK_InitBillboard, WEATHER_TASK_FreeBillboard, WEATHER_TASK_InitSpawner, WEATHER_TASK_SetSpawnerTarget, WEATHER_TASK_TickSpawner, WEATHER_TASK_TickSpawnTimer, WEATHER_TASK_ClearParticle, WEATHER_TASK_IsParticleLinked, WEATHER_TASK_CreateParticleActor, WEATHER_TASK_DestroyParticleActor, WEATHER_TASK_GetParticleWorkPtr, WEATHER_TASK_GetParticleActorPtr, WEATHER_TASK_SetSoundUseSoundSys, WEATHER_TASK_PlaySound, WEATHER_TASK_StopSound, WEATHER_TASK_ResumeSound, WEATHER_TASK_QueueFogChange, WEATHER_TASK_ClearFogChange, WEATHER_TASK_HasFogChange, WEATHER_TASK_ApplyFogChange, WEATHER_TASK_GetViewScale
  * address:  0x021A1DB4
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -54,7 +54,7 @@
  *   GFL_USE_IsLoaderBusy  0x02005C64  thumb
  *   FIELD_SOUND_SYSTEM_ClaimSlot  0x02028A7C  thumb
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb
- *   FIELD_SOUND_SYSTEM_ClaimSlotWithOwner  0x02028ACC  thumb
+ *   FIELD_SOUND_SYSTEM_ClaimSlotWithVolume  0x02028ACC  thumb
  *   GFL_USE_PlaySeWithVolume  0x020061F0  thumb
  *   CLACT_GetActorSurfacePos  0x0204B454  arm
  *   CLACT_AddActorSurfacePos  0x0204B404  arm
@@ -153,7 +153,7 @@ void WEATHER_TASK_ShiftParticles(WeatherTaskSys *task, int dx, int dy);
 void WEATHER_TASK_PlaySe(WeatherTaskSys *task, u16 seId);
 void WEATHER_TASK_StopSe(WeatherTaskSys *task);
 void WEATHER_TASK_PlaySeDirect(WeatherTaskSys *task, int seId);
-void WEATHER_TASK_PlaySeWithVoice(WeatherTaskSys *task, int seId, int who);
+void WEATHER_TASK_PlaySoundAtVolume(WeatherTaskSys *task, int seId, int who);
 u8 *WEATHER_TASK_GetParticleWork(WeatherParticle *particle);
 Actor *WEATHER_TASK_GetParticleActor(WeatherParticle *particle);
 void WEATHER_TASK_GetParticlePos(WeatherParticle *particle, WeatherScreenPos *out);
@@ -783,11 +783,11 @@ void WEATHER_TASK_PlaySeDirect(WeatherTaskSys *task, int seId)
 }
 
 
-void WEATHER_TASK_PlaySeWithVoice(WeatherTaskSys *task, int seId, int who)
+void WEATHER_TASK_PlaySoundAtVolume(WeatherTaskSys *task, int seId, int who)
 {
     if (GFL_USE_IsLoaderBusy() == 0) {
         if (task->sound.useSoundSys != 0)
-            FIELD_SOUND_SYSTEM_ClaimSlotWithOwner(task->soundSys, seId, who);
+            FIELD_SOUND_SYSTEM_ClaimSlotWithVolume(task->soundSys, seId, who);
         else
             GFL_USE_PlaySeWithVolume(seId, who);
     }

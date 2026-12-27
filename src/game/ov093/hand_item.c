@@ -2619,7 +2619,7 @@ void HAND_ITEM_MicleBerryCheckOwnerHp(struct BtlEventFactor *factor, struct BtlS
 /* Micle Berry, after-action event: check unless the turn phase is 6. */
 void HAND_ITEM_MicleBerryCheckAfterAction(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int *work)
 {
-    if (BTL_EVENT_GetVar(BTL_EVAR_TURN_PHASE) != 6) HAND_ITEM_MicleBerryCheckOwnerHp(factor, flow, pokeId, work);
+    if (BTL_EVENT_GetVar(BTL_EVAR_ACTION_KIND) != 6) HAND_ITEM_MicleBerryCheckOwnerHp(factor, flow, pokeId, work);
 }
 
 /* Micle Berry: eat when HP is at or below the item fraction. */
@@ -2690,7 +2690,7 @@ void HAND_ITEM_RememberAttackerOfCategory(struct BtlEventFactor *factor, struct 
         BTL_EVENT_KeepFactorRunning(factor);
         *work = BTL_EVENT_GetVar(BTL_EVAR_ATTACKER_ID) + 1;
         record = BTL_SERVER_FLOW_AllocCmdRecord(flow, HANDEX_KIND_USE_ITEM, pokeId);
-        record->useFlags |= HANDEX_USE_ITEM_KEEP_ITEM;
+        record->useFlags |= HANDEX_USE_ITEM_ALLOW_FAINTED;
         BTL_SERVER_FLOW_CommitCmdRecord(flow, record);
     }
 }
@@ -2741,7 +2741,7 @@ void HAND_ITEM_WhiteHerbCheckLoweredStats(struct BtlEventFactor *factor, struct 
  * interface: original restores r3 from r7 before calling 021DE228.
  */
 /* White Herb, after-action event: check unless the turn phase is 6. */
-void HAND_ITEM_WhiteHerbCheckAfterAction(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int work) { if (BTL_EVENT_GetVar(BTL_EVAR_TURN_PHASE) != 6) HAND_ITEM_WhiteHerbCheckLoweredStats(factor, flow, pokeId, work); }
+void HAND_ITEM_WhiteHerbCheckAfterAction(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int work) { if (BTL_EVENT_GetVar(BTL_EVAR_ACTION_KIND) != 6) HAND_ITEM_WhiteHerbCheckLoweredStats(factor, flow, pokeId, work); }
 
 /*
  * extent: two-byte alignment padding at 021DE29E.
@@ -3618,13 +3618,13 @@ void *HAND_ITEM_GetStickyBarbHandlers(int *count)
 void HAND_ITEM_StickyBarb_Transfer(struct BtlEventFactor *factor, void *flow, int pokeId)
 {
     u8 attackerId;
-    HandExStealItem *cmd;
+    HandExSwapHeldItems *cmd;
 
     if (pokeId == BTL_EVENT_GetVar(BTL_EVAR_DEFENDER_ID) && BTL_EVENT_GetVar(BTL_EVAR_HIT_SUBSTITUTE_FLAG) == 0) {
         if (WAZA_TOOL_GetFlag(BTL_EVENT_GetVar(BTL_EVAR_MOVE_ID), BTL_MOVE_FLAG_CONTACT) != 0) {
             attackerId = BTL_EVENT_GetVar(BTL_EVAR_ATTACKER_ID);
             if (BTL_POKEPARAM_GetItem(BTL_SERVER_FLOW_GetPokeParam(flow, attackerId)) == 0) {
-                cmd = (HandExStealItem *)BTL_SERVER_FLOW_AllocCmdRecord(flow, 0x24, pokeId);
+                cmd = (HandExSwapHeldItems *)BTL_SERVER_FLOW_AllocCmdRecord(flow, 0x24, pokeId);
                 cmd->pokeId = attackerId;
                 BTL_SERVER_FLOW_CommitCmdRecord(flow, cmd);
             }

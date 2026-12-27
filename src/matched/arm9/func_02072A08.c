@@ -1,5 +1,5 @@
 /*
- * function: NNS_SndWaveOutFreeChannel
+ * function: NNSi_SndWaveOutFreeAlarm
  * address:  0x02072A08
  * packet:   pkt_020729C0
  * region:   arm9
@@ -13,7 +13,7 @@
  *   gNNSSndWaveOutState  0x0214DEC0  data
  *
  * Frees one channel of the 8-bit bitmap at gNNSSndWaveOutState+4, the matching release
- * for matched NNSi_SndWaveOutAllocSlot's allocate.
+ * for matched NNSi_SndWaveOutAllocAlarm's allocate.
  *
  * The parameter is an INDEX, not a mask: `mov r2,#1 / mvn r0, r2, lsl r0` at
  * 0x02072A0C shows the shift happening INSIDE the complement, i.e. `~(1u << b)`
@@ -31,8 +31,8 @@
  * address to resolve; the C was always byte-correct.
  *
  * Verified with:
- *   python3 tools/match.py one --src src/matched/NNS_SndWaveOutFreeChannel.c \
- *       --func NNS_SndWaveOutFreeChannel --addr 0x02072A08 --cc 1.1p1 --arm
+ *   python3 tools/match.py one --src src/matched/NNSi_SndWaveOutFreeAlarm.c \
+ *       --func NNSi_SndWaveOutFreeAlarm --addr 0x02072A08 --cc 1.1p1 --arm
  */
 
 #include "../include/G_Global0214DEC0.h"
@@ -41,7 +41,7 @@ typedef unsigned int u32;
 
 extern struct Global0214DEC0 gNNSSndWaveOutState;
 
-void NNS_SndWaveOutFreeChannel(u32 bit)
+void NNSi_SndWaveOutFreeAlarm(u32 bit)
 {
     gNNSSndWaveOutState.flags4 &= ~(1U << bit);
 }

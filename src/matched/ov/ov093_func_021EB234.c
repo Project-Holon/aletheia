@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   BTLV_SCU_FreeNamePlates  0x021EDBE8  thumb  ov093
+ *   BTLV_SCU_FreeAbilityPlates  0x021EDBE8  thumb  ov093
  *   BTLV_SCU_ResetMonSlots  0x021ED988  thumb  ov093
  *   BMP_WIN_Delete  0x020452E8  arm
  *   BG_SYS_FreeLayerBuf  0x020403F4  arm
@@ -34,7 +34,7 @@ typedef struct {
 } Obj;
 
 typedef unsigned char  u8;
-extern void BTLV_SCU_FreeNamePlates(char *s);
+extern void BTLV_SCU_FreeAbilityPlates(char *s);
 extern void BTLV_SCU_ResetMonSlots(u8 *p);
 struct Descriptor;
 struct PrintSys;
@@ -47,7 +47,7 @@ extern u32 func_020307B0(void *p);
 
 void BTLV_SCU_Delete(Obj *p)
 {
-    BTLV_SCU_FreeNamePlates((char *)p);
+    BTLV_SCU_FreeAbilityPlates((char *)p);
     BTLV_SCU_ResetMonSlots((u8 *)p);
     if (p->f08 != 0) {
         BMP_WIN_Delete((struct Descriptor *)p->f08);

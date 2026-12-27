@@ -36,7 +36,7 @@ int INTRUDE_COMM_PartyProcMain(void *proc, int *state, IntrudePartyParam *param,
 int INTRUDE_LINK_ProcExit(void *procWork, int unused1, int unused2, IntrudeLinkProc *linkProc);
 struct GameEvent *INTRUDE_LINK_CreateEvent(struct GameSystem *gameSystem, void *procArg);
 int INTRUDE_LINK_EventMain(struct GameEvent *event, int *state, void *work);
-u8 INTRUDE_COMM_GetPartnerSlot(void *comm, void *gameData);
+u8 INTRUDE_COMM_GetVisitedIntrudeId(void *comm, void *gameData);
 int INTRUDE_COMM_RequestPartnerSymbolPage(IntrudeCommSys *linkState, u8 value);
 u32 INTRUDE_COMM_IsPartnerSymbolPageReceived(IntrudeCommSys *linkState);
 u8 *INTRUDE_COMM_GetPartnerSymbolPage(IntrudeCommSys *linkState);

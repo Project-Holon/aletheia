@@ -17,7 +17,7 @@ void *FLD_PARTICLE_LoadResource(FldParticle *particle, int kind, int resourceId)
 void FLD_PARTICLE_StartEmitter(FldParticle *particle, void *resource, u32 applyNow, struct TcbList *taskMgr);
 int FLD_PARTICLE_IsEffectFinished(FldParticle *particle);
 u32 FLD_PARTICLE_Delete(FldParticle *particle);
-void FLD_PARTICLE_Exit(void);
+void FLD_PARTICLE_Main(void);
 /* END mkheaders: generated region */
 
 #endif

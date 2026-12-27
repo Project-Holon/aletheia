@@ -15,7 +15,7 @@
  *   func_020124E8  0x020124E8  thumb
  *   MI_CpuFill8  0x02082BCC  arm
  *   ICA_ANIME_GetField24  0x02012138  thumb
- *   INTRUDE_COMM_GetPartnerSlot  0x021767A0  thumb  ov011
+ *   INTRUDE_COMM_GetVisitedIntrudeId  0x021767A0  thumb  ov011
  *   FIELD_INTRUDE_EVENT_SymbolEntryEventMain  0x0216B3EC  thumb  ov010
  */
 #include "../include/Obj05904.h"
@@ -35,7 +35,7 @@ struct Work;
 extern void *func_020124E8(struct Obj *p);
 extern void MI_CpuFill8();
 extern unsigned int ICA_ANIME_GetField24(const struct Ctx *p);
-extern u8 INTRUDE_COMM_GetPartnerSlot(void *a, void *b);
+extern u8 INTRUDE_COMM_GetVisitedIntrudeId(void *a, void *b);
 extern int FIELD_INTRUDE_EVENT_SymbolEntryEventMain(void *evt, u32 *state, struct Work *w);
 
 struct Desc *FIELD_INTRUDE_EVENT_CreateSymbolEntryEvent(int a0, int a1, V12 *a2, int a3, int a4)
@@ -53,7 +53,7 @@ struct Desc *FIELD_INTRUDE_EVENT_CreateSymbolEntryEvent(int a0, int a1, V12 *a2,
     ((struct Obj05904 *)p)->f0 = 0;
     p[0x16] = a4;
     ((struct Obj05904 *)p)->f1C = a1;
-    if (INTRUDE_COMM_GetPartnerSlot((void *)((int)ICA_ANIME_GetField24((const struct Ctx *)a0)), h) == 4)
+    if (INTRUDE_COMM_GetVisitedIntrudeId((void *)((int)ICA_ANIME_GetField24((const struct Ctx *)a0)), h) == 4)
         ((struct Obj05904 *)p)->f20 = 1;
     return r;
 }

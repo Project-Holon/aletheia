@@ -1,7 +1,7 @@
 /*
  * file:     musical_event.c
  * unit:     yes
- * function: MUSICAL_EVENT_Create, MUSICAL_EVENT_Main, MUSICAL_EVENT_CreateLocalPerformer, MUSICAL_EVENT_Free, MUSICAL_EVENT_CreateDressupParam, MUSICAL_EVENT_SendLocalPerformer, MUSICAL_EVENT_CreateStage, MUSICAL_EVENT_ScorePerformers, MUSICAL_EVENT_CreateShowRecord, MUSICAL_EVENT_ApplyResults, MUSICAL_EVENT_RollProgramRewards, MUSICAL_EVENT_RunLeaveSequence, MUSICAL_EVENT_RunEnterSequence, MUSICAL_EVENT_SpawnSeatEffect, MUSICAL_EVENT_SpawnExitEffect, MUSICAL_EVENT_ShowMessage, MUSICAL_EVENT_CountNpcSlotsBelow, MUSICAL_EVENT_GetLocalSlot, MUSICAL_EVENT_GetPlayerOfSlot, MUSICAL_EVENT_GetProgramBestCategory, MUSICAL_EVENT_AllocTitleString, MUSICAL_EVENT_GetScoreCapped, MUSICAL_EVENT_GetMaxScore, MUSICAL_EVENT_GetMinScore, MUSICAL_EVENT_GetSlotOfRank, MUSICAL_EVENT_GetBestAppealCategory, MUSICAL_EVENT_GetPortraitClass, MUSICAL_EVENT_SetPlayerNameWord, MUSICAL_EVENT_SetPokemonNameWord, MUSICAL_EVENT_ReceiveShowProgram, MUSICAL_EVENT_CheckNetError, MUSICAL_EVENT_IsAborted
+ * function: MUSICAL_EVENT_Create, MUSICAL_EVENT_Main, MUSICAL_EVENT_CreateLocalPerformer, MUSICAL_EVENT_Free, MUSICAL_EVENT_CreateDressupParam, MUSICAL_EVENT_SendLocalPerformer, MUSICAL_EVENT_CreateStage, MUSICAL_EVENT_ScorePerformers, MUSICAL_EVENT_CreateShowRecord, MUSICAL_EVENT_ApplyResults, MUSICAL_EVENT_RollProgramRewards, MUSICAL_EVENT_RunLeaveSequence, MUSICAL_EVENT_RunEnterSequence, MUSICAL_EVENT_CallWarpToSeat, MUSICAL_EVENT_CallWarpToExit, MUSICAL_EVENT_ShowMessage, MUSICAL_EVENT_CountNpcSlotsBelow, MUSICAL_EVENT_GetLocalSlot, MUSICAL_EVENT_GetPlayerOfSlot, MUSICAL_EVENT_GetProgramBestCategory, MUSICAL_EVENT_AllocTitleString, MUSICAL_EVENT_GetScoreCapped, MUSICAL_EVENT_GetMaxScore, MUSICAL_EVENT_GetMinScore, MUSICAL_EVENT_GetSlotOfRank, MUSICAL_EVENT_GetBestAppealCategory, MUSICAL_EVENT_GetPortraitClass, MUSICAL_EVENT_SetPlayerNameWord, MUSICAL_EVENT_SetPokemonNameWord, MUSICAL_EVENT_ReceiveShowProgram, MUSICAL_EVENT_CheckNetError, MUSICAL_EVENT_IsAborted
  * address:  0x02155A98
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -425,9 +425,9 @@ int MUSICAL_EVENT_RunLeaveSequence(void *event, MusicalEventWork *work);
 
 int MUSICAL_EVENT_RunEnterSequence(void *event, MusicalEventWork *work);
 
-void MUSICAL_EVENT_SpawnSeatEffect(void *event, MusicalEventWork *work);
+void MUSICAL_EVENT_CallWarpToSeat(void *event, MusicalEventWork *work);
 
-void MUSICAL_EVENT_SpawnExitEffect(void *event, MusicalEventWork *work);
+void MUSICAL_EVENT_CallWarpToExit(void *event, MusicalEventWork *work);
 
 void MUSICAL_EVENT_ShowMessage(void *event, MusicalEventWork *work, int messageId);
 
@@ -605,7 +605,7 @@ int MUSICAL_EVENT_Main(struct GameEvent *event, int *unused, void *workPtr)
         }
         break;
     case MUSICAL_EVENT_STATE_SPAWN_MARKER:
-        MUSICAL_EVENT_SpawnSeatEffect(event, work);
+        MUSICAL_EVENT_CallWarpToSeat(event, work);
         work->state = MUSICAL_EVENT_STATE_CREATE_PERFORMER;
         break;
     case MUSICAL_EVENT_STATE_CREATE_PERFORMER:
@@ -697,7 +697,7 @@ int MUSICAL_EVENT_Main(struct GameEvent *event, int *unused, void *workPtr)
             work->state = MUSICAL_EVENT_STATE_ABORT_NET;
         } else {
             MUSICAL_EVENT_Free(work);
-            MUSICAL_EVENT_SpawnExitEffect(event, work);
+            MUSICAL_EVENT_CallWarpToExit(event, work);
             work->state = MUSICAL_EVENT_STATE_THANKS;
         }
         break;
@@ -719,7 +719,7 @@ int MUSICAL_EVENT_Main(struct GameEvent *event, int *unused, void *workPtr)
         break;
     case MUSICAL_EVENT_STATE_ABORT_CLEANUP:
         MUSICAL_EVENT_Free(work);
-        MUSICAL_EVENT_SpawnExitEffect(event, work);
+        MUSICAL_EVENT_CallWarpToExit(event, work);
         work->state = MUSICAL_EVENT_STATE_ABORT_WAIT;
         break;
     case MUSICAL_EVENT_STATE_ABORT_WAIT:
@@ -1190,7 +1190,7 @@ int MUSICAL_EVENT_RunEnterSequence(void *event, MusicalEventWork *work)
 /*
  * Spawns the effect object (id 0x4E) at the position of the local slot.
  */
-void MUSICAL_EVENT_SpawnSeatEffect(void *event, MusicalEventWork *work)
+void MUSICAL_EVENT_CallWarpToSeat(void *event, MusicalEventWork *work)
 {
     void *fieldMap;
     Float3 pos;
@@ -1207,7 +1207,7 @@ void MUSICAL_EVENT_SpawnSeatEffect(void *event, MusicalEventWork *work)
  * local so both arms share one GAME_EVENT_CallEvent call (calling it in each arm
  * keeps event in r6).
  */
-void MUSICAL_EVENT_SpawnExitEffect(void *event, MusicalEventWork *work)
+void MUSICAL_EVENT_CallWarpToExit(void *event, MusicalEventWork *work)
 {
     void *fieldMap;
     Float3 localPos;

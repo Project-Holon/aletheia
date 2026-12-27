@@ -37,14 +37,14 @@ int SCRCMD_POKEMON_FLD_GetMonTutorMove(struct ScriptVm *vm, struct ScrcmdWork *w
 int SCRCMD_POKEMON_FLD_CheckMonTutorStatus(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_SelectTutorMon(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_CheckPartyFlagged(struct ScriptVm *vm, struct ScrcmdWork *work);
-int SCRCMD_POKEMON_FLD_GetMonTypeForTm(struct ScriptVm *vm, struct ScrcmdWork *work);
-int SCRCMD_POKEMON_FLD_StartSelectEvent(struct ScriptVm *vm, struct ScrcmdWork *work);
+int SCRCMD_POKEMON_FLD_GetMonHiddenPowerType(struct ScriptVm *vm, struct ScrcmdWork *work);
+int SCRCMD_POKEMON_FLD_StartNicknameEvent(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_SelectMonMove(struct ScriptVm *vm, struct ScrcmdWork *work);
 u32 SCRCMD_POKEMON_FLD_StartEggHatch(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_CheckTradeMon(struct ScriptVm *vm, struct ScrcmdWork *work);
 u32 SCRCMD_POKEMON_FLD_StartTradeEvent(struct ScriptVm *vm, struct ScrcmdWork *work);
-u32 SCRCMD_POKEMON_FLD_GetRandomBagPocketValue(struct ScriptVm *vm, struct ScrcmdWork *work);
-u32 SCRCMD_POKEMON_FLD_StoreMonName(struct ScriptVm *vm, struct ScrcmdWork *work);
+u32 SCRCMD_POKEMON_FLD_GetRandomMachineMove(struct ScriptVm *vm, struct ScrcmdWork *work);
+u32 SCRCMD_POKEMON_FLD_StoreMonSnapshot(struct ScriptVm *vm, struct ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_RegisterStoredName(struct ScriptVm *vm, struct ScrcmdWork *work);
 u32 SCRCMD_POKEMON_FLD_ControlLegendMon(struct ScriptVm *vm, struct ScrcmdWork *work);
 void SCRCMD_POKEMON_FLD_SwapPartyMonWithBoxedLegend(struct ScrcmdWork *work, int partySlot);
@@ -90,7 +90,7 @@ int SCRCMD_POKEMON_FLD_PrepareGiftFlagFollowUpMessage(struct WordSet *wordSet, M
 int SCRCMD_POKEMON_FLD_LookupTableValue(struct ScriptVm *vm, ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_CheckTableItemInBag(struct ScriptVm *vm, ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_RegisterTableValueNumber(struct ScriptVm *vm, ScrcmdWork *work);
-int SCRCMD_POKEMON_FLD_AddTableValueToPoints(struct ScriptVm *vm, ScrcmdWork *work);
+int SCRCMD_POKEMON_FLD_AddTableValueToMoney(struct ScriptVm *vm, ScrcmdWork *work);
 int SCRCMD_POKEMON_FLD_GetDailyGift(void *core, void *work);
 int SCRCMD_POKEMON_FLD_IsSpecialDate(u32 month, int day);
 int SCRCMD_POKEMON_FLD_GetDailyGiftIndex(void *core, void *work);

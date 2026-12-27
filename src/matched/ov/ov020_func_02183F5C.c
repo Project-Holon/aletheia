@@ -32,7 +32,7 @@
  *   FORMCHANGE_UpdateSeasonForms  0x0216AAE4  thumb  ov010
  *   EVENT_MAPCHANGE_RefreshUnionInfo  0x02183DD4  thumb  ov020
  *   EVENT_MAPCHANGE_ContinueEvent  0x02183DE4  thumb  ov020
- *   PALANM_StartTimer  0x02021444  thumb
+ *   PALANM_StartPlayTimer  0x02021444  thumb
  *   func_0208068C  0x0208068C  arm
  *   MIi_CpuClearFast  0x02082AC0  arm
  *   GX_DisableBankForLCDC  0x02080B98  arm
@@ -76,7 +76,7 @@ extern u8 GAME_DATA_GetSeason(const struct BigObj *p);
 extern void FORMCHANGE_UpdateSeasonForms(void *sys, void *party, int season);
 extern void EVENT_MAPCHANGE_RefreshUnionInfo(void *p);
 extern int EVENT_MAPCHANGE_ContinueEvent(int ctx, int *state, u8 *p);
-extern void PALANM_StartTimer(void);
+extern void PALANM_StartPlayTimer(void);
 extern void func_0208068C(int a);
 extern void MIi_CpuClearFast(int v, int dst, int size);
 extern void GX_DisableBankForLCDC(void);
@@ -112,7 +112,7 @@ int EVENT_MAPCHANGE_CreateContinueEvent(int a0, u8 *a1)
     func_02008B20((struct Sub02008AECObj *)r5);
     FORMCHANGE_UpdateSeasonForms((void *)s[1], (void *)r6, GAME_DATA_GetSeason((const struct BigObj *)s[1]));
     EVENT_MAPCHANGE_RefreshUnionInfo((void *)a0);
-    PALANM_StartTimer();
+    PALANM_StartPlayTimer();
     func_0208068C(0x1FF);
     MIi_CpuClearFast(0, 0x06800000, 0xA4000);
     GX_DisableBankForLCDC();

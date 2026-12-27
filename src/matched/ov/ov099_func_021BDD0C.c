@@ -11,7 +11,7 @@
  *
  * symbols:
  *   GFL_NET_StartSession  0x0203CBAC  arm
- *   GFL_NET_CopyInitParam  0x0203D844  arm
+ *   GFL_NET_SetInitParam  0x0203D844  arm
  *   OS_IsRunOnTwl  0x02085D3C  arm
  *   d_021C3B9C     0x021C3B9C  data
  */
@@ -25,7 +25,7 @@ extern int OS_IsRunOnTwl(void);
 typedef unsigned int   u32;
 struct Req;
 extern void GFL_NET_StartSession(struct Req *req, u32 a2, u32 a3);
-extern void GFL_NET_CopyInitParam(void *dst);
+extern void GFL_NET_SetInitParam(void *dst);
 
 void WIFICLUB_StartNetSession(void *p, int on)
 {
@@ -36,5 +36,5 @@ void WIFICLUB_StartNetSession(void *p, int on)
     if (on)
         GFL_NET_StartSession((struct Req *)(&d_021C3B9C), 0, (u32)p);
     else
-        GFL_NET_CopyInitParam(&d_021C3B9C);
+        GFL_NET_SetInitParam(&d_021C3B9C);
 }

@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_SYMBOL_SelectObjectEntry
+ * function: SCRCMD_SYMBOL_RemoveObjectEntry
  * address:  0x0216AC90
  * packet:   pkt_0216AC90
  * region:   ov010
@@ -37,7 +37,7 @@ extern int INTRUDE_FIELD_GetMmdlParam0(char *a0);
 extern int SYMBOL_SAVE_RemoveSlotAndCommit();
 extern void SCRCMD_SYMBOL_SendEntryFlag(int a0);
 
-int SCRCMD_SYMBOL_SelectObjectEntry(int a0, int a1)
+int SCRCMD_SYMBOL_RemoveObjectEntry(int a0, int a1)
 {
     int t4;
     int t5;

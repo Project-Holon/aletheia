@@ -1,5 +1,5 @@
 /*
- * function: SPL_EMITTER_InterpTarget
+ * function: SPL_EMITTER_PlaneHit
  * address:  0x02057F8C
  * packet:   pkt_02057F8C
  * region:   arm9
@@ -57,7 +57,7 @@ struct S {
     int f3c;
 };
 
-void SPL_EMITTER_InterpTarget(struct A *a, struct S *s, int unused, struct C *c)
+void SPL_EMITTER_PlaneHit(struct A *a, struct S *s, int unused, struct C *c)
 {
     int target;
     int v;

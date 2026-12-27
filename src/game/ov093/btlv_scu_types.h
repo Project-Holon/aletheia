@@ -65,10 +65,10 @@ typedef struct BtlvScuMonSlot {
 } BtlvScuMonSlot;
 
 /* Name plate of one side, 0x24 bytes, 2 plates from offset 0x90. */
-typedef struct BtlvScuNamePlate {
+typedef struct BtlvScuAbilityPlate {
     struct BtlvScu *scu;
     struct Bmp *bmp;                /* 18 x 4 tiles, 4 bits per pixel */
-    u16 speciesId;                  /* species the plate was drawn for */
+    u16 abilityId;                  /* ability the plate was drawn for */
     u8 sideIdx;                     /* 0 local side, 1 opposing side */
     u8 bgPlane;
     u8 pokeId;                      /* 0x1F when none */
@@ -83,7 +83,7 @@ typedef struct BtlvScuNamePlate {
     u8 isShown : 1;
     u8 closeRequested : 1;
     u8 reserved23;
-} BtlvScuNamePlate;
+} BtlvScuAbilityPlate;
 
 /* Loaded graphics file of the name plates: pixel data at 0x14. */
 typedef struct BtlvScuNameGfx {
@@ -169,7 +169,7 @@ typedef struct BtlvScu {
     u8 withdrawTaskCount;           /* 0x042 */
     u8 reserved43[5];
     BtlvScuMonSlot monSlots[6];     /* 0x048 */
-    BtlvScuNamePlate namePlates[2]; /* 0x090 */
+    BtlvScuAbilityPlate namePlates[2]; /* 0x090 */
     void *nameGfxFile;              /* 0x0D8, memory block of the plate graphics */
     BtlvScuNameGfx *nameGfx;        /* 0x0DC */
     BtlvScuProc preProc;            /* 0x0E0 */

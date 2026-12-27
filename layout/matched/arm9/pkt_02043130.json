@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BG_SYS_AllocTileBuf",
+   "name": "BG_SYS_FlipTile",
    "address": "0x02043130",
    "kind": "game",
    "region": "arm9",

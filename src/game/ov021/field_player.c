@@ -45,7 +45,7 @@
  *   FLDMMDL_MOVE_GridToVectorPos  0x02164280  thumb  ov010
  *   FIELD_NOGRID_MAPPER_GetRailMan  0x021BB480  thumb  ov021
  *   FIELD_RAIL_GetLocationPos  0x021B7D38  thumb  ov021
- *   FLDMMDL_RAIL_GetDrawOffsetByDir  0x0219E784  thumb  ov021
+ *   FLDMMDL_RAIL_GetDirVectorByDir  0x0219E784  thumb  ov021
  *   FIELD_RAIL_GetUnitScale  0x021B7C38  thumb  ov021
  *   VEC_Normalize  0x0207CCA4  arm
  *   MAP_ATTR_IsHopTransition  0x021AB5AC  thumb  ov021
@@ -533,7 +533,7 @@ void FIELD_PLAYER_GetPosInDir(FieldPlayer *player, int dir, VecFx32 *out)
     railMan = FIELD_NOGRID_MAPPER_GetRailMan( (FieldNogridMapper *)(FIELDMAP_GetNogridMapper(player->fieldMap)));
     FLDMMDL_RAIL_GetNextLocation( (Mmdl *)mmdl, (RailLocation *)location);
     FIELD_RAIL_GetLocationPos( (RailManager *)railMan, (RailLocation *)location, (VecFx32 *)railPos);
-    FLDMMDL_RAIL_GetDrawOffsetByDir(mmdl, dir, drawOffset);
+    FLDMMDL_RAIL_GetDirVectorByDir(mmdl, dir, drawOffset);
     unitScale = FIELD_RAIL_GetUnitScale(railMan);
     out->x = railPos[0] + (int)(((long long)drawOffset[0] * unitScale + 0x800) >> 12);
     out->y = railPos[1] + (int)(((long long)drawOffset[1] * unitScale + 0x800) >> 12);
@@ -564,7 +564,7 @@ void FIELD_PLAYER_GetMoveOffsetInDir(FieldPlayer *player, int dir, s32 *out)
         VEC_Normalize( (const VecFx32 *)out, (VecFx32 *)out);
         return;
     }
-    FLDMMDL_RAIL_GetDrawOffsetByDir(mmdl, dir, offset);
+    FLDMMDL_RAIL_GetDirVectorByDir(mmdl, dir, offset);
     offsetZ = offset[2];
     offsetY = offset[1];
     offsetX = offset[0];

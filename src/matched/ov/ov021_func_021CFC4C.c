@@ -15,7 +15,7 @@
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   GAME_DATA_GetSaveSyncBlock  0x02012F38  thumb
- *   SCRCMD_CollectPartnersByLanguage  0x021CFC80  thumb  ov021
+ *   SCRCMD_CollectPartnersByNation  0x021CFC80  thumb  ov021
  */
 
 typedef unsigned char u8;
@@ -30,7 +30,7 @@ struct Sub02009470Obj;
 extern int GAME_DATA_GetSaveSyncBlock(int base);
 extern struct Sub02009470Obj *func_02009470(void *sys);
 extern int func_0200E878(u8 *p);
-extern int SCRCMD_CollectPartnersByLanguage(u32 a, u8 *b, int c, void *d);
+extern int SCRCMD_CollectPartnersByNation(u32 a, u8 *b, int c, void *d);
 
 int SCRCMD_FillPartnerCandidates(void *a, int b, void *c)
 {
@@ -38,7 +38,7 @@ int SCRCMD_FillPartnerCandidates(void *a, int b, void *c)
     u8 *sv = (u8 *)GAME_DATA_GetSaveSyncBlock((int)sys);
 
     if (b < 0xe9) {
-        return SCRCMD_CollectPartnersByLanguage((u32)func_02009470(GAME_DATA_GetSaveControl(sys)), sv, b, c);
+        return SCRCMD_CollectPartnersByNation((u32)func_02009470(GAME_DATA_GetSaveControl(sys)), sv, b, c);
     }
     return func_0200E878(sv);
 }

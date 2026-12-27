@@ -1,7 +1,7 @@
 /*
  * file:     intrude_battle.c
  * unit:     yes
- * function: INTRUDE_COMM_PartyProcInit, INTRUDE_COMM_PartyProcMain, INTRUDE_LINK_ProcExit, INTRUDE_LINK_CreateEvent, INTRUDE_LINK_EventMain, INTRUDE_COMM_GetPartnerSlot, INTRUDE_COMM_GetMarkerPosForPartner, INTRUDE_COMM_RequestPartnerSymbolPage, INTRUDE_COMM_IsPartnerSymbolPageReceived, INTRUDE_COMM_GetPartnerSymbolPage, INTRUDE_COMM_SetPendingAreaNotice, INTRUDE_COMM_ConsumeAreaNoticeSeen
+ * function: INTRUDE_COMM_PartyProcInit, INTRUDE_COMM_PartyProcMain, INTRUDE_LINK_ProcExit, INTRUDE_LINK_CreateEvent, INTRUDE_LINK_EventMain, INTRUDE_COMM_GetVisitedIntrudeId, INTRUDE_COMM_GetMarkerPosForPartner, INTRUDE_COMM_RequestPartnerSymbolPage, INTRUDE_COMM_IsPartnerSymbolPageReceived, INTRUDE_COMM_GetPartnerSymbolPage, INTRUDE_COMM_SetPendingAreaNotice, INTRUDE_COMM_ConsumeAreaNoticeSeen
  * address:  0x02176454
  * region:   ov011
  * compiler: dsi/1.1p1
@@ -644,7 +644,7 @@ int INTRUDE_COMM_PartyProcMain(void *proc, int *state, IntrudePartyParam *param,
 int INTRUDE_LINK_ProcExit(void *procWork, int unused1, int unused2, IntrudeLinkProc *linkProc);
 struct GameEvent *INTRUDE_LINK_CreateEvent(struct GameSystem *gameSystem, void *procArg);
 int INTRUDE_LINK_EventMain(struct GameEvent *event, int *state, void *work);
-u8 INTRUDE_COMM_GetPartnerSlot(void *comm, void *gameData);
+u8 INTRUDE_COMM_GetVisitedIntrudeId(void *comm, void *gameData);
 void INTRUDE_COMM_GetMarkerPosForPartner(struct GameComm *comm, struct GameData *gameData, LinkMarkerPos *outPos);
 int INTRUDE_COMM_RequestPartnerSymbolPage(IntrudeCommSys *linkState, u8 value);
 u32 INTRUDE_COMM_IsPartnerSymbolPageReceived(IntrudeCommSys *linkState);
@@ -867,7 +867,7 @@ int INTRUDE_LINK_EventMain(struct GameEvent *event, int *state, void *workPtr)
 }
 
 /* Returns the link slot of the partner record, or 4 when the record is the local player's. */
-u8 INTRUDE_COMM_GetPartnerSlot(void *comm, void *gameData)
+u8 INTRUDE_COMM_GetVisitedIntrudeId(void *comm, void *gameData)
 {
     u8 localSlot;
     u8 remoteSlot;

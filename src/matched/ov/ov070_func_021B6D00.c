@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_TryStartToss
+ * function: ITEMMENU_SpreadHoney
  * address:  0x021B6D00
  * packet:   pkt_ov070_021B6D00
  * region:   ov070
@@ -34,7 +34,7 @@ extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_ShowMessageThenWait(int p);
 extern void ITEMMENU_RemoveSelectedItems(struct Obj *o, int x);
 
-u32 ITEMMENU_TryStartToss(u8 *p)
+u32 ITEMMENU_SpreadHoney(u8 *p)
 {
     if (func_02028754(((struct Obj00002 *)p)->fC, 4)) {
         ((struct Obj00002 *)p)->f844 = 0xF;

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_INPUT_StartPaletteCycleTask",
+   "name": "BTLV_INPUT_StartBgShakeTask",
    "address": "0x022045A8",
    "kind": "game",
    "region": "ov094",

@@ -14,7 +14,7 @@
  *   SPL_EMITTER_UpdateNode  0x02058204  arm
  *   SPL_EMITTER_AddScaledVec  0x02058180  arm
  *   SPL_EMITTER_BuildFrame  0x020580A8  arm
- *   SPL_EMITTER_InterpTarget  0x02057F8C  arm
+ *   SPL_EMITTER_PlaneHit  0x02057F8C  arm
  *   SPL_EMITTER_LerpVec  0x02057EF8  arm
  *
  * The rig's resource binder: walk a packed blob `d` from byte 0x20 on.
@@ -128,7 +128,7 @@ extern void SPL_EMITTER_AddVec(struct Obj *o, void *s, int *dst);
 extern void SPL_EMITTER_UpdateNode(struct Obj *o, struct Src *s, int *dst);
 extern void SPL_EMITTER_AddScaledVec(struct A *a, struct B *b, volatile int *c);
 extern void SPL_EMITTER_BuildFrame(struct Obj *o, u8 *dst);
-extern void SPL_EMITTER_InterpTarget(struct A *a, struct S *s, int unused, struct C *c);
+extern void SPL_EMITTER_PlaneHit(struct A *a, struct S *s, int unused, struct C *c);
 extern void SPL_EMITTER_LerpVec(struct A *a, struct B *b);
 
 void SPL_EMITTER_LoadResources(struct Head *h, struct Hdr *d)
@@ -166,7 +166,7 @@ void SPL_EMITTER_LoadResources(struct Head *h, struct Hdr *d)
             if (fl.b25) { p->data = (char *)d + off; p->fn = (void (*)(void))SPL_EMITTER_UpdateNode; off += 8; p++; }
             if (fl.b26) { p->data = (char *)d + off; p->fn = (void (*)(void))SPL_EMITTER_AddScaledVec; off += 0x10; p++; }
             if (fl.b27) { p->data = (char *)d + off; p->fn = (void (*)(void))SPL_EMITTER_BuildFrame; off += 4; p++; }
-            if (fl.b28) { p->data = (char *)d + off; p->fn = (void (*)(void))SPL_EMITTER_InterpTarget; off += 8; p++; }
+            if (fl.b28) { p->data = (char *)d + off; p->fn = (void (*)(void))SPL_EMITTER_PlaneHit; off += 8; p++; }
             if (fl.b29) { p->data = (char *)d + off; p->fn = (void (*)(void))SPL_EMITTER_LerpVec; off += 0x10; }
         } else {
             rec->anims = 0;

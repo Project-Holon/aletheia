@@ -100,7 +100,7 @@
  *   APP_TASKMENU_UpdateMenu  0x02027974  thumb
  *   APP_TASKMENU_IsFinish  0x020279E8  thumb
  *   APP_TASKMENU_GetCursorPos  0x02027A04  thumb
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   COMM_TVT_SYS_GetEndRequested  0x021BE0D0  thumb  ov172
  *   BMP_GetPixels  0x020437D4  arm
  *   d_021C6F6E     0x021C6F6E  data
@@ -1057,7 +1057,7 @@ void CTVT_TALK_UpdateConfirmMenu(void *self, CtvtTalk *q)
         }
     } else {
         q->state = 5;
-        BMP_MENUWORK_DrawWindowBorder((void *)q->messageWin, 1);
+        BMP_MENUWORK_ClearWindowBorder((void *)q->messageWin, 1);
         BMP_WIN_ClearScreen((struct BmpWin *)q->messageWin);
         BMP_WIN_MakeScreen((struct BmpWin *)q->waveformWin);
         BG_SYS_PushTile(4);

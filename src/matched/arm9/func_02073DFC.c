@@ -15,7 +15,7 @@
  *   func_02085E50  0x02085E50  arm
  *   SND_CHANNEL_ClearClaimedMask  0x020729A4  arm
  *   SND_CHANNEL_UnlockChannels  0x02072974  arm
- *   NNS_SndWaveOutFreeChannel  0x02072A08  arm
+ *   NNSi_SndWaveOutFreeAlarm  0x02072A08  arm
  *   SND_SetOutputSelector  0x0208972C  arm
  *
  * Shutdown of the global sequence object gNNSSndSystem: release its channel
@@ -50,7 +50,7 @@ extern void SND_WaitForCommandProc(s32 a);
 extern s32  func_02085E50(void *p, s32 b, s32 c);
 extern void SND_CHANNEL_ClearClaimedMask(u32 mask);
 extern void SND_CHANNEL_UnlockChannels(u32 chan);
-extern void NNS_SndWaveOutFreeChannel(u32 bit);
+extern void NNSi_SndWaveOutFreeAlarm(u32 bit);
 extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
 
 void NNSi_SndShutdown(void)
@@ -84,7 +84,7 @@ void NNSi_SndShutdown(void)
         SND_CHANNEL_UnlockChannels(s->f20);
     }
     if (on) {
-        NNS_SndWaveOutFreeChannel(s->f2c);
+        NNSi_SndWaveOutFreeAlarm(s->f2c);
     }
     if (s->f04 == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);

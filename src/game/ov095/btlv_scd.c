@@ -1,7 +1,7 @@
 /*
  * file:     btlv_scd.c
  * unit:     yes
- * function: BTLV_SCD_Create, BTLV_SCD_CreateInput, BTLV_SCD_StartInputSlideIn, BTLV_SCD_StartInputSlideOut, BTLV_SCD_IsInputSlideDone, BTLV_SCD_OnSlideInDone, BTLV_SCD_OnSlideOutStart, BTLV_SCD_Nop, BTLV_SCD_CloseInputIfOpen, BTLV_SCD_CloseInput, BTLV_SCD_IsInputIdle, BTLV_SCD_Delete, BTLV_SCD_ClearTasks, BTLV_SCD_PushTask, BTLV_SCD_RunTask, BTLV_SCD_StartActionMenu, BTLV_SCD_StartActionMenuBackOnly, BTLV_SCD_WaitActionMenu, BTLV_SCD_StartMoveMenu, BTLV_SCD_StartRotateMenu, BTLV_SCD_WaitMoveMenu, BTLV_SCD_ReopenMenu, BTLV_SCD_StartMoveInfoMenu, BTLV_SCD_StartTargetMenu, BTLV_SCD_WaitTargetMenu, BTLV_SCD_CancelMenus, BTLV_SCD_OpenActionMenuStep, BTLV_SCD_WaitActionTouchStep, BTLV_SCD_WaitBackTouchStep, BTLV_SCD_OpenMoveMenuStep, BTLV_SCD_WaitMoveTouchStep, BTLV_SCD_OpenRotateMenuStep, BTLV_SCD_WaitRotateTouchStep, BTLV_SCD_ClearTargetSet, BTLV_SCD_SetTargetsMain, BTLV_SCD_SetTargetsAltKind1, BTLV_SCD_SetTargetsAltKind2, BTLV_SCD_AddFrontEnemyTargets, BTLV_SCD_PickTargetFromTouch, BTLV_SCD_ShowTargetMenu, BTLV_SCD_ShowTargetSetMenu, BTLV_SCD_IsTargetChosen, BTLV_SCD_OpenTargetMenuStep, BTLV_SCD_WaitTargetTouchStep, BTLV_SCD_BuildTargetSet, BTLV_SCD_ShowRotateScreen, BTLV_SCD_PollTouchKey, BTLV_SCD_CloseInputScreen, BTLV_SCD_OpenChoiceScreen, BTLV_SCD_PollChoiceScreen, BTLV_SCD_GetInputFlags, BTLV_SCD_BeginCloseSequence, BTLV_SCD_RunCloseSequence, BTLV_SCD_ShowCounterScreen, BTLV_SCD_PollCounterTouch
+ * function: BTLV_SCD_Create, BTLV_SCD_CreateInput, BTLV_SCD_StartInputSlideIn, BTLV_SCD_StartInputSlideOut, BTLV_SCD_IsInputSlideDone, BTLV_SCD_OnSlideInDone, BTLV_SCD_OnSlideOutStart, BTLV_SCD_Nop, BTLV_SCD_CloseInputIfOpen, BTLV_SCD_CloseInput, BTLV_SCD_IsInputIdle, BTLV_SCD_Delete, BTLV_SCD_ClearTasks, BTLV_SCD_PushTask, BTLV_SCD_RunTask, BTLV_SCD_StartActionMenu, BTLV_SCD_StartActionMenuBackOnly, BTLV_SCD_WaitActionMenu, BTLV_SCD_StartMoveMenu, BTLV_SCD_StartRotateMenu, BTLV_SCD_WaitMoveMenu, BTLV_SCD_ReopenMenu, BTLV_SCD_StartMoveInfoMenu, BTLV_SCD_StartTargetMenu, BTLV_SCD_WaitTargetMenu, BTLV_SCD_CancelMenus, BTLV_SCD_OpenActionMenuStep, BTLV_SCD_WaitActionTouchStep, BTLV_SCD_WaitFingerDemoStep, BTLV_SCD_OpenMoveMenuStep, BTLV_SCD_WaitMoveTouchStep, BTLV_SCD_OpenRotateMenuStep, BTLV_SCD_WaitRotateTouchStep, BTLV_SCD_ClearTargetSet, BTLV_SCD_SetTargetsMain, BTLV_SCD_SetTargetsAltKind1, BTLV_SCD_SetTargetsAltKind2, BTLV_SCD_AddFrontEnemyTargets, BTLV_SCD_PickTargetFromTouch, BTLV_SCD_ShowTargetMenu, BTLV_SCD_ShowTargetSetMenu, BTLV_SCD_IsTargetChosen, BTLV_SCD_OpenTargetMenuStep, BTLV_SCD_WaitTargetTouchStep, BTLV_SCD_BuildTargetSet, BTLV_SCD_ShowRotateScreen, BTLV_SCD_PollTouchKey, BTLV_SCD_CloseInputScreen, BTLV_SCD_OpenChoiceScreen, BTLV_SCD_PollChoiceScreen, BTLV_SCD_GetInputFlags, BTLV_SCD_BeginCloseSequence, BTLV_SCD_RunCloseSequence, BTLV_SCD_ShowCounterScreen, BTLV_SCD_PollCounterTouch
  * address:  0x06899AF0
  * region:   ov095
  * compiler: dsi/1.1p1
@@ -61,7 +61,7 @@
  *   BTLV_INPUT_Delete  0x022021F4  thumb  ov094
  *   BTL_ACTION_SetNone  0x021D8434  thumb  ov093
  *   BTLV_SCD_WaitActionTouchStep  0x0689A76C  thumb  ov095
- *   BTLV_SCD_WaitBackTouchStep  0x0689A84C  thumb  ov095
+ *   BTLV_SCD_WaitFingerDemoStep  0x0689A84C  thumb  ov095
  *   BTLV_SCD_WaitMoveTouchStep  0x0689A988  thumb  ov095
  *   BTLV_SCD_OpenMoveMenuStep  0x0689A878  thumb  ov095
  *   BTLV_SCD_WaitRotateTouchStep  0x0689ABA0  thumb  ov095
@@ -227,7 +227,7 @@ int BTLV_SCD_WaitTargetMenu(BtlvAuxView *view);
 void BTLV_SCD_CancelMenus(BtlvAuxView *view);
 int BTLV_SCD_OpenActionMenuStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_WaitActionTouchStep(int *state, BtlvAuxView *view);
-int BTLV_SCD_WaitBackTouchStep(int *state, BtlvAuxView *view);
+int BTLV_SCD_WaitFingerDemoStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_OpenMoveMenuStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_WaitMoveTouchStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_OpenRotateMenuStep(int *state, BtlvAuxView *view);
@@ -450,7 +450,7 @@ void BTLV_SCD_StartActionMenuBackOnly(BtlvAuxView *view, struct BtlPokeParam *po
     view->action = action;
     view->result = 0;
     view->canBack = canBack;
-    BTLV_SCD_PushTask(view, BTLV_SCD_OpenActionMenuStep, BTLV_SCD_WaitBackTouchStep);
+    BTLV_SCD_PushTask(view, BTLV_SCD_OpenActionMenuStep, BTLV_SCD_WaitFingerDemoStep);
 }
 
 /* Runs the menu task; returns the result once it ends, else 0. */
@@ -502,7 +502,7 @@ void BTLV_SCD_StartMoveInfoMenu(BtlvAuxView *view, struct BtlPokeParam *pokePara
     view->pokeParam = pokeParam;
     view->action = action;
     view->result = 0;
-    BTLV_SCD_PushTask(view, BTLV_SCD_OpenMoveMenuStep, BTLV_SCD_WaitBackTouchStep);
+    BTLV_SCD_PushTask(view, BTLV_SCD_OpenMoveMenuStep, BTLV_SCD_WaitFingerDemoStep);
 }
 
 /* Starts the target menu. */
@@ -686,7 +686,7 @@ int BTLV_SCD_WaitActionTouchStep(int *state, BtlvAuxView *view)
 }
 
 /* Wait step of the Back-only menu: the input module reports 1 when Back was touched. */
-int BTLV_SCD_WaitBackTouchStep(int *state, BtlvAuxView *view)
+int BTLV_SCD_WaitFingerDemoStep(int *state, BtlvAuxView *view)
 {
     int touched;
 

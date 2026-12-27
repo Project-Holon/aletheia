@@ -1,6 +1,6 @@
 /*
  * unit:     no
- * function: PALANM_StartTimer
+ * function: PALANM_StartPlayTimer
  * address:  0x02021444
  * packet:   pkt_02021444
  * region:   arm9
@@ -15,7 +15,7 @@
  *   OS_GetTick  0x020870D0  arm
  *
  * Reset the palette-animation module state block and stamp it with the
- * current tick.  The same global's first word is the one PALANM_StopTimer
+ * current tick.  The same global's first word is the one PALANM_StopPlayTimer
  * clears, so the block is a struct starting at 0x02146788, not five
  * unrelated globals.
  *
@@ -26,8 +26,8 @@
  * split helper.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/PALANM_StartTimer.c \
- *       --func PALANM_StartTimer --addr 0x02021444 --cc 1.1p1 --thumb
+ *   python tools/match.py one --src src/matched/PALANM_StartPlayTimer.c \
+ *       --func PALANM_StartPlayTimer --addr 0x02021444 --cc 1.1p1 --thumb
  */
 
 typedef unsigned int       u32;
@@ -46,7 +46,7 @@ extern struct PalAnmState g_02146788;
 
 extern u64 OS_GetTick(void);
 
-void PALANM_StartTimer(void)
+void PALANM_StartPlayTimer(void)
 {
     g_02146788.unk_00 = 1;
     g_02146788.unk_04 = 0;

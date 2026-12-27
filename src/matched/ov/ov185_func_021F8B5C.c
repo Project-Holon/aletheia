@@ -12,7 +12,7 @@
  *   BR_FADE_Start 0x021FE784 thumb ov186
  *   BR_FADE_GetResult 0x021FE7B0 thumb ov186
  *   BR_UTIL_SetTaskStep 0x021FD73C thumb ov186
- *   BR_POKESEARCH_CreateSidebar 0x021F8D18 thumb ov185
+ *   BR_POKESEARCH_CreateScene 0x021F8D18 thumb ov185
  *   BR_POKESEARCH_ShowBg 0x021F8D5C thumb ov185
  *   BR_POKESEARCH_CreateText 0x021F8E90 thumb ov185
  *   BR_POKESEARCH_DestroyText 0x021F8EE8 thumb ov185
@@ -22,7 +22,7 @@
 extern void BR_FADE_Start(int a, int b, int c, int d);
 extern int BR_FADE_GetResult(int *);
 extern int *BR_UTIL_SetTaskStep(int *p, int v);
-extern void BR_POKESEARCH_CreateSidebar(char *,int *);
+extern void BR_POKESEARCH_CreateScene(char *,int *);
 extern void BR_POKESEARCH_ShowBg(char *p, char *q);
 extern void BR_POKESEARCH_CreateText(char *,int *);
 extern void BR_POKESEARCH_DestroyText(char *,int *);
@@ -39,7 +39,7 @@ void BR_POKESEARCH_ChangePageTask(int *task,int *state,char *p)
         if (((struct Obj01568 *)p)->f20) {
             BR_POKESEARCH_DestroyText(p,*(int * *)&((struct Obj01568 *)p)->f34);
             BR_POKESEARCH_ShowBg(p,(char *)(*(int * *)&((struct Obj01568 *)p)->f34));
-            BR_POKESEARCH_CreateSidebar(p,*(int * *)&((struct Obj01568 *)p)->f34);
+            BR_POKESEARCH_CreateScene(p,*(int * *)&((struct Obj01568 *)p)->f34);
         } else {
             BR_POKESEARCH_DestroyText(p,*(int * *)&((struct Obj01568 *)p)->f34);
             BR_POKESEARCH_ShowBg(p,(char *)(*(int * *)&((struct Obj01568 *)p)->f34));

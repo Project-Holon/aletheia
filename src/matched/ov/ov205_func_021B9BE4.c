@@ -29,7 +29,7 @@
  *   FADE_IsActive 0x0204E804 arm
  *   BMP_WIN_GetBmp 0x02045770 arm
  *   BMP_Clear 0x02043B5C arm
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_Delete 0x020452E8 arm
  *   WORDSET_Delete 0x0201ED04 thumb
  *   MSGDATA_Delete 0x02045C04 arm
@@ -70,7 +70,7 @@ extern void FADE_Start(u32 a, s32 b, s32 c, s32 d);
 extern int FADE_IsActive(void);
 extern void *BMP_WIN_GetBmp(struct Descriptor *p);
 extern void BMP_Clear(struct CharBuf *buf, u8 value);
-extern void BMP_MENUWORK_DrawWindowBorder(void *,u32);
+extern void BMP_MENUWORK_ClearWindowBorder(void *,u32);
 extern u32 BMP_WIN_Delete(struct Descriptor *d);
 extern u32 WORDSET_Delete(struct WordSet *p);
 extern u32 MSGDATA_Delete(struct Rec *rec);
@@ -109,7 +109,7 @@ int SAVE_SCREEN_NoticeMain(void *input,u32 *state,u32 unused,char *p)
         if(!FADE_IsActive()){BMP_Clear(BMP_WIN_GetBmp(((struct Obj01293 *)p)->f14),0);(*state)++;}
         break;
     case 5:
-        BMP_MENUWORK_DrawWindowBorder(((struct Obj01293 *)p)->f14,0);BMP_WIN_Delete(((struct Obj01293 *)p)->f14);
+        BMP_MENUWORK_ClearWindowBorder(((struct Obj01293 *)p)->f14,0);BMP_WIN_Delete(((struct Obj01293 *)p)->f14);
         WORDSET_Delete(((struct Obj01293 *)p)->f10);MSGDATA_Delete(((struct Obj01293 *)p)->fC);
         BG_SYS_FreeLayerBuf(0);GF_FONT_Delete(((struct Obj01293 *)p)->f18);SAVE_SCREEN_DeleteNoticeBackground();return 1;
     }

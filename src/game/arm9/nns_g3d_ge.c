@@ -1,7 +1,7 @@
 /*
  * file:     nns_g3d_ge.c
  * unit:     yes
- * function: NNS_G3dGeIsBufferExist, NNS_G3dGeSetBuffer, NNS_G3dGeReleaseBuffer, NNS_G3dGeFlushBuffer, NNS_G3dGeWaitSendDL, NNSi_G3dGeSendDLDone, NNS_G3dGeSendDL, NNS_G3dGeBufferOP_N, NNS_G3dGeResetGX
+ * function: NNS_G3dGeIsBufferExist, NNS_G3dGeSetBuffer, NNS_G3dGeReleaseBuffer, NNS_G3dGeFlushBuffer, NNS_G3dGeWaitSendDL, NNSi_G3dGeSendDLDone, NNS_G3dGeSendDL, NNS_G3dGeBufferOP_N, NNS_G3dGetCurrentMtx
  * address:  0x0206DB24
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -56,7 +56,7 @@ void NNS_G3dGeWaitSendDL(void);
 void NNSi_G3dGeSendDLDone(void *arg);
 void NNS_G3dGeSendDL(const u32 *src, u32 sz);
 void NNS_G3dGeBufferOP_N(u32 cmd, const void *params, u32 n);
-void NNS_G3dGeResetGX(void *clipMtxOut, void *vectorMtxOut);
+void NNS_G3dGetCurrentMtx(void *clipMtxOut, void *vectorMtxOut);
 extern struct NNSiG3dGeState gNnsG3dGeState;
 extern u32 GXi_DmaId;      /* GXi_DmaId */
 
@@ -255,7 +255,7 @@ void NNS_G3dGeBufferOP_N(u32 cmd, const void *params, u32 n)
  * src/matched/NNS_G3dGeFlushBuffer.c).
  *
  */
-void NNS_G3dGeResetGX(void *clipMtxOut, void *vectorMtxOut)
+void NNS_G3dGetCurrentMtx(void *clipMtxOut, void *vectorMtxOut)
 {
     u32 clipMtx[0x10];
 

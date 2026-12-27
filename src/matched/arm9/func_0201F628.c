@@ -46,7 +46,7 @@
  *    top-of-function argument spill issued one slot late, and narrowing the
  *    first parameter moves all four.  The narrowing is real, not a trick --
  *    BMP_MENUWORK_DrawWindow hands this the result of BMP_WIN_GetBgLayer, which
- *    src/matched/BMP_MENUWORK_DrawWindowBorder.c (the sibling that calls BG_SYS_SetTileEntry
+ *    src/matched/BMP_MENUWORK_ClearWindowBorder.c (the sibling that calls BG_SYS_SetTileEntry
  *    directly) already declares as a narrow byte accessor, so the caller
  *    side agrees.  With u32 the value is a fresh full-word value in mwccarm's
  *    value numbering and is created before the three stack-argument stores;

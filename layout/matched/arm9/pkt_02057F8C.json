@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "SPL_EMITTER_InterpTarget",
+   "name": "SPL_EMITTER_PlaneHit",
    "address": "0x02057F8C",
    "kind": "game",
    "region": "arm9",

@@ -18,7 +18,7 @@ void NNS_SndStrmStop(SndStrm *strm);
 void NNSi_SndStrmReleaseTimer(SndStrm *strm);
 void NNSi_SndStrmTimerCallback(void * strmArg);
 void NNSi_SndStrmUpdate(SndStrm *strm, u32 isTimerCall);
-void NNSi_SndStrmAlarmHandler(void * strmArg);
+void NNSi_SndStrmPreSleepCallback(void * strmArg);
 /* END mkheaders: generated region */
 
 #endif

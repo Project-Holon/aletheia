@@ -42,7 +42,7 @@
  *   FLD_EXP_OBJ_GetAnime 0x021BE674 thumb ov021
  *   FLD_EXP_OBJ_SetAnimePaused 0x021BE6B0 thumb ov021
  *   FIELD_SOUND_SYSTEM_ClaimSlot 0x02028A7C thumb
- *   FIELD_SOUND_SYSTEM_TransferSlot 0x02028B18 thumb
+ *   FIELD_SOUND_SYSTEM_SetSlotVolume 0x02028B18 thumb
  *   FLD_EXP_OBJ_SetAnimeEnabled 0x021BE700 thumb ov021
  *   FLD_EXP_OBJ_SetAnimeFrame 0x021BE6CC thumb ov021
  *   FLD_EXP_OBJ_GetAnimeLastFrame 0x021BE748 thumb ov021
@@ -96,7 +96,7 @@ extern u32 GAME_DATA_GetBgmInfo(const struct BigObj *a);
 extern void *FLD_EXP_OBJ_GetAnime(char *base, int i, u8 j, int k);
 extern void FLD_EXP_OBJ_SetAnimePaused(unsigned char *p, int v);
 extern void FIELD_SOUND_SYSTEM_ClaimSlot(struct SoundSys2 *s, u32 id);
-extern void FIELD_SOUND_SYSTEM_TransferSlot(struct SoundSys2 *s, u32 id, u32 who);
+extern void FIELD_SOUND_SYSTEM_SetSlotVolume(struct SoundSys2 *s, u32 id, u32 who);
 extern void FLD_EXP_OBJ_SetAnimeEnabled(void *p, int i, int j, u8 k, int flag);
 extern void FLD_EXP_OBJ_SetAnimeFrame(int a, int b, int c, int d, int e);
 extern int FLD_EXP_OBJ_GetAnimeLastFrame(u32 a);
@@ -177,5 +177,5 @@ void FIELD_GIMMICK_CART_LANES_Setup(void *a)
     w->hold = -1;
     w->sel = 0xff;
     FIELD_SOUND_SYSTEM_ClaimSlot((struct SoundSys2 *)snd, 0x68A);
-    FIELD_SOUND_SYSTEM_TransferSlot((struct SoundSys2 *)snd, 0x68A, 0);
+    FIELD_SOUND_SYSTEM_SetSlotVolume((struct SoundSys2 *)snd, 0x68A, 0);
 }

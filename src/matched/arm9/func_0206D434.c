@@ -18,7 +18,7 @@
  * from origWidth/origHeight (+0x2c/+0x2e); timing B = the material's effect
  * matrix (MATFLAG 0x2000, skipping the optional scale/rot/trans words);
  * timing C = MTX_MULT_3x3 by the camera (and the 3x3 at NNS_G3dGlb+0xbc when
- * flag bit 0) and the current vector matrix from NNS_G3dGeResetGX
+ * flag bit 0) and the current vector matrix from NNS_G3dGetCurrentMtx
  * (NNS_G3dGetCurrentMtx). Ends with MTX_MODE(POSITION_VECTOR).
  *
  * Levers: w/h are `int` (tools/permuter.py --types found it: u16 swaps r4 and
@@ -30,7 +30,7 @@
  *   g_renderState     0x02148B4C  data
  *   gTexImageParamCmd     0x020A82B8  data
  *   NNS_G3dGeBufferOP_N  0x0206DDA4  arm
- *   NNS_G3dGeResetGX  0x0206DE88  arm
+ *   NNS_G3dGetCurrentMtx  0x0206DE88  arm
  */
 
 #include "../include/G_TexImageCmd.h"
@@ -109,7 +109,7 @@ struct RS {
 };
 
 extern void NNS_G3dGeBufferOP_N(u32 cmd, const void *params, u32 n);
-extern void NNS_G3dGeResetGX(void *a, void *b);
+extern void NNS_G3dGetCurrentMtx(void *a, void *b);
 
 static inline void *GetResDataByIdx(const Dict *dict, u32 idx)
 {
@@ -214,7 +214,7 @@ void NNSi_G3dFuncSbc_ENVMAP(RS *rs, u32 opt)
                 u32 arg = 2;
                 NNS_G3dGeBufferOP_N(0x10, &arg, 1);
             }
-            NNS_G3dGeResetGX(0, &n);
+            NNS_G3dGetCurrentMtx(0, &n);
             {
                 u32 arg = 3;
                 NNS_G3dGeBufferOP_N(0x10, &arg, 1);

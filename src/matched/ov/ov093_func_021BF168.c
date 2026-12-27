@@ -1,5 +1,5 @@
 /*
- * function: BTL_SERVER_FLOW_CheckAccuracyCheckRequired
+ * function: BTL_SERVER_FLOW_CheckTypeEffectivenessRequired
  * address:  0x021BF168
  * packet:   pkt_ov093_021BF168
  * region:   ov093
@@ -28,7 +28,7 @@ extern void BTL_EVENT_DispatchEventChecked(void *a, int id);
 extern int BTL_EVENT_GetVar(int key);
 extern void BTL_EVENT_PopVarFrame(int line);
 
-int BTL_SERVER_FLOW_CheckAccuracyCheckRequired(u8 *p, u16 *a, u8 *b)
+int BTL_SERVER_FLOW_CheckTypeEffectivenessRequired(u8 *p, u16 *a, u8 *b)
 {
     int r;
     BTL_EVENT_PushVarFrame(4500);

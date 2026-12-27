@@ -21,7 +21,7 @@
  *   GFL_HEAP_DeleteChecked 0x020306F0 arm
  *   GFL_NET_StartSession 0x0203CBAC arm
  *   sUnionNetInit 0x02175380 data ov012 a4
- *   GFL_NET_EndDeviceWrapper 0x0203D0FC arm
+ *   GFL_NET_StartAutoSearch 0x0203D0FC arm
  *   GFL_NET_SetErrorCheckEnabled  0x0203D8C4  arm
  *   GFL_NET_Exit 0x0203CEAC arm
  *   GFL_NET_ERR_GetErrorLevel 0x0200FB24 thumb
@@ -81,7 +81,7 @@
 
 
 
-extern void GFL_NET_EndDeviceWrapper(int flag);
+extern void GFL_NET_StartAutoSearch(int flag);
 
 extern void GFL_NET_SetErrorCheckEnabled(u32 enable);
 
@@ -279,7 +279,7 @@ int UNION_COMM_InitWait(int *seq, UnionParentWork *parent, UnionRoomWork *work)
 {
     if (work->commState >= 2) {
         work->commState = 3;
-        GFL_NET_EndDeviceWrapper(0);
+        GFL_NET_StartAutoSearch(0);
         return 1;
     }
     return 0;
@@ -391,7 +391,7 @@ int UNION_COMM_UpdateReset(UnionRoomWork *work)
     case 5:
         if (work->commState >= 2) {
             work->commState = 3;
-            GFL_NET_EndDeviceWrapper(0);
+            GFL_NET_StartAutoSearch(0);
             work->resetSeq = 0;
         }
         break;

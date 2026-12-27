@@ -119,7 +119,7 @@
    "status": "EXACT"
   },
   {
-   "name": "NNS_SndBoot",
+   "name": "NNS_SndMain",
    "address": "0x02072758",
    "kind": "game",
    "region": "arm9",

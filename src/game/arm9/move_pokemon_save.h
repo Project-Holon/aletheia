@@ -24,9 +24,9 @@ void MOVE_POKEMON_SAVE_InitEntry(struct MovePokemonEntry *pEntry);
 struct MovePokemonEntry *MOVE_POKEMON_SAVE_GetEntry(struct MovePokemonSave *pSave, u32 slot);
 u32 MOVE_POKEMON_SAVE_GetEntryField(const struct MovePokemonEntry *pEntry, u32 field);
 void MOVE_POKEMON_SAVE_SetEntryField(struct MovePokemonEntry *pEntry, u32 field, u32 value);
-void MOVE_POKEMON_SAVE_SetCooldown(struct MovePokemonSave *pSave, u8 cooldown);
-u32 MOVE_POKEMON_SAVE_TickCooldown(struct MovePokemonSave *pSave);
-u32 MOVE_POKEMON_SAVE_IsCooldownDone(struct MovePokemonSave *pSave);
+void MOVE_POKEMON_SAVE_SetRepelStepCount(struct MovePokemonSave *pSave, u8 cooldown);
+u32 MOVE_POKEMON_SAVE_TickRepelStepCount(struct MovePokemonSave *pSave);
+u32 MOVE_POKEMON_SAVE_IsRepelDone(struct MovePokemonSave *pSave);
 /* END mkheaders: generated region */
 
 #endif

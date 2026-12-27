@@ -42,7 +42,7 @@
  * BTL_REC_SEL_ClearList 0x021BA650 thumb ov214
  * BTL_REC_SEL_DeleteCellActors 0x021BAAB0 thumb ov214
  * BTL_REC_SEL_ClearWindowClear 0x021BA0DC thumb ov214
- * BTL_REC_SEL_DrawWindowBorder 0x021BA0A4 thumb ov214
+ * BTL_REC_SEL_ClearWindowBorder 0x021BA0A4 thumb ov214
  * BTL_REC_SEL_PrintQueEntry 0x021BA254 thumb ov214
  * BTL_REC_SEL_TryShowEntry 0x021BA2B8 thumb ov214
  * func_020056BC 0x020056BC thumb
@@ -99,7 +99,7 @@ extern void BTL_REC_SEL_InitCells(void *unused, struct S *p);
 extern void BTL_REC_SEL_InitBgGfx2(int unused, u8 *p);
 extern void BTL_REC_SEL_InitBgGfx3(int unused, u8 *p);
 extern void BTL_REC_SEL_SetEntryA(void*,char*,u32,u32,u32),BATTLE_REC_Delete(void*);
-extern void BTL_REC_SEL_ClearList(int,char*),BTL_REC_SEL_DeleteCellActors(int,int),BTL_REC_SEL_ClearWindowClear(int,char*),BTL_REC_SEL_DrawWindowBorder(int,char*);
+extern void BTL_REC_SEL_ClearList(int,char*),BTL_REC_SEL_DeleteCellActors(int,int),BTL_REC_SEL_ClearWindowClear(int,char*),BTL_REC_SEL_ClearWindowBorder(int,char*);
 extern void BTL_REC_SEL_PrintQueEntry(void*,char*,u32);
 extern u32 BTL_REC_SEL_TryShowEntry(int unused, u8 *p);
 extern u32 func_020056BC(void);
@@ -212,7 +212,7 @@ int BTL_REC_SEL_Main(void *unused,u32 *state,const char *obj,char *p)
         BTL_REC_SEL_ClearList((int)obj,p);BTL_REC_SEL_DeleteCellActors((int)obj,(int)p);BTL_REC_SEL_ClearLayer((void*)obj,p);
         BTL_REC_SEL_StartFade((char*)state,(int)obj,p,(*(u32*)(p+0x48)),1,16,0,-2,1);
         BTL_REC_SEL_ClearWindowWhite((int)obj,p);
-        if((*(u32*)(p+0x48))==15 && (*(u32*)(p+0x50)) && (*(u32*)(obj+4)) && !(*(u32*)(obj+8))){BTL_REC_SEL_ClearWindowClear((int)obj,p);BTL_REC_SEL_DrawWindowBorder((int)obj,p);}
+        if((*(u32*)(p+0x48))==15 && (*(u32*)(p+0x50)) && (*(u32*)(obj+4)) && !(*(u32*)(obj+8))){BTL_REC_SEL_ClearWindowClear((int)obj,p);BTL_REC_SEL_ClearWindowBorder((int)obj,p);}
         BTL_REC_SEL_ResetTimer((void*)obj,p);break;
     case 10:BTL_REC_SEL_PrintQueEntry((void*)obj,p,9);*state=11;break;
     case 11:

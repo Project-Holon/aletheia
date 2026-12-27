@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_ConnectMacAddressChild",
+   "name": "GFL_NET_ConnectMacAddressWithoutScan",
    "address": "0x0203D000",
    "kind": "sdk",
    "region": "arm9",

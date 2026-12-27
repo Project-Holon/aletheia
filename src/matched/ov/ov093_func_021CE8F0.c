@@ -1,5 +1,5 @@
 /*
- * function: BTL_CLIENT_FindSupportItem
+ * function: BTL_CLIENT_FindTrainerLine
  * address: 0x021CE8F0
  * packet: pkt_ov093_021CE8F0
  * region: ov093
@@ -32,7 +32,7 @@
  *   BTL_POKEPARAM_IsHpFull 0x021D5B48 thumb ov093
  *   BTL_SLOT_GetCount 0x021B9B94 thumb ov093
  *   BTL_SLOT_CountLiving 0x021B9B98 thumb ov093
- *   gBtlClientSupportItemKeys 0x021EFF78 data ov093 a2
+ *   gBtlClientTrainerLineKeys 0x021EFF78 data ov093 a2
  */
 #include "../include/Obj03689.h"
 typedef unsigned char u8;
@@ -59,8 +59,8 @@ extern u32 BTL_CALC_DivideMaxHp(void *p, u32 b);
 extern int BTL_POKEPARAM_IsHpFull(u8 *p);
 extern u8 BTL_SLOT_GetCount(struct Q1 *p);
 extern u8 BTL_SLOT_CountLiving(u8 *p);
-extern const u16 gBtlClientSupportItemKeys[4];
-u32 BTL_CLIENT_FindSupportItem(const u8 *p, u16 *out)
+extern const u16 gBtlClientTrainerLineKeys[4];
+u32 BTL_CLIENT_FindTrainerLine(const u8 *p, u16 *out)
 {
     u32 entry;
     int result;
@@ -95,7 +95,7 @@ u32 BTL_CLIENT_FindSupportItem(const u8 *p, u16 *out)
     for (i=0;i<4;i++) {
         row = (u8 *)p + i;
         if (!row[skip]) {
-            key = gBtlClientSupportItemKeys[i];
+            key = gBtlClientTrainerLineKeys[i];
             if (TPOKE_DATA_FindRecord(k,key,((struct Obj03689 *)p)->f19A)) {
                 switch (key - 0x11) {
                 case 1:
@@ -118,7 +118,7 @@ u32 BTL_CLIENT_FindSupportItem(const u8 *p, u16 *out)
             } else row[invalid] = 1;
         }
     }
-    if (result >= 0) { *out = gBtlClientSupportItemKeys[result]; return 1; }
+    if (result >= 0) { *out = gBtlClientTrainerLineKeys[result]; return 1; }
 fail:
     return 0;
 }

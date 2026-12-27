@@ -12,7 +12,7 @@ struct Container;
 Tpoke *TPOKE_DATA_Create(u16 heap);
 void TPOKE_Delete(Tpoke *tpoke);
 u32 TPOKE_DATA_GetRecordIndex(struct Container *c, u32 key, u32 type, u32 subtype);
-int TPOKE_DATA_IsRecordKindTwo(u32 unused, struct Container *c, u32 type, u32 subtype, u16 e);
+int TPOKE_DATA_IsBigModel(u32 unused, struct Container *c, u32 type, u32 subtype, u16 e);
 u32 TPOKE_DATA_FindEntryIndex(const struct Container *c, u32 key, u32 type, u32 subtype);
 u32 TPOKE_DATA_GetEntryIndex(u8 *p, u32 key, u32 type, u32 subtype);
 u8 *TPOKE_DATA_GetRecordPtr(struct Container *c, int recordIndex);

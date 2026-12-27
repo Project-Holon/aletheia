@@ -73,7 +73,7 @@
  *   POKE_PERSONAL_Create 0x0201ADE4 thumb
  *   POKE_PERSONAL_GetParam 0x0201AE1C thumb
  *   POKE_PERSONAL_Delete 0x0201AE14 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   TOUCHPANEL_HitTrg  0x02035C08  arm  arm9
  *   TOUCHPANEL_GetTrg  0x02035C60  arm  arm9
  *   CLACT_IsActorAnimActive  0x0204B98C  arm  arm9
@@ -1309,7 +1309,7 @@ int WORLDTRADE_SEARCH_StateGenderMenuInput(WorldtradeWork *p)
     switch (r) {
     case -2:
         WORLDTRADE_SEARCH_SetBlendEffect(0);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         w = p->d40;
         BMP_WIN_TransferChars(w);
         BMP_WIN_MakeScreen(w);
@@ -1402,7 +1402,7 @@ int WORLDTRADE_SEARCH_StateConditionMenuInput(WorldtradeWork *p)
     if (r == -1) {
     } else if (r == -2 || r == d_02202EAC + 1) {
         WORLDTRADE_SEARCH_SetBlendEffect(0);
-        BMP_MENUWORK_DrawWindowBorder(p->d40, 0);
+        BMP_MENUWORK_ClearWindowBorder(p->d40, 0);
         w = p->d40;
         BMP_WIN_TransferChars(w);
         BMP_WIN_MakeScreen(w);

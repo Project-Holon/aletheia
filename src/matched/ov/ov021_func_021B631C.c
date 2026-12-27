@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_POKEMON_FLD_StartSelectEvent
+ * function: SCRCMD_POKEMON_FLD_StartNicknameEvent
  * address:  0x021B631C
  * packet:   pkt_ov021_021B631C
  * region:   ov021
@@ -30,7 +30,7 @@ extern unsigned int SCRIPT_WORK_ReadWorkValue(void *a, void *b);
 extern int SCRCMD_CreateNicknameEvent(void *a, int b, int c, int d);
 extern void SCRIPT_SYS_CallEvent(void *vm, void *task);
 
-int SCRCMD_POKEMON_FLD_StartSelectEvent(u32 a, u32 b)
+int SCRCMD_POKEMON_FLD_StartNicknameEvent(u32 a, u32 b)
 {
     void *x;
     void *y;

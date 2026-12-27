@@ -450,7 +450,7 @@
     "method": "reclass"
    },
    "02072A08": {
-    "name": "NNS_SndWaveOutFreeChannel",
+    "name": "NNSi_SndWaveOutFreeAlarm",
     "size": 28,
     "lib": "NitroSystem (not shipped)",
     "member": "snd_waveout (medium)",
@@ -548,7 +548,7 @@
     "method": "reclass"
    },
    "02072F88": {
-    "name": "NNS_SndHandlePause",
+    "name": "NNS_SndHandleSetChannelPriority",
     "size": 32,
     "lib": "NitroSystem (not shipped)",
     "member": "snd_player (medium)",
@@ -604,7 +604,7 @@
     "method": "reclass"
    },
    "02073098": {
-    "name": "NNS_SndHandleStop",
+    "name": "NNS_SndHandleSetTempoRatio",
     "size": 32,
     "lib": "NitroSystem (not shipped)",
     "member": "snd_player (medium)",

@@ -1,7 +1,7 @@
 /*
  * file:     btlv_scu.c
  * unit:     yes
- * function: BTLV_SCU_PlaySeUnlessMainStep, BTLV_SCU_InitMessage, BTLV_SCU_AppendMessageArg, BTLV_SCU_SetMessageParam, BTLV_SCU_Create, BTLV_SCU_SetupDisplay, BTLV_SCU_LoadArcTiles, BTLV_SCU_Delete, BTLV_SCU_ReloadGraphics, BTLV_SCU_IsFadeDone, BTLV_SCU_StartEntryScene, BTLV_SCU_RunProc, BTLV_SCU_StartBrightnessFade, BTLV_SCU_ProcQuickEntry, BTLV_SCU_ProcQuickEntrySingle, BTLV_SCU_ProcQuickEntryDouble, BTLV_SCU_ProcQuickEntryTriple, BTLV_SCU_ProcEntrySingleWild, BTLV_SCU_GetEntryMessageId, BTLV_SCU_ProcEntrySingleTrainer, BTLV_SCU_ProcEntrySingleLink, BTLV_SCU_ProcEntryDoubleWild, BTLV_SCU_ProcEntryDoubleTrainerLocal, BTLV_SCU_ProcEntryDoubleTrainerComm, BTLV_SCU_ProcEntryDoubleLinkLocal, BTLV_SCU_ProcEntryDoubleLinkComm, BTLV_SCU_ProcEntryTriple, BTLV_SCU_ProcEntryTripleLink, BTLV_SCU_PhaseTrainerIntro, BTLV_SCU_PhaseTrainerIntroComm, BTLV_SCU_RunTrainerIntroOne, BTLV_SCU_RunTrainerIntroTwo, BTLV_SCU_PhaseOpponentSendOutSingle, BTLV_SCU_PhaseOpponentSendOutDouble, BTLV_SCU_RunOpponentSendOutDoubleOneTrainer, BTLV_SCU_RunOpponentSendOutDoubleTwoTrainers, BTLV_SCU_PhaseOpponentSendOutTriple, BTLV_SCU_PhaseOwnSendOutSingle, BTLV_SCU_PhaseOwnSendOutDouble, BTLV_SCU_RunOwnSendOutDoubleSolo, BTLV_SCU_RunOwnSendOutDoublePartner, BTLV_SCU_PhaseOwnSendOutTriple, BTLV_SCU_GetSendOutMessageId, BTLV_SCU_PrintMessageInstant, BTLV_SCU_StartMessage, BTLV_SCU_ConsumeMessageEnded, BTLV_SCU_UpdateMessage, BTLV_SCU_StartWazaEffect, BTLV_SCU_ProcWazaEffect, BTLV_SCU_RunWazaProc, BTLV_SCU_StartMonDamageAnim, BTLV_SCU_IsMonDamageAnimDone, BTLV_SCU_StartMonMotion, BTLV_SCU_IsMonMotionDone, BTLV_SCU_StartMonExit, BTLV_SCU_IsMonExitDone, BTLV_SCU_LoadAndShowMon, BTLV_SCU_IsMonLoadDone, BTLV_SCU_StartMonWithdraw, BTLV_SCU_IsMonWithdrawDone, BTLV_SCU_TaskMonWithdraw, BTLV_SCU_StartMonSendOut, BTLV_SCU_IsMonSendOutDone, BTLV_SCU_TaskMonSendOut, BTLV_SCU_StartHpGaugeUpdate, BTLV_SCU_IsHpGaugeIdle, BTLV_SCU_HideMonPair, BTLV_SCU_ShowMonPair, BTLV_SCU_HideMon, BTLV_SCU_ShowMon, BTLV_SCU_StartPosCueEffect, BTLV_SCU_IsPosCueEffectDone, BTLV_SCU_StartMonFormChange, BTLV_SCU_IsMonFormChangeDone, BTLV_SCU_TaskMonFormChange, BTLV_SCU_StartMonGraphicSwapFrom, BTLV_SCU_StartMonGraphicSwap, BTLV_SCU_IsMonGraphicSwapDone, BTLV_SCU_TaskMonGraphicSwap, BTLV_SCU_InitMsgWinFade, BTLV_SCU_StartMsgWinFadeOut, BTLV_SCU_StartMsgWinFadeIn, BTLV_SCU_UpdateMsgWinFade, BTLV_SCU_StartMsgWinFadeOutTask, BTLV_SCU_IsMsgWinFadeOutTaskDone, BTLV_SCU_TaskMsgWinFadeOut, BTLV_SCU_InitMonSlots, BTLV_SCU_ResetMonSlots, BTLV_SCU_InitMonSlot, BTLV_SCU_ResetMonSlot, BTLV_SCU_HideMonSlot, BTLV_SCU_ShowMonSlot, BTLV_SCU_GetNamePlateSide, BTLV_SCU_StartNamePlate, BTLV_SCU_ProcNamePlateAt, BTLV_SCU_HideNamePlateAt, BTLV_SCU_IsNamePlateHiddenAt, BTLV_SCU_RefreshNamePlateAt, BTLV_SCU_ProcNamePlateMosaicAt, BTLV_SCU_InitNamePlates, BTLV_SCU_FreeNamePlates, BTLV_SCU_PrepareNamePlate, BTLV_SCU_ProcNamePlate, BTLV_SCU_DrawNamePlate, BTLV_SCU_HideNamePlate, BTLV_SCU_IsNamePlateHidden, BTLV_SCU_RefreshNamePlate, BTLV_SCU_ProcNamePlateMosaic, BTLV_SCU_GetBallStates, BTLV_SCU_PrintWaitMessage, BTLV_SCU_UpdateWaitMessage, BTLV_SCU_NoOp, BTLV_SCU_StartFadeIn, BTLV_SCU_ClearWaitWindow, BTLV_SCU_GetWaitState, BTLV_SCU_StartBallWindowOpen, BTLV_SCU_UpdateBallWindowOpen, BTLV_SCU_StartBallWindowRefresh, BTLV_SCU_UpdateBallWindowRefresh, BTLV_SCU_StartBallWindowClose, BTLV_SCU_UpdateBallWindowClose, BTLV_SCU_StepBallWindowOpen, BTLV_SCU_StepBallWindowRefresh, BTLV_SCU_StepBallWindowClose
+ * function: BTLV_SCU_PlaySeUnlessMainStep, BTLV_SCU_InitMessage, BTLV_SCU_AppendMessageArg, BTLV_SCU_SetMessageParam, BTLV_SCU_Create, BTLV_SCU_SetupDisplay, BTLV_SCU_LoadArcTiles, BTLV_SCU_Delete, BTLV_SCU_ReloadGraphics, BTLV_SCU_IsFadeDone, BTLV_SCU_StartEntryScene, BTLV_SCU_RunProc, BTLV_SCU_StartBrightnessFade, BTLV_SCU_ProcQuickEntry, BTLV_SCU_ProcQuickEntrySingle, BTLV_SCU_ProcQuickEntryDouble, BTLV_SCU_ProcQuickEntryTriple, BTLV_SCU_ProcEntrySingleWild, BTLV_SCU_GetEntryMessageId, BTLV_SCU_ProcEntrySingleTrainer, BTLV_SCU_ProcEntrySingleLink, BTLV_SCU_ProcEntryDoubleWild, BTLV_SCU_ProcEntryDoubleTrainerLocal, BTLV_SCU_ProcEntryDoubleTrainerComm, BTLV_SCU_ProcEntryDoubleLinkLocal, BTLV_SCU_ProcEntryDoubleLinkComm, BTLV_SCU_ProcEntryTriple, BTLV_SCU_ProcEntryTripleLink, BTLV_SCU_PhaseTrainerIntro, BTLV_SCU_PhaseTrainerIntroComm, BTLV_SCU_RunTrainerIntroOne, BTLV_SCU_RunTrainerIntroTwo, BTLV_SCU_PhaseOpponentSendOutSingle, BTLV_SCU_PhaseOpponentSendOutDouble, BTLV_SCU_RunOpponentSendOutDoubleOneTrainer, BTLV_SCU_RunOpponentSendOutDoubleTwoTrainers, BTLV_SCU_PhaseOpponentSendOutTriple, BTLV_SCU_PhaseOwnSendOutSingle, BTLV_SCU_PhaseOwnSendOutDouble, BTLV_SCU_RunOwnSendOutDoubleSolo, BTLV_SCU_RunOwnSendOutDoublePartner, BTLV_SCU_PhaseOwnSendOutTriple, BTLV_SCU_GetSendOutMessageId, BTLV_SCU_PrintMessageInstant, BTLV_SCU_StartMessage, BTLV_SCU_ConsumeMessageEnded, BTLV_SCU_UpdateMessage, BTLV_SCU_StartWazaEffect, BTLV_SCU_ProcWazaEffect, BTLV_SCU_RunWazaProc, BTLV_SCU_StartMonDamageAnim, BTLV_SCU_IsMonDamageAnimDone, BTLV_SCU_StartMonMotion, BTLV_SCU_IsMonMotionDone, BTLV_SCU_StartMonExit, BTLV_SCU_IsMonExitDone, BTLV_SCU_LoadAndShowMon, BTLV_SCU_IsMonLoadDone, BTLV_SCU_StartMonWithdraw, BTLV_SCU_IsMonWithdrawDone, BTLV_SCU_TaskMonWithdraw, BTLV_SCU_StartMonSendOut, BTLV_SCU_IsMonSendOutDone, BTLV_SCU_TaskMonSendOut, BTLV_SCU_StartHpGaugeUpdate, BTLV_SCU_IsHpGaugeIdle, BTLV_SCU_HideMonPair, BTLV_SCU_ShowMonPair, BTLV_SCU_HideMon, BTLV_SCU_ShowMon, BTLV_SCU_StartPosCueEffect, BTLV_SCU_IsPosCueEffectDone, BTLV_SCU_StartMonFormChange, BTLV_SCU_IsMonFormChangeDone, BTLV_SCU_TaskMonFormChange, BTLV_SCU_StartMonGraphicSwapFrom, BTLV_SCU_StartMonGraphicSwap, BTLV_SCU_IsMonGraphicSwapDone, BTLV_SCU_TaskMonGraphicSwap, BTLV_SCU_InitMsgWinFade, BTLV_SCU_StartMsgWinFadeOut, BTLV_SCU_StartMsgWinFadeIn, BTLV_SCU_UpdateMsgWinFade, BTLV_SCU_StartMsgWinFadeOutTask, BTLV_SCU_IsMsgWinFadeOutTaskDone, BTLV_SCU_TaskMsgWinFadeOut, BTLV_SCU_InitMonSlots, BTLV_SCU_ResetMonSlots, BTLV_SCU_InitMonSlot, BTLV_SCU_ResetMonSlot, BTLV_SCU_HideMonSlot, BTLV_SCU_ShowMonSlot, BTLV_SCU_GetAbilityPlateSide, BTLV_SCU_StartAbilityPlate, BTLV_SCU_ProcAbilityPlateAt, BTLV_SCU_HideAbilityPlateAt, BTLV_SCU_IsAbilityPlateHiddenAt, BTLV_SCU_RefreshAbilityPlateAt, BTLV_SCU_ProcAbilityPlateMosaicAt, BTLV_SCU_InitAbilityPlates, BTLV_SCU_FreeAbilityPlates, BTLV_SCU_PrepareAbilityPlate, BTLV_SCU_ProcAbilityPlate, BTLV_SCU_DrawAbilityPlate, BTLV_SCU_HideAbilityPlate, BTLV_SCU_IsAbilityPlateHidden, BTLV_SCU_RefreshAbilityPlate, BTLV_SCU_ProcAbilityPlateMosaic, BTLV_SCU_GetBallStates, BTLV_SCU_PrintWaitMessage, BTLV_SCU_UpdateWaitMessage, BTLV_SCU_NoOp, BTLV_SCU_StartFadeIn, BTLV_SCU_ClearWaitWindow, BTLV_SCU_GetWaitState, BTLV_SCU_StartBallWindowOpen, BTLV_SCU_UpdateBallWindowOpen, BTLV_SCU_StartBallWindowRefresh, BTLV_SCU_UpdateBallWindowRefresh, BTLV_SCU_StartBallWindowClose, BTLV_SCU_UpdateBallWindowClose, BTLV_SCU_StepBallWindowOpen, BTLV_SCU_StepBallWindowRefresh, BTLV_SCU_StepBallWindowClose
  * address:  0x021EAF00
  * region:   ov093
  * compiler: dsi/1.1p1
@@ -13,7 +13,7 @@
  * Merged by tools/restructure.py from the src/matched files of these functions.
  *
  * symbols:
- *   BTL_CLIENT_IsMainStepActive  0x021CD9E0  thumb  ov093
+ *   BTL_CLIENT_IsRemoteStepActive  0x021CD9E0  thumb  ov093
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb  arm9
  *   GFL_HEAP_Alloc  0x02030734  arm    arm9
  *   gBtlvScuFileName     0x021F3AD0  data   a4
@@ -455,22 +455,22 @@ void BTLV_SCU_InitMonSlot(BtlvScuMonSlot *slot, BtlvScu *owner, u8 slotIdx);
 void BTLV_SCU_ResetMonSlot(BtlvScuMonSlot *slot);
 void BTLV_SCU_HideMonSlot(BtlvScuMonSlot *slot);
 void BTLV_SCU_ShowMonSlot(BtlvScuMonSlot *slot);
-BtlvScuPlateSide BTLV_SCU_GetNamePlateSide(struct BtlContext *ctx, u32 viewPos);
-void BTLV_SCU_StartNamePlate(BtlvScu *scu, u8 viewPos, int closeLater);
-int BTLV_SCU_ProcNamePlateAt(BtlvScu *scu, u32 viewPos);
-void BTLV_SCU_HideNamePlateAt(BtlvScu *scu, u32 viewPos);
-int BTLV_SCU_IsNamePlateHiddenAt(BtlvScu *scu, u32 viewPos);
-void BTLV_SCU_RefreshNamePlateAt(BtlvScu *scu, u8 viewPos);
-int BTLV_SCU_ProcNamePlateMosaicAt(BtlvScu *scu, u32 viewPos);
-void BTLV_SCU_InitNamePlates(BtlvScu *scu, u32 tile);
-void BTLV_SCU_FreeNamePlates(BtlvScu *scu);
-void BTLV_SCU_PrepareNamePlate(BtlvScuNamePlate *plate, u8 viewPos, int closeLater);
-int BTLV_SCU_ProcNamePlate(BtlvScuNamePlate *plate);
-void BTLV_SCU_DrawNamePlate(BtlvScuNamePlate *plate);
-void BTLV_SCU_HideNamePlate(BtlvScuNamePlate *plate);
-int BTLV_SCU_IsNamePlateHidden(BtlvScuNamePlate *plate);
-void BTLV_SCU_RefreshNamePlate(BtlvScuNamePlate *plate, u8 viewPos);
-int BTLV_SCU_ProcNamePlateMosaic(BtlvScuNamePlate *plate);
+BtlvScuPlateSide BTLV_SCU_GetAbilityPlateSide(struct BtlContext *ctx, u32 viewPos);
+void BTLV_SCU_StartAbilityPlate(BtlvScu *scu, u8 viewPos, int closeLater);
+int BTLV_SCU_ProcAbilityPlateAt(BtlvScu *scu, u32 viewPos);
+void BTLV_SCU_HideAbilityPlateAt(BtlvScu *scu, u32 viewPos);
+int BTLV_SCU_IsAbilityPlateHiddenAt(BtlvScu *scu, u32 viewPos);
+void BTLV_SCU_RefreshAbilityPlateAt(BtlvScu *scu, u8 viewPos);
+int BTLV_SCU_ProcAbilityPlateMosaicAt(BtlvScu *scu, u32 viewPos);
+void BTLV_SCU_InitAbilityPlates(BtlvScu *scu, u32 tile);
+void BTLV_SCU_FreeAbilityPlates(BtlvScu *scu);
+void BTLV_SCU_PrepareAbilityPlate(BtlvScuAbilityPlate *plate, u8 viewPos, int closeLater);
+int BTLV_SCU_ProcAbilityPlate(BtlvScuAbilityPlate *plate);
+void BTLV_SCU_DrawAbilityPlate(BtlvScuAbilityPlate *plate);
+void BTLV_SCU_HideAbilityPlate(BtlvScuAbilityPlate *plate);
+int BTLV_SCU_IsAbilityPlateHidden(BtlvScuAbilityPlate *plate);
+void BTLV_SCU_RefreshAbilityPlate(BtlvScuAbilityPlate *plate, u8 viewPos);
+int BTLV_SCU_ProcAbilityPlateMosaic(BtlvScuAbilityPlate *plate);
 void BTLV_SCU_GetBallStates(BtlvScu *scu, u32 *outStates, u32 clientA, u32 clientB, u32 sideFlag);
 void BTLV_SCU_PrintWaitMessage(BtlvScu *scu);
 int BTLV_SCU_UpdateWaitMessage(BtlvScu *scu);
@@ -518,7 +518,7 @@ extern int (*const gBtlvScuDoubleLinkCommPhases[])(BtlvScu *, int *);
 
 void BTLV_SCU_PlaySeUnlessMainStep(struct BtlvCore *core, int seNo)
 {
-    if (BTL_CLIENT_IsMainStepActive(core->client) == 0)
+    if (BTL_CLIENT_IsRemoteStepActive(core->client) == 0)
         GFL_USE_PlaySeDefaultVolume(seNo);
 }
 
@@ -631,7 +631,7 @@ void BTLV_SCU_SetupDisplay(BtlvScu *scu)
     scu->nameWinChars = (struct CharBuf *)BMP_WIN_GetBmp(scu->nameWin);
     BTLV_SCU_InitMsgWinFade(&scu->slide, scu->msgWin);
     BTLV_SCU_InitMonSlots(scu);
-    BTLV_SCU_InitNamePlates(scu, scu->msgTile);
+    BTLV_SCU_InitAbilityPlates(scu, scu->msgTile);
     BG_SYS_PushTile(1);
     BG_SYS_PushTile(2);
     BG_SYS_PushTile(3);
@@ -659,7 +659,7 @@ u16 BTLV_SCU_LoadArcTiles(BtlvScu *scu, u32 arcId, u32 fileId, u32 layer)
 
 void BTLV_SCU_Delete(BtlvScu *scu)
 {
-    BTLV_SCU_FreeNamePlates(scu);
+    BTLV_SCU_FreeAbilityPlates(scu);
     BTLV_SCU_ResetMonSlots(scu);
     if (scu->nameWin != 0) {
         BMP_WIN_Delete(scu->nameWin);
@@ -2781,7 +2781,7 @@ void BTLV_SCU_ShowMonSlot(BtlvScuMonSlot *slot)
  * into a boolean and lays the one first (bne). See
  * docs/idioms/a-flag-ternary-over-enum-constants-keeps-the-bne-to-one-polarity.md.
  */
-BtlvScuPlateSide BTLV_SCU_GetNamePlateSide(struct BtlContext *ctx, u32 viewPos)
+BtlvScuPlateSide BTLV_SCU_GetAbilityPlateSide(struct BtlContext *ctx, u32 viewPos)
 {
     if (BTL_MAIN_IsLocalSide((struct BtlMain *)ctx, BTL_MAIN_GetPosParity(viewPos)) != 0)
         return BTLV_SCU_PLATE_LOCAL;
@@ -2791,30 +2791,30 @@ BtlvScuPlateSide BTLV_SCU_GetNamePlateSide(struct BtlContext *ctx, u32 viewPos)
 
 
 /* Shows the name plate of the monster at a view position. */
-void BTLV_SCU_StartNamePlate(BtlvScu *scu, u8 viewPos, int closeLater)
+void BTLV_SCU_StartAbilityPlate(BtlvScu *scu, u8 viewPos, int closeLater)
 {
-    int side = BTLV_SCU_GetNamePlateSide(scu->context, viewPos);
+    int side = BTLV_SCU_GetAbilityPlateSide(scu->context, viewPos);
     if (side == 0)
         BTLV_EFFECT_TimerSetVisible(0, 0, 0);
     BTLV_EFFECT_ResumeVmWait();
-    BTLV_SCU_PrepareNamePlate(&scu->namePlates[side], viewPos, closeLater);
+    BTLV_SCU_PrepareAbilityPlate(&scu->namePlates[side], viewPos, closeLater);
 }
 
 
 
 /* Steps the slide-in of the name plate of a view position. */
-int BTLV_SCU_ProcNamePlateAt(BtlvScu *scu, u32 viewPos)
+int BTLV_SCU_ProcAbilityPlateAt(BtlvScu *scu, u32 viewPos)
 {
-    return BTLV_SCU_ProcNamePlate(&scu->namePlates[BTLV_SCU_GetNamePlateSide(scu->context, viewPos)]);
+    return BTLV_SCU_ProcAbilityPlate(&scu->namePlates[BTLV_SCU_GetAbilityPlateSide(scu->context, viewPos)]);
 }
 
 
 
 /* Starts hiding the name plate of a view position. */
-void BTLV_SCU_HideNamePlateAt(BtlvScu *scu, u32 viewPos)
+void BTLV_SCU_HideAbilityPlateAt(BtlvScu *scu, u32 viewPos)
 {
-    u8 side = BTLV_SCU_GetNamePlateSide(scu->context, viewPos);
-    BTLV_SCU_HideNamePlate(&scu->namePlates[side]);
+    u8 side = BTLV_SCU_GetAbilityPlateSide(scu->context, viewPos);
+    BTLV_SCU_HideAbilityPlate(&scu->namePlates[side]);
     if (side == 0)
         BTLV_EFFECT_TimerSetVisible(0, 1, 0);
 }
@@ -2822,32 +2822,32 @@ void BTLV_SCU_HideNamePlateAt(BtlvScu *scu, u32 viewPos)
 
 
 /* Checks the name plate of a view position (always 1). */
-int BTLV_SCU_IsNamePlateHiddenAt(BtlvScu *scu, u32 viewPos)
+int BTLV_SCU_IsAbilityPlateHiddenAt(BtlvScu *scu, u32 viewPos)
 {
-    u8 side = BTLV_SCU_GetNamePlateSide(scu->context, viewPos);
-    return BTLV_SCU_IsNamePlateHidden(&scu->namePlates[side]);
+    u8 side = BTLV_SCU_GetAbilityPlateSide(scu->context, viewPos);
+    return BTLV_SCU_IsAbilityPlateHidden(&scu->namePlates[side]);
 }
 
 
 
 /* Redraws the name plate of a view position for its current monster. */
-void BTLV_SCU_RefreshNamePlateAt(BtlvScu *scu, u8 viewPos)
+void BTLV_SCU_RefreshAbilityPlateAt(BtlvScu *scu, u8 viewPos)
 {
-    BTLV_SCU_RefreshNamePlate(&scu->namePlates[BTLV_SCU_GetNamePlateSide(scu->context, viewPos)], viewPos);
+    BTLV_SCU_RefreshAbilityPlate(&scu->namePlates[BTLV_SCU_GetAbilityPlateSide(scu->context, viewPos)], viewPos);
 }
 
 
 
 /* Steps the mosaic change of the name plate of a view position. */
-int BTLV_SCU_ProcNamePlateMosaicAt(BtlvScu *scu, u32 viewPos)
+int BTLV_SCU_ProcAbilityPlateMosaicAt(BtlvScu *scu, u32 viewPos)
 {
-    return BTLV_SCU_ProcNamePlateMosaic(&scu->namePlates[BTLV_SCU_GetNamePlateSide(scu->context, viewPos)]);
+    return BTLV_SCU_ProcAbilityPlateMosaic(&scu->namePlates[BTLV_SCU_GetAbilityPlateSide(scu->context, viewPos)]);
 }
 
 
 
 /* Loads the plate graphics and creates the two name plates. */
-void BTLV_SCU_InitNamePlates(BtlvScu *scu, u32 tile)
+void BTLV_SCU_InitAbilityPlates(BtlvScu *scu, u32 tile)
 {
     u32 i;
     scu->nameGfxFile = ARC_UTIL_LoadBgCharDataFromArchive((u32)0xb, (u32)0xd5, (u32)0, (&scu->nameGfx), scu->heapId);
@@ -2857,7 +2857,7 @@ void BTLV_SCU_InitNamePlates(BtlvScu *scu, u32 tile)
         scu->namePlates[i].bgPlane = (i == 0) ? 2 : 3;
         scu->namePlates[i].templatePixels = scu->nameGfx->pixels + i * 0x900;
         scu->namePlates[i].bmp = BMP_Create(0x12, 4, 0x20, scu->heapId);
-        scu->namePlates[i].speciesId = 0;
+        scu->namePlates[i].abilityId = 0;
         scu->namePlates[i].pokeId = 0x1f;
         scu->namePlates[i].tile = tile + i * 0x48;
         scu->namePlates[i].isShown = 0;
@@ -2867,7 +2867,7 @@ void BTLV_SCU_InitNamePlates(BtlvScu *scu, u32 tile)
 
 
 /* Frees the plate bitmaps and the plate graphics. */
-void BTLV_SCU_FreeNamePlates(BtlvScu *scu)
+void BTLV_SCU_FreeAbilityPlates(BtlvScu *scu)
 {
     u32 i;
     for (i = 0; i < 2; i++) {
@@ -2891,28 +2891,28 @@ void BTLV_SCU_FreeNamePlates(BtlvScu *scu)
  *           spill store to the front of the prologue; closeLater is int, cast (u8)
  *           at the bitfield store.
  */
-void BTLV_SCU_PrepareNamePlate(BtlvScuNamePlate *plate, u8 viewPos, int closeLater)
+void BTLV_SCU_PrepareAbilityPlate(BtlvScuAbilityPlate *plate, u8 viewPos, int closeLater)
 {
     struct BtlPokeParam *mon;
-    u16 speciesId;
+    u16 abilityId;
     u8 pokeId;
     mon = (struct BtlPokeParam *)BTL_SIDE_GetPokeAtPos((struct BtlMain **)plate->scu->monTable, viewPos);
-    speciesId = BTL_POKEPARAM_GetValue(mon, 0x10);
+    abilityId = BTL_POKEPARAM_GetValue(mon, 0x10);
     pokeId = BTL_POKEPARAM_GetPokeId(mon);
     if (plate->isShown) {
         if (pokeId == plate->pokeId) {
             return;
         }
-        BTLV_SCU_HideNamePlate(plate);
+        BTLV_SCU_HideAbilityPlate(plate);
     }
-    if (speciesId != plate->speciesId || pokeId != plate->pokeId) {
-        plate->speciesId = speciesId;
+    if (abilityId != plate->abilityId || pokeId != plate->pokeId) {
+        plate->abilityId = abilityId;
         plate->pokeId = pokeId;
-        BTLV_SCU_DrawNamePlate(plate);
+        BTLV_SCU_DrawAbilityPlate(plate);
     }
     plate->closeRequested = (u8)closeLater;
     plate->phase = 0;
-    BTLV_EFFECT_SetPokeEffectValue(viewPos, speciesId);
+    BTLV_EFFECT_SetPokeEffectValue(viewPos, abilityId);
 }
 
 
@@ -2922,7 +2922,7 @@ void BTLV_SCU_PrepareNamePlate(BtlvScuNamePlate *plate, u8 viewPos, int closeLat
  * rows, holds until a close is requested, then fades the palette. Returns 1
  * when it waits or is done.
  */
-int BTLV_SCU_ProcNamePlate(BtlvScuNamePlate *plate)
+int BTLV_SCU_ProcAbilityPlate(BtlvScuAbilityPlate *plate)
 {
     u32 i;
     u8 *src;
@@ -2997,9 +2997,9 @@ int BTLV_SCU_ProcNamePlate(BtlvScuNamePlate *plate)
 
 /* Draws the text of a plate: the template, then one or two lines of message 0x67. */
 /* Space between the nickname and the species name on a two-line name plate. */
-#define BTLV_SCU_NAME_PLATE_NAME_GAP PM_LANG_EU(8, 12, 12, 12, 12)
+#define BTLV_SCU_ABILITY_PLATE_LINE_GAP PM_LANG_EU(8, 12, 12, 12, 12)
 
-void BTLV_SCU_DrawNamePlate(BtlvScuNamePlate *plate)
+void BTLV_SCU_DrawAbilityPlate(BtlvScuAbilityPlate *plate)
 {
     BtlvScu *scu;
     u32 size;
@@ -3018,10 +3018,10 @@ void BTLV_SCU_DrawNamePlate(BtlvScuNamePlate *plate)
     pixels = BMP_GetPixels(plate->bmp);
     MIi_CpuCopy32(plate->scu->nameGfx->pixels + plate->sideIdx * 0x900, pixels, size);
     GF_FONT_SetTextColor(1, 2, 0);
-    BTL_MSG_FormatArgs(scu->wordBuf0, 0x67, 2, plate->pokeId, plate->speciesId);
+    BTL_MSG_FormatArgs(scu->wordBuf0, 0x67, 2, plate->pokeId, plate->abilityId);
     if ((u8)PRINTSYS_MeasureLineWidths((struct Strbuf *)scu->wordBuf0, scu->fontSub, 0, widths, 2) > 1) {
         width = widths[0];
-        edge = width + BTLV_SCU_NAME_PLATE_NAME_GAP;
+        edge = width + BTLV_SCU_ABILITY_PLATE_LINE_GAP;
         right = 0x84 - widths[1];
         gap = edge - right;
         if (gap < 12) {
@@ -3049,7 +3049,7 @@ void BTLV_SCU_DrawNamePlate(BtlvScuNamePlate *plate)
 
 
 /* Scrolls the plate back out and marks it hidden. */
-void BTLV_SCU_HideNamePlate(BtlvScuNamePlate *plate)
+void BTLV_SCU_HideAbilityPlate(BtlvScuAbilityPlate *plate)
 {
     if (plate->sideIdx == 0)
         BG_SYS_ChangeScrollImmediate(plate->bgPlane, 0, 0x90);
@@ -3061,26 +3061,26 @@ void BTLV_SCU_HideNamePlate(BtlvScuNamePlate *plate)
 
 
 /* Returns the constant 1 (movs r0, #1). */
-int BTLV_SCU_IsNamePlateHidden(BtlvScuNamePlate *plate) { return 1; }
+int BTLV_SCU_IsAbilityPlateHidden(BtlvScuAbilityPlate *plate) { return 1; }
 
 
 
 /* Redraws the plate when the monster at the view position changed. */
-void BTLV_SCU_RefreshNamePlate(BtlvScuNamePlate *plate, u8 viewPos)
+void BTLV_SCU_RefreshAbilityPlate(BtlvScuAbilityPlate *plate, u8 viewPos)
 {
     struct BtlPokeParam *mon;
-    u16 speciesId;
+    u16 abilityId;
     u8 pokeId;
     mon = (struct BtlPokeParam *)BTL_SIDE_GetPokeAtPos((struct BtlMain **)plate->scu->monTable, viewPos);
-    speciesId = BTL_POKEPARAM_GetValue(mon, 0x10);
+    abilityId = BTL_POKEPARAM_GetValue(mon, 0x10);
     pokeId = BTL_POKEPARAM_GetPokeId(mon);
-    if (speciesId != plate->speciesId || pokeId != plate->pokeId) {
+    if (abilityId != plate->abilityId || pokeId != plate->pokeId) {
         plate->pokeId = pokeId;
-        plate->speciesId = speciesId;
-        BTLV_SCU_DrawNamePlate(plate);
+        plate->abilityId = abilityId;
+        BTLV_SCU_DrawAbilityPlate(plate);
     }
     plate->phase = 0;
-    BTLV_EFFECT_SetPokeEffectValue(viewPos, speciesId);
+    BTLV_EFFECT_SetPokeEffectValue(viewPos, abilityId);
 }
 
 
@@ -3102,7 +3102,7 @@ static inline void G2_BG3Mosaic(int enable)
 
 
 /* Plate mosaic procedure: ramps the mosaic up, reloads the pixels, ramps it down. Returns 1 when done. */
-int BTLV_SCU_ProcNamePlateMosaic(BtlvScuNamePlate *plate)
+int BTLV_SCU_ProcAbilityPlateMosaic(BtlvScuAbilityPlate *plate)
 {
     u8 level;
     switch (plate->phase) {

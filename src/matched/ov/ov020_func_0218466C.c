@@ -14,7 +14,7 @@
  *   GAME_DATA_GetBgmInfo  0x02012A30  thumb
  *   FIELD_SOUND_SYSTEM_PostZoneBgmReplace  0x02029D44  thumb
  *   FIELD_SOUND_SYSTEM_PostFadeIn  0x02029D7C  thumb
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   EVENT_MAPCHANGE_CreateChangeFieldEvent  0x02184360  thumb  ov020
  *   FIELDMAP_GetPlaceName  0x02188D20  thumb  ov021
  *   FIELD_PLACE_NAME_OnZoneChange  0x021BC550  thumb  ov021
@@ -30,7 +30,7 @@ typedef short s16;
 struct BigObj;
 extern unsigned int GAME_DATA_GetBgmInfo(const struct BigObj *a);
 struct Evt;
-extern void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+extern void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 typedef unsigned int   u32;
 extern void FIELD_SOUND_SYSTEM_PostZoneBgmReplace(u32 a, u32 b, u16 c, u8 d);
@@ -55,7 +55,7 @@ int EVENT_MAPCHANGE_FadeDelayedEvent(int ctx, int *state, u8 *p)
 
     switch (*state) {
     case 0:
-        GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)x, (void *)z));
+        GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)x, (void *)z));
         (*state)++;
         break;
     case 8:

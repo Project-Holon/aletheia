@@ -1,5 +1,5 @@
 /*
- * function: GSYNC_MENU_PrintMessageNoStream
+ * function: GSYNC_MENU_PrintStreamMessage
  * address: 0x021D4FAC
  * packet: pkt_ov123_021D4FAC
  * region: ov123
@@ -15,4 +15,4 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern void GSYNC_MENU_PrintMessage(char *,int,int);
-void GSYNC_MENU_PrintMessageNoStream(char *p) { GSYNC_MENU_PrintMessage(p,4,1); }
+void GSYNC_MENU_PrintStreamMessage(char *p) { GSYNC_MENU_PrintMessage(p,4,1); }

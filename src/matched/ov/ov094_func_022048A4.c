@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_PaletteFlashTaskMain
+ * function: BTLV_INPUT_CursorHeightTaskMain
  * address:  0x022048A4
  * packet:   pkt_ov094_022048A4
  * region:   ov094
@@ -37,7 +37,7 @@ struct Vec2;
 extern void CLACT_AddActorSurfacePos(struct Obj *p, const struct Vec2 *delta, u32 which);
 extern void BTLV_INPUT_DeleteTask(char *p, void *q);
 
-void BTLV_INPUT_PaletteFlashTaskMain(int a0, Ctx *c)
+void BTLV_INPUT_CursorHeightTaskMain(int a0, Ctx *c)
 {
     int k;
     int changed = 0;

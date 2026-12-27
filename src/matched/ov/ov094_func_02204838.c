@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_StartPaletteFlashTask
+ * function: BTLV_INPUT_StartCursorHeightTask
  * address:  0x02204838
  * packet:   pkt_ov094_02204838
  * region:   ov094
@@ -13,8 +13,8 @@
  *   d_0220AEB0     0x0220AEB0  data   ov094  a1
  *   func_02030734  0x02030734  arm
  *   func_02030DA8  0x02030DA8  arm
- *   BTLV_INPUT_PaletteFlashTaskMain  0x022048A4  thumb  ov094
- *   BTLV_INPUT_PaletteFlashTaskEnd  0x02204940  thumb  ov094
+ *   BTLV_INPUT_CursorHeightTaskMain  0x022048A4  thumb  ov094
+ *   BTLV_INPUT_CursorHeightTaskEnd  0x02204940  thumb  ov094
  *   BTLV_INPUT_RegisterTask  0x0220684C  thumb  ov094
  */
 typedef unsigned short u16;
@@ -39,17 +39,17 @@ extern const char d_0220AEB0[];
 extern void *func_02030734(u32 heapId, u32 size, int clear, const char *site, u16 tag);
 extern void *func_02030DA8(void *a0, void *callback, void *ctx, int a3);
 struct Ctx;
-extern void BTLV_INPUT_PaletteFlashTaskMain(int a0, struct Ctx *c);
-extern void BTLV_INPUT_PaletteFlashTaskEnd(void *h);
+extern void BTLV_INPUT_CursorHeightTaskMain(int a0, struct Ctx *c);
+extern void BTLV_INPUT_CursorHeightTaskEnd(void *h);
 extern void BTLV_INPUT_RegisterTask(char *p, int a, int b);
 
-void BTLV_INPUT_StartPaletteFlashTask(Main *m, int a1)
+void BTLV_INPUT_StartCursorHeightTask(Main *m, int a1)
 {
     Obj *o;
 
     o = func_02030734((u16)((m->h240 & 0x7fff) | 0x8000), 8, 0, d_0220AEB0, 0xcc9);
     o->main = m;
     o->f4 = a1;
-    BTLV_INPUT_RegisterTask((char *)m, (int)func_02030DA8(m->f0, (void *)BTLV_INPUT_PaletteFlashTaskMain, o, 0), (int)BTLV_INPUT_PaletteFlashTaskEnd);
+    BTLV_INPUT_RegisterTask((char *)m, (int)func_02030DA8(m->f0, (void *)BTLV_INPUT_CursorHeightTaskMain, o, 0), (int)BTLV_INPUT_CursorHeightTaskEnd);
     m->st = m->st + 1;
 }

@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_COMMAND_GetHeaderSize",
+   "name": "GFL_NET_COMMAND_CheckDestMask",
    "address": "0x0203A634",
    "kind": "game",
    "region": "arm9",

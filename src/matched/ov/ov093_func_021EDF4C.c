@@ -1,5 +1,5 @@
 /*
- * function: BTLV_SCU_HideNamePlate
+ * function: BTLV_SCU_HideAbilityPlate
  * address:  0x021EDF4C
  * packet:   pkt_ov093_021EDF4C
  * region:   ov093
@@ -22,7 +22,7 @@ struct W {
 };
 typedef unsigned int   u32;
 extern void BG_SYS_ChangeScrollImmediate(u32 layer, u32 a, u32 b);
-void BTLV_SCU_HideNamePlate(struct W *w)
+void BTLV_SCU_HideAbilityPlate(struct W *w)
 {
     if (w->fa == 0)
         BG_SYS_ChangeScrollImmediate(w->fb, 0, 0x90);

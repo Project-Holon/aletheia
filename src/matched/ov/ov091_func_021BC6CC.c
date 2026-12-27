@@ -37,7 +37,7 @@
  *   WORDSET_Delete 0x0201ED04 thumb
  *   PRINTSYS_QUE_IsExistTarget 0x0201C6C4 thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   POKE_TOOL_GetLevelUpMove 0x02018328 thumb
  *   SHINKA_CHECK_CheckEvolution 0x0201B2B0 thumb
  *   PLIST_MESSAGE_CloseWindow 0x021BB7A4 thumb ov091
@@ -90,7 +90,7 @@ extern int TOUCHPANEL_GetTrg(void);
 extern void GFL_USE_PlaySeDefaultVolume(u32);
 extern void BMP_FillRect(struct Bmp *b, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6);
 extern void BMP_WIN_ClearScreen(struct Descriptor *d);
-extern void BMP_MENUWORK_DrawWindowBorder(void *desc, u32 kind);
+extern void BMP_MENUWORK_ClearWindowBorder(void *desc, u32 kind);
 extern u32 BMP_WIN_Delete(struct Descriptor *d);
 extern u16 POKE_TOOL_GetLevelUpMove(void *p, u32 *idx, u32 heap);
 extern void PLIST_MESSAGE_CloseWindow(void *p, u32 *s);
@@ -171,7 +171,7 @@ void PLIST_MENU_UpdateLevelUp(u8 *p)
         } break;
     case 5:
         if((KEY_GetTrg()&1)||(KEY_GetTrg()&2)||TOUCHPANEL_GetTrg()==1) {
-            p[0xe]=6; GFL_USE_PlaySeDefaultVolume(0x547); BMP_WIN_ClearScreen((struct Descriptor *)W(0x130)); BMP_MENUWORK_DrawWindowBorder((void *)W(0x130),1); BMP_WIN_Delete((struct Descriptor *)W(0x130)); W(0x130)=0;
+            p[0xe]=6; GFL_USE_PlaySeDefaultVolume(0x547); BMP_WIN_ClearScreen((struct Descriptor *)W(0x130)); BMP_MENUWORK_ClearWindowBorder((void *)W(0x130),1); BMP_WIN_Delete((struct Descriptor *)W(0x130)); W(0x130)=0;
         } break;
     case 6:
         result=POKE_TOOL_GetLevelUpMove((void *)W(0x38),(u32 *)(S+0x50),H(0)); PLIST_MESSAGE_CloseWindow(p,(u32 *)W(0x150));

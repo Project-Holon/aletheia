@@ -312,7 +312,7 @@
   {"name": "scReportAddIntValue", "black_address": "0x021DFDFC", "white_address": "0x021DFE1C", "size": 12, "diff": "constant", "source": "src/game/ov175/scimain.c", "version_switch": false, "status": "EXACT"},
   {"name": "scReportAddByteValue", "black_address": "0x021DFE08", "white_address": "0x021DFE28", "size": 12, "diff": "constant", "source": "src/game/ov175/scimain.c", "version_switch": false, "status": "EXACT"},
   {"name": "scDestroyReport", "black_address": "0x021DFE14", "white_address": "0x021DFE34", "size": 12, "diff": "constant", "source": "src/game/ov175/scimain.c", "version_switch": false, "status": "EXACT"},
-  {"name": "scCleanupServiceUrl", "black_address": "0x021DFE20", "white_address": "0x021DFE40", "size": 12, "diff": "constant", "source": "src/game/ov175/scimain.c", "version_switch": false, "status": "EXACT"},
+  {"name": "scGetServiceUrl", "black_address": "0x021DFE20", "white_address": "0x021DFE40", "size": 12, "diff": "constant", "source": "src/game/ov175/scimain.c", "version_switch": false, "status": "EXACT"},
   {"name": "sciCreateReport", "black_address": "0x021DFE2C", "white_address": "0x021DFE4C", "size": 260, "diff": "constant", "source": "src/game/ov175/scireport.c", "version_switch": false, "status": "EXACT"},
   {"name": "sciDestroyReport", "black_address": "0x021DFF30", "white_address": "0x021DFF50", "size": 72, "diff": "same", "source": "src/game/ov175/scireport.c", "version_switch": false, "status": "EXACT"},
   {"name": "sciReportSetPlayerConnectionId", "black_address": "0x021DFF78", "white_address": "0x021DFF98", "size": 40, "diff": "same", "source": "src/game/ov175/scireport.c", "version_switch": false, "status": "EXACT"},

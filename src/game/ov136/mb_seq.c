@@ -42,7 +42,7 @@
  *   PROCSYS_Push 0x02031348 arm
  *   PROCSYS_Delete 0x0203133C arm
  *   PROCSYS_FreeProcWork 0x020315D4 arm
- *   GFL_HEAP_GetHeapHeadChecked 0x0203084C arm
+ *   GFL_HEAP_IsHeapValidChecked 0x0203084C arm
  *   GFL_HEAP_DeleteChecked 0x020306F0 arm
  *   PMSI_PARAM_IsEnabled 0x02024450 thumb
  *   MAIL_GetWriterName 0x02008F84 thumb
@@ -82,7 +82,7 @@
  *   PRINTSYS_PrintStreamGetState 0x0201CE30 thumb
  *   PRINTSYS_PrintStreamDelete 0x0201CE48 thumb
  *   APP_TASKMENU_UpdateMenu 0x02027974 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BG_SYS_SetGraphicsMode 0x0203FC28 arm
  *   BG_SYS_InitBgLayer 0x0203FCA0 arm
  *   BG_SYS_ClearSlot 0x020414EC arm
@@ -540,7 +540,7 @@ int MB_SEQ_ProcExit(void *procSys, void *state, void *unused, struct MailBoxProc
 {
     PROCSYS_Delete(p->procSys);
     PROCSYS_FreeProcWork(procSys);
-    GFL_HEAP_GetHeapHeadChecked(0x65);
+    GFL_HEAP_IsHeapValidChecked(0x65);
     GFL_HEAP_DeleteChecked(0x65);
     return 1;
 }
@@ -1243,7 +1243,7 @@ void MB_SEQ_ShowMessageWindow(struct MailBoxProc *p)
 
 void MB_SEQ_HideMessageWindow(struct MailBoxProc *p)
 {
-    BMP_MENUWORK_DrawWindowBorder(p->view->win[25], 2);
+    BMP_MENUWORK_ClearWindowBorder(p->view->win[25], 2);
     BG_SYS_MarkTileDirty(0);
 }
 

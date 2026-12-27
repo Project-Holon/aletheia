@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_POKEMON_FLD_GetMonTypeForTm
+ * function: SCRCMD_POKEMON_FLD_GetMonHiddenPowerType
  * address:  0x021B62C8
  * packet:   pkt_ov021_021B62C8
  * region:   ov021
@@ -31,7 +31,7 @@ extern int SCRCMD_PROC_GetPartyMember(void *a0, u32 a1, void **a2);
 extern u32 POKE_TOOL_CheckTmCompat(void *p, int v);
 extern u32 POKE_TOOL_GetHiddenPowerType(void *p);
 
-int SCRCMD_POKEMON_FLD_GetMonTypeForTm(void *a, void *b)
+int SCRCMD_POKEMON_FLD_GetMonHiddenPowerType(void *a, void *b)
 {
     u16 *p;
     u32 v;

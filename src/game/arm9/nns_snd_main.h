@@ -8,9 +8,9 @@
 #include "../types.h"
 #include "../arm9/nns_snd_arc_types.h"
 
-void NNSi_SndStrmStart(void *arg);
+void NNSi_SndStrmPostSleepCallback(void *arg);
 void NNSi_SndMainReset(void);
-void NNS_SndMain(void);
+void NNSi_SndCaptureMain(void);
 void NNSi_SndShutdown(void);
 void NNS_SndStartTimer(void);
 void NNSi_SndCaptureReset(void);

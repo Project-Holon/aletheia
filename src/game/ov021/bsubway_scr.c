@@ -1,7 +1,7 @@
 /*
  * file:     bsubway_scr.c
  * unit:     yes
- * function: BSUBWAY_SCR_ClearWorkPtr, BSUBWAY_SCR_CreateWork, BSUBWAY_SCR_DeleteWork, BSUBWAY_SCR_ChangeCommMultiMode, BSUBWAY_SCR_SaveRestPlayData, BSUBWAY_SCR_LoadMembers, BSUBWAY_SCR_SavePlayDataMembers, BSUBWAY_SCR_ResetPlayMode, BSUBWAY_SCR_SetLoseScore, BSUBWAY_SCR_AddBattlePoint, BSUBWAY_SCR_DrawTrainerNos, BSUBWAY_SCR_SetSelectedMembers, BSUBWAY_SCR_IsWinMax, BSUBWAY_SCR_SetClearScore, BSUBWAY_SCR_ClearStateBits, BSUBWAY_SCR_CreateRoundTrainers, BSUBWAY_SCR_GetTrainerObjCode, BSUBWAY_SCR_UpdateStageRank, BSUBWAY_SCR_LoadPartyCopy, BSUBWAY_SCR_GetParty, BSUBWAY_SCR_GetWinCount, BSUBWAY_SCR_SetWinCount, BSUBWAY_SCR_IncWinCount, BSUBWAY_SCR_ClearWinCount, BSUBWAY_SCR_SetWinCountFromRound, BSUBWAY_SCR_GetMemberNum, BSUBWAY_SCR_IsTrainerNoUsed, BSUBWAY_SCR_GetStageNo, BSUBWAY_SCR_SaveRecordParty, BSUBWAY_SCR_CreatePartners, BSUBWAY_SCR_PackBattleMon, BSUBWAY_SCR_SaveMemberParty, BSUBWAY_SCR_CmdCreateWork, BSUBWAY_SCR_CmdClearWorkPtr, BSUBWAY_SCR_CmdDeleteWork, BSUBWAY_SCR_CmdTool, BSUBWAY_SCR_WaitCommSend, BSUBWAY_SCR_WaitTimingSync, BSUBWAY_SCR_WaitCommEntryMenu, BSUBWAY_SCR_WaitCommEntryMenuSimple, BSUBWAY_SCR_WaitCommRecvEnd, BSUBWAY_SCR_CommShutdownMain, BSUBWAY_SCR_CreateCommShutdownTask, BSUBWAY_SCR_YesNoMenuMain, BSUBWAY_SCR_CreateYesNoMenuTask, BSUBWAY_SCR_CreateMarkerObjects, BSUBWAY_SCR_GetMmdlParam, BSUBWAY_SCR_IsNpcEntryAvailable, BSUBWAY_SCR_GetNpcEntryInfo, BSUBWAY_SCR_WaitBeginSave, BSUBWAY_SCR_GetRegulationNo, BSUBWAY_SCR_GetTrainNo, BSUBWAY_SCR_CreateBtlSetup, BSUBWAY_SCR_GetNameinEncounterWork, BSUBWAY_SCR_DrawTrainerNo, BSUBWAY_SCR_CreateTrainer, BSUBWAY_SCR_GetMonIv, BSUBWAY_SCR_CreatePartnerMons, BSUBWAY_SCR_Random
+ * function: BSUBWAY_SCR_ClearWorkPtr, BSUBWAY_SCR_CreateWork, BSUBWAY_SCR_DeleteWork, BSUBWAY_SCR_ChangeCommMultiMode, BSUBWAY_SCR_SaveRestPlayData, BSUBWAY_SCR_LoadMembers, BSUBWAY_SCR_SavePlayDataMembers, BSUBWAY_SCR_ResetPlayMode, BSUBWAY_SCR_SetLoseScore, BSUBWAY_SCR_AddBattlePoint, BSUBWAY_SCR_DrawTrainerNos, BSUBWAY_SCR_SetSelectedMembers, BSUBWAY_SCR_IsWinMax, BSUBWAY_SCR_SetClearScore, BSUBWAY_SCR_ClearStateBits, BSUBWAY_SCR_CreateRoundTrainers, BSUBWAY_SCR_GetTrainerObjCode, BSUBWAY_SCR_UpdateStageRank, BSUBWAY_SCR_CopyBattleBoxMembers, BSUBWAY_SCR_GetParty, BSUBWAY_SCR_GetWinCount, BSUBWAY_SCR_SetWinCount, BSUBWAY_SCR_IncWinCount, BSUBWAY_SCR_ClearWinCount, BSUBWAY_SCR_SetWinCountFromRound, BSUBWAY_SCR_GetMemberNum, BSUBWAY_SCR_IsTrainerNoUsed, BSUBWAY_SCR_GetStageNo, BSUBWAY_SCR_SaveRecordParty, BSUBWAY_SCR_CreatePartners, BSUBWAY_SCR_PackBattleMon, BSUBWAY_SCR_SaveMemberParty, BSUBWAY_SCR_CmdCreateWork, BSUBWAY_SCR_CmdClearWorkPtr, BSUBWAY_SCR_CmdDeleteWork, BSUBWAY_SCR_CmdTool, BSUBWAY_SCR_WaitCommSend, BSUBWAY_SCR_WaitTimingSync, BSUBWAY_SCR_WaitCommEntryMenu, BSUBWAY_SCR_WaitCommEntryMenuSimple, BSUBWAY_SCR_WaitCommRecvEnd, BSUBWAY_SCR_CommShutdownMain, BSUBWAY_SCR_CreateCommShutdownTask, BSUBWAY_SCR_YesNoMenuMain, BSUBWAY_SCR_CreateYesNoMenuTask, BSUBWAY_SCR_CreateMarkerObjects, BSUBWAY_SCR_GetMmdlParam, BSUBWAY_SCR_IsNpcEntryAvailable, BSUBWAY_SCR_GetNpcEntryInfo, BSUBWAY_SCR_WaitBeginSave, BSUBWAY_SCR_GetRegulationNo, BSUBWAY_SCR_GetTrainNo, BSUBWAY_SCR_CreateBtlSetup, BSUBWAY_SCR_GetNameinEncounterWork, BSUBWAY_SCR_DrawTrainerNo, BSUBWAY_SCR_CreateTrainer, BSUBWAY_SCR_GetMonIv, BSUBWAY_SCR_CreatePartnerMons, BSUBWAY_SCR_Random
  * address:  0x021C9924
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -226,12 +226,12 @@ typedef int (*TaskFn)(void *task, int *state, void *work);
 #include "bsubway_scr_types.h"
 
 /* Work area of the sub-screen task (fade out, run the screen, report whether it was cancelled). */
-typedef struct ScreenTaskWork {
+typedef struct YesNoMenuWork {
     struct ScrcmdWork *script;
     u16 *result;
     struct FieldMenuFunc *screen;
     u32 arg;
-} ScreenTaskWork;
+} YesNoMenuWork;
 
 /* Parameter of the ov007 proc started by commands 103 to 105. */
 typedef struct Ov007ProcParam {
@@ -388,7 +388,7 @@ BsubwayScrWork *BSUBWAY_SCR_ClearStateBits(BsubwayScrWork *work, struct GameSyst
 void BSUBWAY_SCR_CreateRoundTrainers(BsubwayScrWork *work);
 u32 BSUBWAY_SCR_GetTrainerObjCode(BsubwayScrWork *work, int i);
 int BSUBWAY_SCR_UpdateStageRank(void *scoreData, struct GameSystem *gameSystem, int mode);
-void BSUBWAY_SCR_LoadPartyCopy(BsubwayScrWork *work);
+void BSUBWAY_SCR_CopyBattleBoxMembers(BsubwayScrWork *work);
 void *BSUBWAY_SCR_GetParty(BsubwayScrWork *work);
 u16 BSUBWAY_SCR_GetWinCount(BsubwayScrWork *work);
 void BSUBWAY_SCR_SetWinCount(BsubwayScrWork *work, u16 winCount);
@@ -510,7 +510,7 @@ BsubwayScrWork *BSUBWAY_SCR_CreateWork(GameSystem *gameSystem, int resume, u32 p
         work->playMode = BSUBWAY_PLAYDATA_GetField(work->playData, 0, 0);
         work->memberNum = BSUBWAY_SCR_GetMemberNum(work->playMode);
         if (BSUBWAY_PLAYDATA_GetField(work->playData, 10, 0) != 0)
-            BSUBWAY_SCR_LoadPartyCopy(work);
+            BSUBWAY_SCR_CopyBattleBoxMembers(work);
         BSUBWAY_PLAYDATA_GetField(work->playData, 5, work->memberIndex);
         BSUBWAY_PLAYDATA_GetField(work->playData, 8, work->trainerNo);
         if (work->playMode == 2 || work->playMode == 7) {
@@ -931,7 +931,7 @@ int BSUBWAY_SCR_UpdateStageRank(void *scoreData, struct GameSystem *gameSystem, 
  *
  * Addresses are Black-image addresses.
  */
-void BSUBWAY_SCR_LoadPartyCopy(BsubwayScrWork *work)
+void BSUBWAY_SCR_CopyBattleBoxMembers(BsubwayScrWork *work)
 {
     if (work->partyCopy != 0)
         GFL_HEAP_Free(work->partyCopy);
@@ -1701,7 +1701,7 @@ int BSUBWAY_SCR_CmdTool(struct ScriptVm *scriptCtx, struct ScrcmdWork *script)
         break;
     }
     case BSUBWAY_SCR_CMD_LOAD_PARTY_COPY:
-        BSUBWAY_SCR_LoadPartyCopy(work);
+        BSUBWAY_SCR_CopyBattleBoxMembers(work);
         break;
     case BSUBWAY_SCR_CMD_GET_REGULATION_NO:
         *resultDst = BSUBWAY_SCR_GetRegulationNo(playMode);
@@ -2118,7 +2118,7 @@ void *BSUBWAY_SCR_CreateCommShutdownTask(struct GameSystem *gameSystem, BsubwayS
  */
 int BSUBWAY_SCR_YesNoMenuMain(struct GameEvent *event, int *state, void *eventWork)
 {
-    ScreenTaskWork *taskWork = eventWork;
+    YesNoMenuWork *taskWork = eventWork;
 
     SCRCMD_WORK_GetScriptWork(taskWork->script);
     switch (*state) {
@@ -2154,8 +2154,8 @@ int BSUBWAY_SCR_YesNoMenuMain(struct GameEvent *event, int *state, void *eventWo
 
 void *BSUBWAY_SCR_CreateYesNoMenuTask(struct GameSystem *gameSystem, struct ScrcmdWork *script, u16 *resultDst, u32 arg)
 {
-    void *task = GAME_EVENT_Create(gameSystem, 0, BSUBWAY_SCR_YesNoMenuMain, sizeof(ScreenTaskWork));
-    ScreenTaskWork *taskWork = GAME_EVENT_GetWork(task);
+    void *task = GAME_EVENT_Create(gameSystem, 0, BSUBWAY_SCR_YesNoMenuMain, sizeof(YesNoMenuWork));
+    YesNoMenuWork *taskWork = GAME_EVENT_GetWork(task);
 
     taskWork->script = script;
     taskWork->result = resultDst;

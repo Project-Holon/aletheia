@@ -59,7 +59,7 @@ int *HAND_TOKUSEI_GetSnowCloakHandlers(int *packedInfo);
 void HAND_TOKUSEI_BlockWeatherDamage(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int *work, unsigned char weather);
 void HAND_TOKUSEI_TintedLensDoubleResisted(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId);
 void *HAND_TOKUSEI_GetTintedLensHandlers(int *packedInfo);
-void HAND_TOKUSEI_FilterHalveSuperEffective(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId);
+void HAND_TOKUSEI_FilterReduceSuperEffective(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId);
 void *HAND_TOKUSEI_GetFilterHandlers(int *packedInfo);
 void HAND_TOKUSEI_SniperBoostCritical(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId);
 void *HAND_TOKUSEI_GetSniperHandlers(int *packedInfo);

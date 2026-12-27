@@ -1,5 +1,5 @@
 /*
- * function: BTL_SERVER_FLOW_PushPendingHpRecovery
+ * function: BTL_SERVER_FLOW_PushMoveAnim
  * address: 0x021BFBD0
  * packet: pkt_ov093_021BFBD0
  * region: ov093
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern void BTL_SERVER_CMD_FillReserved(void *, u32, u32, ...);
-void BTL_SERVER_FLOW_PushPendingHpRecovery(u8 *p, u32 fallback, u8 *record, u32 pos)
+void BTL_SERVER_FLOW_PushMoveAnim(u8 *p, u32 fallback, u8 *record, u32 pos)
 {
     u32 value = ((struct Obj05190 *)record)->f0;
     if (value == 0) value = fallback;

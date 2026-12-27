@@ -81,14 +81,14 @@
  *   GX_SetGraphicsMode  0x0207D4B0  arm
  *   ZUKAN_DETAIL_COMMON_LoadBgPaletteAlloc  0x021BC844  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_CopyHwPalettesToSlots  0x021BC758  thumb  ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeIn  0x021BC718  thumb  ov208
+ *   ZUKAN_DETAIL_COMMON_SetBlack  0x021BC718  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_SetBrightnessFull  0x021BC4F4  thumb  ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeOut  0x021BC6D8  thumb  ov208
+ *   ZUKAN_DETAIL_COMMON_StartFadeIn  0x021BC6D8  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_GetEntryCount  0x021BC3BC  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_GetSource  0x021BC3A4  thumb  ov208
  *   ZUKAN_DETAIL_TOUCHBAR_SetButtonAnimSeq  0x021BDC14  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_IsFadeBusy  0x021BC6C8  thumb  ov208
- *   ZUKAN_DETAIL_COMMON_StartFadeOutAlt  0x021BC6F8  thumb  ov208
+ *   ZUKAN_DETAIL_COMMON_StartFadeOut  0x021BC6F8  thumb  ov208
  *   ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled  0x021BDAE8  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_SetBrightnessNone  0x021BC508  thumb  ov208
  *   ZUKAN_DETAIL_COMMON_TickFlashEffect  0x021BC99C  thumb  ov208
@@ -653,7 +653,7 @@ int ZUKAN_DETAIL_FORM_Main(void *proc, int *seq, u16 *heap, struct Ov208Form *p,
         p->mainBgPalette = ZUKAN_DETAIL_COMMON_LoadBgPaletteAlloc(*heap, (unsigned int)3, 3, 1, 2);
         p->subBgPalette = ZUKAN_DETAIL_COMMON_LoadBgPaletteAlloc(*heap, (unsigned int)3, 4, 2, 3);
         ZUKAN_DETAIL_COMMON_CopyHwPalettesToSlots((struct Ov208PalFade *)(p->paletteAnim));
-        ZUKAN_DETAIL_COMMON_StartFadeIn((struct Ov208PalFade *)(p->paletteAnim));
+        ZUKAN_DETAIL_COMMON_SetBlack((struct Ov208PalFade *)(p->paletteAnim));
         break;
     case 1:
         *seq = 2;
@@ -672,7 +672,7 @@ int ZUKAN_DETAIL_FORM_Main(void *proc, int *seq, u16 *heap, struct Ov208Form *p,
             done = 0;
         if (done) {
             *seq = 4;
-            ZUKAN_DETAIL_COMMON_StartFadeOut((struct Ov208PalFade *)(p->paletteAnim));
+            ZUKAN_DETAIL_COMMON_StartFadeIn((struct Ov208PalFade *)(p->paletteAnim));
             if (ZUKAN_DETAIL_TOUCHBAR_GetMode(scene) != 2) {
                 ZUKAN_DETAIL_TOUCHBAR_SetMode(scene, 0, 3, ZUKAN_DETAIL_COMMON_GetEntryCount(key) > 1);
                 ZUKAN_DETAIL_TOUCHBAR_SetEnabled(scene, 0);
@@ -727,7 +727,7 @@ int ZUKAN_DETAIL_FORM_Main(void *proc, int *seq, u16 *heap, struct Ov208Form *p,
         }
         if (settled) {
             *seq = 7;
-            ZUKAN_DETAIL_COMMON_StartFadeOutAlt((struct Ov208PalFade *)(p->paletteAnim));
+            ZUKAN_DETAIL_COMMON_StartFadeOut((struct Ov208PalFade *)(p->paletteAnim));
             ZUKAN_DETAIL_HEADBAR_SetIconForm(icon);
             if (p->mode == 2)
                 ZUKAN_DETAIL_TOUCHBAR_SetButtonEnabled(scene, 0);

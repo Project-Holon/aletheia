@@ -73,7 +73,7 @@
  *   MSGDATA_AllocString 0x02045EC0 arm
  *   PRINTSYS_Print 0x0201C7A4 thumb
  *   BMP_MENUWORK_DrawWindowEx 0x0201F79C thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   d_021F064C    0x021F064C data ov035 a4
  *   APP_TASKMENU_OpenMenuFastDecide 0x0202784C thumb
  *   APP_TASKMENU_SetDisableKey 0x02027CD8 thumb
@@ -333,7 +333,7 @@ void C_GEAR_POWER_ONOFF_ResetAndPrintMessage(CGearPowerOnOffWork *work, struct B
 
     BMP_WIN_SetDispHeight(window, height);
     BMP_Clear(BMP_WIN_GetBmp(window), 15);
-    BMP_MENUWORK_DrawWindowBorder(window, 2);
+    BMP_MENUWORK_ClearWindowBorder(window, 2);
     BMP_WIN_MakeScreen(window);
     PRINTSYS_Print(BMP_WIN_GetBmp(window), 0, 0, msg, work->font);
     BMP_MENUWORK_DrawWindowEx(window, (u32)0, work->bmpMenuWork, 2);

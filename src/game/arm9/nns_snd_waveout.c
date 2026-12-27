@@ -1,7 +1,7 @@
 /*
  * file:     nns_snd_waveout.c
  * unit:     yes
- * function: NNSi_SndWaveOutLockChannels, SND_CHANNEL_UnlockChannels, SND_CHANNEL_ClearClaimedMask, NNSi_SndWaveOutAllocSlot, NNS_SndWaveOutFreeChannel, NNS_SndWaveOutInit, NNS_SndWaveOutAllocChannel, NNSi_SndWaveOutUnlockChannel, NNS_SndWaveOutStart, NNS_SndWaveOutStop, NNS_SndWaveOutSetVolume, NNS_SndWaveOutSetSpeed, NNS_SndWaveOutIsPlaying, NNS_SndWaveOutWaitIdle
+ * function: NNSi_SndWaveOutLockChannels, SND_CHANNEL_UnlockChannels, SND_CHANNEL_ClearClaimedMask, NNSi_SndWaveOutAllocAlarm, NNSi_SndWaveOutFreeAlarm, NNS_SndWaveOutInit, NNS_SndWaveOutAllocChannel, NNSi_SndWaveOutUnlockChannel, NNS_SndWaveOutStart, NNS_SndWaveOutStop, NNS_SndWaveOutSetVolume, NNS_SndWaveOutSetSpeed, NNS_SndWaveOutIsPlaying, NNS_SndWaveOutWaitIdle
  * address:  0x0207292C
  * region:   arm9
  * compiler: dsi/../2.0/sp2
@@ -20,7 +20,7 @@
  *   - NNSi_SndWaveOutUnlockChannel is built by ../1.2/sp2: the image issues the callee's pool
  *     load into ip before the shift that computes the last argument, an order
  *     dsi/1.1p1 cannot emit.
- *   - NNSi_SndWaveOutLockChannels, NNSi_SndWaveOutAllocSlot, NNS_SndWaveOutStart, NNS_SndWaveOutStop and
+ *   - NNSi_SndWaveOutLockChannels, NNSi_SndWaveOutAllocAlarm, NNS_SndWaveOutStart, NNS_SndWaveOutStop and
  *     NNS_SndWaveOutWaitIdle are pinned to ../2.0/sp2 (the "kept constants" tell,
  *     docs/FRONTEND-PINS.md): the image rematerialises literals 0 and 1 at each
  *     use, while 1.1p1 keeps them in callee-saved registers.
@@ -51,7 +51,7 @@
 /* Allocator state at 0x0214DEC0. */
 struct NNSSndWaveOutState {
     u32 claimedChannelMask;
-    u32 usedSlotMask;
+    u32 usedAlarmMask;
     u32 lockedChannelMask;
 };
 
@@ -70,8 +70,8 @@ typedef struct NNSSndWaveOutHandle {
 int NNSi_SndWaveOutLockChannels(int mask);
 void SND_CHANNEL_UnlockChannels(u32 channelMask);
 void SND_CHANNEL_ClearClaimedMask(u32 channelMask);
-int NNSi_SndWaveOutAllocSlot(void);
-void NNS_SndWaveOutFreeChannel(u32 slotNo);
+int NNSi_SndWaveOutAllocAlarm(void);
+void NNSi_SndWaveOutFreeAlarm(u32 slotNo);
 void NNS_SndWaveOutInit(void);
 NNSSndWaveOutHandle *NNS_SndWaveOutAllocChannel(u32 slotNo);
 void NNSi_SndWaveOutUnlockChannel(u32 *channelNoPtr);
@@ -116,17 +116,17 @@ void SND_CHANNEL_ClearClaimedMask(u32 channelMask)
 
 /*
  * Allocates the first free slot of the 8-bit bitmap at +0x04 and returns its
- * index, or -1.  The hit arm re-reads usedSlotMask (a separate copy plus a
+ * index, or -1.  The hit arm re-reads usedAlarmMask (a separate copy plus a
  * plain |= store); the loop bound is the literal 8.
  */
-int NNSi_SndWaveOutAllocSlot(void)
+int NNSi_SndWaveOutAllocAlarm(void)
 {
     int bit = 1;
-    int usedMask = gNNSSndWaveOutState.usedSlotMask;
+    int usedMask = gNNSSndWaveOutState.usedAlarmMask;
     int slotNo;
     for (slotNo = 0; slotNo < 8; slotNo++) {
         if ((usedMask & bit) == 0) {
-            gNNSSndWaveOutState.usedSlotMask |= bit;
+            gNNSSndWaveOutState.usedAlarmMask |= bit;
             return slotNo;
         }
         bit <<= 1;
@@ -138,9 +138,9 @@ int NNSi_SndWaveOutAllocSlot(void)
  * Frees one slot of the bitmap at +0x04.  The parameter is an index: the shift
  * happens inside the complement, `~(1u << slotNo)`, as one expression.
  */
-void NNS_SndWaveOutFreeChannel(u32 slotNo)
+void NNSi_SndWaveOutFreeAlarm(u32 slotNo)
 {
-    gNNSSndWaveOutState.usedSlotMask &= ~(1U << slotNo);
+    gNNSSndWaveOutState.usedAlarmMask &= ~(1U << slotNo);
 }
 
 void NNS_SndWaveOutInit(void)
@@ -148,7 +148,7 @@ void NNS_SndWaveOutInit(void)
     struct NNSSndWaveOutState *state = (struct NNSSndWaveOutState *)0x0214DEC0;
     state->lockedChannelMask = 0;
     state->claimedChannelMask = 0;
-    state->usedSlotMask = 0;
+    state->usedAlarmMask = 0;
 }
 
 /* Locks channel slotNo, seeds its handle in the table and returns it (0 if the channel is taken). */

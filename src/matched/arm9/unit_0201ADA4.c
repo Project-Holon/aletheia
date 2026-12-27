@@ -20,7 +20,7 @@
  * open) and threads its result through two handler calls keyed off a static
  * handle at 0x0214652C, then hands the third parameter off to a third
  * handler with a literal id of 0x3C.  Kept as its own file rather than
- * merged with the neighbouring POKE_PERSONAL_LoadDataDirect/POKE_PERSONAL_Create
+ * merged with the neighbouring POKE_PERSONAL_LoadLevelUpMoves/POKE_PERSONAL_Create
  * (src/matched/unit_0201ADD0.c) because both of those call POKE_PERSONAL_GetFormDataId as
  * well; one range holding all three calls has none of them attested and
  * caps at MATCH (docs/idioms/split-a-unit-so-two-call-sites-attest-each-other.md).

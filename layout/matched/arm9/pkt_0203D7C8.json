@@ -55,7 +55,7 @@
    "status": "EXACT"
   },
   {
-   "name": "GFL_NET_CopyInitParam",
+   "name": "GFL_NET_SetInitParam",
    "address": "0x0203D844",
    "kind": "game",
    "region": "arm9",

@@ -1,7 +1,7 @@
 /*
  * file:     fldmmdl_rail.c
  * unit:     yes
- * function: FLDMMDL_RAIL_SetLocation, FLDMMDL_RAIL_GetNextLocation, FLDMMDL_RAIL_GetNowLocation, FLDMMDL_RAIL_GetRailWork, FLDMMDL_RAIL_UpdateRailWork, FLDMMDL_RAIL_SetMoveRequest, FLDMMDL_RAIL_GetHitBitsLocation, FLDMMDL_RAIL_GetHitBitsDirNoAttr, FLDMMDL_RAIL_GetHitBitsDir, FLDMMDL_RAIL_CheckHitMmdl, FLDMMDL_RAIL_SearchMmdlByLocation, FLDMMDL_RAIL_GetFrontLocation, FLDMMDL_RAIL_GetLocationByDir, FLDMMDL_RAIL_SetGridPosByDir, FLDMMDL_RAIL_GetDrawOffset, FLDMMDL_RAIL_GetDrawOffsetByDir, FLDMMDL_RAIL_StayInit, FLDMMDL_RAIL_StayMove, FLDMMDL_RAIL_StayDelete, FLDMMDL_RAIL_AcquireRailWorkBody, FLDMMDL_RAIL_LookAroundInitKind0, FLDMMDL_RAIL_LookAroundInitKind1, FLDMMDL_RAIL_LookAroundInitKind2, FLDMMDL_RAIL_LookAroundInitKind3, FLDMMDL_RAIL_LookAroundInitKind4, FLDMMDL_RAIL_LookAroundInitKind5, FLDMMDL_RAIL_LookAroundInitKind6, FLDMMDL_RAIL_LookAroundInitKind7, FLDMMDL_RAIL_LookAroundInitKind8, FLDMMDL_RAIL_LookAroundInitKind9, FLDMMDL_RAIL_LookAroundInitKind10, FLDMMDL_RAIL_LookAroundMove, FLDMMDL_RAIL_LookAroundDelete, FLDMMDL_RAIL_WanderInitKind0, FLDMMDL_RAIL_WanderInitKind9, FLDMMDL_RAIL_WanderMove, FLDMMDL_RAIL_WanderDelete, FLDMMDL_RAIL_ShuttleInit, FLDMMDL_RAIL_ShuttleMove, FLDMMDL_RAIL_ShuttleDelete, FLDMMDL_RAIL_DirToRailKey, FLDMMDL_RAIL_RailKeyToDir, FLDMMDL_RAIL_InitMoveWork, FLDMMDL_RAIL_CheckOutsideHomeArea, FLDMMDL_RAIL_GetTableLength, FLDMMDL_RAIL_GetRandomTableEntry, FLDMMDL_RAIL_GetRandomDirOfKind, FLDMMDL_RAIL_GetDirListOfKind, FLDMMDL_RAIL_InitRailWork, FLDMMDL_RAIL_StoreNowLocation, FLDMMDL_RAIL_ReleaseRailWork, FLDMMDL_RAIL_AcquireRailWork, FLDMMDL_RAIL_StoreLocation, FLDMMDL_RAIL_ApplyStoredLocation, FLDMMDL_RAIL_LookAroundInit, FLDMMDL_RAIL_LookAroundMoveBody, FLDMMDL_RAIL_LookAroundDeleteBody, FLDMMDL_RAIL_WanderInit, FLDMMDL_RAIL_WanderMoveBody, FLDMMDL_RAIL_WanderDeleteBody, FLDMMDL_RAIL_ShuttleInitBody, FLDMMDL_RAIL_ShuttleMoveBody, FLDMMDL_RAIL_ShuttleDeleteBody
+ * function: FLDMMDL_RAIL_SetLocation, FLDMMDL_RAIL_GetNextLocation, FLDMMDL_RAIL_GetNowLocation, FLDMMDL_RAIL_GetRailWork, FLDMMDL_RAIL_UpdateRailWork, FLDMMDL_RAIL_SetMoveRequest, FLDMMDL_RAIL_GetHitBitsLocation, FLDMMDL_RAIL_GetHitBitsDirNoAttr, FLDMMDL_RAIL_GetHitBitsDir, FLDMMDL_RAIL_CheckHitMmdl, FLDMMDL_RAIL_SearchMmdlByLocation, FLDMMDL_RAIL_GetFrontLocation, FLDMMDL_RAIL_GetLocationByDir, FLDMMDL_RAIL_SetGridPosByDir, FLDMMDL_RAIL_GetDirVector, FLDMMDL_RAIL_GetDirVectorByDir, FLDMMDL_RAIL_StayInit, FLDMMDL_RAIL_StayMove, FLDMMDL_RAIL_StayDelete, FLDMMDL_RAIL_AcquireRailWorkBody, FLDMMDL_RAIL_LookAroundInitKind0, FLDMMDL_RAIL_LookAroundInitKind1, FLDMMDL_RAIL_LookAroundInitKind2, FLDMMDL_RAIL_LookAroundInitKind3, FLDMMDL_RAIL_LookAroundInitKind4, FLDMMDL_RAIL_LookAroundInitKind5, FLDMMDL_RAIL_LookAroundInitKind6, FLDMMDL_RAIL_LookAroundInitKind7, FLDMMDL_RAIL_LookAroundInitKind8, FLDMMDL_RAIL_LookAroundInitKind9, FLDMMDL_RAIL_LookAroundInitKind10, FLDMMDL_RAIL_LookAroundMove, FLDMMDL_RAIL_LookAroundDelete, FLDMMDL_RAIL_WanderInitKind0, FLDMMDL_RAIL_WanderInitKind9, FLDMMDL_RAIL_WanderMove, FLDMMDL_RAIL_WanderDelete, FLDMMDL_RAIL_ShuttleInit, FLDMMDL_RAIL_ShuttleMove, FLDMMDL_RAIL_ShuttleDelete, FLDMMDL_RAIL_DirToRailKey, FLDMMDL_RAIL_RailKeyToDir, FLDMMDL_RAIL_InitMoveWork, FLDMMDL_RAIL_CheckOutsideHomeArea, FLDMMDL_RAIL_GetTableLength, FLDMMDL_RAIL_GetRandomTableEntry, FLDMMDL_RAIL_GetRandomDirOfKind, FLDMMDL_RAIL_GetDirListOfKind, FLDMMDL_RAIL_InitRailWork, FLDMMDL_RAIL_StoreNowLocation, FLDMMDL_RAIL_ReleaseRailWork, FLDMMDL_RAIL_AcquireRailWork, FLDMMDL_RAIL_StoreLocation, FLDMMDL_RAIL_ApplyStoredLocation, FLDMMDL_RAIL_LookAroundInit, FLDMMDL_RAIL_LookAroundMoveBody, FLDMMDL_RAIL_LookAroundDeleteBody, FLDMMDL_RAIL_WanderInit, FLDMMDL_RAIL_WanderMoveBody, FLDMMDL_RAIL_WanderDeleteBody, FLDMMDL_RAIL_ShuttleInitBody, FLDMMDL_RAIL_ShuttleMoveBody, FLDMMDL_RAIL_ShuttleDeleteBody
  * address:  0x0219E2C0
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -134,7 +134,7 @@ typedef struct {
 
 /* Mmdl status bits (FLDMMDL_CheckStatusBit tests, FLDMMDL_ClearStatusBit sets). */
 #define _STATUSBIT_NO_HIT    0x80
-#define _STATUSBIT_NO_RAIL   0x2000    /* the rail walker is released */
+#define _STATUSBIT_ON_RAIL   0x2000    /* the rail walker is released */
 
 #define _DIR_LIST_END   9
 #define _KIND_COUNT     11
@@ -183,8 +183,8 @@ Mmdl *FLDMMDL_RAIL_SearchMmdlByLocation(MmdlSys *mmdlSys, RailLocation *loc, u32
 int FLDMMDL_RAIL_GetFrontLocation(Mmdl *mmdl, RailLocation *outLoc);
 int FLDMMDL_RAIL_GetLocationByDir(Mmdl *mmdl, u32 dir, RailLocation *outLoc);
 void FLDMMDL_RAIL_SetGridPosByDir(Mmdl *mmdl, u16 dir);
-void FLDMMDL_RAIL_GetDrawOffset(Mmdl *mmdl, s16 *outOffset);
-void FLDMMDL_RAIL_GetDrawOffsetByDir(Mmdl *mmdl, u32 dir, s16 *outOffset);
+void FLDMMDL_RAIL_GetDirVector(Mmdl *mmdl, s16 *outOffset);
+void FLDMMDL_RAIL_GetDirVectorByDir(Mmdl *mmdl, u32 dir, s16 *outOffset);
 RailMoveWork *FLDMMDL_RAIL_StayInit(Mmdl *mmdl);
 void FLDMMDL_RAIL_StayMove(Mmdl *mmdl, u32 unused1, u32 unused2, u32 unused3);
 void FLDMMDL_RAIL_StayDelete(Mmdl *mmdl, u32 unused1, u32 unused2, u32 unused3);
@@ -374,7 +374,7 @@ int FLDMMDL_RAIL_CheckHitMmdl(Mmdl *mmdl, RailLocation *loc)
     FIELD_RAIL_GetLocationPos(railMgr, loc, &targetPos);
     reach = FX_Div(FIELD_RAIL_GetUnitScale(railMgr), 0x4000);
     while (FLDMMDL_SysSearchUseMmdl(mmdlSys, &other, &iter) == 1) {
-        mask = _STATUSBIT_NO_RAIL;
+        mask = _STATUSBIT_ON_RAIL;
         if (other == mmdl) {
             continue;
         }
@@ -418,7 +418,7 @@ Mmdl *FLDMMDL_RAIL_SearchMmdlByLocation(MmdlSys *mmdlSys, RailLocation *loc, u32
     FIELD_RAIL_GetLocationPos(railMgr, loc, &targetPos);
     reach = FX_Div(FIELD_RAIL_GetUnitScale(railMgr), 0x4000);
     while (FLDMMDL_SysSearchUseMmdl(mmdlSys, &other, &iter) == 1) {
-        mask = _STATUSBIT_NO_RAIL;
+        mask = _STATUSBIT_ON_RAIL;
         notCounted = (FLDMMDL_CheckStatusBit(other, mask) == 0);
         if (!notCounted) {
             if (includeNow) {
@@ -484,10 +484,10 @@ void FLDMMDL_RAIL_SetGridPosByDir(Mmdl *mmdl, u16 dir)
 }
 
 /* Read the draw offset of the model for the direction it faces. */
-void FLDMMDL_RAIL_GetDrawOffset(Mmdl *mmdl, s16 *outOffset)
+void FLDMMDL_RAIL_GetDirVector(Mmdl *mmdl, s16 *outOffset)
 {
     FLDMMDL_RAIL_GetRailWork(mmdl);
-    FLDMMDL_RAIL_GetDrawOffsetByDir(mmdl, (((u32)FLDMMDL_GetDirDisp(mmdl) << 16) >> 16), outOffset);
+    FLDMMDL_RAIL_GetDirVectorByDir(mmdl, (((u32)FLDMMDL_GetDirDisp(mmdl) << 16) >> 16), outOffset);
 }
 
 static inline void setVec(VecFx32 *vec, s32 x, s32 y, s32 z)
@@ -505,7 +505,7 @@ static inline void setVec16(s16 *vec, s32 x, s32 y, s32 z)
 }
 
 /* Read the draw offset of the rail walker, tilted by the slope under it. */
-void FLDMMDL_RAIL_GetDrawOffsetByDir(Mmdl *mmdl, u32 dir, s16 *outOffset)
+void FLDMMDL_RAIL_GetDirVectorByDir(Mmdl *mmdl, u32 dir, s16 *outOffset)
 {
     RailWork *railWork;
     u32 slopeKind;
@@ -698,7 +698,7 @@ void FLDMMDL_RAIL_StoreNowLocation(RailMoveWork *work, Mmdl *mmdl)
 void FLDMMDL_RAIL_ReleaseRailWork(RailMoveWork *work, Mmdl *mmdl)
 {
     FIELD_NOGRID_MAPPER_DeleteRailWork(FLDMMDL_SysGetNogridMapper(FLDMMDL_GetMmdlSys(mmdl)), work->railWork);
-    FLDMMDL_ClearStatusBit(mmdl, _STATUSBIT_NO_RAIL);
+    FLDMMDL_ClearStatusBit(mmdl, _STATUSBIT_ON_RAIL);
 }
 
 /* Get a rail walker again and put it on the stored location. */

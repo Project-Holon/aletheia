@@ -64,7 +64,7 @@
  *   BG_SYS_SetPlaneVisible  0x02040588  arm
  *   FIELDMAP_GetFog  0x02188C64  thumb  ov021
  *   FIELD_FOG_SetFlag  0x021A01A4  thumb  ov021
- *   GFL_HEAP_GetHeapHead  0x02030830  arm
+ *   GFL_HEAP_GetTotalFreeSizeChecked  0x02030830  arm
  *   FIELDMAP_SetDrawMode  0x021899F8  thumb  ov021
  *   GFL_USE_IsLoaderBusy  0x02005C64  thumb
  *   FLDMMDL_SetDirDispCheckPause  0x0216D5E0  thumb  ov010
@@ -763,7 +763,7 @@ int FLD3D_CI_EventMain(struct GameEvent *event, int *state, void *workPtr)
         FLD3D_CI_SetupSequence(event, ci, &work->seq, (u8)ci->sequenceId);
         BG_SYS_SetPlaneVisible(2, 1);
         BG_SYS_SetPlaneVisible(0, 1);
-        GFL_HEAP_GetHeapHead(ci->heapId);
+        GFL_HEAP_GetTotalFreeSizeChecked(ci->heapId);
         FIELDMAP_SetDrawMode(fieldMap, 1);
         if (work->seq.darkenScreen)
             FLD3D_CI_DarkenCapturedScreen(work->seq.darkenScreen);
@@ -826,7 +826,7 @@ int FLD3D_CI_EventMain(struct GameEvent *event, int *state, void *workPtr)
     case 10:
         if (ci->displayRestoreDone == 0)
             break;
-        GFL_HEAP_GetHeapHead(ci->heapId);
+        GFL_HEAP_GetTotalFreeSizeChecked(ci->heapId);
         modelSys = FIELDMAP_GetMsgBg(fieldMap);
         particleSys = FIELDMAP_GetPlaceName(fieldMap);
         FIELD_MSGBG_ReloadBg((struct FieldMsgBg *)modelSys);
@@ -1311,7 +1311,7 @@ void FLD3D_CI_LoadPokemonIconTexture(Fld3dCi *ci)
     BMP_ConvertToLinear(ci->canvas, 0, heapId);
     NNS_GfdRegisterNewVramTransferTask(0, texOffset, BMP_GetPixels(ci->canvas), 0x2000);
     NNS_GfdRegisterNewVramTransferTask(1, plttOffset, ci->pltt->raw, 0x20);
-    GFL_HEAP_GetHeapHead(ci->heapId);
+    GFL_HEAP_GetTotalFreeSizeChecked(ci->heapId);
 }
 
 /* Fade task: fades the screen out. */
@@ -1417,7 +1417,7 @@ void FLD3D_CI_LoadNameTexture(Fld3dCi *ci, const char *texName, const char *pltt
     BMP_ConvertToLinear(ci->canvas, 0, heapId);
     NNS_GfdRegisterNewVramTransferTask(0, texOffset, BMP_GetPixels(ci->canvas), 0x2000);
     NNS_GfdRegisterNewVramTransferTask(1, plttOffset, ci->pltt->raw, 0x20);
-    GFL_HEAP_GetHeapHead(ci->heapId);
+    GFL_HEAP_GetTotalFreeSizeChecked(ci->heapId);
 }
 
 /*

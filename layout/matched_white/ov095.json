@@ -107,7 +107,7 @@
   {"name": "BTLV_SCD_OpenActionMenuStep", "black_address": "0x0689A030", "white_address": "0x0689A030", "size": 948, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},
   {"name": "func_0689A3E4", "black_address": "0x0689A3E4", "white_address": "0x0689A3E4", "size": 8, "diff": "constant", "source": "", "version_switch": false, "status": "EXACT", "kind": "linker veneer"},
   {"name": "BTLV_SCD_WaitActionTouchStep", "black_address": "0x0689A76C", "white_address": "0x0689A76C", "size": 128, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},
-  {"name": "BTLV_SCD_WaitBackTouchStep", "black_address": "0x0689A84C", "white_address": "0x0689A84C", "size": 28, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},
+  {"name": "BTLV_SCD_WaitFingerDemoStep", "black_address": "0x0689A84C", "white_address": "0x0689A84C", "size": 28, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTLV_SCD_OpenMoveMenuStep", "black_address": "0x0689A878", "white_address": "0x0689A878", "size": 160, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTLV_SCD_WaitMoveTouchStep", "black_address": "0x0689A988", "white_address": "0x0689A988", "size": 240, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},
   {"name": "BTLV_SCD_OpenRotateMenuStep", "black_address": "0x0689AB48", "white_address": "0x0689AB48", "size": 72, "diff": "same", "source": "src/game/ov095/btlv_scd.c", "version_switch": false, "status": "EXACT"},

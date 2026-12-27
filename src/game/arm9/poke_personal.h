@@ -14,7 +14,7 @@ struct PersonalData;
 
 void POKE_PERSONAL_OpenHandle(u32 heap);
 void POKE_PERSONAL_LoadData(u32 species, int form, void *dst);
-void POKE_PERSONAL_LoadDataDirect(u32 species, int form, void *dst);
+void POKE_PERSONAL_LoadLevelUpMoves(u32 species, int form, void *dst);
 struct PersonalData *POKE_PERSONAL_Create(u32 species, int form, u32 heap);
 void POKE_PERSONAL_Delete(struct PersonalData *data);
 u32 POKE_PERSONAL_GetParam(const struct PersonalData *data, u32 field);

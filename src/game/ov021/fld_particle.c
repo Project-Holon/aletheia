@@ -1,7 +1,7 @@
 /*
  * file:     fld_particle.c
  * unit:     yes
- * function: FLD_PARTICLE_Create, FLD_PARTICLE_CreateEffect, FLD_PARTICLE_DeleteEffect, FLD_PARTICLE_LoadResource, FLD_PARTICLE_StartEmitter, FLD_PARTICLE_IsEffectFinished, FLD_PARTICLE_Delete, FLD_PARTICLE_Exit
+ * function: FLD_PARTICLE_Create, FLD_PARTICLE_CreateEffect, FLD_PARTICLE_DeleteEffect, FLD_PARTICLE_LoadResource, FLD_PARTICLE_StartEmitter, FLD_PARTICLE_IsEffectFinished, FLD_PARTICLE_Delete, FLD_PARTICLE_Main
  * address:  0x021C1A08
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -63,7 +63,7 @@ int FLD_PARTICLE_IsEffectFinished(FldParticle *particle);
 
 u32 FLD_PARTICLE_Delete(FldParticle *particle);
 
-void FLD_PARTICLE_Exit(void);
+void FLD_PARTICLE_Main(void);
 
 extern u8 d_021DE3C8;
 
@@ -139,7 +139,7 @@ u32 FLD_PARTICLE_Delete(FldParticle *particle)
 /*
  * Tail-call thunk: forwards to PARTICLE_Main with no argument change.
  */
-void FLD_PARTICLE_Exit(void)
+void FLD_PARTICLE_Main(void)
 {
     PARTICLE_Main();
 }

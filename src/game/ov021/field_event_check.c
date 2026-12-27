@@ -1,7 +1,7 @@
 /*
  * file:     field_event_check.c
  * unit:     yes
- * function: FIELDMAP_GetHeapSizeForMapType, FIELD_EVENT_CHECK_CheckGridEvents, FIELD_EVENT_CHECK_RunGrid, FIELD_EVENT_CHECK_CheckCommEvents, FIELD_EVENT_CHECK_RunRail, FIELD_EVENT_CHECK_CheckRailEvents, FIELD_EVENT_CHECK_Run, FIELD_EVENT_CHECK_InitInput, FIELD_EVENT_CHECK_StopSoundAfterEvent, FIELD_EVENT_CHECK_AddStepRecord, FIELD_EVENT_CHECK_StartPendingScript, FIELD_EVENT_CHECK_CheckPosEventAtPlayer, FIELD_EVENT_CHECK_CheckPosEventForDir, FIELD_EVENT_CHECK_CheckPosEventFacing, FIELD_EVENT_CHECK_CheckPosEventHeldDir, FIELD_EVENT_CHECK_CheckIntrudeEdge, FIELD_EVENT_CHECK_CheckPosEventCenterTile, FIELD_EVENT_CHECK_CheckStepEvents, FIELD_EVENT_CHECK_GetEggCycleDecrement, FIELD_EVENT_CHECK_DecrementEggCycles, FIELD_EVENT_CHECK_UpdateEggStepCounter, FIELD_EVENT_CHECK_IsEggReadyToHatch, FIELD_EVENT_CHECK_CheckEggHatch, FIELD_EVENT_CHECK_UpdateWalkFriendship, FIELD_EVENT_CHECK_CheckZoneStepMessage, FIELD_EVENT_CHECK_CheckMovePokemonCooldown, FIELD_EVENT_CHECK_CheckStepEncount, FIELD_EVENT_CHECK_CreateGPowerExpireEvent, FIELD_EVENT_CHECK_CheckGridConnect, FIELD_EVENT_CHECK_CheckTileMoveTask, FIELD_EVENT_CHECK_StartConnectEvent, FIELD_EVENT_CHECK_SetEntranceFromGridConnect, FIELD_EVENT_CHECK_FindGridConnectId, FIELD_EVENT_CHECK_GetFrontPos, FIELD_EVENT_CHECK_IsConnectOnFootType, FIELD_EVENT_CHECK_IsConnectExitDir, FIELD_EVENT_CHECK_CheckGridConnectFront, FIELD_EVENT_CHECK_CheckFrontTileEvents, FIELD_EVENT_CHECK_CheckRailConnect, FIELD_EVENT_CHECK_CheckRailConnectFront, FIELD_EVENT_CHECK_CheckWildEncount, FIELD_EVENT_CHECK_CheckRailSignBoard, FIELD_EVENT_CHECK_SetEntranceFromRailConnect, FIELD_EVENT_CHECK_StartRailConnectEvent, FIELD_EVENT_CHECK_IsRailFrontFree, FIELD_EVENT_CHECK_LedgeJumpTaskMain, FIELD_EVENT_CHECK_CreateLedgeJumpTask, FIELD_EVENT_CHECK_CheckLedgeJump, FIELD_EVENT_CHECK_SearchGridFrontMmdl, FIELD_EVENT_CHECK_SearchRailFrontMmdl, FIELD_EVENT_CHECK_GetFrontTileMessage, FIELD_EVENT_CHECK_FindPartyMemberWithMove, FIELD_EVENT_CHECK_CountAlivePartyMembers, FIELD_EVENT_CHECK_IsLedgePathClear
+ * function: FIELDMAP_GetHeapSizeForMapType, FIELD_EVENT_CHECK_CheckGridEvents, FIELD_EVENT_CHECK_RunGrid, FIELD_EVENT_CHECK_CheckCommEvents, FIELD_EVENT_CHECK_RunRail, FIELD_EVENT_CHECK_CheckRailEvents, FIELD_EVENT_CHECK_Run, FIELD_EVENT_CHECK_InitInput, FIELD_EVENT_CHECK_StopSoundAfterEvent, FIELD_EVENT_CHECK_AddStepRecord, FIELD_EVENT_CHECK_StartPendingScript, FIELD_EVENT_CHECK_CheckPosEventAtPlayer, FIELD_EVENT_CHECK_CheckPosEventForDir, FIELD_EVENT_CHECK_CheckPosEventFacing, FIELD_EVENT_CHECK_CheckPosEventHeldDir, FIELD_EVENT_CHECK_CheckIntrudeEdge, FIELD_EVENT_CHECK_CheckPosEventCenterTile, FIELD_EVENT_CHECK_CheckStepEvents, FIELD_EVENT_CHECK_GetEggCycleDecrement, FIELD_EVENT_CHECK_DecrementEggCycles, FIELD_EVENT_CHECK_UpdateEggStepCounter, FIELD_EVENT_CHECK_IsEggReadyToHatch, FIELD_EVENT_CHECK_CheckEggHatch, FIELD_EVENT_CHECK_UpdateWalkFriendship, FIELD_EVENT_CHECK_CheckZoneStepMessage, FIELD_EVENT_CHECK_CheckRepel, FIELD_EVENT_CHECK_CheckStepEncount, FIELD_EVENT_CHECK_CreateGPowerExpireEvent, FIELD_EVENT_CHECK_CheckGridConnect, FIELD_EVENT_CHECK_CheckTileMoveTask, FIELD_EVENT_CHECK_StartConnectEvent, FIELD_EVENT_CHECK_SetEntranceFromGridConnect, FIELD_EVENT_CHECK_FindGridConnectId, FIELD_EVENT_CHECK_GetFrontPos, FIELD_EVENT_CHECK_IsConnectOnFootType, FIELD_EVENT_CHECK_IsConnectExitDir, FIELD_EVENT_CHECK_CheckGridConnectFront, FIELD_EVENT_CHECK_CheckFrontTileEvents, FIELD_EVENT_CHECK_CheckRailConnect, FIELD_EVENT_CHECK_CheckRailConnectFront, FIELD_EVENT_CHECK_CheckWildEncount, FIELD_EVENT_CHECK_CheckRailSignBoard, FIELD_EVENT_CHECK_SetEntranceFromRailConnect, FIELD_EVENT_CHECK_StartRailConnectEvent, FIELD_EVENT_CHECK_IsRailFrontFree, FIELD_EVENT_CHECK_LedgeJumpTaskMain, FIELD_EVENT_CHECK_CreateLedgeJumpTask, FIELD_EVENT_CHECK_CheckLedgeJump, FIELD_EVENT_CHECK_SearchGridFrontMmdl, FIELD_EVENT_CHECK_SearchRailFrontMmdl, FIELD_EVENT_CHECK_GetFrontTileMessage, FIELD_EVENT_CHECK_FindPartyMemberWithMove, FIELD_EVENT_CHECK_CountAlivePartyMembers, FIELD_EVENT_CHECK_IsLedgePathClear
  * address:  0x02189BBC
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -139,7 +139,7 @@
  *   SCRCMD_ShowStepMilestoneMessage  0x021D220C  thumb
  *   PLAYER_LOCATION_GetStepMessageCount  0x02008990  thumb
  *   PLAYER_LOCATION_SetStepMessageCount  0x02008988  thumb
- *   MOVE_POKEMON_SAVE_TickCooldown  0x0200D564  thumb
+ *   MOVE_POKEMON_SAVE_TickRepelStepCount  0x0200D564  thumb
  *   EFFECT_ENCOUNT_TriggerSpot  0x021AA944  thumb
  *   EFFECT_ENCOUNT_OnPlayerStep  0x021AA80C  thumb
  *   GPOWER_GetExpiringPowerId  0x02010F18  thumb
@@ -567,7 +567,7 @@ int FIELD_EVENT_CHECK_IsEggReadyToHatch(void *party);
 struct GameEvent *FIELD_EVENT_CHECK_CheckEggHatch(FieldEventInput *input, FieldMap *fieldMap, void *gameSystem, void *gameData);
 void FIELD_EVENT_CHECK_UpdateWalkFriendship(void *gameData, FieldMap *fieldMap);
 struct GameEvent *FIELD_EVENT_CHECK_CheckZoneStepMessage(void *gameSystem, FieldMap *fieldMap, u16 zoneId);
-struct GameEvent *FIELD_EVENT_CHECK_CheckMovePokemonCooldown(FieldMap *fieldMap, void *gameSystem, void *gameData);
+struct GameEvent *FIELD_EVENT_CHECK_CheckRepel(FieldMap *fieldMap, void *gameSystem, void *gameData);
 struct GameEvent *FIELD_EVENT_CHECK_CheckStepEncount(FieldMap *fieldMap, void *gameSystem, void *gameData);
 struct GameEvent *FIELD_EVENT_CHECK_CreateGPowerExpireEvent(void *gameSystem);
 struct GameEvent *FIELD_EVENT_CHECK_CheckGridConnect(FieldEventInput *input, FieldMap *fieldMap, VecFx32 *pos);
@@ -1282,7 +1282,7 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckStepEvents(FieldEventInput *input, Fiel
     result = FIELD_EVENT_CHECK_CheckEggHatch(input, fieldMap, gameSystem, gameData);
     if (result != 0)
         return result;
-    result = FIELD_EVENT_CHECK_CheckMovePokemonCooldown(fieldMap, gameSystem, gameData);
+    result = FIELD_EVENT_CHECK_CheckRepel(fieldMap, gameSystem, gameData);
     if (result == 0)
         return 0;
     return result;
@@ -1431,9 +1431,9 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckZoneStepMessage(void *gameSystem, Field
     return result;
 }
 
-struct GameEvent *FIELD_EVENT_CHECK_CheckMovePokemonCooldown(FieldMap *fieldMap, void *gameSystem, void *gameData)
+struct GameEvent *FIELD_EVENT_CHECK_CheckRepel(FieldMap *fieldMap, void *gameSystem, void *gameData)
 {
-    if ((u8)MOVE_POKEMON_SAVE_TickCooldown(MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData))))
+    if ((u8)MOVE_POKEMON_SAVE_TickRepelStepCount(MOVE_POKEMON_SAVE_GetBlock(GAME_DATA_GetSaveControl(gameData))))
         return SCRIPT_SYS_CreateScriptEventSimple(gameSystem, 0x2792, 0, FIELDMAP_GetHeapId(fieldMap));
     return 0;
 }

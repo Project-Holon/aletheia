@@ -12,7 +12,7 @@
  * symbols:
  *   WIPE_SYS_EndCheck  0x020221A4  thumb
  *   BUTTON_MAN_UpdateSlots  0x02051C88  arm
- *   GSYNC_MENU_UpdateCursorAnimFromKeys  0x021D4C4C  thumb
+ *   GSYNC_MENU_UpdateWirelessAnim  0x021D4C4C  thumb
  *
  * Addresses are Black-image addresses.
  */
@@ -24,11 +24,11 @@ extern u32 WIPE_SYS_EndCheck(void);
 typedef signed int     s32;
 struct Ctx;
 extern s32 BUTTON_MAN_UpdateSlots(struct Ctx *c);
-extern void GSYNC_MENU_UpdateCursorAnimFromKeys(char *);
+extern void GSYNC_MENU_UpdateWirelessAnim(char *);
 
 void GSYNC_MENU_StateButtonsActive(char *p)
 {
     if (WIPE_SYS_EndCheck() != 0)
         BUTTON_MAN_UpdateSlots(((struct Obj05360 *)p)->f20);
-    GSYNC_MENU_UpdateCursorAnimFromKeys(p);
+    GSYNC_MENU_UpdateWirelessAnim(p);
 }

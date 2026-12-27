@@ -1,5 +1,5 @@
 /*
- * function: IRCBATTLEMENU_CreateSubMenuActors
+ * function: IRCBATTLEMENU_CreatePartyMenuActors
  * address:  0x021973A0
  * packet:   pkt_ov021_021973A0
  * region:   ov021
@@ -60,7 +60,7 @@ extern void CLACT_SetActorDrawEnable(struct Obj *, unsigned int);
 struct Actor;
 extern void CLACT_SetActorObjMode(struct Actor *actor, u32 value);
 
-void IRCBATTLEMENU_CreateSubMenuActors(Obj *p)
+void IRCBATTLEMENU_CreatePartyMenuActors(Obj *p)
 {
     B3 x0 = sSubMenuActorPosX;
     B3 x1 = sSubMenuActorPosY;

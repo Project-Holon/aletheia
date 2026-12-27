@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_INPUT_StartPaletteFlashTask",
+   "name": "BTLV_INPUT_StartCursorHeightTask",
    "address": "0x02204838",
    "kind": "game",
    "region": "ov094",

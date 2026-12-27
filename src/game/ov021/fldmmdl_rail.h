@@ -23,8 +23,8 @@ Mmdl *FLDMMDL_RAIL_SearchMmdlByLocation(MmdlSys *mmdlSys, RailLocation *loc, u32
 int FLDMMDL_RAIL_GetFrontLocation(Mmdl *mmdl, RailLocation *outLoc);
 int FLDMMDL_RAIL_GetLocationByDir(Mmdl *mmdl, u32 dir, RailLocation *outLoc);
 void FLDMMDL_RAIL_SetGridPosByDir(Mmdl *mmdl, u16 dir);
-void FLDMMDL_RAIL_GetDrawOffset(Mmdl *mmdl, s16 *outOffset);
-void FLDMMDL_RAIL_GetDrawOffsetByDir(Mmdl *mmdl, u32 dir, s16 *outOffset);
+void FLDMMDL_RAIL_GetDirVector(Mmdl *mmdl, s16 *outOffset);
+void FLDMMDL_RAIL_GetDirVectorByDir(Mmdl *mmdl, u32 dir, s16 *outOffset);
 void FLDMMDL_RAIL_StayMove(Mmdl *mmdl, u32 unused1, u32 unused2, u32 unused3);
 void FLDMMDL_RAIL_StayDelete(Mmdl *mmdl, u32 unused1, u32 unused2, u32 unused3);
 void FLDMMDL_RAIL_AcquireRailWorkBody(Mmdl *mmdl);

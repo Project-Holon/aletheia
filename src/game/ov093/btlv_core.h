@@ -137,7 +137,7 @@ int BTLV_CORE_WaitMonSpriteUnload(struct BtlvCore *core);
 void BTLV_CORE_StartRotation(struct BtlvCore *core, u32 clientId, u32 rotateA, u32 rotateB, u8 posA, u8 posB);
 int BTLV_CORE_WaitRotation(struct BtlvCore *core);
 int BTLV_CORE_ProcRotation(int *state, struct BtlvCore *core);
-void BTLV_CORE_InitInputWork(struct BtlvCore *core, u8 unused);
+void BTLV_CORE_ShowRotateScreen(struct BtlvCore *core, u8 unused);
 int BTLV_CORE_PollWindowModeSelect(struct BtlvCore *core, u8 *outMode);
 void BTLV_CORE_CancelWindowModeSelect(struct BtlvCore *core);
 void BTLV_CORE_StartClearSidePosition(struct BtlvCore *core, u32 clientId, u32 kind);

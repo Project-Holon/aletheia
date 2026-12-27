@@ -28,7 +28,7 @@
  * packed form is smaller.  64 of them (0x1400 bytes) make up a device table
  * block (FLDMMDL_GetSaveTableSize).
  */
-typedef struct NetDeviceRecord {
+typedef struct MmdlSaveRecord {
     u32 statusBit;               /* 0x00: Mmdl.statusBit */
     u8  sizeWidth;               /* 0x04: Mmdl.sizeWidth */
     u8  sizeDepth;               /* 0x05: Mmdl.sizeDepth */
@@ -58,7 +58,7 @@ typedef struct NetDeviceRecord {
     u32 posY;                    /* 0x2C: Mmdl.pos.y */
     u8  moveProcWork[0x10];      /* 0x30: Mmdl.moveProcWork */
     u8  moveSubProcWork[0x10];   /* 0x40: Mmdl.moveSubProcWork */
-} NetDeviceRecord;
+} MmdlSaveRecord;
 
 #include "mi_memory.h"
 
@@ -73,9 +73,9 @@ void FLDMMDL_StoreSaveTable(MmdlSys *producer, u8 *records);
 
 void FLDMMDL_LoadSaveTable(MmdlSys *sys, const u8 *records);
 
-void FLDMMDL_StoreSaveRecord(const Mmdl *mmdl, NetDeviceRecord *record);
+void FLDMMDL_StoreSaveRecord(const Mmdl *mmdl, MmdlSaveRecord *record);
 
-void FLDMMDL_RestoreFromSaveRecord(Mmdl *mmdl, const NetDeviceRecord *record, MmdlSys *sys);
+void FLDMMDL_RestoreFromSaveRecord(Mmdl *mmdl, const MmdlSaveRecord *record, MmdlSys *sys);
 
 u32 FLDMMDL_GetNextUsed(const void *obj, void *out, u32 *idxptr);
 
@@ -109,7 +109,7 @@ void FLDMMDL_StoreSaveTable(MmdlSys *producer, u8 *records)
 
     while (FLDMMDL_GetNextUsed((const void *)producer, &item, &hint) == 1) {
         if ((((const Mmdl *)item)->moveBit & MMDL_MOVEBIT_ATTR_EFFECT_OFF) == 0) {
-            FLDMMDL_StoreSaveRecord((const Mmdl *)item, (NetDeviceRecord *)records);
+            FLDMMDL_StoreSaveRecord((const Mmdl *)item, (MmdlSaveRecord *)records);
             records += 0x50;
         }
     }
@@ -143,8 +143,8 @@ void FLDMMDL_LoadSaveTable(MmdlSys *sys, const u8 *records)
     u32 i;
 
     for (i = 0; i < 0x40; i++, rec += 0x50) {
-        if (((const NetDeviceRecord *)rec)->statusBit & MMDL_STABIT_USE) {
-            FLDMMDL_RestoreFromSaveRecord((Mmdl *)FLDMMDL_GetFreeSlot(sys), (const NetDeviceRecord *)rec, sys);
+        if (((const MmdlSaveRecord *)rec)->statusBit & MMDL_STABIT_USE) {
+            FLDMMDL_RestoreFromSaveRecord((Mmdl *)FLDMMDL_GetFreeSlot(sys), (const MmdlSaveRecord *)rec, sys);
         }
     }
 
@@ -164,7 +164,7 @@ void FLDMMDL_LoadSaveTable(MmdlSys *sys, const u8 *records)
  *   python tools/match.py one --src src/matched/FLDMMDL_StoreSaveRecord.c \
  *       --func FLDMMDL_StoreSaveRecord --addr 0x0200EED8 --cc 1.1p1
  */
-void FLDMMDL_StoreSaveRecord(const Mmdl *mmdl, NetDeviceRecord *record)
+void FLDMMDL_StoreSaveRecord(const Mmdl *mmdl, MmdlSaveRecord *record)
 {
     record->statusBit = *(const u32 *)&mmdl->statusBit;
     record->sizeWidth = mmdl->sizeWidth;
@@ -196,7 +196,7 @@ void FLDMMDL_StoreSaveRecord(const Mmdl *mmdl, NetDeviceRecord *record)
     MI_CpuCopy8(mmdl->moveSubProcWork, record->moveSubProcWork, 0x10);
 }
 
-void FLDMMDL_RestoreFromSaveRecord(Mmdl *mmdl, const NetDeviceRecord *record, MmdlSys *sys) {
+void FLDMMDL_RestoreFromSaveRecord(Mmdl *mmdl, const MmdlSaveRecord *record, MmdlSys *sys) {
     MI_CpuFill8(mmdl, 0, sizeof(*mmdl));
 
     mmdl->statusBit = record->statusBit;

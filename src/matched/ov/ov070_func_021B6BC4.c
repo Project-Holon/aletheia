@@ -1,5 +1,5 @@
 /*
- * function: ITEMMENU_TryStartGive
+ * function: ITEMMENU_OpenTownMap
  * address:  0x021B6BC4
  * packet:   pkt_ov070_021B6BC4
  * region:   ov070
@@ -32,7 +32,7 @@ extern void WORDSET_CopyTaggedText(struct WordSet *ws, void *dst, void *src);
 extern void ITEMMENU_SetTask(char *p, int k);
 extern void ITEMMENU_ShowMessageThenWait(int p);
 
-u32 ITEMMENU_TryStartGive(u8 *p)
+u32 ITEMMENU_OpenTownMap(u8 *p)
 {
     u32 r = 1;
 

@@ -170,7 +170,7 @@ int BTL_MAIN_GetClientVoiceFlag(struct BtlMain *main, unsigned int clientId);
 int BTL_MAIN_GetPositionsPerClientThunk(struct BtlMain *main, unsigned int clientId);
 u8 BTL_MAIN_GetViewPositionsPerClient(struct BtlMain *main, u32 clientId);
 struct BtlPosTable *BTL_MAIN_GetPosTable(int tableIndex);
-u32 BTL_MAIN_IsBackRowPos(u32 position);
+u32 BTL_MAIN_IsMiddleLanePos(u32 position);
 int BTL_MAIN_GetFrontEnemyPos(u32 position, u8 *outPosition);
 int BTL_MAIN_IsPokeSamePair(unsigned int pokeIdA, unsigned int pokeIdB);
 unsigned char BTL_MAIN_IsPokeIdInSecondPair(unsigned int pokeId);

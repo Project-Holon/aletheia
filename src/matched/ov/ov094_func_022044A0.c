@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_BgScrollTaskEnd
+ * function: BTLV_INPUT_BgZoomTaskEnd
  * address:  0x022044A0
  * packet:   pkt_ov094_022044A0
  * region:   ov094
@@ -16,7 +16,7 @@ typedef unsigned int   u32;
 struct S02030EE8;
 extern u32 TCBL_GetOwnedWork(struct S02030EE8 *p);
 
-void BTLV_INPUT_BgScrollTaskEnd(void *h)
+void BTLV_INPUT_BgZoomTaskEnd(void *h)
 {
     char *p = *((char **)TCBL_GetOwnedWork(h));
     ((Bits *)(p + 0x68))->n--;

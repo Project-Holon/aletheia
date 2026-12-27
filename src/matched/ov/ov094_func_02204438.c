@@ -1,5 +1,5 @@
 /*
- * function: BTLV_INPUT_BgScrollTaskMain
+ * function: BTLV_INPUT_BgZoomTaskMain
  * address:  0x02204438
  * packet:   pkt_ov094_02204438
  * region:   ov094
@@ -28,7 +28,7 @@ extern void MTX_Scale22_(void *dst, int a, int b);
 extern void func_02040820(u32 layer, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void BTLV_INPUT_DeleteTask(char *p, void *q);
 
-void BTLV_INPUT_BgScrollTaskMain(int a0, Ctx *c)
+void BTLV_INPUT_BgZoomTaskMain(int a0, Ctx *c)
 {
     int m[4];
 

@@ -42,7 +42,7 @@
  *   d_021DF78C 0x021DF78C data a4
  *   BMP_MENULIST_Delete 0x0202020C thumb
  *   BMP_MENUWORK_Delete 0x0201F868 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_GetTileBytes 0x02043994 arm
  *   BMP_Create 0x02043678 arm
  *   BMP_Delete 0x020437AC arm
@@ -781,7 +781,7 @@ void MYSTERY_UTIL_DeleteMenuWindow(u8 *p)
     }
     if (((MysteryUtilMenuWindow *)p)->keyCursor) APP_KEYCURSOR_Delete((struct KeyCursor *)(((MysteryUtilMenuWindow *)p)->keyCursor));
     TCBL_Destroy(((MysteryUtilMenuWindow *)p)->tcbl);
-    BMP_MENUWORK_DrawWindowBorder(((MysteryUtilMenuWindow *)p)->bmpWin, 0);
+    BMP_MENUWORK_ClearWindowBorder(((MysteryUtilMenuWindow *)p)->bmpWin, 0);
     BMP_WIN_Delete(((MysteryUtilMenuWindow *)p)->bmpWin);
     STRBUF_Delete(((MysteryUtilMenuWindow *)p)->textBuf);
     GFL_HEAP_Free(p);
@@ -917,7 +917,7 @@ void *MYSTERY_UTIL_CreateMenu(const MysteryUtilMenuDef *p,u16 heap)
     return out;
 }
 
-void MYSTERY_UTIL_DeleteMenu(u8 *p) { BMP_MENULIST_Delete(((MysteryUtilMenu *)p)->menuList,0,0); BMP_MENUWORK_Delete(((MysteryUtilMenu *)p)->menuWork); BMP_MENUWORK_DrawWindowBorder(((MysteryUtilMenu *)p)->bmpWin,0); BMP_WIN_ClearScreen(((MysteryUtilMenu *)p)->bmpWin); BMP_WIN_Delete(((MysteryUtilMenu *)p)->bmpWin); GFL_HEAP_Free(p); }
+void MYSTERY_UTIL_DeleteMenu(u8 *p) { BMP_MENULIST_Delete(((MysteryUtilMenu *)p)->menuList,0,0); BMP_MENUWORK_Delete(((MysteryUtilMenu *)p)->menuWork); BMP_MENUWORK_ClearWindowBorder(((MysteryUtilMenu *)p)->bmpWin,0); BMP_WIN_ClearScreen(((MysteryUtilMenu *)p)->bmpWin); BMP_WIN_Delete(((MysteryUtilMenu *)p)->bmpWin); GFL_HEAP_Free(p); }
 
 /*
  * extent: two bytes of zero alignment padding follow the return.

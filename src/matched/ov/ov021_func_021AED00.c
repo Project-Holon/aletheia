@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_GetTrainerBattleParam
+ * function: SCRCMD_GetTrainerGiftItem
  * address:  0x021AED00
  * packet:   pkt_ov021_021AED00
  * region:   ov021
@@ -25,7 +25,7 @@ extern unsigned int SCRIPT_WORK_ReadWorkValue(void *a, void *b);
 extern u16 *SCRIPT_WORK_ReadWorkPointer(void *a0, void *a1);
 extern u32 TPOKE_DATA_GetRecordField(void *a, u32 idx);
 
-int SCRCMD_GetTrainerBattleParam(u32 a, u32 b)
+int SCRCMD_GetTrainerGiftItem(u32 a, u32 b)
 {
     u32 x = SCRIPT_WORK_ReadWorkValue((void *)a, (void *)b);
 

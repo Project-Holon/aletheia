@@ -25,7 +25,7 @@
  *   BTL_ACTION_SetNone 0x021D8434 thumb ov093
  *   BTL_CLIENT_IsActionForced 0x021CF470 thumb ov093
  *   BTL_CLIENT_SetSubFn 0x021CE150 thumb ov093
- *   BTL_CLIENT_FindSupportItem 0x021CE8F0 thumb ov093
+ *   BTL_CLIENT_FindTrainerLine 0x021CE8F0 thumb ov093
  *   BTL_CLIENT_BuildActionPromptMessage 0x021CE0F8 thumb ov093
  *   BTLV_CORE_BuildAndPrintMessageNow 0x021EA65C thumb ov093
  *   BTLV_CORE_WaitMessage 0x021EA710 thumb ov093
@@ -49,7 +49,7 @@
  *   BTLV_SCU_AppendMessageArg 0x021EAF50 thumb ov093
  *   BTL_CLIENT_ShowMessage 0x021CE3B4 thumb ov093
  *   BTL_CLIENT_StepAdvanceSlot 0x021CF220 thumb ov093
- *   BTL_CLIENT_StepShowSupportItemMessage 0x021CE7D4 thumb ov093
+ *   BTL_CLIENT_StepShowTrainerLine 0x021CE7D4 thumb ov093
  *   BTL_CLIENT_StepAutoSelectActions 0x021CE3C8 thumb ov093
  *   BTL_CLIENT_StepSelectSwitchTarget 0x021CEDC0 thumb ov093
  *   BTL_CLIENT_StepSelectMove 0x021CEA94 thumb ov093
@@ -67,7 +67,7 @@ extern void BTL_ACTION_SetNone(u32 *p);
 extern u32 BTL_CLIENT_IsActionForced(u8 *, void *, u8 *);
 extern void BTL_CLIENT_SetSubFn(u8 *p, void *q);
 typedef unsigned short u16;
-extern u32 BTL_CLIENT_FindSupportItem(const u8 *p, u16 *out);
+extern u32 BTL_CLIENT_FindTrainerLine(const u8 *p, u16 *out);
 extern void BTL_CLIENT_BuildActionPromptMessage(u8 *, u8 *, u8 *);
 extern void BTLV_CORE_BuildAndPrintMessageNow(char *p, struct H *h);
 extern int BTLV_CORE_WaitMessage(u32 *p);
@@ -91,7 +91,7 @@ extern u8 BTL_POKEPARAM_GetPokeId(u8 *p);
 extern void BTLV_SCU_AppendMessageArg(struct L *p, u32 val);
 extern void BTL_CLIENT_ShowMessage(u8 *p, void *q);
 extern u32 BTL_CLIENT_StepAdvanceSlot(u8 *p, int *st);
-extern u32 BTL_CLIENT_StepShowSupportItemMessage(u8 *p, int *st);
+extern u32 BTL_CLIENT_StepShowTrainerLine(u8 *p, int *st);
 extern int BTL_CLIENT_StepAutoSelectActions(u8 *p, int *state);
 extern u32 BTL_CLIENT_StepSelectSwitchTarget(u8 *p, int *st);
 extern int BTL_CLIENT_StepSelectMove(u8 *p, u32 *state);
@@ -114,8 +114,8 @@ int BTL_CLIENT_StepSelectAction(u8 *p, u32 *st)
             BTL_CLIENT_SetSubFn(p, (void *)((u32)BTL_CLIENT_StepAdvanceSlot));
             break;
         }
-        if (BTL_CLIENT_FindSupportItem(p, (unsigned short *)(p + 0x19E)) == 1) {
-            BTL_CLIENT_SetSubFn(p, (void *)((u32)BTL_CLIENT_StepShowSupportItemMessage));
+        if (BTL_CLIENT_FindTrainerLine(p, (unsigned short *)(p + 0x19E)) == 1) {
+            BTL_CLIENT_SetSubFn(p, (void *)((u32)BTL_CLIENT_StepShowTrainerLine));
             break;
         }
         ++*st; break;

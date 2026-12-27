@@ -11,12 +11,12 @@
  *
  * Constructor for the 0x54-byte sound object: lazily create the heap through
  * NNS_FndInitList(gSndStrmList, 0) behind the one-shot latch gSndStrmListReady, install
- * the two callbacks (NNSi_SndStrmAlarmHandler at +0x08, NNSi_SndStrmStart at +0x18) each with
+ * the two callbacks (NNSi_SndStrmPreSleepCallback at +0x08, NNSi_SndStrmPostSleepCallback at +0x18) each with
  * the object itself as the following context word, null the handle pair at
  * +0x4C/+0x50, and clear bits 0 and 1 of the flags word at +0x2C.
  *
  * PINNED ../2.0/sp2, the pin four cluster siblings carry (NNS_SndStrmSetVolume,
- * NNS_SndStrmStop, NNSi_SndStrmAlarmHandler, NNS_SndHeapSaveState). docs/notes/NNS_SndStrmInit.c.txt
+ * NNS_SndStrmStop, NNSi_SndStrmPreSleepCallback, NNS_SndHeapSaveState). docs/notes/NNS_SndStrmInit.c.txt
  * recorded this exact C as a 57-byte DIFF at 116 bytes against 120 under
  * dsi/1.1p1, where the read-modify-write of +0x2C is hoisted above the six
  * stores and the two `bic` immediates collapse. Under the pin the same C is
@@ -33,8 +33,8 @@
  * symbols:
  *   gSndStrmListReady     0x0214E8E4  data
  *   gSndStrmList     0x0214E8E8  data
- *   NNSi_SndStrmAlarmHandler  0x02073CA0  arm
- *   NNSi_SndStrmStart  0x02073CEC  arm
+ *   NNSi_SndStrmPreSleepCallback  0x02073CA0  arm
+ *   NNSi_SndStrmPostSleepCallback  0x02073CEC  arm
  *   NNS_FndInitList  0x02060468  arm
  *
  * Verified with:
@@ -50,8 +50,8 @@ extern u8   gSndStrmList[];
 extern void NNS_FndInitList(int p0, int p1);
 struct A;
 struct Obj;
-extern void NNSi_SndStrmAlarmHandler(struct Obj *o);
-extern void NNSi_SndStrmStart(struct A *a);
+extern void NNSi_SndStrmPreSleepCallback(struct Obj *o);
+extern void NNSi_SndStrmPostSleepCallback(struct A *a);
 
 typedef struct S {
     char pad_00[8];
@@ -74,9 +74,9 @@ void NNS_SndStrmInit(S *p)
         gSndStrmListReady = 1;
     }
 
-    p->f08 = (void (*)(void))NNSi_SndStrmAlarmHandler;
+    p->f08 = (void (*)(void))NNSi_SndStrmPreSleepCallback;
     p->f0c = (u32)p;
-    p->f18 = (void (*)(void))NNSi_SndStrmStart;
+    p->f18 = (void (*)(void))NNSi_SndStrmPostSleepCallback;
     p->f1c = (u32)p;
     p->f4c = 0;
     p->f50 = 0;

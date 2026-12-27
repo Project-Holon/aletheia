@@ -67,7 +67,7 @@
    "flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc -O4,p -lang c99",
    "status": "EXACT",
    "functions": [
-    "NNS_SndHandlePause",
+    "NNS_SndHandleSetChannelPriority",
     "NNS_SndHandleSetTrackPause",
     "NNS_SndHandleSetTrackMute",
     "NNS_SndHandleSetTrackVolume",
@@ -75,7 +75,7 @@
     "NNS_SndHandleSetTrackPan",
     "NNS_SndHandleSetTrackModDepth",
     "NNS_SndHandleSetTrackModSpeed",
-    "NNS_SndHandleStop"
+    "NNS_SndHandleSetTempoRatio"
    ],
    "addresses": [
     "0x02072F88",

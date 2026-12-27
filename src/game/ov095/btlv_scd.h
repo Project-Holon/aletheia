@@ -43,7 +43,7 @@ int BTLV_SCD_WaitTargetMenu(BtlvAuxView *view);
 void BTLV_SCD_CancelMenus(BtlvAuxView *view);
 int BTLV_SCD_OpenActionMenuStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_WaitActionTouchStep(int *state, BtlvAuxView *view);
-int BTLV_SCD_WaitBackTouchStep(int *state, BtlvAuxView *view);
+int BTLV_SCD_WaitFingerDemoStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_OpenMoveMenuStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_WaitMoveTouchStep(int *state, BtlvAuxView *view);
 int BTLV_SCD_OpenRotateMenuStep(int *state, BtlvAuxView *view);

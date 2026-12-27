@@ -1,5 +1,5 @@
 /*
- * function: HAND_WAZA_SelfDestructPushUserCmd
+ * function: HAND_WAZA_SelfDestructMarkEffective
  * address:  0x021E1DF4
  * packet:   pkt_ov093_021E1DF4
  * region:   ov093
@@ -19,7 +19,7 @@ typedef signed char s8; typedef signed short s16; typedef signed int s32;
 extern int BTL_EVENT_GetVar(int key);
 extern void BTL_SERVER_FLOW_PushCmdRecord(void *a, int k, int b);
 
-void HAND_WAZA_SelfDestructPushUserCmd(int u, void *a, int b)
+void HAND_WAZA_SelfDestructMarkEffective(int u, void *a, int b)
 {
     if (b == BTL_EVENT_GetVar(2))
         BTL_SERVER_FLOW_PushCmdRecord(a, 0x3b, b);

@@ -11,7 +11,7 @@
  *
  * symbols:
  *   WIFICLUB_LoadOwnRegulation  0x021BCC4C  thumb  ov099
- *   WIFICLUB_HasRuleViolation  0x021BDDF4  thumb  ov099
+ *   WIFICLUB_HasUsableParty  0x021BDDF4  thumb  ov099
  *   WIFICLUB_ShowStreamedMessage  0x021BAAB8  thumb  ov099
  */
 #include "../include/Obj05263.h"
@@ -21,13 +21,13 @@ typedef unsigned short u16;
 typedef unsigned long  u32;
 
 extern void WIFICLUB_LoadOwnRegulation(void *a);
-extern int WIFICLUB_HasRuleViolation(char *p);
+extern int WIFICLUB_HasUsableParty(char *p);
 extern void WIFICLUB_ShowStreamedMessage(char *p, int a, int b);
 
 int WIFICLUB_StateCheckEntryRules(char *p, int v)
 {
     WIFICLUB_LoadOwnRegulation(p);
-    if (WIFICLUB_HasRuleViolation(p) == 0) {
+    if (WIFICLUB_HasUsableParty(p) == 0) {
         switch (((struct Obj05263 *)p)->f135C) {
         case 3:
             ((struct Obj05263 *)p)->f1CC = 0x9D;

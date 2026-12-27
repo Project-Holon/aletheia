@@ -10,7 +10,7 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   GSYNC_DOWNLOAD_ClearResult 0x021D5C0C thumb ov123
+ *   GSYNC_DOWNLOAD_IsDone 0x021D5C0C thumb ov123
  *   GSYNC_DOWNLOAD_FreeWork 0x021D5B70 thumb ov123
  *   GSYNC_STATE_ChangeState 0x021D6EE0 thumb ov123
  *   GSYNC_STATE_StateSetErrorExit 0x021D706C thumb ov123
@@ -19,8 +19,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed short s16;
-extern int GSYNC_DOWNLOAD_ClearResult(char *p);
+extern int GSYNC_DOWNLOAD_IsDone(char *p);
 extern void GSYNC_DOWNLOAD_FreeWork(char *p);
 extern void GSYNC_STATE_ChangeState(u8 *,u32,int);
 extern void GSYNC_STATE_StateSetErrorExit(char *);
-void GSYNC_STATE_StateFreeDownloadAndExit(u8 *p){if(GSYNC_DOWNLOAD_ClearResult((char *)(((struct Obj10443 *)p)->f8))){GSYNC_DOWNLOAD_FreeWork((char *)(((struct Obj10443 *)p)->f8));((struct Obj10443 *)p)->f8=0;GSYNC_STATE_ChangeState(p,(u32)GSYNC_STATE_StateSetErrorExit,0x17c);}}
+void GSYNC_STATE_StateFreeDownloadAndExit(u8 *p){if(GSYNC_DOWNLOAD_IsDone((char *)(((struct Obj10443 *)p)->f8))){GSYNC_DOWNLOAD_FreeWork((char *)(((struct Obj10443 *)p)->f8));((struct Obj10443 *)p)->f8=0;GSYNC_STATE_ChangeState(p,(u32)GSYNC_STATE_StateSetErrorExit,0x17c);}}

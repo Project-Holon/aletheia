@@ -187,7 +187,7 @@
    "status": "EXACT"
   },
   {
-   "name": "NNS_G2dIsCellAnimationBoundingBox",
+   "name": "NNSi_G2dIsCellAnimationLoop",
    "address": "0x02063030",
    "kind": "game",
    "region": "arm9",

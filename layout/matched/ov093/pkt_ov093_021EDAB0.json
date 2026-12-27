@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BTLV_SCU_HideNamePlateAt",
+   "name": "BTLV_SCU_HideAbilityPlateAt",
    "address": "0x021EDAB0",
    "kind": "game",
    "region": "ov093",

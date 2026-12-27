@@ -8,8 +8,8 @@
  * lang:     c99
  * isa:      thumb
  * status:   EXACT
- * function: GAME_DATA_GetPlayerDirectionType, GAME_DATA_GetPlayerObjectCode, GAME_DATA_SetPlayerObjectCode, GAME_DATA_SetPlayerPalaceZoneId,
- *           GAME_DATA_GetPlayerPalaceZoneId, GAME_DATA_GetMoveModelSys, GAME_DATA_GetEnterMode, GAME_DATA_SetEnterMode,
+ * function: GAME_DATA_GetPlayerDirectionType, GAME_DATA_GetPlayerObjectCode, GAME_DATA_SetPlayerObjectCode, GAME_DATA_SetPlayerObjCodeOverride,
+ *           GAME_DATA_GetPlayerObjCodeOverride, GAME_DATA_GetMoveModelSys, GAME_DATA_GetEnterMode, GAME_DATA_SetEnterMode,
  *           GAME_DATA_GetOwnNetId, GAME_DATA_SetOwnNetId, GAME_DATA_GetIntrudeCount, GAME_DATA_SetIntrudeCount,
  *           GAME_DATA_GetIntrudeId, GAME_DATA_SetIntrudeId, GAME_DATA_GetSlotFlag, GAME_DATA_SetSlotFlag,
  *           GAME_DATA_IsConfigFlagSet
@@ -19,7 +19,7 @@
  *
  * 228 bytes, 0x02012AE4..0x02012BC8, 17 functions, the continuation of
  * src/matched/unit_02012924.c across two near misses.  The same two objects:
- * Rec44 for GAME_DATA_GetPlayerDirectionType .. GAME_DATA_GetPlayerPalaceZoneId and BigObj from GAME_DATA_GetMoveModelSys on.
+ * Rec44 for GAME_DATA_GetPlayerDirectionType .. GAME_DATA_GetPlayerObjCodeOverride and BigObj from GAME_DATA_GetMoveModelSys on.
  *
  * GAME_DATA_GetPlayerDirectionType buckets the Rec44 field at +0x18 into 0, 1, 2 or 3.  The
  * result local has to be declared **before** the field is read into its own
@@ -127,12 +127,12 @@ void GAME_DATA_SetPlayerObjectCode(struct Rec44 *p, u32 v)
     p->unk40 = v;
 }
 
-void GAME_DATA_SetPlayerPalaceZoneId(struct Rec44 *p, u16 v)
+void GAME_DATA_SetPlayerObjCodeOverride(struct Rec44 *p, u16 v)
 {
     p->unk1C = v;
 }
 
-u16 GAME_DATA_GetPlayerPalaceZoneId(const struct Rec44 *p)
+u16 GAME_DATA_GetPlayerObjCodeOverride(const struct Rec44 *p)
 {
     return p->unk1C;
 }

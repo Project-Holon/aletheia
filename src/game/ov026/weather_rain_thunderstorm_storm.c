@@ -65,7 +65,7 @@
  *   gWeatherStormGustLayerScale     0x021EFD3C  data  ov026  a4
  *   GFL_USE_GetSeSlot  0x02006148  thumb
  *   GFL_USE_IsSeSlotBusy  0x02006224  thumb
- *   WEATHER_TASK_PlaySeWithVoice  0x021A2604  thumb  ov021
+ *   WEATHER_TASK_PlaySoundAtVolume  0x021A2604  thumb  ov021
  *   MI_CpuFill8 0x02082BCC arm
  *   gWeatherLightningPatternChance     0x021EFCF9  data  a1
  *   gWeatherLightningReturnFrames     0x021EFD1C  data  a1
@@ -1070,7 +1070,7 @@ void WEATHER_STORM_UpdateThunder(WeatherTaskSys *task, WeatherStormWork *work, i
     }
     if (GFL_USE_IsSeSlotBusy(GFL_USE_GetSeSlot(0x71F)) == 0) {
         int pan = GFL_USE_GetRandom(0x1B) + 0x64;
-        WEATHER_TASK_PlaySeWithVoice(task, 0x71E, pan);
+        WEATHER_TASK_PlaySoundAtVolume(task, 0x71E, pan);
         WEATHER_STORM_ResetThunderTimer(work);
         return;
     }

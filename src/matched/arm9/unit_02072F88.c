@@ -2,7 +2,7 @@
  * A whole translation unit, matched as one byte range.
  *
  * unit:     yes
- * function: NNS_SndHandlePause, NNS_SndHandleSetTrackPause, NNS_SndHandleSetTrackMute, NNS_SndHandleSetTrackVolume, NNS_SndHandleSetTrackPitch, NNS_SndHandleSetTrackPan, NNS_SndHandleSetTrackModDepth, NNS_SndHandleSetTrackModSpeed, NNS_SndHandleStop
+ * function: NNS_SndHandleSetChannelPriority, NNS_SndHandleSetTrackPause, NNS_SndHandleSetTrackMute, NNS_SndHandleSetTrackVolume, NNS_SndHandleSetTrackPitch, NNS_SndHandleSetTrackPan, NNS_SndHandleSetTrackModDepth, NNS_SndHandleSetTrackModSpeed, NNS_SndHandleSetTempoRatio
  * address:  0x2072F88
  * packet:   pkt_02072EA8
  * region:   arm9
@@ -60,7 +60,7 @@ extern void func_020893B8(u8, u32);
 struct SNDTrackInfo;
 extern int NNS_SndReadTrackInfo(int playerNo, int trackNo, struct SNDTrackInfo *trackInfo);
 
-void NNS_SndHandlePause(struct Obj *o, u32 v)
+void NNS_SndHandleSetChannelPriority(struct Obj *o, u32 v)
 {
     if (o->p == 0) return;
     func_020893E8(o->p->b3c, v);
@@ -108,7 +108,7 @@ void NNS_SndHandleSetTrackModSpeed(struct Obj *o, u32 v, u32 w)
     func_02089470(o->p->b3c, v, w);
 }
 
-void NNS_SndHandleStop(struct Obj *o, u32 v)
+void NNS_SndHandleSetTempoRatio(struct Obj *o, u32 v)
 {
     if (o->p == 0) return;
     func_020893B8(o->p->b3c, v);

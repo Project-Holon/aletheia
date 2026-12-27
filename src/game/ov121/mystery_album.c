@@ -39,7 +39,7 @@
  *   KEY_GetTrg 0x020362DC arm
  *   KEY_GetRepeat 0x0203633C arm
  *   MIi_CpuClear32 0x02082A7C arm
- *   GFL_HEAP_GetHeapHeadChecked 0x0203084C arm
+ *   GFL_HEAP_IsHeapValidChecked 0x0203084C arm
  *   BG_SYS_ChangeScrollImmediate 0x02040618 arm
  *   MYSTERY_ALBUM_RequestSetup 0x021DE0AC thumb ov121
  *   d_021DFBB0 0x021DFBB0 data a4
@@ -814,7 +814,7 @@ MysteryAlbumWork *MYSTERY_ALBUM_Create(const MysteryAlbumCreateInput *src,u16 he
                 out->slots[j]=MYSTERY_ALBUM_CreateAlbumView((MysteryAlbumCard *)MYSTERY_ALBUM_GetEntryCard(&out->items[j]),out->menuWork,src->gameData,heap);
         }
         MYSTERY_ALBUM_RequestSetup(out->slots[0],0);
-        GFL_HEAP_GetHeapHeadChecked(29);
+        GFL_HEAP_IsHeapValidChecked(29);
     }
     BG_SYS_ChangeScrollImmediate(3,3,0);
     BG_SYS_ChangeScrollImmediate(7,3,0);
@@ -2363,7 +2363,7 @@ struct MysteryAlbumView *MYSTERY_ALBUM_CreateAlbumView(MysteryAlbumCard *card, M
                 month = (u8)(w >> 8);
                 day = w;
                 loc = r->isEgg ? r->eggLocation : r->metLocation;
-                SAVE_EVENT_WriteWithDate((struct SaveData *)POKE_TOOL_CastToBoxParam(mon), loc, year - 2000, month, day);
+                SAVE_EVENT_WriteWithDate(POKE_TOOL_CastToBoxParam(mon), loc, year - 2000, month, day);
             }
             POKE_TOOL_RecalcParam(mon);
             res = 0;

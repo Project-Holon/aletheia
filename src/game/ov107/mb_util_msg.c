@@ -64,7 +64,7 @@
  *   PRINTSYS_CTRL_Init  0x02028470  thumb
  *   PRINTSYS_PrintQue  0x0201C6FC  thumb
  *   TALKMSGWIN_ClearWindowFrame  0x02194A34  thumb  ov021
- *   BMP_MENUWORK_DrawWindowBorder  0x0201F7A8  thumb
+ *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb
  *   WORDSET_CreateDefault  0x0201EC64  thumb
  *   WORDSET_Delete  0x0201ED04  thumb
  *   WORDSET_SetSlotNumber  0x0201EFA4  thumb
@@ -460,7 +460,7 @@ void MB_UTIL_MSG_ClearWindow(MbMsgWork *work)
         TALKMSGWIN_ClearWindowFrame((struct TalkMsgWinSys *)work->talkWin, work->window);
         BG_SYS_PushTile(work->bgFrame);
     } else {
-        BMP_MENUWORK_DrawWindowBorder(work->window, 1);
+        BMP_MENUWORK_ClearWindowBorder(work->window, 1);
     }
     if (work->timeIcon != 0) {
         TIME_ICON_Delete(work->timeIcon);

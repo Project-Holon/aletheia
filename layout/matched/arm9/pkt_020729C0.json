@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "NNSi_SndWaveOutAllocSlot",
+   "name": "NNSi_SndWaveOutAllocAlarm",
    "address": "0x020729C0",
    "kind": "game",
    "region": "arm9",
@@ -31,7 +31,7 @@
    "status": "EXACT"
   },
   {
-   "name": "NNS_SndWaveOutFreeChannel",
+   "name": "NNSi_SndWaveOutFreeAlarm",
    "address": "0x02072A08",
    "kind": "game",
    "region": "arm9",

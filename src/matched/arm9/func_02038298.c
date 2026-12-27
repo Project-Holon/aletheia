@@ -1,5 +1,5 @@
 /*
- * function: GFL_NET_SYSTEM_SendIrc
+ * function: GFL_NET_SYSTEM_SendWifi
  * address:  0x02038298
  * packet:   pkt_02037F48
  * region:   arm9
@@ -28,8 +28,8 @@
  * returns non-zero.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendIrc.c \
- *       --func GFL_NET_SYSTEM_SendIrc --addr 0x02038298 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/GFL_NET_SYSTEM_SendWifi.c \
+ *       --func GFL_NET_SYSTEM_SendWifi --addr 0x02038298 --cc 1.1p1 --arm
  */
 
 #include "../include/G_LinkState.h"
@@ -46,7 +46,7 @@ struct Conn;
 struct Hdr;
 extern s32 GFL_NET_SYSTEM_BuildSendPacket(struct Hdr *h, struct Conn *c, s32 len, u8 a3);
 
-void GFL_NET_SYSTEM_SendIrc(void)
+void GFL_NET_SYSTEM_SendWifi(void)
 {
     u8 *p;
     u32 v;

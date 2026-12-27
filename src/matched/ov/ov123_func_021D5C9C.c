@@ -1,5 +1,5 @@
 /*
- * function: GSYNC_DOWNLOAD_IsBusy
+ * function: GSYNC_DOWNLOAD_ClearTimeout
  * address:  0x021D5C9C
  * packet:   pkt_021D5C9C
  * region:   ov123
@@ -18,7 +18,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
-void GSYNC_DOWNLOAD_IsBusy(char *p)
+void GSYNC_DOWNLOAD_ClearTimeout(char *p)
 {
     ((struct Obj13975 *)p)->fCC = 0;
     ((struct Obj13975 *)p)->fD0 = 0;

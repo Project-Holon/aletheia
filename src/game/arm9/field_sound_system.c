@@ -1,7 +1,7 @@
 /*
  * file:     field_sound_system.c
  * unit:     yes
- * function: FIELD_SOUND_SYSTEM_Create, FIELD_SOUND_SYSTEM_Delete, FIELD_SOUND_SYSTEM_GetPendingBgmStackDepth, FIELD_SOUND_SYSTEM_GetFinalValue, FIELD_SOUND_SYSTEM_IsStateActive, FIELD_SOUND_SYSTEM_IsBusy, FIELD_SOUND_SYSTEM_CanAcceptRequest, FIELD_SOUND_SYSTEM_PostRequest, FIELD_SOUND_SYSTEM_Update, FIELD_SOUND_SYSTEM_Reset, FIELD_SOUND_SYSTEM_FadeVolume, FIELD_SOUND_SYSTEM_StartRingtone, FIELD_SOUND_SYSTEM_StopRingtone, FIELD_SOUND_SYSTEM_ClaimSlot, FIELD_SOUND_SYSTEM_ClaimSlotWithOwner, FIELD_SOUND_SYSTEM_TransferSlot, FIELD_SOUND_SYSTEM_ReleaseSlot, FIELD_SOUND_SYSTEM_PauseSlots, FIELD_SOUND_SYSTEM_ResumeSlots, FIELD_SOUND_SYSTEM_IsKnownSoundId, FIELD_SOUND_SYSTEM_IsSoundRecordChainValid, FIELD_SOUND_SYSTEM_IsSoundIdPlayable, FIELD_SOUND_SYSTEM_Init, FIELD_SOUND_SYSTEM_DrainAndInit, FIELD_SOUND_SYSTEM_ProcessNextRequest, FIELD_SOUND_SYSTEM_GetReadSlot, FIELD_SOUND_SYSTEM_GetNewestRequest, FIELD_SOUND_SYSTEM_HasPendingRequest, FIELD_SOUND_SYSTEM_CountRequestsOfKind, FIELD_SOUND_SYSTEM_EnqueueRequest, FIELD_SOUND_SYSTEM_IsRequestKindAccepted, FIELD_SOUND_SYSTEM_DequeueRequest, FIELD_SOUND_SYSTEM_ExecuteRequest, FIELD_SOUND_SYSTEM_SetMode1, FIELD_SOUND_SYSTEM_SetMode2, FIELD_SOUND_SYSTEM_SetMode3, FIELD_SOUND_SYSTEM_SetMode4, FIELD_SOUND_SYSTEM_SetMode5, FIELD_SOUND_SYSTEM_SetMode6, FIELD_SOUND_SYSTEM_SetMode7, FIELD_SOUND_SYSTEM_IsKindAllowedInState, FIELD_SOUND_SYSTEM_HandleModeState0, FIELD_SOUND_SYSTEM_HandleModeState1, FIELD_SOUND_SYSTEM_HandleModeState2, FIELD_SOUND_SYSTEM_HandleModeState3, FIELD_SOUND_SYSTEM_HandleModeState4, FIELD_SOUND_SYSTEM_HandleModeState5, FIELD_SOUND_SYSTEM_HandleModeState6, FIELD_SOUND_SYSTEM_HandleModeState7, FIELD_SOUND_SYSTEM_HandleModeState8, FIELD_SOUND_SYSTEM_HandleModeState9, FIELD_SOUND_SYSTEM_HandleModeState10, FIELD_SOUND_SYSTEM_HandleModeState11, FIELD_SOUND_SYSTEM_HandleModeState12, FIELD_SOUND_SYSTEM_HandleModeState13, FIELD_SOUND_SYSTEM_HandleModeState14, FIELD_SOUND_SYSTEM_HandleModeState15, FIELD_SOUND_SYSTEM_HandleModeState16, FIELD_SOUND_SYSTEM_HandleModeState17, FIELD_SOUND_SYSTEM_UpdateFadingOutToMute, FIELD_SOUND_SYSTEM_UpdateFadingIn, FIELD_SOUND_SYSTEM_UpdateFadingOutToPush, FIELD_SOUND_SYSTEM_UpdateFadingOutToPop, FIELD_SOUND_SYSTEM_UpdateFadingInAfterPop, FIELD_SOUND_SYSTEM_UpdateFadingOutToLoad, FIELD_SOUND_SYSTEM_UpdateLoading, FIELD_SOUND_SYSTEM_UpdateFadingInLoaded, FIELD_SOUND_SYSTEM_UpdateFadingOutToLoadAndPush, FIELD_SOUND_SYSTEM_UpdateLoadingAndPush, FIELD_SOUND_SYSTEM_UpdateFadingOutToReplace, FIELD_SOUND_SYSTEM_UpdateReplacing, FIELD_SOUND_SYSTEM_SetState, FIELD_SOUND_SYSTEM_ClearRequest, FIELD_SOUND_SYSTEM_DiscardRequest, FIELD_SOUND_SYSTEM_FinishRequest, FIELD_SOUND_SYSTEM_FadeInCurrentBgm, FIELD_SOUND_SYSTEM_FadeOutCurrentBgm, FIELD_SOUND_SYSTEM_PushCurrentBgm, FIELD_SOUND_SYSTEM_PopBgm, FIELD_SOUND_SYSTEM_StartLoadingRequestedBgm, FIELD_SOUND_SYSTEM_StepBgmLoading, FIELD_SOUND_SYSTEM_PlayRequestedBgmNow, FIELD_SOUND_SYSTEM_IsSaving, FIELD_SOUND_SYSTEM_FadeInTask, FIELD_SOUND_SYSTEM_StartFadeInTask, FIELD_SOUND_SYSTEM_FadeOutTask, FIELD_SOUND_SYSTEM_StartFadeOutTask, FIELD_SOUND_SYSTEM_PushTask, FIELD_SOUND_SYSTEM_StartPushTask, FIELD_SOUND_SYSTEM_PopAndWaitTask, FIELD_SOUND_SYSTEM_StartPopAndWaitTask, FIELD_SOUND_SYSTEM_PopTask, FIELD_SOUND_SYSTEM_StartPopTask, FIELD_SOUND_SYSTEM_PopAllTask, FIELD_SOUND_SYSTEM_StartPopAllTask, FIELD_SOUND_SYSTEM_PushAndChangeTask, FIELD_SOUND_SYSTEM_StartPushAndChangeTask, FIELD_SOUND_SYSTEM_PushAndPlayTask, FIELD_SOUND_SYSTEM_StartPushAndPlayTask, FIELD_SOUND_SYSTEM_ChangeTask, FIELD_SOUND_SYSTEM_StartChangeTask, FIELD_SOUND_SYSTEM_FadeOutAndResetTask, FIELD_SOUND_SYSTEM_FadeOutAndPlayTask, FIELD_SOUND_SYSTEM_StartFadeOutAndPlayTask, FIELD_SOUND_SYSTEM_FadeOutAndPlayWithFadeTask, FIELD_SOUND_SYSTEM_StartFadeOutAndPlayWithFadeTask, FIELD_SOUND_SYSTEM_FadeOutAndPlayFixedBgmTask, FIELD_SOUND_SYSTEM_StartFadeOutAndPlayFixedBgmTask, FIELD_SOUND_SYSTEM_PushAndPlayWaitTask, FIELD_SOUND_SYSTEM_StartPushAndPlayWaitTask, FIELD_SOUND_SYSTEM_StartFadeOutAndResetTask, FIELD_SOUND_SYSTEM_PushOrFadeOutAndPlayTask, FIELD_SOUND_SYSTEM_StartPushOrFadeOutAndPlayTask, FIELD_SOUND_SYSTEM_StartPopDefaultFadeTask, FIELD_SOUND_SYSTEM_WaitSettledTask, FIELD_SOUND_SYSTEM_StartWaitSettledTask, FIELD_SOUND_SYSTEM_WaitAcceptRequestTask, FIELD_SOUND_SYSTEM_StartWaitAcceptRequestTask, FIELD_SOUND_SYSTEM_PostZoneBgmChange, FIELD_SOUND_SYSTEM_PostZoneBgmReplace, FIELD_SOUND_SYSTEM_PostFadeIn, FIELD_SOUND_SYSTEM_PostZoneBgmChangeShortFade, FIELD_SOUND_SYSTEM_LowerVolume, FIELD_SOUND_SYSTEM_RestoreVolume, FIELD_SOUND_SYSTEM_GetFieldBgmForZoneEx, FIELD_SOUND_SYSTEM_GetFinalBgm, FIELD_SOUND_SYSTEM_HasZoneBgmOverride, FIELD_SOUND_SYSTEM_GetTrainerClassBgm, FIELD_SOUND_SYSTEM_GetPlayerObjectCode, FIELD_SOUND_SYSTEM_GetZoneBgm, FIELD_SOUND_SYSTEM_FindZoneBgmOverride, FIELD_SOUND_SYSTEM_GetFieldBgmForZone
+ * function: FIELD_SOUND_SYSTEM_Create, FIELD_SOUND_SYSTEM_Delete, FIELD_SOUND_SYSTEM_GetPendingBgmStackDepth, FIELD_SOUND_SYSTEM_GetFinalValue, FIELD_SOUND_SYSTEM_IsStateActive, FIELD_SOUND_SYSTEM_IsBusy, FIELD_SOUND_SYSTEM_CanAcceptRequest, FIELD_SOUND_SYSTEM_PostRequest, FIELD_SOUND_SYSTEM_Update, FIELD_SOUND_SYSTEM_Reset, FIELD_SOUND_SYSTEM_FadeVolume, FIELD_SOUND_SYSTEM_StartRingtone, FIELD_SOUND_SYSTEM_StopRingtone, FIELD_SOUND_SYSTEM_ClaimSlot, FIELD_SOUND_SYSTEM_ClaimSlotWithVolume, FIELD_SOUND_SYSTEM_SetSlotVolume, FIELD_SOUND_SYSTEM_ReleaseSlot, FIELD_SOUND_SYSTEM_PauseSlots, FIELD_SOUND_SYSTEM_ResumeSlots, FIELD_SOUND_SYSTEM_IsKnownSoundId, FIELD_SOUND_SYSTEM_IsSoundRecordChainValid, FIELD_SOUND_SYSTEM_IsSoundIdPlayable, FIELD_SOUND_SYSTEM_Init, FIELD_SOUND_SYSTEM_DrainAndInit, FIELD_SOUND_SYSTEM_ProcessNextRequest, FIELD_SOUND_SYSTEM_GetReadSlot, FIELD_SOUND_SYSTEM_GetNewestRequest, FIELD_SOUND_SYSTEM_HasPendingRequest, FIELD_SOUND_SYSTEM_CountRequestsOfKind, FIELD_SOUND_SYSTEM_EnqueueRequest, FIELD_SOUND_SYSTEM_IsRequestKindAccepted, FIELD_SOUND_SYSTEM_DequeueRequest, FIELD_SOUND_SYSTEM_ExecuteRequest, FIELD_SOUND_SYSTEM_SetMode1, FIELD_SOUND_SYSTEM_SetMode2, FIELD_SOUND_SYSTEM_SetMode3, FIELD_SOUND_SYSTEM_SetMode4, FIELD_SOUND_SYSTEM_SetMode5, FIELD_SOUND_SYSTEM_SetMode6, FIELD_SOUND_SYSTEM_SetMode7, FIELD_SOUND_SYSTEM_IsKindAllowedInState, FIELD_SOUND_SYSTEM_HandleModeState0, FIELD_SOUND_SYSTEM_HandleModeState1, FIELD_SOUND_SYSTEM_HandleModeState2, FIELD_SOUND_SYSTEM_HandleModeState3, FIELD_SOUND_SYSTEM_HandleModeState4, FIELD_SOUND_SYSTEM_HandleModeState5, FIELD_SOUND_SYSTEM_HandleModeState6, FIELD_SOUND_SYSTEM_HandleModeState7, FIELD_SOUND_SYSTEM_HandleModeState8, FIELD_SOUND_SYSTEM_HandleModeState9, FIELD_SOUND_SYSTEM_HandleModeState10, FIELD_SOUND_SYSTEM_HandleModeState11, FIELD_SOUND_SYSTEM_HandleModeState12, FIELD_SOUND_SYSTEM_HandleModeState13, FIELD_SOUND_SYSTEM_HandleModeState14, FIELD_SOUND_SYSTEM_HandleModeState15, FIELD_SOUND_SYSTEM_HandleModeState16, FIELD_SOUND_SYSTEM_HandleModeState17, FIELD_SOUND_SYSTEM_UpdateFadingOutToMute, FIELD_SOUND_SYSTEM_UpdateFadingIn, FIELD_SOUND_SYSTEM_UpdateFadingOutToPush, FIELD_SOUND_SYSTEM_UpdateFadingOutToPop, FIELD_SOUND_SYSTEM_UpdateFadingInAfterPop, FIELD_SOUND_SYSTEM_UpdateFadingOutToLoad, FIELD_SOUND_SYSTEM_UpdateLoading, FIELD_SOUND_SYSTEM_UpdateFadingInLoaded, FIELD_SOUND_SYSTEM_UpdateFadingOutToLoadAndPush, FIELD_SOUND_SYSTEM_UpdateLoadingAndPush, FIELD_SOUND_SYSTEM_UpdateFadingOutToReplace, FIELD_SOUND_SYSTEM_UpdateReplacing, FIELD_SOUND_SYSTEM_SetState, FIELD_SOUND_SYSTEM_ClearRequest, FIELD_SOUND_SYSTEM_DiscardRequest, FIELD_SOUND_SYSTEM_FinishRequest, FIELD_SOUND_SYSTEM_FadeInCurrentBgm, FIELD_SOUND_SYSTEM_FadeOutCurrentBgm, FIELD_SOUND_SYSTEM_PushCurrentBgm, FIELD_SOUND_SYSTEM_PopBgm, FIELD_SOUND_SYSTEM_StartLoadingRequestedBgm, FIELD_SOUND_SYSTEM_StepBgmLoading, FIELD_SOUND_SYSTEM_PlayRequestedBgmNow, FIELD_SOUND_SYSTEM_IsSaving, FIELD_SOUND_SYSTEM_FadeInTask, FIELD_SOUND_SYSTEM_StartFadeInTask, FIELD_SOUND_SYSTEM_FadeOutTask, FIELD_SOUND_SYSTEM_StartFadeOutTask, FIELD_SOUND_SYSTEM_PushTask, FIELD_SOUND_SYSTEM_StartPushTask, FIELD_SOUND_SYSTEM_PopAndWaitTask, FIELD_SOUND_SYSTEM_StartPopAndWaitTask, FIELD_SOUND_SYSTEM_PopTask, FIELD_SOUND_SYSTEM_StartPopTask, FIELD_SOUND_SYSTEM_PopAllTask, FIELD_SOUND_SYSTEM_StartPopAllTask, FIELD_SOUND_SYSTEM_PushAndChangeTask, FIELD_SOUND_SYSTEM_StartPushAndChangeTask, FIELD_SOUND_SYSTEM_PushAndPlayTask, FIELD_SOUND_SYSTEM_StartPushAndPlayTask, FIELD_SOUND_SYSTEM_ChangeTask, FIELD_SOUND_SYSTEM_StartChangeTask, FIELD_SOUND_SYSTEM_FadeOutAndResetTask, FIELD_SOUND_SYSTEM_FadeOutAndPlayTask, FIELD_SOUND_SYSTEM_StartFadeOutAndPlayTask, FIELD_SOUND_SYSTEM_FadeOutAndPlayWithFadeTask, FIELD_SOUND_SYSTEM_StartFadeOutAndPlayWithFadeTask, FIELD_SOUND_SYSTEM_FadeOutAndPlayFixedBgmTask, FIELD_SOUND_SYSTEM_StartFadeOutAndPlayFixedBgmTask, FIELD_SOUND_SYSTEM_PushAndPlayWaitTask, FIELD_SOUND_SYSTEM_StartPushAndPlayWaitTask, FIELD_SOUND_SYSTEM_StartFadeOutAndResetTask, FIELD_SOUND_SYSTEM_PushOrFadeOutAndPlayTask, FIELD_SOUND_SYSTEM_StartPushOrFadeOutAndPlayTask, FIELD_SOUND_SYSTEM_StartPopDefaultFadeTask, FIELD_SOUND_SYSTEM_WaitSettledTask, FIELD_SOUND_SYSTEM_StartWaitSettledTask, FIELD_SOUND_SYSTEM_WaitAcceptRequestTask, FIELD_SOUND_SYSTEM_StartWaitAcceptRequestTask, FIELD_SOUND_SYSTEM_PostZoneBgmChange, FIELD_SOUND_SYSTEM_PostZoneBgmReplace, FIELD_SOUND_SYSTEM_PostFadeIn, FIELD_SOUND_SYSTEM_PostZoneBgmChangeShortFade, FIELD_SOUND_SYSTEM_LowerVolume, FIELD_SOUND_SYSTEM_RestoreVolume, FIELD_SOUND_SYSTEM_GetFieldBgmForZoneEx, FIELD_SOUND_SYSTEM_GetFinalBgm, FIELD_SOUND_SYSTEM_HasZoneBgmOverride, FIELD_SOUND_SYSTEM_GetTrainerClassBgm, FIELD_SOUND_SYSTEM_GetPlayerObjectCode, FIELD_SOUND_SYSTEM_GetZoneBgm, FIELD_SOUND_SYSTEM_FindZoneBgmOverride, FIELD_SOUND_SYSTEM_GetFieldBgmForZone
  * address:  0x02028844
  * region:   arm9
  * compiler: dsi/1.1p1
@@ -121,7 +121,7 @@ typedef struct FieldSoundSystem {
     struct Fader *volumeFader;      /* 0xA4 */
     Ringtone *ringtone;             /* 0xA8 */
     u16 slotSoundId[2];             /* 0xAC claimed sound ids, 0xFFFF = free */
-    u16 slotOwner[2];               /* 0xB0 */
+    u16 slotVolume[2];               /* 0xB0 */
     u32 pauseMask;                  /* 0xB4 */
 } FieldSoundSystem;
 
@@ -198,9 +198,9 @@ void FIELD_SOUND_SYSTEM_StopRingtone(FieldSoundSystem *s);
 
 void FIELD_SOUND_SYSTEM_ClaimSlot(FieldSoundSystem *s, u32 soundId);
 
-void FIELD_SOUND_SYSTEM_ClaimSlotWithOwner(FieldSoundSystem *s, u32 soundId, u32 owner);
+void FIELD_SOUND_SYSTEM_ClaimSlotWithVolume(FieldSoundSystem *s, u32 soundId, u32 volume);
 
-void FIELD_SOUND_SYSTEM_TransferSlot(FieldSoundSystem *s, u32 soundId, u32 owner);
+void FIELD_SOUND_SYSTEM_SetSlotVolume(FieldSoundSystem *s, u32 soundId, u32 volume);
 
 void FIELD_SOUND_SYSTEM_ReleaseSlot(FieldSoundSystem *s, int soundId);
 
@@ -490,7 +490,7 @@ void FIELD_SOUND_SYSTEM_ClaimSlot(FieldSoundSystem *s, u32 soundId)
     if (FIELD_SOUND_SYSTEM_IsSlotSoundTracked(soundId) != 0) {
         slotIndex = GFL_USE_GetSeSlot(soundId) - 1;
         s->slotSoundId[slotIndex] = soundId;
-        s->slotOwner[slotIndex] = 0xFFFF;
+        s->slotVolume[slotIndex] = 0xFFFF;
     }
     if (s->pauseMask == 0) {
         GFL_USE_PlaySeDefaultVolume(soundId);
@@ -498,7 +498,7 @@ void FIELD_SOUND_SYSTEM_ClaimSlot(FieldSoundSystem *s, u32 soundId)
 }
 
 /* The same claim with an owner supplied by the caller. */
-void FIELD_SOUND_SYSTEM_ClaimSlotWithOwner(FieldSoundSystem *s, u32 soundId, u32 owner)
+void FIELD_SOUND_SYSTEM_ClaimSlotWithVolume(FieldSoundSystem *s, u32 soundId, u32 volume)
 {
     u32 slotIndex;
 
@@ -509,23 +509,23 @@ void FIELD_SOUND_SYSTEM_ClaimSlotWithOwner(FieldSoundSystem *s, u32 soundId, u32
     if (FIELD_SOUND_SYSTEM_IsSlotSoundTracked(soundId) != 0) {
         slotIndex = GFL_USE_GetSeSlot(soundId) - 1;
         s->slotSoundId[slotIndex] = soundId;
-        s->slotOwner[slotIndex] = owner;
+        s->slotVolume[slotIndex] = volume;
     }
     if (s->pauseMask == 0) {
-        GFL_USE_PlaySeWithVolume(soundId, owner);
+        GFL_USE_PlaySeWithVolume(soundId, volume);
     }
 }
 
 /* Hands a claimed slot to a new owner. */
-void FIELD_SOUND_SYSTEM_TransferSlot(FieldSoundSystem *s, u32 soundId, u32 owner)
+void FIELD_SOUND_SYSTEM_SetSlotVolume(FieldSoundSystem *s, u32 soundId, u32 volume)
 {
     int i;
 
     if (FIELD_SOUND_SYSTEM_FindSlotSound(soundId) != 0) {
         for (i = 0; i < 2; i++) {
             if (s->slotSoundId[i] == soundId) {
-                GFL_USE_SetSeSlotVolume(i + 1, owner);
-                s->slotOwner[i] = owner;
+                GFL_USE_SetSeSlotVolume(i + 1, volume);
+                s->slotVolume[i] = volume;
                 return;
             }
         }
@@ -545,7 +545,7 @@ void FIELD_SOUND_SYSTEM_ReleaseSlot(FieldSoundSystem *s, int soundId)
     if (FIELD_SOUND_SYSTEM_IsSlotSoundTracked(soundId) != 0) {
         if (soundId == s->slotSoundId[slotNumber - 1]) {
             s->slotSoundId[slotNumber - 1] = 0xffff;
-            s->slotOwner[slotNumber - 1] = 0xffff;
+            s->slotVolume[slotNumber - 1] = 0xffff;
         }
     }
     GFL_USE_StopSeSlot(slotNumber);
@@ -581,10 +581,10 @@ void FIELD_SOUND_SYSTEM_ResumeSlots(FieldSoundSystem *s, u32 bits)
 
     for (i = 0; i < 2; i++) {
         if (s->slotSoundId[i] != 0xffff) {
-            if (s->slotOwner[i] == 0xffff)
+            if (s->slotVolume[i] == 0xffff)
                 GFL_USE_PlaySeDefaultVolume(s->slotSoundId[i]);
             else
-                GFL_USE_PlaySeWithVolume(s->slotSoundId[i], s->slotOwner[i]);
+                GFL_USE_PlaySeWithVolume(s->slotSoundId[i], s->slotVolume[i]);
         }
     }
 }

@@ -13,7 +13,7 @@
  *   BG_SYS_ClearGraphicsMemory 0x0204335C arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
  *   BG_SYS_SetLcdSwap 0x0204363C arm
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   GF_FONT_InitTextColor 0x0201DD60 thumb
  *   IRC_RANKING_GfxInit 0x021B7D14 thumb ov106
@@ -29,7 +29,7 @@ extern void BG_SYS_ClearGraphicsMemory(u32);
 struct DispVram;
 extern void BG_SYS_SetVramBanks(const struct DispVram *c);
 extern void BG_SYS_SetLcdSwap(u32);
-extern void BG_SYS_ResetSubDisplay(void);
+extern void BG_SYS_DispOn(void);
 extern void BG_SYS_ClearMainPlanes(void);
 extern void GF_FONT_InitTextColor(void);
 extern void IRC_RANKING_GfxInit(u32 *, void *, u32);
@@ -46,7 +46,7 @@ void IRC_RANKING_DisplayInit(u8 *p, void *a, u32 b) {
  BG_SYS_ClearGraphicsMemory(0);
  BG_SYS_SetVramBanks((const struct DispVram *)gIrcRankingVramConfig);
  BG_SYS_SetLcdSwap(1);
- BG_SYS_ResetSubDisplay();
+ BG_SYS_DispOn();
  BG_SYS_ClearMainPlanes();
  GF_FONT_InitTextColor();
  IRC_RANKING_GfxInit((u32 *)p,a,b);

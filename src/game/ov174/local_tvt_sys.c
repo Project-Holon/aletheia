@@ -105,7 +105,7 @@
  *   PRINTSYS_PrintStreamGetState 0x0201CE30 thumb
  *   PRINTSYS_CTRL_Update 0x02028484 thumb
  *   PRINTSYS_QUE_Main 0x0201C4E4 thumb
- *   BMP_MENUWORK_DrawWindowBorder 0x0201F7A8 thumb
+ *   BMP_MENUWORK_ClearWindowBorder 0x0201F7A8 thumb
  *   BMP_WIN_ClearScreen 0x020456F8 arm
  *   BG_SYS_MarkTileDirty 0x02041B6C arm
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb
@@ -694,7 +694,7 @@ void LOCAL_TVT_SYS_CreateTextWindow(u8 *p,int mode)
 {
  void *tmp;
  if(((struct LocalTvtSys *)p)->window.ptr){
- BMP_MENUWORK_DrawWindowBorder(((struct LocalTvtSys *)p)->window.ptr,1);
+ BMP_MENUWORK_ClearWindowBorder(((struct LocalTvtSys *)p)->window.ptr,1);
  tmp=((struct LocalTvtSys *)p)->window.ptr;BMP_WIN_ClearScreen(tmp);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(tmp));
  BMP_WIN_Delete(((struct LocalTvtSys *)p)->window.ptr);((struct LocalTvtSys *)p)->window.ptr=0;
  }
@@ -710,7 +710,7 @@ void LOCAL_TVT_SYS_DeleteTextWindow(u8 *p)
 {
  void *tmp; u8 i;
  if(((struct LocalTvtSys *)p)->window.ptr){
- BMP_MENUWORK_DrawWindowBorder(((struct LocalTvtSys *)p)->window.ptr,1);tmp=((struct LocalTvtSys *)p)->window.ptr;
+ BMP_MENUWORK_ClearWindowBorder(((struct LocalTvtSys *)p)->window.ptr,1);tmp=((struct LocalTvtSys *)p)->window.ptr;
  BMP_WIN_ClearScreen(tmp);BG_SYS_MarkTileDirty(BMP_WIN_GetBgLayer(tmp));
  BMP_WIN_Delete(((struct LocalTvtSys *)p)->window.ptr);((struct LocalTvtSys *)p)->window.ptr=0;
  }

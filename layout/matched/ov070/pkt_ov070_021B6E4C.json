@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "ITEMMENU_TryStartSell",
+   "name": "ITEMMENU_LeaveByEscapeRope",
    "address": "0x021B6E4C",
    "kind": "game",
    "region": "ov070",

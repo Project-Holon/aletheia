@@ -9,7 +9,7 @@
  * status: EXACT
  * volatile: display read-modify-writes 021D440E/021D4416, 021D4418/021D441C; POWCNT1 021D443E/021D4444.
  * symbols:
- *   BG_SYS_ResetSubDisplay 0x0204361C arm
+ *   BG_SYS_DispOn 0x0204361C arm
  *   BG_SYS_ClearMainPlanes 0x020434CC arm
  *   BG_SYS_ClearSubPlanes 0x02043588 arm
  *   BG_SYS_SetVramBanks 0x020433E0 arm
@@ -39,7 +39,7 @@ typedef unsigned int u32;
 typedef struct { u32 a, b; u8 c, d, e, f; u32 g; u16 h, i, j, k, l, m; } Config;
 extern const Config gClActorInitParam;
 extern const u32 gCgHelpVramBanks[], gCgHelpDispConfig[], gCgHelpBgTemplateLayer4[], gCgHelpBgTemplateLayer5[], gCgHelpBgTemplateLayer6[], gCgHelpBgTemplateLayer7[];
-extern void BG_SYS_ResetSubDisplay(void), BG_SYS_ClearMainPlanes(void), BG_SYS_ClearSubPlanes(void);
+extern void BG_SYS_DispOn(void), BG_SYS_ClearMainPlanes(void), BG_SYS_ClearSubPlanes(void);
 extern void WIPE_SetBrightnessFadeOut(u32, u32);
 extern u32 WIPE_ResetWndMask(void *);
 struct Cfg;
@@ -67,7 +67,7 @@ static inline void subvisible(int plane)
 void CG_HELP_InitDisplay(char *p)
 {
     Config cfg;
-    BG_SYS_ResetSubDisplay();
+    BG_SYS_DispOn();
     BG_SYS_ClearMainPlanes();
     BG_SYS_ClearSubPlanes();
     visible(0);

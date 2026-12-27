@@ -1,7 +1,7 @@
 /*
  * file:     bg_sys.c
  * unit:     yes
- * function: BG_SYS_Create, BG_SYS_Delete, BG_SYS_CreateRun, BG_SYS_ReserveTileRun, BG_SYS_FreeTileRun, BG_SYS_SetGraphicsMode, BG_SYS_ApplyGraphicsMode, BG_SYS_InitBgLayer, BG_SYS_FreeLayerBuf, BG_SYS_EnableBg0WithPriority, BG_SYS_SetPriority, BG_SYS_SetPlaneVisible, BG_SYS_ChangeScrollImmediate, BG_SYS_GetScrollX, BG_SYS_GetScrollY, BG_SYS_SetScroll, BG_SYS_SetScrollRegs, BG_SYS_SetupMemory, BG_SYS_PushTile, BG_SYS_PushTileSource, BG_SYS_DecodeTile, BG_SYS_DecodeTileSource, BG_SYS_LoadTileData, BG_SYS_CreateTileRun, BG_SYS_InitRun, BG_SYS_FillTiles, BG_SYS_FreeTiles, BG_SYS_LoadPltt, BG_SYS_LoadPlttEntry, BG_SYS_GetTileMapEntry, BG_SYS_DrawTileRegion, BG_SYS_DrawTile, BG_SYS_DrawTileEx, BG_SYS_DrawTileSub, BG_SYS_SetTileEntry, BG_SYS_FillTileMap, BG_SYS_FreeSlot, BG_SYS_InitSlot, BG_SYS_ClearSlot, BG_SYS_ClearLayer, BG_SYS_ClearLayerEx, BG_SYS_GetGraphics, BG_SYS_GetBuf, BG_SYS_GetChannelScrollX, BG_SYS_GetChannelScrollY, BG_SYS_GetType, BG_SYS_GetColorMode, BG_SYS_GetTileBytes, BG_SYS_GetPriority, BG_SYS_Update, BG_SYS_CommitLayers, BG_SYS_MarkTileDirty, BG_SYS_CommitScroll, BG_SYS_ChangeScroll, BG_SYS_ChangeRotation, BG_SYS_ChangeScale, BG_SYS_ChangeCenter, BG_SYS_CheckPixelColor, BG_SYS_ToHwScreenSize, BG_SYS_GetScreenSizeInTiles, BG_SYS_SetScrollField, BG_SYS_ResetAffineMatrix, BG_SYS_LoadTileLayer, BG_SYS_LoadTileDataEx, BG_SYS_LoadTileLayerEx, BG_SYS_BlitTiles, BG_SYS_BlitPixels, BG_SYS_BlitTilesEx, BG_SYS_BlitTileMap, BG_SYS_BlitPixelsEx, BG_SYS_BlitTileMapEx, BG_SYS_SetupTileScreen, BG_SYS_SetupLayer, BG_SYS_DeleteBlock, BG_SYS_AllocTileBuf, BG_SYS_SetAffineField, BG_SYS_Apply, BG_SYS_ApplyCenterOp, BG_SYS_ClearGraphicsMemory, BG_SYS_SetVramBanks, BG_SYS_ClearMainBgPlanes, BG_SYS_ClearMainObjPlane, BG_SYS_ClearMainPlanes, BG_SYS_SetMainPlaneVisible, BG_SYS_SetMainVisiblePlanes, BG_SYS_ClearSubBgPlanes, BG_SYS_ClearSubObjPlane, BG_SYS_ClearSubPlanes, BG_SYS_SetSubPlaneVisible, BG_SYS_SetSubVisiblePlanes, BG_SYS_ResetSubDisplay, BG_SYS_SetLcdSwap, BG_SYS_GetMainVisiblePlanes, BG_SYS_GetSubVisiblePlanes
+ * function: BG_SYS_Create, BG_SYS_Delete, BG_SYS_CreateRun, BG_SYS_ReserveTileRun, BG_SYS_FreeTileRun, BG_SYS_SetGraphicsMode, BG_SYS_ApplyGraphicsMode, BG_SYS_InitBgLayer, BG_SYS_FreeLayerBuf, BG_SYS_EnableBg0WithPriority, BG_SYS_SetPriority, BG_SYS_SetPlaneVisible, BG_SYS_ChangeScrollImmediate, BG_SYS_GetScrollX, BG_SYS_GetScrollY, BG_SYS_SetScroll, BG_SYS_SetScrollRegs, BG_SYS_SetupMemory, BG_SYS_PushTile, BG_SYS_PushTileSource, BG_SYS_DecodeTile, BG_SYS_DecodeTileSource, BG_SYS_LoadTileData, BG_SYS_CreateTileRun, BG_SYS_InitRun, BG_SYS_FillTiles, BG_SYS_FreeTiles, BG_SYS_LoadPltt, BG_SYS_LoadPlttEntry, BG_SYS_GetTileMapEntry, BG_SYS_GetSourceMapEntryIndex, BG_SYS_DrawTile, BG_SYS_DrawTileEx, BG_SYS_DrawTileSub, BG_SYS_SetTileEntry, BG_SYS_FillTileMap, BG_SYS_FreeSlot, BG_SYS_InitSlot, BG_SYS_ClearSlot, BG_SYS_ClearLayer, BG_SYS_ClearLayerEx, BG_SYS_GetGraphics, BG_SYS_GetBuf, BG_SYS_GetChannelScrollX, BG_SYS_GetChannelScrollY, BG_SYS_GetType, BG_SYS_GetColorMode, BG_SYS_GetTileBytes, BG_SYS_GetPriority, BG_SYS_Update, BG_SYS_CommitLayers, BG_SYS_MarkTileDirty, BG_SYS_CommitScroll, BG_SYS_ChangeScroll, BG_SYS_ChangeRotation, BG_SYS_ChangeScale, BG_SYS_ChangeCenter, BG_SYS_CheckPixelColor, BG_SYS_ToHwScreenSize, BG_SYS_GetScreenSizeInTiles, BG_SYS_SetScrollField, BG_SYS_ResetAffineMatrix, BG_SYS_LoadTileLayer, BG_SYS_LoadTileDataEx, BG_SYS_LoadTileLayerEx, BG_SYS_BlitTiles, BG_SYS_BlitPixels, BG_SYS_BlitTilesEx, BG_SYS_BlitTileMap, BG_SYS_BlitPixelsEx, BG_SYS_BlitTileMapEx, BG_SYS_SetupTileScreen, BG_SYS_SetupLayer, BG_SYS_DeleteBlock, BG_SYS_FlipTile, BG_SYS_SetAffineField, BG_SYS_Apply, BG_SYS_ApplyCenterOp, BG_SYS_ClearGraphicsMemory, BG_SYS_SetVramBanks, BG_SYS_ClearMainBgPlanes, BG_SYS_ClearMainObjPlane, BG_SYS_ClearMainPlanes, BG_SYS_SetMainPlaneVisible, BG_SYS_SetMainVisiblePlanes, BG_SYS_ClearSubBgPlanes, BG_SYS_ClearSubObjPlane, BG_SYS_ClearSubPlanes, BG_SYS_SetSubPlaneVisible, BG_SYS_SetSubVisiblePlanes, BG_SYS_DispOn, BG_SYS_SetLcdSwap, BG_SYS_GetMainVisiblePlanes, BG_SYS_GetSubVisiblePlanes
  * address:  0x0203F8F4
  * region:   arm9
  * compiler: dsi/1.2
@@ -342,7 +342,7 @@ void BG_SYS_LoadPlttEntry(u32 bgId, u32 color);
 
 u16 BG_SYS_GetTileMapEntry(u8 x, u8 y, u8 code);
 
-u16 BG_SYS_DrawTileRegion(u8 x, u8 y, u8 w, u8 h);
+u16 BG_SYS_GetSourceMapEntryIndex(u8 x, u8 y, u8 w, u8 h);
 
 void BG_SYS_DrawTile(u32 index, const void *src, u8 dx, u8 dy, u8 cw, u8 ch);
 
@@ -426,7 +426,7 @@ void BG_SYS_SetupLayer(u32 idx, u32 offset, u32 size);
 
 void BG_SYS_DeleteBlock(u32 idx, u32 offset, u32 size);
 
-void BG_SYS_AllocTileBuf(u16 flags, u8 *buf, u32 page);
+void BG_SYS_FlipTile(u16 flags, u8 *buf, u32 page);
 
 void BG_SYS_SetAffineField(struct BgLayer *p, u32 op, u16 value);
 
@@ -1665,10 +1665,10 @@ u16 BG_SYS_GetTileMapEntry(u8 x, u8 y, u8 code)
  *    `mov ip, r6`), not the other way round.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/BG_SYS_DrawTileRegion.c \
- *       --func BG_SYS_DrawTileRegion --addr 0x02040F84 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/BG_SYS_GetSourceMapEntryIndex.c \
+ *       --func BG_SYS_GetSourceMapEntryIndex --addr 0x02040F84 --cc 1.1p1 --arm
  */
-u16 BG_SYS_DrawTileRegion(u8 x, u8 y, u8 w, u8 h)
+u16 BG_SYS_GetSourceMapEntryIndex(u8 x, u8 y, u8 w, u8 h)
 {
     u16 base;
     s16 w2 = w - 32;
@@ -2424,7 +2424,7 @@ void BG_SYS_ChangeCenter(u32 which, u32 op, u16 value)
  * source kept x/y and px/py in separate registers: 42); the nibble loop
  * counter i is also function-scope (15 -> 9); and i must be declared
  * before tbl, tbl before buf (9 -> 0).  All other facts (u16 first
- * parameter of BG_SYS_AllocTileBuf, shared fail exit, mode != 1 arm first) are
+ * parameter of BG_SYS_FlipTile, shared fail exit, mode != 1 arm first) are
  * from docs/notes/pkt_02041FF4.c.txt.
  */
 u32 BG_SYS_CheckPixelColor(u32 layer, u16 x, u16 y, u16 *flags)
@@ -2455,7 +2455,7 @@ u32 BG_SYS_CheckPixelColor(u32 layer, u16 x, u16 y, u16 *flags)
       buf[(i * 2) + 1] = src[i] >> 4;
     }
 
-    BG_SYS_AllocTileBuf((tbl[key] >> 10) & 3, buf, g_02146A44->heapId);
+    BG_SYS_FlipTile((tbl[key] >> 10) & 3, buf, g_02146A44->heapId);
     v = buf[px + (py << 3)];
     GFL_HEAP_Free(buf);
     if (((*flags) & (1 << v)) == 0)
@@ -2467,7 +2467,7 @@ u32 BG_SYS_CheckPixelColor(u32 layer, u16 x, u16 y, u16 *flags)
     tbl = g_02146A44->bgs[layer].buf;
     buf = GFL_HEAP_Alloc((u16)((g_02146A44->heapId & 0x7fff) | 0x8000), 0x40, 0, g_020A7E5C, 0xa8f);
     MI_CpuCopy8(buf, chr + (((u32) (tbl[key] << 22)) >> 16), 0x40);
-    BG_SYS_AllocTileBuf((tbl[key] >> 10) & 3, buf, g_02146A44->heapId);
+    BG_SYS_FlipTile((tbl[key] >> 10) & 3, buf, g_02146A44->heapId);
     v = buf[px + (py << 3)];
     GFL_HEAP_Free(buf);
   }
@@ -2773,9 +2773,9 @@ void BG_SYS_LoadTileLayerEx(u32 layer, const void *src, u32 offset, u32 size)
  * BG_SYS_BlitTilesEx (linear destination).  mode 0 clips each row and cell
  * with u8-wrapped coordinates and skips; any other mode clips with int
  * sums, stops at the first miss and indexes the source through
- * BG_SYS_DrawTileRegion.  Written in wave 11 straight from the two siblings'
+ * BG_SYS_GetSourceMapEntryIndex.  Written in wave 11 straight from the two siblings'
  * settled declarations (u8 ch/sw/sh stack parameters, u8 w/h for
- * BG_SYS_DrawTileRegion, `u8 w, h;` and `u8 y, x;`); EXACT at the first compile.
+ * BG_SYS_GetSourceMapEntryIndex, `u8 w, h;` and `u8 y, x;`); EXACT at the first compile.
  */
 void BG_SYS_BlitTiles(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
                    const u16 *src, u8 sx, u8 sy, u8 sw, u8 sh, u8 mode)
@@ -2808,7 +2808,7 @@ void BG_SYS_BlitTiles(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
                 if (dx + x >= w || sx + x >= sw)
                     break;
                 dst[BG_SYS_GetTileMapEntry(dx + x, dy + y, s->screenSizeCode)] =
-                    src[BG_SYS_DrawTileRegion(sx + x, sy + y, sw, sh)];
+                    src[BG_SYS_GetSourceMapEntryIndex(sx + x, sy + y, sw, sh)];
             }
         }
     }
@@ -2818,13 +2818,13 @@ void BG_SYS_BlitTiles(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
  * Tile-to-tile copier: copies a cw x ch block of a source tilemap
  * (row stride sw, height sh, origin sx/sy) into the screen's tilemap at
  * dx/dy, clipped to the screen size BG_SYS_GetScreenSizeInTiles reports.  mode 0 reads
- * the source linearly, any other mode through BG_SYS_DrawTileRegion's index.
+ * the source linearly, any other mode through BG_SYS_GetSourceMapEntryIndex's index.
  *
  * Closed in wave 11.  Three declarations carry it: ch, sw and sh are u8
  * stack parameters even though the image loads each with a full `ldr`
  * (a u8 stack argument still occupies and is read as a word; the narrow
  * type is what moves the prologue's parameter homes, as with
- * BG_SYS_BlitTileMap's seventh parameter), BG_SYS_DrawTileRegion is called with u8
+ * BG_SYS_BlitTileMap's seventh parameter), BG_SYS_GetSourceMapEntryIndex is called with u8
  * w/h, and the two out-bytes are declared `u8 w, h;` so w lands at
  * sp+0x29 and h at sp+0x28.  The callers (BG_SYS_DrawTileEx, BG_SYS_DrawTileSub)
  * already declare the fifth parameter (ch) as u8.
@@ -2861,7 +2861,7 @@ void BG_SYS_BlitPixels(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
                 if (dx + x >= w || sx + x >= sw)
                     break;
                 dst[BG_SYS_GetTileMapEntry(dx + x, dy + y, s->screenSizeCode)] =
-                    src[BG_SYS_DrawTileRegion(sx + x, sy + y, sw, sh)];
+                    src[BG_SYS_GetSourceMapEntryIndex(sx + x, sy + y, sw, sh)];
             }
         }
     }
@@ -2873,8 +2873,8 @@ void BG_SYS_BlitPixels(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
  * each row and cell with u8-wrapped coordinates and skips (the source row
  * index itself is the unwrapped sy + y); any other mode clips with plain
  * int sums, stops at the first miss, and indexes the source through
- * BG_SYS_DrawTileRegion.  Closed in wave 11 with the same declarations as
- * BG_SYS_BlitPixels (ch, sw, sh are u8 stack parameters; BG_SYS_DrawTileRegion takes
+ * BG_SYS_GetSourceMapEntryIndex.  Closed in wave 11 with the same declarations as
+ * BG_SYS_BlitPixels (ch, sw, sh are u8 stack parameters; BG_SYS_GetSourceMapEntryIndex takes
  * u8 w/h; `u8 w, h;` puts w at sp+0x1d) and the loop counters declared
  * `u8 y, x;`.
  */
@@ -2907,7 +2907,7 @@ void BG_SYS_BlitTilesEx(struct BgLayer *s, u8 dx, u8 dy, u8 cw, u8 ch,
             for (x = 0; x < cw; x++) {
                 if (dx + x >= w || sx + x >= sw)
                     break;
-                dst[dx + x + w * (dy + y)] = src[BG_SYS_DrawTileRegion((u8)(sx + x), (u8)(sy + y), sw, (u8)sh)];
+                dst[dx + x + w * (dy + y)] = src[BG_SYS_GetSourceMapEntryIndex((u8)(sx + x), (u8)(sy + y), sw, (u8)sh)];
             }
         }
     }
@@ -3253,10 +3253,10 @@ void BG_SYS_DeleteBlock(u32 idx, u32 offset, u32 size)
  *    shape; the helper at 0x02082D44 is the project's 8-bit copy.
  *
  * Verified with:
- *   python tools/match.py one --src src/matched/BG_SYS_AllocTileBuf.c \
- *       --func BG_SYS_AllocTileBuf --addr 0x02043130 --cc 1.1p1 --arm
+ *   python tools/match.py one --src src/matched/BG_SYS_FlipTile.c \
+ *       --func BG_SYS_FlipTile --addr 0x02043130 --cc 1.1p1 --arm
  */
-void BG_SYS_AllocTileBuf(u16 flags, u8 *buf, u32 page)
+void BG_SYS_FlipTile(u16 flags, u8 *buf, u32 page)
 {
     u8 *tmp;
     u16 heap;
@@ -3406,7 +3406,7 @@ void BG_SYS_ClearSubObjPlane(void);
 
 void BG_SYS_SetSubVisiblePlanes(u32 planes);
 
-void BG_SYS_ResetSubDisplay(void);
+void BG_SYS_DispOn(void);
 
 void BG_SYS_SetLcdSwap(u32 swap);
 
@@ -3688,7 +3688,7 @@ void BG_SYS_SetSubVisiblePlanes(u32 planes)
  *   python tools/match.py tu --src src/matched/unit_0204361C.c \
  *       --addr 0x0204361C --cc 1.1p1 --arm
  */
-void BG_SYS_ResetSubDisplay(void)
+void BG_SYS_DispOn(void)
 {
     GX_DispOn();
     *(volatile u32 *)REG_DB_DISPCNT_ADDR |= 0x10000;

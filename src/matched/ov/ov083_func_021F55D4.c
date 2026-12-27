@@ -20,7 +20,7 @@
  *   FIELD_MSGBG_InfoMsgWinPrintStr  0x02190844  thumb  ov021
  *   GPOWER_EVENT_PrintPowerRow  0x021F556C  thumb  ov083
  *   func_02010EB4  0x02010EB4  thumb
- *   GPOWER_GetMinutesLeftByType  0x02010EC0  thumb
+ *   GPOWER_GetSecondsLeftByType  0x02010EC0  thumb
  */
 #include "../include/Obj00815.h"
 
@@ -39,7 +39,7 @@ extern void MSGDATA_ReadString(struct MsgBank *bank, u32 index, void *dest);
 extern void FIELD_MSGBG_InfoMsgWinPrintStr(struct Slot **p, int x, int y, u32 z);
 extern void  GPOWER_EVENT_PrintPowerRow(char *p, u32 a1, u32 a2, int a3, u8 a4);
 extern u8 func_02010EB4(int k);
-extern u32 GPOWER_GetMinutesLeftByType(u32 i);
+extern u32 GPOWER_GetSecondsLeftByType(u32 i);
 
 void GPOWER_EVENT_PrintPowerList(char *p)
 {
@@ -69,7 +69,7 @@ void GPOWER_EVENT_PrintPowerList(char *p)
         order[i] = i;
         c = (int)func_02010EB4((u8)i);
         if (c != 0x30) {
-            keys[n] = GPOWER_GetMinutesLeftByType(i);
+            keys[n] = GPOWER_GetSecondsLeftByType(i);
             vals[n] = c;
             n++;
         }

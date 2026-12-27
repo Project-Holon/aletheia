@@ -1,5 +1,5 @@
 /*
- * function: GFL_NET_ConnectMacAddressChild
+ * function: GFL_NET_ConnectMacAddressWithoutScan
  * address:  0x0203D000
  * packet:   pkt_0203DC70
  * region:   arm9
@@ -19,7 +19,7 @@
 
 extern void GFL_NET_STATE_ConnectMacAddress(int a0, int a1);
 
-void GFL_NET_ConnectMacAddressChild(void *p)
+void GFL_NET_ConnectMacAddressWithoutScan(void *p)
 {
     GFL_NET_STATE_ConnectMacAddress((int)p, 0);
 }

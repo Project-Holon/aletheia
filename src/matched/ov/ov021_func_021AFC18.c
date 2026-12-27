@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_BufferMapEntryNameA
+ * function: SCRCMD_BufferTrainerClassName
  * address: 0x021AFC18
  * packet: pkt_ov021_021AFC18
  * region: ov021
@@ -24,6 +24,6 @@ typedef struct {
 } Ctx_021AFBEC;
 
 extern void WORDSET_SetSlotFromMsgBF();
-int SCRCMD_BufferMapEntryNameA(Ctx_021AFBEC *a, int b);
+int SCRCMD_BufferTrainerClassName(Ctx_021AFBEC *a, int b);
 
-int SCRCMD_BufferMapEntryNameA(Ctx_021AFBEC *a, int b) { return SCRCMD_BufferByteEntryCommon(a, b, WORDSET_SetSlotFromMsgBF); }
+int SCRCMD_BufferTrainerClassName(Ctx_021AFBEC *a, int b) { return SCRCMD_BufferByteEntryCommon(a, b, WORDSET_SetSlotFromMsgBF); }

@@ -11,7 +11,7 @@
  *
  * symbols:
  *   GAME_EVENT_CallEvent  0x02012374  thumb
- *   EVENT_FIELD_PROCLINK_CreateAnimEvent  0x02161824  thumb  ov010
+ *   EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent  0x02161824  thumb  ov010
  *   EVENT_MAPCHANGE_CheckSeasonChange  0x0218403C  thumb  ov020
  *   EVENT_MAPCHANGE_CreateChangeFieldEvent  0x02184360  thumb  ov020
  *   EVENT_FIELDMAP_CONTROL_GetExitEffect  0x021BE89C  thumb  ov021
@@ -25,7 +25,7 @@ typedef unsigned char  u8;
 typedef unsigned short u16;
 
 struct Evt;
-extern void *EVENT_FIELD_PROCLINK_CreateAnimEvent(void *a, void *b);
+extern void *EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent(void *a, void *b);
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 extern void EVENT_MAPCHANGE_CheckSeasonChange(u8 *p);
 extern void *EVENT_MAPCHANGE_CreateChangeFieldEvent(u8 *p, int value);
@@ -46,7 +46,7 @@ int EVENT_MAPCHANGE_FadeEvent(int ctx, int *state, u8 *p)
     switch (*state) {
     case 0:
         EVENT_MAPCHANGE_CheckSeasonChange(p);
-        GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreateAnimEvent((void *)x, (void *)z));
+        GAME_EVENT_CallEvent((struct Evt *)ctx, EVENT_FIELD_PROCLINK_CreatePauseObjectsEvent((void *)x, (void *)z));
         (*state)++;
         break;
     case 1:

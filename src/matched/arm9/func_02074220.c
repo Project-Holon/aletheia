@@ -17,7 +17,7 @@
  * way, and finally clear +0x30 and store the object into gNNSSndCurrentArc.
  *
  * PINNED ../2.0/sp2, the pin six cluster siblings carry (NNS_SndStrmInit,
- * NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmAlarmHandler, NNS_SndHeapCreate, NNSi_SndCaptureReset,
+ * NNS_SndStrmSetVolume, NNS_SndStrmStop, NNSi_SndStrmPreSleepCallback, NNS_SndHeapCreate, NNSi_SndCaptureReset,
  * NNS_SndHeapSaveState).
  *
  * docs/notes/pkt_02073F3C.c.txt flagged this as the packet's best remaining

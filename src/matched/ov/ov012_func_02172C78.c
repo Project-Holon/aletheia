@@ -10,8 +10,8 @@
  * status: EXACT*
  * extent: existing matched follower ov012_func_02172C98.c
  * symbols:
- *   GFL_NET_EndDeviceWrapper 0x0203D0FC arm
+ *   GFL_NET_StartAutoSearch 0x0203D0FC arm
  */
 typedef unsigned char u8;
-extern void GFL_NET_EndDeviceWrapper(int a);
-int UNION_COMM_InitWait(void *a, void *b, u8 *p) { if (p[0x3560] >= 2) { p[0x3560] = 3; GFL_NET_EndDeviceWrapper(0); return 1; } return 0; }
+extern void GFL_NET_StartAutoSearch(int a);
+int UNION_COMM_InitWait(void *a, void *b, u8 *p) { if (p[0x3560] >= 2) { p[0x3560] = 3; GFL_NET_StartAutoSearch(0); return 1; } return 0; }

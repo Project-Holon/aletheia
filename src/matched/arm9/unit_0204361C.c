@@ -1,6 +1,6 @@
 /*
  * unit:     yes
- * function: BG_SYS_ResetSubDisplay
+ * function: BG_SYS_DispOn
  * address:  0x0204361C
  * packet:   pkt_0204361C
  * region:   arm9
@@ -39,7 +39,7 @@ extern u32 gVisiblePlane[2];
 
 extern void GX_DispOn(void);
 
-void BG_SYS_ResetSubDisplay(void)
+void BG_SYS_DispOn(void)
 {
     GX_DispOn();
     *(volatile u32 *)0x04001000 |= 0x10000;
