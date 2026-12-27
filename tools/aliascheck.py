@@ -54,12 +54,12 @@ ALLOWED = {
 # prototypes matched the definitions).
 ALLOWED_FILES = set()
 # Symbols the compiler front end writes into a call itself (soft-float and
-# integer helpers) or that startup code names: the object file carries these
+# integer helpers): the object file carries these
 # names whatever the C source says, so the caller cannot use the name that
 # layout/runtime_arm9.txt or the definition file gave the routine.
 COMPILER_SYMBOLS = re.compile(
     r"_(?:[fd](?:add|sub|mul|div|flt|fltu|fix|fixu|gr|geq|ls|leq|eq|neq|sqrt)"
-    r"|u32_div_f|s32_div_f|ull_mul|ll_\w+|fp_init)|__call_static_initializers")
+    r"|u32_div_f|s32_div_f|ull_mul|ll_\w+)")
 DEF_FILE = {}   # (region, address, name) -> the src/game file that defines it
 # Regions a row without a region may name.
 MAIN_REGIONS = ("arm9", "arm9_autoload0_ITCM")

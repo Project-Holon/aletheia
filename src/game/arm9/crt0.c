@@ -44,6 +44,7 @@
  *   _fp_init                        0x0209D724  arm
  *   __call_static_initializers      0x0209D820  arm
  */
+#include "../version.h"
 #include "../sdk_ioreg.h"
 
 extern char SDK_LTDAUTOLOAD_LIST[], SDK_LTDAUTOLOAD_LIST_END[], SDK_LTDAUTOLOAD_START[], SDK_LTDCOMPRESSED_END[];
@@ -80,7 +81,6 @@ void *const _start_LtdModuleParams[6] = {
 };
 
 static const unsigned long microcode_ShakeHand[10] = {
-#include "../version.h"
 #include "../../../build/gen/microcode_02004FD4.inc"
 };
 
