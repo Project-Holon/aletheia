@@ -18,14 +18,14 @@ Paths of a target T other than black:
 White keeps its older names (extract_white/, build/white/).
 
 Language ids are the game's own (MYSTATUS language field): 1 Japanese, 2 English, 3 French,
-4 Italian, 5 German, 7 Spanish.  Stdlib only.
+4 Italian, 5 German, 7 Spanish, 8 Korean.  Stdlib only.
 """
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 VERSION_IDS = {"black": 1, "white": 2}           # src/game/version.h VERSION_BLACK, VERSION_WHITE
-LANGUAGE_IDS = {"ja": 1, "en": 2, "fr": 3, "it": 4, "de": 5, "es": 7}
+LANGUAGE_IDS = {"ja": 1, "en": 2, "fr": 3, "it": 4, "de": 5, "es": 7, "ko": 8}
 
 # name: (version, language, game code, No-Intro name, SHA-1 of the verified dump)
 TARGETS = {
@@ -53,6 +53,10 @@ TARGETS = {
                  "4ce46933ab795fc8bfc94acb7a853206b0c20b60"),
     "white_ja": ("white", "ja", "IRAJ", "Pocket Monsters - White (Japan) (NDSi Enhanced)",
                  "e392548c1a59e4cafd7ba7a502770369410b2358"),
+    "black_ko": ("black", "ko", "IRBK", "Pocket Monsters - Black (Korea) (NDSi Enhanced)",
+                 "ca64de49a4429346ca578c2b21c16c8bcf1cf497"),
+    "white_ko": ("white", "ko", "IRAK", "Pocket Monsters - White (Korea) (NDSi Enhanced)",
+                 "560288596203f31d3f1de8fd2e205d0f4c65a9e5"),
 }
 
 GAMECODES = tuple(t[2].encode() for t in TARGETS.values())

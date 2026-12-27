@@ -195,6 +195,12 @@ VERSIONS = {
     0x120: ("white_ja",
             "9b271b91cdafeb74d5348869b0a9b0ade5d0216f", "9312544f5ff88e7e895c1f7e20e401d2c07eb039",
             "ad3f742a528a311684b879cff46419a4ca6fb502"),
+    # The Korean cartridges: the ARM9 module is 0x6E0 bytes longer.  Korean Black and Korean White
+    # load ov230 at the same address; against Black the decryptor differs only in END, and the
+    # decrypted view only in addresses moved by 0x700 and in bl offsets into the ARM9 module.
+    0x700: ("black_ko/white_ko",
+            "27e364d3a0142ebd3bd6b5aa16cdbe86a9f2b9a6", "9312544f5ff88e7e895c1f7e20e401d2c07eb039",
+            "a01ed22b8bc5387f58ff39e5d8ae3cc2bbb17997"),
 }
 BLACK_BASE = 0x02187F00
 SHIFT = 0

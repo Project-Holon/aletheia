@@ -49,6 +49,7 @@ extern int g_pm_version;
 #define LANGUAGE_ITALIAN 4
 #define LANGUAGE_GERMAN 5
 #define LANGUAGE_SPANISH 7
+#define LANGUAGE_KOREAN 8
 
 /*
  * A PC build with no LANGUAGE given plays every European cartridge: it is compiled with the

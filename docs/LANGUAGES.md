@@ -27,7 +27,7 @@ Measured against the English cartridge of the same game:
 | Name | Meaning |
 |---|---|
 | `VERSION` | `VERSION_BLACK` (default) or `VERSION_WHITE` |
-| `LANGUAGE` | `LANGUAGE_ENGLISH` (default), `_FRENCH` 3, `_ITALIAN` 4, `_GERMAN` 5, `_SPANISH` 7 (`_JAPANESE` 1) |
+| `LANGUAGE` | `LANGUAGE_ENGLISH` (default), `_FRENCH` 3, `_ITALIAN` 4, `_GERMAN` 5, `_SPANISH` 7 (`_JAPANESE` 1, `_KOREAN` 8) |
 | `PM_LANG_ID` | the cartridge's language id, stored in the player record, profiles, mail and Wi-Fi data |
 | `PM_LANG_MONTH_AS_NAME` | French, Italian and German write a month as its name in dates |
 | `PM_LANG_VERSION_KEY` | the Wi-Fi match key: language and version |
