@@ -24,7 +24,7 @@
  *   EVENT_SHORTCUT_MENU_ReturnEvent  0x0216025C  thumb  ov010
  *   EVENT_SHORTCUT_MENU_MainEvent  0x02160018  thumb  ov010
  *   d_02172960     0x02172960  data  a4
- *   EVENT_SHORTCUT_MENU_ResumeLinkHook  0x02160668  thumb  ov010
+ *   EVENT_SHORTCUT_MENU_ReopenMenu  0x02160668  thumb  ov010
  *   EVENT_SHORTCUT_MENU_SuspendLinkHook  0x021606D0  thumb  ov010
  */
 
@@ -52,7 +52,7 @@ extern void UI_SetInputMode(u8 v);
 extern int EVENT_SHORTCUT_MENU_ReturnEvent(void *evt, u32 *state, struct Ctx *c);
 extern int EVENT_SHORTCUT_MENU_MainEvent(void *evt, u32 *state, struct Work *w);
 extern u8 d_02172960[];
-extern int EVENT_SHORTCUT_MENU_ResumeLinkHook(int *a0, int *a1);
+extern int EVENT_SHORTCUT_MENU_ReopenMenu(int *a0, int *a1);
 extern void EVENT_SHORTCUT_MENU_SuspendLinkHook(int a, int b);
 
 /* the 0x40-byte block hung off the record */
@@ -107,7 +107,7 @@ struct Desc *EVENT_SHORTCUT_MENU_Create(int a0, int a1, u16 a2)
     p->sub->field = p->field;
     p->sub->desc = r5;
     if (RECENT_ID_LIST_SAVEDATA_CountIds(sp8) != 1) {
-        p->sub->fn14 = (void *)EVENT_SHORTCUT_MENU_ResumeLinkHook;
+        p->sub->fn14 = (void *)EVENT_SHORTCUT_MENU_ReopenMenu;
         p->sub->fn18 = (void *)EVENT_SHORTCUT_MENU_SuspendLinkHook;
         p->sub->rec = p;
     }

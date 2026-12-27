@@ -109,7 +109,7 @@ struct BtlSideSlot;
 struct BtlServer;
 typedef struct BtlServer BtlServer;
 
-/* One step of the server state machine; step counts the calls of the current handler. */
+/* One step of the server state machine; step is the state of the handler (server->step). */
 typedef int (*BtlServerHandler)(BtlServer *server, int *step);
 
 /* One network client slot of the server: up to four per battle. */

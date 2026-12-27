@@ -408,7 +408,8 @@ static void endScene2(void)
 }
 
 /*
- * Advances the flag byte gSceneOptMenuState.f0 and dispatches the indexed record.
+ * Moves the focus to the previous (a is 1) or next of the three entries, plays
+ * sound 8 and shows the focus rectangle of the entry.
  */
 static void moveFocus(int a)
 {

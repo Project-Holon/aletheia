@@ -270,8 +270,9 @@ void GFL_NET_QUEUE_RemoveNext(NetQueue *queue)
 }
 
 /*
- * Fills the send buffer from the queue.  Returns 0 only when the buffer
- * filled up in the middle of a node after at least one node went in.
+ * Fills the send buffer from the queue.  Returns 0 only when the first node
+ * did not fit and was cut (the buffer is marked full, 0xffff): a later node
+ * either fits whole or is refused whole by GFL_NET_QUEUE_WriteNode.
  */
 int GFL_NET_QUEUE_FillSendBuffer(NetQueue *queue, NetSendBuf *out)
 {

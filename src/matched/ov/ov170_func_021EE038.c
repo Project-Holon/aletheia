@@ -1,5 +1,5 @@
 /*
- * function: BOX2_UI_DeleteSlotObjects
+ * function: BOX2_UI_SetActors678Mode
  * address:  0x021EE038
  * packet:   pkt_ov170_021EE038
  * region:   ov170
@@ -18,7 +18,7 @@
 extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
 extern void BOX2_SEQ_SetActorAutoAnim(char *p, int i, int v);
 
-void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c)
+void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c)
 {
     p[0x1F] = a;
     p[0x20] = b;

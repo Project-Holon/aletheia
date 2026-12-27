@@ -4423,7 +4423,7 @@ src/game/ov170/box2_main.c	954	POKE_TOOL_IsBoxShiny	pointee	u32 (void*)	u32 (str
 src/game/ov170/box2_main.c	956	POKERUS_IsBoxInfected	pointee	u32 (void*)	u32 (struct BoxPokemon*)	src/game/arm9/pokerus.c
 src/game/ov170/box2_main.c	958	POKERUS_IsBoxCured	pointee	u32 (void*)	u32 (struct BoxPokemon*)	src/game/arm9/pokerus.c
 src/game/ov170/box2_main.c	962	BOX2_SEQ_ShowHandSlotB	pointee	void (struct BoxWork*, u8*)	void (char*, u8*)	src/game/ov170/box2_seq.c
-src/game/ov170/box2_main.c	964	BOX2_SEQ_DeleteTextEntries	ptrint	void (struct BoxTask*, s32)	void (struct BoxTask*, void*)	src/game/ov170/box2_seq.c
+src/game/ov170/box2_main.c	964	BOX2_SEQ_DrawSummaryText	ptrint	void (struct BoxTask*, s32)	void (struct BoxTask*, void*)	src/game/ov170/box2_seq.c
 src/game/ov170/box2_main.c	968	POKE_TOOL_DecodeBoxParam	pointee	u32 (struct Sav*)	u32 (struct BoxPokemon*)	src/game/arm9/poke_tool.c
 src/game/ov170/box2_main.c	970	POKE_TOOL_EncodeBoxParam	pointee	u32 (struct Sav*, u32)	u32 (struct BoxPokemon*, u32)	src/game/arm9/poke_tool.c
 src/game/ov170/box2_main.c	972	BOX2_SEQ_ClearTextWin	pointee	void (struct BoxWork*)	void (struct Work*)	src/game/ov170/box2_seq.c

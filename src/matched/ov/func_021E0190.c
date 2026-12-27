@@ -10,7 +10,7 @@
  * status:   EXACT*
  *
  * symbols:
- *   BOX2_UI_UpdateListPacks  0x021EF5C4  thumb  ov170
+ *   BOX2_UI_StepListMove  0x021EF5C4  thumb  ov170
  *
  * 1 when the p+0x2c+0x74 object is live.
  */
@@ -18,10 +18,10 @@
 
 
 struct WinMgr;
-extern int BOX2_UI_UpdateListPacks(struct WinMgr *mgr);
+extern int BOX2_UI_StepListMove(struct WinMgr *mgr);
 int BOX2_MAIN_IsWindowMoving(char *p)
 {
-    if (BOX2_UI_UpdateListPacks(*(struct WinMgr **)(((struct Obj18461 *)p)->f2C + 0x74)) != 0)
+    if (BOX2_UI_StepListMove(*(struct WinMgr **)(((struct Obj18461 *)p)->f2C + 0x74)) != 0)
         return 1;
     return 0;
 }

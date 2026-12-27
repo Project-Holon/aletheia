@@ -242,11 +242,12 @@ typedef struct BtlvEffVmWindowWipeJob {
     int keepWindow; /* 0 = window display is switched off again at the end */
 } BtlvEffVmWindowWipeJob;
 
-/* Task record that clears slots from a mask, two slots apart (0xC bytes). */
+/* Task record of BTLV_EFFVM_MultiPokeTaskMain (0xC bytes): once a sprite of one side is
+ * not busy, sets its animation stop mode and shadow vanish flag to 0. No slot is cleared. */
 typedef struct BtlvEffVmSlotSweepJob {
     BtlvEffVmWork *work;
     int side; /* 0 = even slots, else odd slots */
-    int doneMask; /* slots already handled */
+    int doneMask; /* sprites already handled */
 } BtlvEffVmSlotSweepJob;
 
 /* Task record that starts the particle load handlers after the picture is drawn (12 bytes). */

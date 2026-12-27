@@ -24,9 +24,9 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *work)
 int EVENT_SHORTCUT_MENU_ReturnEvent(struct GameEvent *event, int *seq, void *work);
 int EVENT_SHORTCUT_MENU_ResolveShortcut(ShortcutLink *link, u32 shortcutId);
 int EVENT_SHORTCUT_MENU_GetAvailBit(u32 shortcutId, u32 *availBit, u32 *isUnknownId);
-void EVENT_SHORTCUT_MENU_OpenLink(int mode, ShortcutMenuWork *work);
-int EVENT_SHORTCUT_MENU_CloseLink(ShortcutMenuWork *work, int *seq);
-int EVENT_SHORTCUT_MENU_ResumeLinkHook(ShortcutLink *link, ShortcutMenuWork *work);
+void EVENT_SHORTCUT_MENU_CreateMenu(int mode, ShortcutMenuWork *work);
+int EVENT_SHORTCUT_MENU_DeleteMenu(ShortcutMenuWork *work, int *seq);
+int EVENT_SHORTCUT_MENU_ReopenMenu(ShortcutLink *link, ShortcutMenuWork *work);
 int EVENT_SHORTCUT_MENU_SuspendLinkHook(ShortcutLink *link, ShortcutMenuWork *work);
 void *EVENT_SHORTCUT_MENU_OpenMessage(struct GameSystem *gameSystem, u32 messageIndex);
 int EVENT_SHORTCUT_MENU_CheckPartyRibbon(ShortcutMenuWork *work);

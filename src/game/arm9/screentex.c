@@ -32,7 +32,7 @@
  *   GX_ResetBankForTex   0x02080964  arm
  *   SCREENTEX_CameraTarget        0x020A02B8  data
  *   SCREENTEX_CameraPosition        0x020A02C4  data
- *   SCREENTEX_CameraBlockTemplate        0x020A0300  data
+ *   SCREENTEX_ObjStatusTemplate        0x020A0300  data
  *   FX_SinCosTable_   0x020A1B38  data
  *   SCREENTEX_RotationSinCos        0x020A2B38  data
  *   SCREENTEX_ProjectionMatrix        0x02148B54  data
@@ -112,7 +112,7 @@ extern VecFx32 SCREENTEX_CameraPosition;
 
 extern VecFx32 SCREENTEX_CameraTarget;
 
-extern G3dObjectStatus SCREENTEX_CameraBlockTemplate;
+extern G3dObjectStatus SCREENTEX_ObjStatusTemplate;
 
 extern const s16 FX_SinCosTable_[];
 
@@ -280,7 +280,7 @@ void SCREENTEX_Draw(void *dst)
     VecFx32 cam = SCREENTEX_CameraPosition;
     VecFx32 up = { 0, 0, 0 };
     VecFx32 tgt = SCREENTEX_CameraTarget;
-    G3dObjectStatus block = SCREENTEX_CameraBlockTemplate;
+    G3dObjectStatus block = SCREENTEX_ObjStatusTemplate;
 
     MTX_Perspective(FX_SinIdx(0xE38), FX_CosIdx(0xE38), 0x1555, 0x1000,
                     0x400000, SCREENTEX_ProjectionMatrix);

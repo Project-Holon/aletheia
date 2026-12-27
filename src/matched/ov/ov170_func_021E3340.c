@@ -20,9 +20,9 @@
  *   BOX2_UI_MoveCursor 0x021EE364 thumb
  *   BOX2_MAIN_RefreshCurrentBoxMonInfo 0x021DEFEC thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
- *   BOX2_UI_IsTopBarOpen 0x021EF45C thumb
+ *   BOX2_UI_IsPartyFrameRight 0x021EF45C thumb
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_PrintMenuRow 0x021EBD1C thumb
  *   BOX2_SEQ_PrintYesNo 0x021EBD78 thumb
@@ -48,9 +48,9 @@ extern int BOX2_UI_IsInfoBarOpen(struct WinMgr *mgr);
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
 extern void BOX2_MAIN_RefreshCurrentBoxMonInfo(char *p, int b);
 extern unsigned BOX2_MAIN_GetPartyValueAt(void ***p, unsigned short a, int box, unsigned id, unsigned v);
-extern int BOX2_UI_IsTopBarOpen(struct WinMgr *mgr);
+extern int BOX2_UI_IsPartyFrameRight(struct WinMgr *mgr);
 extern void BOX2_MAIN_ResetBoxView(char *p);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
 extern void BOX2_SEQ_PrintMenuRow(char *p, int row, int b);
 extern void BOX2_SEQ_PrintYesNo(char *p, int b);
@@ -101,7 +101,7 @@ int BOX2_SEQ_StateSwapMenu(unsigned char *p)
             BOX2_MAIN_ResetBoxView((char *)p);
             arg = 2;
         }
-    } else if (BOX2_UI_IsTopBarOpen(MGR(p)) == 1) {
+    } else if (BOX2_UI_IsPartyFrameRight(MGR(p)) == 1) {
         if (STATE(p) == 0x15) {
             sel = CURSOR_MOVE_GetCurrent(OBJ(p));
             if (sel > 0x20)
@@ -131,7 +131,7 @@ int BOX2_SEQ_StateSwapMenu(unsigned char *p)
         ((Nib *)(p + 0x1C))->hi = 1;
         arg = p[0x21];
     }
-    BOX2_UI_DeleteSlotObjects((char *)p, 0, 1, arg);
+    BOX2_UI_SetActors678Mode((char *)p, 0, 1, arg);
     switch (MODE(p)) {
     case 2:
         GFL_USE_PlaySeDefaultVolume(0x557);

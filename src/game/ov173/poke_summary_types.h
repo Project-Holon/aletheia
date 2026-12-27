@@ -21,7 +21,7 @@
 
 struct MyStatus;
 
-/* The boxed-mon record. Its pointer is stored at PokeSummaryWork.mon (0x0). */
+/* The parameter record of the summary proc. Its pointer is stored at PokeSummaryWork.mon (0x0). */
 struct PokeSummaryMon {
     void          *party;               /* 0x00  party/mon data pointer */
     struct MyStatus *myStatus;          /* 0x04  my-status record */
@@ -54,9 +54,9 @@ struct PokeSummaryMoveEntry {
 
 /* Registration handles at PokeSummaryWork 0x70. CLACT_RegisterCharacter fills
  * charHandles[0..7]; the remaining slots hold POKEGRA and cell-anim handles.
- * FlushPendingTransfers walks the whole area as eight consecutive words. */
+ * FlushPendingTransfers reads flat[4] to flat[11]. */
 union PokeSummaryReg {
-    unsigned int flat[24];              /* 0x70  eight-word walk by the flusher */
+    unsigned int flat[24];              /* 0x70  flat[4..11] read by the flusher */
     struct {
         unsigned int charHandles[8];        /* 0x70 */
         unsigned int cgrHandle;             /* 0x90 */

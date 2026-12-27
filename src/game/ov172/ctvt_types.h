@@ -154,7 +154,7 @@ typedef struct CtvtComm {
     u8 myStatus[0x20];          /* +0x0C: local MYSTATUS copy */
     u8 prevMemberCount;         /* +0x2C: member count at the last change */
     CtvtCommFlags flags;        /* +0x2D: connect flags */
-    u8 peerName[18];            /* +0x2E: three six byte peer name records */
+    u8 peerMac[18];             /* +0x2E: three six byte MAC addresses */
     u8 peerStatus[0x20];        /* +0x40: peer status block sent with 0x2003 */
     u8 netIdle;                 /* +0x60: the wireless stack reports idle */
     u8 pad61[3];
@@ -273,7 +273,7 @@ typedef struct CtvtMic {
 
 typedef char CtvtMicSizeCheck[(sizeof(void *) != 4 || ((sizeof(CtvtMic) == 0x24))) ? 1 : -1];
 
-/* One voice packet of the talk screen: a 6 byte header in front of the ADPCM
+/* One voice packet of the talk screen: an 8 byte header in front of the ADPCM
  * payload (ctvt_talk.c). */
 typedef struct CtvtTalkPacket {
     u16 length;             /* +0x00: payload length in bytes */

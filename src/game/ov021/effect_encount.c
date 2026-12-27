@@ -371,7 +371,7 @@ void EFFECT_ENCOUNT_SetEffectPaused(FieldEncount *encount, int paused)
     }
 }
 
-/* Sets the trigger flag of the effect object of the active spot. */
+/* Hides (flag 1) or shows the effect object of the active spot (FLDEFF_ENCOUNT_SetDrawHidden). */
 void EFFECT_ENCOUNT_HideSpotEffect(FieldEncount *encount, int flag)
 {
     EncountGimmickWork *gimmick = GAME_DATA_GetFieldGimmick(encount->gameData);

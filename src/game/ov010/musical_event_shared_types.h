@@ -59,7 +59,8 @@ typedef struct MusicalProgramEntry {
     u8 pad16[0x2C - 0x16];
 } MusicalProgramEntry;
 
-/* The MUSICAL_MCSS_LoadDistSave object: four loaded ARC members at 0x04..0x10. */
+/* The MUSICAL_MCSS_LoadDistSave object: ARC members 0, 1 and 2 loaded as they are
+ * (0x04..0x0C), and at 0x10 one packed copy of members 3, 4 and 5. */
 typedef struct MusicalSystemHead {
     u8 kind;                            /* 0x00 */
     u8 pad_1[3];                        /* 0x01 */

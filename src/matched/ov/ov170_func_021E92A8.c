@@ -17,7 +17,7 @@
  *   BOX2_SEQ_SetWindow9 0x021ED508 thumb
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb
- *   BOX2_UI_IsTopBarClosed 0x021EF480 thumb
+ *   BOX2_UI_IsPartyFrameLeft 0x021EF480 thumb
  *   BOX2_UI_ShowWindowA 0x021EF670 thumb
  *   BOX2_UI_ShowWindowB 0x021EF68C thumb
  */
@@ -34,7 +34,7 @@ extern void CURSOR_MOVE_SetState(struct Struct_02025CD0 *obj, u32 state);
 extern void BOX2_SEQ_SetWindow9(unsigned char *,int,int);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
 extern void BOX2_UI_ToggleSlotPair(char *,int);
-extern int BOX2_UI_IsTopBarClosed(struct WinMgr *mgr);
+extern int BOX2_UI_IsPartyFrameLeft(struct WinMgr *mgr);
 extern void BOX2_UI_ShowWindowA(char *);
 extern void BOX2_UI_ShowWindowB(char *);
 #define WORK (*(char **)(p+0x2c))
@@ -49,17 +49,17 @@ int BOX2_SEQ_StateCloseItemMenu(unsigned char *p)
     case 0: BOX2_SEQ_SetSlotActors((char *)p,2,0); return 0x31;
     case 1: BOX2_UI_ToggleSlotPair(WORK,1); BOX2_SEQ_SetSlotActors((char *)p,1,0); return 0x2c;
     case 2:
-        if(BOX2_UI_IsTopBarClosed(*(struct WinMgr **)(WORK+0x74))==1) {
+        if(BOX2_UI_IsPartyFrameLeft(*(struct WinMgr **)(WORK+0x74))==1) {
             BOX2_SEQ_SetSlotActors((char *)p,2,0); BOX2_UI_ShowWindowB(WORK); return 0x1b;
         }
         BOX2_UI_ToggleSlotPair(WORK,1); BOX2_SEQ_SetSlotActors((char *)p,1,0); BOX2_UI_ShowWindowA(WORK); return 0x11;
     case 3:
-        if(BOX2_UI_IsTopBarClosed(*(struct WinMgr **)(WORK+0x74))==1) {
+        if(BOX2_UI_IsPartyFrameLeft(*(struct WinMgr **)(WORK+0x74))==1) {
             BOX2_SEQ_SetSlotActors((char *)p,0x82,0); BOX2_UI_ShowWindowB(WORK); return 0x46;
         }
         BOX2_UI_ToggleSlotPair(WORK,1); BOX2_SEQ_SetSlotActors((char *)p,0x81,0); BOX2_UI_ShowWindowA(WORK); return 0x39;
     case 4:
-        if(BOX2_UI_IsTopBarClosed(*(struct WinMgr **)(WORK+0x74))==1) {
+        if(BOX2_UI_IsPartyFrameLeft(*(struct WinMgr **)(WORK+0x74))==1) {
             BOX2_SEQ_SetSlotActors((char *)p,2,0); BOX2_UI_ShowWindowB(WORK); return 0x27;
         }
         BOX2_UI_ToggleSlotPair(WORK,1); BOX2_SEQ_SetSlotActors((char *)p,1,0); BOX2_UI_ShowWindowA(WORK); return 0x23;

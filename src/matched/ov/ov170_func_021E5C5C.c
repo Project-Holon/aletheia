@@ -18,18 +18,18 @@
  *   BOX2_MAIN_SceneApplyScroll 0x021E066C thumb
  *   func_020307B0 0x020307B0 arm
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
- *   BOX2_UI_CloseBar 0x021EF36C thumb
+ *   BOX2_UI_RaisePartyFrame 0x021EF36C thumb
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb
  *   BOX2_SEQ_Create 0x021EA1C0 thumb
  *   BOX2_MAIN_SceneOpenBox 0x021E087C thumb
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_MAIN_StateMachineRunSwap 0x021E09E0 thumb
  *   BOX2_MAIN_UpdateBoxSlots 0x021DD530 thumb
  *   BOX2_SEQ_Delete 0x021EA1E8 thumb
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb
  *   BOX2_UI_MoveCursor 0x021EE364 thumb
  *   BOX2_MAIN_RefreshCurrentBoxMonInfo 0x021DEFEC thumb
  *
@@ -48,18 +48,18 @@ extern int BOX2_MAIN_SceneApplyScroll(char *p);
 typedef unsigned int   u32;
 extern u32 func_020307B0(void *p);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
-extern void BOX2_UI_CloseBar(struct WinMgr *mgr);
+extern void BOX2_UI_RaisePartyFrame(struct WinMgr *mgr);
 extern int BOX2_MAIN_IsWindowBusy(unsigned char *p);
 extern void BOX2_SEQ_Create(void *p);
 extern int BOX2_MAIN_SceneOpenBox(unsigned char *p);
 extern void BOX2_SEQ_SetActorDrawEnable(char *w, int i, int v);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern int BOX2_MAIN_StateMachineRunSwap(char *p);
 extern void BOX2_MAIN_UpdateBoxSlots(unsigned char *p);
 extern void BOX2_SEQ_Delete(char *p);
 extern void BOX2_MAIN_ResetBoxView(char *p);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
 extern void BOX2_MAIN_RefreshCurrentBoxMonInfo(char *p, int b);
 
@@ -86,7 +86,7 @@ int BOX2_SEQ_StateScrollBox(unsigned char *p)
     case 1:
         func_020307B0(*(void **)(WORK(p) + 0x60));
         GFL_USE_PlaySeDefaultVolume(0x669);
-        BOX2_UI_CloseBar(MGR(p));
+        BOX2_UI_RaisePartyFrame(MGR(p));
         STEP(p) = 2;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowBusy, 0x36);
     case 2:
@@ -96,13 +96,13 @@ int BOX2_SEQ_StateScrollBox(unsigned char *p)
     case 3:
         GFL_USE_PlaySeDefaultVolume(0x669);
         BOX2_SEQ_SetActorDrawEnable(WORK(p), 4, 0);
-        BOX2_UI_CloseBar(MGR(p));
+        BOX2_UI_RaisePartyFrame(MGR(p));
         STEP(p) = 7;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowBusy, 0x36);
     case 4:
         func_020307B0(*(void **)(WORK(p) + 0x60));
         BOX2_SEQ_Create(p);
-        BOX2_SEQ_SetSlotDim((char **)p, 0);
+        BOX2_SEQ_ShowIconOutline((char **)p, 0);
         STEP(p) = 5;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_StateMachineRunSwap, 0x36);
     case 5:
@@ -117,8 +117,8 @@ int BOX2_SEQ_StateScrollBox(unsigned char *p)
         BOX2_SEQ_Delete((char *)p);
     case 7:
         p[0x18] = 0;
-        BOX2_SEQ_SetSlotDim((char **)p, 0);
-        BOX2_UI_DeleteSlotObjects((char *)p, 0, 0, 1);
+        BOX2_SEQ_ShowIconOutline((char **)p, 0);
+        BOX2_UI_SetActors678Mode((char *)p, 0, 0, 1);
         BOX2_UI_MoveCursor((char **)p, 0, p[0x16] - 0x1E);
         BOX2_MAIN_RefreshCurrentBoxMonInfo((char *)p, p[0x16]);
         STEP(p) = 0;

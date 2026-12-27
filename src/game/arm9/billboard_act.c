@@ -713,8 +713,7 @@ u32 BILLBOARD_ACT_UploadSlotPalette(struct BbActSys *sys, struct BbActSlot *slot
 }
 
 /*
- * Draws the system's board. The camera and light arguments are unused here (fieldmap.c passes
- * them); the bytes equal DWCi_LSTlPopFront in libdwcutil, which once made the SDK scan class it
+ * Draws the system's board: hands the camera and light to BILLBOARD_Draw. The bytes equal DWCi_LSTlPopFront in libdwcutil, which once made the SDK scan class it
  * as that list function.
  */
 void BILLBOARD_ACT_Draw(struct BbActSys *sys, void *camera, void *light)

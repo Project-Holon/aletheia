@@ -203,7 +203,7 @@ CtvtCamView *CTVT_CAMVIEW_Create(void *work, u16 heapId)
 }
 
 /* Frees the buffers and, when the camera exists, the camera and its heap; also
- * resets the BG2 affine matrix. */
+ * resets the BG3 affine matrix. */
 void CTVT_CAMVIEW_Delete(u8 *unused, CtvtCamView *view)
 {
     int matrix[4];
@@ -445,7 +445,8 @@ int CTVT_CAMVIEW_IsShutterIdle(struct CtvtWork *unused, CtvtCamView *view)
 }
 
 /* Camera frame callback: crops the centre 128x192 of the 256 wide frame into
- * cropBuf and, when the window of this player is free, copies it into the plane. */
+ * cropBuf and copies it into the plane. Skipped whole while the dirty bit of this
+ * player's window is set. */
 void CTVT_CAMVIEW_OnCameraFrame(char *frame, void *work)
 {
     CtvtCamView *view;
@@ -521,7 +522,7 @@ void CTVT_CAMVIEW_ClearWindowDirty(void *work, CtvtCamView *view, int slot)
 }
 
 /* Starts a layout change: remembers the reveal and clear requests, snaps or
- * starts sliding every window. */
+ * starts sliding the window of each active slot. */
 void CTVT_CAMVIEW_StartLayoutChange(void *work, CtvtCamView *view, int revealArg, int clearArg)
 {
     char *members;
@@ -607,8 +608,8 @@ void CTVT_CAMVIEW_SetWindowTargetRect(CtvtCamViewWindow *win, u16 x, u16 y, u16 
     win->tgtH = h;
 }
 
-/* One slide step of a window; returns 1 while it moved. Plays the arrival
- * sound once when it stops. */
+/* One slide step of a window; returns 1 while it is marked moving. Plays the
+ * sound on the first step with seOnArrive set. */
 int CTVT_CAMVIEW_StepWindow(CtvtCamView *view, CtvtCamViewWindow *win)
 {
     int result, zero;

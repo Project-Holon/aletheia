@@ -1,7 +1,7 @@
 /*
  * file:     event_shortcut_menu.c
  * unit:     yes
- * function: EVENT_SHORTCUT_MENU_HasShortcuts, EVENT_SHORTCUT_MENU_Create, EVENT_SHORTCUT_MENU_MainEvent, EVENT_SHORTCUT_MENU_ReturnEvent, EVENT_SHORTCUT_MENU_ResolveShortcut, EVENT_SHORTCUT_MENU_GetAvailBit, EVENT_SHORTCUT_MENU_OpenLink, EVENT_SHORTCUT_MENU_CloseLink, EVENT_SHORTCUT_MENU_ResumeLinkHook, EVENT_SHORTCUT_MENU_SuspendLinkHook, EVENT_SHORTCUT_MENU_OpenMessage, EVENT_SHORTCUT_MENU_CheckPartyRibbon, EVENT_SHORTCUT_MENU_CreateProcEvent, EVENT_SHORTCUT_MENU_ProcEventMain, EVENT_SHORTCUT_MENU_InitHooks, EVENT_SHORTCUT_MENU_CallResumeHook, EVENT_SHORTCUT_MENU_CallSuspendHook, EVENT_SHORTCUT_MENU_CallExitHook
+ * function: EVENT_SHORTCUT_MENU_HasShortcuts, EVENT_SHORTCUT_MENU_Create, EVENT_SHORTCUT_MENU_MainEvent, EVENT_SHORTCUT_MENU_ReturnEvent, EVENT_SHORTCUT_MENU_ResolveShortcut, EVENT_SHORTCUT_MENU_GetAvailBit, EVENT_SHORTCUT_MENU_CreateMenu, EVENT_SHORTCUT_MENU_DeleteMenu, EVENT_SHORTCUT_MENU_ReopenMenu, EVENT_SHORTCUT_MENU_SuspendLinkHook, EVENT_SHORTCUT_MENU_OpenMessage, EVENT_SHORTCUT_MENU_CheckPartyRibbon, EVENT_SHORTCUT_MENU_CreateProcEvent, EVENT_SHORTCUT_MENU_ProcEventMain, EVENT_SHORTCUT_MENU_InitHooks, EVENT_SHORTCUT_MENU_CallResumeHook, EVENT_SHORTCUT_MENU_CallSuspendHook, EVENT_SHORTCUT_MENU_CallExitHook
  * address:  0x0215FF34
  * region:   ov010
  * compiler: dsi/1.1p1
@@ -149,12 +149,12 @@ typedef struct ShortcutMenuWork {
     struct GameEvent *event;        /* 0x00 */
     struct GameSystem *gameSystem;  /* 0x04 */
     struct FieldMap *fieldMap;      /* 0x08 */
-    void *commObj;                  /* 0x0C: link session object, 0 when closed */
+    void *menu;                  /* 0x0C: the shortcut menu, 0 when deleted */
     ShortcutLink *link;             /* 0x10 */
     u16 id;                         /* 0x14 */
     u8 pad16[2];
-    u32 commClosed;                 /* 0x18: set when no shortcut is registered */
-    u32 commCloseState;             /* 0x1C: step of the close sequence */
+    u32 noShortcuts;                 /* 0x18: set when no shortcut is registered */
+    u32 menuStep;             /* 0x1C: step of the delete and reopen sequences */
 } ShortcutMenuWork;
 
 /* One record of the proc table at 0x021712CC (24 bytes). */
@@ -227,9 +227,9 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *work)
 int EVENT_SHORTCUT_MENU_ReturnEvent(struct GameEvent *event, int *seq, void *work);
 int EVENT_SHORTCUT_MENU_ResolveShortcut(ShortcutLink *link, u32 shortcutId);
 int EVENT_SHORTCUT_MENU_GetAvailBit(u32 shortcutId, u32 *availBit, u32 *isUnknownId);
-void EVENT_SHORTCUT_MENU_OpenLink(int mode, ShortcutMenuWork *work);
-int EVENT_SHORTCUT_MENU_CloseLink(ShortcutMenuWork *work, int *seq);
-int EVENT_SHORTCUT_MENU_ResumeLinkHook(ShortcutLink *link, ShortcutMenuWork *work);
+void EVENT_SHORTCUT_MENU_CreateMenu(int mode, ShortcutMenuWork *work);
+int EVENT_SHORTCUT_MENU_DeleteMenu(ShortcutMenuWork *work, int *seq);
+int EVENT_SHORTCUT_MENU_ReopenMenu(ShortcutLink *link, ShortcutMenuWork *work);
 int EVENT_SHORTCUT_MENU_SuspendLinkHook(ShortcutLink *link, ShortcutMenuWork *work);
 void *EVENT_SHORTCUT_MENU_OpenMessage(struct GameSystem *gameSystem, u32 messageIndex);
 int EVENT_SHORTCUT_MENU_CheckPartyRibbon(ShortcutMenuWork *work);
@@ -277,14 +277,14 @@ struct GameEvent *EVENT_SHORTCUT_MENU_Create(struct GameSystem *gameSystem, stru
     work->event = event;
     work->fieldMap = fieldMap;
     work->id = id;
-    work->commClosed = 0;
+    work->noShortcuts = 0;
     work->link = GFL_HEAP_Alloc(4, sizeof(ShortcutLink), 0, d_02172960, 0xc2);
     MI_CpuFill8(work->link, 0, sizeof(ShortcutLink));
     work->link->gameSystem = work->gameSystem;
     work->link->fieldMap = work->fieldMap;
     work->link->event = event;
     if (RECENT_ID_LIST_SAVEDATA_CountIds((u8 *)shortcuts) != 1) {
-        work->link->onResume = EVENT_SHORTCUT_MENU_ResumeLinkHook;
+        work->link->onResume = EVENT_SHORTCUT_MENU_ReopenMenu;
         work->link->onSuspend = EVENT_SHORTCUT_MENU_SuspendLinkHook;
         work->link->hookArg = work;
     }
@@ -302,7 +302,7 @@ struct GameEvent *EVENT_SHORTCUT_MENU_Create(struct GameSystem *gameSystem, stru
  * into SHORTCUT_MENU_Start) resolve since seeds_2 labelled them. Levers: in state 4 `noEligibleMon` declared first and `blocked`
  * last (noEligibleMon spills to sp+4, hasAvailBit to sp+0, launchEvent stays in r7), the result
  * code dispatched as a switch and the case-10 value as an if chain with
- * the commClosed != 0 arm first; in state 12 the tail call in a local written
+ * the noShortcuts != 0 arm first; in state 12 the tail call in a local written
  * as a nested if (nextEvent == 0, then the save test) with the call in all
  * three arms, which is what makes both work->gameSystem loads hoist above their
  * branches and lets state 11 cross-jump into the shared tail.
@@ -315,24 +315,24 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *workP
         *seq = 1;
         break;
     case 1:
-        EVENT_SHORTCUT_MENU_OpenLink(0, work);
+        EVENT_SHORTCUT_MENU_CreateMenu(0, work);
         *seq = 2;
         break;
     case 2:
-        SHORTCUT_MENU_Start(work->commObj);
+        SHORTCUT_MENU_Start(work->menu);
         *seq = 3;
         break;
     case 3:
-        SHORTCUT_MENU_Main(work->commObj);
-        if (SHORTCUT_MENU_IsWaitingInput(work->commObj) == 0)
+        SHORTCUT_MENU_Main(work->menu);
+        if (SHORTCUT_MENU_IsWaitingInput(work->menu) == 0)
             *seq = 4;
         break;
     case 4: {
         u32 code;
         int r;
 
-        SHORTCUT_MENU_Main(work->commObj);
-        r = SHORTCUT_MENU_GetResult(work->commObj, &code);
+        SHORTCUT_MENU_Main(work->menu);
+        r = SHORTCUT_MENU_GetResult(work->menu, &code);
         if (r == 1) {
             ShortcutAvailMask avail;
             u32 availBit;
@@ -373,23 +373,23 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *workP
         break;
     }
     case 5:
-        SHORTCUT_MENU_RequestClose(work->commObj);
+        SHORTCUT_MENU_RequestClose(work->menu);
         *seq = 6;
         break;
     case 6:
-        SHORTCUT_MENU_Main(work->commObj);
-        if (SHORTCUT_MENU_IsWaitingInput(work->commObj) == 0)
+        SHORTCUT_MENU_Main(work->menu);
+        if (SHORTCUT_MENU_IsWaitingInput(work->menu) == 0)
             *seq = 7;
         break;
     case 7:
-        if (EVENT_SHORTCUT_MENU_CloseLink(work, seq) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu(work, seq) != 0) {
             GFL_HEAP_Free(work->link);
             FLDMMDL_SysResumeMove(FIELDMAP_GetMmdlSys(work->fieldMap));
             return 1;
         }
         break;
     case 8:
-        EVENT_SHORTCUT_MENU_OpenLink(1, work);
+        EVENT_SHORTCUT_MENU_CreateMenu(1, work);
         *seq = 4;
         break;
     case 9:
@@ -401,7 +401,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *workP
         u32 result = work->link->result;
 
         if (result == 0) {
-            if (work->commClosed != 0)
+            if (work->noShortcuts != 0)
                 *seq = 7;
             else
                 *seq = 8;
@@ -413,7 +413,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *workP
         break;
     }
     case 11:
-        if (EVENT_SHORTCUT_MENU_CloseLink(work, seq) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu(work, seq) != 0) {
             u32 nextEvent = work->link->nextEvent;
 
             GFL_HEAP_Free(work->link);
@@ -423,7 +423,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *workP
         }
         break;
     case 12:
-        if (EVENT_SHORTCUT_MENU_CloseLink(work, seq) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu(work, seq) != 0) {
             u32 nextEvent = work->link->nextEvent;
 
             GFL_HEAP_Free(work->link);
@@ -448,7 +448,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(struct GameEvent *event, int *seq, void *workP
         FLDMMDL_SysResumeMove(FIELDMAP_GetMmdlSys(work->fieldMap));
         return 1;
     case 14:
-        if (EVENT_SHORTCUT_MENU_CloseLink(work, seq) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu(work, seq) != 0) {
             GFL_HEAP_Free(work->link);
             work->link = 0;
             GAME_EVENT_CallEvent(event, EVENT_SHORTCUT_MENU_OpenMessage(work->gameSystem, 2));
@@ -520,7 +520,7 @@ int EVENT_SHORTCUT_MENU_ReturnEvent(struct GameEvent *event, int *seq, void *wor
         FLDMMDL_SysResumeMove(FIELDMAP_GetMmdlSys(work->fieldMap));
         return 1;
     case 2:
-        if (EVENT_SHORTCUT_MENU_CloseLink(work, seq) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu(work, seq) != 0) {
             GAME_EVENT_CallEvent(event, EVENT_SHORTCUT_MENU_CreateProcEvent(work->link, work->id));
             *seq = 3;
         }
@@ -716,21 +716,21 @@ int EVENT_SHORTCUT_MENU_GetAvailBit(u32 shortcutId, u32 *availBit, u32 *isUnknow
 }
 
 /*
- * Opens the link session object (once) in the given mode: leaves the
- * current comm state, then creates the session from the player's name.
+ * Creates the shortcut menu (once) in the given mode: hides BG 1, releases the
+ * message BG, then creates the menu (SHORTCUT_MENU_Create).
  */
-void EVENT_SHORTCUT_MENU_OpenLink(int mode, ShortcutMenuWork *work)
+void EVENT_SHORTCUT_MENU_CreateMenu(int mode, ShortcutMenuWork *work)
 {
     struct GameData *gameData;
     void *fieldComm;
 
-    if (work->commObj == 0 && work->commClosed == 0) {
+    if (work->menu == 0 && work->noShortcuts == 0) {
         BG_SYS_SetPlaneVisible(1, 0);
         fieldComm = FIELDMAP_GetMsgBg(work->fieldMap);
         if (fieldComm != 0)
             FIELD_MSGBG_ReleaseBg(fieldComm);
         gameData = GAMESYSTEM_GetGameData(work->gameSystem);
-        work->commObj = SHORTCUT_MENU_Create(gameData, mode, (unsigned short *)GAME_DATA_GetRtcWork(gameData), 0x50, 0x15);
+        work->menu = SHORTCUT_MENU_Create(gameData, mode, (unsigned short *)GAME_DATA_GetRtcWork(gameData), 0x50, 0x15);
     }
 }
 
@@ -739,29 +739,29 @@ void EVENT_SHORTCUT_MENU_OpenLink(int mode, ShortcutMenuWork *work)
  *   ov010/ov021 pair; the `ov021` token resolves the site as `label`.
  *   Extent runs 92 bytes against 90 compiled: the unlabelled follower.
  *
- * Close sequence of the link session, one step per call (steps in
- * commCloseState); returns 1 when the session is closed.
+ * Deletes the shortcut menu, one step per call (steps in menuStep): deletes
+ * the menu, then sets up the message BG again; returns 1 when done.
  */
-int EVENT_SHORTCUT_MENU_CloseLink(ShortcutMenuWork *work, int *seq)
+int EVENT_SHORTCUT_MENU_DeleteMenu(ShortcutMenuWork *work, int *seq)
 {
-    if (work->commClosed == 0) {
-        switch (work->commCloseState) {
+    if (work->noShortcuts == 0) {
+        switch (work->menuStep) {
         case 0:
-            if (work->commObj != 0) {
+            if (work->menu != 0) {
                 BG_SYS_SetPlaneVisible(1, 0);
-                SHORTCUT_MENU_Delete(work->commObj);
-                work->commObj = 0;
-                work->commCloseState = 1;
+                SHORTCUT_MENU_Delete(work->menu);
+                work->menu = 0;
+                work->menuStep = 1;
                 break;
             }
-            work->commCloseState = 2;
+            work->menuStep = 2;
             break;
         case 1:
             FIELD_MSGBG_SetupBgSingle(FIELDMAP_GetMsgBg(work->fieldMap));
-            work->commCloseState = 2;
+            work->menuStep = 2;
             break;
         case 2:
-            work->commCloseState = 0;
+            work->menuStep = 0;
             return 1;
         }
         return 0;
@@ -770,33 +770,33 @@ int EVENT_SHORTCUT_MENU_CloseLink(ShortcutMenuWork *work, int *seq)
 }
 
 /*
- * Resume hook: reopens the link session when shortcuts remain, and
- * returns 1 once the session is ready again (0 while it is opening).
+ * Opens the shortcut menu again when shortcuts are registered and the result
+ * asks for it, and returns 1 once the menu has printed (0 while it prints).
  */
-int EVENT_SHORTCUT_MENU_ResumeLinkHook(ShortcutLink *link, ShortcutMenuWork *work)
+int EVENT_SHORTCUT_MENU_ReopenMenu(ShortcutLink *link, ShortcutMenuWork *work)
 {
     ShortcutList *shortcuts;
 
     shortcuts = RECENT_ID_LIST_SAVEDATA_GetBlockFromSys(GAME_DATA_GetSaveControl(GAMESYSTEM_GetGameData(work->gameSystem)));
-    switch (work->commCloseState) {
+    switch (work->menuStep) {
     case 0:
         if (RECENT_ID_LIST_SAVEDATA_CountIds((u8 *)shortcuts) == 0) {
-            work->commClosed = 1;
-            work->commCloseState = 2;
+            work->noShortcuts = 1;
+            work->menuStep = 2;
         } else if (link->result - 1 <= 2) {
-            work->commCloseState = 2;
+            work->menuStep = 2;
         } else {
-            EVENT_SHORTCUT_MENU_OpenLink(1, work);
-            work->commCloseState = 1;
+            EVENT_SHORTCUT_MENU_CreateMenu(1, work);
+            work->menuStep = 1;
         }
         break;
     case 1:
-        if (SHORTCUT_MENU_RunPrint(work->commObj) != 0) {
-            work->commCloseState = 2;
+        if (SHORTCUT_MENU_RunPrint(work->menu) != 0) {
+            work->menuStep = 2;
         }
         break;
     case 2:
-        work->commCloseState = 0;
+        work->menuStep = 0;
         return 1;
     }
     return 0;
@@ -804,11 +804,11 @@ int EVENT_SHORTCUT_MENU_ResumeLinkHook(ShortcutLink *link, ShortcutMenuWork *wor
 
 /*
  * Suspend hook: closes the link session. Unlabelled thunk that
- * tail-calls EVENT_SHORTCUT_MENU_CloseLink with the work as both arguments.
+ * tail-calls EVENT_SHORTCUT_MENU_DeleteMenu with the work as both arguments.
  */
 int EVENT_SHORTCUT_MENU_SuspendLinkHook(ShortcutLink *link, ShortcutMenuWork *work)
 {
-    return EVENT_SHORTCUT_MENU_CloseLink(work, (int *)work);
+    return EVENT_SHORTCUT_MENU_DeleteMenu(work, (int *)work);
 }
 
 /*

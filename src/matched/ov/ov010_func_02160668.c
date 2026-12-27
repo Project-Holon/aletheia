@@ -1,5 +1,5 @@
 /*
- * function: EVENT_SHORTCUT_MENU_ResumeLinkHook
+ * function: EVENT_SHORTCUT_MENU_ReopenMenu
  * address:  0x02160668
  * packet:   pkt_ov010_02160668
  * region:   ov010
@@ -14,7 +14,7 @@
  *   GAME_DATA_GetSaveControl  0x02012EBC  thumb
  *   RECENT_ID_LIST_SAVEDATA_GetBlockFromSys  0x0200C404  thumb
  *   RECENT_ID_LIST_SAVEDATA_CountIds  0x0200C468  thumb
- *   EVENT_SHORTCUT_MENU_OpenLink  0x021605C0  thumb  ov010
+ *   EVENT_SHORTCUT_MENU_CreateMenu  0x021605C0  thumb  ov010
  *   SHORTCUT_MENU_RunPrint  0x021C5334  thumb  ov021
  */
 
@@ -29,10 +29,10 @@ extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern void *GAME_DATA_GetSaveControl(struct Big *p);
 extern void *RECENT_ID_LIST_SAVEDATA_GetBlockFromSys(void *sys);
 extern u16 RECENT_ID_LIST_SAVEDATA_CountIds(const u8 *a);
-extern void EVENT_SHORTCUT_MENU_OpenLink(int a0, int a1);
+extern void EVENT_SHORTCUT_MENU_CreateMenu(int a0, int a1);
 extern int SHORTCUT_MENU_RunPrint(u32 a);
 
-int EVENT_SHORTCUT_MENU_ResumeLinkHook(int *a0, int *a1)
+int EVENT_SHORTCUT_MENU_ReopenMenu(int *a0, int *a1)
 {
     void *x;
 
@@ -45,7 +45,7 @@ int EVENT_SHORTCUT_MENU_ResumeLinkHook(int *a0, int *a1)
         } else if ((u32)(a0[9] - 1) <= 2) {
             a1[7] = 2;
         } else {
-            EVENT_SHORTCUT_MENU_OpenLink(1, (int)a1);
+            EVENT_SHORTCUT_MENU_CreateMenu(1, (int)a1);
             a1[7] = 1;
         }
         break;

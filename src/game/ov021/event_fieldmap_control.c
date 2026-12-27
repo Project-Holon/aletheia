@@ -641,7 +641,7 @@ int EVENT_FIELDMAP_CONTROL_RunFadeIn(struct GameEvent *event, int *seq, void *wo
 }
 
 /*
- * Default fade-out: starts the fade, captures the screen into VRAM bank A
+ * Default fade-out: starts the fade, captures the screen into VRAM bank D
  * and switches the main display to the capture BG setup.
  */
 int EVENT_FIELDMAP_CONTROL_RunDefaultFadeOut(struct GameEvent *event, int *seq, void *workPtr)

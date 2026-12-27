@@ -10,11 +10,11 @@
  * status:   EXACT
  *
  * symbols:
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_SEQ_DeleteB 0x021EA750 thumb
  *   BOX2_SEQ_SetSlotActorMode 0x021ECB60 thumb
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb
  *   FILE_UTIL_IsMailItem 0x0202136C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_PrintMessageC 0x021EBB28 thumb
@@ -48,13 +48,13 @@ typedef struct {
 } Nib;
 
 typedef unsigned int   u32;
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_DeleteB(char *p);
 extern void BOX2_SEQ_SetSlotActorMode(char *w, int i, int f);
 typedef unsigned char  u8;
 struct Sound;
 extern void CURSOR_MOVE_SetCurrent(struct Sound *obj, u8 sel);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 extern unsigned FILE_UTIL_IsMailItem(unsigned short v);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
 extern void BOX2_SEQ_PrintMessageC(char *p, int b);
@@ -85,14 +85,14 @@ int BOX2_SEQ_StateMoveItemScroll(unsigned char *p)
     Entry *o;
     if (NIB(p)->lo == 0)
         NIB(p)->hi = 1;
-    BOX2_SEQ_SetSlotDim((char **)p, 0);
+    BOX2_SEQ_ShowIconOutline((char **)p, 0);
     o = *(Entry **)(WORK(p) + 0x60);
     if (o->idx == p[0x16] && (p[0x17] == 0xFF || p[0x17] == p[0x14])) {
         unsigned short from = o->slot;
         BOX2_SEQ_DeleteB((char *)p);
         BOX2_SEQ_SetSlotActorMode(WORK(p), p[0x16], 0);
         CURSOR_MOVE_SetCurrent(OBJ(p), p[0x16]);
-        BOX2_UI_DeleteSlotObjects((char *)p, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((char *)p, 0, 1, 1);
         if (FILE_UTIL_IsMailItem(ITEM(p)) == 1 && from != p[0x16]) {
             GFL_USE_PlaySeDefaultVolume(0x557);
             BOX2_SEQ_PrintMessageC((char *)p, 0x18);
@@ -123,7 +123,7 @@ int BOX2_SEQ_StateMoveItemScroll(unsigned char *p)
         if (ITEM(p) == 0) {
             p[0x16] = o->idx;
             BOX2_SEQ_DeleteB((char *)p);
-            BOX2_UI_DeleteSlotObjects((char *)p, 0, 1, 1);
+            BOX2_UI_SetActors678Mode((char *)p, 0, 1, 1);
             return 0x40;
         }
         BOX2_SEQ_SetSlotCharacter(WORK(p), ITEM(p));

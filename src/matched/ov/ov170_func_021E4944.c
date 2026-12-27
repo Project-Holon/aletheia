@@ -11,7 +11,7 @@
  *   BOX2_MAIN_UpdateBoxSlots 0x021DD530 thumb ov170
  *   BOX2_SEQ_Delete 0x021EA1E8 thumb ov170
  *   BOX2_UI_SetCursorPos 0x021EE3E4 thumb ov170
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb ov170
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb ov170
  *   BOX2_SEQ_PrintPrompt 0x021EBC58 thumb ov170
  *   GFL_USE_PlaySeDefaultVolume  0x020061E4  thumb  arm9
  *   CURSOR_MOVE_SetCurrent  0x020260E4  thumb  arm9
@@ -25,7 +25,7 @@ typedef unsigned char  u8;
 struct Sound;
 extern void CURSOR_MOVE_SetCurrent(struct Sound *obj, u8 sel);
 extern void BOX2_UI_SetCursorPos(char **, unsigned);
-extern void BOX2_UI_DeleteSlotObjects(char *, int, int, int);
+extern void BOX2_UI_SetActors678Mode(char *, int, int, int);
 extern void BOX2_SEQ_PrintPrompt(unsigned char *, int, int, int);
 int BOX2_SEQ_StateOpenItemB(unsigned char *p)
 {
@@ -34,7 +34,7 @@ int BOX2_SEQ_StateOpenItemB(unsigned char *p)
     BOX2_SEQ_Delete((char *)p);
     CURSOR_MOVE_SetCurrent(((struct Obj23901 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f70, 0x24);
     BOX2_UI_SetCursorPos((char **)p, 0x24);
-    BOX2_UI_DeleteSlotObjects((char *)p, 0, 0, 1);
+    BOX2_UI_SetActors678Mode((char *)p, 0, 0, 1);
     BOX2_SEQ_PrintPrompt(p, p[0x16], 1, 0x18);
     return 0x23;
 }

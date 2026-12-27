@@ -1,7 +1,7 @@
 #ifndef BTL_CLIENT_TYPES_H
 #define BTL_CLIENT_TYPES_H
 
-/* Battle client: one per side of the battle (player, opponent or remote player).
+/* Battle client: one per trainer (up to four in a multi battle).
    Allocated by the constructor at the start of btl_client.c. The including file
    defines u8, s8, u16, u32 and u64 first. */
 
@@ -24,7 +24,8 @@ typedef struct BtlClient BtlClient;
 /* Step function: returns nonzero when the step is finished. The state int is
    BtlClient.stepState. */
 typedef int (*BtlClientStepFn)(BtlClient *, int *);
-/* Sequence function: arguments are the client, the sequence state and the cursor buffer. */
+/* Sequence function: arguments are the client, the sequence state and the arguments of the
+ * server command (seqArgs). */
 typedef int (*BtlClientSeqFn)(BtlClient *, int *, int *);
 typedef int (*BtlClientTickFn)(BtlClient *);
 typedef u32 (*BtlClientSubFn)(BtlClient *, u32 *);

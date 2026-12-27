@@ -2940,7 +2940,7 @@ void *HAND_TOKUSEI_AddShedSkin(int *handlerCount)
     return gShedSkinHandlers;
 }
 
-/* Poison Heal: while poisoned, the poison damage becomes 0 and the Pokemon recovers 1/8 of its HP. */
+/* Poison Heal: while poisoned, the poison damage becomes 0 and the Pokemon recovers 1/8 of its maximum HP. */
 void HAND_TOKUSEI_PoisonHealOnSickDamage(int myHandle, struct BtlServerFlow *flow, int pokeId)
 {
     struct BtlPokeParam *self;
@@ -3149,7 +3149,7 @@ void HAND_TOKUSEI_TryAddContactSick(struct BtlServerFlow *flow, int pokeId, int 
     BTL_SERVER_FLOW_CommitCmdRecord(flow, record);
 }
 
-/* Rough Skin: a contact hit damages the attacker by 1/8 of its HP. */
+/* Rough Skin: a contact hit damages the attacker by 1/8 of the attacker's maximum HP. */
 void HAND_TOKUSEI_RoughSkinOnDamageReaction(int myHandle, struct BtlServerFlow *flow, int pokeId)
 {
     struct HandExDamage *record;
@@ -3181,7 +3181,7 @@ void *HAND_TOKUSEI_AddRoughSkin(int *handlerCount)
     return gRoughSkinHandlers;
 }
 
-/* Aftermath: when a contact hit makes the defender faint, the attacker takes 1/4 of its HP as damage. */
+/* Aftermath: when a contact hit makes the defender faint, the attacker takes 1/4 of the attacker's maximum HP as damage. */
 void HAND_TOKUSEI_AftermathOnDamageReaction(int myHandle, struct BtlServerFlow *flow, int pokeId)
 {
     struct HandExDamage *record;
@@ -3213,10 +3213,7 @@ void *HAND_TOKUSEI_AddAftermath(int *handlerCount)
 }
 
 /*
- * Forecast: when the weather changes, a Pokemon that has this ability switches
- * form to match it. Four gates come first (the species check passes, no battle
- * lock, the Pokemon is alive, the new form differs from the current one), then
- * the window-in, record, window-out sequence.
+ * Color Change: the owner takes the type of the move that hit it.
  */
 void HAND_TOKUSEI_ColorChangeOnDamage(int myHandle, struct BtlServerFlow *flow, int pokeId)
 {
@@ -4126,7 +4123,7 @@ BtlEventHandler *HAND_TOKUSEI_GetFlashFireHandlers(int *handlerCount)
     return gFlashFireHandlers;
 }
 
-/* Bad Dreams: hurts every sleeping opposing Pokemon by 1/8 of its HP. */
+/* Bad Dreams: hurts every sleeping opposing Pokemon by 1/8 of its maximum HP. */
 void HAND_TOKUSEI_BadDreamsHurtSleepers(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     u8 victimIds[4];
@@ -4405,7 +4402,8 @@ void HAND_TOKUSEI_LightningRod_AbsorbElectricMove(struct BtlEventFactor *factor,
     if (HAND_TOKUSEI_AbsorbCheckMoveType(flow, pokeId, POKETYPE_ELECTRIC) != 0) HAND_TOKUSEI_AbsorbRaiseStat(flow, pokeId, BTL_STAT_SP_ATTACK, 1);
 }
 
-/* True if a move of typeId from another poke can be redirected to the poke pokeId. */
+/* Redirects a move of typeId from another poke to the poke pokeId (BTL_EVAR_DEFENDER_ID);
+ * returns 1 when the target changed. */
 int HAND_TOKUSEI_CheckRedirectMoveType(struct BtlServerFlow *flow, int pokeId, int *work, int typeId)
 {
     u8 attackerId;
@@ -4520,7 +4518,8 @@ void HAND_TOKUSEI_Klutz_RemoveSkipCheck(struct BtlEventFactor *factor, struct Bt
         BTL_EVENT_ClearFactorSkipCheck(factor);
 }
 
-/* Klutz: tell the server flow that the held item of the holder changed its effect. */
+/* Klutz: have the server check whether the held item of the holder reacts
+ * (record kind 0x21, ExecCmdProcItemReaction). */
 void HAND_TOKUSEI_Klutz_NoticeHeldItem(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     HandExItemReaction *cmd;

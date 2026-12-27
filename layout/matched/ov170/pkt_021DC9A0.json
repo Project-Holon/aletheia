@@ -451,7 +451,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_MAIN_SetHandSlots",
+   "name": "BOX2_MAIN_SetMarkFrameIcons",
    "address": "0x021DF110",
    "kind": "game",
    "region": "ov170",
@@ -463,7 +463,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_MAIN_SetBodySlots",
+   "name": "BOX2_MAIN_SetSummaryMarkIcons",
    "address": "0x021DF11C",
    "kind": "game",
    "region": "ov170",
@@ -475,7 +475,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_MAIN_HideSlots",
+   "name": "BOX2_MAIN_HideSummaryMarkIcons",
    "address": "0x021DF128",
    "kind": "game",
    "region": "ov170",
@@ -984,7 +984,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_SEQ_StopLeftBar",
+   "name": "BOX2_SEQ_PutPartyLeft",
    "address": "0x021EA75C",
    "kind": "game",
    "region": "ov170",
@@ -996,7 +996,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_SEQ_StopRightBar",
+   "name": "BOX2_SEQ_PutPartyRight",
    "address": "0x021EA770",
    "kind": "game",
    "region": "ov170",
@@ -1008,7 +1008,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_SEQ_RestartLeftBar",
+   "name": "BOX2_SEQ_PutPartyLeftIconsFirst",
    "address": "0x021EA784",
    "kind": "game",
    "region": "ov170",
@@ -1709,7 +1709,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_HideSlots678",
+   "name": "BOX2_UI_HideActors678",
    "address": "0x021EE0FC",
    "kind": "game",
    "region": "ov170",
@@ -2093,7 +2093,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_GetPartySlotHit",
+   "name": "BOX2_UI_GetBoxSlotHit",
    "address": "0x021EF170",
    "kind": "game",
    "region": "ov170",
@@ -2105,7 +2105,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_GetPartySlotPoint",
+   "name": "BOX2_UI_GetBoxSlotPoint",
    "address": "0x021EF180",
    "kind": "game",
    "region": "ov170",
@@ -2177,7 +2177,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_PutTopBarOpen",
+   "name": "BOX2_UI_PutPartyFrameLeft",
    "address": "0x021EF32C",
    "kind": "game",
    "region": "ov170",
@@ -2189,7 +2189,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_PutTopBarClosed",
+   "name": "BOX2_UI_PutPartyFrameRight",
    "address": "0x021EF33C",
    "kind": "game",
    "region": "ov170",
@@ -2201,7 +2201,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_PutBottomBarOpen",
+   "name": "BOX2_UI_PutPartyFrameLeftLow",
    "address": "0x021EF34C",
    "kind": "game",
    "region": "ov170",
@@ -2213,7 +2213,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_PutBottomBarClosed",
+   "name": "BOX2_UI_PutPartyFrameRightLow",
    "address": "0x021EF35C",
    "kind": "game",
    "region": "ov170",
@@ -2225,7 +2225,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_CloseBar",
+   "name": "BOX2_UI_RaisePartyFrame",
    "address": "0x021EF36C",
    "kind": "game",
    "region": "ov170",
@@ -2237,7 +2237,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_OpenBar",
+   "name": "BOX2_UI_LowerPartyFrame",
    "address": "0x021EF3A0",
    "kind": "game",
    "region": "ov170",
@@ -2249,7 +2249,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_SlideBarIn",
+   "name": "BOX2_UI_SlidePartyFrameRight",
    "address": "0x021EF3D8",
    "kind": "game",
    "region": "ov170",
@@ -2261,7 +2261,7 @@
    "status": "EXACT*"
   },
   {
-   "name": "BOX2_UI_SlideBarOut",
+   "name": "BOX2_UI_SlidePartyFrameLeft",
    "address": "0x021EF3EC",
    "kind": "game",
    "region": "ov170",
@@ -2273,7 +2273,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_IsTopBarOpen",
+   "name": "BOX2_UI_IsPartyFrameRight",
    "address": "0x021EF45C",
    "kind": "game",
    "region": "ov170",
@@ -2285,7 +2285,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_IsTopBarClosed",
+   "name": "BOX2_UI_IsPartyFrameLeft",
    "address": "0x021EF480",
    "kind": "game",
    "region": "ov170",
@@ -2297,7 +2297,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_IsTopBarMid",
+   "name": "BOX2_UI_IsPartyFrameRaised",
    "address": "0x021EF4A4",
    "kind": "game",
    "region": "ov170",
@@ -2333,7 +2333,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_UpdateListPacks",
+   "name": "BOX2_UI_StepListMove",
    "address": "0x021EF5C4",
    "kind": "game",
    "region": "ov170",
@@ -2357,7 +2357,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_IsListClosed",
+   "name": "BOX2_UI_IsListInPlace",
    "address": "0x021EF60C",
    "kind": "game",
    "region": "ov170",
@@ -2441,7 +2441,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_PutTopBarThenClose",
+   "name": "BOX2_UI_RaiseMarkFrame",
    "address": "0x021EF6A8",
    "kind": "game",
    "region": "ov170",
@@ -2453,7 +2453,7 @@
    "status": "EXACT"
   },
   {
-   "name": "BOX2_UI_RepenTopBar",
+   "name": "BOX2_UI_LowerMarkFrame",
    "address": "0x021EF6CC",
    "kind": "game",
    "region": "ov170",

@@ -161,7 +161,7 @@ union BtlAction {
         u32 kind : 4;
         u32 posIndex : 3;
         u32 memberIndex : 3;
-        u32 depleted : 1;  /* the change is forced by a fainted Pokemon */
+        u32 depleted : 1;  /* no Pokemon is left to send in */
         u32 rest : 21;
     } change;
     struct {

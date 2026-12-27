@@ -1,5 +1,5 @@
 /*
- * function: BOX2_UI_PutTopBarClosed
+ * function: BOX2_UI_PutPartyFrameRight
  * address:  0x021EF33C
  * packet:   pkt_021DC9A0
  * region:   ov170
@@ -20,7 +20,7 @@ typedef signed char s8;
 struct WinMgr;
 extern void BGWINFRM_PutFrame(struct WinMgr *mgr, u32 idx, s8 x, s8 y);
 
-void BOX2_UI_PutTopBarClosed(struct WinMgr *mgr)
+void BOX2_UI_PutPartyFrameRight(struct WinMgr *mgr)
 {
     BGWINFRM_PutFrame(mgr, 8, 0x15, 6);
 }

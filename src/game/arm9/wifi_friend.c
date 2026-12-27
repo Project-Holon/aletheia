@@ -120,8 +120,8 @@ int WIFILIST_InsertFriend(void *saveData, void *profile, void *friendData, u32 h
 
 extern unsigned char sWifiPollLatch;
 
-/* Wi-Fi state poll with a one-shot latch: state 2 toggles the latch (the first
- * call passes it to GFL_NET_Main, the next one clears it). */
+/* Runs GFL_NET_Main.  For game kind 2 the latch keeps its answer: the call after
+ * one that answered nonzero leaves GFL_NET_Main out, clears the latch and answers 0. */
 int GFL_NET_ERR_PollNetState(void)
 {
     int linkState;
@@ -268,7 +268,7 @@ int WIFILIST_FindFriendByKey(void *saveBlock, u64 friendKey, int *outSlot)
 
 /*
  * Look friendData up in the friend list (WIFILIST_SearchFriendSlot). On a profile id match
- * (1) overwrite friendData with the stored record; returns 1 when the list was
+ * (1) overwrite the stored record with friendData; returns 1 when the list was
  * walked without a hit (2), 0 otherwise.
  */
 int WIFILIST_UpdateFriendRecord(void *friendData)
@@ -303,9 +303,9 @@ void WIFILIST_StoreFriendProfile(void *saveBlock, void *profile, int slot, int h
 }
 
 /*
- * Store profile into friend record slot. mode 0: copy the old record out to
- * friendData and write profile with its name; mode 1: same without the name;
- * mode 2: keep friendData untouched and write only the last field.
+ * Store profile into friend record slot. mode 0: write friendData into the slot
+ * and the profile with its name; mode 1: same without the name; mode 2: keep
+ * the friend data of the slot and write only the trainer view field (8).
  */
 void WIFILIST_StoreFriendRecord(void *saveData, void *profile, void *friendData, int slot, int heapId, int mode)
 {

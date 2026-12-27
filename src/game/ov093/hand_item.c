@@ -3812,7 +3812,7 @@ int *HAND_ITEM_GetSmokeBallHandlers(int *count)
     return gSmokeBallHandlers;
 }
 
-/* Smoke Ball: guaranteed escape; forwards to the shared escape check (the second handler of the item is in the next file). */
+/* Smoke Ball: guaranteed escape; forwards to the shared escape check (both handlers of the item are in this file). */
 void HAND_ITEM_SmokeBall_AllowEscape(struct BtlEventFactor *factor, void *flow, int pokeId, void *work)
 {
     HAND_COMMON_EventSetFlagIfAttacker(factor, flow, (s32)pokeId, work);

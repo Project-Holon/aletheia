@@ -9,15 +9,15 @@
  * isa:      thumb
  * status:   EXACT
  *
- * Unlabelled thunk: tail-calls EVENT_SHORTCUT_MENU_CloseLink with its second argument.
+ * Unlabelled thunk: tail-calls EVENT_SHORTCUT_MENU_DeleteMenu with its second argument.
  *
  * symbols:
- *   EVENT_SHORTCUT_MENU_CloseLink  0x0216060C  thumb  ov010
+ *   EVENT_SHORTCUT_MENU_DeleteMenu  0x0216060C  thumb  ov010
  */
 
-extern int EVENT_SHORTCUT_MENU_CloseLink(int a0, int a1);
+extern int EVENT_SHORTCUT_MENU_DeleteMenu(int a0, int a1);
 
 void EVENT_SHORTCUT_MENU_SuspendLinkHook(int a, int b)
 {
-    EVENT_SHORTCUT_MENU_CloseLink(b, b);
+    EVENT_SHORTCUT_MENU_DeleteMenu(b, b);
 }

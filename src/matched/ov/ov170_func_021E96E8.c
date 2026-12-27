@@ -17,7 +17,7 @@
  *   BOX2_SEQ_CreateHandSlotActorsB 0x021ED1C8 thumb
  *   BOX2_SEQ_ShowHandSlots 0x021ED2F4 thumb
  *   BOX2_UI_ShowWindowA 0x021EF670 thumb
- *   BOX2_SEQ_StopLeftBar 0x021EA75C thumb
+ *   BOX2_SEQ_PutPartyLeft 0x021EA75C thumb
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb
  *   BOX2_UI_MoveCursor 0x021EE364 thumb
@@ -40,7 +40,7 @@
 #include "../include/Obj23949.h"
 struct WinMgr;
 extern void BOX2_UI_ShowWindowA(char *);
-extern void BOX2_SEQ_StopLeftBar(int p);
+extern void BOX2_SEQ_PutPartyLeft(int p);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
 extern void BOX2_UI_ToggleSlotPair(char *,int);
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
@@ -77,7 +77,7 @@ int BOX2_SEQ_StatePmVoiceMenuC(unsigned char *p)
     switch(p[0x13]) {
     case 0: BOX2_SEQ_MoveActorToSlot(WORK,p[0x16],0); next=0x39; break;
     case 1:
-        BOX2_SEQ_StopLeftBar((int)p); BOX2_UI_ToggleSlotPair(WORK,0);
+        BOX2_SEQ_PutPartyLeft((int)p); BOX2_UI_ToggleSlotPair(WORK,0);
         BOX2_SEQ_MoveActorToSlot(WORK,p[0x16],1); BOX2_UI_MoveCursor((char **)p,8,0xa); next=0x46; break;
     }
     BOX2_SEQ_SetActorAnim(p,*(short *)&((struct Obj00000 *)p)->f10);

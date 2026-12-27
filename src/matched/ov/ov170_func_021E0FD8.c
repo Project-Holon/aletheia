@@ -33,7 +33,7 @@
  *   BOX2_MAIN_StepScrollToPrevBox 0x021E00C4 thumb
  *   BOX2_MAIN_StepScrollToNextBox 0x021E0128 thumb
  *   BOX2_MAIN_StepHandMotionToSlot 0x021DEAFC thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   d_021EF79C 0x021EF79C data a1
  */
 
@@ -66,7 +66,7 @@ extern void BOX2_MAIN_MoveCursorTo(char *w, int x, int y);
 extern int BOX2_MAIN_StepScrollToPrevBox(char *p);
 extern int BOX2_MAIN_StepScrollToNextBox(char *p);
 extern int BOX2_MAIN_StepHandMotionToSlot(int a);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 
 #define WORK(p) (*(char **)((p) + 0x2C))
 
@@ -169,7 +169,7 @@ int BOX2_MAIN_StateMachineDragNoBar(unsigned char *p)
     case 8:
         BOX2_SEQ_SetActorAffineMode(WORK(p), 1);
         BOX2_SEQ_SetActorAnimSeq(WORK(p), 10, 2);
-        BOX2_SEQ_SetSlotDim((char **)p, 0);
+        BOX2_SEQ_ShowIconOutline((char **)p, 0);
         b->state = 9;
         break;
     case 9:

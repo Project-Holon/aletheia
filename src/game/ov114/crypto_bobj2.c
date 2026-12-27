@@ -120,7 +120,7 @@ _L21CDAA0:
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 }
 
-/* hand-written in the original: unrolled umull carry chains in a prebuilt assembly object */
+/* hand-written in the original: a umull loop that stores the 64-bit square of each word */
 asm void CRYPTOi__bn_sqr_words(BN_ULONG *r, const BN_ULONG *a, int n)
 {
     stmfd sp!, {r4, r5, lr}

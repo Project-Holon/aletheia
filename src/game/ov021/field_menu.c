@@ -757,7 +757,7 @@ void FIELD_MENU_LoadGraphics(FieldMenu *menu, void *arcHandle, int layoutType, v
     CLACT_SetActorAutoAnimSpeed(menu->backActor, 0x2000);
 }
 
-/* Loads the frame screen into the given layer; hideFrame turns layer 4 off. */
+/* Loads the frame screen into layer 4; hideFrame turns that layer off. */
 void FIELD_MENU_LoadFrameBg(int heapId, int hideFrame)
 {
     FIELD_MENU_LoadScreen(heapId, 4);
@@ -767,9 +767,9 @@ void FIELD_MENU_LoadFrameBg(int heapId, int hideFrame)
 }
 
 /*
- * Picks the button layout from the story progress: 1 in the early-game
- * zones, 4 and 5 for the two special states, then 3 and 2 until the two
- * event flags are set; 0 is the full layout.
+ * Picks the button layout: 1 in the Union Room and the zone 96 pair, 4 in
+ * zone 34, 5 when the intrude count is not 0, then 3 and 2 until the event
+ * flags 0x961 and 0x962 are set; 0 is the full layout.
  */
 u32 FIELD_MENU_GetLayoutType(void *gameData, void *eventWork, u32 zoneId)
 {

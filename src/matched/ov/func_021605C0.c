@@ -1,5 +1,5 @@
 /*
- * function: EVENT_SHORTCUT_MENU_OpenLink
+ * function: EVENT_SHORTCUT_MENU_CreateMenu
  * address:  0x021605C0
  * packet:   pkt_021605C0
  * region:   ov010
@@ -33,7 +33,7 @@ extern void *GAMESYSTEM_GetGameData(const struct Ctx *p);
 extern u8 *GAME_DATA_GetRtcWork(struct BigObj *p);
 extern char *SHORTCUT_MENU_Create(void *a0, int mode, const unsigned short *a2, unsigned short a3, unsigned short heap);
 
-void EVENT_SHORTCUT_MENU_OpenLink(int a0, int a1)
+void EVENT_SHORTCUT_MENU_CreateMenu(int a0, int a1)
 {
     int a2;
     int a3;

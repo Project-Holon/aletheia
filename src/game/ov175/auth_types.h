@@ -71,7 +71,7 @@ typedef struct GSLoginCertificatePrivate {
     char mKeyHash[16];
 } GSLoginCertificatePrivate;
 
-/* Result of a login, passed to the login callback (0x5a0 bytes). */
+/* Result of a login, passed to the login callback (0x5a4 bytes). */
 typedef struct WSLoginResponse {
     int mLoginResult;
     int mResponseCode;

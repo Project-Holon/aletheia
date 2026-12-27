@@ -165,7 +165,8 @@ struct EggDemoView {
     int modelAnimState;          /* 0x5C */
 };
 
-/* The particle system work, 0x481C bytes, allocated by EGG_DEMO_VIEW_CreateParticles. */
+/* The particle system work, 0x4808 bytes; held in struct EggDemoParticles (0x481C bytes),
+ * which EGG_DEMO_VIEW_CreateParticles allocates. */
 struct EggDemoParticleSet {
     unsigned char storage[0x4800]; /* 0x0000 particle storage */
     void *system;                /* 0x4800 */

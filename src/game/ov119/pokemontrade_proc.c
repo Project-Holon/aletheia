@@ -1244,7 +1244,7 @@ void POKETRADE_PROC_UpdateDragIcon(TradeWork *p) {
 }
 
 /*
- * Clear the pending pointer and hand the object to the updater.
+ * Clear the drag pointer and delete the floating icon actor.
  */
 void POKETRADE_PROC_ClearDragIcon(TradeWork *p)
 {
@@ -1465,7 +1465,8 @@ void POKETRADE_PROC_RecvOfferMonCommon(u32 a, u32 b, u32 c, TradeWork *base, voi
 }
 
 /*
- * Encoder session getter on the byte pointed at by the third argument.
+ * Network receive callback for offer value 0: passes the received byte on to
+ * POKETRADE_PROC_RecvOfferMonCommon.
  */
 void POKETRADE_PROC_RecvOfferMon0(u32 a, int b, u8 *c, TradeWork *d, void *e)
 {
@@ -1657,7 +1658,7 @@ void POKETRADE_PROC_SetSideMon(TradeWork *p, int a, void *b)
 }
 
 /*
- * Arm or re-arm the three receivers depending on the object state.
+ * Deletes the sprite and the offer card of side a, or on the host side its three offer icons.
  */
 void POKETRADE_PROC_ClearSideMon(TradeWork *p, int a)
 {

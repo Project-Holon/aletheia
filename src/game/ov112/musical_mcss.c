@@ -157,7 +157,7 @@ typedef struct { u32 a:1,b:1,c:1,rest:29; } MusicalMcssFlags;
  * The render pool (allocated 28 bytes by MUSICAL_MCSS_AllocRenderPool). Holds
  * the child MC anim pointers and the VRAM bases for the cell and anim banks.
  * cellVram/animVram start as 3<<16 and 1<<12 and are rewritten by
- * MUSICAL_MCSS_SetRenderCellVramBase/SetRenderFieldB.
+ * MUSICAL_MCSS_SetRenderCellVramBase/SetRenderAnimVramBase.
  */
 typedef struct McssRenderPool {
     int count;              /* 0x00 number of child slots */

@@ -1261,7 +1261,7 @@ int FIELD_GROUND_ANIME_MainB(struct GameEvent *task, int *state, void *workPtr)
     return 0;
 }
 
-/* Movement mode of the player object (grid or rail), as a byte. */
+/* The direction the player shows (FIELD_PLAYER_GetDirDisp), as a byte. */
 int FIELD_GROUND_ANIME_GetPlayerDir(void *fieldMap)
 {
     return (u8)FIELD_PLAYER_GetDirDisp(FIELDMAP_GetFieldPlayer(fieldMap));
@@ -1384,7 +1384,7 @@ void FIELD_GROUND_ANIME_PlayBuildModelForward(GroundAnimeWork *work)
     }
 }
 
-/* Starts the build model animation in reverse and plays its sound. */
+/* Starts the second animation (slot 1) of the build model and plays its sound. */
 void FIELD_GROUND_ANIME_PlayBuildModelSecond(GroundAnimeWork *work)
 {
     u16 seId;

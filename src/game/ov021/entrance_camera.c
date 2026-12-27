@@ -455,7 +455,7 @@ void ENTRANCE_CAMERA_LoadRecord(EntranceCameraRecord *dst, int entranceType)
     ARC_TOOL_ReadMember(dst, ENTRANCE_CAMERA_RECORD_ARCHIVE, entranceType - ENTRANCE_CAMERA_FIRST_RECORD_TYPE);
 }
 
-/* Aims the camera at the target and returns the camera trace state. */
+/* Points the camera at the target and resumes the target trace. */
 void ENTRANCE_CAMERA_AimAtTarget(struct FieldCamera *camera, VecFx32 *target)
 {
     FIELD_CAMERA_StopTargetTrace(camera);

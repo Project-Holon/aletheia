@@ -140,7 +140,7 @@ struct WifiBattleMatchSysHead {
 };
 
 /* The session/peer object reached through WifiBattleMatchParams.session
- * (0x30); only its state byte at +5 is touched here. */
+ * (0x30); flag4, the sub-state byte at +5 and flag6 are read. */
 struct WifiBattleMatchSession {
     unsigned char pad_00[4];     /* 0x00..0x03 */
     unsigned char flag4;         /* 0x04 */

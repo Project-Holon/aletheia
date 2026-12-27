@@ -110,7 +110,7 @@ extern SndPlayer gSndPlayers[];
 extern NNSFndList gSndActiveSeqList;
 /* Volume index to decibel table. */
 extern s16 g_020A5D08[];
-/* Free sequence players and playing ones (sorted by priority). */
+/* Free sequence players; the playing ones, sorted by priority, are in gSndActiveSeqList. */
 extern NNSFndList gSndFreeSeqList;
 /* The pool of 16 sequence players. */
 extern SndSeqPlayer gSndSeqPlayers[];

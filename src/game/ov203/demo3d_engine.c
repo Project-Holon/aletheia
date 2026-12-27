@@ -260,7 +260,7 @@ struct Demo3dEngineCtx *DEMO3D_ENGINE_Create(void *owner, struct Demo3dGraphicCf
 {
     struct Demo3dEngineCtx *ctx;
 
-    int ang, right, d, w, top, t, s, j, near, mid, far, bottom;
+    int ang, right, d, w, top, t, s, j, near, far, scaleW, bottom;
     struct Cam *cam;
     int c, q;
     int i, k, n;
@@ -284,8 +284,8 @@ struct Demo3dEngineCtx *DEMO3D_ENGINE_Create(void *owner, struct Demo3dGraphicCf
     cam = ctx->cam = (struct Cam *)DEMO3D_ENGINE_GetCameraRecord(ctx->id);
     q = (((cam->fc >> 12) / 2) << 16) / 360;
     c = FX_SinCosTable_[(q >> 4) * 2 + 1];
-    far = cam->f1c;
-    mid = cam->f18;
+    scaleW = cam->f1c;
+    far = cam->f18;
     near = cam->f14;
     q = (((cam->f8 >> 12) / 2) << 16) / 360;
     s = FX_SinCosTable_[(q >> 4) * 2];
@@ -296,7 +296,7 @@ struct Demo3dEngineCtx *DEMO3D_ENGINE_Create(void *owner, struct Demo3dGraphicCf
     d = 0x1000;
     right = FX_Div(FX_Mul(FX_Div(w, d), s), c);
     left = -FX_Div(FX_Mul(FX_Div(w, d), s), c);
-    ctx->light = G3D_CAMERA_Create(1, top, bottom, left, right, near, mid, far,
+    ctx->light = G3D_CAMERA_Create(1, top, bottom, left, right, near, far, scaleW,
                              &d_021BFCE0, &d_021BFCD4, &d_021BFCEC, heap);
     G3D_CAMERA_GetNearClipAlt(ctx->light, &ctx->nearClip);
     G3D_CAMERA_GetFarClipAlt(ctx->light, &ctx->farClip);

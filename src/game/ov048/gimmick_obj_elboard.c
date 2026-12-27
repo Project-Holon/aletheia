@@ -529,7 +529,8 @@ void GIMMICK_OBJ_ELBOARD_AddPlaceListMessage(GateWork *work)
     WORDSET_Delete(words);
 }
 
-/* Message about the place the player came from (skipped for place 0xFFFF). */
+/* Message about the place of the swarm (FIELD_ENCOUNT_GetSwarmZoneId); skipped for
+ * place 0xFFFF, and for zone 0x159 in winter. */
 void GIMMICK_OBJ_ELBOARD_AddLastPlaceMessage(GateWork *work)
 {
     ElboardMessage msg;
@@ -1156,8 +1157,8 @@ int GIMMICK_OBJ_ELBOARD_ReadGateInfo(void *dst, u32 archiveId, u32 memberIndex)
 
 /*
  * Camera event of the board: save the camera, move it to a fixed view of the
- * board (the view depends on the way the gate faces), wait for a direction key
- * or B, then move the camera back. Returns 1 when done.
+ * board (the view depends on the way the gate faces), wait for Left, Right,
+ * Down or B (not Up), then move the camera back. Returns 1 when done.
  */
 int GIMMICK_OBJ_ELBOARD_CameraEventMain(struct GameEvent *event, int *seq, void *eventWork)
 {

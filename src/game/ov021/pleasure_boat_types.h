@@ -13,7 +13,7 @@ typedef struct BoatPassenger {
     int occupied;     /* 0x18, nonzero when the passenger slot is in use */
 } BoatPassenger;
 
-/* Pleasure boat work (0x1B8), allocated by PLEASURE_BOAT_Create (field_flash.c). */
+/* Pleasure boat work (0x1B8), allocated by PLEASURE_BOAT_Create (pleasure_boat.c). */
 typedef struct PleasureBoatWork {
     int eventPending;             /* 0x000, set at each period end, consumed by the arrival jingle */
     short timeTicks;              /* 0x004, 30 ticks per second, 1350 per period */

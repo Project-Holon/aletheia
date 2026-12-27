@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb
- *   BOX2_UI_OpenListPack 0x021EF57C thumb
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
@@ -38,7 +38,7 @@ typedef unsigned short u16;
 
 struct WinMgr;
 extern void BOX2_SEQ_SetActorDrawEnable(char *w, int i, int v);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowMoving(char *p);
 extern unsigned BOX2_MAIN_GetPartyValueAt(void ***p, unsigned short a, int box, unsigned id, unsigned v);
@@ -70,7 +70,7 @@ int BOX2_SEQ_StateSwapMenuD(unsigned char *p)
         unsigned item;
         if (*(int *)(TOP(p) + 0x24) == 4 && *(int *)(TOP(p) + 0x14) == 1) {
             BOX2_SEQ_SetActorDrawEnable(WORK(p), 4, 0);
-            BOX2_UI_OpenListPack(MGR(p));
+            BOX2_UI_SlideListOut(MGR(p));
             STEP(p) = 3;
             return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x50);
         }
@@ -82,7 +82,7 @@ int BOX2_SEQ_StateSwapMenuD(unsigned char *p)
             BOX2_SEQ_SetWindow9(p, 0xE, 0);
             BOX2_UI_ToggleSlotPair(WORK(p), 0);
             if (FILE_UTIL_IsMailItem(item) == 1) {
-                BOX2_UI_OpenListPack(MGR(p));
+                BOX2_UI_SlideListOut(MGR(p));
                 STEP(p) = 1;
                 return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x50);
             }
@@ -99,7 +99,7 @@ int BOX2_SEQ_StateSwapMenuD(unsigned char *p)
             return BOX2_SEQ_OpenYesNo(p, 0);
         }
         BOX2_SEQ_SetActorDrawEnable(WORK(p), 4, 0);
-        BOX2_UI_OpenListPack(MGR(p));
+        BOX2_UI_SlideListOut(MGR(p));
         STEP(p) = 2;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x50);
     }

@@ -23,8 +23,8 @@
  * branches and lets state 11 cross-jump into the shared tail.
  *
  * symbols:
- *   EVENT_SHORTCUT_MENU_OpenLink  0x021605C0  thumb  ov010
- *   EVENT_SHORTCUT_MENU_CloseLink  0x0216060C  thumb  ov010
+ *   EVENT_SHORTCUT_MENU_CreateMenu  0x021605C0  thumb  ov010
+ *   EVENT_SHORTCUT_MENU_DeleteMenu  0x0216060C  thumb  ov010
  *   EVENT_SHORTCUT_MENU_GetAvailBit  0x02160564  thumb  ov010
  *   EVENT_SHORTCUT_MENU_ResolveShortcut  0x0216040C  thumb  ov010
  *   FIELD_SKILL_CHECK_FillUseFlags  0x02164480  thumb  ov010
@@ -75,10 +75,10 @@ typedef struct Work {
     u32 f18;            /* 0x18 */
 } Work;
 
-extern void EVENT_SHORTCUT_MENU_OpenLink(int a0, int a1);
+extern void EVENT_SHORTCUT_MENU_CreateMenu(int a0, int a1);
 struct Obj;
 struct Owner;
-extern int EVENT_SHORTCUT_MENU_CloseLink(int a0, int a1);
+extern int EVENT_SHORTCUT_MENU_DeleteMenu(int a0, int a1);
 extern int EVENT_SHORTCUT_MENU_GetAvailBit(u32 state, u32 *out, u32 *err);
 extern int EVENT_SHORTCUT_MENU_ResolveShortcut(Req *r, u32 code);
 extern void FIELD_SKILL_CHECK_FillUseFlags(Flags *f, void *a, void *b);
@@ -113,7 +113,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(void *evt, u32 *state, Work *w)
         *state = 1;
         break;
     case 1:
-        EVENT_SHORTCUT_MENU_OpenLink(0, (int)w);
+        EVENT_SHORTCUT_MENU_CreateMenu(0, (int)w);
         *state = 2;
         break;
     case 2:
@@ -180,14 +180,14 @@ int EVENT_SHORTCUT_MENU_MainEvent(void *evt, u32 *state, Work *w)
             *state = 7;
         break;
     case 7:
-        if (EVENT_SHORTCUT_MENU_CloseLink((int)w, (int)state) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu((int)w, (int)state) != 0) {
             func_020307B0(w->f10);
             FLDMMDL_SysResumeMove(FIELDMAP_GetMmdlSys(w->f08));
             return 1;
         }
         break;
     case 8:
-        EVENT_SHORTCUT_MENU_OpenLink(1, (int)w);
+        EVENT_SHORTCUT_MENU_CreateMenu(1, (int)w);
         *state = 4;
         break;
     case 9:
@@ -211,7 +211,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(void *evt, u32 *state, Work *w)
         break;
     }
     case 11:
-        if (EVENT_SHORTCUT_MENU_CloseLink((int)w, (int)state) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu((int)w, (int)state) != 0) {
             u32 i = w->f10->f28;
 
             func_020307B0(w->f10);
@@ -221,7 +221,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(void *evt, u32 *state, Work *w)
         }
         break;
     case 12:
-        if (EVENT_SHORTCUT_MENU_CloseLink((int)w, (int)state) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu((int)w, (int)state) != 0) {
             u32 i = w->f10->f28;
 
             func_020307B0(w->f10);
@@ -246,7 +246,7 @@ int EVENT_SHORTCUT_MENU_MainEvent(void *evt, u32 *state, Work *w)
         FLDMMDL_SysResumeMove(FIELDMAP_GetMmdlSys(w->f08));
         return 1;
     case 14:
-        if (EVENT_SHORTCUT_MENU_CloseLink((int)w, (int)state) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu((int)w, (int)state) != 0) {
             func_020307B0(w->f10);
             w->f10 = 0;
             GAME_EVENT_CallEvent(evt, EVENT_SHORTCUT_MENU_OpenMessage(w->f04, 2));

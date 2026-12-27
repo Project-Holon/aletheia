@@ -142,7 +142,8 @@ typedef struct BoxTextEntry {
     unsigned short value;
 } BoxTextEntry;
 
-/* The scroll record: the cursor (index, flags) and the actor scale animation state (step, scale) share it. */
+/* Work of releasing a Pokemon: its actor for the shrink (step, scale), and the search of
+ * the other Pokemon (index, flags). */
 typedef struct BoxActorScale {
     void * actor;           /* 0x00 */
     unsigned short index;   /* 0x04 */
@@ -164,7 +165,7 @@ typedef struct BoxWork {
     unsigned int keyRepeatInterval;
     struct TcbTask * vblankTask;
     BoxSeq seq;
-    int waitFrames;
+    int seqNextState;
     void * palAnm;
     struct Cursor * cursorMove;
     struct BgWinFrmWork * winMgr;

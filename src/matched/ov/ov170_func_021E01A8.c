@@ -8,11 +8,11 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   BOX2_UI_UpdateTopBarMove 0x021EF6E0 thumb ov170
+ *   BOX2_UI_StepMarkFrame 0x021EF6E0 thumb ov170
  * Tail forwarder; following code starts at 021E01B0.
  */
-extern unsigned BOX2_UI_UpdateTopBarMove(char *p);
+extern unsigned BOX2_UI_StepMarkFrame(char *p);
 int BOX2_MAIN_UpdateWindowMove(char *p)
 {
-    return BOX2_UI_UpdateTopBarMove(p);
+    return BOX2_UI_StepMarkFrame(p);
 }

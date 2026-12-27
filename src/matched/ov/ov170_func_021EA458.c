@@ -18,9 +18,9 @@
  *   BOX2_SEQ_MoveActorToSlot 0x021ED164 thumb
  *   BOX2_SEQ_SetSlotCharacter 0x021ED094 thumb
  *   BOX2_SEQ_CreateHandSlotActorsB 0x021ED1C8 thumb
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb
  *   BOX2_SEQ_GetActorDrawEnable 0x021EC01C thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_SEQ_GetSlotPos 0x021EC548 thumb
  *   BOX2_SEQ_CreateB 0x021EA728 thumb
  *   BOX2_SEQ_SetState 0x021E8FE0 thumb
@@ -34,7 +34,7 @@
  *   BOX2_MAIN_StateMachineDrag  0x021E0ABC  thumb
  *   BOX2_SEQ_SetActorAnim  0x021EA878  thumb
  *   BOX2_UI_MoveCursorBetweenIcons  0x021EEF74  thumb
- *   BOX2_UI_CloseListPack  0x021EF534  thumb
+ *   BOX2_UI_SlideListIn  0x021EF534  thumb
  *   CURSOR_MOVE_GetCurrent  0x020260E0  thumb  arm9
  */
 
@@ -73,15 +73,15 @@ extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
 extern void BOX2_SEQ_MoveActorToSlot(char *w, int i, int v);
 extern void BOX2_SEQ_SetSlotCharacter(char *w, unsigned item);
 extern void BOX2_SEQ_CreateHandSlotActorsB(char *w);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 typedef unsigned int   u32;
 extern u32 BOX2_SEQ_GetActorDrawEnable(char *p, int i);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_GetSlotPos(unsigned i, short *x, short *y, int mode);
 extern int BOX2_SEQ_SetState(char *p, int v);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern void BOX2_UI_ResetSlotFrames(struct WinMgr *mgr);
-extern void BOX2_UI_CloseListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListIn(struct WinMgr *mgr);
 extern void BOX2_SEQ_CreateB(void *p);
 extern void BOX2_SEQ_SetActorAnim(Obj *p, int v);
 extern void BOX2_MAIN_RefreshCurrentBoxMonInfo(char *p, int b);
@@ -111,6 +111,6 @@ int BOX2_SEQ_DrawGridSlotB(Obj *p, unsigned i)
     BOX2_SEQ_SetActorDrawEnable(p->work, 10, 0);
     BOX2_SEQ_MoveActorToSlotB(p->work, p->b16, 2);
     BOX2_SEQ_SetSlotCharacter(p->work, CNT(p));
-    BOX2_UI_DeleteSlotObjects((char *)p, 2, 1, 1);
+    BOX2_UI_SetActors678Mode((char *)p, 2, 1, 1);
     return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_SEQ_StateMenuSelect, 0x40);
 }

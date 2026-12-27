@@ -1,5 +1,5 @@
 /*
- * function: BOX2_SEQ_DeleteTextEntries
+ * function: BOX2_SEQ_DrawSummaryText
  * address:  0x021EB2A4
  * packet:   pkt_021EB2A4
  * region:   ov170
@@ -35,7 +35,7 @@ extern void BOX2_SEQ_DrawItemEntry(char *p, unsigned char *e, int i);
 extern void BOX2_SEQ_DrawMsgEntry(void *q, int a, int i);
 extern void BOX2_SEQ_MakeScreen(void **p);
 
-void BOX2_SEQ_DeleteTextEntries(u8 *p, int a)
+void BOX2_SEQ_DrawSummaryText(u8 *p, int a)
 {
     BOX2_SEQ_FillTextWinEntry(((struct Obj00000 *)p)->f2C, a, 1);
     BOX2_SEQ_FillTextWin(((struct Obj00000 *)p)->f2C, (void **)a, 2);

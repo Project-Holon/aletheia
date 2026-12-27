@@ -12,7 +12,7 @@
  * symbols:
  *   SCREENTEX_CameraTarget        0x020A02B8  data
  *   SCREENTEX_CameraPosition        0x020A02C4  data
- *   SCREENTEX_CameraBlockTemplate        0x020A0300  data
+ *   SCREENTEX_ObjStatusTemplate        0x020A0300  data
  *   FX_SinCosTable_   0x020A1B38  data
  *   SCREENTEX_RotationSinCos        0x020A2B38  data
  *   SCREENTEX_ProjectionMatrix        0x02148B54  data
@@ -71,7 +71,7 @@ typedef struct {
 
 extern VecFx32 SCREENTEX_CameraPosition;
 extern VecFx32 SCREENTEX_CameraTarget;
-extern Blk      SCREENTEX_CameraBlockTemplate;
+extern Blk      SCREENTEX_ObjStatusTemplate;
 extern const s16 FX_SinCosTable_[];
 
 static inline s16 FX_SinIdx(int idx)
@@ -110,7 +110,7 @@ void SCREENTEX_Draw(u32 a0)
     VecFx32 cam = SCREENTEX_CameraPosition;
     VecFx32 up = { 0, 0, 0 };
     VecFx32 tgt = SCREENTEX_CameraTarget;
-    Blk buf = SCREENTEX_CameraBlockTemplate;
+    Blk buf = SCREENTEX_ObjStatusTemplate;
 
     MTX_Perspective(FX_SinIdx(0xE38), FX_CosIdx(0xE38), 0x1555, 0x1000,
                     0x400000, SCREENTEX_ProjectionMatrix);

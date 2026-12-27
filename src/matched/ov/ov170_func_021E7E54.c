@@ -13,7 +13,7 @@
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_ToggleHandSlot 0x021EA908 thumb ov170
  *   BOX2_MAIN_SetBoxValueAt 0x021DD2B4 thumb ov170
- *   BOX2_MAIN_SetBodySlots 0x021DF11C thumb ov170
+ *   BOX2_MAIN_SetSummaryMarkIcons 0x021DF11C thumb ov170
  *   BOX2_SEQ_SetupFrameFadeAndWait 0x021E94AC thumb ov170
  *   BOX2_SEQ_SetSeqSecond 0x021E8FD0 thumb ov170
  */
@@ -27,7 +27,7 @@ extern int CURSOR_MOVE_PollRepeatInput(struct Sound *obj);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
 extern void BOX2_SEQ_ToggleHandSlot(int p, int bit);
 extern void BOX2_MAIN_SetBoxValueAt(int a, int b, int c, int d, int e);
-extern void BOX2_MAIN_SetBodySlots(char *p, int b);
+extern void BOX2_MAIN_SetSummaryMarkIcons(char *p, int b);
 extern int BOX2_SEQ_SetupFrameFadeAndWait(u8 *, int, int);
 extern int BOX2_SEQ_SetSeqSecond(char *p, int a);
 int BOX2_SEQ_StateCloseMenu(u8 *p)
@@ -61,7 +61,7 @@ int BOX2_SEQ_StateCloseMenu(u8 *p)
     case 6:
         mask = ((struct Obj23926 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->fA174;
         BOX2_MAIN_SetBoxValueAt((int)p, p[22], p[20], 11, mask);
-        BOX2_MAIN_SetBodySlots((char *)p, (unsigned)mask);
+        BOX2_MAIN_SetSummaryMarkIcons((char *)p, (unsigned)mask);
         GFL_USE_PlaySeDefaultVolume(0x54c);
         return BOX2_SEQ_SetupFrameFadeAndWait(p, 0, 87);
     case 7:

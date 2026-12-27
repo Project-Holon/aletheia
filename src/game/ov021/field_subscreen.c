@@ -737,7 +737,7 @@ void FIELD_SUBSCREEN_ExitUnion(FieldSubscreen *work)
     GF_OVERLAY_Unload(FIELD_SUBSCREEN_OVERLAY_UNION);
 }
 
-/* Mode 2 update: the panel takes touch input only while the Union Room link runs. */
+/* Mode 2 update: the panel takes touch input only while UNION_MAIN_IsIdle says the player is free. */
 void FIELD_SUBSCREEN_UpdateUnion(FieldSubscreen *work, u32 isFieldIdle)
 {
     void *gameSystem = FIELDMAP_GetGameSystem(work->fieldMap);

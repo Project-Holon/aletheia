@@ -17,22 +17,22 @@
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
  *   BOX2_UI_IsListOpen 0x021EF5E8 thumb ov170
  *   BOX2_SEQ_GetActorDrawEnable 0x021EC01C thumb ov170
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb ov170
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb ov170
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb ov170
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb ov170
- *   BOX2_UI_OpenListPack 0x021EF57C thumb ov170
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb ov170
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb ov170
  *   BOX2_UI_IsInfoBarOpen 0x021EF770 thumb ov170
  *   BOX2_UI_SetMiniIconVisible 0x021EE008 thumb ov170
  *   BOX2_UI_HideWindowA 0x021EF680 thumb ov170
  *   BOX2_SEQ_ResetEntryB 0x021EA858 thumb ov170
- *   BOX2_UI_IsTopBarOpen 0x021EF45C thumb ov170
+ *   BOX2_UI_IsPartyFrameRight 0x021EF45C thumb ov170
  *   BOX2_UI_HideWindowB 0x021EF69C thumb ov170
- *   BOX2_UI_OpenBar 0x021EF3A0 thumb ov170
+ *   BOX2_UI_LowerPartyFrame 0x021EF3A0 thumb ov170
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb ov170
  *   BOX2_SEQ_DrawFrameList 0x021EB988 thumb ov170
- *   BOX2_UI_CloseListPack 0x021EF534 thumb ov170
+ *   BOX2_UI_SlideListIn 0x021EF534 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
  *   BOX2_SEQ_PrintIndexedMessage 0x021EBC28 thumb ov170
  *   BOX2_UI_MoveCursor 0x021EE364 thumb ov170
@@ -49,22 +49,22 @@ extern void BOX2_UI_ToggleSlotPair(char *, int);
 extern int BOX2_UI_IsListOpen(struct WinMgr *mgr);
 typedef unsigned int   u32;
 extern u32 BOX2_SEQ_GetActorDrawEnable(char *p, int i);
-extern void BOX2_SEQ_SetSlotDim(char **, int);
+extern void BOX2_SEQ_ShowIconOutline(char **, int);
 extern void BOX2_SEQ_ShowWindowObject(char *, int);
 extern void BOX2_MAIN_RefreshCursorBox(char *);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *, int, int);
 extern int BOX2_MAIN_IsWindowMoving(char *);
 extern int BOX2_UI_IsInfoBarOpen(struct WinMgr *mgr);
 extern void BOX2_UI_SetMiniIconVisible(char *, int, int);
 extern void BOX2_UI_HideWindowA(char *);
 extern int BOX2_SEQ_ResetEntryB(char *, int);
-extern int BOX2_UI_IsTopBarOpen(struct WinMgr *mgr);
+extern int BOX2_UI_IsPartyFrameRight(struct WinMgr *mgr);
 extern void BOX2_UI_HideWindowB(char *);
-extern void BOX2_UI_OpenBar(struct WinMgr *mgr);
+extern void BOX2_UI_LowerPartyFrame(struct WinMgr *mgr);
 extern int BOX2_MAIN_IsWindowBusy(u8 *);
 extern void BOX2_SEQ_DrawFrameList(char *, Ent *, unsigned);
-extern void BOX2_UI_CloseListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListIn(struct WinMgr *mgr);
 extern void BOX2_SEQ_SetSlotActors(char *, int, int);
 extern void BOX2_SEQ_PrintIndexedMessage(u8 *, int, int);
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
@@ -84,25 +84,25 @@ int BOX2_SEQ_StateZoomMenu(char *p)
         if (BOX2_UI_IsListOpen(M) == 1) {
             if (BOX2_SEQ_GetActorDrawEnable(W, 10) == 1)
                 BOX2_SEQ_SetActorDrawEnable(W, 10, 0);
-            BOX2_SEQ_SetSlotDim((char **)p, 0);
+            BOX2_SEQ_ShowIconOutline((char **)p, 0);
             BOX2_SEQ_ShowWindowObject(W, 24);
             BOX2_MAIN_RefreshCursorBox(p);
-            BOX2_UI_OpenListPack(M);
+            BOX2_UI_SlideListOut(M);
             return BOX2_SEQ_SetSeqThird(p, (int)BOX2_MAIN_IsWindowMoving, 0x5d);
         } else if (BOX2_UI_IsInfoBarOpen(M) == 1) {
             BOX2_UI_SetMiniIconVisible(p, 0, 0);
             BOX2_UI_HideWindowA(W);
             return BOX2_SEQ_ResetEntryB(p, 0x5d);
-        } else if (BOX2_UI_IsTopBarOpen(M) == 1) {
+        } else if (BOX2_UI_IsPartyFrameRight(M) == 1) {
             BOX2_UI_HideWindowB(W);
-            BOX2_UI_OpenBar(M);
+            BOX2_UI_LowerPartyFrame(M);
             return BOX2_SEQ_SetSeqThird(p, (int)BOX2_MAIN_IsWindowBusy, 0x5d);
         } else {
             BOX2_UI_HideWindowA(W);
         }
     case 1:
         BOX2_SEQ_DrawFrameList(p, d_021EF908, 4);
-        BOX2_UI_CloseListPack(M);
+        BOX2_UI_SlideListIn(M);
         S++;
         return BOX2_SEQ_SetSeqThird(p, (int)BOX2_MAIN_IsWindowMoving, 0x5d);
     case 2:

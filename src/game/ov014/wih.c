@@ -76,11 +76,8 @@ struct WMDataSharingInfo;
 /* Common head of every WM completion callback argument. */
 typedef struct { u16 apiid; u16 errcode; } WihCallback;
 
-/* Argument of the WM_StartParent callback (the state code selects the event). */
 #include "../sdk_wm.h"
 
-/* Argument of the WM_StartConnectEx callback. */
-/* Argument of the WM_StartMP callback. */
 /* Argument of the port send completion callback (WM_SetMPDataToPortEx). */
 typedef struct WihPortSendCallback {
     u16 apiid;
@@ -116,8 +113,6 @@ typedef struct WihMeasureChannelCallback {
     u16 ccaBusyRatio;
 } WihMeasureChannelCallback;
 
-/* One received beacon: a WMBssDesc (0xC0 bytes, only the fields read here). */
-/* Argument of the WM_StartScanEx callback. */
 /* The WMParentParam at the start of the work block. */
 typedef struct WihParentParam {
     void *userGameInfo;

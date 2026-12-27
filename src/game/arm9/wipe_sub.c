@@ -186,9 +186,9 @@ struct CircleParam {
 };
 
 /*
- * Line mask: two 192-entry tables of hidden/visible flags per half (front
- * is what the HBlank handler shows, back is what the pattern paints and the
- * flip task copies over front), and the window each half drives.
+ * Line mask: two 192-entry tables of hidden/visible flags per half (back is
+ * what the pattern paints and the HBlank handler shows; front is only written:
+ * the flip task copies back into it), and the window each half drives.
  */
 struct LineMaskHalf {
     u8  front[0xC0];

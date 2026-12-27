@@ -2050,7 +2050,7 @@ void POKETRADE_NEGO_PollMarkerTouch(TradeWork *p)
 }
 
 /*
- * Count the two arm timers down and re-arm the ones that expired.
+ * Count the two marker timers down; when one expires, delete its marker button pair.
  */
 void POKETRADE_NEGO_TickMarkerTimers(TradeWork *p)
 {

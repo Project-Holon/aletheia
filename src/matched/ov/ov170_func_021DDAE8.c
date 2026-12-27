@@ -15,7 +15,7 @@
  *   BOX2_SEQ_GetSlotPos 0x021EC548 thumb
  *   BOX2_SEQ_AddActorSurfacePos 0x021EC08C thumb
  *   BOX2_SEQ_SetSlotDrawPriority 0x021EC768 thumb
- *   BOX2_SEQ_SetSlotDimB 0x021ED75C thumb
+ *   BOX2_SEQ_SetOutlinePriority 0x021ED75C thumb
  *   BOX2_SEQ_MoveCursorToSlot 0x021ED7C4 thumb
  */
 #include "../include/Obj00000.h"
@@ -42,7 +42,7 @@ typedef struct {
 extern void BOX2_SEQ_GetSlotPos(unsigned i, short *x, short *y, int mode);
 extern void BOX2_SEQ_AddActorSurfacePos(char *p, int i, int a, int b, unsigned short c);
 extern void BOX2_SEQ_SetSlotDrawPriority(char *p, unsigned i, int flag);
-extern void BOX2_SEQ_SetSlotDimB(char **p, int i);
+extern void BOX2_SEQ_SetOutlinePriority(char **p, int i);
 extern void BOX2_SEQ_MoveCursorToSlot(char *p, int i);
 
 int BOX2_MAIN_WaitBoxScroll(unsigned char *p)
@@ -78,7 +78,7 @@ int BOX2_MAIN_WaitBoxScroll(unsigned char *p)
         BOX2_SEQ_SetSlotDrawPriority(*(char * *)&((struct Obj00000 *)p)->f2C, e->id, 0);
         break;
     }
-    BOX2_SEQ_SetSlotDimB((char **)p, p[0x16]);
+    BOX2_SEQ_SetOutlinePriority((char **)p, p[0x16]);
     BOX2_SEQ_MoveCursorToSlot(*(char * *)&((struct Obj00000 *)p)->f2C, 0x24);
     return 1;
 }

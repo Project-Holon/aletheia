@@ -500,7 +500,8 @@ struct BtlPartyView;
 /* The status that Chatter adds; an enum local keeps the constant in a register (see below). */
 typedef enum { CHATTER_SICK_CONFUSION = BTL_SICK_CONFUSION } ChatterSick;
 
-/* Kind 0x1a record as Feint fills it: byte 0 selects the effect group, bytes 1 and 2 are flags. */
+/* Kind 0x1a record as Feint fills it: byte 0 is the size of the bit set in bytes, bytes 1
+ * and 2 have one bit per side effect. */
 struct FeintRemoveRecord {
     u32 header;
     u8 filter[3];
@@ -1818,7 +1819,8 @@ void HAND_WAZA_BrickBreakClearSkipCheck(struct BtlEventFactor *factor, struct Bt
 
 
 
-/* Brick Break: when the defender's side has Reflect or Light Screen, remove both and queue the end record. */
+/* Brick Break: when the defender's side has Reflect or Light Screen, remove both and set the
+ * variant of the move animation (record kind 0x3a). */
 void HAND_WAZA_BrickBreakRemoveScreens(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     int sideId;
@@ -3518,7 +3520,8 @@ void HAND_WAZA_SelfDestructFaintOnHit(struct BtlEventFactor *factor, struct BtlS
 
 
 
-/* Self-Destruct and Explosion, move execute query: push the user's explosion command. */
+/* Self-Destruct and Explosion, move execute query: mark the move as carried out even when
+ * it hits nothing (record kind 0x3b). */
 void HAND_WAZA_SelfDestructMarkEffective(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     if (pokeId == BTL_EVENT_GetVar(BTL_EVAR_POKE_ID))
@@ -5302,7 +5305,7 @@ BtlEventHandler *HAND_WAZA_AddMagicCoat(int *handlerCount)
 
 
 
-/* Magic Coat: the user cannot use it when it is not allowed; moves of other Pokemon may be reflected. */
+/* Magic Coat: fails when the user is the last to act (HAND_COMMON_IsLastToAct). */
 void HAND_WAZA_MagicCoatOnExecuteCheck(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int *work)
 {
     u8 userId = BTL_EVENT_GetVar(BTL_EVAR_POKE_ID);
@@ -5341,7 +5344,7 @@ void HAND_WAZA_MagicCoatOnWazaCounter(struct BtlEventFactor *factor, struct BtlS
 
 
 
-/* Magic Coat: the first bounce of the turn queues the move notice. */
+/* Magic Coat: the first bounce of the turn shows a message that names the move. */
 void HAND_WAZA_MagicCoatOnWazaNotice(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int *work)
 {
     if (pokeId == BTL_EVENT_GetVar(BTL_EVAR_POKE_ID)) {
@@ -6703,7 +6706,8 @@ void HAND_WAZA_HealBellOnUncategorizedMoveNoTarget(struct BtlEventFactor *factor
 
 
 
-/* Shared body of Aromatherapy and Heal Bell: show the message, then cure every party member (and the ally's party in doubles). */
+/* Shared body of Aromatherapy and Heal Bell: show the message, then cure every party member (and
+ * the party of the partner trainer in a multi battle). */
 void HAND_WAZA_CureParty(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int *work, u16 messageId)
 {
     struct BtlParty *ownParty;
@@ -7066,7 +7070,8 @@ BtlEventHandler *HAND_WAZA_AddPowerTrick(int *handlerCount)
 
 
 
-/* Power Trick: the user swaps its attack and defense, and sets the flag that undoes it on the next use. */
+/* Power Trick: the user swaps its attack and defense and sets the Power Trick flag; the next
+ * use swaps them again. */
 void HAND_WAZA_PowerTrickOnUncategorizedMove(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     struct BtlPokeParam *user;
@@ -7839,7 +7844,8 @@ int *HAND_WAZA_GetBatonPassHandlers(int *handlerCount)
 
 
 
-/* Baton Pass: arm the pass-on position effect, flag the user as passing, show the switch animation. */
+/* Baton Pass: arm the pass-on position effect, flag the user as passing, then take the user out
+ * (record kind 0x29, ProcHandExForceMemberOut). */
 void HAND_WAZA_BatonPassSwitchOut(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     struct HandExSetPosEffect *posEffect;
@@ -7879,7 +7885,7 @@ int *HAND_WAZA_GetTeleportHandlers(int *handlerCount)
 
 
 
-/* Teleport: fails in a trainer battle or when the user is bound and trapped. */
+/* Teleport: fails outside a wild single battle or when the user is bound and trapped. */
 void HAND_WAZA_TeleportCheckFail(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     struct BtlPokeParam *pokeParam;
@@ -8045,7 +8051,7 @@ int *HAND_WAZA_GetMagnetRiseHandlers(int *handlerCount)
 
 
 
-/* Magnet Rise: fails while the user is rooted or already floating. */
+/* Magnet Rise: fails while the user is rooted or smacked down. */
 void HAND_WAZA_MagnetRiseCheckFail(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     struct BtlPokeParam *pokeParam;
@@ -8997,7 +9003,7 @@ void HAND_WAZA_MetronomePickMove(struct BtlEventFactor *factor, struct BtlServer
 
 
 
-/* Metronome: print the message that the move cannot be called, and fail it. */
+/* Metronome: replace the normal move message with one that names the picked move (event 0x19). */
 void HAND_WAZA_MetronomeSetMoveMessage(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     void *message;
@@ -9080,7 +9086,7 @@ void HAND_WAZA_NaturePowerPickMove(struct BtlEventFactor *factor, struct BtlServ
 
 
 
-/* Nature Power: print the message that the move cannot be called, and fail it. */
+/* Nature Power: replace the normal move message with one that names the picked move (event 0x19). */
 void HAND_WAZA_NaturePowerSetMoveMessage(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId)
 {
     void *message;
@@ -10344,7 +10350,8 @@ int *HAND_WAZA_AddRound(int *handlerCount)
 }
 
 
-/* Round: when the turn record shows the move was used this turn, queue a record with the move key (the follow-up Round of an ally). */
+/* Round: the first user of the turn (use count 1) queues a record that moves up the others
+ * that chose the move (kind 0x30, ProcHandExPromoteActionsByMove). */
 void HAND_WAZA_RoundRegisterUse(struct BtlEventFactor *factor, struct BtlServerFlow *flow, int pokeId, int *work)
 {
     struct BtlWazaRec *turnRecord;

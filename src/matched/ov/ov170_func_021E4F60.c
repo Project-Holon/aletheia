@@ -12,7 +12,7 @@
  * symbols:
  *   KEY_GetTrg 0x020362DC arm
  *   BOX2_SEQ_GotoBox2MainPlaySe 0x021EA9F4 thumb
- *   BOX2_UI_GetPartySlotHit 0x021EF170 thumb
+ *   BOX2_UI_GetBoxSlotHit 0x021EF170 thumb
  *   CURSOR_MOVE_SetState 0x020260F4 thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
@@ -24,8 +24,8 @@
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
  *   BOX2_UI_SetCursorPos 0x021EE3E4 thumb
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb
- *   BOX2_UI_OpenListPack 0x021EF57C thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb
  *   BOX2_UI_ShowWindowA 0x021EF670 thumb
@@ -78,7 +78,7 @@ typedef struct {
 struct WinMgr;
 extern u32 KEY_GetTrg(void);
 extern int BOX2_SEQ_GotoBox2MainPlaySe(Obj *p, int v);
-extern unsigned BOX2_UI_GetPartySlotHit(void);
+extern unsigned BOX2_UI_GetBoxSlotHit(void);
 typedef unsigned char  u8;
 struct Sound;
 struct Struct_02025CD0;
@@ -93,8 +93,8 @@ extern int BOX2_SEQ_SelectSlotA(Obj *p, int i);
 extern void CURSOR_MOVE_SetCurrent(struct Sound *obj, u8 sel);
 extern void BOX2_UI_SetCursorPos(char **p, unsigned idx);
 extern void BOX2_MAIN_ResetBoxView(char *p);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_ShowWindowObject(char *w, int v);
 extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern void BOX2_UI_ShowWindowA(char *w);
@@ -123,7 +123,7 @@ extern const unsigned char d_021EF9B4[];
 int BOX2_SEQ_StateItemMenuC(Obj *p)
 {
     unsigned r;
-    r = BOX2_UI_GetPartySlotHit();
+    r = BOX2_UI_GetBoxSlotHit();
     if (r != -1) {
         CURSOR_MOVE_SetState(OBJ(p), 0);
         if (BOX2_MAIN_GetPartyValueAt((void ***)p, r, p->b14, 0xA9, 0)) {
@@ -138,8 +138,8 @@ int BOX2_SEQ_StateItemMenuC(Obj *p)
         BOX2_UI_SetCursorPos((char **)p, r);
         BOX2_MAIN_ResetBoxView((char *)p);
         if (BOX2_UI_IsListOpen(MGR(p)) == 1) {
-            BOX2_UI_OpenListPack(MGR(p));
-            BOX2_SEQ_SetSlotDim((char **)p, 0);
+            BOX2_UI_SlideListOut(MGR(p));
+            BOX2_SEQ_ShowIconOutline((char **)p, 0);
             BOX2_SEQ_ShowWindowObject(p->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((char *)p);
             return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x2C);

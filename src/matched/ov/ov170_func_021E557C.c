@@ -26,8 +26,8 @@
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
  *   BOX2_UI_SetCursorPos 0x021EE3E4 thumb
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb
- *   BOX2_UI_OpenListPack 0x021EF57C thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb
@@ -85,8 +85,8 @@ extern int BOX2_SEQ_SelectPartySlotC(Obj *p, int i);
 extern void CURSOR_MOVE_SetCurrent(struct Sound *obj, u8 sel);
 extern void BOX2_UI_SetCursorPos(char **p, unsigned idx);
 extern void BOX2_MAIN_ResetBoxView(char *p);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_ShowWindowObject(char *w, int v);
 extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
@@ -122,8 +122,8 @@ int BOX2_SEQ_StateItemMenuD(Obj *p)
         BOX2_UI_SetCursorPos((char **)p, r + 0x3C);
         BOX2_MAIN_ResetBoxView((char *)p);
         if (BOX2_UI_IsListOpen(MGR(p)) == 1) {
-            BOX2_UI_OpenListPack(MGR(p));
-            BOX2_SEQ_SetSlotDim((char **)p, 0);
+            BOX2_UI_SlideListOut(MGR(p));
+            BOX2_SEQ_ShowIconOutline((char **)p, 0);
             BOX2_SEQ_ShowWindowObject(p->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((char *)p);
             return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x31);

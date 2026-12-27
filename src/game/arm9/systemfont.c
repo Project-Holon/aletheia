@@ -184,8 +184,8 @@ void SYSTEMFONT_GetGlyph(int idx, u8 *out)
 
 /*
  * Expand the low eight bits of the argument into a nibble mask: bit i set
- * turns nibble i into 0xf, so bit 0 gives 0x0000000f and bit 7 gives
- * 0xf0000000.  The 0xf0000000 sits in a register outside the loop and the
+ * turns its nibble into 0xf, counted from the top (0xf0000000 >> i * 4), so
+ * bit 0 gives 0xf0000000 and bit 7 gives 0x0000000f.  The 0xf0000000 sits in a register outside the loop and the
  * per-iteration shift is a register (i * 4) rather than a constant, which
  * is why the loop carries a second index register: the count itself would
  * not do, the shift needs it scaled.

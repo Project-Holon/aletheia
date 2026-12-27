@@ -685,7 +685,7 @@ int BTLV_SCD_WaitActionTouchStep(int *state, BtlvAuxView *view)
     return 0;
 }
 
-/* Wait step of the Back-only menu: the input module reports 1 when Back was touched. */
+/* Runs one step of the finger demo (BTLV_INPUT_StepFingerDemo); sets the result to 1 when it returns 1. */
 int BTLV_SCD_WaitFingerDemoStep(int *state, BtlvAuxView *view)
 {
     int touched;
@@ -836,7 +836,7 @@ void BTLV_SCD_SetTargetsAltKind2(BtlvTargetSet *targets, struct BtlMain *mainMod
     targets->altKind = 2;
 }
 
-/* In a double battle, adds the front enemy and the position facing it for moves that reach both. */
+/* In a triple battle (rule 2), adds the front enemy and the position facing it for moves that reach both. */
 void BTLV_SCD_AddFrontEnemyTargets(BtlvTargetSet *targets, struct BtlMain *mainModule, u16 moveId, u32 userViewPos)
 {
     u8 frontPos;

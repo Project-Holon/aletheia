@@ -143,7 +143,8 @@ int SCRCMD_EVENT_MON_CmdMoveSpPokeGimmick(struct ScriptVm *ctx, struct ScrcmdWor
     return 0;
 }
 
-/* Script command: starts the first special Pokemon gimmick step task and waits on it. */
+/* Script command: waits until the animation of the special Pokemon gimmick has
+ * ended (SP_POKE_GIMMICK_StartWaitAnimeEnd). */
 int SCRCMD_EVENT_MON_CmdStartSpPokeGimmickStepA(struct ScriptVm *ctx, struct ScrcmdWork *scrWork)
 {
     void *scriptSystem, *gameSystem, *task;
@@ -155,7 +156,8 @@ int SCRCMD_EVENT_MON_CmdStartSpPokeGimmickStepA(struct ScriptVm *ctx, struct Scr
     return 1;
 }
 
-/* Script command: starts the second special Pokemon gimmick step task and waits on it. */
+/* Script command: waits until the animation of the special Pokemon gimmick is far
+ * enough (SP_POKE_GIMMICK_StartWaitAnimeProgress). */
 int SCRCMD_EVENT_MON_CmdStartSpPokeGimmickStepB(struct ScriptVm *ctx, struct ScrcmdWork *scrWork)
 {
     void *scriptSystem, *gameSystem, *task;

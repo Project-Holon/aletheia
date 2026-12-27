@@ -11,8 +11,9 @@ struct IcaAnime;
  * Light-record view returned by DEMO3D_ENGINE_GetCameraRecord and stored at
  * struct Demo3dEngineCtx.cam.  The same object is viewed as struct Record in
  * demo3d_engine.c: its flag halfword at 0x06 carries bit 0 "doubled" (a
- * size or value doubling selector) and bit 1 "count".  The int fields at
- * 0x08.. are the camera clip parameters.  Only the two flag bits and the
+ * size or value doubling selector) and bit 1 "count".  f8 and fc are view
+ * angles, f14 and f18 the near and far clip, f1c the scale; the s16 fields are
+ * clip offsets.  Only the two flag bits and the
  * clip fields are named here; the rest of the record is not touched through
  * this view.
  */

@@ -14,9 +14,9 @@
  *   }
  * symbols:
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
- *   BOX2_SEQ_HideSlotsC61C 0x021EC61C thumb ov170
- *   BOX2_UI_PutBottomBarClosed 0x021EF35C thumb ov170
- *   BOX2_UI_CloseBar 0x021EF36C thumb ov170
+ *   BOX2_SEQ_PlacePartyIconsRightLow 0x021EC61C thumb ov170
+ *   BOX2_UI_PutPartyFrameRightLow 0x021EF35C thumb ov170
+ *   BOX2_UI_RaisePartyFrame 0x021EF36C thumb ov170
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb ov170
  *   BOX2_SEQ_SwapSlotActors 0x021ECB84 thumb ov170
@@ -25,7 +25,7 @@
  *   BOX2_MAIN_UpdateBoxSlots 0x021DD530 thumb ov170
  *   BOX2_SEQ_Delete 0x021EA1E8 thumb ov170
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb ov170
- *   BOX2_UI_OpenBar 0x021EF3A0 thumb ov170
+ *   BOX2_UI_LowerPartyFrame 0x021EF3A0 thumb ov170
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
  *   BOX2_UI_SetCursorPos 0x021EE3E4 thumb ov170
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb ov170
@@ -33,11 +33,11 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
-extern void BOX2_SEQ_HideSlotsC61C(u8 *);
+extern void BOX2_SEQ_PlacePartyIconsRightLow(u8 *);
 struct Sound;
 struct WinMgr;
-extern void BOX2_UI_PutBottomBarClosed(struct WinMgr *mgr);
-extern void BOX2_UI_CloseBar(struct WinMgr *mgr);
+extern void BOX2_UI_PutPartyFrameRightLow(struct WinMgr *mgr);
+extern void BOX2_UI_RaisePartyFrame(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowBusy(u8 *);
 extern void BOX2_SEQ_SwapSlotActors(char *, unsigned);
@@ -46,7 +46,7 @@ extern int BOX2_MAIN_StateMachineClose(char *p);
 extern void BOX2_MAIN_UpdateBoxSlots(u8 *);
 extern void BOX2_SEQ_Delete(char *p);
 extern void BOX2_MAIN_ResetBoxView(char *);
-extern void BOX2_UI_OpenBar(struct WinMgr *mgr);
+extern void BOX2_UI_LowerPartyFrame(struct WinMgr *mgr);
 extern void CURSOR_MOVE_SetCurrent(struct Sound *obj, u8 sel);
 extern void BOX2_UI_SetCursorPos(char **, unsigned);
 extern void BOX2_SEQ_SetCursorDraw(char **, int);
@@ -55,9 +55,9 @@ int BOX2_SEQ_StateOpenBoxC(u8 *p)
     switch (*(u32 *)(*(u8 **)(p + 44) + 0xa194)) {
     case 0:
         GFL_USE_PlaySeDefaultVolume(0x669);
-        BOX2_SEQ_HideSlotsC61C(p);
-        BOX2_UI_PutBottomBarClosed((struct WinMgr *)(*(int *)(*(u8 **)(p + 44) + 116)));
-        BOX2_UI_CloseBar((struct WinMgr *)(*(int *)(*(u8 **)(p + 44) + 116)));
+        BOX2_SEQ_PlacePartyIconsRightLow(p);
+        BOX2_UI_PutPartyFrameRightLow((struct WinMgr *)(*(int *)(*(u8 **)(p + 44) + 116)));
+        BOX2_UI_RaisePartyFrame((struct WinMgr *)(*(int *)(*(u8 **)(p + 44) + 116)));
         p[26] = 2;
         (*(u32 *)(*(u8 **)(p + 44) + 0xa194))++;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowBusy, 47);
@@ -72,7 +72,7 @@ int BOX2_SEQ_StateOpenBoxC(u8 *p)
         BOX2_MAIN_UpdateBoxSlots(p);
         BOX2_SEQ_Delete((char *)p);
         BOX2_MAIN_ResetBoxView((char *)p);
-        BOX2_UI_OpenBar((struct WinMgr *)(*(int *)(*(u8 **)(p + 44) + 116)));
+        BOX2_UI_LowerPartyFrame((struct WinMgr *)(*(int *)(*(u8 **)(p + 44) + 116)));
         (*(u32 *)(*(u8 **)(p + 44) + 0xa194))++;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowBusy, 47);
     case 3:

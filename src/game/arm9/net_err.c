@@ -246,13 +246,14 @@ struct NetErrScreenRes {
     u16 plttFileId;
 };
 
-/* The unpacked character, screen and palette data of a Nitro graphics file. */
+/* The unpacked character data of a Nitro graphics file. */
 struct NitroCharData {
     u8  header[0x10];
     u32 size;
     void *pixels;
 };
 
+/* The unpacked screen data of a Nitro graphics file. */
 struct NitroScrnData {
     u32 header0;
     u32 header4;
@@ -849,7 +850,7 @@ void GFL_NET_ERR_ResetState(void)
 
 /*
  * Wait for the link to close: returns 1 at once when GFL_NET_GetRunState reports 0.
- * Otherwise it resets the link counters, then polls GFL_NET_IsSessionNull once per
+ * Otherwise it asks for the end of the session (GFL_NET_Exit(0)), then polls GFL_NET_IsSessionNull once per
  * frame until it stops returning 0. For net type 0 or 5 each frame first asks
  * WIH_GetSysState and returns 0 on answer 0xa.
  */

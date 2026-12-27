@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   BOX2_UI_DeleteSlotObjects  0x021EE038  thumb  ov170
+ *   BOX2_UI_SetActors678Mode  0x021EE038  thumb  ov170
  *   BOX2_UI_PutFadeFrame  0x021EF660  thumb  ov170
  *
  * Forward the three status bytes at p+0x1f..0x21 with p, then
@@ -21,11 +21,11 @@
 
 
 struct WinMgr;
-extern void BOX2_UI_DeleteSlotObjects(char *, int, int, int);
+extern void BOX2_UI_SetActors678Mode(char *, int, int, int);
 extern void BOX2_UI_PutFadeFrame(struct WinMgr *mgr);
 void BOX2_MAIN_RefreshCursorBox(char *p)
 {
-    BOX2_UI_DeleteSlotObjects(p, ((struct Obj00000 *)p)->f1F, ((struct Obj00000 *)p)->f20,
+    BOX2_UI_SetActors678Mode(p, ((struct Obj00000 *)p)->f1F, ((struct Obj00000 *)p)->f20,
                   ((struct Obj00000 *)p)->f21);
     BOX2_UI_PutFadeFrame(*(struct WinMgr **)(*(int *)&((struct Obj00000 *)p)->f2C + 0x74));
 }

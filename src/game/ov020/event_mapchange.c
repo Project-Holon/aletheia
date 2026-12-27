@@ -942,7 +942,7 @@ int EVENT_MAPCHANGE_ChangeFieldEvent(struct GameEvent *event, int *seq, void *wo
     return 0;
 }
 
-/* Starts the change field event as a child of the work's game system. */
+/* Creates the change field event for the work's game system; the caller calls it. */
 struct GameEvent *EVENT_MAPCHANGE_CreateChangeFieldEvent(MapChangeWork *work, int changeKind)
 {
     struct GameEvent *event;

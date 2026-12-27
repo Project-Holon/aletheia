@@ -263,10 +263,10 @@ typedef struct {
     void *partnerStatus; /* +0x40 */
 } WorldtradeReq;
 
-/* Print stream state of the message window: font id, message data, then the stream. */
+/* Print stream state of the message window: font, task list, then the stream. */
 typedef struct {
     struct GfFont *font; /* +0x0 */
-    struct Tcbl *msgData; /* +0x4 */
+    struct Tcbl *taskList; /* +0x4 */
     u8 pad8[8];
     void *stream; /* +0x10 */
 #if LANGUAGE != LANGUAGE_JAPANESE

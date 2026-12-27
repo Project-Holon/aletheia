@@ -574,7 +574,7 @@ void *GFL_NET_GetScanResultMac(u32 index)
  * Per-frame network update. Runs the wireless link state machine and the
  * state layer. Returns 1 when the state layer is busy or there is no session;
  * otherwise advances the handle layer, the send queue and the timing sync and
- * returns the handle layer's result.
+ * returns whether data may be sent (GFL_NET_SYSTEM_IsSendEnable).
  */
 u32 GFL_NET_Main(void)
 {
@@ -624,8 +624,8 @@ void GFL_NET_ConnectMacAddressParent(void *context)
 }
 
 /*
- * Tail wrapper: connect to the child at context (flag 0), the twin of
- * GFL_NET_ConnectMacAddressParent.
+ * Tail wrapper: connect to the parent with the MAC address at context, without
+ * the beacon scan (flag 0), the twin of GFL_NET_ConnectMacAddressParent.
  */
 void GFL_NET_ConnectMacAddressWithoutScan(void *context)
 {
@@ -1267,7 +1267,7 @@ void GFL_NET_GetIrcParams(u32 *outParamA, u32 *outParamB)
 }
 
 /*
- * Copies 0x70 bytes from the net context into the destination.
+ * Copies 0x70 bytes from src into the net context.
  */
 void GFL_NET_SetInitParam(void *src)
 {
@@ -1296,8 +1296,8 @@ u32 GFL_NET_CheckError(void)
 }
 
 /*
- * Truncates both arguments to 16 bits, then runs the pair through
- * the timeout setter and GFL_NET_RefreshWmIcon.
+ * Truncates both arguments to 16 bits, sets them as the default place of the
+ * wireless icon (GFL_NET_WM_ICON_SetDefaultPos), then runs GFL_NET_RefreshWmIcon.
  */
 void GFL_NET_RefreshWmIconAt(u32 iconX, u32 iconY)
 {
@@ -1306,7 +1306,7 @@ void GFL_NET_RefreshWmIconAt(u32 iconX, u32 iconY)
 }
 
 /*
- * Runs the timeout setter(0, 0) and GFL_NET_RefreshWmIcon.
+ * Runs GFL_NET_WM_ICON_SetDefaultPos(0, 0) and GFL_NET_RefreshWmIcon.
  */
 void GFL_NET_RefreshWmIconAtOrigin(void)
 {

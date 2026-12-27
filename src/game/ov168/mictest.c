@@ -440,8 +440,8 @@ int MICTEST_Exit(struct Proc *a, int b, int c, MictestWork *p)
 }
 
 /*
- * Gate on p->state, then run the four init/teardown helpers and the
- *   task context through TCB_Main.
+ * Each frame runs the state machine, the actors, the microphone and the task list;
+ *   returns 1 when the machine is done.
  */
 int MICTEST_Main(int a, int b, int c, MictestWork *p)
 {
@@ -544,8 +544,8 @@ void MICTEST_StepWaitAnim(MictestState *self, int *state)
 }
 
 /*
- * Step a two-slot state machine: publish through WIPE_SYS_Start on state 0,
- *   poll WIPE_SYS_EndCheck on 1, install MICTEST_StepFinish on 2.
+ * Starts the wipe on state 0, waits for it (WIPE_SYS_EndCheck) on 1, goes to
+ *   MICTEST_StepFinish on 2.
  */
 void MICTEST_StepWipeOut(MictestState *self, int *state)
 {

@@ -6,8 +6,9 @@
 #include "../types.h"
 #include "../ov021/field_subscreen_types.h"
 
-/* Dowsing level of the grid cell the player stands on: 0 .. 7 are the
- * distance steps, 8 is "on top of the target", 9 is "nothing near". */
+/* Dowsing level of the cell the nearest target is in, in the 32 x 24 grid
+ * around the player: 0 .. 7 give the direction (the sound pan of the level
+ * table), 8 is "on top of the target", 9 is "nothing near". */
 #define DOWSING_LEVEL_ON_TARGET 8
 #define DOWSING_LEVEL_NONE 9
 

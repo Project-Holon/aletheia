@@ -853,7 +853,8 @@ void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, uptr a
 
 /*
  * The four whole-file loaders below look the file address up and, when it is
- * not loaded yet, load it with their own dispose callback; with
+ * not loaded yet, load it with a dispose callback of its kind (sequence files and
+ * sequence archive files share NNSi_SndArcDisposeSeq); with
  * isSetAddress set the current archive is tied to the block and the address
  * is stored in the file table.
  */

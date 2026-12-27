@@ -200,7 +200,7 @@ int NNS_SndStrmSetup(SndStrm *strm, int format, u32 bufferAddr, u32 length,
 
 /*
  * Starts the stream: begins the timer for the stream's channels and, the first
- * time, starts the two alarms and raises the started bit.
+ * time, registers the two sleep callbacks and raises the started bit.
  */
 void NNS_SndStrmStart(SndStrm *strm) {
     SND_StartTimer(strm->channelMask, 0, 1u << strm->alarmNo, 0);
@@ -250,8 +250,8 @@ void NNS_SndStrmSetVolume(SndStrm *strm, s32 volume)
 }
 
 /*
- * Stops the stream: when it was started, stops its timer channels, stops the
- * two alarms, clears the started bit and brackets SND_FlushCommand(1) with the
+ * Stops the stream: when it was started, stops its timer channels and its sound
+ * alarm, deletes the two sleep callbacks, clears the started bit and brackets SND_FlushCommand(1) with the
  * save/restore pair SND_GetCurrentCommandTag / SND_WaitForCommandProc.  The unguarded tail call to
  * NNSi_SndStrmReleaseTimer runs either way.
  *
@@ -322,9 +322,10 @@ void NNSi_SndStrmUpdate(SndStrm *strm, u32 isTimerCall)
 }
 
 /*
- * Alarm handler: when the stream was started, stops its timer channels and
- * brackets SND_FlushCommand(1) with SND_GetCurrentCommandTag / SND_WaitForCommandProc.  It is
- * NNS_SndStrmStop's tail without the alarm teardowns.
+ * Called before sleep mode (registered by NNS_SndStrmStart): when the stream was
+ * started, stops its timer channels and brackets SND_FlushCommand(1) with
+ * SND_GetCurrentCommandTag / SND_WaitForCommandProc.  It is NNS_SndStrmStop's
+ * tail without deleting the sleep callbacks.
  *
  * PINNED ../2.0/sp2 on the repeated-small-constant tell, as NNS_SndStrmSetVolume and
  * NNS_SndStrmStop are.

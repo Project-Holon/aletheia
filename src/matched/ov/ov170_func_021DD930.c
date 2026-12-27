@@ -12,11 +12,11 @@
  * symbols:
  *   BOX2_SEQ_SetSlotDrawPriorityB 0x021EC7B8 thumb
  *   BOX2_SEQ_GetSlotPos 0x021EC548 thumb
- *   BOX2_UI_IsTopBarMid 0x021EF4A4 thumb
+ *   BOX2_UI_IsPartyFrameRaised 0x021EF4A4 thumb
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb
  *   BOX2_SEQ_AddActorSurfacePos 0x021EC08C thumb
  *   BOX2_SEQ_SetSlotDrawPriority 0x021EC768 thumb
- *   BOX2_SEQ_SetSlotDimB 0x021ED75C thumb
+ *   BOX2_SEQ_SetOutlinePriority 0x021ED75C thumb
  *   BOX2_SEQ_MoveCursorToSlot 0x021ED7C4 thumb
  */
 #include "../include/Obj00000.h"
@@ -45,11 +45,11 @@ typedef struct {
 struct WinMgr;
 extern void BOX2_SEQ_SetSlotDrawPriorityB(char *p, int i, unsigned j, int flag);
 extern void BOX2_SEQ_GetSlotPos(unsigned i, short *x, short *y, int mode);
-extern int BOX2_UI_IsTopBarMid(struct WinMgr *mgr);
+extern int BOX2_UI_IsPartyFrameRaised(struct WinMgr *mgr);
 extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
 extern void BOX2_SEQ_AddActorSurfacePos(char *p, int i, int a, int b, unsigned short c);
 extern void BOX2_SEQ_SetSlotDrawPriority(char *p, unsigned i, int flag);
-extern void BOX2_SEQ_SetSlotDimB(char **p, int i);
+extern void BOX2_SEQ_SetOutlinePriority(char **p, int i);
 extern void BOX2_SEQ_MoveCursorToSlot(char *p, int i);
 
 int BOX2_MAIN_WaitCursorMove(unsigned char *p)
@@ -70,12 +70,12 @@ int BOX2_MAIN_WaitCursorMove(unsigned char *p)
                 BOX2_SEQ_GetSlotPos(e->slot, &t[1], &t[0], p[0x1A]);
             } else if (e->slot < 0x24) {
                 BOX2_SEQ_GetSlotPos(e->slot, &t[1], &t[0], p[0x1A]);
-                if (p[0x1A] == 2 && BOX2_UI_IsTopBarMid(*(struct WinMgr * *)&((struct Obj23837 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f74) == 0)
+                if (p[0x1A] == 2 && BOX2_UI_IsPartyFrameRaised(*(struct WinMgr * *)&((struct Obj23837 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f74) == 0)
                     t[0] += 0xC0;
             } else {
                 if (e->id >= 0x1E) {
                     BOX2_SEQ_GetSlotPos(0x24, &t[1], &t[0], p[0x1A]);
-                    if (p[0x1A] == 2 && BOX2_UI_IsTopBarMid(*(struct WinMgr * *)&((struct Obj23838 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f74) == 0)
+                    if (p[0x1A] == 2 && BOX2_UI_IsPartyFrameRaised(*(struct WinMgr * *)&((struct Obj23838 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f74) == 0)
                         t[0] += 0xC0;
                 } else {
                     BOX2_SEQ_GetSlotPos(e->id, &t[1], &t[0], p[0x1A]);
@@ -86,7 +86,7 @@ int BOX2_MAIN_WaitCursorMove(unsigned char *p)
             if (e->used == 2)
                 BOX2_SEQ_SetActorDrawEnable(*(char * *)&((struct Obj00000 *)p)->f2C, k, 0);
         }
-        BOX2_SEQ_SetSlotDimB((char **)p, p[0x16]);
+        BOX2_SEQ_SetOutlinePriority((char **)p, p[0x16]);
         BOX2_SEQ_MoveCursorToSlot(*(char * *)&((struct Obj00000 *)p)->f2C, 0x24);
         return 0;
     }
@@ -101,7 +101,7 @@ int BOX2_MAIN_WaitCursorMove(unsigned char *p)
         BOX2_SEQ_AddActorSurfacePos(*(char * *)&((struct Obj00000 *)p)->f2C, k, t[1], t[0], 0);
         BOX2_SEQ_SetSlotDrawPriority(*(char * *)&((struct Obj00000 *)p)->f2C, e->id, 0);
     }
-    BOX2_SEQ_SetSlotDimB((char **)p, p[0x16]);
+    BOX2_SEQ_SetOutlinePriority((char **)p, p[0x16]);
     BOX2_SEQ_MoveCursorToSlot(*(char * *)&((struct Obj00000 *)p)->f2C, 0x24);
     return 1;
 }

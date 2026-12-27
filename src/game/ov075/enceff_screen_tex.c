@@ -92,7 +92,7 @@ extern VecFx32 d_021F55F8;
 #define REG_DISPCAPCNT (*(volatile u32 *)REG_DISP_CAPCNT_ADDR)
 
 
-/* Starts the effect with two white flashes before the capture. */
+/* Creates the event of the effect with two white flashes before the capture. */
 struct GameEvent *ENCEFF_StartScreenTexEffectFlash(struct GameSystem *gameSystem, VecFx32 *cameraPos, EncEffScreenTexStartFunc start, EncEffScreenTexDrawFunc draw)
 {
     struct GameEvent *event;
@@ -108,7 +108,7 @@ struct GameEvent *ENCEFF_StartScreenTexEffectFlash(struct GameSystem *gameSystem
 }
 
 
-/* Starts the effect without the flashes. */
+/* Creates the event of the effect without the flashes. */
 struct GameEvent *ENCEFF_StartScreenTexEffect(struct GameSystem *gameSystem, VecFx32 *cameraPos, EncEffScreenTexStartFunc start, EncEffScreenTexDrawFunc draw)
 {
     struct GameEvent *event;

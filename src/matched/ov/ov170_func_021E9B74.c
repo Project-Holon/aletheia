@@ -9,14 +9,14 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   BOX2_SEQ_StopRightBar 0x021EA770 thumb
+ *   BOX2_SEQ_PutPartyRight 0x021EA770 thumb
  *   CURSOR_MOVE_ClearSkipBit 0x02026124 thumb
  *   BOX2_SEQ_SwapSlotActors 0x021ECB84 thumb
  *   BOX2_MAIN_SceneMoveCursor 0x021E072C thumb
- *   BOX2_SEQ_SetSlotDimB 0x021ED75C thumb
+ *   BOX2_SEQ_SetOutlinePriority 0x021ED75C thumb
  *   BOX2_SEQ_MoveCursorActor 0x021ED594 thumb
  *   BOX2_UI_ShowWindowA 0x021EF670 thumb
- *   BOX2_SEQ_StopLeftBar 0x021EA75C thumb
+ *   BOX2_SEQ_PutPartyLeft 0x021EA75C thumb
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb
  *   BOX2_UI_MoveCursor 0x021EE364 thumb
@@ -38,7 +38,7 @@
  */
 struct WinMgr;
 extern void BOX2_UI_ShowWindowA(char *);
-extern void BOX2_SEQ_StopLeftBar(int p);
+extern void BOX2_SEQ_PutPartyLeft(int p);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
 extern void BOX2_UI_ToggleSlotPair(char *,int);
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
@@ -63,11 +63,11 @@ extern u32 func_02007F1C(u8 *base, u16 id, u16 qty, u16 d);
 extern void BOX2_SEQ_SetCursorDraw(char **p, int flag);
 #define WORK (*(char **)(p+0x2c))
 #define ITEM (*(unsigned short *)(p+0x10))
-extern void BOX2_SEQ_StopRightBar(int p);
+extern void BOX2_SEQ_PutPartyRight(int p);
 extern void CURSOR_MOVE_ClearSkipBit(struct Sound *obj, u32 idx);
 extern void BOX2_SEQ_SwapSlotActors(char *,unsigned);
 extern void BOX2_MAIN_SceneMoveCursor(unsigned char *);
-extern void BOX2_SEQ_SetSlotDimB(char **p, int i);
+extern void BOX2_SEQ_SetOutlinePriority(char **p, int i);
 extern void BOX2_SEQ_MoveCursorActor(char *p, unsigned i);
 int BOX2_SEQ_StatePmVoiceOpenD(unsigned char *p)
 {
@@ -80,17 +80,17 @@ int BOX2_SEQ_StatePmVoiceOpenD(unsigned char *p)
         BOX2_SEQ_DrawFrameList(p,data_021EF918,4);
         BOX2_UI_PutListFrames(*(struct WinMgr **)(WORK+0x74)); BOX2_SEQ_PrintPrompt(p,p[0x16],1,0x18);
         BOX2_SEQ_SetSlotActors((char *)p,1,1); BOX2_UI_ToggleSlotPair(WORK,0);
-        BOX2_UI_MoveCursor((char **)p,0xe,0xa); BOX2_SEQ_StopLeftBar((int)p); BOX2_SEQ_RefreshCursorSlot((char *)p); return 0x27;
+        BOX2_UI_MoveCursor((char **)p,0xe,0xa); BOX2_SEQ_PutPartyLeft((int)p); BOX2_SEQ_RefreshCursorSlot((char *)p); return 0x27;
     case 4:
-        BOX2_SEQ_StopRightBar((int)p); BOX2_UI_MoveCursor((char **)p,6,p[0x16]);
+        BOX2_SEQ_PutPartyRight((int)p); BOX2_UI_MoveCursor((char **)p,6,p[0x16]);
         CURSOR_MOVE_ClearSkipBit(*(void **)(WORK+0x70),0x27);
         p[0x16]=0xff; return 0x20;
     case 5:
-        BOX2_SEQ_StopRightBar((int)p);
+        BOX2_SEQ_PutPartyRight((int)p);
         if(p[0x16]<0x1e && p[0x14]!=p[0x17])
             BOX2_SEQ_ShowSlotIcon(p,p[0x17],p[0x16],*(unsigned char *)(WORK+0x3df6));
         else BOX2_SEQ_SwapSlotActors(WORK,p[0x16]);
-        BOX2_MAIN_SceneMoveCursor(p); BOX2_SEQ_SetSlotDimB((char **)p,0x24);
+        BOX2_MAIN_SceneMoveCursor(p); BOX2_SEQ_SetOutlinePriority((char **)p,0x24);
         BOX2_UI_MoveCursor((char **)p,6,p[0x1d]); CURSOR_MOVE_ClearSkipBit(*(void **)(WORK+0x70),0x27);
         BOX2_SEQ_MoveCursorActor((char *)p,0x24); return 0x20;
     }

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BOX2_SEQ_HidePartialSlots",
+   "name": "BOX2_SEQ_PlacePartyIconsLeftLow",
    "address": "0x021EC5A0",
    "kind": "game",
    "region": "ov170",

@@ -79,7 +79,7 @@ FldParticle *FLD_PARTICLE_Create(u32 heapId)
 }
 
 /*
- * Creates the effect instance and sets its two scale parameters.
+ * Creates the particle system and sets the near and far limits of its camera.
  */
 struct ParticleSys *FLD_PARTICLE_CreateEffect(FldParticle *particle)
 {

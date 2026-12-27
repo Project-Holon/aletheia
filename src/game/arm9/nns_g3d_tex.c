@@ -292,7 +292,7 @@ u32 NNSi_G3dAnmObjUnlink(NNSG3dAnmObj **head, NNSG3dAnmObj *target)
 
 /*
  * NNS_G3dRenderObjRemoveAnmObj: try the material, joint and visibility lists
- * in turn and set the RECORD flag if one of them held the node. The three
+ * in turn and set NNS_G3D_RENDEROBJ_FLAG_RESET_ANMEXIST if one of them held the node. The three
  * guards must nest so the three success paths share one flag store.
  */
 void NNS_G3dRenderObjRemoveAnmObj(NNSG3dRenderObj *rndObj, NNSG3dAnmObj *anmObj)

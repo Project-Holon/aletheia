@@ -577,8 +577,8 @@ void CROWD_UpdateSpawns(CrowdConfig *config, CrowdWork *work, int timeZone)
 }
 
 /*
- * Put a person on the entry edge of the area, stagger steps back along the
- * walking direction; skipped when the entry tile is occupied. One person in
+ * Put a person on the entry edge of the area, stagger steps ahead in the
+ * walking direction (the way left is length - stagger); skipped when the entry tile is occupied. One person in
  * ten (when none is ahead of it) is player-aware.
  *
  * Levers, each measured: CROWD_StartPerson's u16 parameters (its own file) put

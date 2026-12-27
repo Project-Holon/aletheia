@@ -1,5 +1,5 @@
 /*
- * function: BOX2_UI_GetPartySlotPoint
+ * function: BOX2_UI_GetBoxSlotPoint
  * address:  0x021EF180
  * packet:   pkt_021DC9A0
  * region:   ov170
@@ -19,7 +19,7 @@
 
 
 extern int BOX2_UI_HitTablePoint(const char *p, unsigned n, int a, int b);
-int BOX2_UI_GetPartySlotPoint(int a, int b)
+int BOX2_UI_GetBoxSlotPoint(int a, int b)
 {
     return BOX2_UI_HitTablePoint((char *)0x021F0DCC, 0x1e, a, b);
 }

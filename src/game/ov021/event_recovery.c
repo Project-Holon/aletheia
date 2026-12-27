@@ -418,7 +418,7 @@ GameEvent *EVENT_RECOVERY_CreatePartyEvent(GameSystem *gameSystem, GameEvent *pa
 
 /*
  * Party recovery event: places a ball every RECOVERY_PARTY_SPAWN_INTERVAL
- * frames, then starts the finish mode on the balls and the machine node,
+ * frames, then starts the active mode on the balls (EVENT_RECOVERY_ActivateParty),
  * waits for the machine animation and ends.
  */
 int EVENT_RECOVERY_RunParty(struct GameEvent *event, int *seq, void *eventWork)

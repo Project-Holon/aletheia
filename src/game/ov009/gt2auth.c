@@ -67,7 +67,7 @@ int gti2VerifyChallenge(unsigned char *buffer)
 /*
  * sdk:      gti2GetChallenge (gt2auth.o)
  *
- * Fills a 32-byte GT2 challenge: two PRNG seeds, 33 + rand() % 93 per byte and
+ * Fills a 32-byte GT2 challenge: one PRNG seed (the current time), 33 + rand() % 93 per byte and
  * the odd/even parity fix-up driven by the vendor CALCULATEODDMODE macro.
  *
  * Verified with:

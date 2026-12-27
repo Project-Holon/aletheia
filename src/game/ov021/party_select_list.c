@@ -100,7 +100,7 @@ struct ClactActor;
 
 /*
  * Party selection list (0xC4 bytes, allocated by PARTY_SELECT_LIST_Create).
- * Shows one or two parties side by side, a text window and a two-entry menu.
+ * Shows one or two parties, a text window and a three-entry menu.
  * The mon icon actors (0x1C) and the status icon actors (0x4C) are indexed
  * [side][slot].
  */

@@ -395,7 +395,7 @@ struct CtvtComm *CTVT_COMM_Create(void *work, u16 heapId)
     ((CtvtComm *)comm)->prevMemberCount = 1;
     for (slot = 0; slot < 3; slot++)
         for (digit = 0; digit < 6; digit++)
-            ((CtvtComm *)comm)->peerName[slot * 6 + digit] = 0xff;
+            ((CtvtComm *)comm)->peerMac[slot * 6 + digit] = 0xff;
     ((CtvtComm *)comm)->flags.netIdle = COMM_TVT_SYS_IsNetIdle();
     ((CtvtComm *)comm)->flags.nameMatchActive = 0;
     MYSTATUS_Copy((struct MyStatus *)(GAME_DATA_GetMyStatus((void *)(COMM_TVT_SYS_GetLaunchParams(work)->gameData))), (struct MyStatus *)(((CtvtComm *)comm)->peerStatus));
@@ -526,7 +526,7 @@ void CTVT_COMM_Main(void *work, char *comm)
         if (((CtvtComm *)comm)->slotTimer == 0) {
             for (slot = 0; slot < 3; slot++)
                 for (digit = 0; digit < 6; digit++)
-                    ((CtvtComm *)comm)->peerName[slot * 6 + digit] = 0xff;
+                    ((CtvtComm *)comm)->peerMac[slot * 6 + digit] = 0xff;
             ((CtvtComm *)comm)->flags.nameMatchActive = 0;
         }
     }

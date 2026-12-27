@@ -97,7 +97,7 @@ void ENCEFF_StepBlockFlip(EncEffGridWork *work)
 /*
  * Cell callback of the block flip: the cell turns one full turn about its Y
  * axis (phase 0), then half a turn more (phase 1) to show its back, then is
- * done. Angles are 16 bit angles << 4.
+ * done. 0x10000 is a full turn.
  */
 int ENCEFF_StepFlipCell(EncEffGridCell *cell)
 {

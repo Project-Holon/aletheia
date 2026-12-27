@@ -1,5 +1,5 @@
 /*
- * function: BOX2_UI_HideSlots678
+ * function: BOX2_UI_HideActors678
  * address:  0x021EE0FC
  * packet:   pkt_021DC9A0
  * region:   ov170
@@ -18,7 +18,7 @@
 
 
 extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
-void BOX2_UI_HideSlots678(char *p)
+void BOX2_UI_HideActors678(char *p)
 {
     BOX2_SEQ_SetActorDrawEnable((char *)(((struct Obj09226 *)p)->f2C), 6, 0);
     BOX2_SEQ_SetActorDrawEnable((char *)(((struct Obj09226 *)p)->f2C), 7, 0);

@@ -22,7 +22,7 @@
  *   BOX2_SEQ_SetSlotActorMode 0x021ECB60 thumb ov170
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_ReturnAfterClear 0x021E8F50 thumb ov170
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb ov170
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb ov170
  *   BOX2_SEQ_SetActorAffineMode 0x021ED108 thumb ov170
  *   BOX2_SEQ_SetActorAnimSeq 0x021EBFA8 thumb ov170
  */
@@ -39,7 +39,7 @@ extern unsigned FILE_UTIL_IsMailItem(u16);
 extern void BOX2_SEQ_SetSlotActorMode(char *p, int i, int f);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
 extern int BOX2_SEQ_ReturnAfterClear(char *p, int v);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_SetActorAffineMode(char *p, int on);
 extern void BOX2_SEQ_SetActorAnimSeq(char *p, int i, int v);
 int BOX2_SEQ_StateMoveItemC(u8 *p)
@@ -85,7 +85,7 @@ int BOX2_SEQ_StateMoveItemC(u8 *p)
     }
     BOX2_SEQ_SetSlotActorMode((char *)W(p), pair[0], 0);
     BOX2_SEQ_SetSlotActorMode((char *)W(p), p[22], 1);
-    BOX2_SEQ_SetSlotDim((char **)p, 0);
+    BOX2_SEQ_ShowIconOutline((char **)p, 0);
     BOX2_SEQ_SetActorAffineMode((char *)W(p), 1);
     BOX2_SEQ_SetActorAnimSeq((char *)W(p), 10, 2);
     return 73;

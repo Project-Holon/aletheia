@@ -104,7 +104,7 @@ struct RotomFormMoves {
 
 #include "poke_personal_types.h"
 
-/* Cache of the last personal data record fetched (poke_regulation.c). */
+/* Cache of the last personal data record fetched (gPersonalCache, used only here). */
 struct PersonalCache {
     u16 form;
     u16 species;

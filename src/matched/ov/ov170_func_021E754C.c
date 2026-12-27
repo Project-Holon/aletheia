@@ -10,7 +10,7 @@
  * symbols:
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_SetSlotActorMode 0x021ECB60 thumb ov170
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb ov170
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb ov170
  *   BOX2_SEQ_SetActorAffineMode 0x021ED108 thumb ov170
  *   BOX2_SEQ_SetActorAnimSeq 0x021EBFA8 thumb ov170
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
@@ -22,7 +22,7 @@
  */
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
 extern void BOX2_SEQ_SetSlotActorMode(char *w, int i, int f);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_SetActorAffineMode(char *w, int on);
 extern void BOX2_SEQ_SetActorAnimSeq(char *w, int i, int v);
 typedef unsigned int   u32;
@@ -43,7 +43,7 @@ int BOX2_SEQ_StateMoveItemD(unsigned char *p)
     case 0:
         GFL_USE_PlaySeDefaultVolume(0x667);
         BOX2_SEQ_SetSlotActorMode(WORK(p), **(unsigned short **)(WORK(p) + 0x60), 0);
-        BOX2_SEQ_SetSlotDim((char **)p, 0);
+        BOX2_SEQ_ShowIconOutline((char **)p, 0);
         BOX2_SEQ_SetActorAffineMode(WORK(p), 1);
         BOX2_SEQ_SetActorAnimSeq(WORK(p), 10, 2);
         CURSOR_MOVE_SetCurrent(*(void **)(WORK(p) + 0x70), p[0x16] - 0x1E);

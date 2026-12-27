@@ -175,7 +175,7 @@ void FLDEFF_RIPPLE_Start(FieldEffectSys *fieldEffect, int gridX, int gridZ, fx32
     FIELD_EFFECT_AddObject(fieldEffect, (struct FieldEffectObjFuncs *)sRippleFuncs, 0, 0, &param, 0);
 }
 
-/* Ripple effect (fldeff_ripple.c): callbacks of its field effect object. */
+/* Init: makes the billboard entry of the ripple and starts its commands. */
 void FLDEFF_RIPPLE_InitObj(FieldEffectObj *obj, RippleObjWork *work)
 {
     RippleStartParam *param = (RippleStartParam *)FIELD_EFFECT_GetObjectParam(obj);

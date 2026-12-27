@@ -8,7 +8,7 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb ov170
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb ov170
  *   BOX2_SEQ_HideWindowObject 0x021EBA70 thumb ov170
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb ov170
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
@@ -21,7 +21,7 @@
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb ov170
  */
 #define WORK(p) (*(char **)((p)+0x2C))
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_HideWindowObject(char *,int);
 extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern void BOX2_UI_ToggleSlotPair(char *,int);
@@ -36,7 +36,7 @@ extern int BOX2_SEQ_ReturnAfterClear(char *p, int v);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowMoving(char *p);
 int BOX2_SEQ_StateUseItemDone(unsigned char *p) {
- BOX2_SEQ_SetSlotDim((char **)p,1); BOX2_SEQ_HideWindowObject(WORK(p),0x18); BOX2_MAIN_RefreshCursorBox((char *)p);
+ BOX2_SEQ_ShowIconOutline((char **)p,1); BOX2_SEQ_HideWindowObject(WORK(p),0x18); BOX2_MAIN_RefreshCursorBox((char *)p);
  if(p[0x16]<0x1E) { BOX2_UI_ToggleSlotPair(WORK(p),1); BOX2_SEQ_SetSlotActors((char *)p,1,0); }
  else BOX2_SEQ_SetSlotActors((char *)p,2,0);
  if(func_020355C4()==1) CURSOR_MOVE_SetState(*(void **)(WORK(p)+0x70),0);

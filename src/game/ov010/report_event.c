@@ -659,7 +659,8 @@ void REPORT_EVENT_EndAvatarAnim(ReportEventWork *w)
     }
 }
 
-/* Returns 1 once the avatar request has finished (or there is no avatar to wait for). */
+/* Returns 1 once the form change of the player has finished, or at once on or
+ * under water (FIELD_PLAYER_CheckNotWaterForm 0). */
 int REPORT_EVENT_IsAvatarRequestDone(ReportEventWork *w)
 {
     FieldAvatar *avatar;
@@ -673,8 +674,8 @@ int REPORT_EVENT_IsAvatarRequestDone(ReportEventWork *w)
 }
 
 /*
- * The overlay's own status call takes the arm9 handle; anything but one
- * reads as failure.
+ * Whether the animation of the player is paused (FIELD_PLAYER_CheckAnimePaused);
+ * 1 on or under water.
  */
 int REPORT_EVENT_IsAvatarReady(ReportEventWork *w)
 {

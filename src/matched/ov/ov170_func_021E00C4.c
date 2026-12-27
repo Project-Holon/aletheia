@@ -16,7 +16,7 @@
  *   BG_SYS_ChangeScroll 0x02041EE4 arm
  *   BOX2_SEQ_ShiftSlotIcons 0x021EC804 thumb
  *   BOX2_UI_ShiftSlotOams 0x021EE26C thumb
- *   BOX2_UI_UpdateListPacks 0x021EF5C4 thumb
+ *   BOX2_UI_StepListMove 0x021EF5C4 thumb
  */
 #include "../include/Obj00000.h"
 #include "../include/Obj23868.h"
@@ -32,7 +32,7 @@ extern void BOX2_UI_UpdateCurrentBoxMarker(unsigned char *p);
 extern void BG_SYS_ChangeScroll(unsigned index, unsigned a, unsigned b);
 extern void BOX2_SEQ_ShiftSlotIcons(char **p, short dx);
 extern void BOX2_UI_ShiftSlotOams(char *p, int d);
-extern int BOX2_UI_UpdateListPacks(struct WinMgr *mgr);
+extern int BOX2_UI_StepListMove(struct WinMgr *mgr);
 
 int BOX2_MAIN_StepScrollToPrevBox(char *p)
 {
@@ -46,7 +46,7 @@ int BOX2_MAIN_StepScrollToPrevBox(char *p)
     BG_SYS_ChangeScroll(3, 2, 8);
     BOX2_SEQ_ShiftSlotIcons((char **)p, 8);
     BOX2_UI_ShiftSlotOams(*(char * *)&((struct Obj00000 *)p)->f2C, 8);
-    BOX2_UI_UpdateListPacks(*(struct WinMgr * *)&((struct Obj23871 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f74);
+    BOX2_UI_StepListMove(*(struct WinMgr * *)&((struct Obj23871 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f74);
     (((struct Obj23872 *)(*(char * *)&((struct Obj00000 *)p)->f2C))->f66)++;
     return 1;
 }

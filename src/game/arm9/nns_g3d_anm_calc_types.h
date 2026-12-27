@@ -44,7 +44,7 @@ typedef struct NNSG3dSbcNodeDesc {
 #define NNS_G3D_SBC_NODEDESC_FLAG_PARENT_SCALE 0x01
 #define NNS_G3D_SBC_NODEDESC_FLAG_STORE_SCALE  0x02
 
-/* Dictionary header; entries start at ofsEntry (u16 sizeUnit, u16 ofsName, units). */
+/* One node of the name search tree of a dictionary. */
 typedef struct NNSG3dResDictTreeNode {
     u8 refBit;
     u8 idxLeft;
@@ -477,7 +477,8 @@ typedef struct NNSG3dResTexPatAnmFV {
     u8  idPltt;
 } NNSG3dResTexPatAnmFV;
 
-/* Texture block of a texture resource (NSBTX), 0x40 bytes before the texture dictionary. */
+/* Texture block of a texture resource (NSBTX); the texture dictionary starts 0x34
+ * bytes after it (NNSG3dResTex: texInfo, tex4x4Info, plttInfo, dictTex). */
 typedef struct NNSG3dResTexInfo {
     u32 vramKey;
     u16 sizeTex;

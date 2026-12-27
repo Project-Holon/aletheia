@@ -10,8 +10,8 @@
  * status:   EXACT
  *
  * symbols:
- *   BOX2_UI_OpenListPack  0x021EF57C  thumb  ov170
- *   BOX2_SEQ_SetSlotDim  0x021ED6E4  thumb  ov170
+ *   BOX2_UI_SlideListOut  0x021EF57C  thumb  ov170
+ *   BOX2_SEQ_ShowIconOutline  0x021ED6E4  thumb  ov170
  *   BOX2_SEQ_ShowWindowObject  0x021EBA5C  thumb  ov170
  *   BOX2_MAIN_RefreshCursorBox  0x021DD14C  thumb  ov170
  *   BOX2_UI_ShowWindowA  0x021EF670  thumb  ov170
@@ -25,8 +25,8 @@
 
 
 struct WinMgr;
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_ShowWindowObject(char *p, int i);
 extern void BOX2_MAIN_RefreshCursorBox(char *);
 extern void BOX2_UI_ShowWindowA(char *p);
@@ -35,8 +35,8 @@ extern int BOX2_SEQ_SetState(char *, int);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 void BOX2_SEQ_SetBox2UiD(char *p)
 {
-    BOX2_UI_OpenListPack(*(struct WinMgr **)(*(int *)&((struct Obj00000 *)p)->f2C + 0x74));
-    BOX2_SEQ_SetSlotDim((char **)p, 0);
+    BOX2_UI_SlideListOut(*(struct WinMgr **)(*(int *)&((struct Obj00000 *)p)->f2C + 0x74));
+    BOX2_SEQ_ShowIconOutline((char **)p, 0);
     BOX2_SEQ_ShowWindowObject((char *)(*(int *)&((struct Obj00000 *)p)->f2C), 0x18);
     BOX2_MAIN_RefreshCursorBox(p);
     BOX2_UI_ShowWindowB((char *)(*(int *)&((struct Obj00000 *)p)->f2C));

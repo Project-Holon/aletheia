@@ -148,8 +148,8 @@ u32 RECORD_SetCounter(struct RecordBlock *record, int index, u32 value)
 
 /*
  * The ceiling of counter `index`.  RECORD_CeilingRowTable maps a counter to a row of the
- * ceiling table RECORD_CeilingTable (999999999, 999999, 65535, 9999, 999, 6); an index
- * of 0xA7 or more, or a row of 6 or more, has no ceiling and gives 0.
+ * ceiling table RECORD_CeilingTable (999999999, 999999, 65535, 9999, 999, 6).  The index
+ * is not checked: a row of 0xA7 or more, or of 6 or more, has no ceiling and gives 0.
  */
 int RECORD_GetCeiling(int index)
 {

@@ -15,7 +15,7 @@
  *   BOX2_SEQ_DrawFrameList 0x021EB988 thumb
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb
- *   BOX2_UI_CloseListPack 0x021EF534 thumb
+ *   BOX2_UI_SlideListIn 0x021EF534 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb
@@ -40,7 +40,7 @@ extern void BOX2_SEQ_ShowWindowObject(char *w, int v);
 extern void BOX2_SEQ_DrawFrameList(unsigned char *p, const void *e, unsigned n);
 extern void BOX2_UI_ToggleSlotPair(char *w, int a);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
-extern void BOX2_UI_CloseListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListIn(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowMoving(char *p);
 extern void BOX2_SEQ_SetCursorDraw(char **p, int flag);
@@ -103,7 +103,7 @@ int BOX2_SEQ_StateItemMenu(unsigned char *p)
                 }
             }
         }
-        BOX2_UI_CloseListPack(MGR(p));
+        BOX2_UI_SlideListIn(MGR(p));
         STEP(p)++;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0xE);
     case 1:

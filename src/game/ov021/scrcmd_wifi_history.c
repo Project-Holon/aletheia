@@ -437,7 +437,7 @@ int SCRCMD_GetPartnerGreetingMessageFromScript(struct ScriptVm *vm, struct Scrcm
     return 0;
 }
 
-/* Script command: stores 1 when the player's nation value is set. */
+/* Script command: stores 1 when the player's country is set (MYSTATUS_GetNation). */
 int SCRCMD_HasPlayerNation(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
     u16 *resultVar = SCRIPT_WORK_ReadWorkPointer(vm, cmdWork);

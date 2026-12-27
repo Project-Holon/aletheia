@@ -421,7 +421,7 @@ void PDWACC_MESSAGE_FormatNumber(int value, void *buf)
 }
 #endif
 
-/* Shows the account code of value in the BG 1 code window with its label below. */
+/* Shows the account code of value in the BG 1 code window (y 8) with its label above it (y 3). */
 void PDWACC_MESSAGE_PrintNumberWindows(PdwaccMessageWork *work, int value, int unused)
 {
     void *win;

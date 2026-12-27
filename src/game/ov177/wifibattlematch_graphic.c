@@ -258,8 +258,8 @@ void WIFIBATTLEMATCH_GRAPHIC_TickDisplay(int *unused)
 }
 
 /*
- * Bring up the graphics object: clear four words, submit the table and
- *   latch the 0x80-byte handle.
+ * Bring up the graphics object: clear it, start CLACT and create a unit
+ *   for 0x80 actors.
  */
 void WIFIBATTLEMATCH_GRAPHIC_InitClact(struct WifibattlematchClact *p, struct DispVramCfg *b, int c)
 {

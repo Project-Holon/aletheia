@@ -2398,7 +2398,8 @@ void FIELD_MSGBG_InitBgOneLayer(FieldMsgBg *msgBg)
     msgBg->windowKind = FIELD_MSGBG_PALETTE_SYSTEM;
 }
 
-/* Task callback: once the transition is over, uploads the balloon graphics and ends itself. */
+/* Task callback: once the card interrupt is off (GFL_USE_IsCardIrqEnabled 0), uploads the
+ * balloon graphics and ends itself. */
 void FIELD_MSGBG_VblankTalkSysTask(struct TcbTask *task, void *arg)
 {
     FieldMsgBg *msgBg = arg;
@@ -2580,7 +2581,8 @@ u32 FIELD_MSGBG_KeyWaitGetCharWait(FieldMsgKeyWait *keyWait)
     return MSG_SPEED_GetWait();
 }
 
-/* Returns 1 when A or B is pressed after one of them was held since the stream started. */
+/* Returns 1 while A or B is held, once one of them has been pressed since the stream
+ * started.  Never in auto mode. */
 int FIELD_MSGBG_KeyWaitCheckSkip(FieldMsgKeyWait *keyWait)
 {
     u32 held = KEY_GetTrg();
@@ -2595,7 +2597,7 @@ int FIELD_MSGBG_KeyWaitCheckSkip(FieldMsgKeyWait *keyWait)
     return 0;
 }
 
-/* Returns 1 when the message may advance: after a delay in auto mode, on A or B held otherwise. */
+/* Returns 1 when the message may advance: after a delay in auto mode, else when A or B is pressed. */
 int FIELD_MSGBG_KeyWaitCheckAdvance(FieldMsgKeyWait *keyWait, u32 streamState)
 {
     int held = KEY_GetTrg();

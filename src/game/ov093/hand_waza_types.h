@@ -281,7 +281,7 @@ struct BtlServerFlow;
 
 #define BTL_FAIL_REASON_ASLEEP 2
 
-#define BTL_FAIL_REASON_MOVE_FAILED 0x1a
+#define BTL_FAIL_REASON_MOVE_FAILED 0x1a /* the general "it failed" */
 
 #define BTL_SEMI_INVULNERABLE_UNDERWATER 4
 
@@ -317,7 +317,7 @@ struct BtlServerFlow;
 #define HANDEX_KIND_SET_COUNTER 0x26
 
 
-/* The record applies only if the previous record had an effect (guess). */
+/* The record applies only if the previous record had an effect (BtlCmd.afterSuccess). */
 #define HANDEX_FLAG_AFTER_SUCCESS (1u << 24)
 
 /* Kind 0x2b: make a Pokemon flinch with a chance in percent. */
@@ -921,10 +921,7 @@ struct HandExAddFieldEffect {
 
 #define BTL_CONT_FLAG_BATON_PASS 0xe
 
-/* Turn flag that Protect style moves set; cleared by kind 0x16. */
-
-
-/* Status ids (guesses) used by Rapid Spin, Teleport and Magnet Rise. */
+/* Status ids used by Rapid Spin, Teleport and Magnet Rise. */
 
 #define BTL_SICK_LEECH_SEED 0x12
 
@@ -1231,7 +1228,7 @@ struct HandWazaCmdTurnOrder {
     BtlStrParam message;
 };
 
-/* Kind 0x30: tell the flow that a move of this factor was used (Round). */
+/* Kind 0x30: move up the Pokemon that chose this move (Round, ProcHandExPromoteActionsByMove). */
 struct HandWazaCmdPromoteByMove {
     u32 header;
     u16 factorKey;

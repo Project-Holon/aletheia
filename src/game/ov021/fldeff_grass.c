@@ -360,7 +360,8 @@ void FLDEFF_GRASS_Update(FieldEffectObj *effect, GrassWork *work)
 /* Grass effect draw: empty, the billboard system draws the grass. */
 void FLDEFF_GRASS_Draw(void) {}
 
-/* Returns 1 when the model stands on the tile of the effect, or just left it while still moving off. */
+/* Returns 1 when the model stands on the tile of the effect.  For grass that does not
+ * end on leaving, also when the model has just left the tile upwards (move direction 0). */
 int FLDEFF_GRASS_IsModelOnTile(GrassWork *work)
 {
     Mmdl *mmdl = work->param.mmdl;

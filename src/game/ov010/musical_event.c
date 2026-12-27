@@ -1188,7 +1188,7 @@ int MUSICAL_EVENT_RunEnterSequence(void *event, MusicalEventWork *work)
 }
 
 /*
- * Spawns the effect object (id 0x4E) at the position of the local slot.
+ * Calls a warp event to zone 0x4E, at the seat of the local slot.
  */
 void MUSICAL_EVENT_CallWarpToSeat(void *event, MusicalEventWork *work)
 {
@@ -1202,8 +1202,8 @@ void MUSICAL_EVENT_CallWarpToSeat(void *event, MusicalEventWork *work)
 }
 
 /*
- * Spawns the effect object (id 0x4D) at the exit position (one position for
- * a wireless show, one for a local show). The call result goes through a
+ * Calls a warp event to zone 0x4D, at the exit (one position for a wireless
+ * show, one for a local show). The call result goes through a
  * local so both arms share one GAME_EVENT_CallEvent call (calling it in each arm
  * keeps event in r6).
  */

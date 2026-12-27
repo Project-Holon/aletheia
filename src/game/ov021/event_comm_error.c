@@ -129,9 +129,9 @@ GameEvent *EVENT_COMM_ERROR_Create(GameSystem *gameSystem, FieldMap *fieldMap)
 }
 
 /*
- * Comm error event: pauses the move models, shows the error through the
- * sub proc (or shuts the comm down when the comm is not in the intrude
- * state), and resumes the move models when the field map is ready again.
+ * Comm error event: pauses the move models, shuts the comm down when the last
+ * comm kind was 2 and the intrude count is not 1 (else shows the error
+ * through the sub proc), and resumes the move models when the field map is ready again.
  */
 int EVENT_COMM_ERROR_Run(struct GameEvent *event, int *seq, void *work)
 {

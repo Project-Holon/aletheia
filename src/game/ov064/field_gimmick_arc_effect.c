@@ -203,7 +203,8 @@ int FIELD_GIMMICK_ARC_EFFECT_PlayerEffectEvent(struct GameEvent *event, int *seq
     return frame >= lastFrame;
 }
 
-/* Starts the arc effect: the arc model flies from startPos to endPos in frameCount frames, rising by arcHeight at the middle. */
+/* Creates the arc effect event: the arc model flies from startPos to endPos in frameCount frames,
+ * arcHeight / 2 high at the middle. */
 struct GameEvent *FIELD_GIMMICK_ARC_EFFECT_StartArcEffect(void *gameSystem, const VecFx32 *startPos, const VecFx32 *endPos, int arcHeight, int frameCount)
 {
     int animeIdx;

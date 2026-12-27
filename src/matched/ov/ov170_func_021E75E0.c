@@ -35,11 +35,11 @@
  *   BOX2_MAIN_SceneWaitScroll 0x021E070C thumb
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb
  *   BOX2_SEQ_DrawFrameList 0x021EB988 thumb
- *   BOX2_UI_OpenListPack 0x021EF57C thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb
- *   BOX2_UI_CloseListPack 0x021EF534 thumb
+ *   BOX2_UI_SlideListIn 0x021EF534 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb
  *   d_021EF8EC 0x021EF8EC data a1
  */
@@ -101,11 +101,11 @@ extern int BOX2_MAIN_SceneWaitScroll(char *p);
 extern int BOX2_MAIN_IsWindowMoving(char *p);
 extern void BOX2_SEQ_DrawFrameList(Obj *p, const void *e, unsigned n);
 extern const unsigned char d_021EF8EC[];
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_ShowWindowObject(char *w, int v);
 extern void BOX2_MAIN_RefreshCursorBox(char *p);
-extern void BOX2_UI_CloseListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListIn(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 
 int BOX2_SEQ_StateCursorMoveC(Obj *p)
@@ -197,14 +197,14 @@ int BOX2_SEQ_StateCursorMoveC(Obj *p)
             if (BOX2_UI_IsListOpen(MGR(p)) == 1)
                 return BOX2_SEQ_StatePushSlot((char *)p);
             BOX2_UI_MoveCursorBetweenIcons(p->work, 0x22, r);
-            BOX2_UI_CloseListPack(MGR(p));
+            BOX2_UI_SlideListIn(MGR(p));
             return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_SceneWaitScroll, BOX2_SEQ_SetState((char *)p, 0x4C));
         }
         GFL_USE_PlaySeDefaultVolume(0x548);
         BOX2_MAIN_RefreshCurrentBoxMonInfo((char *)p, r);
         if (BOX2_UI_IsListOpen(MGR(p)) == 1) {
-            BOX2_UI_OpenListPack(MGR(p));
-            BOX2_SEQ_SetSlotDim((char **)p, 0);
+            BOX2_UI_SlideListOut(MGR(p));
+            BOX2_SEQ_ShowIconOutline((char **)p, 0);
             BOX2_SEQ_ShowWindowObject(p->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((char *)p);
             return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x4B);

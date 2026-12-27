@@ -128,7 +128,7 @@ typedef struct DwcRapHeap {
     void *subMem;                       /* 0x0C its backing block */
     u32 subOwnerId;                     /* 0x10 owner id the secondary heap serves */
     u32 subLiveBlocks;                  /* 0x14 live blocks in the secondary heap */
-    u32 subMinRequest;                  /* 0x18 smallest request that is not served from it */
+    u32 subMinRequest;                  /* 0x18 a request must be larger than this to be served from it */
     u32 allocFailed;                    /* 0x1C set when an allocation failed */
     u16 tag;                            /* 0x20 */
 } DwcRapHeap;

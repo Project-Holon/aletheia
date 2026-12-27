@@ -50,7 +50,7 @@
 
 struct G3dResource;
 
-/* 4x4 projection matrix as read back from the geometry engine. */
+/* The 4x4 projection matrix that the billboards are drawn with (g_DefaultProjectionMtx). */
 typedef struct ProjectionMtx {
     fx32 xScale;
     fx32 xRowRest[3];

@@ -1,5 +1,5 @@
 /*
- * function: BOX2_MAIN_HideSlots
+ * function: BOX2_MAIN_HideSummaryMarkIcons
  * address:  0x021DF128
  * packet:   pkt_021DC9A0
  * region:   ov170
@@ -18,7 +18,7 @@
 
 
 extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
-void BOX2_MAIN_HideSlots(int p)
+void BOX2_MAIN_HideSummaryMarkIcons(int p)
 {
     unsigned i;
     for (i = 0; i < 6; i++)

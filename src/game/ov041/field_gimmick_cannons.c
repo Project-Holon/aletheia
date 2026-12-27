@@ -589,7 +589,7 @@ void FIELD_GIMMICK_CANNONS_ResetBounce(FieldGimmickCannonsBounce *bounce)
     bounce->tick = 0;
 }
 
-/* One step of the camera bounce: raise the camera eye a half unit, then lower it, twice. */
+/* One step of the camera bounce: raise the camera eye by 8.0 (0x8000), then lower it, twice. */
 void FIELD_GIMMICK_CANNONS_UpdateBounce(FieldGimmickCannonsBounce *bounce, struct FieldCamera *camera)
 {
     int step;

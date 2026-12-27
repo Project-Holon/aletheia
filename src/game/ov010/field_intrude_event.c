@@ -129,7 +129,7 @@ struct GameEvent *FIELD_INTRUDE_EVENT_CreateSymbolEntryEvent(struct GameSystem *
 
 int FIELD_INTRUDE_EVENT_SymbolEntryEventMain(struct GameEvent *event, int *state, void *work);
 
-/* Starts the intrude request event: sends requestType and reports 0 or 1 into *result. */
+/* Creates the intrude request event; the event sends requestType and reports 0 or 1 into *result. */
 struct GameEvent *FIELD_INTRUDE_EVENT_CreateIntrudeRequestEvent(struct GameSystem *gameSystem, u16 *result, int requestType)
 {
     struct GameEvent *event;

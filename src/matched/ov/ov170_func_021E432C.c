@@ -10,11 +10,11 @@
  * status: EXACT
  * symbols:
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb ov170
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb ov170
- *   BOX2_UI_OpenBar 0x021EF3A0 thumb ov170
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb ov170
+ *   BOX2_UI_LowerPartyFrame 0x021EF3A0 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
- *   BOX2_UI_SlideBarOut 0x021EF3EC thumb ov170
+ *   BOX2_UI_SlidePartyFrameLeft 0x021EF3EC thumb ov170
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb ov170
@@ -34,11 +34,11 @@ typedef unsigned int u32;
 #define W(p) (*(u8 **)((p) + 44))
 struct WinMgr;
 extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
-extern void BOX2_UI_OpenBar(struct WinMgr *mgr);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
+extern void BOX2_UI_LowerPartyFrame(struct WinMgr *mgr);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
 extern void BOX2_UI_ToggleSlotPair(char *p, int a);
-extern void BOX2_UI_SlideBarOut(struct WinMgr *mgr);
+extern void BOX2_UI_SlidePartyFrameLeft(struct WinMgr *mgr);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowBusy(u8 *);
@@ -57,14 +57,14 @@ int BOX2_SEQ_StateMoveClose(u8 *p)
     switch (*(u32 *)(W(p) + 0xa194)) {
     case 0:
         BOX2_SEQ_SetActorDrawEnable((char *)W(p), 4, 0);
-        BOX2_UI_DeleteSlotObjects((char *)p, 0, 0, 1);
+        BOX2_UI_SetActors678Mode((char *)p, 0, 0, 1);
         if (p[27] == 0) {
-            BOX2_UI_OpenBar(*(struct WinMgr **)(W(p) + 116));
+            BOX2_UI_LowerPartyFrame(*(struct WinMgr **)(W(p) + 116));
             *(u32 *)(W(p) + 0xa194) = 2;
         } else {
             BOX2_SEQ_SetSlotActors((char *)p, 1, 1);
             BOX2_UI_ToggleSlotPair((char *)W(p), 0);
-            BOX2_UI_SlideBarOut(*(struct WinMgr **)(W(p) + 116));
+            BOX2_UI_SlidePartyFrameLeft(*(struct WinMgr **)(W(p) + 116));
             *(u32 *)(W(p) + 0xa194) = 1;
         }
         GFL_USE_PlaySeDefaultVolume(0x669);

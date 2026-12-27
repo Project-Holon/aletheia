@@ -24,7 +24,7 @@ typedef struct TownMapClactInit {
     u32 word[7];
 } TownMapClactInit;
 
-/* One row of the town info table (member 0x56 of the town map archive). */
+/* One row of the town info table (file 0 of archive 0x56). */
 typedef struct TownMapInfoRow {
     u16 value[27];
 } TownMapInfoRow;

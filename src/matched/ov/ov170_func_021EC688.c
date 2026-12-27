@@ -1,5 +1,5 @@
 /*
- * function: BOX2_SEQ_HideSlotsC688
+ * function: BOX2_SEQ_PlacePartyIconsLeft
  * address: 0x021EC688
  * packet: pkt_ov170_021EC688
  * region: ov170
@@ -23,7 +23,7 @@ extern void BOX2_SEQ_AddActorSurfacePos(char *p, int i, int a, int b, unsigned s
 extern void BOX2_SEQ_SetSlotDrawPriority(char *, unsigned, int);
 extern void BOX2_SEQ_SetActorDrawEnable(char *, int, int);
 #define WORK(p) (*(char **)((p) + 0x2C))
-void BOX2_SEQ_HideSlotsC688(char *p)
+void BOX2_SEQ_PlacePartyIconsLeft(char *p)
 {
     unsigned n = POKEPARTY_GetCount(((struct Obj24010 *)(*(char * *)&((struct Obj24009 *)p)->f0))->f8);
     unsigned i;

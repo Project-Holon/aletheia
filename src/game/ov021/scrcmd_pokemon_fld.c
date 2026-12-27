@@ -913,7 +913,8 @@ int SCRCMD_POKEMON_FLD_CheckPartyFlagged(struct ScriptVm *vm, struct ScrcmdWork 
     return 0;
 }
 
-/* Script command: type of the signature move check of a party member (0xFFFF when it does not qualify). */
+/* Script command: the Hidden Power type of a party member (0xFFFF when there is no such
+ * member or it cannot learn the machine of item 0x151). */
 int SCRCMD_POKEMON_FLD_GetMonHiddenPowerType(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     u16 *typeOut;
@@ -934,7 +935,8 @@ int SCRCMD_POKEMON_FLD_GetMonHiddenPowerType(struct ScriptVm *vm, struct ScrcmdW
     return 0;
 }
 
-/* Script command: start a selection event with two script arguments and a result variable. */
+/* Script command: start the nickname event of a party member (operands: result variable,
+ * party index, mode). */
 int SCRCMD_POKEMON_FLD_StartNicknameEvent(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     void *scriptWork;
@@ -1062,7 +1064,7 @@ u32 SCRCMD_POKEMON_FLD_StartTradeEvent(struct ScriptVm *vm, struct ScrcmdWork *w
     return 1;
 }
 
-/* Script command: pick a random entry of bag pocket 2 and return its value (0 when the pocket is empty). */
+/* Script command: pick a random machine of bag pocket 2 and return its move (0 when the pocket is empty). */
 u32 SCRCMD_POKEMON_FLD_GetRandomMachineMove(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     u16 *valueOut = SCRIPT_WORK_ReadWorkPointer(vm, work);
@@ -1132,7 +1134,8 @@ int SCRCMD_POKEMON_FLD_RegisterStoredName(struct ScriptVm *vm, struct ScrcmdWork
 }
 
 /*
- * Script command: handling of the player's own Reshiram. Operation 0 checks
+ * Script command: handling of the player's own legend of the version
+ * (PM_VERSION_LEGEND_SPECIES). Operation 0 checks
  * that one is in the party, 1 moves it to the front of the party, 2 first
  * swaps the party member in the result variable with the one in the boxes.
  */
@@ -1161,7 +1164,8 @@ u32 SCRCMD_POKEMON_FLD_ControlLegendMon(struct ScriptVm *vm, struct ScrcmdWork *
 }
 
 /*
- * Swaps a party member with the player's boxed Reshiram (species 0x283). A
+ * Swaps a party member with the player's boxed version legend (PM_VERSION_LEGEND_SPECIES,
+ * Reshiram 0x283 in Black). A
  * held mail goes to the mailbox and Shaymin takes its Land Forme.
  */
 void SCRCMD_POKEMON_FLD_SwapPartyMonWithBoxedLegend(struct ScrcmdWork *work, int partySlot)
@@ -1249,7 +1253,7 @@ int SCRCMD_POKEMON_FLD_FindBoxedLegend(void *gameData, u16 species, u16 *boxOut,
     return 0;
 }
 
-/* Moves the player's own Reshiram of the party to the first party slot. */
+/* Moves the player's own version legend of the party to the first party slot. */
 void SCRCMD_POKEMON_FLD_MoveLegendToFront(struct ScrcmdWork *work)
 {
     void *gameData;
@@ -1264,7 +1268,7 @@ void SCRCMD_POKEMON_FLD_MoveLegendToFront(struct ScrcmdWork *work)
     }
 }
 
-/* Party index of the player's own Reshiram that is not an egg, or -1. */
+/* Party index of the player's own version legend (PM_VERSION_LEGEND_SPECIES) that is not an egg, or -1. */
 int SCRCMD_POKEMON_FLD_FindPartyLegend(void *gameData)
 {
     void *party = GAME_DATA_GetMyParty(gameData);
@@ -1298,7 +1302,7 @@ int SCRCMD_POKEMON_FLD_StartOv55SubProc(struct ScriptVm *vm, struct ScrcmdWork *
 }
 
 /*
- * Script command: look up the entry of the mystery data for the owner's
+ * Script command: find the entry of the IRC ranking save closest to the owner's
  * birthday and the date, and put its text in the word set.
  */
 u32 SCRCMD_POKEMON_FLD_RegisterBirthdayEntry(struct ScriptVm *vm, struct ScrcmdWork *work)
@@ -1791,7 +1795,8 @@ int SCRCMD_POKEMON_FLD_GetGiftFlagReceiveType(ScrcmdWork *work, struct GameData 
     return MYSTERY_GIFT_RECEIVE_FLAG;
 }
 
-/* Kind 3 prepareReceiveMessage: player name and the flag id as a number. */
+/* Kind 3 prepareReceiveMessage: player name and the text of the flag id from a message
+ * bank (WORDSET_SetSlotFromMsgA0). */
 int SCRCMD_POKEMON_FLD_PrepareGiftFlagMessage(struct WordSet *wordSet, MysteryGiftCard *card, ScrcmdWork *work)
 {
     struct GameData *gameData;
@@ -1950,7 +1955,8 @@ int SCRCMD_POKEMON_FLD_AddTableValueToMoney(struct ScriptVm *vm, ScrcmdWork *wor
     return 0;
 }
 
-/* Script command: return the gift of the given daily index (0 when out of range). */
+/* Script command: return the gift of the given daily index; an index out of range gives
+ * the gift of index 0. */
 int SCRCMD_POKEMON_FLD_GetDailyGift(void *core, void *work)
 {
     u32 index;

@@ -18,7 +18,7 @@
  * state machine; EVENT_PDC_RETURN_Init/EVENT_PDC_RETURN_Exit are its init and exit callbacks.
  *
  * note: case 1/2 bodies sit under `if (procResult != 1) { ... }` with
- *   `return 0;` after the block (late per-case epilogues); the nameConfirmed
+ *   `return 0;` after the block (late per-case epilogues); the wantsNickname
  *   test goes through an `ok` flag. Pool words 0xCF/0xC2 are the overlay ids
  *   ov207_id/ov194_id.
  *
@@ -93,17 +93,17 @@ struct ProcSys;
 /* proc work object of ov227 (0x38 bytes); one view for every access */
 typedef struct {
     struct NameInArgs *nameArgs;          /* 0x00 NAMEIN_SETUP args */
-    struct Strbuf *strbuf;            /* 0x04 STRBUF for the status text */
-    u32 resultFlag;        /* 0x08 0 or 1, pushed to the ov207 child */
+    struct Strbuf *strbuf;            /* 0x04 the player's name, then the nickname */
+    u32 alreadyCaught;     /* 0x08 1 when the species was already caught; the ov207 parameter starts here */
     struct PokemonParam *partyMon;          /* 0x0C the mon being returned */
     u32 nationalDex;       /* 0x10 ZUKAN_SAVE_IsNationalDexEnabled */
-    struct Strbuf *messageCopy;  /* 0x14 copy of partyFullMessage, never read */
+    struct Strbuf *messageCopy;  /* 0x14 second pointer to partyFullMessage, for the ov207 screen */
     void *boxManager;      /* 0x18 GAME_DATA_GetBoxManager */
-    u32 boxSlot;           /* 0x1C box slot */
+    u32 freeBox;           /* 0x1C box number for the ov207 screen */
     const struct GameData *gameData;          /* 0x20 the game data object */
-    u32 nameConfirmed;     /* 0x24 1 once NAMEIN_SETUP finished */
+    u32 wantsNickname;     /* 0x24 1 when the player wants a nickname; set by the ov207 screen */
     struct Strbuf *partyFullMessage;  /* 0x28 message shown when the party was full */
-    u32 boxSlotCandidate;  /* 0x2C box slot returned by BOX_SAVEDATA_FindFreeSlot */
+    u32 freeBoxFound;      /* 0x2C box number returned by BOX_SAVEDATA_FindFreeSlot */
     u16 heapId;            /* 0x30 0x8b */
     u16 pad32;             /* 0x32 padding, never read */
     struct ProcSys *procSys;           /* 0x34 PROCSYS_Create result */
@@ -173,7 +173,7 @@ int EVENT_PDC_RETURN_Init(struct ProcSys *procSys)
     work->strbuf = STRBUF_Create(0x20, 0x8b);
     work->nameArgs = 0;
     work->partyFullMessage = 0;
-    work->boxSlotCandidate = 0;
+    work->freeBoxFound = 0;
     work->heapId = 0x8b;
     work->procSys = PROCSYS_Create(work->heapId);
     return 1;
@@ -184,7 +184,7 @@ int EVENT_PDC_RETURN_Exit(struct ProcSys *procSys,void *b,void *c,char *p){Event
 u32 EVENT_PDC_RETURN_Step(u32 task, u32 *state, EventPdcReturnArgs *args, EventPdcReturnWork *work)
 {
     u32 procResult, placeNameId; uptr playerStatus, party, trainerRecord; void *boxManager; u32 nationalDex; uptr msgBank; void *tmp;
-    int partyCount, isNew, nameConfirmed;
+    int partyCount, isNew, wantsNickname;
 
     procResult = PROCSYS_Main((void *)work->procSys);
     if (procResult == 1) {
@@ -208,7 +208,7 @@ u32 EVENT_PDC_RETURN_Step(u32 task, u32 *state, EventPdcReturnArgs *args, EventP
                 a = BOX_SAVEDATA_GetCurrentBox(boxManager);
                 b = 0;
                 BOX_SAVEDATA_FindFreeSlot(boxManager, (int *)(&a), (int *)(&b));
-                work->boxSlotCandidate = a;
+                work->freeBoxFound = a;
                 msgBank = (uptr)MSGDATA_CreateFromArchive(0, 2, 0xea, 0x8b);
                 work->partyFullMessage = MSGDATA_AllocString((struct MsgBank *)msgBank, ZONEDATA_CheckEventFlag((void *)GAME_DATA_GetEventWork(args->gameData), (u32)0x96d) != 0 ? 0xb1 : 0xb0);
                 MSGDATA_Delete((struct MsgBank *)msgBank);
@@ -226,14 +226,14 @@ u32 EVENT_PDC_RETURN_Step(u32 task, u32 *state, EventPdcReturnArgs *args, EventP
             work->nationalDex = nationalDex;
             work->messageCopy = work->partyFullMessage;
             work->boxManager = boxManager;
-            work->boxSlot = work->boxSlotCandidate;
+            work->freeBox = work->freeBoxFound;
             work->gameData = args->gameData;
             if (isNew) {
-                work->resultFlag = 0;
+                work->alreadyCaught = 0;
             } else {
-                work->resultFlag = 1;
+                work->alreadyCaught = 1;
             }
-            PROCSYS_Push(work->procSys, (uptr)ov207_id, (const ProcData *)(0x0220BAB0), (void *)&work->resultFlag);
+            PROCSYS_Push(work->procSys, (uptr)ov207_id, (const ProcData *)(0x0220BAB0), (void *)&work->alreadyCaught);
             (*state)++;
             break;
         }
@@ -245,12 +245,12 @@ u32 EVENT_PDC_RETURN_Step(u32 task, u32 *state, EventPdcReturnArgs *args, EventP
     case 1:
         if (procResult != 1) {
         tmp = GAME_DATA_GetBoxManager(args->gameData);
-        nameConfirmed = 0;
-        if (work->nameConfirmed == 1) {
-            nameConfirmed = 1;
+        wantsNickname = 0;
+        if (work->wantsNickname == 1) {
+            wantsNickname = 1;
         }
-        if (nameConfirmed) {
-            work->nameArgs = NAMEIN_SETUP_CreateCaptureArgs((u32)work->heapId, (void *)args->partyMon, (u32)PM_LANG_JA(0xa, 5), (struct Strbuf *)0, work->partyFullMessage, tmp, (u32)work->boxSlotCandidate, (void *)MISC_GetBlock(GAME_DATA_GetSaveControl((struct GameData *)args->gameData)));
+        if (wantsNickname) {
+            work->nameArgs = NAMEIN_SETUP_CreateCaptureArgs((u32)work->heapId, (void *)args->partyMon, (u32)PM_LANG_JA(0xa, 5), (struct Strbuf *)0, work->partyFullMessage, tmp, (u32)work->freeBoxFound, (void *)MISC_GetBlock(GAME_DATA_GetSaveControl((struct GameData *)args->gameData)));
             PROCSYS_Push(work->procSys, (uptr)ov194_id, (const ProcData *)(0x021F5580), (void *)work->nameArgs);
             (*state)++;
             break;

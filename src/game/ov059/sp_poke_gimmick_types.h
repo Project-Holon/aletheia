@@ -49,7 +49,7 @@ typedef struct SpPokeGimmickWork {
     int      side;          /* 0x00: model that is moved and waited for, 0 or 1 */
     VecFx32  moveFrom;      /* 0x04 */
     VecFx32  moveTo;        /* 0x10 */
-    fx32     moveBump;      /* 0x1C: height of the arc over the middle of the move */
+    fx32     moveBump;      /* 0x1C: twice the height of the arc at the middle of the move */
     u16      moveFrames;    /* 0x20: length of the move */
     u16      moveElapsed;   /* 0x22: frames moved so far */
     u16     *swapObjectIds; /* 0x24: allocated, [0] object removed, [1] object added */

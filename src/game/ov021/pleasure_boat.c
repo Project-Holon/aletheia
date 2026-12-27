@@ -97,7 +97,8 @@ void PLEASURE_BOAT_AckEvent(PleasureBoatWork *work)
     }
 }
 
-/* Advances the boat clock; returns the script event when the boat reaches a milestone. */
+/* Advances the boat clock by one tick.  Sets the pending flag at a period's end and
+ * returns the script event when the trip is over, else 0. */
 GameEvent *PLEASURE_BOAT_Update(GameSystem *gameSystem, PleasureBoatWork *work)
 {
     GameEvent *event;

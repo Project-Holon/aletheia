@@ -260,7 +260,7 @@ void DWCi_EncSessionInitialize(int server, char *initData)
 }
 
 /*
- * Moves the session to the error state, reporting a DWC error when the cartridge task is unavailable.
+ * Moves the session to the error state, reporting a DWC error when none is set yet.
  */
 void DWCi_EncSetError(void)
 {

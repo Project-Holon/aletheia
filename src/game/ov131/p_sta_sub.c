@@ -141,7 +141,7 @@ typedef enum {
     STA_SUB_DIR_UP
 } StaSubStrokeDir;
 
-/* Set when a full circle was completed (the stroke went from up back to right). */
+/* Set when the circle stroke reaches the up direction. */
 typedef enum {
     STA_SUB_LAP_NOT_DONE,
     STA_SUB_LAP_DONE

@@ -574,7 +574,8 @@ FieldTask *FIELD_TASK_CreateCameraPitchTween(FieldMap *fieldMap, u32 frames, u32
     return task;
 }
 
-/* Reads the current angle and moves the target by a full turn when the short way round crosses the wrap. */
+/* Reads the current angle and adds a full turn to the smaller of the two angles when the
+ * short way round crosses the wrap. */
 void FIELD_TASK_InitCameraAngleTween(CameraAngleTween *tween)
 {
     u32 axis = tween->axis;

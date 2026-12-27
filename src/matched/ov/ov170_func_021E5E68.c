@@ -12,7 +12,7 @@
  * symbols:
  *   KEY_GetTrg 0x020362DC arm
  *   BOX2_SEQ_GotoBox2MainPlaySe 0x021EA9F4 thumb
- *   BOX2_UI_GetPartySlotHit 0x021EF170 thumb
+ *   BOX2_UI_GetBoxSlotHit 0x021EF170 thumb
  *   CURSOR_MOVE_SetState 0x020260F4 thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
@@ -69,7 +69,7 @@ typedef struct {
 struct WinMgr;
 extern u32 KEY_GetTrg(void);
 extern int BOX2_SEQ_GotoBox2MainPlaySe(Obj *p, int v);
-extern unsigned BOX2_UI_GetPartySlotHit(void);
+extern unsigned BOX2_UI_GetBoxSlotHit(void);
 typedef unsigned char  u8;
 struct Sound;
 struct Struct_02025CD0;
@@ -116,7 +116,7 @@ int BOX2_SEQ_StateItemMenuE(Obj *p)
         }
         return r;
     }
-    r = BOX2_UI_GetPartySlotHit();
+    r = BOX2_UI_GetBoxSlotHit();
     if (r != -1) {
         CURSOR_MOVE_SetState(OBJ(p), 0);
         if (BOX2_MAIN_GetPartyValueAt((void ***)p, r, p->b14, 0xA9, 0)) {

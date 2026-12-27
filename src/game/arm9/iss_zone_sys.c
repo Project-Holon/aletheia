@@ -56,8 +56,8 @@ struct IssZoneRecord {
 };
 
 /*
- * The zone object (0x18 bytes) that iss_3ds_sys.c keeps at +0x1c of its own
- * object: the table of zone records and the state of the current fade
+ * The zone object (0x18 bytes) that iss_sys.c keeps in its own object
+ * (ISS_ZONE_SYS_Create): the table of zone records and the state of the current fade
  * between two zones.
  */
 struct IssZone {

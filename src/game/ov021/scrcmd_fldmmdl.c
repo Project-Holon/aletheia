@@ -1,7 +1,7 @@
 /*
  * file:     scrcmd_fldmmdl.c
  * unit:     yes
- * function: SCRCMD_FLDMMDL_GetMmdlByScriptId, SCRCMD_FLDMMDL_StartMmdlAnime, SCRCMD_FLDMMDL_CheckAnimeTasksDone, SCRCMD_FLDMMDL_WaitAnimeTasks, SCRCMD_FLDMMDL_GetMmdlMoveCode, SCRCMD_FLDMMDL_ChangeMmdlMoveCode, SCRCMD_FLDMMDL_GetMmdlGridPos, SCRCMD_FLDMMDL_GetPlayerGridPos, SCRCMD_FLDMMDL_GetPlayerDir, SCRCMD_FLDMMDL_AddMmdl, SCRCMD_FLDMMDL_DeleteMmdl, SCRCMD_FLDMMDL_AddNpcMmdl, SCRCMD_FLDMMDL_InitMmdlGridPosition, SCRCMD_FLDMMDL_GetMmdlEventFlag, SCRCMD_FLDMMDL_GetMmdlParam, SCRCMD_FLDMMDL_SetMmdlZoneDeleteOff, SCRCMD_FLDMMDL_CheckMmdlPauseRelease, SCRCMD_FLDMMDL_PauseMmdlsReleaseActive, SCRCMD_FLDMMDL_PauseMmdls, SCRCMD_FLDMMDL_UnpauseAllMmdls, SCRCMD_FLDMMDL_TurnTargetMmdlToPlayer, SCRCMD_FLDMMDL_SearchMmdlAtGrid, SCRCMD_FLDMMDL_SearchMmdlInFrontOfPlayer, SCRCMD_FLDMMDL_CheckPlayerFormChangeDone, SCRCMD_FLDMMDL_StartPlayerFormChangeAndWait, SCRCMD_FLDMMDL_StartPlayerPosOffsetTween, SCRCMD_FLDMMDL_StartPlayerOffsetTaskAgain, SCRCMD_FLDMMDL_GetPlayerMmdl, SCRCMD_FLDMMDL_TurnPlayerToFrontEvent, SCRCMD_FLDMMDL_GetPlayerForm, SCRCMD_FLDMMDL_StartMmdlMoveToGrid, SCRCMD_FLDMMDL_CheckPlayerFormModel, SCRCMD_FLDMMDL_GetPlayerRailLocation, SCRCMD_FLDMMDL_GetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlRailSlipDown, SCRCMD_FLDMMDL_SetPlayerRailLocation, SCRCMD_FLDMMDL_SetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlSpinRise, SCRCMD_FLDMMDL_StartMmdlDropIn
+ * function: SCRCMD_FLDMMDL_GetMmdlByScriptId, SCRCMD_FLDMMDL_StartMmdlAnime, SCRCMD_FLDMMDL_CheckAnimeTasksDone, SCRCMD_FLDMMDL_WaitAnimeTasks, SCRCMD_FLDMMDL_GetMmdlMoveCode, SCRCMD_FLDMMDL_ChangeMmdlMoveCode, SCRCMD_FLDMMDL_GetMmdlGridPos, SCRCMD_FLDMMDL_GetPlayerGridPos, SCRCMD_FLDMMDL_GetPlayerDir, SCRCMD_FLDMMDL_AddMmdl, SCRCMD_FLDMMDL_DeleteMmdl, SCRCMD_FLDMMDL_AddNpcMmdl, SCRCMD_FLDMMDL_InitMmdlGridPosition, SCRCMD_FLDMMDL_GetMmdlEventFlag, SCRCMD_FLDMMDL_GetMmdlParam, SCRCMD_FLDMMDL_SetMmdlZoneDeleteOff, SCRCMD_FLDMMDL_CheckMmdlPauseRelease, SCRCMD_FLDMMDL_PauseMmdlsReleaseActive, SCRCMD_FLDMMDL_PauseMmdls, SCRCMD_FLDMMDL_UnpauseAllMmdls, SCRCMD_FLDMMDL_TurnTargetMmdlToPlayer, SCRCMD_FLDMMDL_SearchMmdlAtGrid, SCRCMD_FLDMMDL_SearchMmdlInFrontOfPlayer, SCRCMD_FLDMMDL_CheckPlayerFormChangeDone, SCRCMD_FLDMMDL_StartPlayerFormChangeAndWait, SCRCMD_FLDMMDL_StartPlayerPosOffsetTween, SCRCMD_FLDMMDL_StartPlayerOffsetTaskAgain, SCRCMD_FLDMMDL_GetPlayerMmdl, SCRCMD_FLDMMDL_TurnPlayerToPosEventDir, SCRCMD_FLDMMDL_GetPlayerForm, SCRCMD_FLDMMDL_StartMmdlMoveToGrid, SCRCMD_FLDMMDL_CheckPlayerFormModel, SCRCMD_FLDMMDL_GetPlayerRailLocation, SCRCMD_FLDMMDL_GetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlRailSlipDown, SCRCMD_FLDMMDL_SetPlayerRailLocation, SCRCMD_FLDMMDL_SetMmdlRailLocation, SCRCMD_FLDMMDL_StartMmdlSpinRise, SCRCMD_FLDMMDL_StartMmdlDropIn
  * address:  0x021B1668
  * region:   ov021
  * compiler: dsi/1.1p1
@@ -204,7 +204,7 @@ int SCRCMD_FLDMMDL_StartPlayerFormChangeAndWait(ScriptVm *vm, ScrcmdWork *cmdWor
 int SCRCMD_FLDMMDL_StartPlayerPosOffsetTween(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_StartPlayerOffsetTaskAgain(ScriptVm *vm, ScrcmdWork *cmdWork);
 Mmdl *SCRCMD_FLDMMDL_GetPlayerMmdl(ScrcmdWork *cmdWork);
-int SCRCMD_FLDMMDL_TurnPlayerToFrontEvent(ScriptVm *vm, ScrcmdWork *cmdWork);
+int SCRCMD_FLDMMDL_TurnPlayerToPosEventDir(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_GetPlayerForm(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_StartMmdlMoveToGrid(ScriptVm *vm, ScrcmdWork *cmdWork);
 int SCRCMD_FLDMMDL_CheckPlayerFormModel(ScriptVm *vm, ScrcmdWork *cmdWork);
@@ -378,7 +378,7 @@ int SCRCMD_FLDMMDL_DeleteMmdl(ScriptVm *vm, ScrcmdWork *cmdWork)
     return 0;
 }
 
-/* Script command: add the model of the party follower (header from the event data). */
+/* Script command: add the model of an NPC of the zone by its object id (header from the event data). */
 int SCRCMD_FLDMMDL_AddNpcMmdl(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     GameData *gameData;
@@ -642,7 +642,7 @@ int SCRCMD_FLDMMDL_CheckPlayerFormChangeDone(ScriptVm *vm, ScrcmdWork *cmdWork)
     return 0;
 }
 
-/* Script command: start a player animation (code from the script) and wait for it. */
+/* Script command: start a change of the player's form (code from the script) and wait for it. */
 int SCRCMD_FLDMMDL_StartPlayerFormChangeAndWait(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     ScriptFieldParam *fieldParam;
@@ -733,8 +733,9 @@ Mmdl *SCRCMD_FLDMMDL_GetPlayerMmdl(ScrcmdWork *cmdWork)
     return FLDMMDL_SysSearchPlayer(SCRCMD_WORK_GetMmdlSys(cmdWork));
 }
 
-/* Script command: when an event waits in front of the player, turn the player toward it unless already facing it. */
-int SCRCMD_FLDMMDL_TurnPlayerToFrontEvent(ScriptVm *vm, ScrcmdWork *cmdWork)
+/* Script command: when the player stands on a position event for a direction, turn the
+ * player to that direction unless already facing it. */
+int SCRCMD_FLDMMDL_TurnPlayerToPosEventDir(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     ScriptWork *scriptWork;
     FieldMap *fieldMap;

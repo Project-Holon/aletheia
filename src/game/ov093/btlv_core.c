@@ -2299,7 +2299,7 @@ int BTLV_CORE_ProcRotation(int *state, struct BtlvCore *core)
     return 0;
 }
 
-/* Hands the work area to the input view; the slot lookup result is not used. */
+/* Shows the rotate screen (BTLV_SCD_ShowRotateScreen); the slot lookup result is not used. */
 void BTLV_CORE_ShowRotateScreen(struct BtlvCore *core, u8 unused)
 {
     u8 *work;

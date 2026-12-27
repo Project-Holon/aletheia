@@ -325,12 +325,13 @@ void GSYNC_MESSAGE_PrintStreamId(GsyncMessageWork *work, int msgId)
     GSYNC_MESSAGE_PrintStream(work, 0);
 }
 
-/* Loads message msgId into tmpBuf, with a Pokemon name and a number (digits wide) registered in the word set. */
-void GSYNC_MESSAGE_SetMonName(GsyncMessageWork *work, int msgId, int digits, void *mon)
+/* Loads message msgId with a Pokemon name and number (3 digits wide) in the word set; the
+ * finished text goes to msgBuf. */
+void GSYNC_MESSAGE_SetMonName(GsyncMessageWork *work, int msgId, int number, void *mon)
 {
     MSGDATA_ReadString(work->msgData, msgId, work->tmpBuf);
     WORDSET_SetSlotMonNickname(work->wordSet, 0, mon);
-    WORDSET_SetSlotNumber(work->wordSet, 1, digits, 3, 1, GSYNC_MESSAGE_NUMBER_HALF_WIDTH);
+    WORDSET_SetSlotNumber(work->wordSet, 1, number, 3, 1, GSYNC_MESSAGE_NUMBER_HALF_WIDTH);
     WORDSET_CopyTaggedText(work->wordSet, work->msgBuf, work->tmpBuf);
 }
 

@@ -7,7 +7,7 @@
  "base_flags": "-proc arm946e -enum int -Cpp_exceptions off -interworking -char signed -msgstyle gcc",
  "functions": [
   {
-   "name": "BOX2_UI_DeleteSlotObjects",
+   "name": "BOX2_UI_SetActors678Mode",
    "address": "0x021EE038",
    "kind": "game",
    "region": "ov170",

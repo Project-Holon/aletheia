@@ -212,7 +212,7 @@ UnionChatLine *UNION_CHAT_LOG_GetLine(UnionChatRing *ring, u32 index)
 }
 
 /*
- * Returns 0 when a kept line from this sender has this chat count already.
+ * Returns 0 when the newest kept line from this sender has this chat count already.
  * A u16 chatCount (not int/u32) is what stores its spill before mac's.
  */
 int UNION_CHAT_LOG_IsNew(UnionChatRing *ring, const void *mac, u16 chatCount)

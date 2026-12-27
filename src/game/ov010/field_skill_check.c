@@ -185,20 +185,20 @@ struct GameEvent *FIELD_LINK_EVENT_Create(int index, struct GameSystem *gameSyst
 
 /*
  * Field skill check, slot 0: whether the bicycle can be used here. Only
- * allowed while no encounter effect is active; getting on also needs a
+ * allowed while the player is not on rough ground (MAP_ATTR_IsRoughGround); getting on also needs a
  * bicycle zone and the walking body.
  */
 int FIELD_SKILL_CHECK_Bicycle(struct GameData *gameData, struct FieldMap *fieldMap, struct PlayerWork *player)
 {
     u16 zoneId;
     u8 objectCode;
-    int encountEffect;
+    int roughGround;
 
     zoneId = GAME_DATA_GetPlayerZoneId(player);
     objectCode = GAME_DATA_GetPlayerObjectCode(player);
-    encountEffect = MAP_ATTR_IsRoughGround(MAP_ATTR_GetTerrainId((unsigned int)FIELD_PLAYER_GetNowAttribute(FIELDMAP_GetFieldPlayer(fieldMap))));
+    roughGround = MAP_ATTR_IsRoughGround(MAP_ATTR_GetTerrainId((unsigned int)FIELD_PLAYER_GetNowAttribute(FIELDMAP_GetFieldPlayer(fieldMap))));
     if (objectCode == 1) {
-        if (encountEffect == 0) {
+        if (roughGround == 0) {
             return 1;
         }
         return 0;
@@ -209,7 +209,7 @@ int FIELD_SKILL_CHECK_Bicycle(struct GameData *gameData, struct FieldMap *fieldM
     if (objectCode != 0) {
         return 0;
     }
-    if (encountEffect == 0) {
+    if (roughGround == 0) {
         return 1;
     }
     return 0;

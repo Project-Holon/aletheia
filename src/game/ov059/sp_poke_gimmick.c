@@ -234,8 +234,8 @@ void SP_POKE_GIMMICK_Update(struct FieldMap *fieldMap)
 
 /*
  * Script command: put the model of one side at from, show it, stop its
- * animations and start the event that moves it to to over frames, along an
- * arc that rises by bump over the middle of the move. Side 0 plays a sound.
+ * animations and create and return the event that moves it to to over frames,
+ * along an arc that is bump / 2 high at the middle of the move. Side 0 plays a sound.
  */
 struct GameEvent *SP_POKE_GIMMICK_StartMove(struct GameSystem *gameSystem, int side, VecFx32 *from, const VecFx32 *to,
                                 fx32 bump, int frames)
@@ -418,7 +418,7 @@ int SP_POKE_GIMMICK_WaitAnimeEndEventMain(struct GameEvent *event, int *seq, voi
 
 /*
  * Script command: put the effect model at pos, start its animations and
- * start the event that removes the map object removeObjectId and adds
+ * create and return the event that removes the map object removeObjectId and adds
  * addObjectId when the effect reaches its swap frame.
  */
 struct GameEvent *SP_POKE_GIMMICK_StartSwapNpc(struct GameSystem *gameSystem, VecFx32 *pos, u16 removeObjectId, u16 addObjectId)

@@ -312,7 +312,7 @@ void EVENT_GAMECLEAR_InitHallOfFameParam(GameClearWork *work)
     work->hallOfFameParam.playTime = GAME_DATA_GetPlayTime(work->gameData);
 }
 
-/* Fills the staff roll and The End parameters from the config applied flag. */
+/* Fills the staff roll and The End parameters with the text language (CONFIG_GetTextLanguage). */
 int EVENT_GAMECLEAR_InitStaffRollParam(GameClearWork *work)
 {
     struct SaveControl *saveControl;

@@ -1,5 +1,5 @@
 /*
- * function: BOX2_SEQ_SetSlotDim
+ * function: BOX2_SEQ_ShowIconOutline
  * address:  0x021ED6E4
  * packet:   pkt_ov170_021ED6E4
  * region:   ov170
@@ -25,7 +25,7 @@ extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
 extern void BOX2_SEQ_SetActorBgPriority(char *p, int i, int c);
 extern void BOX2_SEQ_SetActorDrawPriority(char *p, int i, int c);
 
-void BOX2_SEQ_SetSlotDim(char **p, int v)
+void BOX2_SEQ_ShowIconOutline(char **p, int v)
 {
     int j;
     for (j = 0; j < 8u; j++) {

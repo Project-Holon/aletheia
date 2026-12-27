@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BOX2_MAIN_ResetBoxView  0x021DF040  thumb  ov170
- *   BOX2_SEQ_SetSlotDim  0x021ED6E4  thumb  ov170
+ *   BOX2_SEQ_ShowIconOutline  0x021ED6E4  thumb  ov170
  *
  * Reset, clear the state, mark the 0x16 field.
  */
@@ -19,10 +19,10 @@
 
 
 extern void BOX2_MAIN_ResetBoxView(char *p);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 void BOX2_MAIN_ClearCursorBox(unsigned char *p)
 {
     BOX2_MAIN_ResetBoxView((char *)p);
-    BOX2_SEQ_SetSlotDim((char **)p, 0);
+    BOX2_SEQ_ShowIconOutline((char **)p, 0);
     p[0x16] = 0xff;
 }

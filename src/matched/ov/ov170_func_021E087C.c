@@ -24,10 +24,10 @@
  *   BOX2_MAIN_StepScrollToNextBox 0x021E0128 thumb
  *   BOX2_MAIN_WaitCursorMove 0x021DD930 thumb
  *   BOX2_MAIN_SetMoverEntry 0x021DE66C thumb
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_MAIN_ShiftWindowLeft 0x021E01E0 thumb
- *   BOX2_UI_PutBottomBarClosed 0x021EF35C thumb
- *   BOX2_UI_CloseBar 0x021EF36C thumb
+ *   BOX2_UI_PutPartyFrameRightLow 0x021EF35C thumb
+ *   BOX2_UI_RaisePartyFrame 0x021EF36C thumb
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb
  *
  * Drop callback while carrying a Pokemon (block at work + 0x58, template
@@ -57,10 +57,10 @@ extern int BOX2_MAIN_StepScrollToPrevBox(char *p);
 extern int BOX2_MAIN_StepScrollToNextBox(char *p);
 extern int BOX2_MAIN_WaitCursorMove(unsigned char *p);
 extern void BOX2_MAIN_SetMoverEntry(unsigned char *p, void *e);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern int BOX2_MAIN_ShiftWindowLeft(char *p);
-extern void BOX2_UI_PutBottomBarClosed(struct WinMgr *mgr);
-extern void BOX2_UI_CloseBar(struct WinMgr *mgr);
+extern void BOX2_UI_PutPartyFrameRightLow(struct WinMgr *mgr);
+extern void BOX2_UI_RaisePartyFrame(struct WinMgr *mgr);
 extern int BOX2_MAIN_IsWindowBusy(unsigned char *p);
 
 #define WORK(p) (*(char **)((p) + 0x2C))
@@ -113,7 +113,7 @@ int BOX2_MAIN_SceneOpenBox(unsigned char *p)
         if (BOX2_MAIN_WaitCursorMove(p) == 0) {
             BOX2_MAIN_SetMoverEntry(p, b->moves);
             BOX2_SEQ_SetCursorFrame((char *)p, 6);
-            BOX2_SEQ_SetSlotDim((char **)p, 0);
+            BOX2_SEQ_ShowIconOutline((char **)p, 0);
             GFL_USE_PlaySeDefaultVolume(0x667);
             b->state = 0;
             return 0;
@@ -121,8 +121,8 @@ int BOX2_MAIN_SceneOpenBox(unsigned char *p)
         break;
     case 5:
         if (BOX2_MAIN_ShiftWindowLeft((char *)p) == 0) {
-            BOX2_UI_PutBottomBarClosed(MGR(p));
-            BOX2_UI_CloseBar(MGR(p));
+            BOX2_UI_PutPartyFrameRightLow(MGR(p));
+            BOX2_UI_RaisePartyFrame(MGR(p));
             GFL_USE_PlaySeDefaultVolume(0x669);
             b->state = 6;
         }

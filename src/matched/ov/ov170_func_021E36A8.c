@@ -13,9 +13,9 @@
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb ov170
- *   BOX2_UI_PutBottomBarOpen 0x021EF34C thumb ov170
- *   BOX2_UI_CloseBar 0x021EF36C thumb ov170
- *   BOX2_SEQ_HidePartialSlots 0x021EC5A0 thumb ov170
+ *   BOX2_UI_PutPartyFrameLeftLow 0x021EF34C thumb ov170
+ *   BOX2_UI_RaisePartyFrame 0x021EF36C thumb ov170
+ *   BOX2_SEQ_PlacePartyIconsLeftLow 0x021EC5A0 thumb ov170
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb ov170
@@ -32,9 +32,9 @@ extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern void BOX2_UI_ToggleSlotPair(char *, int);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
 extern void BOX2_SEQ_SetCursorDraw(char **, int);
-extern void BOX2_UI_PutBottomBarOpen(struct WinMgr *mgr);
-extern void BOX2_UI_CloseBar(struct WinMgr *mgr);
-extern void BOX2_SEQ_HidePartialSlots(char **, int);
+extern void BOX2_UI_PutPartyFrameLeftLow(struct WinMgr *mgr);
+extern void BOX2_UI_RaisePartyFrame(struct WinMgr *mgr);
+extern void BOX2_SEQ_PlacePartyIconsLeftLow(char **, int);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowBusy(unsigned char *);
@@ -51,9 +51,9 @@ int BOX2_SEQ_StateSwapFinish(unsigned char *p)
         BOX2_UI_ToggleSlotPair(W(p), 0);
         BOX2_SEQ_SetSlotActors((char *)p, 1, 1);
         BOX2_SEQ_SetCursorDraw((char **)p, 0);
-        BOX2_UI_PutBottomBarOpen(*(struct WinMgr **)(W(p) + 0x74));
-        BOX2_UI_CloseBar(*(struct WinMgr **)(W(p) + 0x74));
-        BOX2_SEQ_HidePartialSlots((char **)p, 0);
+        BOX2_UI_PutPartyFrameLeftLow(*(struct WinMgr **)(W(p) + 0x74));
+        BOX2_UI_RaisePartyFrame(*(struct WinMgr **)(W(p) + 0x74));
+        BOX2_SEQ_PlacePartyIconsLeftLow((char **)p, 0);
         if (((struct Obj23895 *)(*(char * *)&((struct Obj00000 *)p)->f0))->f24 == 3)
             BOX2_SEQ_SetSlotActors((char *)p, 0x82, 1);
         GFL_USE_PlaySeDefaultVolume(0x669);

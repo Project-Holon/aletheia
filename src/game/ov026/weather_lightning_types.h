@@ -29,7 +29,7 @@ enum {
     WEATHER_LIGHTNING_FLASH_HOLD = 6
 };
 
-/* Lightning sequencer (0x40 bytes). Picks a sequence of up to four flashes,
+/* Lightning sequencer (0x40 bytes). Picks a sequence of up to three flashes,
  * flashes the screen light for each and plays the thunder late. */
 typedef struct WeatherLightning {
     unsigned char state;                                        /* 0x00 */

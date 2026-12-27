@@ -18,7 +18,7 @@ typedef struct {
 
 /* Battle field effect table: eight slots, one u32[8] array per property plus
  * the u32[8][6] holder list, all indexed by the slot number.  A slot is a
- * running field effect with a view handle, a key (owner position and
+ * running field effect with its event factor, a key (owner position and
  * duration), the turns elapsed, and the ids of the Pokemon holding it.
  * Written as member arrays, the load of inUse[slot] keeps slot*4 in its own
  * register while the other stores recompute base + slot*4 (raw

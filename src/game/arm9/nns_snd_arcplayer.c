@@ -89,7 +89,8 @@ struct SndTrack {
 /* The seq-arc record NNS_SndArcGetSeqArcInfo returns; only its file id is used. */
 struct SndMedia { u32 fileId; };
 
-/* A loaded sequence file: a 0x18-byte header, then the sequence data. */
+/* Header of a loaded sequence file: the sequence data starts dataOffset bytes
+ * from the start of the file. */
 struct SndBlock {
     u8  pad00[0x18];
     u32 dataOffset;

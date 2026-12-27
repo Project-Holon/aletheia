@@ -1211,8 +1211,8 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckIntrudeEdge(FieldEventInput *input, voi
 }
 
 /*
- * Checks the position event at the player's own place (where the tile does
- * allow interaction): starts its script when the player stands at the
+ * Checks the position event at the player's own place, only on a tile with
+ * MAP_ATTR_TERRAIN_NO_INTERACT (MAP_ATTR_IsNoInteract is 1): starts its script when the player stands at the
  * event's centre tile, or when the player's animation command
  * (FLDMMDL_GetAcmdCode) is one of 0x58..0x5B or 0xA3..0xA6 (range test spelled as the add of the
  * complement,
@@ -1306,8 +1306,9 @@ int FIELD_EVENT_CHECK_GetEggCycleDecrement(void *party)
 }
 
 /*
- * For every egg in the party, lowers field 9 (the step counter) by the amount
- * from FIELD_EVENT_CHECK_GetEggCycleDecrement, clamping at zero.
+ * For every egg in the party, lowers the friendship value (9), which holds an
+ * egg's cycles to hatch, by the amount from FIELD_EVENT_CHECK_GetEggCycleDecrement,
+ * not below zero.
  */
 void FIELD_EVENT_CHECK_DecrementEggCycles(void *party)
 {
@@ -1348,8 +1349,8 @@ void FIELD_EVENT_CHECK_UpdateEggStepCounter(void *gameData, void *party)
 }
 
 /*
- * Returns 1 when some egg in the party has field 9 (the step counter) at
- * zero.
+ * Returns 1 when an egg in the party has no cycles left to hatch (friendship
+ * value 9 at zero).
  */
 int FIELD_EVENT_CHECK_IsEggReadyToHatch(void *party)
 {
@@ -1384,9 +1385,9 @@ struct GameEvent *FIELD_EVENT_CHECK_CheckEggHatch(FieldEventInput *input, FieldM
 }
 
 /*
- * Bumps a 7-bit counter in the save block; when it wraps, calls NATSUKI_CalcWalk
- * on every party member with the two coordinates read from the position
- * object.
+ * Counts the walked steps in the save block; every 128 steps it calls
+ * NATSUKI_CalcWalk on every party member with the zone id and the heap id of
+ * the field map.
  */
 void FIELD_EVENT_CHECK_UpdateWalkFriendship(void *gameData, FieldMap *fieldMap)
 {

@@ -103,7 +103,7 @@ enum hex_scan_states {
 
 #include "msl_strtod.h"
 
-/* Scan state of strtod, strtol and strtoll: the string reader state, then the results of the scan. */
+/* Scan state of strtol and strtoll: the string reader state, then the results of the scan. */
 typedef struct MslStrtoState {
     MslStringScan scan;
     int overflow;

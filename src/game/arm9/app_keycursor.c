@@ -97,7 +97,8 @@ void PRINTSYS_CTRL_Init(PrintStreamCtrl *ctrl, u32 inputType)
 /*
  * Per-frame control of a print stream. Paused (1): a key or touch
  * releases it with SE 0x547. Running (0): unless bit 10 is set, once the
- * keys were released, holding a key prints the rest at once. Returns 1
+ * keys were released, holding a key sets the wait between characters to 0
+ * (PRINTSYS_PrintStreamShortWait). Returns 1
  * when the stream is finished (2) or absent.
  */
 int PRINTSYS_CTRL_Update(PrintStreamCtrl *ctrl, struct TextPrinter *stream)

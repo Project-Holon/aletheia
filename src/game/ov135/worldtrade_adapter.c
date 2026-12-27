@@ -705,7 +705,7 @@ void WORLDTRADE_ADAPTER_StartPrintStream(void *win, unsigned unused1, struct Str
         p->stream = 0;
     }
     v = MSG_SPEED_GetWait();
-    p->stream = PRINTSYS_PrintStream((struct BmpWin *)win, x, y, (struct Strbuf *)str, p->font, v, p->msgData, 0, 0x48, 0xF);
+    p->stream = PRINTSYS_PrintStream((struct BmpWin *)win, x, y, (struct Strbuf *)str, p->font, v, p->taskList, 0, 0x48, 0xF);
     p->streamWin = win;
 }
 #endif

@@ -1839,7 +1839,7 @@ static inline fx32 SPLRandom_FX32(u32 bits)
 #define SPLRandom_ScaledRangeFX32(num, range) (((num) * (255 - (((range) * (fx32)SPLRandom_U32(8)) >> 8))) >> 8)
 
 /**
- * @brief Generates a random number in the range [num * (1 - range), num * 2 * (1 - range))
+ * @brief Generates a random number in the range (num * (1 - range), num * (1 + range)]
  * @param num The number to scale, can be both an integer or a fixed-point number
  * @param range The range to scale the number by, integer in the range [0, 255], which maps to [0, 1]
  */
@@ -2651,7 +2651,7 @@ static inline void MTX_Copy43To33(const MtxFx43 *pSrc, MtxFx33 *pDst) { MI_Copy3
 #define SPLRandom_ScaledRangeFX32(num, range) (((num) * (255 - (((range) * (fx32)SPLRandom_U32(8)) >> 8))) >> 8)
 
 /**
- * @brief Generates a random number in the range [num * (1 - range), num * 2 * (1 - range))
+ * @brief Generates a random number in the range (num * (1 - range), num * (1 + range)]
  * @param num The number to scale, can be both an integer or a fixed-point number
  * @param range The range to scale the number by, integer in the range [0, 255], which maps to [0, 1]
  */
@@ -3612,7 +3612,7 @@ void SPL_EMITTER_SetupResource(volatile struct ResourceSetup *o, struct SplEmitt
 #define SPLRandom_ScaledRangeFX32(num, range) (((num) * (255 - (((range) * (fx32)SPLRandom_U32(8)) >> 8))) >> 8)
 
 /**
- * @brief Generates a random number in the range [num * (1 - range), num * 2 * (1 - range))
+ * @brief Generates a random number in the range (num * (1 - range), num * (1 + range)]
  * @param num The number to scale, can be both an integer or a fixed-point number
  * @param range The range to scale the number by, integer in the range [0, 255], which maps to [0, 1]
  */

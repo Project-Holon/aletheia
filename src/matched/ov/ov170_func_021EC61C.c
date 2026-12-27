@@ -1,5 +1,5 @@
 /*
- * function: BOX2_SEQ_HideSlotsC61C
+ * function: BOX2_SEQ_PlacePartyIconsRightLow
  * address:  0x021EC61C
  * packet:   pkt_ov170_021EC61C
  * region:   ov170
@@ -37,7 +37,7 @@ extern const Pos d_021EFD4C[];
 
 #define WORK(p) (*(char **)((p) + 0x2C))
 
-void BOX2_SEQ_HideSlotsC61C(unsigned char *p)
+void BOX2_SEQ_PlacePartyIconsRightLow(unsigned char *p)
 {
     unsigned n = POKEPARTY_GetCount(((struct Obj24008 *)(*(char * *)&((struct Obj24007 *)p)->f0))->f8);
     unsigned i;

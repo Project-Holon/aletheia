@@ -1,5 +1,5 @@
 /*
- * function: BOX2_UI_LayoutPartySlots
+ * function: BOX2_UI_PlaceMarkFrameIcons
  * address: 0x021ED8A4
  * packet: pkt_ov170_021ED8A4
  * region: ov170
@@ -18,7 +18,7 @@ typedef signed char s8;
 struct WinMgr;
 extern void BGWINFRM_GetPos(struct WinMgr *mgr, u32 idx, s8 *x, s8 *y);
 extern void BOX2_SEQ_AddActorSurfacePos(char *p, int i, int a, int b, unsigned short c);
-void BOX2_UI_LayoutPartySlots(char *p)
+void BOX2_UI_PlaceMarkFrameIcons(char *p)
 {
     signed char t[2];
     unsigned i;

@@ -98,7 +98,7 @@ asm void OSi_WriteProtectionRegion7(u32 param)
 }
 
 /* p15 c6,c0: data protection region 0, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion0(void)
 {
     mrc p15, 0, r0, c6, c0, 0
@@ -106,7 +106,7 @@ asm u32 OSi_ReadProtectionRegion0(void)
 }
 
 /* p15 c6,c1: data protection region 1, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion1(void)
 {
     mrc p15, 0, r0, c6, c1, 0
@@ -114,7 +114,7 @@ asm u32 OSi_ReadProtectionRegion1(void)
 }
 
 /* p15 c6,c2: data protection region 2, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion2(void)
 {
     mrc p15, 0, r0, c6, c2, 0
@@ -122,7 +122,7 @@ asm u32 OSi_ReadProtectionRegion2(void)
 }
 
 /* p15 c6,c3: data protection region 3, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion3(void)
 {
     mrc p15, 0, r0, c6, c3, 0
@@ -130,7 +130,7 @@ asm u32 OSi_ReadProtectionRegion3(void)
 }
 
 /* p15 c6,c4: data protection region 4, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion4(void)
 {
     mrc p15, 0, r0, c6, c4, 0
@@ -138,7 +138,7 @@ asm u32 OSi_ReadProtectionRegion4(void)
 }
 
 /* p15 c6,c5: data protection region 5, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion5(void)
 {
     mrc p15, 0, r0, c6, c5, 0
@@ -146,7 +146,7 @@ asm u32 OSi_ReadProtectionRegion5(void)
 }
 
 /* p15 c6,c6: data protection region 6, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion6(void)
 {
     mrc p15, 0, r0, c6, c6, 0
@@ -154,7 +154,7 @@ asm u32 OSi_ReadProtectionRegion6(void)
 }
 
 /* p15 c6,c7: data protection region 7, read */
-/* hand-written in the original: CP15 access (mcr p15) for the MPU protection region registers, no C spelling */
+/* hand-written in the original: CP15 access (mrc p15) for the MPU protection region registers, no C spelling */
 asm u32 OSi_ReadProtectionRegion7(void)
 {
     mrc p15, 0, r0, c6, c7, 0

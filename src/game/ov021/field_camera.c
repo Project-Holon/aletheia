@@ -432,7 +432,7 @@ void FIELD_CAMERA_SolveEyeMode(FieldCamera *camera)
     }
 }
 
-/* Free mode solve: both raw points go through the areas unchanged. */
+/* Free mode solve: the raw eye and the raw target, each limited by the areas. */
 void FIELD_CAMERA_SolveFreeMode(FieldCamera *camera)
 {
     int i;

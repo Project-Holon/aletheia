@@ -265,7 +265,7 @@ void BUTTON_MAN_SlotSetKind(struct ButtonSlot *p, int a)
  * (ang * 0xFFFF) >> 8; mode 2: degrees, (ang * 0xFFFF) / 360, the umull by
  * 0x6C16C16D with the add-and-halve fix-up), rotate with the sin/cos pair
  * from the shared table at index ang >> 4 (FX_SinIdx/FX_CosIdx shape), then
- * scale by the two vector magnitudes.  EXACT* because the 24-byte leaf that
+ * scale by the inverse of scaleX and scaleY (MTX_ScaleApply22 with FX_Inv).  EXACT* because the 24-byte leaf that
  * follows at 0x02051F1C (struct copy of three words plus a fourth store) has
  * no label.
  *

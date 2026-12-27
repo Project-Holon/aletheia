@@ -2698,8 +2698,8 @@ int WIFICLUB_StateOpenEntryPrompt(WifiClubWork *work, int state)
 
 
 /*
- * Polls the entry prompt: yes goes on to the party check, no (or an unusable mode)
- * returns to the menu with a message.
+ * Polls the entry prompt: yes goes on to the party check. No sets exitCode 0x4A (modes 1
+ * and 2, with message 0x4A) or 0x90 and starts the reply sync.
  */
 int WIFICLUB_StatePollEntryPrompt(WifiClubWork *work, int state)
 {
@@ -2726,7 +2726,7 @@ int WIFICLUB_StatePollEntryPrompt(WifiClubWork *work, int state)
 }
 
 
-/* Waits for a key press, then shows the cancel message and returns to the menu. */
+/* Waits for a key press, then sets exitCode 0x6E and starts the reply sync. */
 int WIFICLUB_StateCancelOnKey(WifiClubWork *work, int state)
 {
     if (KEY_GetTrg() != 0) {
@@ -2738,8 +2738,8 @@ int WIFICLUB_StateCancelOnKey(WifiClubWork *work, int state)
 
 
 /*
- * Checks the party against the rules; shows the failure message for the current mode
- * or goes on.
+ * Checks the party against the rules. When no party is usable, shows message 0x68 (the next
+ * state depends on the mode); otherwise sets exitCode 0x64 and starts the reply sync.
  */
 int WIFICLUB_StateCheckEntryRules(WifiClubWork *work, int state)
 {
@@ -2768,8 +2768,8 @@ int WIFICLUB_StateCheckEntryRules(WifiClubWork *work, int state)
 
 
 /*
- * When the message has ended and a key is pressed, shows the cancel message and
- * returns to the menu.
+ * When the message has ended and a key is pressed, sets exitCode 0x6E and starts the
+ * reply sync.
  */
 int WIFICLUB_StateCancelOnKeyAfterMessage(WifiClubWork *work, int state)
 {
@@ -2782,8 +2782,8 @@ int WIFICLUB_StateCancelOnKeyAfterMessage(WifiClubWork *work, int state)
 
 
 /*
- * Copies the valid party into the seat buffer of this console, or shows the rule
- * violation message.
+ * When the party is valid and there is no saved party, copies the own party into the seat
+ * buffer of this console. Otherwise shows message 0x71 and opens the party choice.
  */
 int WIFICLUB_StateRegisterEntryParty(WifiClubWork *work, int state)
 {
@@ -3059,7 +3059,7 @@ int WIFICLUB_StateOpenWaitPrompt(WifiClubWork *work, int state)
 }
 
 
-/* Polls the wait prompt and returns to the menu with the matching message. */
+/* Polls the wait prompt: yes sets exitCode 0x44, no 0x4A, then the reply sync starts. */
 int WIFICLUB_StatePollWaitPrompt(WifiClubWork *work, int state)
 {
     int promptAnswer;
@@ -3617,7 +3617,7 @@ int WIFICLUB_HasEnoughPartyMembers(WifiClubWork *work)
 }
 
 
-/* Returns 0 when both the party and the box party pass the rules, else 1. */
+/* Returns 0 when both the party and the saved party break the rules, else 1. */
 int WIFICLUB_HasUsableParty(WifiClubWork *work)
 {
     int violationMask;
@@ -4561,8 +4561,8 @@ int WIFICLUB_SyncPresenceLists(WifiClubWork *work)
 
 
 /*
- * Removes the actors of visible members that have no peer actor any more.
- * Plays a sound when it removed one.
+ * Spawns an actor for each visible member that has none.
+ * Plays a sound when it spawned one.
  */
 void WIFICLUB_SpawnMissingPeerActors(WifiClubWork *work)
 {
@@ -6881,8 +6881,8 @@ void WIFICLUB_ResetOwnSeatStatus(WifiClubWork *work)
 
 
 /*
- * Closes the partner panel. It deletes the trainer actor, the touch bar and the
- * panel graphics, then re-opens the panel layer.
+ * Closes the partner panel. It deletes the trainer actor and the touch bar, loads the
+ * panel graphics again, then re-opens the panel layer.
  */
 void WIFICLUB_ClosePartnerPanel(WifiClubWork *work, int panelPlane)
 {
@@ -7747,8 +7747,8 @@ BOOL WIFICLUB_IsPeerAddrOfStatus(WifiClubPlayerStatus *status, WifiClubPlayerSta
 
 
 /*
- * Counts one change on status and runs an arm9 routine on the peer address of
- * peer and the device address of status.
+ * Counts one change on status and copies the 6 bytes of the peer address of peer to
+ * the device address of status.
  */
 void WIFICLUB_CountChangeAndCopyPeerAddr(WifiClubPlayerStatus *status, WifiClubPlayerStatus *peer)
 {

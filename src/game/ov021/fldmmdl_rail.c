@@ -132,7 +132,7 @@ typedef struct {
     u32 *dirList;      /* mmdl directions, ended by _DIR_LIST_END */
 } DirListEntry;
 
-/* Mmdl status bits (FLDMMDL_CheckStatusBit tests, FLDMMDL_ClearStatusBit sets). */
+/* Mmdl status bits (FLDMMDL_CheckStatusBit tests, FLDMMDL_ClearStatusBit clears). */
 #define _STATUSBIT_NO_HIT    0x80
 #define _STATUSBIT_ON_RAIL   0x2000    /* the rail walker is released */
 
@@ -183,8 +183,8 @@ Mmdl *FLDMMDL_RAIL_SearchMmdlByLocation(MmdlSys *mmdlSys, RailLocation *loc, u32
 int FLDMMDL_RAIL_GetFrontLocation(Mmdl *mmdl, RailLocation *outLoc);
 int FLDMMDL_RAIL_GetLocationByDir(Mmdl *mmdl, u32 dir, RailLocation *outLoc);
 void FLDMMDL_RAIL_SetGridPosByDir(Mmdl *mmdl, u16 dir);
-void FLDMMDL_RAIL_GetDirVector(Mmdl *mmdl, s16 *outOffset);
-void FLDMMDL_RAIL_GetDirVectorByDir(Mmdl *mmdl, u32 dir, s16 *outOffset);
+void FLDMMDL_RAIL_GetDirVector(Mmdl *mmdl, s16 *outVec);
+void FLDMMDL_RAIL_GetDirVectorByDir(Mmdl *mmdl, u32 dir, s16 *outVec);
 RailMoveWork *FLDMMDL_RAIL_StayInit(Mmdl *mmdl);
 void FLDMMDL_RAIL_StayMove(Mmdl *mmdl, u32 unused1, u32 unused2, u32 unused3);
 void FLDMMDL_RAIL_StayDelete(Mmdl *mmdl, u32 unused1, u32 unused2, u32 unused3);
@@ -483,7 +483,7 @@ void FLDMMDL_RAIL_SetGridPosByDir(Mmdl *mmdl, u16 dir)
     FLDMMDL_SetGridNowZ(mmdl, (s16)((pos.z >> 4) / 4096));
 }
 
-/* Read the draw offset of the model for the direction it faces. */
+/* Read the direction vector of the rails for the direction the model faces. */
 void FLDMMDL_RAIL_GetDirVector(Mmdl *mmdl, s16 *outOffset)
 {
     FLDMMDL_RAIL_GetRailWork(mmdl);
@@ -504,7 +504,8 @@ static inline void setVec16(s16 *vec, s32 x, s32 y, s32 z)
     vec[2] = z;
 }
 
-/* Read the draw offset of the rail walker, tilted by the slope under it. */
+/* Unit vector of direction dir on the rails: the step vector of the line, turned about y
+ * by the angle between the line key and dir, then normalised. */
 void FLDMMDL_RAIL_GetDirVectorByDir(Mmdl *mmdl, u32 dir, s16 *outOffset)
 {
     RailWork *railWork;

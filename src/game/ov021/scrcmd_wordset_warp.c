@@ -241,7 +241,7 @@ void SCRCMD_BufferItemNameWithCount(ScriptVm *vm, ScrcmdWork *cmdWork)
 
 #endif
 
-/* Script command: register the item name with the converted item value (slot byte, value). */
+/* Script command: register the name of the move a machine teaches (slot byte, item value). */
 int SCRCMD_BufferMachineMoveName(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     WordSet *wordSet = SCRIPT_WORK_GetWordSet(SCRCMD_WORK_GetScriptWork(cmdWork));
@@ -444,7 +444,7 @@ int SCRCMD_BufferPassPowerName(ScriptVm *vm, ScrcmdWork *cmdWork)
 }
 
 #if LANGUAGE == LANGUAGE_JAPANESE
-/* Script command: register a map entry name (slot byte, one script value truncated to a byte). */
+/* Script command: register the name of a trainer class (slot byte, class value truncated to a byte). */
 int SCRCMD_BufferTrainerClassName(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     int slot = ScriptVm_ReadU8(vm);
@@ -508,7 +508,7 @@ int SCRCMD_BufferBeaconThankedCount(ScriptVm *vm, ScrcmdWork *cmdWork)
 
 /*
  * Script command: warp to a map position (zone, x, z, direction values; the
- * height is 0). Positions are in 16.16 fixed point.
+ * height is 0). x and z are in tiles.
  */
 int SCRCMD_WarpToPosition(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
@@ -562,9 +562,9 @@ int SCRCMD_WarpToPositionPlain(ScriptVm *vm, ScrcmdWork *cmdWork)
 }
 
 /*
- * Script command: warp to a zone, arriving at the player's position event
- * (zone, x, z values). The position event is found from the player's
- * position; the player model is then handed to the effect controller.
+ * Script command: warp to a zone (zone, x, z values in tiles) from the position
+ * event the player stands on (its centre is the start). Also starts an
+ * exclamation mark effect over the player (FLDEFF_GYOE_StartHeld).
  */
 int SCRCMD_WarpToPositionEvent(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
@@ -644,7 +644,7 @@ int SCRCMD_WarpToFixedZone(ScriptVm *vm, ScrcmdWork *cmdWork)
 
 /*
  * Script command: warp to a map position with the default transition (zone,
- * x, y, z, direction values, all positions in 16.16 fixed point).
+ * x, y, z, direction values, the position in tiles).
  */
 int SCRCMD_WarpToPosition3D(ScriptVm *vm, ScrcmdWork *cmdWork)
 {

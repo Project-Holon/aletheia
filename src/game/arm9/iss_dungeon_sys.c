@@ -323,7 +323,7 @@ void ISS_DUNGEON_SYS_Deactivate(IssDungeonSys *dungeon)
 
 /*
  * Looks the area id up in the table, stores the found record, and when one
- * exists applies the track selected by the game data area index through
+ * exists applies the column of the current season (GAME_DATA_GetSeason) through
  * ISS_DUNGEON_SYS_ApplyTrack.
  */
 void ISS_DUNGEON_SYS_SelectRecord(IssDungeonSys *dungeon, u16 areaId)

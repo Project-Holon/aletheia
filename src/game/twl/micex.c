@@ -203,9 +203,9 @@ u32 MicexStartLimitedSampling(u32 addr, u32 len, u32 size, u32 flags) {
 }
 
 /*
- * 0x03004500 is a fixed DSi main-RAM work buffer address used as a cast
- *   constant by the original source.  It is a literal pool word, not a
- *   relocation, and needs no witness.
+ * 0x03004500 is the command word itself, not a buffer address: command 0x45
+ *   with both the first and last marks (0x02000000 and 0x01000000).  It is a
+ *   literal pool word, not a relocation, and needs no witness.
  */
 u32 MicexStopLimitedSampling(void) {
     u32 res = 0;

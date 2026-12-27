@@ -551,7 +551,7 @@ int SCRCMD_FadeOutPlayBgmWithFade(ScriptVm *vm, ScrcmdWork *cmdWork)
     return 1;
 }
 
-/* Script command: fade out the BGM and play the fixed BGM (operand: BGM number). */
+/* Script command: fade out the BGM and play BGM 1001 (operand: fade out frames). */
 int SCRCMD_FadeOutPlayFixedBgm(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     GameEvent *event;
@@ -712,7 +712,7 @@ int SCRCMD_PushBgmAndPlayWait(ScriptVm *vm, ScrcmdWork *cmdWork)
     return 1;
 }
 
-/* Script command: push the current BGM (operand: BGM number), then set check flag 10. */
+/* Script command: push the current BGM (operand: fade out frames), then set check flag 10. */
 int SCRCMD_PushBgm(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     GameSystem *gameSystem = SCRCMD_WORK_GetGameSystem(cmdWork);

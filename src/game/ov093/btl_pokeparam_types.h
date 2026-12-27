@@ -76,7 +76,8 @@ struct StatStages {
 
 /*
  * One damage taken: the move that hit, the damage, the move type (byte +4), the attacker
- * (byte +5) and a halfword of hit flags. The two bytes are also copied as one halfword.
+ * (byte +5) and a halfword of hit flags whose low byte is the position of the attacker.
+ * The two bytes are also copied as one halfword.
  */
 struct BtlHitRecord {
     u16 moveId;

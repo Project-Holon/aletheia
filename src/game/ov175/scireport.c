@@ -150,8 +150,8 @@ int sciReportSetPlayerAuthInfo(SCIReport *theReport, unsigned int thePlayerIndex
 }
 
 /*
- * sciReportBeginNewPlayer: starts a player or team entry at the end of the
- * buffer with a two byte key count (zero for now).
+ * sciReportBeginNewPlayer: starts a player entry at the end of the buffer with
+ * a two byte key count (zero for now).
  */
 int sciReportBeginNewPlayer(SCIReport *theReport)
 {

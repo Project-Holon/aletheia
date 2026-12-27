@@ -137,11 +137,6 @@ extern const char str_ja_02179610[];
 
 
 
-/* Guard wrapper: forwards to DWCi_MOV_WH_StateInSetMPData when WIH_GetOwnAid is nonzero or one of bits 1-7 of WIH_GetBitmap is set, else returns 0. */
-
-
-/* When the state word of the WH work block is 4 or 5, forwards to the arm9 function at 0x02090CD4 (WM_SetGameInfo shape) with (0, a, b, c, d, 1), the halfword arguments truncated. */
-
 void NET_WHPIPE_SetTask(WhPipeWork *work, WhPipeTask task);
 
 int NET_WHPIPE_Create(int heapId, int wmParam, void *userData, int forListening);

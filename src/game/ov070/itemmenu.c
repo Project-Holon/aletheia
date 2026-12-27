@@ -997,7 +997,8 @@ int ITEMMENU_HandleListKeys(ItemMenuWork *work)
     return moved;
 }
 
-/* Touch on a list row: moves the cursor to it. Rows are 0x18 pixels high. */
+/* Touch on a list row: moves the cursor to it and, while an item is being moved, moves
+ * the item to that row (ITEMMENU_MoveSlot). Rows are 0x18 pixels high. */
 int ITEMMENU_HandleListTouch(ItemMenuWork *work)
 {
     u32 touchX, touchY;
@@ -1206,7 +1207,8 @@ void ITEMMENU_ShowKeyItemRefusal(ItemMenuWork *work)
 /* Starts the message already prepared and waits for the player. */
 void ITEMMENU_ShowMessageThenWait(ItemMenuWork *work) { ITEMMENU_ShowMessage(work, 1); ITEMMENU_SetTask(work, ITEMMENU_TaskWaitMessage); }
 
-/* Action 0 (use). Enters the state when allowed, else shows the refusal. */
+/* Use handler of item 450 (Bicycle) in gItemMenuUseRanges; tests field skill 0.
+ * Enters the state when allowed, else shows the refusal. */
 u32 ITEMMENU_StartBicycle(ItemMenuWork *work)
 {
     if (work->usageContext == 0) {
@@ -1235,7 +1237,7 @@ u32 ITEMMENU_StartBicycle(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 1 (give). */
+/* Use handler of item 442 (Town Map) in gItemMenuUseRanges; tests field skill 1. */
 u32 ITEMMENU_OpenTownMap(ItemMenuWork *work)
 {
     u32 started = 1;
@@ -1252,7 +1254,7 @@ u32 ITEMMENU_OpenTownMap(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 2 (register). */
+/* Use handler of item 437 (Pal Pad) in gItemMenuUseRanges; tests field skill 2. */
 u32 ITEMMENU_UsePalPad(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 2)) {
@@ -1267,7 +1269,7 @@ u32 ITEMMENU_UsePalPad(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 6 (check). */
+/* Use handler of item 465 (Vs. Recorder) in gItemMenuUseRanges; tests field skill 6. */
 u32 ITEMMENU_OpenVsRecorder(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 6)) {
@@ -1282,7 +1284,8 @@ u32 ITEMMENU_OpenVsRecorder(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 4 (toss): asks for a quantity first. */
+/* Use handler of item 94 (Honey) in gItemMenuUseRanges; tests field skill 4.  Asks
+ * nothing and takes one item away. */
 u32 ITEMMENU_SpreadHoney(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 4)) {
@@ -1298,7 +1301,7 @@ u32 ITEMMENU_SpreadHoney(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 5 (sort). */
+/* Use handler of item 447 (Super Rod) in gItemMenuUseRanges; tests field skill 5. */
 u32 ITEMMENU_CastSuperRod(ItemMenuWork *work)
 {
     if (FIELD_SKILL_USE_FLAGS_IsSkillUsable(work->actionPermissions, 5)) {
@@ -1313,7 +1316,8 @@ u32 ITEMMENU_CastSuperRod(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 9 (plant), only in usage context 0. */
+/* Use handler of item 471 (Dowsing MCHN) in gItemMenuUseRanges; tests field skill 9,
+ * only in usage context 0. */
 u32 ITEMMENU_UseDowsingMachine(ItemMenuWork *work)
 {
     if (work->usageContext == 0) {
@@ -1331,7 +1335,8 @@ u32 ITEMMENU_UseDowsingMachine(ItemMenuWork *work)
     return 0;
 }
 
-/* Action 3 (sell): asks for a quantity first, only in usage context 0. */
+/* Use handler of item 78 (Escape Rope) in gItemMenuUseRanges; tests field skill 3, only
+ * in usage context 0.  Asks nothing and takes one item away. */
 u32 ITEMMENU_LeaveByEscapeRope(ItemMenuWork *work)
 {
     if (work->usageContext == 0) {

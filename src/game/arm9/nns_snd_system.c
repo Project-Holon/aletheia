@@ -169,9 +169,11 @@ void NNS_SndInit(void)
 }
 
 /*
- * Not a member of the 0x02071CDC constructor family: the subsystem's boot
- * sequence. Spins until SND_RecvCommandReply(0) reports ready, runs the three
- * initialisers, then hands 0 to SND_FlushCommand.
+ * Not a member of the 0x02071CDC constructor family: the sound update that runs
+ * every frame (called from the sound update of gfl_use.c). It takes the replies
+ * of the sound processor (SND_RecvCommandReply until 0), runs the updates of the
+ * players, the capture and the archive player, then sends the commands
+ * (SND_FlushCommand(0)).
  *
  * PINNED ../2.0/sp2 on the "kept constants" tell (docs/FRONTEND-PINS.md).
  * The image rematerialises the last call's zero argument, `mov r0, #0`

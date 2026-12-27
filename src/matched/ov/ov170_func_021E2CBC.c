@@ -13,7 +13,7 @@
  *   BOX2_SEQ_ReturnAfterClear 0x021E8F50 thumb
  *   KEY_GetTrg 0x020362DC arm
  *   BOX2_MAIN_ActivateKeyCursor 0x021DD238 thumb
- *   BOX2_UI_GetPartySlotHit 0x021EF170 thumb
+ *   BOX2_UI_GetBoxSlotHit 0x021EF170 thumb
  *   CURSOR_MOVE_SetState 0x020260F4 thumb
  *   BOX2_UI_SetMiniIconVisible 0x021EE008 thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
@@ -75,7 +75,7 @@ struct Struct_02025CD0;
 extern int BOX2_SEQ_ReturnAfterClear(char *p, int v);
 extern u32 KEY_GetTrg(void);
 extern void BOX2_MAIN_ActivateKeyCursor(char *p);
-extern unsigned BOX2_UI_GetPartySlotHit(void);
+extern unsigned BOX2_UI_GetBoxSlotHit(void);
 extern void CURSOR_MOVE_SetState(struct Struct_02025CD0 *obj, u32 state);
 extern void BOX2_UI_SetMiniIconVisible(char *p, int a, int b);
 extern unsigned BOX2_MAIN_GetPartyValueAt(void ***p, unsigned short a, int box, unsigned id, unsigned v);
@@ -126,7 +126,7 @@ int BOX2_SEQ_StateSummaryInput(Obj *p)
         return BOX2_SEQ_ReturnAfterClear((char *)p, 0x16);
     }
     if (p->b18 == 0) {
-        r = BOX2_UI_GetPartySlotHit();
+        r = BOX2_UI_GetBoxSlotHit();
         if (r != -1) {
             CURSOR_MOVE_SetState(OBJ(p), 0);
             BOX2_UI_SetMiniIconVisible((char *)p, 0, 0);

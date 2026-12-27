@@ -296,7 +296,7 @@ typedef struct HistoryScreenWork {
     int historyTagA;            /* 0x0C */
     int historyTagB;            /* 0x10 */
 } HistoryScreenWork;
-/* Parameter block of the sub proc call (the last three words of ProcCallWork). */
+/* Parameter block of the sub proc call (ProcCallWork.param at 0x0C). */
 typedef struct ProcCallParam {
     GameData *gameData;         /* 0x00 */
     TransitionInfo *transitionInfo; /* 0x04 */

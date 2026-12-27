@@ -178,7 +178,7 @@ void FIELD_SAVEANIME_Stop(FieldSaveAnime *work)
     }
 }
 
-/* Loads the icon palette for the player's version and the icon frames. */
+/* Loads the icon palette for the player's sex and the icon frames. */
 void FIELD_SAVEANIME_LoadResource(FieldSaveAnime *work, u32 heapId)
 {
     void *arc = ARC_TOOL_CreateHandle(200, heapId);

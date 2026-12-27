@@ -100,7 +100,7 @@ typedef struct NpcTableRow {
     u16 eventKey;       /* 0x06: converted to the NPC event ids */
 } NpcTableRow;
 
-/* Work of the event that starts a comm session from the field (0xC bytes). */
+/* Work of the white-out event (0xC bytes). */
 typedef struct WhiteOutEventWork {
     struct GameSystem *gameSystem;  /* 0x00 */
     int warpChanged;                /* 0x04: selects the script id */
@@ -515,7 +515,7 @@ int SCRCMD_NETWORK_FindNpcTableRow(const NpcTableRow *table, int keyA, int keyB)
     return 0;
 }
 
-/* TRUE when the situation warp id differs from the current one. */
+/* TRUE when the stored situation warp id is not the default warp (MAP_REPLACE_GetDefaultWarpId). */
 Bool SCRCMD_NETWORK_HasSituationWarpChanged(struct GameData *gameData)
 {
     int currentWarpId = MAP_REPLACE_GetDefaultWarpId();

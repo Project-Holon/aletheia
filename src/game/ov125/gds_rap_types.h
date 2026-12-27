@@ -85,8 +85,8 @@ typedef struct GdsClientInfo {
     u8 unknown133[5];                   /* 0x133 */
 } GdsClientInfo;
 
-/* One entry of the profile and payload pair of GDS_REQUEST_UPLOAD_ENTRY
- * (0x230 bytes). */
+/* The profile half of an upload entry of GDS_REQUEST_UPLOAD_ENTRY
+ * (GDS_PROFILE_SIZE bytes). */
 typedef struct GdsProfileBlock {
     u32 words[GDS_PROFILE_SIZE / 4];
 } GdsProfileBlock;

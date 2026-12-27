@@ -93,7 +93,7 @@ void BTL_ACTION_SetItem(union BtlAction *action,u32 itemId,u32 targetIndex,u32 i
 /* Makes a change action: the position and the party member to send in. */
 void BTL_ACTION_SetChange(union BtlAction *action,u32 posIndex,u32 memberIndex) { union BtlAction built={0}; built.change.kind=3; built.change.posIndex=posIndex; built.change.memberIndex=memberIndex; built.change.depleted=0; *action=built; }
 
-/* Makes a change action with no member chosen yet, flagged as forced by a fainted Pokemon. */
+/* Makes a change action with no member chosen, flagged as having no Pokemon left to send in. */
 void BTL_ACTION_SetChangeDepleted(union BtlAction *action)
 {
     ActionBits bits=ACTION_BITS_ZERO;
@@ -104,7 +104,7 @@ void BTL_ACTION_SetChangeDepleted(union BtlAction *action)
     action->raw=bits;
 }
 
-/* True for a change action that a fainted Pokemon forced. */
+/* True for a change action flagged as having no Pokemon left to send in. */
 int BTL_ACTION_IsChangeDepleted(const union BtlAction *action) { if(action->head.kind==3 && action->change.depleted==1) return 1; return 0; }
 
 /*

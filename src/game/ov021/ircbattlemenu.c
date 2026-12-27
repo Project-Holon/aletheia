@@ -121,12 +121,12 @@
  *   sKindMenuActorPosX     0x021D3FA0  data   a1
  *   sKindMenuActorPosY     0x021D3F8C  data   a1
  *   sKindMenuActorAnim     0x021D3F94  data   a1
- *   sMainMenuActorPosX     0x021D3FC0  data   a1
- *   sMainMenuActorPosY     0x021D3FD0  data   a1
- *   sMainMenuActorAnim     0x021D3FB8  data   a1
- *   sSubMenuActorPosX     0x021D3F98  data   a1
- *   sSubMenuActorPosY     0x021D3FA4  data   a1
- *   sSubMenuActorAnim     0x021D3F90  data   a1
+ *   sRuleMenuActorPosX     0x021D3FC0  data   a1
+ *   sRuleMenuActorPosY     0x021D3FD0  data   a1
+ *   sRuleMenuActorAnim     0x021D3FB8  data   a1
+ *   sPartyMenuActorPosX     0x021D3F98  data   a1
+ *   sPartyMenuActorPosY     0x021D3FA4  data   a1
+ *   sPartyMenuActorAnim     0x021D3F90  data   a1
  *   CLACT_ReleasePalette  0x0204ADA4  arm
  *   CLACT_ReleaseCharacter  0x0204A8D4  arm
  *   CLACT_ReleaseCellAnim  0x0204AFD8  arm
@@ -340,12 +340,12 @@ struct FieldState;
 struct TcbTask;
 #include "../arm9/tcb_list.h"
 
-extern const ActorRow5 sMainMenuActorPosX;
-extern const ActorRow5 sMainMenuActorPosY;
-extern const ActorRow5 sMainMenuActorAnim;
-extern const ActorRow3 sSubMenuActorPosX;
-extern const ActorRow3 sSubMenuActorPosY;
-extern const ActorRow3 sSubMenuActorAnim;
+extern const ActorRow5 sRuleMenuActorPosX;
+extern const ActorRow5 sRuleMenuActorPosY;
+extern const ActorRow5 sRuleMenuActorAnim;
+extern const ActorRow3 sPartyMenuActorPosX;
+extern const ActorRow3 sPartyMenuActorPosY;
+extern const ActorRow3 sPartyMenuActorAnim;
 extern u8 sVramBank[];
 extern const DispSetup sGraphicsMode;
 extern const struct ClactSysInit gClActorInitParam;
@@ -570,7 +570,8 @@ void IRCBATTLEMENU_FadePaletteBank(IrcBattleMenuWork *work, u32 bank, u32 rows)
     PALANM_Delete(fade);
 }
 
-/* isActive 1: copies the saved palettes to 0x05000600 and 0x05000400 and fades both banks; 0: clears the saved copies. */
+/* isActive 1: saves the OBJ and BG palettes of the sub screen and dims them; 0: loads the
+ * saved palettes back. */
 void IRCBATTLEMENU_SetSubPaletteActive(IrcBattleMenuWork *work, int isActive)
 {
     if (isActive) {
@@ -1343,14 +1344,14 @@ void IRCBATTLEMENU_CreateKindMenuActors(IrcBattleMenuWork *work)
 }
 
 /*
- * Creates the five actors of the main menu screen from the position and
- * animation rows sMainMenuActorPosX (x), sMainMenuActorPosY (y) and sMainMenuActorAnim (animation).
+ * Creates the five actors of the rule menu from the position and
+ * animation rows sRuleMenuActorPosX (x), sRuleMenuActorPosY (y) and sRuleMenuActorAnim (animation).
  */
 void IRCBATTLEMENU_CreateRuleMenuActors(IrcBattleMenuWork *work)
 {
-    ActorRow5 posX = sMainMenuActorPosX;
-    ActorRow5 posY = sMainMenuActorPosY;
-    ActorRow5 anim = sMainMenuActorAnim;
+    ActorRow5 posX = sRuleMenuActorPosX;
+    ActorRow5 posY = sRuleMenuActorPosY;
+    ActorRow5 anim = sRuleMenuActorAnim;
     struct ActorInitParam init;
     int i;
 
@@ -1368,12 +1369,12 @@ void IRCBATTLEMENU_CreateRuleMenuActors(IrcBattleMenuWork *work)
     }
 }
 
-/* Same as IRCBATTLEMENU_CreateRuleMenuActors for the three actors of the second menu screen. */
+/* Same as IRCBATTLEMENU_CreateRuleMenuActors for the three actors of the party menu. */
 void IRCBATTLEMENU_CreatePartyMenuActors(IrcBattleMenuWork *work)
 {
-    ActorRow3 posX = sSubMenuActorPosX;
-    ActorRow3 posY = sSubMenuActorPosY;
-    ActorRow3 anim = sSubMenuActorAnim;
+    ActorRow3 posX = sPartyMenuActorPosX;
+    ActorRow3 posY = sPartyMenuActorPosY;
+    ActorRow3 anim = sPartyMenuActorAnim;
     struct ActorInitParam init;
     int i;
 
@@ -1545,7 +1546,8 @@ void IRCBATTLEMENU_SeqSaveStart(IrcBattleMenuWork *work)
     }
 }
 
-/* Waits for the message and a touch, then leaves the menu (mode 12). */
+/* Waits for the message and a touch, then closes the message and goes back to the touch
+ * input of the top menu (mode 12, IRCBATTLEMENU_SeqUpdateTouchTop). */
 void IRCBATTLEMENU_SeqWaitTouchExit(IrcBattleMenuWork *work)
 {
     if (IRCBATTLEMENU_IsMessageEnd(work) != 0 && TOUCHPANEL_GetTrg() != 0) {

@@ -17,7 +17,7 @@
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_ResetEntryB 0x021EA858 thumb ov170
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb ov170
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb ov170
  *   BOX2_SEQ_SetWindow9 0x021ED508 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
  *   BOX2_UI_ShowWindowA 0x021EF670 thumb ov170
@@ -36,7 +36,7 @@ extern void BOX2_UI_SetMiniIconVisible(char *, int, int);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
 extern int BOX2_SEQ_ResetEntryB(char *, int);
 extern void BOX2_UI_ToggleSlotPair(char *, int);
-extern void BOX2_UI_DeleteSlotObjects(char *, int, int, int);
+extern void BOX2_UI_SetActors678Mode(char *, int, int, int);
 extern void BOX2_SEQ_SetWindow9(unsigned char *p, int a, int b);
 extern void BOX2_SEQ_SetSlotActors(char *, int, int);
 extern void BOX2_UI_ShowWindowA(char *);
@@ -58,7 +58,7 @@ int BOX2_SEQ_StatePmVoiceConfirm(char *p)
     case 1:
         S = 0;
         BOX2_UI_ToggleSlotPair(W, 1);
-        BOX2_UI_DeleteSlotObjects(p, 0, 0, 1);
+        BOX2_UI_SetActors678Mode(p, 0, 0, 1);
         BOX2_SEQ_SetWindow9((unsigned char *)p, 14, 1);
         if (((struct Obj23935 *)(*(char * *)&((struct Obj00000 *)p)->f0))->f24 == 2) {
             BOX2_SEQ_SetSlotActors(p, 1, 0);

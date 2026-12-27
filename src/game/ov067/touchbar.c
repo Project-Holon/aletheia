@@ -434,10 +434,10 @@ int TOUCHBAR_GetGfxWord(const TouchBarGfx *gfx, int index)
 }
 
 /*
- * Loads a character-data resource, optionally adds tileOffset to each of its
+ * Loads a screen file, optionally adds tileOffset to each of its
  * srcWidth * srcHeight u16 cells, then (when BG_SYS_GetBuf(bgLayer) allows)
- * copies it into background bgLayer and loads its palette, and frees the
- * resource.
+ * copies it into background bgLayer and writes plttSlot into the cells (no
+ * palette is loaded), and frees the file.
  * The u8 stack arguments are re-read with ldrb before each call because the
  * callees take them as u8 (widths from BG_SYS_DrawTileEx.c and
  * BG_SYS_FillTileMap.c); with u32 callee parameters dstX..dstWidth stayed in

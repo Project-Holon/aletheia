@@ -879,15 +879,15 @@ void GSYNC_MENU_SetCursorAnimIfChanged(GsyncMenuWork *work, int animSeq)
     }
 }
 
-/* Picks the first cursor sprite animation from the direction keys held. */
+/* Picks the wireless sprite animation from the status bits of WIH_DWC_PollStatus(0). */
 void GSYNC_MENU_UpdateWirelessAnim(GsyncMenuWork *work)
 {
-    u32 keys = work->wirelessNow;
-    if (keys != work->wirelessPrev) {
-        if (keys & GSYNC_WIRELESS_KNOWN_GAME) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x18);
-        else if (keys & GSYNC_WIRELESS_TAGGED_GAME) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x16);
-        else if (keys & GSYNC_WIRELESS_OPEN_NETWORK) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x15);
-        else if (keys & GSYNC_WIRELESS_SECURED_NETWORK) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x15);
+    u32 status = work->wirelessNow;
+    if (status != work->wirelessPrev) {
+        if (status & GSYNC_WIRELESS_KNOWN_GAME) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x18);
+        else if (status & GSYNC_WIRELESS_TAGGED_GAME) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x16);
+        else if (status & GSYNC_WIRELESS_OPEN_NETWORK) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x15);
+        else if (status & GSYNC_WIRELESS_SECURED_NETWORK) GSYNC_MENU_SetCursorAnimIfChanged(work, 0x15);
         else GSYNC_MENU_SetCursorAnimIfChanged(work, 0xe);
     }
 }

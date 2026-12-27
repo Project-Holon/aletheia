@@ -11,7 +11,7 @@
  *
  * symbols:
  *   BOX2_MAIN_SceneApplyScroll  0x021E066C  thumb  ov170
- *   BOX2_UI_UpdateListPacks  0x021EF5C4  thumb  ov170
+ *   BOX2_UI_StepListMove  0x021EF5C4  thumb  ov170
  *
  * 1 unless both queries come back zero.
  */
@@ -20,10 +20,10 @@
 
 struct WinMgr;
 extern int BOX2_MAIN_SceneApplyScroll(char *);
-extern int BOX2_UI_UpdateListPacks(struct WinMgr *mgr);
+extern int BOX2_UI_StepListMove(struct WinMgr *mgr);
 int BOX2_MAIN_SceneWaitScroll(char *p)
 {
-    if (BOX2_MAIN_SceneApplyScroll(p) == 0 && BOX2_UI_UpdateListPacks(*(struct WinMgr **)(((struct Obj18462 *)p)->f2C + 0x74)) == 0)
+    if (BOX2_MAIN_SceneApplyScroll(p) == 0 && BOX2_UI_StepListMove(*(struct WinMgr **)(((struct Obj18462 *)p)->f2C + 0x74)) == 0)
         return 0;
     return 1;
 }

@@ -11,7 +11,7 @@
  * symbols:
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb ov170
  *   BOX2_SEQ_SetWindow9 0x021ED508 thumb ov170
- *   BOX2_UI_OpenListPack 0x021EF57C thumb ov170
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb ov170
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
@@ -36,7 +36,7 @@ typedef unsigned short u16;
 struct WinMgr;
 extern void BOX2_SEQ_SetActorDrawEnable(char *, int, int);
 extern void BOX2_SEQ_SetWindow9(unsigned char *p, int a, int b);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *, int, int);
 extern int BOX2_MAIN_IsWindowMoving(char *);
 extern void BOX2_SEQ_SetSlotActors(char *, int, int);
@@ -62,7 +62,7 @@ int BOX2_SEQ_StateConfirmRelease(char *p)
     case 0:
         BOX2_SEQ_SetActorDrawEnable(W, 4, 0);
         BOX2_SEQ_SetWindow9((unsigned char *)p, 14, 0);
-        BOX2_UI_OpenListPack(*(struct WinMgr **)(W + 0x74));
+        BOX2_UI_SlideListOut(*(struct WinMgr **)(W + 0x74));
         S++;
         return BOX2_SEQ_SetSeqThird(p, (int)BOX2_MAIN_IsWindowMoving, 0x59);
     case 1:

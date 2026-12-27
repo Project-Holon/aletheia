@@ -49,8 +49,8 @@ struct ZukanDetailPair { int x; int y; };
  * Palette animation object, 0x14 bytes, created by
  * ZUKAN_DETAIL_COMMON_CreatePaletteAnim. memory is the TCB buffer, tcb the
  * task created over it, slots the PALANM handle, slotMask the buffer mask and
- * fadeState the fade transition (0 idle, 1 fading in, 2 fading out, 3 fading
- * out to the alternate palette).
+ * fadeState the fade transition (0 idle, 1 black, 2 fading in from black,
+ * level 16 to 0, 3 fading out, 0 to 16).
  */
 struct Ov208PalFade {
     struct Ctx *tcb;
@@ -133,8 +133,8 @@ struct Ov208ActorSystem {
 };
 
 /*
- * Head bar work object, 0x34 bytes. state drives the icon animation
- * (0 none, 1 fade-in, 2 shown, 3 fade-out) and count the per-frame delay.
+ * Head bar work object, 0x34 bytes. state drives the bar scroll
+ * (0 out, 1 scrolling in, 2 in, 3 scrolling out) and count the per-frame delay.
  * window/bmp/tile/size describe the icon graphics, msg is the message bank,
  * task/queue the vblank task and print queue, dirty marks a pending upload and
  * font the printsys font handle passed by ZUKAN_DETAIL_MAIN_Init.

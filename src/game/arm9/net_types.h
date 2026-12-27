@@ -325,7 +325,8 @@ typedef struct NetErrorInfo {
     int gameCode;        /* nonzero once an error was reported */
 } NetErrorInfo;
 
-/* One command: receive handler and size handler (both may be null). */
+/* One command: receive handler and the handler that returns the receive buffer
+ * for a large block (GFL_NET_COMMAND_GetHugeBuffer); both may be null. */
 typedef void (*NetCommandRecvFunc)(u32 netId, u32 size, void *data, void *userData, struct GFLNetHandle *handle);
 typedef void *(*NetCommandBufferFunc)(u32 netId, void *userData, u32 size);
 

@@ -970,7 +970,7 @@ void ZUKAN_DETAIL_VOICE_FlushTimerWindow(u16 *heapIdPtr, struct ZukanDetailVoice
 }
 
 /*
- * Loads palette archive entry 0x17 for the heap in the halfword at +0.
+ * Loads palette file 5 of archive 0x17 for the heap in the halfword at +0.
  */
 void ZUKAN_DETAIL_VOICE_LoadWindowPalette(unsigned short *heapIdPtr, void *unused, struct Ov208Ctx *ctx)
 {

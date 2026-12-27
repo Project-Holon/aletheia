@@ -15,7 +15,7 @@ void GSYNC_MESSAGE_UpdateSystem(GsyncMessageWork *work);
 void GSYNC_MESSAGE_ExitSystem(GsyncMessageWork *work);
 void GSYNC_MESSAGE_PrintStream(GsyncMessageWork *work, int instant);
 void GSYNC_MESSAGE_PrintStreamId(GsyncMessageWork *work, int msgId);
-void GSYNC_MESSAGE_SetMonName(GsyncMessageWork *work, int msgId, int digits, void *mon);
+void GSYNC_MESSAGE_SetMonName(GsyncMessageWork *work, int msgId, int number, void *mon);
 int GSYNC_MESSAGE_UpdateStream(GsyncMessageWork *work);
 void GSYNC_MESSAGE_ClearStream(GsyncMessageWork *work);
 struct TaskMenuWork *GSYNC_MESSAGE_OpenYesNoMenu(GsyncMessageWork *work, int layout);

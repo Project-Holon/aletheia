@@ -87,12 +87,11 @@ void BMP_CURSOR_Delete(struct MenuCursor *cursor)
 }
 
 /*
- * Blits one cursor/icon out of its cell holder, choosing between two
- * targets by the descriptor's mode word: mode 1 draws through the
- * 0x0201C6FC window path and latches a "drawn" flag on the caller's
- * handle, anything else falls back to the plain 8x8 palette-0xf blit
- * at 0x020439A0 when a surface is configured, and releases the cell
- * afterwards.
+ * Draws one cursor into the target window by the cursor's mode: mode 1 prints
+ * the string aux through the print queue (PRINTSYS_PrintQue) and sets the
+ * target's dirty flag; otherwise, when a tile bitmap is set, it blits the
+ * 8x8 tile at (x + 2, y + 2) with colour 0xf as clear (BMP_Blit) and
+ * transfers the window characters.
  */
 void BMP_CURSOR_Draw(struct MenuCursor *cursor, u32 x, u32 y, struct MenuTarget *target,
                    struct PrintQueue *printer, struct GfFont *font)

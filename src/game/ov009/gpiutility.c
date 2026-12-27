@@ -163,7 +163,7 @@ int gpiValueForKey(const char *command, const char *key, char *value, int valueL
 /*
  * gpiCheckSocketConnect: probe the socket with GSISocketSelect.  -1 means the
  * select failed, a non-positive return leaves the state at 0, and otherwise
- * the two out-parameters decide between accepted (state 4) and rejected
+ * the two out-parameters decide between rejected (state 4) and accepted
  * (state 3).
  */
 int gpiCheckSocketConnect(void **connection, int sock, int *state)

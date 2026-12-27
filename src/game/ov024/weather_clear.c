@@ -42,7 +42,8 @@
 void WEATHER_TASK_ChangeFog(WeatherTaskSys *task, int slope, int offset, int frames, int mode);
 #endif
 
-/* Clear weather: no particles, only the zone fog is faded to white. */
+/* Clear weather: no particles.  The fog goes to the slope and offset of the zone and the
+ * light of the zone is faded in. */
 
 /* Stage begin: waits for the zone fog to be idle, then starts the fog. */
 int WEATHER_CLEAR_Begin(WeatherTaskSys *task, int variant, int heapId)
@@ -58,7 +59,7 @@ int WEATHER_CLEAR_Begin(WeatherTaskSys *task, int variant, int heapId)
     return 1;
 }
 
-/* Stage fade in: fades fog and light in once, then waits until both are done. */
+/* Stage fade in: fades fog and light in once, then waits for the fog only (WEATHER_TASK_IsFogIdle). */
 int WEATHER_CLEAR_BeginParticles(WeatherTaskSys *task, int variant, int heapId)
 {
     WeatherZoneFogWork *work = WEATHER_TASK_GetWorkBuffer(task);

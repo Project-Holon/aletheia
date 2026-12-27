@@ -1,5 +1,5 @@
 /*
- * function: BOX2_UI_UpdateBarMove
+ * function: BOX2_UI_StepPartyFrame
  * address:  0x021EF400
  * packet:   pkt_ov170_021EF400
  * region:   ov170
@@ -26,7 +26,7 @@ extern void BGWINFRM_GetPos(struct WinMgr *mgr, u32 idx, s8 *x, s8 *y);
 extern u32 BGWINFRM_UpdateMove(struct WinMgr *mgr, u32 idx);
 extern void BOX2_SEQ_MoveActorToWindow(char *p);
 
-int BOX2_UI_UpdateBarMove(unsigned char *p)
+int BOX2_UI_StepPartyFrame(unsigned char *p)
 {
     signed char a[2];
     signed char b[2];

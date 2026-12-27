@@ -14,7 +14,7 @@
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb ov170
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
- *   BOX2_UI_RepenTopBar 0x021EF6CC thumb ov170
+ *   BOX2_UI_LowerMarkFrame 0x021EF6CC thumb ov170
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_UpdateWindowMove 0x021E01A8 thumb ov170
@@ -29,7 +29,7 @@ extern void BOX2_SEQ_SetCursorDraw(char **p, int flag);
 extern void BOX2_SEQ_ShowWindowObject(char *w, int v);
 extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
-extern void BOX2_UI_RepenTopBar(struct WinMgr *mgr);
+extern void BOX2_UI_LowerMarkFrame(struct WinMgr *mgr);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_UpdateWindowMove(char *p);
@@ -62,7 +62,7 @@ int BOX2_SEQ_StateSummaryE(unsigned char *p)
     if (p[0x16] < 0x1E)
         BOX2_SEQ_SetSlotActors((char *)p, 1, 0);
     BOX2_SEQ_SetSlotActors((char *)p, 2, 0);
-    BOX2_UI_RepenTopBar(*(struct WinMgr **)(WORK(p) + 0x74));
+    BOX2_UI_LowerMarkFrame(*(struct WinMgr **)(WORK(p) + 0x74));
     GFL_USE_PlaySeDefaultVolume(0x669);
     return BOX2_SEQ_SetSeqThird((char *)p, (int)((int (*)(unsigned char *))BOX2_MAIN_UpdateWindowMove), BOX2_SEQ_ReturnAfterClear((char *)p, 0xE));
 }

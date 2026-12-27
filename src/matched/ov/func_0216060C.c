@@ -1,5 +1,5 @@
 /*
- * function: EVENT_SHORTCUT_MENU_CloseLink
+ * function: EVENT_SHORTCUT_MENU_DeleteMenu
  * address:  0x0216060C
  * packet:   pkt_0216060C
  * region:   ov010
@@ -29,7 +29,7 @@ extern int SHORTCUT_MENU_Delete();
 extern int FIELDMAP_GetMsgBg();
 extern int FIELD_MSGBG_SetupBgSingle();
 
-int EVENT_SHORTCUT_MENU_CloseLink(int a0, int a1)
+int EVENT_SHORTCUT_MENU_DeleteMenu(int a0, int a1)
 {
     int t4;
     int t5;

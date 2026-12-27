@@ -151,7 +151,7 @@ void NNS_G3dGlbFlush(void)
 
 /*
  * Flush of the projection and camera parts: projection block, camera matrix,
- * a projection-mode word and the light/material mirror, then bit 1 of the flag
+ * the matrix mode word 2 (position and vector) and the light/material mirror, then bit 1 of the flag
  * word is set and bit 0 cleared.  The local carries the one-word mode argument
  * whose address is taken (hence the 8-byte frame).
  */

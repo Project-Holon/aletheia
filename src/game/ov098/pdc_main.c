@@ -344,7 +344,8 @@ int PDC_MAIN_StepConfirm(struct PdcSys *sys)
     return 0;
 }
 
-/* Step 3: item list, the chosen item goes into the bag, closing messages. Returns 1 when done. */
+/* Step 3: item list; the chosen item is taken out of the bag (MYITEM_SAVEDATA_RemoveItem) and
+ * thrown. Returns 1 when done. */
 int PDC_MAIN_StepChooseItem(struct PdcSys *sys)
 {
     u32 ballId;

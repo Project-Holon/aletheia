@@ -52,7 +52,8 @@ u32 APP_ENV_IsRunOnTwl(void)
     return OS_IsRunOnTwl();
 }
 
-/* Nonzero when running on a DSi with both capability bits (0 and 5) set. */
+/* Nonzero when running on a DSi whose parental control info has both wirelessOn
+ * and parentalWirelessOn set. */
 int APP_ENV_HasParentalControlBits(void)
 {
     if (APP_ENV_IsRunOnTwl()) {

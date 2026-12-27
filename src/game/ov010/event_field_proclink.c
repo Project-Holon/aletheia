@@ -202,12 +202,12 @@ typedef struct ObjAnimWork {
 /* Evolution demo request (0x14 bytes, read by the evolution overlay); same record as event_wificlub_types.h. */
 #include "evolution_request_types.h"
 
-/* Work of the map animation event: which map animations it started. */
+/* Work of the pause-objects event: which objects still run an action command list. */
 typedef struct PauseObjectsWork {
     GameSystem *gameSystem;     /* 0x00 */
     void *fieldMap;             /* 0x04 */
     GameData *gameData;         /* 0x08 */
-    u8 busyMask;                /* 0x0C: bit 0, 1, 2 = animation of the main, third, second object running */
+    u8 busyMask;                /* 0x0C: bit 0, 1, 2 = main, third, second object still running its commands */
 } PauseObjectsWork;
 
 /* Parameter block (0x18 bytes) for the comm proc started by the comm exit event. */
@@ -1204,9 +1204,10 @@ void EVENT_FIELD_PROCLINK_FreeAnimWork(void *work)
 }
 
 /*
- * Three-step sequence over the field map's objects: step 0 starts the
- * animations that are not yet running and records them in work->busyMask, step
- * 1 waits until every recorded one has finished, step 2 answers done.
+ * Three-step sequence over the field map's objects: step 0 pauses every object
+ * (FLDMMDL_SysPauseMove) and lets those that still run an action command list
+ * go on, recording them in work->busyMask; step 1 pauses each recorded one once
+ * it has finished; step 2 answers done.
  *
  * The image keeps a second object that is always NULL (`movs r6, #0;
  * beq` reuses the movs flags, and the NULL is still passed to

@@ -203,9 +203,9 @@ extern TrainerEyeStepFunc sTrainerEyeStepFuncs[];                /* step table o
 extern char sEventTrainerEyeFileName[];                              /* source file name for the heap allocator */
 
 /*
- * Looks for the trainers that see the player and registers them as records
- * of a script command work. Returns that work, or 0 when no trainer sees
- * the player.
+ * Looks for the trainers that see the player and creates the event of their
+ * battle script, with an entry for each of them. Returns 0 when no trainer
+ * sees the player or the party is too small for the battle.
  */
 struct GameEvent *EVENT_TRAINER_EYE_Check(FieldMap *fieldMap)
 {
@@ -272,7 +272,8 @@ int EVENT_TRAINER_EYE_GetPlayerDistance(Mmdl *mmdl, u16 dir, int range, FieldEnc
     return distance;
 }
 
-/* Finds the first model that is not exclude and sees the player; fills out. */
+/* Finds the first model that is not exclude, sees the player and has not been
+ * beaten yet.  Fills out and returns 1, or returns 0. */
 int EVENT_TRAINER_EYE_FindTrainer(FieldMap *fieldMap, Mmdl *exclude, TrainerEyeHit *out)
 {
     TrainerEyeHit *hit = out;
@@ -507,7 +508,8 @@ int EVENT_TRAINER_EYE_StepDelay(TrainerEyeWork *work)
     return 0;
 }
 
-/* Step 10: the trainer walks to the player, or just turns when next to it. */
+/* Step 10: chooses the next state, one more step toward the player or, when the
+ * trainer is next to it, the wait of step 13. */
 int EVENT_TRAINER_EYE_StepSelectApproach(TrainerEyeWork *work)
 {
     if (work->hit.distance <= 1) {

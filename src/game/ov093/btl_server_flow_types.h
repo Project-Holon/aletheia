@@ -19,7 +19,7 @@
 
 
 /*
- * Work area that the flow hands to the event system. The flow itself only clears
+ * Work area of the flow; no call in btl_server_flow.c hands it to the event system. The flow only clears
  * the pending counter word at its end (BTL_SERVER_FLOW_ClearPendingCounter); the
  * 0x220-byte body is never read by btl_server_flow.c.
  */

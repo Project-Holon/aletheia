@@ -512,7 +512,7 @@ void EVENT_DISAPPEAR_EndZoomIn(EventDisappearWork *work)
     FIELD_CAMERA_ANIME_Delete(work->cameraAnimeHandle);
 }
 
-/* Starts the fade-out: effect 0 when the season changes, else effect 1. */
+/* Creates the fade-out event and returns it: effect 0 when the season changes, else effect 1. */
 GameEvent *EVENT_DISAPPEAR_CreateFadeOut(EventDisappearWork *work)
 {
     GameSystem *gameSystem = work->gameSystem;

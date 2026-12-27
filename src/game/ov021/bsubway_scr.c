@@ -225,7 +225,7 @@ typedef int (*TaskFn)(void *task, int *state, void *work);
 
 #include "bsubway_scr_types.h"
 
-/* Work area of the sub-screen task (fade out, run the screen, report whether it was cancelled). */
+/* Work of an event with a yes/no menu (screen is a FieldMenuFunc). */
 typedef struct YesNoMenuWork {
     struct ScrcmdWork *script;
     u16 *result;
@@ -1939,7 +1939,8 @@ int BSUBWAY_SCR_CmdTool(struct ScriptVm *scriptCtx, struct ScrcmdWork *script)
 }
 
 /*
- * Task step: resolves the field's current map object and reports whether its fade has finished.
+ * Script wait: sends the data of the send buffer again (BSUBWAY_COMM_SendData)
+ * until it was taken; 1 then.
  *
  * Addresses are Black-image addresses.
  */
@@ -2060,7 +2061,8 @@ int BSUBWAY_SCR_WaitCommRecvEnd(struct ScriptVm *vm, void *script)
 }
 
 /*
- * Task step: closes the message window, optionally resumes the field, then waits for the save to finish.
+ * Event: ends the comm session.  Deletes the command table, leaves the network
+ * (GFL_NET_Exit) and waits until the session is gone.
  *
  * Formerly MATCH on unwitnessed callees; their matched entries now witness them.
  * The caller leaves the owner pointer in r0 for BSUBWAY_COMM_DeleteCommandTable, so the extern
@@ -2299,7 +2301,8 @@ void BSUBWAY_SCR_GetNpcEntryInfo(BsubwayScrWork *work, u32 idx, u16 *infoFirst, 
 }
 
 /*
- * Shows the playMode's message (20/21/22) with msgNumber capped at 9999 and reports whether it ended with 2 or 3.
+ * Saves the battle record of kind 20, 21 or 22 (by playMode, BATTLE_REC_BeginSave) with
+ * msgNumber capped at 9999 and reports whether it ended with 2 or 3.
  *
  * Addresses are Black-image addresses.
  */

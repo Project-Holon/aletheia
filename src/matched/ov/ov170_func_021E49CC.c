@@ -13,9 +13,9 @@
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb ov170
- *   BOX2_UI_PutBottomBarOpen 0x021EF34C thumb ov170
- *   BOX2_UI_CloseBar 0x021EF36C thumb ov170
- *   BOX2_SEQ_HidePartialSlots 0x021EC5A0 thumb ov170
+ *   BOX2_UI_PutPartyFrameLeftLow 0x021EF34C thumb ov170
+ *   BOX2_UI_RaisePartyFrame 0x021EF36C thumb ov170
+ *   BOX2_SEQ_PlacePartyIconsLeftLow 0x021EC5A0 thumb ov170
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb ov170
@@ -34,11 +34,11 @@
  *   BOX2_SEQ_SetActorDrawEnable  0x021EC000  thumb
  *   BOX2_SEQ_SetActorAffineMode  0x021ED108  thumb
  *   BOX2_SEQ_SetWindow9  0x021ED508  thumb
- *   BOX2_SEQ_SetSlotDim  0x021ED6E4  thumb
+ *   BOX2_SEQ_ShowIconOutline  0x021ED6E4  thumb
  *   BOX2_UI_SetCursorPos  0x021EE3E4  thumb
- *   BOX2_UI_OpenBar  0x021EF3A0  thumb
- *   BOX2_UI_IsTopBarClosed  0x021EF480  thumb
- *   BOX2_UI_OpenListPack  0x021EF57C  thumb
+ *   BOX2_UI_LowerPartyFrame  0x021EF3A0  thumb
+ *   BOX2_UI_IsPartyFrameLeft  0x021EF480  thumb
+ *   BOX2_UI_SlideListOut  0x021EF57C  thumb
  *   BOX2_UI_ShowWindowA  0x021EF670  thumb
  *   CURSOR_MOVE_SetCurrent  0x020260E4  thumb  arm9
  *   CURSOR_MOVE_SetState  0x020260F4  thumb  arm9
@@ -57,25 +57,25 @@ extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern void BOX2_MAIN_ClearCursorBox(unsigned char *);
 extern void BOX2_MAIN_RefreshCurrentBoxMonInfo(char *p, int b);
 extern void BOX2_SEQ_ShowWindowObject(char *, int);
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_UI_SetCursorPos(char **, unsigned);
 extern void BOX2_SEQ_SetCursorDraw(char **, int);
 extern void BOX2_SEQ_SetWindow9(unsigned char *, int, int);
 extern void BOX2_UI_ToggleSlotPair(char *, int);
 extern void BOX2_UI_ShowWindowA(char *);
 extern void BOX2_UI_ShowWindowB(char *);
-extern int BOX2_UI_IsTopBarClosed(struct WinMgr *mgr);
-extern void BOX2_UI_OpenBar(struct WinMgr *mgr);
-extern void BOX2_UI_PutBottomBarOpen(struct WinMgr *mgr);
-extern void BOX2_UI_CloseBar(struct WinMgr *mgr);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
+extern int BOX2_UI_IsPartyFrameLeft(struct WinMgr *mgr);
+extern void BOX2_UI_LowerPartyFrame(struct WinMgr *mgr);
+extern void BOX2_UI_PutPartyFrameLeftLow(struct WinMgr *mgr);
+extern void BOX2_UI_RaisePartyFrame(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
 extern void BOX2_SEQ_SetActorDrawEnable(char *, int, int);
 extern u32 BOX2_SEQ_IsActorAnimActive(char *p, int i);
 extern void BOX2_SEQ_SetActorAffineMode(char *, int);
 extern void BOX2_SEQ_SetActorAnim(unsigned char *, int);
 extern void BOX2_SEQ_PrintPromptB(unsigned char *, int, int);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
-extern void BOX2_SEQ_HidePartialSlots(char **p, int flag);
+extern void BOX2_SEQ_PlacePartyIconsLeftLow(char **p, int flag);
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
 extern int BOX2_SEQ_RefreshBoxUiAndWait(char *p, int a);
 extern int BOX2_SEQ_ReturnAfterClear(char *p, int v);
@@ -96,9 +96,9 @@ int BOX2_SEQ_StateSwapMenuB(unsigned char *p)
         BOX2_UI_ToggleSlotPair(WORK(p), 0);
         BOX2_SEQ_SetSlotActors((char *)p, 1, 1);
         BOX2_SEQ_SetCursorDraw((char **)p, 0);
-        BOX2_UI_PutBottomBarOpen(MGR(p));
-        BOX2_UI_CloseBar(MGR(p));
-        BOX2_SEQ_HidePartialSlots((char **)p, 0);
+        BOX2_UI_PutPartyFrameLeftLow(MGR(p));
+        BOX2_UI_RaisePartyFrame(MGR(p));
+        BOX2_SEQ_PlacePartyIconsLeftLow((char **)p, 0);
         GFL_USE_PlaySeDefaultVolume(0x669);
         STEP(p)++;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowBusy, 0x26);

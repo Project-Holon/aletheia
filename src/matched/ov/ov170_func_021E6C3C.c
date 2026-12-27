@@ -16,7 +16,7 @@
  *   BOX2_SEQ_PrintMessageC 0x021EBB28 thumb ov170
  *   CURSOR_MOVE_GetCurrent 0x020260E0 thumb
  *   BOX2_MAIN_RefreshCurrentBoxMonInfo 0x021DEFEC thumb ov170
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb ov170
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb ov170
  */
 #include "../include/Obj00000.h"
 extern void BOX2_SEQ_SetSlotActorMode(char *w, int i, int f);
@@ -29,7 +29,7 @@ typedef unsigned char  u8;
 struct Sound;
 extern u8 CURSOR_MOVE_GetCurrent(struct Sound *obj);
 extern void BOX2_MAIN_RefreshCurrentBoxMonInfo(char *p, int b);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 #define WORK(p) (*(char **)((p) + 0x2C))
 #define STEP(p) (*(int *)(WORK(p) + 0xA194))
 typedef struct { unsigned char pad[0x1C]; unsigned char lo:4; unsigned char hi:4; } Flags;
@@ -60,6 +60,6 @@ int BOX2_SEQ_StateMoveItemB(unsigned char *p)
     r = CURSOR_MOVE_GetCurrent(*(void **)(WORK(p) + 0x70));
     if (r < 0x24)
         BOX2_MAIN_RefreshCurrentBoxMonInfo((char *)p, r);
-    BOX2_UI_DeleteSlotObjects((char *)p, 0, 1, 1);
+    BOX2_UI_SetActors678Mode((char *)p, 0, 1, 1);
     return 0x40;
 }

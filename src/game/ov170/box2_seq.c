@@ -1,7 +1,7 @@
 /*
  * file:     box2_seq.c
  * unit:     yes
- * function: BOX2_SEQ_StateMenuSelect, BOX2_SEQ_StateMenuSwap, BOX2_SEQ_StateMenuMain, BOX2_SEQ_StateMachineMove, BOX2_SEQ_StateExitBox, BOX2_SEQ_OpenBoxUp, BOX2_SEQ_OpenBoxDown, BOX2_SEQ_OpenBoxLeft, BOX2_SEQ_OpenBoxRight, BOX2_SEQ_StateMachineScroll, BOX2_SEQ_UpdatePrintQueue, BOX2_SEQ_CreateBox2Main, BOX2_SEQ_DeleteBox2Main, BOX2_SEQ_StateWaitWipe, BOX2_SEQ_StateWaitFade, BOX2_SEQ_StateWaitCount, BOX2_SEQ_StateRunStep, BOX2_SEQ_StateWaitInput, BOX2_SEQ_StateTaskMenu, BOX2_SEQ_StateCheckTaskMenu, BOX2_SEQ_StateDispatchFont, BOX2_SEQ_StateDispatchStep, BOX2_SEQ_DeleteBox2Ui, BOX2_SEQ_StateWaitPrint, BOX2_SEQ_StateSetMenu, BOX2_SEQ_StateItemMenu, BOX2_SEQ_SetBox2Main, BOX2_SEQ_StateCloseBox, BOX2_SEQ_StateBoxMenu, BOX2_SEQ_StateOpenSummary, BOX2_SEQ_SetBox2Ui, BOX2_SEQ_StateSummary, BOX2_SEQ_StateSummaryInput, BOX2_SEQ_StateSummaryClose, BOX2_SEQ_StateSwapMenu, BOX2_SEQ_StateSwapConfirm, BOX2_SEQ_StateSwapApply, BOX2_SEQ_StateSwapFinish, BOX2_SEQ_StateMoveMove, BOX2_SEQ_StateMoveFinish, BOX2_SEQ_SetBox2UiB, BOX2_SEQ_StateOpenSummaryB, BOX2_SEQ_StateSummaryB, BOX2_SEQ_StateMoveInput, BOX2_SEQ_StateMoveClose, BOX2_SEQ_StateMoveCloseB, BOX2_SEQ_StateItemMenuB, BOX2_SEQ_StateOpenItemB, BOX2_SEQ_SetBox2UiC, BOX2_SEQ_StateSwapMenuB, BOX2_SEQ_StateItemMoveB, BOX2_SEQ_StateMoveFinishB, BOX2_SEQ_SetBox2UiD, BOX2_SEQ_StateOpenItemC, BOX2_SEQ_StateMenuCursor, BOX2_SEQ_StateItemMenuC, BOX2_SEQ_SetBox2MainB, BOX2_SEQ_StateCloseBoxB, BOX2_SEQ_StateOpenBoxC, BOX2_SEQ_DeleteBox2UiB, BOX2_SEQ_StateItemMenuD, BOX2_SEQ_SetBox2MainC, BOX2_SEQ_StateCursorMove, BOX2_SEQ_StateSummaryC, BOX2_SEQ_StateListScroll, BOX2_SEQ_StateScrollBox, BOX2_SEQ_StateOpenItemD, BOX2_SEQ_StateOpenItemE, BOX2_SEQ_StateItemMenuE, BOX2_SEQ_SetBox2UiE, BOX2_SEQ_DeleteBox2UiC, BOX2_SEQ_StateCloseBoxC, BOX2_SEQ_StateMenuItems, BOX2_SEQ_StateSelectItem, BOX2_SEQ_StateSummaryD, BOX2_SEQ_StateItemMenuF, BOX2_SEQ_StateCloseItem, BOX2_SEQ_StateMoveItemScroll, BOX2_SEQ_StateMoveItemB, BOX2_SEQ_StateCloseItemB, BOX2_SEQ_StatePlaceItem, BOX2_SEQ_StateCursorMoveB, BOX2_SEQ_SetBox2UiF, BOX2_SEQ_StateMoveItemC, BOX2_SEQ_StatePlaceItemB, BOX2_SEQ_StateMoveItemD, BOX2_SEQ_StateCursorMoveC, BOX2_SEQ_StatePushSlot, BOX2_SEQ_StateSwapMenuC, BOX2_SEQ_SetBox2MainD, BOX2_SEQ_StateCloseItemC, BOX2_SEQ_StateSwapMenuD, BOX2_SEQ_SetBox2MainE, BOX2_SEQ_StateSwapFinishB, BOX2_SEQ_StateCloseItemD, BOX2_SEQ_StateExitToField, BOX2_SEQ_StateSwapMenuE, BOX2_SEQ_StateCloseMenu, BOX2_SEQ_StateSummaryE, BOX2_SEQ_StateDeleteHandle, BOX2_SEQ_StateConfirmRelease, BOX2_SEQ_StateCloseZoom, BOX2_SEQ_StateReleaseMon, BOX2_SEQ_StateOpenZoom, BOX2_SEQ_StateZoomMenu, BOX2_SEQ_StateClosePmVoice, BOX2_SEQ_StateMoveMenu, BOX2_SEQ_StateMoveMenuB, BOX2_SEQ_StatePmVoiceMenu, BOX2_SEQ_StatePmVoiceConfirm, BOX2_SEQ_StateSetMiniIcon, BOX2_SEQ_StateMoveMenuC, BOX2_SEQ_StateClosePmVoiceB, BOX2_SEQ_StateFadeBox, BOX2_SEQ_StateCloseItemE, BOX2_SEQ_HideCursorSlot, BOX2_SEQ_ReturnAfterClear, BOX2_SEQ_StartWipeWhite, BOX2_SEQ_StartWipeBlack, BOX2_SEQ_SetSeqThird, BOX2_SEQ_SetSeqSecond, BOX2_SEQ_SetState, BOX2_SEQ_OpenYesNo, BOX2_SEQ_StateUseItem, BOX2_SEQ_StateUseItemWait, BOX2_SEQ_StateUseItemDone, BOX2_SEQ_StateUseItemMenu, BOX2_SEQ_StateExitBoxWithSe, BOX2_SEQ_StateCloseItemMenu, BOX2_SEQ_SaveMenuPosAndExit, BOX2_SEQ_StatePmVoiceClose, BOX2_SEQ_StateEnterItemMenu, BOX2_SEQ_GotoBox2Main, BOX2_SEQ_SetupFrameFadeAndWait, BOX2_SEQ_GotoBox2MainWithSlot, BOX2_SEQ_GotoBox2Ui, BOX2_SEQ_StatePmVoiceMenuB, BOX2_SEQ_StatePmVoiceMenuC, BOX2_SEQ_StatePmVoiceMenuD, BOX2_SEQ_StatePmVoiceOpen, BOX2_SEQ_StatePmVoiceOpenB, BOX2_SEQ_StatePmVoiceOpenC, BOX2_SEQ_StatePmVoiceOpenD, BOX2_SEQ_GotoRightPanelA, BOX2_SEQ_GotoRightPanelB, BOX2_SEQ_SelectSlotA, BOX2_SEQ_SelectSlotB, BOX2_SEQ_SelectSlotC, BOX2_SEQ_GotoSlotHandlerA, BOX2_SEQ_SelectPartySlotA, BOX2_SEQ_SelectPartySlotB, BOX2_SEQ_SelectPartySlotC, BOX2_SEQ_GotoSlotHandlerB, BOX2_SEQ_SelectSlotD, BOX2_SEQ_HideSlotWindow, BOX2_SEQ_SelectBoxSlot, BOX2_SEQ_ScrollListToSlot, BOX2_SEQ_Create, BOX2_SEQ_Delete, BOX2_SEQ_DrawGridSlot, BOX2_SEQ_SetCursorMove, BOX2_SEQ_SelectGridSlot, BOX2_SEQ_DrawGridSlotB, BOX2_SEQ_UpdateGridCursor, BOX2_SEQ_MoveGridCursor, BOX2_SEQ_DeleteGridSlot, BOX2_SEQ_SetCursorMoveB, BOX2_SEQ_CreateB, BOX2_SEQ_DeleteB, BOX2_SEQ_StopLeftBar, BOX2_SEQ_StopRightBar, BOX2_SEQ_RestartLeftBar, BOX2_SEQ_DrawListSlot, BOX2_SEQ_CreateC, BOX2_SEQ_RefreshBoxUiAndWait, BOX2_SEQ_ResetEntryB, BOX2_SEQ_SetActorAnim, BOX2_SEQ_CheckTradableMon, BOX2_SEQ_ToggleHandSlot, BOX2_SEQ_GotoSceneA, BOX2_SEQ_DeleteSlotWindows, BOX2_SEQ_GotoBox2MainPlaySe, BOX2_SEQ_GotoBox2MainNoSe, BOX2_SEQ_InitBmpWins, BOX2_SEQ_DeleteBmpWins, BOX2_SEQ_SetDirtyBit, BOX2_SEQ_FlushDirtyBmpWins, BOX2_SEQ_UpdateTextWins, BOX2_SEQ_MakeScreen, BOX2_SEQ_ClearScreen, BOX2_SEQ_PrintTextWin, BOX2_SEQ_PrintTextWinEx, BOX2_SEQ_CreateMsgBank, BOX2_SEQ_PrintMsgWin, BOX2_SEQ_InitBmpWin, BOX2_SEQ_FillTextWinEntry, BOX2_SEQ_FillTextWin, BOX2_SEQ_DrawCellEntry, BOX2_SEQ_DrawSpriteEntry, BOX2_SEQ_DrawTileEntry, BOX2_SEQ_DrawMoveEntry, BOX2_SEQ_DrawSwapEntry, BOX2_SEQ_DrawItemEntry, BOX2_SEQ_DrawMsgEntry, BOX2_SEQ_DeleteTextEntries, BOX2_SEQ_ClearTextWin, BOX2_SEQ_DrawWindowFrame, BOX2_SEQ_DrawFrameColor, BOX2_SEQ_DrawFrameDefault, BOX2_SEQ_AddBmpWinFrame, BOX2_SEQ_AddTextFrame, BOX2_SEQ_AddMsgFrame, BOX2_SEQ_AddNameFrame, BOX2_SEQ_DrawBoxName, BOX2_SEQ_DrawOffsetName, BOX2_SEQ_DrawMonName, BOX2_SEQ_ChangeFramePalette, BOX2_SEQ_PutNameFrame, BOX2_SEQ_DrawFrameList, BOX2_SEQ_ClearMessageWindow, BOX2_SEQ_ShowWindowObject, BOX2_SEQ_HideWindowObject, BOX2_SEQ_PrintMessageMsg, BOX2_SEQ_PrintMessageB, BOX2_SEQ_PrintWordset, BOX2_SEQ_PrintMessage, BOX2_SEQ_PrintMessageC, BOX2_SEQ_PrintWordsetB, BOX2_SEQ_PrintMessageD, BOX2_SEQ_PrintWordsetBB64, BOX2_SEQ_PrintMessageE, BOX2_SEQ_PrintMonName, BOX2_SEQ_PrintIndexedMessage, BOX2_SEQ_PrintPrompt, BOX2_SEQ_PrintPromptB, BOX2_SEQ_PrintMenuRow, BOX2_SEQ_PrintBoxMonName, BOX2_SEQ_PrintYesNo, BOX2_SEQ_CreateBox2UiScene, BOX2_SEQ_DeleteBox2UiScene, BOX2_SEQ_InitClact, BOX2_SEQ_LoadBoxGraphics, BOX2_SEQ_ReleaseBoxGraphics, BOX2_SEQ_CreateBox2Actors, BOX2_SEQ_CreateActorFromDesc, BOX2_SEQ_DeleteActorSlot, BOX2_SEQ_DeleteAllActors, BOX2_SEQ_DrawActors, BOX2_SEQ_SetActorAnimSeq, BOX2_SEQ_SetActorAutoAnim, BOX2_SEQ_IsActorAnimActive, BOX2_SEQ_SetActorDrawEnable, BOX2_SEQ_GetActorDrawEnable, BOX2_SEQ_SetActorBgPriority, BOX2_SEQ_SetActorDrawPriority, BOX2_SEQ_SetActorObjMode, BOX2_SEQ_AddActorSurfacePos, BOX2_SEQ_GetActorSurfacePos, BOX2_SEQ_RegisterBoxChars, BOX2_SEQ_RegisterBoxCharsB, BOX2_SEQ_RegisterIconRes, BOX2_SEQ_CreateBoxSlotActors, BOX2_SEQ_LoadGraphicResource, BOX2_SEQ_LoadMonIcon, BOX2_SEQ_SetSlotIconPal, BOX2_SEQ_LoadIconResource, BOX2_SEQ_ShowSlotIcon, BOX2_SEQ_ShowAllSlotIcons, BOX2_SEQ_ShowPartyIcons, BOX2_SEQ_GetSlotPos, BOX2_SEQ_HidePartialSlots, BOX2_SEQ_HideSlotsC61C, BOX2_SEQ_HideSlotsC688, BOX2_SEQ_HideSlotsC6F4, BOX2_SEQ_SetSlotDrawPriority, BOX2_SEQ_SetSlotDrawPriorityB, BOX2_SEQ_ShiftSlotIcons, BOX2_SEQ_MoveActorToWindow, BOX2_SEQ_ResetActorAffine, BOX2_SEQ_ShrinkActor, BOX2_SEQ_GrowActor, BOX2_SEQ_HideActor, BOX2_SEQ_ResetActorTransform, BOX2_SEQ_SetSlotActorsMode, BOX2_SEQ_SetSlotActors, BOX2_SEQ_SetSlotActorMode, BOX2_SEQ_SetActorMode1, BOX2_SEQ_SwapSlotActors, BOX2_SEQ_SwapSlotActorsB, BOX2_SEQ_RefreshHandSlot, BOX2_SEQ_InitIconSlots, BOX2_SEQ_LoadMonIconActor, BOX2_SEQ_LoadBoxScreen, BOX2_SEQ_CreateHandSlotActors, BOX2_SEQ_ShowHandSlot, BOX2_SEQ_ShowHandSlotB, BOX2_SEQ_LoadIconPalette, BOX2_SEQ_SetSlotCharacter, BOX2_SEQ_SetActorAffineMode, BOX2_SEQ_MoveActor, BOX2_SEQ_MoveActorToSlot, BOX2_SEQ_MoveActorToSlotB, BOX2_SEQ_CreateHandSlotActorsB, BOX2_SEQ_ShowHandSlots, BOX2_SEQ_LayoutHandSlots, BOX2_SEQ_CreateCursorObjects, BOX2_SEQ_SetWindow9, BOX2_SEQ_SetCursorFrame, BOX2_SEQ_SetCursorDraw, BOX2_SEQ_RefreshCursorSlot, BOX2_SEQ_MoveCursorActor, BOX2_SEQ_SetSlotDim, BOX2_SEQ_SetSlotDimB, BOX2_SEQ_MoveCursorToSlot
+ * function: BOX2_SEQ_StateMenuSelect, BOX2_SEQ_StateMenuSwap, BOX2_SEQ_StateMenuMain, BOX2_SEQ_StateMachineMove, BOX2_SEQ_StateExitBox, BOX2_SEQ_OpenBoxUp, BOX2_SEQ_OpenBoxDown, BOX2_SEQ_OpenBoxLeft, BOX2_SEQ_OpenBoxRight, BOX2_SEQ_StateMachineScroll, BOX2_SEQ_UpdatePrintQueue, BOX2_SEQ_CreateBox2Main, BOX2_SEQ_DeleteBox2Main, BOX2_SEQ_StateWaitWipe, BOX2_SEQ_StateWaitFade, BOX2_SEQ_StateWaitCount, BOX2_SEQ_StateRunStep, BOX2_SEQ_StateWaitInput, BOX2_SEQ_StateTaskMenu, BOX2_SEQ_StateCheckTaskMenu, BOX2_SEQ_StateDispatchFont, BOX2_SEQ_StateDispatchStep, BOX2_SEQ_DeleteBox2Ui, BOX2_SEQ_StateWaitPrint, BOX2_SEQ_StateSetMenu, BOX2_SEQ_StateItemMenu, BOX2_SEQ_SetBox2Main, BOX2_SEQ_StateCloseBox, BOX2_SEQ_StateBoxMenu, BOX2_SEQ_StateOpenSummary, BOX2_SEQ_SetBox2Ui, BOX2_SEQ_StateSummary, BOX2_SEQ_StateSummaryInput, BOX2_SEQ_StateSummaryClose, BOX2_SEQ_StateSwapMenu, BOX2_SEQ_StateSwapConfirm, BOX2_SEQ_StateSwapApply, BOX2_SEQ_StateSwapFinish, BOX2_SEQ_StateMoveMove, BOX2_SEQ_StateMoveFinish, BOX2_SEQ_SetBox2UiB, BOX2_SEQ_StateOpenSummaryB, BOX2_SEQ_StateSummaryB, BOX2_SEQ_StateMoveInput, BOX2_SEQ_StateMoveClose, BOX2_SEQ_StateMoveCloseB, BOX2_SEQ_StateItemMenuB, BOX2_SEQ_StateOpenItemB, BOX2_SEQ_SetBox2UiC, BOX2_SEQ_StateSwapMenuB, BOX2_SEQ_StateItemMoveB, BOX2_SEQ_StateMoveFinishB, BOX2_SEQ_SetBox2UiD, BOX2_SEQ_StateOpenItemC, BOX2_SEQ_StateMenuCursor, BOX2_SEQ_StateItemMenuC, BOX2_SEQ_SetBox2MainB, BOX2_SEQ_StateCloseBoxB, BOX2_SEQ_StateOpenBoxC, BOX2_SEQ_DeleteBox2UiB, BOX2_SEQ_StateItemMenuD, BOX2_SEQ_SetBox2MainC, BOX2_SEQ_StateCursorMove, BOX2_SEQ_StateSummaryC, BOX2_SEQ_StateListScroll, BOX2_SEQ_StateScrollBox, BOX2_SEQ_StateOpenItemD, BOX2_SEQ_StateOpenItemE, BOX2_SEQ_StateItemMenuE, BOX2_SEQ_SetBox2UiE, BOX2_SEQ_DeleteBox2UiC, BOX2_SEQ_StateCloseBoxC, BOX2_SEQ_StateMenuItems, BOX2_SEQ_StateSelectItem, BOX2_SEQ_StateSummaryD, BOX2_SEQ_StateItemMenuF, BOX2_SEQ_StateCloseItem, BOX2_SEQ_StateMoveItemScroll, BOX2_SEQ_StateMoveItemB, BOX2_SEQ_StateCloseItemB, BOX2_SEQ_StatePlaceItem, BOX2_SEQ_StateCursorMoveB, BOX2_SEQ_SetBox2UiF, BOX2_SEQ_StateMoveItemC, BOX2_SEQ_StatePlaceItemB, BOX2_SEQ_StateMoveItemD, BOX2_SEQ_StateCursorMoveC, BOX2_SEQ_StatePushSlot, BOX2_SEQ_StateSwapMenuC, BOX2_SEQ_SetBox2MainD, BOX2_SEQ_StateCloseItemC, BOX2_SEQ_StateSwapMenuD, BOX2_SEQ_SetBox2MainE, BOX2_SEQ_StateSwapFinishB, BOX2_SEQ_StateCloseItemD, BOX2_SEQ_StateExitToField, BOX2_SEQ_StateSwapMenuE, BOX2_SEQ_StateCloseMenu, BOX2_SEQ_StateSummaryE, BOX2_SEQ_StateDeleteHandle, BOX2_SEQ_StateConfirmRelease, BOX2_SEQ_StateCloseZoom, BOX2_SEQ_StateReleaseMon, BOX2_SEQ_StateOpenZoom, BOX2_SEQ_StateZoomMenu, BOX2_SEQ_StateClosePmVoice, BOX2_SEQ_StateMoveMenu, BOX2_SEQ_StateMoveMenuB, BOX2_SEQ_StatePmVoiceMenu, BOX2_SEQ_StatePmVoiceConfirm, BOX2_SEQ_StateSetMiniIcon, BOX2_SEQ_StateMoveMenuC, BOX2_SEQ_StateClosePmVoiceB, BOX2_SEQ_StateFadeBox, BOX2_SEQ_StateCloseItemE, BOX2_SEQ_HideCursorSlot, BOX2_SEQ_ReturnAfterClear, BOX2_SEQ_StartWipeWhite, BOX2_SEQ_StartWipeBlack, BOX2_SEQ_SetSeqThird, BOX2_SEQ_SetSeqSecond, BOX2_SEQ_SetState, BOX2_SEQ_OpenYesNo, BOX2_SEQ_StateUseItem, BOX2_SEQ_StateUseItemWait, BOX2_SEQ_StateUseItemDone, BOX2_SEQ_StateUseItemMenu, BOX2_SEQ_StateExitBoxWithSe, BOX2_SEQ_StateCloseItemMenu, BOX2_SEQ_SaveMenuPosAndExit, BOX2_SEQ_StatePmVoiceClose, BOX2_SEQ_StateEnterItemMenu, BOX2_SEQ_GotoBox2Main, BOX2_SEQ_SetupFrameFadeAndWait, BOX2_SEQ_GotoBox2MainWithSlot, BOX2_SEQ_GotoBox2Ui, BOX2_SEQ_StatePmVoiceMenuB, BOX2_SEQ_StatePmVoiceMenuC, BOX2_SEQ_StatePmVoiceMenuD, BOX2_SEQ_StatePmVoiceOpen, BOX2_SEQ_StatePmVoiceOpenB, BOX2_SEQ_StatePmVoiceOpenC, BOX2_SEQ_StatePmVoiceOpenD, BOX2_SEQ_GotoRightPanelA, BOX2_SEQ_GotoRightPanelB, BOX2_SEQ_SelectSlotA, BOX2_SEQ_SelectSlotB, BOX2_SEQ_SelectSlotC, BOX2_SEQ_GotoSlotHandlerA, BOX2_SEQ_SelectPartySlotA, BOX2_SEQ_SelectPartySlotB, BOX2_SEQ_SelectPartySlotC, BOX2_SEQ_GotoSlotHandlerB, BOX2_SEQ_SelectSlotD, BOX2_SEQ_HideSlotWindow, BOX2_SEQ_SelectBoxSlot, BOX2_SEQ_ScrollListToSlot, BOX2_SEQ_Create, BOX2_SEQ_Delete, BOX2_SEQ_DrawGridSlot, BOX2_SEQ_SetCursorMove, BOX2_SEQ_SelectGridSlot, BOX2_SEQ_DrawGridSlotB, BOX2_SEQ_UpdateGridCursor, BOX2_SEQ_MoveGridCursor, BOX2_SEQ_DeleteGridSlot, BOX2_SEQ_SetCursorMoveB, BOX2_SEQ_CreateB, BOX2_SEQ_DeleteB, BOX2_SEQ_PutPartyLeft, BOX2_SEQ_PutPartyRight, BOX2_SEQ_PutPartyLeftIconsFirst, BOX2_SEQ_DrawListSlot, BOX2_SEQ_CreateC, BOX2_SEQ_RefreshBoxUiAndWait, BOX2_SEQ_ResetEntryB, BOX2_SEQ_SetActorAnim, BOX2_SEQ_CheckTradableMon, BOX2_SEQ_ToggleHandSlot, BOX2_SEQ_GotoSceneA, BOX2_SEQ_DeleteSlotWindows, BOX2_SEQ_GotoBox2MainPlaySe, BOX2_SEQ_GotoBox2MainNoSe, BOX2_SEQ_InitBmpWins, BOX2_SEQ_DeleteBmpWins, BOX2_SEQ_SetDirtyBit, BOX2_SEQ_FlushDirtyBmpWins, BOX2_SEQ_UpdateTextWins, BOX2_SEQ_MakeScreen, BOX2_SEQ_ClearScreen, BOX2_SEQ_PrintTextWin, BOX2_SEQ_PrintTextWinEx, BOX2_SEQ_CreateMsgBank, BOX2_SEQ_PrintMsgWin, BOX2_SEQ_InitBmpWin, BOX2_SEQ_FillTextWinEntry, BOX2_SEQ_FillTextWin, BOX2_SEQ_DrawCellEntry, BOX2_SEQ_DrawSpriteEntry, BOX2_SEQ_DrawTileEntry, BOX2_SEQ_DrawMoveEntry, BOX2_SEQ_DrawSwapEntry, BOX2_SEQ_DrawItemEntry, BOX2_SEQ_DrawMsgEntry, BOX2_SEQ_DrawSummaryText, BOX2_SEQ_ClearTextWin, BOX2_SEQ_DrawWindowFrame, BOX2_SEQ_DrawFrameColor, BOX2_SEQ_DrawFrameDefault, BOX2_SEQ_AddBmpWinFrame, BOX2_SEQ_AddTextFrame, BOX2_SEQ_AddMsgFrame, BOX2_SEQ_AddNameFrame, BOX2_SEQ_DrawBoxName, BOX2_SEQ_DrawOffsetName, BOX2_SEQ_DrawMonName, BOX2_SEQ_ChangeFramePalette, BOX2_SEQ_PutNameFrame, BOX2_SEQ_DrawFrameList, BOX2_SEQ_ClearMessageWindow, BOX2_SEQ_ShowWindowObject, BOX2_SEQ_HideWindowObject, BOX2_SEQ_PrintMessageMsg, BOX2_SEQ_PrintMessageB, BOX2_SEQ_PrintWordset, BOX2_SEQ_PrintMessage, BOX2_SEQ_PrintMessageC, BOX2_SEQ_PrintWordsetB, BOX2_SEQ_PrintMessageD, BOX2_SEQ_PrintWordsetBB64, BOX2_SEQ_PrintMessageE, BOX2_SEQ_PrintMonName, BOX2_SEQ_PrintIndexedMessage, BOX2_SEQ_PrintPrompt, BOX2_SEQ_PrintPromptB, BOX2_SEQ_PrintMenuRow, BOX2_SEQ_PrintBoxMonName, BOX2_SEQ_PrintYesNo, BOX2_SEQ_CreateBox2UiScene, BOX2_SEQ_DeleteBox2UiScene, BOX2_SEQ_InitClact, BOX2_SEQ_LoadBoxGraphics, BOX2_SEQ_ReleaseBoxGraphics, BOX2_SEQ_CreateBox2Actors, BOX2_SEQ_CreateActorFromDesc, BOX2_SEQ_DeleteActorSlot, BOX2_SEQ_DeleteAllActors, BOX2_SEQ_DrawActors, BOX2_SEQ_SetActorAnimSeq, BOX2_SEQ_SetActorAutoAnim, BOX2_SEQ_IsActorAnimActive, BOX2_SEQ_SetActorDrawEnable, BOX2_SEQ_GetActorDrawEnable, BOX2_SEQ_SetActorBgPriority, BOX2_SEQ_SetActorDrawPriority, BOX2_SEQ_SetActorObjMode, BOX2_SEQ_AddActorSurfacePos, BOX2_SEQ_GetActorSurfacePos, BOX2_SEQ_RegisterBoxChars, BOX2_SEQ_RegisterBoxCharsB, BOX2_SEQ_RegisterIconRes, BOX2_SEQ_CreateBoxSlotActors, BOX2_SEQ_LoadGraphicResource, BOX2_SEQ_LoadMonIcon, BOX2_SEQ_SetSlotIconPal, BOX2_SEQ_LoadIconResource, BOX2_SEQ_ShowSlotIcon, BOX2_SEQ_ShowAllSlotIcons, BOX2_SEQ_ShowPartyIcons, BOX2_SEQ_GetSlotPos, BOX2_SEQ_PlacePartyIconsLeftLow, BOX2_SEQ_PlacePartyIconsRightLow, BOX2_SEQ_PlacePartyIconsLeft, BOX2_SEQ_PlacePartyIconsRight, BOX2_SEQ_SetSlotDrawPriority, BOX2_SEQ_SetSlotDrawPriorityB, BOX2_SEQ_ShiftSlotIcons, BOX2_SEQ_MoveActorToWindow, BOX2_SEQ_ResetActorAffine, BOX2_SEQ_ShrinkActor, BOX2_SEQ_GrowActor, BOX2_SEQ_HideActor, BOX2_SEQ_ResetActorTransform, BOX2_SEQ_SetSlotActorsMode, BOX2_SEQ_SetSlotActors, BOX2_SEQ_SetSlotActorMode, BOX2_SEQ_SetActorMode1, BOX2_SEQ_SwapSlotActors, BOX2_SEQ_SwapSlotActorsB, BOX2_SEQ_RefreshHandSlot, BOX2_SEQ_InitIconSlots, BOX2_SEQ_LoadMonIconActor, BOX2_SEQ_LoadBoxScreen, BOX2_SEQ_CreateHandSlotActors, BOX2_SEQ_ShowHandSlot, BOX2_SEQ_ShowHandSlotB, BOX2_SEQ_LoadIconPalette, BOX2_SEQ_SetSlotCharacter, BOX2_SEQ_SetActorAffineMode, BOX2_SEQ_MoveActor, BOX2_SEQ_MoveActorToSlot, BOX2_SEQ_MoveActorToSlotB, BOX2_SEQ_CreateHandSlotActorsB, BOX2_SEQ_ShowHandSlots, BOX2_SEQ_LayoutHandSlots, BOX2_SEQ_CreateCursorObjects, BOX2_SEQ_SetWindow9, BOX2_SEQ_SetCursorFrame, BOX2_SEQ_SetCursorDraw, BOX2_SEQ_RefreshCursorSlot, BOX2_SEQ_MoveCursorActor, BOX2_SEQ_ShowIconOutline, BOX2_SEQ_SetOutlinePriority, BOX2_SEQ_MoveCursorToSlot
  * address:  0x021E1324
  * region:   ov170
  * compiler: dsi/1.1p1
@@ -36,7 +36,7 @@
  *   BGWINFRM_GetPos 0x0202CF98 thumb
  *   BGWINFRM_GetSize 0x0202CFC0 thumb
  *   BGWINFRM_GetBgFrame 0x0202CF8C thumb
- *   BOX2_UI_DeleteSlotObjects  0x021EE038  thumb  ov170
+ *   BOX2_UI_SetActors678Mode  0x021EE038  thumb  ov170
  *   BOX2_SEQ_SetActorAnimSeq 0x021EBFA8 thumb
  *   BOX2_SEQ_LoadMonIcon 0x021EC35C thumb
  *   BOX2_UI_SetMiniIconVisible  0x021EE008  thumb  ov170
@@ -54,7 +54,7 @@
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb
  *   BOX2_SEQ_AddActorSurfacePos 0x021EC08C thumb
  *   BOX2_SEQ_SetSlotDrawPriority 0x021EC768 thumb
- *   BOX2_SEQ_SetSlotDimB 0x021ED75C thumb
+ *   BOX2_SEQ_SetOutlinePriority 0x021ED75C thumb
  *   BOX2_SEQ_MoveCursorToSlot 0x021ED7C4 thumb
  *   FILE_UTIL_IsMailItem 0x0202136C thumb
  *   BOX2_SEQ_GetActorSurfacePos 0x021EC0B0 thumb
@@ -67,9 +67,9 @@
  *   BOX2_SEQ_DrawBoxName 0x021EB7E8 thumb
  *   BOX2_SEQ_LoadMonIconActor  0x021ECCCC  thumb  ov170
  *   BOX2_SEQ_ShowHandSlotB  0x021ED028  thumb  ov170
- *   BOX2_SEQ_DeleteTextEntries  0x021EB2A4  thumb  ov170
+ *   BOX2_SEQ_DrawSummaryText  0x021EB2A4  thumb  ov170
  *   BOX2_SEQ_ClearTextWin 0x021EB324 thumb
- *   BOX2_SEQ_SetSlotDim  0x021ED6E4  thumb  ov170
+ *   BOX2_SEQ_ShowIconOutline  0x021ED6E4  thumb  ov170
  *   BOX_SAVEDATA_GetBoxName 0x0200785C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
@@ -81,21 +81,21 @@
  *   BOX2_MAIN_ShiftWindowRight 0x021E01C4 thumb
  *   BOX2_SEQ_OpenBoxUp 0x021E19D4 thumb
  *   BOX2_SEQ_OpenBoxDown 0x021E1A28 thumb
- *   BOX2_SEQ_HidePartialSlots 0x021EC5A0 thumb
+ *   BOX2_SEQ_PlacePartyIconsLeftLow 0x021EC5A0 thumb
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb
  *   BOX2_UI_MoveCursor 0x021EE364 thumb
  *   BOX2_UI_SetCursorPos 0x021EE3E4 thumb
- *   BOX2_UI_GetPartySlotPoint 0x021EF180 thumb
+ *   BOX2_UI_GetBoxSlotPoint 0x021EF180 thumb
  *   BOX2_UI_GetCloseButtonHit 0x021EF1B4 thumb
- *   BOX2_UI_PutBottomBarClosed 0x021EF35C thumb
- *   BOX2_UI_CloseBar 0x021EF36C thumb
- *   BOX2_UI_OpenBar 0x021EF3A0 thumb
- *   BOX2_UI_UpdateBarMove 0x021EF400 thumb
- *   BOX2_UI_IsTopBarOpen 0x021EF45C thumb
- *   BOX2_UI_CloseListPack 0x021EF534 thumb
- *   BOX2_UI_OpenListPack 0x021EF57C thumb
- *   BOX2_UI_UpdateListPacks 0x021EF5C4 thumb
- *   BOX2_UI_IsListClosed 0x021EF60C thumb
+ *   BOX2_UI_PutPartyFrameRightLow 0x021EF35C thumb
+ *   BOX2_UI_RaisePartyFrame 0x021EF36C thumb
+ *   BOX2_UI_LowerPartyFrame 0x021EF3A0 thumb
+ *   BOX2_UI_StepPartyFrame 0x021EF400 thumb
+ *   BOX2_UI_IsPartyFrameRight 0x021EF45C thumb
+ *   BOX2_UI_SlideListIn 0x021EF534 thumb
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb
+ *   BOX2_UI_StepListMove 0x021EF5C4 thumb
+ *   BOX2_UI_IsListInPlace 0x021EF60C thumb
  *   BOX2_UI_ShowWindowA 0x021EF670 thumb
  *   BOX2_UI_HideWindowA 0x021EF680 thumb
  *   BOX2_UI_ShowWindowB 0x021EF68C thumb
@@ -103,11 +103,11 @@
  *   BOX2_UI_CloseInfoBar 0x021EF75C thumb
  *   BOX2_UI_IsInfoBarOpen 0x021EF770 thumb
  *   BOX2_UI_GetPageButtonHit 0x021EF248 thumb
- *   BOX2_UI_SlideBarIn 0x021EF3D8 thumb
+ *   BOX2_UI_SlidePartyFrameRight 0x021EF3D8 thumb
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb
  *   CURSOR_MOVE_ClearSkipBit 0x02026124 thumb
- *   BOX2_UI_IsTopBarClosed 0x021EF480 thumb
+ *   BOX2_UI_IsPartyFrameLeft 0x021EF480 thumb
  *   d_021EF7B4 0x021EF7B4 data a1
  *   d_021EF79C 0x021EF79C data a1
  *   BOX2_MAIN_WaitCursorMove 0x021DD930 thumb ov170
@@ -187,7 +187,7 @@
  *   d_021EF8EC 0x021EF8EC data
  *   BOX2_UI_GetBackButtonPoint 0x021EF1FC thumb
  *   BOX2_MAIN_SelectBox 0x021DD1C4 thumb
- *   BOX2_UI_GetPartySlotHit 0x021EF170 thumb
+ *   BOX2_UI_GetBoxSlotHit 0x021EF170 thumb
  *   CURSOR_MOVE_SetState 0x020260F4 thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
  *   TOUCHPANEL_GetPointTrg 0x02035D20 arm
@@ -201,12 +201,12 @@
  *   BOX2_UI_SelectSlot 0x021EE754 thumb
  *   BOX2_UI_GetExitButtonPoint 0x021EF1D4 thumb
  *   BOX2_UI_CursorInputLeft 0x021EE850 thumb
- *   BOX2_UI_PutBottomBarOpen 0x021EF34C thumb ov170
+ *   BOX2_UI_PutPartyFrameLeftLow 0x021EF34C thumb ov170
  *   BOX2_UI_GetHandSlotHit 0x021EF194 thumb
  *   BOX2_UI_UpdateCursorInputD 0x021EE8A8 thumb
  *   BOX2_UI_CursorInputRight 0x021EE96C thumb
  *   BOX2_UI_GetBodySlotHit 0x021EF1A4 thumb
- *   BOX2_UI_SlideBarOut 0x021EF3EC thumb ov170
+ *   BOX2_UI_SlidePartyFrameLeft 0x021EF3EC thumb ov170
  *   BOX2_UI_UpdateCursorInputG 0x021EECE4 thumb
  *   BOX2_UI_UpdateCursorInputH 0x021EEDE0 thumb
  *   UI_GetInputMode 0x020355C4 arm
@@ -232,11 +232,11 @@
  *   BOX2_MAIN_GetBoxValue 0x021DD908 thumb ov170
  *   BOX2_UI_ResetSlotFrames 0x021EF508 thumb
  *   BOX2_MAIN_RefreshMonInfo 0x021DEF98 thumb ov170
- *   BOX2_MAIN_SetHandSlots 0x021DF110 thumb ov170
- *   BOX2_UI_PutTopBarThenClose 0x021EF6A8 thumb ov170
+ *   BOX2_MAIN_SetMarkFrameIcons 0x021DF110 thumb ov170
+ *   BOX2_UI_RaiseMarkFrame 0x021EF6A8 thumb ov170
  *   BOX2_MAIN_UpdateWindowMove 0x021E01A8 thumb ov170
- *   BOX2_MAIN_SetBodySlots 0x021DF11C thumb ov170
- *   BOX2_UI_RepenTopBar 0x021EF6CC thumb ov170
+ *   BOX2_MAIN_SetSummaryMarkIcons 0x021DF11C thumb ov170
+ *   BOX2_UI_LowerMarkFrame 0x021EF6CC thumb ov170
  *   BOX2_MAIN_HasOtherTradable 0x021DD694 thumb ov170
  *   POKE_TOOL_GetPartyValue 0x02017E1C thumb
  *   BOX2_MAIN_StepScroll 0x021DE7C8 thumb ov170
@@ -277,8 +277,8 @@
  *   BOX2_MAIN_StateMachinePen  0x021E0470  thumb  ov170
  *   BOX2_MAIN_StateMachinePick 0x021DF484 thumb
  *   BOX2_MAIN_StateMachineMove 0x021E0200 thumb
- *   BOX2_UI_PutTopBarOpen  0x021EF32C  thumb  ov170
- *   BOX2_UI_PutTopBarClosed  0x021EF33C  thumb  ov170
+ *   BOX2_UI_PutPartyFrameLeft  0x021EF32C  thumb  ov170
+ *   BOX2_UI_PutPartyFrameRight  0x021EF33C  thumb  ov170
  *   d_021F140C 0x021F140C data a1
  *   CURSOR_MOVE_SetSkipBit 0x0202614C thumb
  *   d_021EF8FC 0x021EF8FC data a1
@@ -319,7 +319,7 @@
  *   BGWINFRM_ChangePalette 0x0202CE50 thumb
  *   BMP_MENUWORK_DrawWindow 0x0201F73C thumb
  *   BMP_MENUWORK_ClearWindowBorder  0x0201F7A8  thumb  ov170
- *   BOX2_UI_HideSlots678 0x021EE0FC thumb
+ *   BOX2_UI_HideActors678 0x021EE0FC thumb
  *   BOX2_UI_CreateBmpOam 0x021EE120 thumb ov170
  *   BOX2_UI_DeleteBmpOam  0x021EE200  thumb  ov170
  *   BOX2_MAIN_GetDispVram 0x021DC9D8 thumb ov170
@@ -486,48 +486,48 @@ extern void BOX2_UI_DrawSlotByName(char *p, int a);
 
 extern int BOX2_MAIN_ShiftWindowRight(BoxTask *p);
 
-extern int BOX2_UI_UpdateListPacks(struct BgWinFrmWork *mgr);
+extern int BOX2_UI_StepListMove(struct BgWinFrmWork *mgr);
 
 #include "../arm9/touchpanel.h"
 
-extern void BOX2_UI_OpenListPack(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_SlideListOut(struct BgWinFrmWork *mgr);
 
 
 extern int BOX2_UI_IsInfoBarOpen(struct BgWinFrmWork *mgr);
 
 extern void BOX2_UI_CloseInfoBar(struct BgWinFrmWork *mgr);
 
-extern int BOX2_UI_IsTopBarOpen(struct BgWinFrmWork *mgr);
+extern int BOX2_UI_IsPartyFrameRight(struct BgWinFrmWork *mgr);
 
 extern int BOX2_UI_GetPageButtonHit(void);
 
-extern void BOX2_UI_SlideBarIn(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_SlidePartyFrameRight(struct BgWinFrmWork *mgr);
 
 extern void CURSOR_MOVE_ClearSkipBit(struct Cursor *obj, u32 idx);
 
-extern int BOX2_UI_IsTopBarClosed(struct BgWinFrmWork *mgr);
+extern int BOX2_UI_IsPartyFrameLeft(struct BgWinFrmWork *mgr);
 
-extern int BOX2_UI_IsListClosed(struct BgWinFrmWork *mgr);
+extern int BOX2_UI_IsListInPlace(struct BgWinFrmWork *mgr);
 
-extern void BOX2_UI_CloseListPack(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_SlideListIn(struct BgWinFrmWork *mgr);
 
-extern int BOX2_UI_GetPartySlotPoint(int a, int b);
+extern int BOX2_UI_GetBoxSlotPoint(int a, int b);
 
 extern void BOX2_UI_MoveCursor(char **p, int idx, int v);
 
 extern int BOX2_UI_GetCloseButtonHit(void);
 
-extern void BOX2_UI_OpenBar(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_LowerPartyFrame(struct BgWinFrmWork *mgr);
 
 extern int BOX2_MAIN_StepScrollToPrevBox(BoxTask *p);
 
 extern int BOX2_MAIN_StepScrollToNextBox(BoxTask *p);
 
-extern void BOX2_UI_PutBottomBarClosed(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_PutPartyFrameRightLow(struct BgWinFrmWork *mgr);
 
-extern void BOX2_UI_CloseBar(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_RaisePartyFrame(struct BgWinFrmWork *mgr);
 
-extern int BOX2_UI_UpdateBarMove(BoxTask *p);
+extern int BOX2_UI_StepPartyFrame(BoxTask *p);
 
 extern void CURSOR_MOVE_SetCurrent(struct Cursor *obj, u8 sel);
 
@@ -578,7 +578,7 @@ extern void BOX2_MAIN_ResetBoxView(BoxTask *p);
 
 extern int BOX2_MAIN_HitPartySlots(short x, short y, const unsigned char *r);
 
-extern void BOX2_UI_DeleteSlotObjects(BoxTask *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(BoxTask *p, int a, int b, int c);
 
 extern void BOX2_UI_SetMiniIconVisible(BoxTask *p, int a, int b);
 
@@ -838,7 +838,7 @@ extern int BOX2_UI_GetBackButtonPoint(unsigned *a, unsigned *b);
 
 extern void BOX2_MAIN_SelectBox(BoxTask *p, int a);
 
-extern unsigned BOX2_UI_GetPartySlotHit(void);
+extern unsigned BOX2_UI_GetBoxSlotHit(void);
 
 
 
@@ -861,7 +861,7 @@ extern int BOX2_UI_GetExitButtonPoint(unsigned *a, unsigned *b);
 
 extern unsigned BOX2_UI_CursorInputLeft(BoxTask *p);
 
-extern void BOX2_UI_PutBottomBarOpen(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_PutPartyFrameLeftLow(struct BgWinFrmWork *mgr);
 
 extern unsigned BOX2_UI_GetHandSlotHit(void);
 
@@ -876,7 +876,7 @@ extern unsigned BOX2_UI_CursorInputRight(BoxTask *p);
 
 extern unsigned BOX2_UI_GetBodySlotHit(void);
 
-extern void BOX2_UI_SlideBarOut(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_SlidePartyFrameLeft(struct BgWinFrmWork *mgr);
 
 extern unsigned BOX2_UI_UpdateCursorInputG(BoxTask *p);
 
@@ -922,15 +922,15 @@ extern void BOX2_UI_ResetSlotFrames(struct BgWinFrmWork *mgr);
 
 extern int BOX2_MAIN_RefreshMonInfo(char *p, int a, unsigned b);
 
-extern void BOX2_MAIN_SetHandSlots(char *p, int b);
+extern void BOX2_MAIN_SetMarkFrameIcons(char *p, int b);
 
-extern void BOX2_UI_PutTopBarThenClose(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_RaiseMarkFrame(struct BgWinFrmWork *mgr);
 
 extern int BOX2_MAIN_UpdateWindowMove(BoxTask *p);
 
-extern void BOX2_MAIN_SetBodySlots(char *p, int b);
+extern void BOX2_MAIN_SetSummaryMarkIcons(char *p, int b);
 
-extern void BOX2_UI_RepenTopBar(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_LowerMarkFrame(struct BgWinFrmWork *mgr);
 
 extern int BOX2_MAIN_HasOtherTradable(void ***, unsigned);
 struct Party;
@@ -987,9 +987,9 @@ extern int BOX2_MAIN_StateMachinePick(BoxTask *p);
 
 extern int BOX2_MAIN_StateMachineMove(BoxTask *p);
 
-extern void BOX2_UI_PutTopBarOpen(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_PutPartyFrameLeft(struct BgWinFrmWork *mgr);
 
-extern void BOX2_UI_PutTopBarClosed(struct BgWinFrmWork *mgr);
+extern void BOX2_UI_PutPartyFrameRight(struct BgWinFrmWork *mgr);
 
 extern void CURSOR_MOVE_SetSkipBit(struct Cursor *obj, u32 idx);
 
@@ -1041,7 +1041,7 @@ struct BmpOam;
 
 
 
-extern void BOX2_UI_HideSlots678(BoxTask *p);
+extern void BOX2_UI_HideActors678(BoxTask *p);
 
 extern void BOX2_UI_CreateBmpOam(struct BoxWork *work);
 
@@ -1506,11 +1506,11 @@ void BOX2_SEQ_CreateB(void *p);
 
 void BOX2_SEQ_DeleteB(BoxTask *p);
 
-void BOX2_SEQ_StopLeftBar(BoxTask *p);
+void BOX2_SEQ_PutPartyLeft(BoxTask *p);
 
-void BOX2_SEQ_StopRightBar(BoxTask *p);
+void BOX2_SEQ_PutPartyRight(BoxTask *p);
 
-void BOX2_SEQ_RestartLeftBar(BoxTask *p);
+void BOX2_SEQ_PutPartyLeftIconsFirst(BoxTask *p);
 
 int BOX2_SEQ_DrawListSlot(BoxTask *p, int sel);
 
@@ -1576,7 +1576,7 @@ void BOX2_SEQ_DrawItemEntry(char *p, unsigned char *e, int i);
 
 void BOX2_SEQ_DrawMsgEntry(char *p, BoxSeqEntry *e, int i);
 
-void BOX2_SEQ_DeleteTextEntries(BoxTask *p, void *a);
+void BOX2_SEQ_DrawSummaryText(BoxTask *p, void *a);
 
 void BOX2_SEQ_ClearTextWin(BoxWork *work);
 
@@ -1700,7 +1700,7 @@ void BOX2_SEQ_SetSlotIconPal(char *p, void *a, int i, int b);
 
 void BOX2_SEQ_LoadIconResource(BoxTask *p, void *a, int i);
 
-void BOX2_SEQ_ShowSlotIcon(BoxTask *p, int box, int pos, int win);
+void BOX2_SEQ_ShowSlotIcon(BoxTask *p, int box, int pos, int actor);
 
 void BOX2_SEQ_ShowAllSlotIcons(BoxTask *p);
 
@@ -1708,13 +1708,13 @@ void BOX2_SEQ_ShowPartyIcons(BoxTask *p);
 
 void BOX2_SEQ_GetSlotPos(unsigned i, short *x, short *y, int mode);
 
-void BOX2_SEQ_HidePartialSlots(char **p, int flag);
+void BOX2_SEQ_PlacePartyIconsLeftLow(char **p, int flag);
 
-void BOX2_SEQ_HideSlotsC61C(BoxTask *p);
+void BOX2_SEQ_PlacePartyIconsRightLow(BoxTask *p);
 
-void BOX2_SEQ_HideSlotsC688(BoxTask *p);
+void BOX2_SEQ_PlacePartyIconsLeft(BoxTask *p);
 
-void BOX2_SEQ_HideSlotsC6F4(BoxTask *p);
+void BOX2_SEQ_PlacePartyIconsRight(BoxTask *p);
 
 void BOX2_SEQ_SetSlotDrawPriority(char *p, unsigned i, int flag);
 
@@ -1790,9 +1790,9 @@ void BOX2_SEQ_RefreshCursorSlot(BoxTask *p);
 
 void BOX2_SEQ_MoveCursorActor(BoxTask *p, unsigned i);
 
-void BOX2_SEQ_SetSlotDim(char **p, int v);
+void BOX2_SEQ_ShowIconOutline(char **p, int v);
 
-void BOX2_SEQ_SetSlotDimB(char **p, int i);
+void BOX2_SEQ_SetOutlinePriority(char **p, int i);
 
 void BOX2_SEQ_MoveCursorToSlot(char *p, int i);
 
@@ -2020,8 +2020,8 @@ int BOX2_SEQ_StateMenuMain(BoxTask *task)
 int BOX2_SEQ_StateMachineMove(BoxTask *task)
 {
     BoxSeq *b = &((BoxTask *)task)->work->seq;
-    int busy = BOX2_UI_UpdateListPacks((((BoxTask *)(task))->work->winMgr));
-    int wait = BOX2_UI_UpdateBarMove((BoxTask *)task);
+    int busy = BOX2_UI_StepListMove((((BoxTask *)(task))->work->winMgr));
+    int wait = BOX2_UI_StepPartyFrame((BoxTask *)task);
     unsigned x;
     unsigned y;
     switch (b->state) {
@@ -2033,7 +2033,7 @@ int BOX2_SEQ_StateMachineMove(BoxTask *task)
             BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 10, 1);
             b->state = 1;
         } else {
-            BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
             b->state = 11;
         }
         break;
@@ -2044,17 +2044,17 @@ int BOX2_SEQ_StateMachineMove(BoxTask *task)
         BOX2_SEQ_ShowHandSlots(((char *)((BoxTask *)(task))->work));
         b->state = 2;
     case 2:
-        if (BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 1)
+        if (BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 1)
             BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 1);
         if (TOUCHPANEL_GetPointCont(&x, &y) == 0) {
             unsigned first;
             int flag;
             unsigned r;
-            if (wait == 1 || BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 1)
+            if (wait == 1 || BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 1)
                 flag = 1;
             else
                 flag = 0;
-            if (wait == 0 && BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
+            if (wait == 0 && BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 1) {
                 r = (unsigned short)BOX2_MAIN_HitBoxGrid(((BoxTask *)task)->work->cursorX, (short)(((BoxTask *)task)->work->cursorY));
                 if (r == 0xFF)
                     r = (unsigned short)BOX2_MAIN_HitPartySlots(((BoxTask *)task)->work->cursorX, ((BoxTask *)task)->work->cursorY, d_021EF79C);
@@ -2072,7 +2072,7 @@ int BOX2_SEQ_StateMachineMove(BoxTask *task)
             } else {
                 BOX2_MAIN_StartHandMotionToBoxSlot((BoxTask *)task, first, r, 1);
                 if (r == task->cursorSlot && (FILE_UTIL_IsMailItem((((BoxTask *)(task))->work->counter)) == 0 || first == task->cursorSlot))
-                    BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+                    BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
                 b->state = 8;
             }
             b->timer = 0;
@@ -2080,18 +2080,18 @@ int BOX2_SEQ_StateMachineMove(BoxTask *task)
         }
         if (b->timer != 0)
             b->timer--;
-        if (busy == 0 && wait == 0 && BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 0 && BOX2_UI_GetPageButtonHit() == 0) {
-            BOX2_UI_SlideBarIn((((BoxTask *)(task))->work->winMgr));
+        if (busy == 0 && wait == 0 && BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 0 && BOX2_UI_GetPageButtonHit() == 0) {
+            BOX2_UI_SlidePartyFrameRight((((BoxTask *)(task))->work->winMgr));
             BOX2_SEQ_SetSlotActors((char *)task, 0x81, 1);
             GFL_USE_PlaySeDefaultVolume(0x669);
             BOX2_UI_MoveCursor((char **)task, 6, task->cursorSlot);
             CURSOR_MOVE_ClearSkipBit(((BoxTask *)task)->work->cursorMove, 0x27);
             CURSOR_MOVE_ClearSkipBit(((BoxTask *)task)->work->cursorMove, 0x28);
             BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-            BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 1);
+            BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 1);
             task->barFlag = 1;
             ((BoxTask *)task)->work->heldSlot = task->cursorSlot;
-            ((BoxTask *)task)->work->waitFrames = 0x42;
+            ((BoxTask *)task)->work->seqNextState = 0x42;
         }
         if (b->timer == 0) {
             int dir = BOX2_UI_GetCloseButtonHit();
@@ -2134,7 +2134,7 @@ int BOX2_SEQ_StateMachineMove(BoxTask *task)
                     BOX2_SEQ_SetActorAffineMode(((char *)((BoxTask *)(task))->work), 0);
                     BOX2_SEQ_ShowHandSlots(((char *)((BoxTask *)(task))->work));
                 }
-                BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+                BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
                 b->state = 11;
             }
         }
@@ -2142,7 +2142,7 @@ int BOX2_SEQ_StateMachineMove(BoxTask *task)
     case 9:
         BOX2_SEQ_SetActorAffineMode(((char *)((BoxTask *)(task))->work), 1);
         BOX2_SEQ_SetActorAnimSeq(((char *)((BoxTask *)(task))->work), 10, 2);
-        BOX2_SEQ_SetSlotDim((char **)task, 0);
+        BOX2_SEQ_ShowIconOutline((char **)task, 0);
         b->state = 10;
         break;
     case 10:
@@ -2271,17 +2271,17 @@ int BOX2_SEQ_StateMachineScroll(BoxTask *task)
         busy = BOX2_MAIN_IsWindowBusy(task);
     else
         busy = 0;
-    r = BOX2_UI_UpdateListPacks((((BoxTask *)(task))->work->winMgr));
+    r = BOX2_UI_StepListMove((((BoxTask *)(task))->work->winMgr));
     switch (b->state) {
     case 0:
         if (TOUCHPANEL_GetCont() == 1)
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
         b->state = 1;
         break;
     case 1:
         if (TOUCHPANEL_GetPointCont(&x, &y) == 0) {
             r = 0xFF;
-            if (BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 1)
+            if (BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 1)
                 r = BOX2_MAIN_HitPartySlots(((BoxTask *)task)->work->cursorX, ((BoxTask *)task)->work->cursorY, d_021EF79C);
             if (r == 0xFF)
                 r = BOX2_MAIN_HitBoxGrid(((BoxTask *)task)->work->cursorX, (short)(((BoxTask *)task)->work->cursorY));
@@ -2291,12 +2291,12 @@ int BOX2_SEQ_StateMachineScroll(BoxTask *task)
             }
             if (BOX2_MAIN_MoveCursorWithMon((BoxTask *)task, task->cursorSlot, r) == 0)
                 r = 0xFF;
-            if (BOX2_UI_IsListClosed((((BoxTask *)(task))->work->winMgr)) == 0)
-                BOX2_SEQ_SetSlotDim((char **)task, 0);
+            if (BOX2_UI_IsListInPlace((((BoxTask *)(task))->work->winMgr)) == 0)
+                BOX2_SEQ_ShowIconOutline((char **)task, 0);
             if (r != 0xFF)
                 task->cursorSlot = BOX2_MAIN_FindMoverSlot((BoxTask *)task, 0x24);
-            if (BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 0 && busy == 0)
-                BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+            if (BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 0 && busy == 0)
+                BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
             if (r == 0xFF && task->curBox != task->heldSlot) {
                 r = BOX2_MAIN_IsWrappedDistance((unsigned char *)task, task->curBox, task->heldSlot);
                 task->curBox = task->heldSlot;
@@ -2314,16 +2314,16 @@ int BOX2_SEQ_StateMachineScroll(BoxTask *task)
         }
         if (b->timer != 0)
             b->timer--;
-        if (busy == 0 && r == 0 && BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 0 && task->cursorSlot != BOX2_UI_GetPartySlotPoint(x, y)) {
+        if (busy == 0 && r == 0 && BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 0 && task->cursorSlot != BOX2_UI_GetBoxSlotPoint(x, y)) {
             task->phase = 2;
-            BOX2_UI_PutBottomBarClosed((((BoxTask *)(task))->work->winMgr));
-            BOX2_UI_CloseBar((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_HidePartialSlots((char **)task, 1);
+            BOX2_UI_PutPartyFrameRightLow((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_RaisePartyFrame((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_PlacePartyIconsLeftLow((char **)task, 1);
             GFL_USE_PlaySeDefaultVolume(0x669);
             BOX2_UI_MoveCursor((char **)task, 6, task->cursorSlot);
-            BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 2);
+            BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 2);
             ((BoxTask *)task)->work->heldSlot = task->cursorSlot;
-            ((BoxTask *)task)->work->waitFrames = 0x17;
+            ((BoxTask *)task)->work->seqNextState = 0x17;
         }
         if (b->timer == 0) {
             int dir = BOX2_UI_GetCloseButtonHit();
@@ -2375,11 +2375,11 @@ int BOX2_SEQ_StateMachineScroll(BoxTask *task)
         break;
     case 16:
         BOX2_MAIN_SetMoverEntry((BoxTask *)task, b->entry);
-        if (BOX2_UI_IsInfoBarOpen((((BoxTask *)(task))->work->winMgr)) == 0 && BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 0) {
+        if (BOX2_UI_IsInfoBarOpen((((BoxTask *)(task))->work->winMgr)) == 0 && BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 0) {
             BOX2_SEQ_MoveCursorToSlot(((char *)((BoxTask *)(task))->work), task->cursorSlot);
-            BOX2_SEQ_SetSlotDim((char **)task, 1);
+            BOX2_SEQ_ShowIconOutline((char **)task, 1);
         } else {
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             CURSOR_MOVE_SetCurrent(((BoxTask *)task)->work->cursorMove, task->cursorSlot);
             BOX2_UI_SetCursorPos((char **)task, task->cursorSlot);
         }
@@ -2528,7 +2528,7 @@ int BOX2_SEQ_StateRunStep(char *task)
     BoxSeqStepFunc f = ((BoxTask *)task)->work->seq.stepFunc;
     if (f != 0 && f((BoxTask *)task) == 0) {
         ((BoxTask *)task)->work->seq.stepFunc = 0;
-        return ((BoxTask *)task)->work->waitFrames;
+        return ((BoxTask *)task)->work->seqNextState;
     }
     return 5;
 }
@@ -2602,7 +2602,7 @@ int BOX2_SEQ_DeleteBox2Ui(BoxTask *task)
     GFL_USE_PlaySeDefaultVolume(0x55C);
     switch(task->params->mode) {
     case 0:
-        BOX2_SEQ_RestartLeftBar((BoxTask *)task);
+        BOX2_SEQ_PutPartyLeftIconsFirst((BoxTask *)task);
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
         BOX2_SEQ_SetSlotActors((char *)task,1,1);
         BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task,30);
@@ -2630,7 +2630,7 @@ int BOX2_SEQ_DeleteBox2Ui(BoxTask *task)
             BOX2_UI_MoveCursor((char **)task,13,0);
             (((BoxTask *)(task))->work->nextState)=0x23;
         } else {
-            BOX2_SEQ_RestartLeftBar((BoxTask *)task);
+            BOX2_SEQ_PutPartyLeftIconsFirst((BoxTask *)task);
             BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
             BOX2_SEQ_SetSlotActors((char *)task,1,1);
             BOX2_UI_ShowWindowB((struct BoxWork *)((char *)((BoxTask *)(task))->work));
@@ -2642,7 +2642,7 @@ int BOX2_SEQ_DeleteBox2Ui(BoxTask *task)
     case 5:
         BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task,0);
         BOX2_SEQ_SetSlotActors((char *)task,0x81,1);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task,0,1,1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task,0,1,1);
         (((BoxTask *)(task))->work->nextState)=0x4B;
         break;
     }
@@ -2723,7 +2723,7 @@ int BOX2_SEQ_StateItemMenu(BoxTask *task)
                 }
             }
         }
-        BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0xE);
     case 1:
@@ -2857,7 +2857,7 @@ int BOX2_SEQ_StateBoxMenu(BoxTask *task)
         task->barOpenFlag = 0;
         return BOX2_SEQ_GotoBox2MainPlaySe((BoxTask *)task, 0x14);
     }
-    r = BOX2_UI_GetPartySlotHit();
+    r = BOX2_UI_GetBoxSlotHit();
     if (r != -1) {
         CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
         if (BOX2_MAIN_GetPartyValueAt((void ***)task, r, task->curBox, 0xA9, 0)) {
@@ -2872,8 +2872,8 @@ int BOX2_SEQ_StateBoxMenu(BoxTask *task)
         BOX2_UI_SetCursorPos((char **)task, r);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             BOX2_UI_ShowWindowA((struct BoxWork *)(char *)task->work);
@@ -3004,7 +3004,7 @@ int BOX2_SEQ_StateOpenSummary(BoxTask *task)
     CURSOR_MOVE_SetCurrent(task->work->cursorMove, 0x24);
     BOX2_UI_SetCursorPos((char **)task, 0x24);
     BOX2_SEQ_SetCursorDraw((char **)task, 1);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
     BOX2_SEQ_PrintPrompt((BoxTask *)task, task->cursorSlot, 1, 0x18);
     return 0x11;
 }
@@ -3018,8 +3018,8 @@ int BOX2_SEQ_StateOpenSummary(BoxTask *task)
  */
 int BOX2_SEQ_SetBox2Ui(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowA((struct BoxWork *)(char *)(task->work));
@@ -3046,7 +3046,7 @@ int BOX2_SEQ_StateSummary(u8 *task)
             BOX2_SEQ_SwapSlotActors(((char *)((BoxTask *)(task))->work),((BoxTask *)task)->cursorSlot);
         }
         BOX2_SEQ_SetCursorDraw((char **)task,0);
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         (((BoxTask *)task)->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_IsWindowMoving,20);
     case 1:
@@ -3056,12 +3056,12 @@ int BOX2_SEQ_StateSummary(u8 *task)
     case 2:
         BOX2_UI_MoveCursor((char **)task,4,((BoxTask *)task)->cursorSlot);
         BOX2_SEQ_SetCursorFrame((BoxTask *)task,6);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task,0,1,0);
+        BOX2_UI_SetActors678Mode((BoxTask *)task,0,1,0);
         ((BoxTask *)task)->work->heldSlot=((BoxTask *)task)->cursorSlot;
         ((BoxTask *)task)->work->seqStep=0;
         if((((BoxTask *)(task))->listState)==1) {
             if(!BOX2_MAIN_GetPartyValueAt((void ***)task,((BoxTask *)task)->cursorSlot,((BoxTask *)task)->curBox,0xA9,0))
-                BOX2_UI_DeleteSlotObjects((BoxTask *)task,0,1,2);
+                BOX2_UI_SetActors678Mode((BoxTask *)task,0,1,2);
             BOX2_SEQ_SetWindow9((BoxTask *)task,13,1);
             return 21;
         }
@@ -3112,7 +3112,7 @@ int BOX2_SEQ_StateSummaryInput(BoxTask *task)
         return BOX2_SEQ_ReturnAfterClear((BoxTask *)task, 0x16);
     }
     if (task->handMode == 0) {
-        r = BOX2_UI_GetPartySlotHit();
+        r = BOX2_UI_GetBoxSlotHit();
         if (r != -1) {
             CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
             BOX2_UI_SetMiniIconVisible((BoxTask *)task, 0, 0);
@@ -3302,15 +3302,15 @@ int BOX2_SEQ_StateSummaryClose(u8 *task)
     case 0:
         BOX2_SEQ_SetCursorDraw((char **)task,0);
         BOX2_UI_SetMiniIconVisible((BoxTask *)task,0,0);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task,0,0,1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task,0,0,1);
         if(CURSOR_MOVE_GetCurrent(((BoxTask *)task)->work->cursorMove)>=30) BOX2_MAIN_ResetBoxView((BoxTask *)task);
         (((BoxTask *)task)->work->seqStep)++;
         GFL_USE_PlaySeDefaultVolume(0x669);
         return BOX2_SEQ_ResetEntryB((BoxTask *)task,22);
     case 1:
         if(((BoxTask *)task)->barOpenFlag==1) {
-            BOX2_UI_PutBottomBarClosed(((BoxTask *)task)->work->winMgr);
-            BOX2_UI_CloseBar(((BoxTask *)task)->work->winMgr);
+            BOX2_UI_PutPartyFrameRightLow(((BoxTask *)task)->work->winMgr);
+            BOX2_UI_RaisePartyFrame(((BoxTask *)task)->work->winMgr);
             (((BoxTask *)task)->work->seqStep)++;
             return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_IsWindowBusy,22);
         }
@@ -3376,7 +3376,7 @@ int BOX2_SEQ_StateSwapMenu(unsigned char *task)
             BOX2_MAIN_ResetBoxView((BoxTask *)task);
             arg = 2;
         }
-    } else if (BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
+    } else if (BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 1) {
         if ((((BoxTask *)(task))->state) == 0x15) {
             sel = CURSOR_MOVE_GetCurrent((((BoxTask *)(task))->work->cursorMove));
             if (sel > 0x20)
@@ -3406,7 +3406,7 @@ int BOX2_SEQ_StateSwapMenu(unsigned char *task)
         ((BoxTask *)task)->exitFlag = 1;
         arg = ((BoxTask *)task)->slot8Mode;
     }
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, arg);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, arg);
     switch ((((BoxTask *)(task))->work->result)) {
     case 2:
         GFL_USE_PlaySeDefaultVolume(0x557);
@@ -3489,10 +3489,10 @@ int BOX2_SEQ_StateSwapApply(u8 *task)
         (((BoxTask *)task)->work->seqStep)++;
         return BOX2_SEQ_ResetEntryB((BoxTask *)task,25);
     case 1:
-        BOX2_UI_PutBottomBarClosed(((BoxTask *)task)->work->winMgr);
-        BOX2_UI_CloseBar(((BoxTask *)task)->work->winMgr);
-        if(((BoxTask *)task)->handMode==1) BOX2_SEQ_HidePartialSlots((char **)task,1);
-        else BOX2_SEQ_HidePartialSlots((char **)task,0);
+        BOX2_UI_PutPartyFrameRightLow(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_RaisePartyFrame(((BoxTask *)task)->work->winMgr);
+        if(((BoxTask *)task)->handMode==1) BOX2_SEQ_PlacePartyIconsLeftLow((char **)task,1);
+        else BOX2_SEQ_PlacePartyIconsLeftLow((char **)task,0);
         GFL_USE_PlaySeDefaultVolume(0x669);
         (((BoxTask *)task)->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_IsWindowBusy,25);
@@ -3538,9 +3538,9 @@ int BOX2_SEQ_StateSwapFinish(BoxTask *task)
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 0);
         BOX2_SEQ_SetSlotActors((char *)task, 1, 1);
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
-        BOX2_UI_PutBottomBarOpen(((BoxTask *)task)->work->winMgr);
-        BOX2_UI_CloseBar(((BoxTask *)task)->work->winMgr);
-        BOX2_SEQ_HidePartialSlots((char **)task, 0);
+        BOX2_UI_PutPartyFrameLeftLow(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_RaisePartyFrame(((BoxTask *)task)->work->winMgr);
+        BOX2_SEQ_PlacePartyIconsLeftLow((char **)task, 0);
         if (task->params->mode == 3)
             BOX2_SEQ_SetSlotActors((char *)task, 0x82, 1);
         GFL_USE_PlaySeDefaultVolume(0x669);
@@ -3602,8 +3602,8 @@ int BOX2_SEQ_StateMoveMove(BoxTask *task)
         BOX2_UI_SetCursorPos((char **)task, r);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             BOX2_UI_ShowWindowB((struct BoxWork *)(char *)task->work);
@@ -3717,7 +3717,7 @@ int BOX2_SEQ_StateMoveFinish(BoxTask *task)
         BOX2_MAIN_ClearCursorBox((unsigned char *)task);
         BOX2_MAIN_RefreshCursorBox(task);
         BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-        BOX2_UI_OpenBar((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_LowerPartyFrame((((BoxTask *)(task))->work->winMgr));
         GFL_USE_PlaySeDefaultVolume(0x669);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x1c);
@@ -3743,8 +3743,8 @@ int BOX2_SEQ_StateMoveFinish(BoxTask *task)
  */
 int BOX2_SEQ_SetBox2UiB(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowB((struct BoxWork *)(char *)(task->work));
@@ -3759,7 +3759,7 @@ int BOX2_SEQ_StateOpenSummaryB(BoxTask *task)
     CURSOR_MOVE_SetCurrent(task->work->cursorMove, 9);
     BOX2_UI_SetCursorPos((char **)task, 9);
     BOX2_SEQ_SetCursorDraw((char **)task, 1);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
     BOX2_SEQ_PrintPrompt((BoxTask *)task, task->cursorSlot, 1, 0x18);
     return 0x1b;
 }
@@ -3802,7 +3802,7 @@ int BOX2_SEQ_StateSummaryB(BoxTask *task)
         if ((((BoxTask *)(task)))->listState == 1) {
             task->heldSlot = 0xFF;
             task->cursorSlot = CURSOR_MOVE_GetCurrent((((BoxTask *)(task))->work->cursorMove));
-            if (BOX2_UI_IsTopBarClosed((((BoxTask *)(task))->work->winMgr)) == 1) {
+            if (BOX2_UI_IsPartyFrameLeft((((BoxTask *)(task))->work->winMgr)) == 1) {
                 if (task->cursorSlot >= 6)
                     task->cursorSlot = 0x1E;
                 else
@@ -3812,17 +3812,17 @@ int BOX2_SEQ_StateSummaryB(BoxTask *task)
             }
             BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task, task->cursorSlot);
         } else {
-            if (BOX2_UI_IsTopBarClosed((((BoxTask *)(task))->work->winMgr)) == 1)
+            if (BOX2_UI_IsPartyFrameLeft((((BoxTask *)(task))->work->winMgr)) == 1)
                 task->heldSlot = 0xFF;
             else
                 task->heldSlot = task->curBox;
             BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
             BOX2_MAIN_RefreshCursorBox(task);
             BOX2_UI_ShowWindowB((struct BoxWork *)((char *)((BoxTask *)(task))->work));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
         }
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
-        BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x1F);
     case 1:
@@ -3835,26 +3835,26 @@ int BOX2_SEQ_StateSummaryB(BoxTask *task)
             return 6;
         }
         (((BoxWork *)w)->seqStep)++;
-        if (BOX2_UI_IsTopBarClosed((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_SlideBarIn((((BoxTask *)(task))->work->winMgr));
+        if (BOX2_UI_IsPartyFrameLeft((((BoxTask *)(task))->work->winMgr)) == 1) {
+            BOX2_UI_SlidePartyFrameRight((((BoxTask *)(task))->work->winMgr));
         } else {
-            BOX2_UI_PutBottomBarClosed((((BoxTask *)(task))->work->winMgr));
-            BOX2_UI_CloseBar((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_HidePartialSlots((char **)task, 0);
+            BOX2_UI_PutPartyFrameRightLow((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_RaisePartyFrame((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_PlacePartyIconsLeftLow((char **)task, 0);
         }
         GFL_USE_PlaySeDefaultVolume(0x669);
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x1F);
     case 2:
         BOX2_SEQ_SetSlotActors((char *)task, 1, 0);
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 1);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 0);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 0);
         BOX2_UI_MoveCursor((char **)task, 6, task->cursorSlot);
         BOX2_SEQ_SetCursorFrame((BoxTask *)task, 6);
         ((BoxTask *)task)->work->heldSlot = task->cursorSlot;
         (((BoxTask *)(task))->work->seqStep) = 0;
         if ((((BoxTask *)(task)))->listState == 1) {
             if (BOX2_MAIN_GetPartyValueAt((void ***)task, task->cursorSlot, task->curBox, 0xA9, 0) == 0)
-                BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 2);
+                BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 2);
             if (((BoxTask *)task)->params->mode == 4) {
                 BOX2_UI_HideWindowA((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
                 BOX2_UI_HideWindowB((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
@@ -3903,7 +3903,7 @@ int BOX2_SEQ_StateMoveInput(BoxTask *task)
         return BOX2_SEQ_ReturnAfterClear((BoxTask *)task, 0x21);
     }
     if (task->handMode == 0) {
-        r = BOX2_UI_GetPartySlotHit();
+        r = BOX2_UI_GetBoxSlotHit();
         if (r != -1) {
             CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
             if (BOX2_MAIN_GetPartyValueAt((void ***)task, r, task->curBox, 0xA9, 0)) {
@@ -4050,14 +4050,14 @@ int BOX2_SEQ_StateMoveClose(BoxTask *task)
     switch (((BoxTask *)task)->work->seqStep) {
     case 0:
         BOX2_SEQ_SetActorDrawEnable((char *)((u8 *)((BoxTask *)(task))->work), 4, 0);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
         if (task->barOpenFlag == 0) {
-            BOX2_UI_OpenBar(((BoxTask *)task)->work->winMgr);
+            BOX2_UI_LowerPartyFrame(((BoxTask *)task)->work->winMgr);
             ((BoxTask *)task)->work->seqStep = 2;
         } else {
             BOX2_SEQ_SetSlotActors((char *)task, 1, 1);
             BOX2_UI_ToggleSlotPair((struct BoxWork *)(char *)((u8 *)((BoxTask *)(task))->work), 0);
-            BOX2_UI_SlideBarOut(((BoxTask *)task)->work->winMgr);
+            BOX2_UI_SlidePartyFrameLeft(((BoxTask *)task)->work->winMgr);
             ((BoxTask *)task)->work->seqStep = 1;
         }
         GFL_USE_PlaySeDefaultVolume(0x669);
@@ -4117,7 +4117,7 @@ int BOX2_SEQ_StateMoveCloseB(BoxTask *task)
     switch ((((BoxTask *)(task))->work->seqStep)) {
     case 0:
         BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-        BOX2_UI_OpenBar((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_LowerPartyFrame((((BoxTask *)(task))->work->winMgr));
         GFL_USE_PlaySeDefaultVolume(0x669);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x22);
@@ -4167,7 +4167,7 @@ int BOX2_SEQ_StateItemMenuB(BoxTask *task)
         task->barOpenFlag = 0;
         return BOX2_SEQ_GotoBox2MainPlaySe((BoxTask *)task, 0x1F);
     }
-    r = BOX2_UI_GetPartySlotHit();
+    r = BOX2_UI_GetBoxSlotHit();
     if (r != -1) {
         CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
         if (BOX2_MAIN_GetPartyValueAt((void ***)task, r, task->curBox, 0xA9, 0)) {
@@ -4183,8 +4183,8 @@ int BOX2_SEQ_StateItemMenuB(BoxTask *task)
         BOX2_UI_SetCursorPos((char **)task, r);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             BOX2_UI_ShowWindowA((struct BoxWork *)(char *)task->work);
@@ -4309,7 +4309,7 @@ int BOX2_SEQ_StateOpenItemB(BoxTask *task)
     BOX2_SEQ_Delete(task);
     CURSOR_MOVE_SetCurrent(task->work->cursorMove, 0x24);
     BOX2_UI_SetCursorPos((char **)task, 0x24);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
     BOX2_SEQ_PrintPrompt((BoxTask *)task, task->cursorSlot, 1, 0x18);
     return 0x23;
 }
@@ -4319,8 +4319,8 @@ int BOX2_SEQ_StateOpenItemB(BoxTask *task)
  */
 int BOX2_SEQ_SetBox2UiC(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowA((struct BoxWork *)(char *)(task->work));
@@ -4355,9 +4355,9 @@ int BOX2_SEQ_StateSwapMenuB(BoxTask *task)
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 0);
         BOX2_SEQ_SetSlotActors((char *)task, 1, 1);
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
-        BOX2_UI_PutBottomBarOpen((((BoxTask *)(task))->work->winMgr));
-        BOX2_UI_CloseBar((((BoxTask *)(task))->work->winMgr));
-        BOX2_SEQ_HidePartialSlots((char **)task, 0);
+        BOX2_UI_PutPartyFrameLeftLow((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_RaisePartyFrame((((BoxTask *)(task))->work->winMgr));
+        BOX2_SEQ_PlacePartyIconsLeftLow((char **)task, 0);
         GFL_USE_PlaySeDefaultVolume(0x669);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x26);
@@ -4421,8 +4421,8 @@ int BOX2_SEQ_StateItemMoveB(BoxTask *task)
         BOX2_UI_SetCursorPos((char **)task, r);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             BOX2_UI_ShowWindowB((struct BoxWork *)(char *)task->work);
@@ -4536,7 +4536,7 @@ int BOX2_SEQ_StateMoveFinishB(BoxTask *task)
         BOX2_MAIN_ClearCursorBox((unsigned char *)task);
         BOX2_MAIN_RefreshCursorBox(task);
         BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-        BOX2_UI_OpenBar((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_LowerPartyFrame((((BoxTask *)(task))->work->winMgr));
         GFL_USE_PlaySeDefaultVolume(0x669);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x28);
@@ -4556,8 +4556,8 @@ int BOX2_SEQ_StateMoveFinishB(BoxTask *task)
  */
 int BOX2_SEQ_SetBox2UiD(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowB((struct BoxWork *)(char *)(task->work));
@@ -4569,7 +4569,7 @@ int BOX2_SEQ_SetBox2UiD(BoxTask *task)
  *       p[13] = value; p[14] = 255; p[15] = 255;
  *   }
  */
-int BOX2_SEQ_StateOpenItemC(u8 *task){BOX2_MAIN_UpdateBoxSlots((struct BoxTask *)(unsigned char *)task);BOX2_SEQ_Delete((BoxTask *)task);CURSOR_MOVE_SetCurrent(((BoxTask *)task)->work->cursorMove,9);BOX2_UI_SetCursorPos((char **)task,9);BOX2_UI_DeleteSlotObjects((BoxTask *)task,0,0,1);BOX2_SEQ_PrintPrompt((BoxTask *)task,((BoxTask *)task)->cursorSlot,1,24);return 39;}
+int BOX2_SEQ_StateOpenItemC(u8 *task){BOX2_MAIN_UpdateBoxSlots((struct BoxTask *)(unsigned char *)task);BOX2_SEQ_Delete((BoxTask *)task);CURSOR_MOVE_SetCurrent(((BoxTask *)task)->work->cursorMove,9);BOX2_UI_SetCursorPos((char **)task,9);BOX2_UI_SetActors678Mode((BoxTask *)task,0,0,1);BOX2_SEQ_PrintPrompt((BoxTask *)task,((BoxTask *)task)->cursorSlot,1,24);return 39;}
 
 
 
@@ -4592,11 +4592,11 @@ int BOX2_SEQ_StateOpenItemC(u8 *task){BOX2_MAIN_UpdateBoxSlots((struct BoxTask *
 int BOX2_SEQ_StateMenuCursor(BoxTask *task)
 {
     BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x1b);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_MAIN_RefreshCursorBox(task);
     if (UI_GetInputMode() == 0)
         CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 1);
-    if (BOX2_UI_IsTopBarClosed((((BoxTask *)(task))->work->winMgr)) == 1) {
+    if (BOX2_UI_IsPartyFrameLeft((((BoxTask *)(task))->work->winMgr)) == 1) {
         CURSOR_MOVE_SetCurrent((((BoxTask *)(task))->work->cursorMove), task->cursorSlot - 0x1e);
         BOX2_UI_SetCursorPos((char **)task, task->cursorSlot - 0x1e);
         BOX2_UI_ShowWindowB((struct BoxWork *)((char *)((BoxTask *)(task))->work));
@@ -4632,7 +4632,7 @@ int BOX2_SEQ_StateMenuCursor(BoxTask *task)
 int BOX2_SEQ_StateItemMenuC(BoxTask *task)
 {
     unsigned r;
-    r = BOX2_UI_GetPartySlotHit();
+    r = BOX2_UI_GetBoxSlotHit();
     if (r != -1) {
         CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
         if (BOX2_MAIN_GetPartyValueAt((void ***)task, r, task->curBox, 0xA9, 0)) {
@@ -4647,8 +4647,8 @@ int BOX2_SEQ_StateItemMenuC(BoxTask *task)
         BOX2_UI_SetCursorPos((char **)task, r);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x2C);
@@ -4757,7 +4757,7 @@ int BOX2_SEQ_StateItemMenuC(BoxTask *task)
     return 0x2C;
 }
 
-int BOX2_SEQ_SetBox2MainB(u8 *task){BOX2_UI_OpenListPack(*(struct BgWinFrmWork * *)&((BoxTask *)task)->work->winMgr);BOX2_SEQ_SetSlotDim((char **)task,0);BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_SceneWaitScroll,BOX2_SEQ_SetState((BoxTask *)task,44));}
+int BOX2_SEQ_SetBox2MainB(u8 *task){BOX2_UI_SlideListOut(*(struct BgWinFrmWork * *)&((BoxTask *)task)->work->winMgr);BOX2_SEQ_ShowIconOutline((char **)task,0);BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_SceneWaitScroll,BOX2_SEQ_SetState((BoxTask *)task,44));}
 
 
 
@@ -4785,7 +4785,7 @@ int BOX2_SEQ_StateCloseBoxB(BoxTask *task)
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
         BOX2_MAIN_RefreshCursorBox(task);
-        BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x2e);
     case 1:
@@ -4804,9 +4804,9 @@ int BOX2_SEQ_StateOpenBoxC(u8 *task)
     switch (((BoxTask *)task)->work->seqStep) {
     case 0:
         GFL_USE_PlaySeDefaultVolume(0x669);
-        BOX2_SEQ_HideSlotsC61C((BoxTask *)task);
-        BOX2_UI_PutBottomBarClosed((struct BgWinFrmWork *)(((BoxTask *)task)->work->winMgr));
-        BOX2_UI_CloseBar((struct BgWinFrmWork *)(((BoxTask *)task)->work->winMgr));
+        BOX2_SEQ_PlacePartyIconsRightLow((BoxTask *)task);
+        BOX2_UI_PutPartyFrameRightLow((struct BgWinFrmWork *)(((BoxTask *)task)->work->winMgr));
+        BOX2_UI_RaisePartyFrame((struct BgWinFrmWork *)(((BoxTask *)task)->work->winMgr));
         ((BoxTask *)task)->phase = 2;
         (((BoxTask *)task)->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 47);
@@ -4821,7 +4821,7 @@ int BOX2_SEQ_StateOpenBoxC(u8 *task)
         BOX2_MAIN_UpdateBoxSlots((struct BoxTask *)(unsigned char *)task);
         BOX2_SEQ_Delete((BoxTask *)task);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
-        BOX2_UI_OpenBar((struct BgWinFrmWork *)(((BoxTask *)task)->work->winMgr));
+        BOX2_UI_LowerPartyFrame((struct BgWinFrmWork *)(((BoxTask *)task)->work->winMgr));
         (((BoxTask *)task)->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 47);
     case 3:
@@ -4851,7 +4851,7 @@ int BOX2_SEQ_DeleteBox2UiB(BoxTask *task)
     BOX2_MAIN_UpdateBoxSlots((struct BoxTask *)(unsigned char *)task);
     BOX2_SEQ_Delete(task);
     BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 1);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
     if (task->cursorSlot != 0xff) {
         BOX2_SEQ_PrintPrompt((BoxTask *)task, task->cursorSlot, 1, 0x18);
         r = 0x23;
@@ -4898,8 +4898,8 @@ int BOX2_SEQ_StateItemMenuD(BoxTask *task)
         BOX2_UI_SetCursorPos((char **)task, r + 0x3C);
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x31);
@@ -4979,7 +4979,7 @@ int BOX2_SEQ_StateItemMenuD(BoxTask *task)
     return 0x31;
 }
 
-int BOX2_SEQ_SetBox2MainC(u8 *task){BOX2_UI_OpenListPack(*(struct BgWinFrmWork * *)&((BoxTask *)task)->work->winMgr);BOX2_SEQ_SetSlotDim((char **)task,0);BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_SceneWaitScroll,BOX2_SEQ_SetState((BoxTask *)task,49));}
+int BOX2_SEQ_SetBox2MainC(u8 *task){BOX2_UI_SlideListOut(*(struct BgWinFrmWork * *)&((BoxTask *)task)->work->winMgr);BOX2_SEQ_ShowIconOutline((char **)task,0);BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_SceneWaitScroll,BOX2_SEQ_SetState((BoxTask *)task,49));}
 
 
 
@@ -5028,7 +5028,7 @@ int BOX2_SEQ_StateSummaryC(BoxTask *task)
 {
     switch ((((BoxTask *)(task))->work->seqStep)) {
     case 0:
-        BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
         BOX2_MAIN_RefreshCursorBox(task);
@@ -5046,14 +5046,14 @@ int BOX2_SEQ_StateSummaryC(BoxTask *task)
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_SceneWaitCursor, 0x34);
         case 1:
             GFL_USE_PlaySeDefaultVolume(0x557);
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_PrintMonName((BoxTask *)task, 6, 0x18);
             (((BoxTask *)(task))->state) = 0x33;
             (((BoxTask *)(task))->work->seqStep) = 0;
             return 6;
         case 2:
             GFL_USE_PlaySeDefaultVolume(0x557);
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_PrintPrompt((BoxTask *)task, 0, 5, 0x18);
             (((BoxTask *)(task))->state) = 0x33;
             (((BoxTask *)(task))->work->seqStep) = 0;
@@ -5062,7 +5062,7 @@ int BOX2_SEQ_StateSummaryC(BoxTask *task)
         break;
     case 2:
         GFL_USE_PlaySeDefaultVolume(0x669);
-        BOX2_UI_OpenBar((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_LowerPartyFrame((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x34);
     case 3:
@@ -5073,7 +5073,7 @@ int BOX2_SEQ_StateSummaryC(BoxTask *task)
         GFL_HEAP_Free(((BoxTask *)task)->work->seq.entry);
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 1);
         BOX2_SEQ_PrintPrompt((BoxTask *)task, 0, 3, 0x1A);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
         BOX2_UI_MoveCursor((char **)task, 1, 0);
         (((BoxTask *)(task))->work->seqStep) = 0;
         return 0x35;
@@ -5171,7 +5171,7 @@ int BOX2_SEQ_StateScrollBox(BoxTask *task)
     case 1:
         GFL_HEAP_Free(((BoxTask *)task)->work->seq.entry);
         GFL_USE_PlaySeDefaultVolume(0x669);
-        BOX2_UI_CloseBar((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_RaisePartyFrame((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep) = 2;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x36);
     case 2:
@@ -5181,13 +5181,13 @@ int BOX2_SEQ_StateScrollBox(BoxTask *task)
     case 3:
         GFL_USE_PlaySeDefaultVolume(0x669);
         BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-        BOX2_UI_CloseBar((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_RaisePartyFrame((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep) = 7;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x36);
     case 4:
         GFL_HEAP_Free(((BoxTask *)task)->work->seq.entry);
         BOX2_SEQ_Create((void *)task);
-        BOX2_SEQ_SetSlotDim((char **)task, 0);
+        BOX2_SEQ_ShowIconOutline((char **)task, 0);
         (((BoxTask *)(task))->work->seqStep) = 5;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_StateMachineRunSwap, 0x36);
     case 5:
@@ -5202,8 +5202,8 @@ int BOX2_SEQ_StateScrollBox(BoxTask *task)
         BOX2_SEQ_Delete(task);
     case 7:
         task->handMode = 0;
-        BOX2_SEQ_SetSlotDim((char **)task, 0);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+        BOX2_SEQ_ShowIconOutline((char **)task, 0);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
         BOX2_UI_MoveCursor((char **)task, 0, task->cursorSlot - 0x1E);
         BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task, task->cursorSlot);
         (((BoxTask *)(task))->work->seqStep) = 0;
@@ -5212,7 +5212,7 @@ int BOX2_SEQ_StateScrollBox(BoxTask *task)
     return 0x36;
 }
 
-int BOX2_SEQ_StateOpenItemD(u8 *task){BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);BOX2_SEQ_PrintPrompt((BoxTask *)task,0,3,26);BOX2_UI_DeleteSlotObjects((BoxTask *)task,0,1,1);return 53;}
+int BOX2_SEQ_StateOpenItemD(u8 *task){BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);BOX2_SEQ_PrintPrompt((BoxTask *)task,0,3,26);BOX2_UI_SetActors678Mode((BoxTask *)task,0,1,1);return 53;}
 
 
 
@@ -5238,7 +5238,7 @@ int BOX2_SEQ_StateOpenItemE(unsigned char *task)
 {
     BOX2_MAIN_UpdateBoxSlots((struct BoxTask *)(unsigned char *)task);
     BOX2_SEQ_Delete((BoxTask *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
     if (((BoxTask *)task)->cursorSlot == 0xff) {
         CURSOR_MOVE_SetCurrent((((BoxTask *)(task))->work->cursorMove), 0);
         BOX2_UI_SetCursorPos((char **)task, 0);
@@ -5280,7 +5280,7 @@ int BOX2_SEQ_StateItemMenuE(BoxTask *task)
         }
         return r;
     }
-    r = BOX2_UI_GetPartySlotHit();
+    r = BOX2_UI_GetBoxSlotHit();
     if (r != -1) {
         CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
         if (BOX2_MAIN_GetPartyValueAt((void ***)task, r, task->curBox, 0xA9, 0)) {
@@ -5416,8 +5416,8 @@ int BOX2_SEQ_StateItemMenuE(BoxTask *task)
  */
 int BOX2_SEQ_SetBox2UiE(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowA((struct BoxWork *)(char *)(task->work));
@@ -5457,7 +5457,7 @@ int BOX2_SEQ_DeleteBox2UiC(BoxTask *task)
     return BOX2_SEQ_ReturnAfterClear((BoxTask *)task, 6);
 }
 
-int BOX2_SEQ_StateCloseBoxC(u8 *task){BOX2_SEQ_SetSlotDim((char **)task,0);BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);if(((BoxTask *)task)->cursorSlot<30)BOX2_UI_ShowWindowA((struct BoxWork *)((BoxTask *)task)->work);else BOX2_UI_ShowWindowB((struct BoxWork *)((BoxTask *)task)->work);return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_StateMachineHideHand,61);}
+int BOX2_SEQ_StateCloseBoxC(u8 *task){BOX2_SEQ_ShowIconOutline((char **)task,0);BOX2_SEQ_ShowWindowObject(*(char * *)&((BoxTask *)task)->work,24);BOX2_MAIN_RefreshCursorBox((BoxTask *)task);if(((BoxTask *)task)->cursorSlot<30)BOX2_UI_ShowWindowA((struct BoxWork *)((BoxTask *)task)->work);else BOX2_UI_ShowWindowB((struct BoxWork *)((BoxTask *)task)->work);return BOX2_SEQ_SetSeqThird((BoxTask *)task,BOX2_MAIN_StateMachineHideHand,61);}
 
 
 
@@ -5534,7 +5534,7 @@ int BOX2_SEQ_StateSummaryD(BoxTask *task)
     case 0:
         (((BoxTask *)(task))->work->seqStep)++;
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
-        if (BOX2_UI_IsTopBarClosed((((BoxTask *)(task))->work->winMgr)) == 1)
+        if (BOX2_UI_IsPartyFrameLeft((((BoxTask *)(task))->work->winMgr)) == 1)
             task->barFlag = 1;
         else
             task->barFlag = 0;
@@ -5550,18 +5550,18 @@ int BOX2_SEQ_StateSummaryD(BoxTask *task)
             }
             BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
             BOX2_MAIN_RefreshCursorBox(task);
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_StateMachineHideHandWindow, 0x3F);
         }
     case 1:
         (((BoxTask *)(task))->work->seqStep)++;
-        if (BOX2_UI_IsTopBarClosed((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_SlideBarIn((((BoxTask *)(task))->work->winMgr));
+        if (BOX2_UI_IsPartyFrameLeft((((BoxTask *)(task))->work->winMgr)) == 1) {
+            BOX2_UI_SlidePartyFrameRight((((BoxTask *)(task))->work->winMgr));
         } else {
-            BOX2_UI_PutBottomBarClosed((((BoxTask *)(task))->work->winMgr));
-            BOX2_UI_CloseBar((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_HidePartialSlots((char **)task, 0);
+            BOX2_UI_PutPartyFrameRightLow((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_RaisePartyFrame((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_PlacePartyIconsLeftLow((char **)task, 0);
         }
         GFL_USE_PlaySeDefaultVolume(0x669);
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x3F);
@@ -5575,7 +5575,7 @@ int BOX2_SEQ_StateSummaryD(BoxTask *task)
         CURSOR_MOVE_ClearSkipBit((((BoxTask *)(task))->work->cursorMove), 0x27);
         CURSOR_MOVE_ClearSkipBit((((BoxTask *)(task))->work->cursorMove), 0x28);
         if ((((BoxTask *)(task)))->listState == 1) {
-            BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+            BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
             BOX2_SEQ_SetWindow9((BoxTask *)task, 0xD, 1);
             return 0x40;
         }
@@ -5583,7 +5583,7 @@ int BOX2_SEQ_StateSummaryD(BoxTask *task)
             BOX2_SEQ_SetWindow9((BoxTask *)task, 0xD, 1);
         else
             BOX2_SEQ_SetWindow9((BoxTask *)task, 0xE, 1);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 1);
         return BOX2_SEQ_DrawGridSlotB((BoxTask *)task, task->cursorSlot);
     }
     return 0x3F;
@@ -5645,7 +5645,7 @@ int BOX2_SEQ_StateItemMenuF(BoxTask *task)
             CURSOR_MOVE_SetCurrent((((BoxTask *)(task))->work->cursorMove), r + 0x1E);
             return 0x40;
         }
-        r = BOX2_UI_GetPartySlotHit();
+        r = BOX2_UI_GetBoxSlotHit();
         if (r != -1) {
             CURSOR_MOVE_SetState((((BoxTask *)(task))->work->cursorMove), 0);
             if (BOX2_MAIN_GetPartyValueAt((void ***)task, r, task->curBox, 0xA9, 0)) {
@@ -5747,11 +5747,11 @@ int BOX2_SEQ_StateCloseItem(BoxTask *task)
         BOX2_MAIN_ResetBoxView((BoxTask *)task);
         BOX2_SEQ_SetActorDrawEnable(*(char * *)&task->work, 4, 0);
         if (task->barFlag == 0) {
-            BOX2_UI_OpenBar(*(struct BgWinFrmWork * *)&task->work->winMgr);
+            BOX2_UI_LowerPartyFrame(*(struct BgWinFrmWork * *)&task->work->winMgr);
         } else {
             BOX2_UI_ToggleSlotPair((struct BoxWork *)task->work, 0);
             BOX2_SEQ_SetSlotActors((char *)task, 1, 1);
-            BOX2_UI_SlideBarOut(*(struct BgWinFrmWork * *)&task->work->winMgr);
+            BOX2_UI_SlidePartyFrameLeft(*(struct BgWinFrmWork * *)&task->work->winMgr);
         }
         GFL_USE_PlaySeDefaultVolume(0x669);
         (task->work->seqStep)++;
@@ -5760,7 +5760,7 @@ int BOX2_SEQ_StateCloseItem(BoxTask *task)
         task->work->seqStep = 0;
         BOX2_SEQ_SetCursorFrame((BoxTask *)task, 6);
         BOX2_SEQ_SetWindow9((BoxTask *)task, 14, 1);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
         if (task->barFlag == 0) {
             index = CURSOR_MOVE_GetCurrent(task->work->cursorMove);
             if (index >= 36)
@@ -5803,14 +5803,14 @@ int BOX2_SEQ_StateMoveItemScroll(BoxTask *task)
     Box2Entry *o;
     if ((((BoxTask *)(task)))->listState == 0)
         (((BoxTask *)(task)))->exitFlag = 1;
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     o = ((BoxTask *)task)->work->seq.entry;
     if (o->idx == task->cursorSlot && (task->heldSlot == 0xFF || task->heldSlot == task->curBox)) {
         unsigned short from = o->slot;
         BOX2_SEQ_DeleteB(task);
         BOX2_SEQ_SetSlotActorMode(((char *)((BoxTask *)(task))->work), task->cursorSlot, 0);
         CURSOR_MOVE_SetCurrent((((BoxTask *)(task))->work->cursorMove), task->cursorSlot);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
         if (FILE_UTIL_IsMailItem((((BoxTask *)(task))->work->counter)) == 1 && from != task->cursorSlot) {
             GFL_USE_PlaySeDefaultVolume(0x557);
             BOX2_SEQ_PrintMessageC((char *)task, 0x18);
@@ -5841,7 +5841,7 @@ int BOX2_SEQ_StateMoveItemScroll(BoxTask *task)
         if ((((BoxTask *)(task))->work->counter) == 0) {
             task->cursorSlot = o->idx;
             BOX2_SEQ_DeleteB(task);
-            BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+            BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
             return 0x40;
         }
         BOX2_SEQ_SetSlotCharacter(((char *)((BoxTask *)(task))->work), (((BoxTask *)(task))->work->counter));
@@ -5881,7 +5881,7 @@ int BOX2_SEQ_StateMoveItemB(BoxTask *task)
     r = CURSOR_MOVE_GetCurrent(((BoxTask *)task)->work->cursorMove);
     if (r < 0x24)
         BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task, r);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
     return 0x40;
 }
 
@@ -5907,7 +5907,7 @@ int BOX2_SEQ_StatePlaceItem(BoxTask *task)
         (((BoxTask *)(task)))->exitFlag = 1;
     if ((((BoxTask *)(task))->work->targetBox) == (((BoxTask *)(task))->work->cursorIndex) && (task->heldSlot == 0xFF || task->heldSlot == task->curBox)) {
         (((BoxTask *)(task))->work->counter) = 0;
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
         return 0x40;
     }
     if (task->heldSlot == task->curBox || (((BoxTask *)(task))->work->cursorIndex) >= 0x1E)
@@ -5928,7 +5928,7 @@ int BOX2_SEQ_StatePlaceItem(BoxTask *task)
             BOX2_SEQ_ShowSlotIcon((BoxTask *)task, task->curBox, (((BoxTask *)(task))->work->cursorIndex), (((BoxTask *)(task))->work->cursorTable[(((BoxTask *)(task))->work->cursorIndex)]));
     }
     if ((((BoxTask *)(task))->work->counter) == 0) {
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
         return 0x40;
     }
     BOX2_SEQ_CreateB((void *)task);
@@ -6073,8 +6073,8 @@ int BOX2_SEQ_StateCursorMoveB(BoxTask *task)
  */
 int BOX2_SEQ_SetBox2UiF(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowB((struct BoxWork *)(char *)(task->work));
@@ -6124,7 +6124,7 @@ int BOX2_SEQ_StateMoveItemC(u8 *task)
     }
     BOX2_SEQ_SetSlotActorMode((char *)((u8 *)((BoxTask *)(task))->work), pair[0], 0);
     BOX2_SEQ_SetSlotActorMode((char *)((u8 *)((BoxTask *)(task))->work), ((BoxTask *)task)->cursorSlot, 1);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_SetActorAffineMode((char *)((u8 *)((BoxTask *)(task))->work), 1);
     BOX2_SEQ_SetActorAnimSeq((char *)((u8 *)((BoxTask *)(task))->work), 10, 2);
     return 73;
@@ -6192,7 +6192,7 @@ int BOX2_SEQ_StateMoveItemD(BoxTask *task)
     case 0:
         GFL_USE_PlaySeDefaultVolume(0x667);
         BOX2_SEQ_SetSlotActorMode(((char *)((BoxTask *)(task))->work), *(*(unsigned short * *)&((BoxTask *)task)->work->seq.entry), 0);
-        BOX2_SEQ_SetSlotDim((char **)task, 0);
+        BOX2_SEQ_ShowIconOutline((char **)task, 0);
         BOX2_SEQ_SetActorAffineMode(((char *)((BoxTask *)(task))->work), 1);
         BOX2_SEQ_SetActorAnimSeq(((char *)((BoxTask *)(task))->work), 10, 2);
         CURSOR_MOVE_SetCurrent(((BoxTask *)task)->work->cursorMove, task->cursorSlot - 0x1E);
@@ -6316,14 +6316,14 @@ int BOX2_SEQ_StateCursorMoveC(BoxTask *task)
             if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1)
                 return BOX2_SEQ_StatePushSlot((char *)task);
             BOX2_UI_MoveCursorBetweenIcons((struct BoxWork *)task->work, 0x22, r);
-            BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_SceneWaitScroll, BOX2_SEQ_SetState((BoxTask *)task, 0x4C));
         }
         GFL_USE_PlaySeDefaultVolume(0x548);
         BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task, r);
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x4B);
@@ -6347,7 +6347,7 @@ int BOX2_SEQ_StateSwapMenuC(BoxTask *task)
     switch ((((BoxTask *)(task))->work->seqStep)) {
     case 0:
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x4D);
     case 1:
@@ -6372,8 +6372,8 @@ int BOX2_SEQ_StateSwapMenuC(BoxTask *task)
 
 int BOX2_SEQ_SetBox2MainD(BoxTask *task)
 {
-    BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
     BOX2_MAIN_RefreshCursorBox(task);
     return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_SceneWaitScroll, BOX2_SEQ_SetState((BoxTask *)task, 0x4B));
@@ -6404,7 +6404,7 @@ int BOX2_SEQ_StateSwapMenuD(BoxTask *task)
         unsigned item;
         if (((BoxTask *)task)->params->mode == 4 && ((BoxTask *)task)->params->linkMode == 1) {
             BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
             (((BoxTask *)(task))->work->seqStep) = 3;
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x50);
         }
@@ -6416,7 +6416,7 @@ int BOX2_SEQ_StateSwapMenuD(BoxTask *task)
             BOX2_SEQ_SetWindow9((BoxTask *)task, 0xE, 0);
             BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 0);
             if (FILE_UTIL_IsMailItem(item) == 1) {
-                BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+                BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
                 (((BoxTask *)(task))->work->seqStep) = 1;
                 return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x50);
             }
@@ -6433,7 +6433,7 @@ int BOX2_SEQ_StateSwapMenuD(BoxTask *task)
             return BOX2_SEQ_OpenYesNo((BoxTask *)task, 0);
         }
         BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), 4, 0);
-        BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep) = 2;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x50);
     }
@@ -6559,13 +6559,13 @@ int BOX2_SEQ_StateSwapMenuE(BoxTask *task)
         BOX2_SEQ_SetWindow9((BoxTask *)task, 14, 0);
         BOX2_SEQ_ShowWindowObject(*(char * *)&task->work, 24);
         BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
-        BOX2_UI_OpenListPack(*(struct BgWinFrmWork * *)&task->work->winMgr);
+        BOX2_UI_SlideListOut(*(struct BgWinFrmWork * *)&task->work->winMgr);
         (task->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 85);
     case 1:
         task->work->selectMask = BOX2_MAIN_GetPartyValueAt((void ***)task, task->cursorSlot, task->curBox, 11, 0);
-        BOX2_MAIN_SetHandSlots((char *)task, task->work->selectMask);
-        BOX2_UI_PutTopBarThenClose(*(struct BgWinFrmWork * *)&task->work->winMgr);
+        BOX2_MAIN_SetMarkFrameIcons((char *)task, task->work->selectMask);
+        BOX2_UI_RaiseMarkFrame(*(struct BgWinFrmWork * *)&task->work->winMgr);
         GFL_USE_PlaySeDefaultVolume(0x669);
         (task->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_UpdateWindowMove, 85);
@@ -6612,7 +6612,7 @@ int BOX2_SEQ_StateCloseMenu(BoxTask *task)
     case 6:
         mask = task->work->selectMask;
         BOX2_MAIN_SetBoxValueAt((struct BoxTask *)(sptr)task, task->cursorSlot, task->curBox, 11, mask);
-        BOX2_MAIN_SetBodySlots((char *)task, (unsigned)mask);
+        BOX2_MAIN_SetSummaryMarkIcons((char *)task, (unsigned)mask);
         GFL_USE_PlaySeDefaultVolume(0x54c);
         return BOX2_SEQ_SetupFrameFadeAndWait((BoxTask *)task, 0, 87);
     case 7:
@@ -6657,7 +6657,7 @@ int BOX2_SEQ_StateSummaryE(BoxTask *task)
     if (task->cursorSlot < 0x1E)
         BOX2_SEQ_SetSlotActors((char *)task, 1, 0);
     BOX2_SEQ_SetSlotActors((char *)task, 2, 0);
-    BOX2_UI_RepenTopBar(((BoxTask *)task)->work->winMgr);
+    BOX2_UI_LowerMarkFrame(((BoxTask *)task)->work->winMgr);
     GFL_USE_PlaySeDefaultVolume(0x669);
     return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_UpdateWindowMove, BOX2_SEQ_ReturnAfterClear((BoxTask *)task, 0xE));
 }
@@ -6678,7 +6678,7 @@ int BOX2_SEQ_StateConfirmRelease(BoxTask *task)
     case 0:
         BOX2_SEQ_SetActorDrawEnable((char *)((char *)((BoxTask *)(task))->work), 4, 0);
         BOX2_SEQ_SetWindow9((BoxTask *)task, 14, 0);
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x59);
     case 1:
@@ -6842,25 +6842,25 @@ int BOX2_SEQ_StateZoomMenu(BoxTask *task)
         if (BOX2_UI_IsListOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
             if (BOX2_SEQ_GetActorDrawEnable((char *)((char *)((BoxTask *)(task))->work), 10) == 1)
                 BOX2_SEQ_SetActorDrawEnable((char *)((char *)((BoxTask *)(task))->work), 10, 0);
-            BOX2_SEQ_SetSlotDim((char **)task, 0);
+            BOX2_SEQ_ShowIconOutline((char **)task, 0);
             BOX2_SEQ_ShowWindowObject((char *)((char *)((BoxTask *)(task))->work), 24);
             BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
-            BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x5d);
         } else if (BOX2_UI_IsInfoBarOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
             BOX2_UI_SetMiniIconVisible((BoxTask *)task, 0, 0);
             BOX2_UI_HideWindowA((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
             return BOX2_SEQ_ResetEntryB((BoxTask *)task, 0x5d);
-        } else if (BOX2_UI_IsTopBarOpen((((BoxTask *)(task))->work->winMgr)) == 1) {
+        } else if (BOX2_UI_IsPartyFrameRight((((BoxTask *)(task))->work->winMgr)) == 1) {
             BOX2_UI_HideWindowB((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
-            BOX2_UI_OpenBar((((BoxTask *)(task))->work->winMgr));
+            BOX2_UI_LowerPartyFrame((((BoxTask *)(task))->work->winMgr));
             return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowBusy, 0x5d);
         } else {
             BOX2_UI_HideWindowA((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
         }
     case 1:
         BOX2_SEQ_DrawFrameList((BoxTask *)task, d_021EF908, 4);
-        BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x5d);
     case 2:
@@ -6909,8 +6909,8 @@ int BOX2_SEQ_StateMoveMenu(BoxTask *task)
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
         BOX2_SEQ_ShowWindowObject((char *)((char *)((BoxTask *)(task))->work), 24);
         BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x5f);
     case 1:
@@ -6949,7 +6949,7 @@ int BOX2_SEQ_StateMoveMenuB(BoxTask *task)
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
         BOX2_MAIN_RefreshCursorBox(task);
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x60);
     case 1:
@@ -6963,7 +6963,7 @@ int BOX2_SEQ_StateMoveMenuB(BoxTask *task)
         BOX2_UI_MoveCursor((char **)task, 0xC, 1);
         ((BoxTask *)task)->work->heldSlot = 1;
         BOX2_SEQ_PrintIndexedMessage((unsigned char *)task, 1, 0x19);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 1, 1);
         return 0x61;
     }
     return 0x60;
@@ -7067,7 +7067,7 @@ int BOX2_SEQ_StatePmVoiceConfirm(BoxTask *task)
     case 1:
         (((BoxTask *)(task))->work->seqStep) = 0;
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 1);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 0, 0, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 0, 0, 1);
         BOX2_SEQ_SetWindow9((BoxTask *)task, 14, 1);
         if (task->params->mode == 2) {
             BOX2_SEQ_SetSlotActors((char *)task, 1, 0);
@@ -7113,7 +7113,7 @@ int BOX2_SEQ_StateMoveMenuC(BoxTask *task)
         BOX2_SEQ_SetCursorDraw((char **)task, 0);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
         BOX2_MAIN_RefreshCursorBox(task);
-        BOX2_UI_OpenListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListOut((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x64);
     case 1:
@@ -7138,7 +7138,7 @@ int BOX2_SEQ_StateMoveMenuC(BoxTask *task)
         } else if ((((BoxTask *)(task))->work->selectKind) == 6) {
             BOX2_SEQ_DrawFrameList((BoxTask *)task, d_021EF9F8, 6);
         }
-        BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+        BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
         (((BoxTask *)(task))->work->seqStep)++;
         return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_IsWindowMoving, 0x64);
     case 2:
@@ -7317,21 +7317,22 @@ int BOX2_SEQ_StartWipeBlack(void *task, int a)
 }
 
 /*
- * Store the wait frames (third argument), then start sequence `a` (BOX2_MAIN_InitSeq); return 5.
+ * Store the state that follows the sequence (third argument), then start sequence `a`
+ * (BOX2_MAIN_InitSeq); return 5.  BOX2_SEQ_StateRunStep returns that state when `a` ends.
  */
 int BOX2_SEQ_SetSeqThird(BoxTask *task, BoxSeqStepFunc a, int b)
 {
-    ((BoxTask *)task)->work->waitFrames = b;
+    ((BoxTask *)task)->work->seqNextState = b;
     BOX2_MAIN_InitSeq((struct BoxWork *)(task->work), a);
     return 5;
 }
 
 /*
- * Store the wait frames (second argument), then restart the sequence; return 5.
+ * Store the state that follows the sequence (second argument), then restart the sequence; return 5.
  */
 int BOX2_SEQ_SetSeqSecond(BoxTask *task, int a)
 {
-    ((BoxTask *)task)->work->waitFrames = a;
+    ((BoxTask *)task)->work->seqNextState = a;
     BOX2_MAIN_RestartSeq((struct BoxWork *)(task->work));
     return 5;
 }
@@ -7413,7 +7414,7 @@ int BOX2_SEQ_StateUseItem(BoxTask *task)
 
 int BOX2_SEQ_StateUseItemWait(BoxTask *task)
 {
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
     BOX2_MAIN_RefreshCursorBox(task);
     BOX2_MAIN_ResetMovers((BoxTask *)task);
@@ -7438,7 +7439,7 @@ int BOX2_SEQ_StateUseItemWait(BoxTask *task)
 
 
 int BOX2_SEQ_StateUseItemDone(BoxTask *task) {
- BOX2_SEQ_SetSlotDim((char **)task,1); BOX2_SEQ_HideWindowObject(((char *)((BoxTask *)(task))->work),0x18); BOX2_MAIN_RefreshCursorBox(task);
+ BOX2_SEQ_ShowIconOutline((char **)task,1); BOX2_SEQ_HideWindowObject(((char *)((BoxTask *)(task))->work),0x18); BOX2_MAIN_RefreshCursorBox(task);
  if(task->cursorSlot<0x1E) { BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),1); BOX2_SEQ_SetSlotActors((char *)task,1,0); }
  else BOX2_SEQ_SetSlotActors((char *)task,2,0);
  if(UI_GetInputMode()==1) CURSOR_MOVE_SetState(((BoxTask *)task)->work->cursorMove,0);
@@ -7468,7 +7469,7 @@ int BOX2_SEQ_StateUseItemMenu(BoxTask *task)
             BOX2_MAIN_RecalcPartyParam((void **)task,task->cursorSlot);
             BOX2_SEQ_ShowSlotIcon((BoxTask *)task,task->curBox,task->cursorSlot,((BoxTask *)task)->work->cursorTable[task->cursorSlot]);
         }
-        BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task,task->cursorSlot); BOX2_SEQ_SetSlotDim((char **)task,0);
+        BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task,task->cursorSlot); BOX2_SEQ_ShowIconOutline((char **)task,0);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work),0x18); BOX2_MAIN_RefreshCursorBox(task); BOX2_UI_ShowWindowA((struct BoxWork *)((char *)((BoxTask *)(task))->work));
         BOX2_SEQ_SetActorAffineMode(((char *)((BoxTask *)(task))->work),1); BOX2_SEQ_SetActorAnimSeq(((char *)((BoxTask *)(task))->work),0xa,2);
         return 0x3b;
@@ -7514,17 +7515,17 @@ int BOX2_SEQ_StateCloseItemMenu(BoxTask *task)
     case 0: BOX2_SEQ_SetSlotActors((char *)task,2,0); return 0x31;
     case 1: BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),1); BOX2_SEQ_SetSlotActors((char *)task,1,0); return 0x2c;
     case 2:
-        if(BOX2_UI_IsTopBarClosed(((BoxTask *)task)->work->winMgr)==1) {
+        if(BOX2_UI_IsPartyFrameLeft(((BoxTask *)task)->work->winMgr)==1) {
             BOX2_SEQ_SetSlotActors((char *)task,2,0); BOX2_UI_ShowWindowB((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); return 0x1b;
         }
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),1); BOX2_SEQ_SetSlotActors((char *)task,1,0); BOX2_UI_ShowWindowA((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); return 0x11;
     case 3:
-        if(BOX2_UI_IsTopBarClosed(((BoxTask *)task)->work->winMgr)==1) {
+        if(BOX2_UI_IsPartyFrameLeft(((BoxTask *)task)->work->winMgr)==1) {
             BOX2_SEQ_SetSlotActors((char *)task,0x82,0); BOX2_UI_ShowWindowB((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); return 0x46;
         }
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),1); BOX2_SEQ_SetSlotActors((char *)task,0x81,0); BOX2_UI_ShowWindowA((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); return 0x39;
     case 4:
-        if(BOX2_UI_IsTopBarClosed(((BoxTask *)task)->work->winMgr)==1) {
+        if(BOX2_UI_IsPartyFrameLeft(((BoxTask *)task)->work->winMgr)==1) {
             BOX2_SEQ_SetSlotActors((char *)task,2,0); BOX2_UI_ShowWindowB((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); return 0x27;
         }
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),1); BOX2_SEQ_SetSlotActors((char *)task,1,0); BOX2_UI_ShowWindowA((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); return 0x23;
@@ -7558,7 +7559,7 @@ int BOX2_SEQ_SaveMenuPosAndExit(BoxTask *task)
 int BOX2_SEQ_StatePmVoiceClose(BoxTask *task) {
  BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work),0x1B); BOX2_MAIN_RefreshCursorBox(task);
  CURSOR_MOVE_SetCurrent(((BoxTask *)task)->work->cursorMove,task->cursorSlot);
- BOX2_SEQ_SetSlotActors((char *)task,0x81,1); BOX2_SEQ_SetSlotDim((char **)task,0);
+ BOX2_SEQ_SetSlotActors((char *)task,0x81,1); BOX2_SEQ_ShowIconOutline((char **)task,0);
  if(UI_GetInputMode()==1) CURSOR_MOVE_SetState(((BoxTask *)task)->work->cursorMove,0);
  else CURSOR_MOVE_SetState(((BoxTask *)task)->work->cursorMove,1);
  return 0x4B;
@@ -7646,7 +7647,7 @@ int BOX2_SEQ_StatePmVoiceMenuB(BoxTask *task)
     switch(task->menuMode) {
     case 0: BOX2_UI_ShowWindowA((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); next=0x11; break;
     case 1:
-        BOX2_SEQ_StopLeftBar((BoxTask *)task); BOX2_SEQ_SetSlotActors((char *)task,1,1); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
+        BOX2_SEQ_PutPartyLeft((BoxTask *)task); BOX2_SEQ_SetSlotActors((char *)task,1,1); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
         BOX2_UI_MoveCursor((char **)task,5,0xb); BOX2_UI_ShowWindowB((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); next=0x1b; break;
     }
     BOX2_SEQ_RefreshCursorSlot(task);
@@ -7682,7 +7683,7 @@ int BOX2_SEQ_StatePmVoiceMenuC(BoxTask *task)
     switch(task->menuMode) {
     case 0: BOX2_SEQ_MoveActorToSlot((char *)((char *)((BoxTask *)(task))->work),task->cursorSlot,0); next=0x39; break;
     case 1:
-        BOX2_SEQ_StopLeftBar((BoxTask *)task); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
+        BOX2_SEQ_PutPartyLeft((BoxTask *)task); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
         BOX2_SEQ_MoveActorToSlot((char *)((char *)((BoxTask *)(task))->work),task->cursorSlot,1); BOX2_UI_MoveCursor((char **)task,8,0xa); next=0x46; break;
     }
     BOX2_SEQ_SetActorAnim((BoxTask *)task,*(short *)&task->subResult);
@@ -7724,7 +7725,7 @@ int BOX2_SEQ_StatePmVoiceMenuD(BoxTask *task)
     switch(task->menuMode) {
     case 0: BOX2_UI_ShowWindowA((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); next=0x23; break;
     case 1:
-        BOX2_SEQ_StopLeftBar((BoxTask *)task); BOX2_SEQ_SetSlotActors((char *)task,1,1); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
+        BOX2_SEQ_PutPartyLeft((BoxTask *)task); BOX2_SEQ_SetSlotActors((char *)task,1,1); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
         BOX2_UI_MoveCursor((char **)task,0xe,0xb); BOX2_UI_ShowWindowB((struct BoxWork *)(char *)((char *)((BoxTask *)(task))->work)); next=0x27; break;
     }
     BOX2_SEQ_RefreshCursorSlot(task);
@@ -7762,7 +7763,7 @@ int BOX2_SEQ_StatePmVoiceOpenB(BoxTask *task) {
  BOX2_UI_PutListFrames((struct BgWinFrmWork *)((sptr)(((BoxTask *)task)->work->winMgr)));
  BOX2_SEQ_PrintPrompt((BoxTask *)task,task->cursorSlot,1,0x18);
  BOX2_SEQ_SetSlotActors((char *)task,1,1); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
- BOX2_SEQ_StopLeftBar((BoxTask *)task); BOX2_SEQ_RefreshCursorSlot((BoxTask *)task); return 0x31;
+ BOX2_SEQ_PutPartyLeft((BoxTask *)task); BOX2_SEQ_RefreshCursorSlot((BoxTask *)task); return 0x31;
 }
 
 
@@ -7799,12 +7800,12 @@ int BOX2_SEQ_StatePmVoiceOpenC(BoxTask *task)
         BOX2_SEQ_SetSlotActors((char *)task, 1, 1);
         BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work), 0);
         BOX2_UI_MoveCursor((char **)task, 5, 10);
-        BOX2_SEQ_StopLeftBar((BoxTask *)task);
+        BOX2_SEQ_PutPartyLeft((BoxTask *)task);
         BOX2_SEQ_RefreshCursorSlot((BoxTask *)task);
         return 0x1B;
     case 2:
         if (task->barOpenFlag == 1)
-            BOX2_SEQ_HideSlotsC61C((BoxTask *)task);
+            BOX2_SEQ_PlacePartyIconsRightLow((BoxTask *)task);
         BOX2_UI_MoveCursor((char **)task, 4, task->cursorSlot);
         BOX2_MAIN_RefreshBoxUi(task);
         while (BOX2_MAIN_ShiftWindowRight(task) != 0)
@@ -7817,7 +7818,7 @@ int BOX2_SEQ_StatePmVoiceOpenC(BoxTask *task)
         return 0x15;
     case 3:
         if (task->cursorSlot >= 0x1E) {
-            BOX2_SEQ_HideSlotsC61C((BoxTask *)task);
+            BOX2_SEQ_PlacePartyIconsRightLow((BoxTask *)task);
             BOX2_SEQ_SwapSlotActors(((char *)((BoxTask *)(task))->work), task->cursorSlot);
         } else if (task->curBox == task->heldSlot) {
             BOX2_SEQ_SwapSlotActors(((char *)((BoxTask *)(task))->work), task->cursorSlot);
@@ -7825,7 +7826,7 @@ int BOX2_SEQ_StatePmVoiceOpenC(BoxTask *task)
             BOX2_SEQ_ShowSlotIcon((BoxTask *)task, task->heldSlot, task->cursorSlot, (((BoxTask *)(task))->work->cursorTable[0x24]));
         }
         BOX2_MAIN_SceneMoveCursor((BoxTask *)task);
-        BOX2_SEQ_SetSlotDimB((char **)task, 0x24);
+        BOX2_SEQ_SetOutlinePriority((char **)task, 0x24);
         BOX2_UI_MoveCursor((char **)task, 4, task->listCursorId);
         BOX2_MAIN_RefreshBoxUi(task);
         while (BOX2_MAIN_ShiftWindowRight(task) != 0)
@@ -7837,7 +7838,7 @@ int BOX2_SEQ_StatePmVoiceOpenC(BoxTask *task)
         BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
         return 0x15;
     case 4:
-        BOX2_SEQ_StopRightBar((BoxTask *)task);
+        BOX2_SEQ_PutPartyRight((BoxTask *)task);
         BOX2_UI_MoveCursor((char **)task, 6, task->cursorSlot);
         BOX2_UI_ShowWindowB((struct BoxWork *)((char *)((BoxTask *)(task))->work));
 #if LANGUAGE != LANGUAGE_JAPANESE
@@ -7845,13 +7846,13 @@ int BOX2_SEQ_StatePmVoiceOpenC(BoxTask *task)
 #endif
         return 0x20;
     case 5:
-        BOX2_SEQ_StopRightBar((BoxTask *)task);
+        BOX2_SEQ_PutPartyRight((BoxTask *)task);
         if (task->cursorSlot < 0x1E && task->curBox != task->heldSlot)
             BOX2_SEQ_ShowSlotIcon((BoxTask *)task, task->heldSlot, task->cursorSlot, (((BoxTask *)(task))->work->cursorTable[0x24]));
         else
             BOX2_SEQ_SwapSlotActors(((char *)((BoxTask *)(task))->work), task->cursorSlot);
         BOX2_MAIN_SceneMoveCursor((BoxTask *)task);
-        BOX2_SEQ_SetSlotDimB((char **)task, 0x24);
+        BOX2_SEQ_SetOutlinePriority((char **)task, 0x24);
         BOX2_UI_MoveCursor((char **)task, 6, task->listCursorId);
         BOX2_UI_ShowWindowB((struct BoxWork *)((char *)((BoxTask *)(task))->work));
         BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
@@ -7886,20 +7887,20 @@ int BOX2_SEQ_StatePmVoiceOpenD(BoxTask *task)
         BOX2_SEQ_DrawFrameList((BoxTask *)task, data_021EF918, 4);
         BOX2_UI_PutListFrames((struct BgWinFrmWork *)((sptr)(((BoxTask *)task)->work->winMgr))); BOX2_SEQ_PrintPrompt((BoxTask *)task,task->cursorSlot,1,0x18);
         BOX2_SEQ_SetSlotActors((char *)task,1,1); BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
-        BOX2_UI_MoveCursor((char **)task,0xe,0xa); BOX2_SEQ_StopLeftBar((BoxTask *)task); BOX2_SEQ_RefreshCursorSlot((BoxTask *)task); return 0x27;
+        BOX2_UI_MoveCursor((char **)task,0xe,0xa); BOX2_SEQ_PutPartyLeft((BoxTask *)task); BOX2_SEQ_RefreshCursorSlot((BoxTask *)task); return 0x27;
     case 4:
-        BOX2_SEQ_StopRightBar((BoxTask *)task); BOX2_UI_MoveCursor((char **)task,6,task->cursorSlot);
+        BOX2_SEQ_PutPartyRight((BoxTask *)task); BOX2_UI_MoveCursor((char **)task,6,task->cursorSlot);
         CURSOR_MOVE_ClearSkipBit(((BoxTask *)task)->work->cursorMove,0x27);
 #if LANGUAGE != LANGUAGE_JAPANESE
         task->cursorSlot=0xff;
 #endif
         return 0x20;
     case 5:
-        BOX2_SEQ_StopRightBar((BoxTask *)task);
+        BOX2_SEQ_PutPartyRight((BoxTask *)task);
         if(task->cursorSlot<0x1e && task->curBox!=task->heldSlot)
             BOX2_SEQ_ShowSlotIcon((BoxTask *)task,task->heldSlot,task->cursorSlot,((BoxTask *)task)->work->cursorTable[0x24]);
         else BOX2_SEQ_SwapSlotActors(((char *)((BoxTask *)(task))->work),task->cursorSlot);
-        BOX2_MAIN_SceneMoveCursor((BoxTask *)task); BOX2_SEQ_SetSlotDimB((char **)task,0x24);
+        BOX2_MAIN_SceneMoveCursor((BoxTask *)task); BOX2_SEQ_SetOutlinePriority((char **)task,0x24);
         BOX2_UI_MoveCursor((char **)task,6,task->listCursorId); CURSOR_MOVE_ClearSkipBit(((BoxTask *)task)->work->cursorMove,0x27);
         BOX2_SEQ_MoveCursorActor((BoxTask *)task,0x24); return 0x20;
     }
@@ -7925,7 +7926,7 @@ int BOX2_SEQ_GotoRightPanelA(BoxTask *task, int a, int n)
 {
     BOX2_MAIN_StepToAdjacentBox((BoxTask *)task, 0);
     if (BOX2_UI_IsListOpen(((BoxTask *)task)->work->winMgr) == 1) {
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
         BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
         if (a == 1)
@@ -7951,7 +7952,7 @@ int BOX2_SEQ_GotoRightPanelB(BoxTask *task, int a, int n)
 {
     BOX2_MAIN_StepToAdjacentBox((BoxTask *)task, 1);
     if (BOX2_UI_IsListOpen(((BoxTask *)task)->work->winMgr) == 1) {
-        BOX2_UI_OpenListPack(((BoxTask *)task)->work->winMgr);
+        BOX2_UI_SlideListOut(((BoxTask *)task)->work->winMgr);
         BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
         BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
         if (a == 1)
@@ -7970,7 +7971,7 @@ int BOX2_SEQ_SelectSlotA(BoxTask *task, int i)
     BOX2_SEQ_SwapSlotActors((char *)task->work, task->cursorSlot);
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
     BOX2_SEQ_Create((void *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowA((struct BoxWork *)(char *)task->work);
@@ -7988,7 +7989,7 @@ int BOX2_SEQ_SelectSlotB(BoxTask *task, int i)
     BOX2_SEQ_SwapSlotActors((char *)task->work, task->cursorSlot);
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
     BOX2_SEQ_Create((void *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     BOX2_SEQ_ShowWindowObject((char *)task->work, 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     task->phase = 0;
@@ -8005,12 +8006,12 @@ int BOX2_SEQ_SelectSlotC(BoxTask *task, int a)
     BOX2_SEQ_SwapSlotActors((char *)(task->work), task->cursorSlot);
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
     BOX2_UI_ToggleSlotPair((struct BoxWork *)(char *)(task->work), 0);
-    BOX2_SEQ_HideSlotsC61C((BoxTask *)task);
+    BOX2_SEQ_PlacePartyIconsRightLow((BoxTask *)task);
     BOX2_SEQ_SetSlotActors((char *)task, 1, 1);
     BOX2_SEQ_SetSlotActors((char *)task, 2, 1);
     BOX2_SEQ_SetSlotActorMode((char *)(task->work), 0x24, 0);
     BOX2_SEQ_Create((void *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     BOX2_SEQ_ShowWindowObject((char *)(task->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     task->phase = 2;
@@ -8023,7 +8024,7 @@ int BOX2_SEQ_GotoSlotHandlerA(BoxTask *task, int i, int v)
     ((BoxTask *)task)->work->cancelFlag = 1;
     BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), (unsigned char)task->cursorSlot, 1);
     BOX2_SEQ_RefreshCursorSlot((BoxTask *)task);
-    BOX2_UI_CloseListPack(((BoxTask *)task)->work->winMgr);
+    BOX2_UI_SlideListIn(((BoxTask *)task)->work->winMgr);
     return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_SceneWaitScroll, BOX2_SEQ_SetState((BoxTask *)task, v));
 }
 
@@ -8038,7 +8039,7 @@ int BOX2_SEQ_SelectPartySlotA(unsigned char *task, int i)
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
     POKEPARTY_GetMember(((BoxTask *)task)->params->party, i - 0x1E);
     BOX2_SEQ_Create((void *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
     BOX2_MAIN_RefreshCursorBox((BoxTask *)task);
     BOX2_UI_ShowWindowB((struct BoxWork *)((char *)((BoxTask *)(task))->work));
@@ -8057,7 +8058,7 @@ int BOX2_SEQ_SelectPartySlotB(BoxTask *task, int i)
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
     POKEPARTY_GetMember(task->params->party, i - 0x1E);
     BOX2_SEQ_Create((void *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
     BOX2_MAIN_RefreshCursorBox(task);
     task->state = 0x20;
@@ -8075,7 +8076,7 @@ int BOX2_SEQ_SelectPartySlotC(BoxTask *task, int i)
     BOX2_SEQ_SetSlotActorMode(((char *)((BoxTask *)(task))->work), 0x24, 0);
     POKEPARTY_GetMember(task->params->party, i - 0x1E);
     BOX2_SEQ_Create((void *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     BOX2_SEQ_ShowWindowObject(((char *)((BoxTask *)(task))->work), 0x18);
     BOX2_MAIN_RefreshCursorBox(task);
     task->phase = 1;
@@ -8088,7 +8089,7 @@ int BOX2_SEQ_GotoSlotHandlerB(BoxTask *task, int i, int v)
     ((BoxTask *)task)->work->cancelFlag = 1;
     BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), (unsigned char)task->cursorSlot, 1);
     BOX2_SEQ_RefreshCursorSlot((BoxTask *)task);
-    BOX2_UI_CloseListPack(((BoxTask *)task)->work->winMgr);
+    BOX2_UI_SlideListIn(((BoxTask *)task)->work->winMgr);
     return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_SceneWaitScroll, BOX2_SEQ_SetState((BoxTask *)task, v));
 }
 
@@ -8100,7 +8101,7 @@ int BOX2_SEQ_SelectSlotD(BoxTask *task, int i, int v)
     BOX2_SEQ_SwapSlotActors(((char *)((BoxTask *)(task))->work), task->cursorSlot);
     BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), 0x24, 0);
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 2);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 2);
     BOX2_SEQ_Create((void *)task);
     task->state = v;
     task->phase = 2;
@@ -8125,7 +8126,7 @@ int BOX2_SEQ_HideSlotWindow(BoxTask *task, unsigned char i)
     task->cursorSlot = i;
     BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), 0x24, 0);
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 0);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 0);
     if (task->params->mode == 4) {
         BOX2_UI_HideWindowA((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
         BOX2_UI_HideWindowB((struct BoxWork *)(((char *)((BoxTask *)(task))->work)));
@@ -8145,7 +8146,7 @@ int BOX2_SEQ_SelectBoxSlot(BoxTask *task, int a)
     task->cursorSlot = a;
     BOX2_SEQ_SetSlotDrawPriority((char *)(task->work), 0x24, 0);
     BOX2_SEQ_MoveCursorActor((BoxTask *)task, 0x24);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 0);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 0);
     return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_MAIN_SceneWaitCursor, 0x15);
 }
 
@@ -8215,10 +8216,10 @@ int BOX2_SEQ_DrawGridSlot(BoxTask *task, int i)
         BOX2_SEQ_MoveActorToSlot((char *)task->work, task->cursorSlot, 0);
         BOX2_SEQ_SetSlotCharacter((char *)task->work, (((BoxTask *)(task))->work->counter));
         BOX2_SEQ_CreateHandSlotActorsB((char *)task->work);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     } else if (BOX2_SEQ_GetActorDrawEnable((char *)task->work, 10) == 1) {
         BOX2_SEQ_SetActorDrawEnable((char *)task->work, 10, 0);
-        BOX2_SEQ_SetSlotDim((char **)task, 0);
+        BOX2_SEQ_ShowIconOutline((char **)task, 0);
     }
     BOX2_SEQ_GetSlotPos(task->cursorSlot, &t[1], &t[0], 0);
     ((BoxTask *)task)->work->cursorX = t[1] + 8;
@@ -8235,7 +8236,7 @@ int BOX2_SEQ_SetCursorMove(BoxTask *task, int i)
     BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task, task->cursorSlot);
     (((BoxTask *)(task))->work->counter) = BOX2_MAIN_GetPartyValueAt((void ***)task, task->cursorSlot, task->curBox, 6, 0);
     BOX2_SEQ_SetActorAnim((BoxTask *)task, (short)(((BoxTask *)(task))->work->counter));
-    BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+    BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
     if ((((BoxTask *)(task))->work->counter) != 0) {
         BOX2_SEQ_SetActorDrawEnable((char *)task->work, 10, 0);
         BOX2_SEQ_MoveActorToSlot((char *)task->work, task->cursorSlot, 0);
@@ -8274,7 +8275,7 @@ int BOX2_SEQ_SelectGridSlot(BoxTask *task, unsigned i)
     BOX2_SEQ_MoveActorToSlot((char *)task->work, task->cursorSlot, 2);
     BOX2_SEQ_SetSlotCharacter((char *)task->work, (((BoxTask *)(task))->work->counter));
     BOX2_SEQ_CreateHandSlotActorsB((char *)task->work);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 1);
     BOX2_SEQ_GetSlotPos(task->cursorSlot, &t[1], &t[0], 2);
     ((BoxTask *)task)->work->cursorX = t[1] + 8;
     ((BoxTask *)task)->work->cursorY = t[0] + 8;
@@ -8294,7 +8295,7 @@ int BOX2_SEQ_DrawGridSlotB(BoxTask *task, unsigned i)
     BOX2_SEQ_SetActorDrawEnable((char *)task->work, 10, 0);
     BOX2_SEQ_MoveActorToSlotB((char *)task->work, task->cursorSlot, 2);
     BOX2_SEQ_SetSlotCharacter((char *)task->work, (((BoxTask *)(task))->work->counter));
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 1, 1);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 1, 1);
     return BOX2_SEQ_SetSeqThird((BoxTask *)task, BOX2_SEQ_StateMenuSelect, 0x40);
 }
 
@@ -8325,7 +8326,7 @@ int BOX2_SEQ_MoveGridCursor(BoxTask *task, unsigned i)
     task->handMode = 0;
     BOX2_SEQ_GetActorSurfacePos((char *)task->work, 4, &t[1], &t[0], 0);
     BOX2_SEQ_AddActorSurfacePos((char *)task->work, 10, (short)t[1], (short)(t[0] + 8), (short)0);
-    BOX2_SEQ_SetSlotDim((char **)task, 0);
+    BOX2_SEQ_ShowIconOutline((char **)task, 0);
     if ((((BoxTask *)(task))->work->targetBox) == 0xFF)
         return BOX2_SEQ_UpdateGridCursor((BoxTask *)task);
     if (BOX2_MAIN_CompareSlots((unsigned char *)task, task->cursorSlot, i) == 0)
@@ -8347,10 +8348,10 @@ int BOX2_SEQ_DeleteGridSlot(BoxTask *task, int i)
         BOX2_SEQ_MoveActorToSlot((char *)task->work, task->cursorSlot, 1);
         BOX2_SEQ_SetSlotCharacter((char *)task->work, (((BoxTask *)(task))->work->counter));
         BOX2_SEQ_CreateHandSlotActorsB((char *)task->work);
-        BOX2_UI_DeleteSlotObjects((BoxTask *)task, 2, 2, 1);
+        BOX2_UI_SetActors678Mode((BoxTask *)task, 2, 2, 1);
     } else if (BOX2_SEQ_GetActorDrawEnable((char *)task->work, 10) == 1) {
         BOX2_SEQ_SetActorDrawEnable((char *)task->work, 10, 0);
-        BOX2_SEQ_SetSlotDim((char **)task, 0);
+        BOX2_SEQ_ShowIconOutline((char **)task, 0);
     }
     BOX2_SEQ_GetSlotPos(task->cursorSlot, &t[1], &t[0], 1);
     ((BoxTask *)task)->work->cursorX = t[1] + 8;
@@ -8375,7 +8376,7 @@ int BOX2_SEQ_SetCursorMoveB(BoxTask *task, int i)
     BOX2_MAIN_RefreshCurrentBoxMonInfo((BoxTask *)task, task->cursorSlot);
     (((BoxTask *)(task))->work->counter) = BOX2_MAIN_GetPartyValueAt((void ***)task, task->cursorSlot, task->curBox, 6, 0);
     BOX2_SEQ_SetActorAnim((BoxTask *)task, (short)(((BoxTask *)(task))->work->counter));
-    BOX2_UI_CloseListPack((((BoxTask *)(task))->work->winMgr));
+    BOX2_UI_SlideListIn((((BoxTask *)(task))->work->winMgr));
     if ((((BoxTask *)(task))->work->counter) != 0) {
         BOX2_SEQ_SetActorDrawEnable((char *)task->work, 10, 0);
         BOX2_SEQ_MoveActorToSlot((char *)task->work, task->cursorSlot, 1);
@@ -8412,30 +8413,32 @@ void BOX2_SEQ_DeleteB(BoxTask *task)
 
 
 /*
- * Put the top bar at its open place and hide the slots (BOX2_SEQ_HideSlotsC688).
+ * Put the party frame (window frame 8) at the left and place the party icons on it
+ * (BOX2_SEQ_PlacePartyIconsLeft).
  */
-void BOX2_SEQ_StopLeftBar(BoxTask *task)
+void BOX2_SEQ_PutPartyLeft(BoxTask *task)
 {
-    BOX2_UI_PutTopBarOpen(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_HideSlotsC688(task);
+    BOX2_UI_PutPartyFrameLeft(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_PlacePartyIconsLeft(task);
 }
 
 /*
- * Put the top bar at its closed place and hide the slots (BOX2_SEQ_HideSlotsC6F4).
+ * Put the party frame (window frame 8) at the right and place the party icons on it
+ * (BOX2_SEQ_PlacePartyIconsRight).
  */
-void BOX2_SEQ_StopRightBar(BoxTask *task)
+void BOX2_SEQ_PutPartyRight(BoxTask *task)
 {
-    BOX2_UI_PutTopBarClosed(((BoxTask *)task)->work->winMgr);
-    BOX2_SEQ_HideSlotsC6F4(task);
+    BOX2_UI_PutPartyFrameRight(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_PlacePartyIconsRight(task);
 }
 
 /*
- * Hide the slots (BOX2_SEQ_HideSlotsC688), then put the top bar at its open place.
+ * Same as BOX2_SEQ_PutPartyLeft, with the icons placed before the frame.
  */
-void BOX2_SEQ_RestartLeftBar(BoxTask *task)
+void BOX2_SEQ_PutPartyLeftIconsFirst(BoxTask *task)
 {
-    BOX2_SEQ_HideSlotsC688(task);
-    BOX2_UI_PutTopBarOpen(((BoxTask *)task)->work->winMgr);
+    BOX2_SEQ_PlacePartyIconsLeft(task);
+    BOX2_UI_PutPartyFrameLeft(((BoxTask *)task)->work->winMgr);
 }
 
 int BOX2_SEQ_DrawListSlot(BoxTask *task, int sel)
@@ -8539,7 +8542,7 @@ int BOX2_SEQ_CheckTradableMon(unsigned char *task)
 void BOX2_SEQ_ToggleHandSlot(BoxTask *task, int bit)
 {
     ((BoxTask *)task)->work->selectMask ^= 1 << bit;
-    BOX2_MAIN_SetHandSlots((char *)task, ((BoxTask *)task)->work->selectMask);
+    BOX2_MAIN_SetMarkFrameIcons((char *)task, ((BoxTask *)task)->work->selectMask);
 }
 
 int BOX2_SEQ_GotoSceneA(BoxTask *task,int a) {
@@ -8555,7 +8558,7 @@ void BOX2_SEQ_DeleteSlotWindows(BoxTask *task) {
  case 1: case 3: BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0); BOX2_SEQ_SetSlotActors((char *)task,1,1); return;
  case 2: case 4: case 5:
   BOX2_UI_ToggleSlotPair((struct BoxWork *)((char *)((BoxTask *)(task))->work),0);
-  if(BOX2_UI_IsTopBarClosed(((BoxTask *)task)->work->winMgr)==1) {
+  if(BOX2_UI_IsPartyFrameLeft(((BoxTask *)task)->work->winMgr)==1) {
    BOX2_SEQ_SetSlotActors((char *)task,2,1); return;
   } else { BOX2_SEQ_SetSlotActors((char *)task,1,1); return; }
  }
@@ -8912,7 +8915,11 @@ void BOX2_SEQ_DrawMsgEntry(char *work, BoxSeqEntry *e, int i)
 
 
 
-void BOX2_SEQ_DeleteTextEntries(BoxTask *task, void *a)
+/*
+ * Fill and draw text windows 1 to 9 from the Summary `a`, then rebuild the
+ * screens of windows 10 to 13.
+ */
+void BOX2_SEQ_DrawSummaryText(BoxTask *task, void *a)
 {
     BOX2_SEQ_FillTextWinEntry((unsigned char *)((char *)task->work), (BoxSeqEntry *)a, 1);
     BOX2_SEQ_FillTextWin((char *)task->work, (void **)a, 2);
@@ -9195,7 +9202,7 @@ void BOX2_SEQ_PrintMessageMsg(BoxTask *task, int msg, int i)
     BOX2_SEQ_PrintTextWinEx(((char *)((BoxTask *)(task))->work), i, bank, msg, 0, 0, ((BoxTask *)task)->work->font, 0x44F);
     BOX2_SEQ_MakeScreen((void **)(&((BoxTask *)task)->work->windows[i]));
     MSGDATA_Delete(bank);
-    BOX2_UI_HideSlots678(task);
+    BOX2_UI_HideActors678(task);
 }
 
 /*
@@ -9423,7 +9430,7 @@ void BOX2_SEQ_CreateBox2UiScene(BoxTask *task)
     BOX2_SEQ_InitClact((char *)task->work);
     BOX2_SEQ_LoadBoxGraphics((char *)task->work);
     BOX2_SEQ_CreateBox2Actors((unsigned char *)task);
-    BOX2_UI_DeleteSlotObjects((BoxTask *)task, task->slot6Mode, task->slot7Mode, task->slot8Mode);
+    BOX2_UI_SetActors678Mode((BoxTask *)task, task->slot6Mode, task->slot7Mode, task->slot8Mode);
     BOX2_UI_CreateBmpOam((struct BoxWork *)task->work);
     BG_SYS_SetMainPlaneVisible(16, 1);
     BG_SYS_SetSubPlaneVisible(16, 1);
@@ -9712,18 +9719,18 @@ void BOX2_SEQ_LoadIconResource(BoxTask *task, void *a, int i)
 }
 
 /*
- * Hides window win, and when slot (box, pos) holds something shows its icon
+ * Hides the actor, and when slot (box, pos) holds something shows its icon
  * there again.  The image narrows both the slot and the box to 16 bits
  * before BOX2_MAIN_GetPartyValueAt, so its box parameter is declared unsigned short here;
  * the callee body only forwards it and cannot show the width.
  */
-void BOX2_SEQ_ShowSlotIcon(BoxTask *task, int box, int pos, int win)
+void BOX2_SEQ_ShowSlotIcon(BoxTask *task, int box, int pos, int actor)
 {
     char *w = ((char *)((BoxTask *)(task))->work);
-    BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 0);
+    BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 0);
     if (BOX2_MAIN_GetPartyValueAt((void ***)task, pos, (unsigned short)box, 0xA9, 0)) {
-        BOX2_SEQ_LoadIconResource((BoxTask *)task, BOX2_MAIN_GetMonAt((void ***)task, box, pos), win);
-        BOX2_SEQ_SetActorDrawEnable((char *)w, win, 1);
+        BOX2_SEQ_LoadIconResource((BoxTask *)task, BOX2_MAIN_GetMonAt((void ***)task, box, pos), actor);
+        BOX2_SEQ_SetActorDrawEnable((char *)w, actor, 1);
     }
 }
 
@@ -9762,7 +9769,7 @@ void BOX2_SEQ_GetSlotPos(unsigned i, short *x, short *y, int mode)
         *x += 0x98;
 }
 
-void BOX2_SEQ_HidePartialSlots(char **task, int flag)
+void BOX2_SEQ_PlacePartyIconsLeftLow(char **task, int flag)
 {
     unsigned n = POKEPARTY_GetCount(((void **)((BoxTask *)task)->params)[2]);
     unsigned i;
@@ -9778,52 +9785,53 @@ void BOX2_SEQ_HidePartialSlots(char **task, int flag)
 }
 
 /*
- * Lays out the six party-slot windows and shows the ones the party fills.
- * The window id is an int local: as unsigned char the load is scheduled after
+ * Places the six party icons at the right, below the screen, and shows the ones
+ * the party fills.
+ * The actor id is an int local: as unsigned char the load is scheduled after
  * the table address and 34 bytes move.
  */
-void BOX2_SEQ_HideSlotsC61C(BoxTask *task)
+void BOX2_SEQ_PlacePartyIconsRightLow(BoxTask *task)
 {
     unsigned n = POKEPARTY_GetCount(task->params->party);
     unsigned i;
     for (i = 0; i < 6; i++) {
-        int win = ((BoxTask *)task)->work->cursorTable[i + 0x1E];
-        BOX2_SEQ_AddActorSurfacePos(((char *)((BoxTask *)(task))->work), win, (short)(d_021EFD4C[i].x + 0x98), (short)d_021EFD4C[i].y, (short)0);
+        int actor = ((BoxTask *)task)->work->cursorTable[i + 0x1E];
+        BOX2_SEQ_AddActorSurfacePos(((char *)((BoxTask *)(task))->work), actor, (short)(d_021EFD4C[i].x + 0x98), (short)d_021EFD4C[i].y, (short)0);
         BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), i + 0x1E, 1);
         if (i < n)
-            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 1);
+            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 1);
         else
-            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 0);
+            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 0);
     }
 }
 
-void BOX2_SEQ_HideSlotsC688(BoxTask *task)
+void BOX2_SEQ_PlacePartyIconsLeft(BoxTask *task)
 {
     unsigned n = POKEPARTY_GetCount(task->params->party);
     unsigned i;
     for (i = 0; i < 6; i++) {
-        int win = ((BoxTask *)task)->work->cursorTable[i + 0x1E];
-        BOX2_SEQ_AddActorSurfacePos(((char *)((BoxTask *)(task))->work), win, (short)d_021EFD4C[i].x, (short)(d_021EFD4C[i].y - 0x90), (short)0);
+        int actor = ((BoxTask *)task)->work->cursorTable[i + 0x1E];
+        BOX2_SEQ_AddActorSurfacePos(((char *)((BoxTask *)(task))->work), actor, (short)d_021EFD4C[i].x, (short)(d_021EFD4C[i].y - 0x90), (short)0);
         BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), i + 0x1E, 1);
         if (i < n)
-            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 1);
+            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 1);
         else
-            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 0);
+            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 0);
     }
 }
 
-void BOX2_SEQ_HideSlotsC6F4(BoxTask *task)
+void BOX2_SEQ_PlacePartyIconsRight(BoxTask *task)
 {
     unsigned n = POKEPARTY_GetCount(task->params->party);
     unsigned i;
     for (i = 0; i < 6; i++) {
-        int win = ((BoxTask *)task)->work->cursorTable[i + 0x1E];
-        BOX2_SEQ_AddActorSurfacePos(((char *)((BoxTask *)(task))->work), win, (short)(d_021EFD4C[i].x + 0x98), (short)(d_021EFD4C[i].y - 0x90), (short)0);
+        int actor = ((BoxTask *)task)->work->cursorTable[i + 0x1E];
+        BOX2_SEQ_AddActorSurfacePos(((char *)((BoxTask *)(task))->work), actor, (short)(d_021EFD4C[i].x + 0x98), (short)(d_021EFD4C[i].y - 0x90), (short)0);
         BOX2_SEQ_SetSlotDrawPriority(((char *)((BoxTask *)(task))->work), i + 0x1E, 1);
         if (i < n)
-            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 1);
+            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 1);
         else
-            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), win, 0);
+            BOX2_SEQ_SetActorDrawEnable(((char *)((BoxTask *)(task))->work), actor, 0);
     }
 }
 
@@ -10453,7 +10461,11 @@ void BOX2_SEQ_MoveCursorActor(BoxTask *task, unsigned i)
     }
 }
 
-void BOX2_SEQ_SetSlotDim(char **task, int v)
+/*
+ * Show or hide the eight outline actors (0x58 on, copies of the held icon
+ * around it); when shown, draw them just behind the icon.
+ */
+void BOX2_SEQ_ShowIconOutline(char **task, int v)
 {
     int j;
     for (j = 0; j < 8u; j++) {
@@ -10468,7 +10480,7 @@ void BOX2_SEQ_SetSlotDim(char **task, int v)
     }
 }
 
-void BOX2_SEQ_SetSlotDimB(char **task, int i)
+void BOX2_SEQ_SetOutlinePriority(char **task, int i)
 {
     unsigned char k = ((BoxTask *)task)->work->cursorTable[i];
     int a = CLACT_GetActorDrawPriority((struct ClactActor *)(((BoxTask *)task)->work->actors[k]));

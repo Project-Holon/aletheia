@@ -258,7 +258,7 @@ void FIELD_PLAYER_NOGRID_Delete(FieldPlayerNogrid *player)
     GFL_HEAP_Free(player);
 }
 
-/* Attaches the model again after its header changed and stores its rail location. */
+/* Gives the model the rail move code (0x45) if it does not have it yet, and sets its rail location. */
 void FIELD_PLAYER_NOGRID_AttachMmdl(FieldPlayerNogrid *player, RailLocation *location)
 {
     if (FLDMMDL_GetMoveCode(player->mmdl) != 0x45) {
@@ -1116,7 +1116,7 @@ u32 FIELD_PLAYER_NOGRID_ForcedSlideSpinB(FieldPlayerNogrid *player, u32 dir)
     return moveDir;
 }
 
-/* Forced move: a slide that the model must not enter with move direction 2. */
+/* Forced slide that plays sound 0x55E when the model's move direction is 2. */
 int FIELD_PLAYER_NOGRID_ForcedSlideWarnDir2(FieldPlayerNogrid *player, int dir, int skipTileKind)
 {
     if (FLDMMDL_GetDirMove(player->mmdl) == 2) {

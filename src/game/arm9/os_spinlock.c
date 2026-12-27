@@ -170,7 +170,7 @@ s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOO
 }
 
 /*
- * sdk:      OS_LockByWord (os_spinlock.o), the FIQ-disabled wrapper of OSi_DoLockByWord
+ * sdk:      OS_LockByWord (os_spinlock.o), the wrapper of OSi_DoLockByWord that leaves the FIQ on (disableFIQ 0)
  */
 int OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void))
 {

@@ -13,16 +13,16 @@
  * symbols:
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb ov170
  *   BOX2_SEQ_SetActorDrawEnable 0x021EC000 thumb ov170
- *   BOX2_UI_OpenBar 0x021EF3A0 thumb ov170
+ *   BOX2_UI_LowerPartyFrame 0x021EF3A0 thumb ov170
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
  *   BOX2_SEQ_SetSlotActors 0x021ECB20 thumb ov170
- *   BOX2_UI_SlideBarOut 0x021EF3EC thumb ov170
+ *   BOX2_UI_SlidePartyFrameLeft 0x021EF3EC thumb ov170
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowBusy 0x021E01B0 thumb ov170
  *   BOX2_SEQ_SetCursorFrame 0x021ED544 thumb ov170
  *   BOX2_SEQ_SetWindow9 0x021ED508 thumb ov170
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb ov170
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb ov170
  *   CURSOR_MOVE_GetCurrent 0x020260E0 thumb
  *   BOX2_UI_MoveCursor 0x021EE364 thumb ov170
  *   BOX2_MAIN_RefreshCurrentBoxMonInfo 0x021DEFEC thumb ov170
@@ -42,16 +42,16 @@ typedef unsigned int u32;
 struct WinMgr;
 extern void BOX2_MAIN_ResetBoxView(char *);
 extern void BOX2_SEQ_SetActorDrawEnable(char *, int, int);
-extern void BOX2_UI_OpenBar(struct WinMgr *mgr);
+extern void BOX2_UI_LowerPartyFrame(struct WinMgr *mgr);
 extern void BOX2_UI_ToggleSlotPair(char *, int);
 extern void BOX2_SEQ_SetSlotActors(char *p, int f, int c);
-extern void BOX2_UI_SlideBarOut(struct WinMgr *mgr);
+extern void BOX2_UI_SlidePartyFrameLeft(struct WinMgr *mgr);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowBusy(u8 *);
 extern void BOX2_SEQ_SetCursorFrame(char *p, int b);
 extern void BOX2_SEQ_SetWindow9(u8 *, int, int);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 struct Sound;
 extern u8 CURSOR_MOVE_GetCurrent(struct Sound *obj);
 extern void BOX2_UI_MoveCursor(char **, int, int);
@@ -67,11 +67,11 @@ int BOX2_SEQ_StateCloseItem(u8 *p)
         BOX2_MAIN_ResetBoxView((char *)p);
         BOX2_SEQ_SetActorDrawEnable(*(char * *)&((struct Obj00000 *)p)->f2C, 4, 0);
         if (p[30] == 0) {
-            BOX2_UI_OpenBar(*(struct WinMgr * *)&((struct Obj23906 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->f74);
+            BOX2_UI_LowerPartyFrame(*(struct WinMgr * *)&((struct Obj23906 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->f74);
         } else {
             BOX2_UI_ToggleSlotPair(*(char * *)&((struct Obj00000 *)p)->f2C, 0);
             BOX2_SEQ_SetSlotActors((char *)p, 1, 1);
-            BOX2_UI_SlideBarOut(*(struct WinMgr * *)&((struct Obj23907 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->f74);
+            BOX2_UI_SlidePartyFrameLeft(*(struct WinMgr * *)&((struct Obj23907 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->f74);
         }
         GFL_USE_PlaySeDefaultVolume(0x669);
         (((struct Obj23908 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->fA194)++;
@@ -80,7 +80,7 @@ int BOX2_SEQ_StateCloseItem(u8 *p)
         ((struct Obj23909 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->fA194 = 0;
         BOX2_SEQ_SetCursorFrame((char *)p, 6);
         BOX2_SEQ_SetWindow9(p, 14, 1);
-        BOX2_UI_DeleteSlotObjects((char *)p, 0, 0, 1);
+        BOX2_UI_SetActors678Mode((char *)p, 0, 0, 1);
         if (p[30] == 0) {
             index = CURSOR_MOVE_GetCurrent(((struct Obj23910 *)(*(u8 * *)&((struct Obj00000 *)p)->f2C))->f70);
             if (index >= 36)

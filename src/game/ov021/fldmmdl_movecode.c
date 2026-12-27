@@ -895,7 +895,8 @@ int FLDMMDL_MOVECODE_BackForthStepFaceDir(Mmdl *mmdl, MmdlBackForthWork *work)
     return 1;
 }
 
-/* Back and forth step: walk one cell, reversing at an obstacle or when back at the start. */
+/* Back and forth step: walk one cell, turning back when the move check reports bit 0
+ * (FLDMMDL_MOVE_HitCheckMoveDir) and at the start cell. */
 int FLDMMDL_MOVECODE_BackForthStepWalk(Mmdl *mmdl, MmdlBackForthWork *work)
 {
     int x;
@@ -1054,7 +1055,9 @@ void FLDMMDL_MOVECODE_MoveRoutePatrol(Mmdl *mmdl)
     }
 }
 
-/* Route patrol step: walk to the next cell of the route (turn at the corner, reverse at an obstacle). */
+/* Route patrol step: walk to the next cell of the route.  The route goes on to its next
+ * direction at the corners and when the move check reports bit 0
+ * (FLDMMDL_MOVE_HitCheckMoveDir); another hit only changes the step command. */
 int FLDMMDL_MOVECODE_RoutePatrolStepWalk(Mmdl *mmdl, MmdlRoutePatrolWork *work)
 {
     u32 *route;
@@ -1208,7 +1211,8 @@ void FLDMMDL_MOVECODE_AdvanceRouteIndex(MmdlRoutePatrolSwapWork *work)
     }
 }
 
-/* Swap patrol step: when the player is in sight (event type 10), turn toward it. */
+/* Swap patrol step: when the player is in sight (event type 10), start command 0x30
+ * in the direction already shown. */
 int FLDMMDL_MOVECODE_RoutePatrolSwapStepLookForPlayer(Mmdl *mmdl, MmdlRoutePatrolSwapWork *work)
 {
     u16 dir;
@@ -1559,9 +1563,9 @@ int FLDMMDL_MOVECODE_GetDirTowardPlayerInSet(Mmdl *mmdl, int setId, int endMark)
 }
 
 /*
- * Event type 12 waits for a B button press near the player before it moves
- * on; the count then waits the number of frames given by the model's
- * parameter 1. Other event types never wait.
+ * Event type 12 waits for a B button press near the player.  After it the
+ * model may walk as many cells as its parameter 1 says before it waits again
+ * (one count per step). Other event types never wait.
  */
 int FLDMMDL_MOVECODE_UpdateTriggerWait(Mmdl *mmdl, u8 *triggerCount)
 {
@@ -2127,7 +2131,7 @@ int FLDMMDL_MOVE_LookFellowWaitTurn(Mmdl *mmdl, MmdlLookWork *work, u32 regR2, u
     return 0;
 }
 
-/* Find another model of the same zone and area that this one can look at. */
+/* Find another model of the same zone with the same trainer ID (event types 1 to 8 and 20). */
 Mmdl *FLDMMDL_MOVE_FindFellow(Mmdl *mmdl)
 {
     Mmdl *other;
@@ -2196,7 +2200,8 @@ int FLDMMDL_MOVE_StartFellowTracking(Mmdl *mmdl, MmdlLookWork *work, Mmdl *fello
     return 255;
 }
 
-/* Did the watched model move off its cell and become able to be looked at. */
+/* 1 when the model is not on the cell the watched model came from, and that model
+ * moves or has none of the move bits 0x1808. */
 int FLDMMDL_MOVE_CanTurnToFellow(Mmdl *mmdl, MmdlLookWork *work)
 {
     Mmdl *fellow = work->target;

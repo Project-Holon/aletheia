@@ -1,5 +1,5 @@
 /*
- * function: SCRCMD_FLDMMDL_TurnPlayerToFrontEvent
+ * function: SCRCMD_FLDMMDL_TurnPlayerToPosEventDir
  * address:  0x021B1E80
  * packet:   pkt_ov021_021B1E80
  * region:   ov021
@@ -10,7 +10,7 @@
  * status:   EXACT
  *
  * symbols:
- *   SCRCMD_FLDMMDL_TurnPlayerToFrontEvent  0x021B1E80  thumb
+ *   SCRCMD_FLDMMDL_TurnPlayerToPosEventDir  0x021B1E80  thumb
  *   SCRCMD_WORK_GetScriptWork  0x0215A5F4  thumb  ov010
  *   SCRIPT_WORK_ResetFieldParam  0x02158F58  thumb  ov010
  *   SCRCMD_WORK_GetGameData  0x0215A5E4  thumb  ov010
@@ -61,7 +61,7 @@ extern u16 FIELD_PLAYER_GetDirDisp(u8 *p);
 extern void *EVENT_FIELD_PROCLINK_CreateObjAnimEvent(void *p, int a1, int a2, int a3);
 extern void SCRIPT_SYS_CallEvent(void *, void *);
 
-int SCRCMD_FLDMMDL_TurnPlayerToFrontEvent(void *a, u32 b)
+int SCRCMD_FLDMMDL_TurnPlayerToPosEventDir(void *a, u32 b)
 {
     void *o;
     int q;

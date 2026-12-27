@@ -478,7 +478,8 @@ void FIELD_SOUND_SYSTEM_StopRingtone(FieldSoundSystem *s)
  * past the Thumb halfword immediate, so each access recomputes base + index*2.
  */
 
-/* Claims a slot for a caller that gives no owner; marks the owner 0xFFFF. */
+/* Plays a sound at the default volume; a tracked sound gets its slot with volume
+ * 0xFFFF (the default). */
 void FIELD_SOUND_SYSTEM_ClaimSlot(FieldSoundSystem *s, u32 soundId)
 {
     u32 slotIndex;
@@ -497,7 +498,7 @@ void FIELD_SOUND_SYSTEM_ClaimSlot(FieldSoundSystem *s, u32 soundId)
     }
 }
 
-/* The same claim with an owner supplied by the caller. */
+/* The same with a volume given by the caller (GFL_USE_PlaySeWithVolume). */
 void FIELD_SOUND_SYSTEM_ClaimSlotWithVolume(FieldSoundSystem *s, u32 soundId, u32 volume)
 {
     u32 slotIndex;
@@ -602,7 +603,8 @@ int FIELD_SOUND_SYSTEM_IsKnownSoundId(u32 soundId)
     return 0;
 }
 
-/* Walks the record chain (event, group, entries) of the index and checks each link. */
+/* 1 when the sequence of the index, its bank and every wave archive of the bank are
+ * loaded (NNS_SndArcGetFileAddress is not 0 for each). */
 u32 FIELD_SOUND_SYSTEM_IsSoundRecordChainValid(int soundIndex)
 {
     NNSSndArcSeqInfo *eventRec;
@@ -1553,7 +1555,7 @@ u32 FIELD_SOUND_SYSTEM_StepBgmLoading(FieldSoundSystem *fieldSound)
     return isLoaded;
 }
 
-/* Starts the requested BGM at once (default fade) and makes it the current one. */
+/* Starts the requested BGM at once on all tracks (mask 0xffff) and makes it the current one. */
 void FIELD_SOUND_SYSTEM_PlayRequestedBgmNow(FieldSoundSystem *fieldSound)
 {
     if (fieldSound->requestedValue != 0) {

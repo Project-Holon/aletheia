@@ -165,7 +165,7 @@ typedef struct HandExUseHeldItem {
     u32 useFlags;
 } HandExUseHeldItem;
 
-/* useFlags: the record keeps the item (the berry only remembers the attacker). */
+/* useFlags: the use is allowed for a fainted holder (allowFainted). */
 #define HANDEX_USE_ITEM_ALLOW_FAINTED 2
 
 
@@ -196,7 +196,7 @@ typedef struct HandExRestoreRanks {
 
 
 
-/* Kind 0: use the held item (flags bit 0 marks it as consumed by the handler). */
+/* Kind 0: use the held item (flags bit 0 skips the use when the HP is full). */
 typedef struct {
     u32 header;
     u32 flags;
@@ -245,7 +245,7 @@ typedef struct {
     BtlStrParam message;
 } HandExConsumeItem;
 
-/* Kind 0x24: move the held item of the attacker to the holder. */
+/* Kind 0x24: swap the held items of the two Pokemon (ExecCmdSwapHeldItems). */
 typedef struct {
     u32 header;
     u8 pokeId;

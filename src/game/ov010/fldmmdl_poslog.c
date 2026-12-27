@@ -187,8 +187,9 @@ void FLDMMDL_StoreMovedPos(void *mmdl)
 }
 
 /*
- * Whether the map cell under pos (x, z in whole tiles of 16 units) holds a
- * hit whose check returns 1.
+ * Looks for an object at the grid position and height of pos
+ * (FLDMMDL_SysSearchGridPosHeight) and returns 1 when it has moved
+ * (FLDMMDL_HasMovedPos).
  */
 int FLDMMDL_CheckMovedPosAtMapPos(void *map, const VecFx32 *pos)
 {

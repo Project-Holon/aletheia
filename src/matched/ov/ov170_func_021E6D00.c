@@ -10,10 +10,10 @@
  * status:   EXACT
  *
  * symbols:
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb
  *   BOX2_SEQ_CreateB 0x021EA728 thumb
  *   BOX2_SEQ_SetSlotActorMode 0x021ECB60 thumb
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb
  *   BOX2_MAIN_SetBoxValueAt 0x021DD2B4 thumb
@@ -44,11 +44,11 @@ typedef struct {
     unsigned char hi : 4;
 } Nib;
 
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_CreateB(void *p);
 extern void BOX2_SEQ_SetSlotActorMode(char *w, int i, int f);
 typedef unsigned int   u32;
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
 extern unsigned BOX2_MAIN_GetPartyValueAt(void ***p, unsigned short a, int box, unsigned id, unsigned v);
 extern void BOX2_MAIN_SetBoxValueAt(int a, int b, int c, int d, int e);
@@ -81,7 +81,7 @@ int BOX2_SEQ_StatePlaceItem(unsigned char *p)
         NIB(p)->hi = 1;
     if (TGT(p) == CUR(p) && (p[0x17] == 0xFF || p[0x17] == p[0x14])) {
         ITEM(p) = 0;
-        BOX2_UI_DeleteSlotObjects((char *)p, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((char *)p, 0, 1, 1);
         return 0x40;
     }
     if (p[0x17] == p[0x14] || CUR(p) >= 0x1E)
@@ -102,7 +102,7 @@ int BOX2_SEQ_StatePlaceItem(unsigned char *p)
             BOX2_SEQ_ShowSlotIcon(p, p[0x14], CUR(p), WIN(p, CUR(p)));
     }
     if (ITEM(p) == 0) {
-        BOX2_UI_DeleteSlotObjects((char *)p, 0, 1, 1);
+        BOX2_UI_SetActors678Mode((char *)p, 0, 1, 1);
         return 0x40;
     }
     BOX2_SEQ_CreateB(p);

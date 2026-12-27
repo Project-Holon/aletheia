@@ -317,18 +317,18 @@ typedef struct BtlvInputSectionData {
 
 typedef struct { int start, end; } BtlvInputWipeOffset;
 
-/* Work of the palette cycle task (allocated by BTLV_INPUT_StartBgShakeTask). */
+/* Work of the BG 5 shake task (allocated by BTLV_INPUT_StartBgShakeTask). */
 typedef struct BtlvInputBgShakeTask {
     BtlvInput *input;
-    int tab;                /* palette pair index, 0 or 1 */
-    int palSet;             /* which colour set to cycle */
-    int count;              /* frames left before the next palette step */
+    int tab;                /* step index, 0 or 1 */
+    int shakeSet;           /* row of d_0220A46C */
+    int count;              /* frames left before the next step */
 } BtlvInputBgShakeTask;
 
-/* One step of d_0220A46C: the two colours written to BG palette 5. */
+/* One step of d_0220A46C: the X and Y scroll of BG 5. */
 typedef struct BtlvInputBgShakeEntry {
-    int color0;
-    int color1;
+    int scrollX;
+    int scrollY;
 } BtlvInputBgShakeEntry;
 
 /* Work of the cursor actor task (allocated by BTLV_INPUT_CreateCursorActors). */
@@ -347,7 +347,8 @@ typedef struct BtlvInputWindowTask { BtlvInput *input; int count; } BtlvInputWin
 /* One row of d_0220A85C: six cursor positions and the animation sequence per slot. */
 typedef struct BtlvInputCursorRow { BtlvInputPoint point[6]; int animSeq[2]; } BtlvInputCursorRow;
 
-/* Work of the palette flash task (allocated by BTLV_INPUT_StartCursorHeightTask). */
+/* Work of the cursor height task (allocated by BTLV_INPUT_StartCursorHeightTask): moves the
+ * cursor actors up or down to the height in d_0220A3B4. */
 typedef struct BtlvInputCursorHeightTask {
     BtlvInput *input;
     int kind;
@@ -723,7 +724,7 @@ void BTLV_INPUT_BgWipeTaskMain(struct TcbTask *task, void *arg);
 
 void BTLV_INPUT_BgWipeTaskEnd(void *h);
 
-void BTLV_INPUT_StartBgShakeTask(BtlvInput *input, int unused, int palSet);
+void BTLV_INPUT_StartBgShakeTask(BtlvInput *input, int unused, int shakeSet);
 
 void BTLV_INPUT_BgShakeTaskMain(struct TcbTask *task, void *arg);
 
@@ -2109,13 +2110,13 @@ void BTLV_INPUT_ScreenResetTask(struct TcbTask *task, void *arg)
     }
 }
 
-/* Work of the vertical slide task (allocated by BTLV_INPUT_StartBgZoomTask). */
+/* Work of the BG 7 zoom task (allocated by BTLV_INPUT_StartBgZoomTask). */
 typedef struct BtlvInputBgZoomTask {
     BtlvInput *input;
-    int cur;                /* current scroll position */
-    int goal;               /* position at which the task ends */
-    int step;               /* signed change per frame */
-    int scroll;             /* second scroll register value */
+    int cur;                /* current scale */
+    int goal;               /* scale at which the task ends */
+    int step;               /* signed scale change per frame */
+    int scroll;             /* vertical scroll, moved 2 per frame against the zoom */
 } BtlvInputBgZoomTask;
 
 /* Work of the background scroll task (allocated by BTLV_INPUT_StartBgWipeTask). */
@@ -2209,14 +2210,14 @@ void BTLV_INPUT_BgWipeTaskEnd(void *task)
     input->flags.animTasks--;
 }
 
-void BTLV_INPUT_StartBgShakeTask(BtlvInput *input, int unused, int palSet)
+void BTLV_INPUT_StartBgShakeTask(BtlvInput *input, int unused, int shakeSet)
 {
     BtlvInputBgShakeTask *t;
 
     t = GFL_HEAP_Alloc(HEAPID(input->heap), sizeof(*t), 0, d_0220AEB0, PM_SRC_LINE(0xc10, 0xbfd));
     t->input = input;
     t->tab = 0;
-    t->palSet = palSet;
+    t->shakeSet = shakeSet;
     t->count = 2;
     BTLV_INPUT_RegisterTask((void *)input, GFL_USE_AddMainTask(BTLV_INPUT_BgShakeTaskMain, t, 0), BTLV_INPUT_BgShakeTaskEnd);
     input->flags.animTasks = input->flags.animTasks + 1;
@@ -2234,10 +2235,10 @@ void BTLV_INPUT_BgShakeTaskMain(struct TcbTask *task, void *arg)
     t->count = t->count - 1;
     if (t->count == 0) {
         t->count = 2;
-        BG_SYS_ChangeScrollImmediate(5, 0, d_0220A46C[t->palSet][t->tab].color0);
+        BG_SYS_ChangeScrollImmediate(5, 0, d_0220A46C[t->shakeSet][t->tab].scrollX);
         i = t->tab;
         t->tab = i + 1;
-        BG_SYS_ChangeScrollImmediate(5, 3, d_0220A46C[t->palSet][i].color1);
+        BG_SYS_ChangeScrollImmediate(5, 3, d_0220A46C[t->shakeSet][i].scrollY);
         if (t->tab >= 2)
             BTLV_INPUT_DeleteTask((void *)t->input, task);
     }

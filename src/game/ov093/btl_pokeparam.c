@@ -373,7 +373,8 @@ BtlPokeParam *BTL_POKEPARAM_Create(struct PokemonParam *mon, u8 pokeId, u32 heap
     return pp;
 }
 
-/* BTL_POKEPARAM_ReloadFromMon: withHp also reloads hp and maxHp, withAbility reloads the stats, ability and form. */
+/* BTL_POKEPARAM_ReloadFromMon: the exp, the stats, the form and the weight are always reloaded;
+ * withHp also reloads hp and maxHp, withAbility also the types and the ability. */
 void BTL_POKEPARAM_ReloadFromMon(BtlPokeParam *pp, struct PokemonParam *mon, u32 withHp, u32 withAbility)
 {
     if (withHp != 0) {
@@ -943,8 +944,8 @@ void BTL_POKEPARAM_SetStat(BtlPokeParam *pp, int valueId, u16 value)
 /*
  * BTL_POKEPARAM_GetValue: the generic accessor. Ids 1 to 7 are the stat
  * stages, 8 to 12 the stats with their stage applied, 13 hp, 14 maxHp,
- * 15 level, 16 base-ability slot, 17 ability (0 while condition 0x10 holds),
- * 18 gender, 19 base form, 20 exp, 21 the base attack stat.
+ * 15 level, 16 ability, 17 ability (0 while condition 0x10 holds),
+ * 18 gender, 19 form, 20 exp, 21 the base attack stat.
  * lever: the switch value stays in r1 and is the hidden second argument of
  * BTL_POKEPARAM_GetStatRaw; case 17 falls through into case 16.
  */
@@ -1524,8 +1525,8 @@ int BTL_POKEPARAM_CalcSickDamage(struct BtlPokeParam *bpp, int sickIndex)
 }
 
 /*
- * Clear the conditions and their counters: all of them, or only the
- * non-major ones (from slot 6) when clearMajor is 0.
+ * Clear the conditions: all of them, or only the non-major ones (from slot 6)
+ * when clearMajor is 0.  All 36 turn counters are always cleared.
  * lever: enum loop counter with unsigned bound retains the entry guard;
  *   word-array indexing settles zero/offset scratch register allocation.
  */

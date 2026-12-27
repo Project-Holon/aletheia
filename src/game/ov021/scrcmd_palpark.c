@@ -53,8 +53,6 @@ struct Blk34;
 
 #include "../types.h"
 
-/* Script virtual machine: the read pointer into the command stream. */
-
 /* Parameter block of the ov107 Pal Park process (8 bytes). */
 typedef struct PalParkProcParam {
     u8 result;

@@ -881,7 +881,7 @@ void MB_COMM_SYS_VBlank(struct TcbTask *unused0, void *unused1)
     CLACT_VBlankSystem();
 }
 
-/* VBlank hook, in-game mode: refreshes the BG planes of both engines every third frame. */
+/* VBlank hook, in-game mode: every third frame scrolls BG 3 and BG 7 by one pixel in x and y. */
 void MB_COMM_SYS_VBlankScrollBg(void *unused0)
 {
     if (gMbParentUi.vblankDivider > 1) {
@@ -898,7 +898,8 @@ void MB_COMM_SYS_VBlankScrollBg(void *unused0)
 /*
  * volatile: 021EEF02 re-reads counter after 021EEF00 store.
  */
-/* VBlank hook, standalone mode: refreshes plane 5 of both engines every fifth frame. */
+/* VBlank hook, standalone mode: every fifth frame scrolls BG 3 and BG 7 by one pixel in y
+ * (scroll operation 5). */
 void MB_COMM_SYS_VBlankScrollBgStandalone(void *unused0)
 {
     gMbParentUi.vblankCounter++;
@@ -1102,7 +1103,7 @@ void MB_COMM_SYS_DrawTitle(MbCommSysWork *p)
 /*
  * 2026-10-05 (integrator): the fullwidth-to-ASCII constants are plain literals (0xFF29, 0xFF24, 0xFF10..0xFF19, c - 0xFEE0); mwcc derives them from one held value itself, so the earlier `u32 k = 0xFF24` local was not needed. EXACT in c99 and c.
  */
-/* Builds the game name and description strings (with the player name) for the registry. */
+/* Builds the game name and description strings (with the ID number of the player) for the registry. */
 void MB_COMM_SYS_BuildGameStrings(MbCommSysWork *p)
 {
     void *ownerData;
@@ -1505,7 +1506,7 @@ void MB_COMM_SYS_FinishReceive(MbCommSysWork *p)
     }
 }
 
-/* Registers each received mon in the Pokedex and adds it to the party. */
+/* Registers each received mon in the Pokedex and adds it to the boxes. */
 void MB_COMM_SYS_RegisterReceivedMons(MbCommSysWork *p)
 {
     void *party;

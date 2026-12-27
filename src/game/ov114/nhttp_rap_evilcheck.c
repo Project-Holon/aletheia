@@ -73,7 +73,7 @@ extern const char str_ja_021CE24C[];
 #include "../sdk_os.h"
 
 /*
- * Allocates and zeroes an elemSize*count byte scratch block from tag 0xb9.
+ * Allocates and zeroes an elemSize*count byte scratch block (0xb9 is the source line).
  */
 u8 *NHTTP_RAP_EvilCheckAllocArray(int elemSize, int count, int heapId)
 {

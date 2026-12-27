@@ -643,7 +643,7 @@ void PMS_SELECT_GRAPHIC_BlendBlinkColors(u16 *angle, u16 *out, const struct PmsS
     }
 }
 
-/* Blinks the colours of the decided row for 16 frames, then keeps the pulse going. */
+/* Blinks the colours of the decided row for 16 frames, then holds them at phase 0xfc00. */
 void PMS_SELECT_GRAPHIC_UpdateBgBlink(struct PmsSelectGraphicBg *bg)
 {
     int v;

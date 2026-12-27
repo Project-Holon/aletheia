@@ -346,7 +346,9 @@ static inline s8 lookup(const s8 *table, int row, u32 column) { return *(row * 1
  * lever: Calling the indexed inline in each table-selection arm restores the MLA register and independent -1/-2 constants.
  * checks: Per-arm inline lookup is EXACT; one data table in each arm preserves the original dispatch.
  */
-/* Check whether a command is allowed in the peer phase; moves the peer to the next phase. Returns 0 when refused. */
+/* Check whether a command is allowed in the peer phase and move the peer to the
+ * phase the table gives.  Returns 0 when refused (-2), -1 for an unknown command,
+ * and 1 otherwise; when the table gives -1 the phase stays. */
 int VCT_SESSION_CheckCommandAllowed(VctPeer *peer, const VctPacket *packet)
 {
     u32 column;

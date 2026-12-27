@@ -624,9 +624,9 @@ void GFL_NET_STATE_ConnectMac(struct NetStateWork *work)
 }
 
 /*
- * Starts a 0x200-byte transfer over channel 1 and reports at line 0x17C
- * (380) when it answers zero.  The report site names GFL_NET_STATE_ConnectMac, the
- * sibling entry that put the read in flight.
+ * Starts a beacon scan (GFL_NET_SYSTEM_StartBeaconScan, 1, packets of 0x200
+ * bytes); when that answers non-zero, changes the state to GFL_NET_STATE_ConnectMac
+ * (debug line 0x17C, 380).
  *
  * Addresses are Black-image addresses.
  *
@@ -717,8 +717,9 @@ int GFL_NET_STATE_ParentConnectCallback(void)
 }
 
 /*
- * Starts a 0x200-entry transfer over channel 1 and reports through
- * GFL_NET_STATE_ChangeStateDebug at line 517 when the start call answers zero.  The line comes
+ * Starts the parent (GFL_NET_SYSTEM_StartParent, packets of 0x200 bytes); when that
+ * answers non-zero, changes the state to GFL_NET_STATE_ParentWait through
+ * GFL_NET_STATE_ChangeStateDebug at line 517.  The line comes
  * out as `add r3, r4, #5` because r4 already holds the 0x200 argument, the
  * same constant-rematerialisation the consecutive-`__LINE__` idiom records.
  *
@@ -1418,13 +1419,9 @@ void GFL_NET_STATE_Idle(void)
  * The callback stub this file passes, 0x0203C00C, is matched as well now, as
  * the last function of src/matched/unit_0203BF9C.c.
  *
- * Allocates 0x200 bytes, then starts the card task on the object at
- * 0x021469DC with the four-byte `bx lr` stub at 0x0203C00C as its callback and
- * 0x4DA (1242) as the fourth argument - the source file/line pair of an assert
- * style entry point.  The stub is a real 4-byte ARM function in the listing, so
- * its address is declared as the function it is and passed as a function
- * pointer; the pool word for it is attested by a dozen other pools elsewhere
- * in the image, and unk_021469DC likewise.
+ * Starts the automatic search for a connection (GFL_NET_SYSTEM_StartAutoSearch
+ * with 0x200), then changes the state to GFL_NET_STATE_Idle; 0x4DA (1242) is
+ * the source line given to the debug state change.
  *
  * Addresses are Black-image addresses.
  *

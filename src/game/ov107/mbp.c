@@ -582,7 +582,8 @@ void MB_PARENT_SYS_AcceptRequest(u16 aid)
     }
 }
 
-/* Child is waiting to send: on refusal drops it, otherwise moves it back to connected only. */
+/* Refuses the request of a child: when the answer cannot be sent the child is dropped,
+ * otherwise its requested and connected bits are both cleared. */
 void MB_PARENT_SYS_RejectRequest(u16 aid)
 {
     u32 irq;

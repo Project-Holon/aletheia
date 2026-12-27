@@ -9,7 +9,7 @@
  * status: EXACT
  * symbols:
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb ov170
- *   BOX2_UI_OpenListPack 0x021EF57C thumb ov170
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb ov170
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb ov170
  *   BOX2_MAIN_GetPartyValueAt 0x021DD25C thumb ov170
@@ -24,7 +24,7 @@
 #include "../include/Obj00000.h"
 struct WinMgr;
 extern void BOX2_SEQ_SetCursorDraw(char **p, int flag);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *p, int a, int b);
 extern int BOX2_MAIN_IsWindowMoving(char *p);
 extern unsigned BOX2_MAIN_GetPartyValueAt(void ***p, unsigned short a, int box, unsigned id, unsigned v);
@@ -43,7 +43,7 @@ int BOX2_SEQ_StateSwapMenuC(unsigned char *p)
     switch (STEP(p)) {
     case 0:
         BOX2_SEQ_SetCursorDraw((char **)p, 0);
-        BOX2_UI_OpenListPack(*(struct WinMgr **)(WORK(p) + 0x74));
+        BOX2_UI_SlideListOut(*(struct WinMgr **)(WORK(p) + 0x74));
         STEP(p)++;
         return BOX2_SEQ_SetSeqThird((char *)p, (int)BOX2_MAIN_IsWindowMoving, 0x4D);
     case 1:

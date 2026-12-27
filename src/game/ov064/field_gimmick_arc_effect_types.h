@@ -24,7 +24,7 @@ typedef struct FieldGimmickArcEffectWork {
     int seDone[4];          /* 0x08 sounds already played in the player effect */
     VecFx32 arcStart;       /* 0x18 arc effect: first position */
     VecFx32 arcEnd;         /* 0x24 arc effect: last position */
-    int arcHeight;          /* 0x30 arc effect: extra height at the middle */
+    int arcHeight;          /* 0x30 arc effect: twice the extra height at the middle */
     u16 arcFrameCount;      /* 0x34 arc effect: frames of the whole flight */
     u16 arcFrame;           /* 0x36 arc effect: frames done */
 } FieldGimmickArcEffectWork;

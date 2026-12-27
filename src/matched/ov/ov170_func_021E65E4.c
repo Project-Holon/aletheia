@@ -23,7 +23,7 @@
  *   BOX2_SEQ_SelectGridSlot 0x021EA39C thumb
  *   BOX2_MAIN_ResetBoxView 0x021DF040 thumb
  *   CURSOR_MOVE_SetCurrent 0x020260E4 thumb
- *   BOX2_UI_GetPartySlotHit 0x021EF170 thumb
+ *   BOX2_UI_GetBoxSlotHit 0x021EF170 thumb
  *   BOX2_UI_CursorInputRight 0x021EE96C thumb
  *   GFL_USE_PlaySeDefaultVolume 0x020061E4 thumb
  *   BOX2_UI_SetCursorPos 0x021EE3E4 thumb
@@ -75,7 +75,7 @@ extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
 extern int BOX2_SEQ_SelectGridSlot(Obj *p, unsigned i);
 extern void BOX2_MAIN_ResetBoxView(char *p);
 extern void CURSOR_MOVE_SetCurrent(struct Sound *obj, u8 sel);
-extern unsigned BOX2_UI_GetPartySlotHit(void);
+extern unsigned BOX2_UI_GetBoxSlotHit(void);
 extern unsigned BOX2_UI_CursorInputRight(char *p);
 extern void GFL_USE_PlaySeDefaultVolume(unsigned se);
 extern void BOX2_UI_SetCursorPos(char **p, unsigned idx);
@@ -118,7 +118,7 @@ int BOX2_SEQ_StateItemMenuF(Obj *p)
             CURSOR_MOVE_SetCurrent(OBJ(p), r + 0x1E);
             return 0x40;
         }
-        r = BOX2_UI_GetPartySlotHit();
+        r = BOX2_UI_GetBoxSlotHit();
         if (r != -1) {
             CURSOR_MOVE_SetState(OBJ(p), 0);
             if (BOX2_MAIN_GetPartyValueAt((void ***)p, r, p->b14, 0xA9, 0)) {

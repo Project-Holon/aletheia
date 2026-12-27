@@ -407,7 +407,8 @@ void FLDEFF_ENCOUNT_Update(FieldEffectObj *effect, EncountWork *work)
  * locals with the inner call bound to a local after them, which keeps both
  * loads above the call in callee-saved registers.
  */
-/* Plays the sound of the spot, louder for a higher strength, when the animation is at its start. */
+/* Plays the sound of the spot when the animation is at its start; the tile distance to
+ * the player, in steps of 5 (EFFECT_ENCOUNT_GetSpotDistance / 5), picks the volume. */
 void FLDEFF_ENCOUNT_PlaySound(EncountWork *work, EncountModelSet *set)
 {
     u16 strength;

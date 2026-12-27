@@ -200,7 +200,7 @@ int CRYPTOi__BN_num_bits(const BIGNUM *a)
 
 
 /*
- * Null-guarded flush: seals the pending batch, then drains `a`.
+ * Null-guarded: clears the big number `a` (BN_clear), then frees it (BN_free).
  */
 void CRYPTOi__BN_clear_free(BIGNUM *a)
 {

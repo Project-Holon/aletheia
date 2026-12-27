@@ -10,15 +10,15 @@
  * status:   EXACT*
  *
  * symbols:
- *   BOX2_UI_UpdateBarMove  0x021EF400  thumb  ov170
+ *   BOX2_UI_StepPartyFrame  0x021EF400  thumb  ov170
  *
  * Boolean of the state test.
  */
 
 
 
-extern int BOX2_UI_UpdateBarMove(unsigned char *p);
+extern int BOX2_UI_StepPartyFrame(unsigned char *p);
 int BOX2_MAIN_IsWindowBusy(unsigned char *p)
 {
-    return BOX2_UI_UpdateBarMove(p) != 0;
+    return BOX2_UI_StepPartyFrame(p) != 0;
 }

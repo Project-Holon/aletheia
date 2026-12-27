@@ -15,7 +15,7 @@
  *   BOX2_SEQ_PrintTextWinEx 0x021EAC28 thumb
  *   BOX2_SEQ_MakeScreen 0x021EABA0 thumb
  *   MSGDATA_Delete 0x02045C04 arm
- *   BOX2_UI_HideSlots678 0x021EE0FC thumb
+ *   BOX2_UI_HideActors678 0x021EE0FC thumb
  *
  * Prints message msg of the box-menu bank into message window i.
  */
@@ -29,7 +29,7 @@ extern void BOX2_SEQ_PrintTextWinEx(char *w, int i, void *bank, u32 idx, int x, 
 extern void BOX2_SEQ_MakeScreen(void **win);
 struct Rec;
 extern u32 MSGDATA_Delete(struct Rec *rec);
-extern void BOX2_UI_HideSlots678(char *p);
+extern void BOX2_UI_HideActors678(char *p);
 
 #define WORK(p) (*(char **)((p) + 0x2C))
 
@@ -40,5 +40,5 @@ void BOX2_SEQ_PrintMessageMsg(unsigned char *p, int msg, int i)
     BOX2_SEQ_PrintTextWinEx(WORK(p), i, bank, msg, 0, 0, *(u32 *)(WORK(p) + 0x78), 0x44F);
     BOX2_SEQ_MakeScreen((void **)(WORK(p) + 0x94 + i * 8));
     MSGDATA_Delete(bank);
-    BOX2_UI_HideSlots678((char *)p);
+    BOX2_UI_HideActors678((char *)p);
 }

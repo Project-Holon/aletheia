@@ -35,8 +35,7 @@ struct PokeParam {
 
 struct Strbuf;
 
-/* Save block 0x34: the C-Gear beacon record (greeting and thanks messages and
- * their counters, survey points, recent partners). */
+/* Form, Egg flag and gender of one Pokemon in a beacon record. */
 struct MonRecord {
     u8 form : 6;
     u8 isEgg : 1;

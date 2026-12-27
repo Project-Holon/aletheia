@@ -69,7 +69,7 @@ typedef enum DWCGdbError {
     DWC_GDB_ERROR_IN_CANCEL_PROCESS = 23
 } DWCGdbError;
 
-/* Result of a finished request (DWCGdbAsyncResult); 2 to 0x20 follow the Sake result codes. */
+/* Result of a finished request (DWCGdbAsyncResult); 2 to 21 are the Sake result codes plus 1. */
 typedef enum DWCGdbAsyncResult {
     DWC_GDB_ASYNC_RESULT_NONE = 0,
     DWC_GDB_ASYNC_RESULT_SUCCESS = 1,

@@ -665,7 +665,7 @@ int UNION_SCENE_StepGroupActivity(struct GameSystem *gameSystem, UnionRoomWork *
     return 0;
 }
 
-/* Scene step: plays field effect 0x96 above the seat of the local player, then reports done. */
+/* Scene step: creates a warp event to zone 0x96, at the seat of the local player, then reports done. */
 int UNION_SCENE_StepWarpToZone96AtSeat(struct GameSystem *gameSystem, UnionRoomWork *unionRoom, struct FieldMap *fieldMap, void *param, void *event, struct GameEvent **outEvent, u8 *step)
 {
     VecFx32 pos;
@@ -683,7 +683,7 @@ int UNION_SCENE_StepWarpToZone96AtSeat(struct GameSystem *gameSystem, UnionRoomW
     return result;
 }
 
-/* Scene step: plays field effect 0x97 at the seat of the local player, then reports done. */
+/* Scene step: creates a warp event to zone 0x97, at the seat of the local player, then reports done. */
 int UNION_SCENE_StepWarpToZone97AtSeat(struct GameSystem *gameSystem, UnionRoomWork *unionRoom, struct FieldMap *fieldMap, void *param, void *event, struct GameEvent **outEvent, u8 *step)
 {
     VecFx32 pos;
@@ -702,7 +702,7 @@ int UNION_SCENE_StepWarpToZone97AtSeat(struct GameSystem *gameSystem, UnionRoomW
     return zero;
 }
 
-/* Scene step: plays field effect 0x1A6 at a fixed spot, then reports done. */
+/* Scene step: creates a warp event to zone 0x1A6, at a fixed spot, then reports done. */
 int UNION_SCENE_StepWarpToZone1A6(struct GameSystem *gameSystem, UnionRoomWork *unionRoom, struct FieldMap *fieldMap, void *param, void *event, struct GameEvent **outEvent, u8 *step)
 {
     VecFx32 pos;

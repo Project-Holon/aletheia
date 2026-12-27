@@ -30,7 +30,7 @@
  *   func_020307B0  0x020307B0  arm
  *   FIELDMAP_GetMmdlSys  0x02188C7C  thumb  ov021
  *   FLDMMDL_SysResumeMove  0x0216D9E4  thumb  ov010
- *   EVENT_SHORTCUT_MENU_CloseLink  0x0216060C  thumb  ov010
+ *   EVENT_SHORTCUT_MENU_DeleteMenu  0x0216060C  thumb  ov010
  *   EVENT_SHORTCUT_MENU_CreateProcEvent  0x0216075C  thumb  ov010
  *   GAME_EVENT_CallEvent  0x02012374  thumb
  *   FIELD_LINK_EVENT_Create  0x021644F4  thumb  ov010
@@ -85,7 +85,7 @@ extern int EVENT_SHORTCUT_MENU_CheckPartyRibbon(struct Work *w);
 extern u32 func_020307B0(void *p);
 extern void *FIELDMAP_GetMmdlSys(u8 *p);
 extern u32 *FLDMMDL_SysResumeMove(void *c);
-extern int EVENT_SHORTCUT_MENU_CloseLink(int a0, int a1);
+extern int EVENT_SHORTCUT_MENU_DeleteMenu(int a0, int a1);
 extern void *EVENT_SHORTCUT_MENU_CreateProcEvent(struct Owner *o, u16 id);
 extern void GAME_EVENT_CallEvent(struct Evt *evt, struct Evt **out);
 extern int FIELD_LINK_EVENT_Create(int i, void *a, void *p);
@@ -142,7 +142,7 @@ int EVENT_SHORTCUT_MENU_ReturnEvent(void *evt, u32 *state, Ctx *c)
         FLDMMDL_SysResumeMove(FIELDMAP_GetMmdlSys(c->f08));
         return 1;
     case 2:
-        if (EVENT_SHORTCUT_MENU_CloseLink((int)c, (int)state) != 0) {
+        if (EVENT_SHORTCUT_MENU_DeleteMenu((int)c, (int)state) != 0) {
             GAME_EVENT_CallEvent(evt, EVENT_SHORTCUT_MENU_CreateProcEvent((struct Owner *)c->req, c->id));
             *state = 3;
         }

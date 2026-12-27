@@ -250,7 +250,7 @@ int wsLoginRemoteAuth(int partnerCode, int namespaceId, char *authtoken, char *p
     return 0;
 }
 
-/* wsiToNetworkOrder (name guessed): the identity; the build is for a big-endian target. */
+/* wsiToNetworkOrder (name guessed): returns num unchanged. */
 unsigned int wsiToNetworkOrder(unsigned int num)
 {
     return num;

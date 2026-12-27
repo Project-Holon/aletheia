@@ -895,7 +895,8 @@ void FIELD_BUILDMODEL_InitAnimSetNone(void *man, BuildModelAnimSet *set)
     }
 }
 
-/* Init callback: starts every animation the model has and marks it looping. */
+/* Init callback: starts the animations of the first group (anims[2] slots) and
+ * marks them looping. */
 void FIELD_BUILDMODEL_InitAnimSetAll(void *man, BuildModelAnimSet *set)
 {
     u8 *anims;
@@ -1044,7 +1045,8 @@ void FIELD_BUILDMODEL_StartGroupLoop(BuildModelAnimSet *set, int group)
 }
 
 /*
- * Starts a group of slots, sets the start frame, marks them closing.
+ * Starts a group of slots at their last frame (the frame count of the
+ * animation) and marks them closing.
  */
 void FIELD_BUILDMODEL_StartGroupClosing(BuildModelAnimSet *set, int group)
 {
@@ -1207,7 +1209,8 @@ void FIELD_BUILDMODEL_FreeEntry(BuildModelMan *man, BuildModelEntry *entry)
     FIELD_BUILDMODEL_ClearEntry(man, entry);
 }
 
-/* Returns the low byte of the instance's model id (the saved one while visible). */
+/* Returns the low byte of the instance's model id, or of the saved one while the
+ * instance is hidden (modelId ~0). */
 u8 FIELD_BUILDMODEL_GetEntryModelId(BuildModelEntry *entry)
 {
     if (entry->instance->modelId == (~0)) {

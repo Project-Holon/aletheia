@@ -43,7 +43,8 @@ typedef struct BsubwayTrainWork {
     struct FieldEffectObj *effect;  /* 0x00: null until the script starts the train */
 } BsubwayTrainWork;
 
-/* Work of the sway handler: a three frame jolt of the map origin at random intervals. */
+/* Work of the sway handler: a three frame jolt of the map origin, at intervals taken in
+ * turn from a table of four. */
 typedef struct BsubwayTrainSway {
     u8 halted;          /* 0x00: 1 = no new jolt starts */
     u8 phase;           /* 0x01: 0 = pick the wait, 1 = wait, 2 = jolt */

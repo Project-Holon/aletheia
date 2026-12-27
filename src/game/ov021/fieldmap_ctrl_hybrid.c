@@ -168,8 +168,8 @@ u32 FIELDMAP_CTRL_HYBRID_GetMode(FieldMapCtrlHybridWork *work)
 }
 
 /*
- * Re-places the player in the movement system it stands in, from the
- * model's current direction (mode 0: grid to rail, else rail to grid).
+ * Moves the player to the other movement system when a place is found there,
+ * keeping the model's current direction (mode 0: grid to rail, else rail to grid).
  */
 void FIELDMAP_CTRL_HYBRID_ReplacePlayer(FieldMapCtrlHybridWork *work, FieldMap *fieldMap)
 {
@@ -190,9 +190,10 @@ void FIELDMAP_CTRL_HYBRID_ReplacePlayer(FieldMapCtrlHybridWork *work, FieldMap *
 }
 
 /*
- * Create slot: allocates the 12-byte work, creates the player in the
- * movement system the save data records (0: grid, else rail) and places it
- * through FIELDMAP_CTRL_HYBRID_SetMode (grid: at pos, rail: at the saved rail location).
+ * Create slot: allocates the 12-byte work, creates both the grid and the nogrid
+ * player and places the model through FIELDMAP_CTRL_HYBRID_SetMode in the
+ * movement system the save data records (0: grid, at pos, else rail, at the
+ * saved rail location).
  */
 void FIELDMAP_CTRL_HYBRID_Create(FieldMap *fieldMap, VecFx32 *pos, u16 dir)
 {
@@ -251,8 +252,9 @@ VecFx32 *FIELDMAP_CTRL_HYBRID_GetTargetPos(FieldMap *fieldMap)
 }
 
 /*
- * Update in grid mode: when the player stands on a rail entry tile and the
- * tile ahead allows it, switches to the rails, else walks with the keys.
+ * Update in grid mode: when the player stands on a jump start tile, the tile
+ * ahead is blocked and a rail line is found, switches to the rails, else walks
+ * with the keys.
  */
 void FIELDMAP_CTRL_HYBRID_UpdateGrid(FieldMap *fieldMap, FieldMapCtrlHybridWork *work)
 {
@@ -290,8 +292,9 @@ void FIELDMAP_CTRL_HYBRID_UpdateGrid(FieldMap *fieldMap, FieldMapCtrlHybridWork 
 }
 
 /*
- * Update in nogrid mode: when the player is on a rail tile and the tile
- * ahead allows it, switches back to the grid, else moves along the rails.
+ * Update in nogrid mode: when the player is on a jump start tile, the tile
+ * ahead is blocked and the grid is free there, switches back to the grid,
+ * else moves along the rails.
  */
 void FIELDMAP_CTRL_HYBRID_UpdateNogrid(FieldMap *fieldMap, FieldMapCtrlHybridWork *work)
 {
@@ -368,8 +371,8 @@ void FIELDMAP_CTRL_HYBRID_SwitchToGrid(FieldMap *fieldMap, FieldMapCtrlHybridWor
 }
 
 /*
- * Finds the grid position the player would step to one tile ahead in dir
- * and returns 1 when the map attribute there allows it.
+ * Writes the position of the player to outPos and returns 1 when the tile one
+ * ahead in dir is not blocked.
  */
 int FIELDMAP_CTRL_HYBRID_FindGridPos(FieldMap *fieldMap, FieldMapCtrlHybridWork *work, VecFx32 *outPos, u32 dir)
 {

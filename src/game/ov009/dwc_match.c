@@ -4507,7 +4507,8 @@ unsigned int DWCi_GetAIDBitmask(int valid)
 }
 
 /*
- * DWCi_InitClWaitTimeout: clears the wait flag and stamps the current tick.
+ * DWCi_InitClWaitTimeout: clears the count of wait timeouts (clWaitTimeoutCount)
+ * and stamps the current tick.
  */
 void DWCi_InitClWaitTimeout(void)
 {
@@ -5749,7 +5750,8 @@ DWCstMatchControl *DWCi_GetMatchCnt(void)
 }
 
 /*
- * DWCi_SetMatchStatus: records the new match state, logging a change first.
+ * DWCi_SetMatchStatus: records the new match state; on a change it first stores
+ * the current tick (disp_match_state).
  */
 void DWCi_SetMatchStatus(int state)
 {

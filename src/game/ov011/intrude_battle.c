@@ -866,7 +866,8 @@ int INTRUDE_LINK_EventMain(struct GameEvent *event, int *state, void *workPtr)
     return 0;
 }
 
-/* Returns the link slot of the partner record, or 4 when the record is the local player's. */
+/* Returns the intrude ID of the session, or 4 when that is the own net ID or there
+ * is no session. */
 u8 INTRUDE_COMM_GetVisitedIntrudeId(void *comm, void *gameData)
 {
     u8 localSlot;

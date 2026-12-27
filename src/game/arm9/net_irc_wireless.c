@@ -574,7 +574,7 @@ void GFL_NET_IRC_WIRELESS_AddMacList(u32 unusedA, u32 unusedB, struct NetMacList
 
 /*
  * Retry step: only a link in state 0x10 advances. It seeds the expected member
- * count from the retry count, restarts the session and parks the state at 9.
+ * count from the retry count, ends the session (GFL_NET_Exit(0)) and parks the state at 9.
  * Returns 1 when it advanced, otherwise 0.
  */
 u32 GFL_NET_IRC_WIRELESS_RetryStep(void)

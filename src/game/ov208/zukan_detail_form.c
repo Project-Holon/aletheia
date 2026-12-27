@@ -1493,7 +1493,7 @@ void ZUKAN_DETAIL_FORM_InitModelSystem(u16 *heap, struct Ov208Form *p, struct Ov
 }
 
 /*
- * Releases the file and the two allocations held in the 0x10-byte records.
+ * Closes and exits the MCSS system and frees the memory of its task system.
  */
 void ZUKAN_DETAIL_FORM_ExitModelSystem(u16 *heap, struct Ov208Form *p, struct Ov208Ctx *key)
 {

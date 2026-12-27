@@ -10,9 +10,9 @@
  * status:   EXACT
  *
  * symbols:
- *   sMainMenuActorPosX     0x021D3FC0  data   a1
- *   sMainMenuActorPosY     0x021D3FD0  data   a1
- *   sMainMenuActorAnim     0x021D3FB8  data   a1
+ *   sRuleMenuActorPosX     0x021D3FC0  data   a1
+ *   sRuleMenuActorPosY     0x021D3FD0  data   a1
+ *   sRuleMenuActorAnim     0x021D3FB8  data   a1
  *   IRCBATTLEMENU_DeleteMenuActors  0x02197058  thumb  ov021
  *   CLACT_CreateActor  0x0204B294  arm
  *   CLACT_SetActorAutoAnim  0x0204B92C  arm
@@ -49,9 +49,9 @@ typedef struct {
     Sub sub;
 } Obj;
 
-extern const B5 sMainMenuActorPosX;
-extern const B5 sMainMenuActorPosY;
-extern const B5 sMainMenuActorAnim;
+extern const B5 sRuleMenuActorPosX;
+extern const B5 sRuleMenuActorPosY;
+extern const B5 sRuleMenuActorAnim;
 extern void IRCBATTLEMENU_DeleteMenuActors(Obj *);
 struct Obj;
 extern struct Obj *CLACT_CreateActor(void *owner, unsigned int i, unsigned int j, unsigned int k, const void *position, unsigned short space, unsigned short heap);
@@ -62,9 +62,9 @@ extern void CLACT_SetActorObjMode(struct Actor *actor, u32 value);
 
 void IRCBATTLEMENU_CreateRuleMenuActors(Obj *p)
 {
-    B5 x0 = sMainMenuActorPosX;
-    B5 x1 = sMainMenuActorPosY;
-    B5 x2 = sMainMenuActorAnim;
+    B5 x0 = sRuleMenuActorPosX;
+    B5 x1 = sRuleMenuActorPosY;
+    B5 x2 = sRuleMenuActorAnim;
     Rect r;
     int i;
 

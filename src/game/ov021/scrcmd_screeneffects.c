@@ -331,7 +331,7 @@ int SCRCMD_SCREENEFFECTS_WaitScriptEffect(struct ScriptVm *vm, struct ScrcmdWork
     return 1;
 }
 
-/* Script command: start a map effect event on the script's event. */
+/* Script command: start the recovery event of the party (one ball per party member). */
 int SCRCMD_SCREENEFFECTS_StartRecoveryPartyEvent(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
     struct GameSystem *gameSystem = SCRCMD_WORK_GetGameSystem(cmdWork);
@@ -341,7 +341,7 @@ int SCRCMD_SCREENEFFECTS_StartRecoveryPartyEvent(struct ScriptVm *vm, struct Scr
     return 1;
 }
 
-/* Script command: start a map effect event that takes one script argument. */
+/* Script command: start the recovery event with a number of balls (operand: count). */
 int SCRCMD_SCREENEFFECTS_StartRecoveryBallsEvent(struct ScriptVm *vm, struct ScrcmdWork *cmdWork)
 {
     struct GameSystem *gameSystem = SCRCMD_WORK_GetGameSystem(cmdWork);

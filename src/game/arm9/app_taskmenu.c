@@ -748,7 +748,8 @@ TaskMenuWin *APP_TASKMENU_WIN_CreateEx(TaskMenuRes *res, const TaskMenuItem *ite
     return win;
 }
 
-/* As APP_TASKMENU_WIN_CreateEx, without writing the window into the BG screen. */
+/* As APP_TASKMENU_WIN_CreateEx, without the transfer of the window characters: the
+ * window is written into the BG screen (BMP_WIN_MakeScreen) and the layer marked dirty. */
 TaskMenuWin *APP_TASKMENU_WIN_CreateExNoScreen(TaskMenuRes *res, const TaskMenuItem *item, u16 charPosX, u16 charPosY, u8 width, u8 height,
                            u32 anmSpeed, u32 isCenter, u16 heapId)
 {
@@ -760,7 +761,7 @@ TaskMenuWin *APP_TASKMENU_WIN_CreateExNoScreen(TaskMenuRes *res, const TaskMenuI
 
 /*
  * Allocate a cleared window, create its BG window, draw the frame and
- * queue the text (centred when isCenter is 1, else 8 pixels in).
+ * queue the text (centred when isCenter is 1, else 10 pixels in: strX 2, printed at strX + 8).
  *
  * charPosX and charPosY are u16 parameters: the original spills them with
  * a full-word str, reloads with a full-word ldr and never truncates, so

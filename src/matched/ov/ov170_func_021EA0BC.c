@@ -12,7 +12,7 @@
  * symbols:
  *   BOX2_SEQ_SetSlotDrawPriority 0x021EC768 thumb
  *   BOX2_SEQ_MoveCursorActor 0x021ED594 thumb
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb
  *   BOX2_UI_HideWindowA 0x021EF680 thumb
  *   BOX2_UI_HideWindowB 0x021EF69C thumb
  *   CURSOR_MOVE_ClearSkipBit 0x02026124 thumb
@@ -28,7 +28,7 @@ typedef struct {
 
 extern void BOX2_SEQ_SetSlotDrawPriority(char *p, unsigned i, int flag);
 extern void BOX2_SEQ_MoveCursorActor(char *p, unsigned i);
-extern void BOX2_UI_DeleteSlotObjects(char *p, int a, int b, int c);
+extern void BOX2_UI_SetActors678Mode(char *p, int a, int b, int c);
 extern void BOX2_UI_HideWindowA(char *w);
 extern void BOX2_UI_HideWindowB(char *w);
 typedef unsigned int   u32;
@@ -45,7 +45,7 @@ int BOX2_SEQ_HideSlotWindow(unsigned char *p, unsigned char i)
     p[0x16] = i;
     BOX2_SEQ_SetSlotDrawPriority(WORK(p), 0x24, 0);
     BOX2_SEQ_MoveCursorActor((char *)p, 0x24);
-    BOX2_UI_DeleteSlotObjects((char *)p, 2, 1, 0);
+    BOX2_UI_SetActors678Mode((char *)p, 2, 1, 0);
     if ((*(Top * *)&((struct Obj00000 *)p)->f0)->x24 == 4) {
         BOX2_UI_HideWindowA(WORK(p));
         BOX2_UI_HideWindowB(WORK(p));

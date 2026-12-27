@@ -58,7 +58,8 @@ struct MusicalParticipantSlot {
     u8 pad08[8];
 };
 
-/* Work block of the musical event (ctx of the event main sequence). */
+/* Work of the IR battle event of event_ircbattle.c, which hands it to the
+ * functions of this file (cast to this type). */
 struct MusicalEventWork {
     struct GameSystem *gameSystem;
     u8 pad04[0x34];

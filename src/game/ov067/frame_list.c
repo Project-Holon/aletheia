@@ -150,8 +150,8 @@ extern const u8 gFrameListFlickThresholds[][6];
 
 /*
  * Builds the list object from the caller's parameters: allocates the item and
- * map tables, one background window per visible row (twice that with a second
- * layer), and copies the touch regions. The rowRemainder loop is the compound
+ * map tables, 0x18 / rowHeight + 2 background windows (more than the visible
+ * rows), and copies the touch regions. The rowRemainder loop is the compound
  * `-=`: it keeps &list->rowRemainder in a register for the body's load and
  * store, while the test reloads through list.
  */
@@ -238,7 +238,8 @@ void FRAME_LIST_AddItem(FrameList *list, unsigned mapIndex, unsigned value)
 
 
 /*
- * Copies map number mapSlot out of a loaded file. ARC_UTIL_LoadPaletteDataFromHandle keeps r3 in
+ * Loads member memberIndex of file fileIndex from the archive handle source and
+ * copies map number mapSlot out of it. ARC_UTIL_LoadPaletteDataFromHandle keeps r3 in
  * r5 and forwards it unchanged to 02062B30, which writes through it, so the
  * out parameter is a full-word pointer. The file has a 0xC byte header.
  */
@@ -1380,7 +1381,7 @@ int FRAME_LIST_GetSelectedIndex(FrameList *list)
 
 
 /*
- * Returns the scroll position (index of the first visible item).
+ * Returns the row that the cursor is on.
  */
 int FRAME_LIST_GetCursor(FrameList *list)
 {

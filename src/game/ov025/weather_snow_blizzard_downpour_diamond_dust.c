@@ -81,7 +81,7 @@ extern const s8 gBlizzardFogScrollStepX[];
 extern const s8 gBlizzardFogScrollStepY[];
 /* ---- Snow ---- */
 
-/* Snow, stage begin: slow spawner, fog and light fade parameters. */
+/* Snow, stage begin: slow spawner, fog (WEATHER_TASK_InitFog), saved camera position. */
 int WEATHER_SNOW_Begin(WeatherTaskSys *task, int variant, int heapId)
 {
     WeatherSnowWork *work = WEATHER_TASK_GetWorkBuffer(task);
@@ -160,7 +160,7 @@ int WEATHER_SNOW_EndParticles(WeatherTaskSys *task, int variant, int heapId)
     return 1;
 }
 
-/* Snow, stage fade out: after a delay fades fog and light out, then waits until the flakes are gone. */
+/* Snow, stage fade out: after a delay fades the fog out, then waits until the flakes are gone. */
 int WEATHER_SNOW_EndFade(WeatherTaskSys *task, int variant, int heapId)
 {
     WeatherSnowWork *work;
@@ -289,7 +289,7 @@ static void WEATHER_BLIZZARD_SpawnParticlesFn(WeatherTaskSys *task, s32 count, u
 }
 #endif
 
-/* Blizzard, stage begin: spawner, fog and light parameters, wind sound. */
+/* Blizzard, stage begin: spawner, fog, saved camera position, wind sound. */
 int WEATHER_BLIZZARD_Begin(WeatherTaskSys *task, int variant, int heapId)
 {
     WeatherBlizzardWork *work = WEATHER_TASK_GetWorkBuffer(task);
@@ -544,7 +544,7 @@ void WEATHER_BLIZZARD_ScrollFogLayer(WeatherTaskSys *task, WeatherBlizzardWork *
 
 /* ---- Downpour ---- */
 
-/* Downpour, stage begin: spawner, fog and light parameters, rain sound. */
+/* Downpour, stage begin: spawner, fog, saved camera position, rain sound. */
 int WEATHER_DOWNPOUR_Begin(WeatherTaskSys *task, int variant, int heapId)
 {
     WeatherDownpourWork *work;
@@ -825,7 +825,7 @@ int WEATHER_DIAMOND_DUST_EndParticles(WeatherTaskSys *task, int variant, int hea
     return 1;
 }
 
-/* Diamond dust, stage fade out: waits 100 frames, then fades fog and light out. */
+/* Diamond dust, stage fade out: waits 100 frames, then fades the fog out. */
 int WEATHER_DIAMOND_DUST_EndFade(WeatherTaskSys *task, int variant, int heapId)
 {
     WeatherDiamondDustWork *work;

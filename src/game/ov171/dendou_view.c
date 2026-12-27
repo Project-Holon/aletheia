@@ -1079,8 +1079,8 @@ void DENDOU_VIEW_PresentWindow(DendouViewWindow *window)
 }
 
 /*
- * Draws the title window: the heading, and for extra save entries the hall
- * number and the date.
+ * Draws the title window: the heading and the date, and for extra save
+ * entries the hall number.
  */
 void DENDOU_VIEW_DrawTitle(DendouViewWork *work)
 {
@@ -1232,7 +1232,7 @@ void DENDOU_VIEW_ExitActors(DendouViewWork *work)
 }
 
 /*
- * Advances the running animations by one frame and draws the actors.
+ * Advances the actors that do not animate by themselves by one frame, then draws all actors.
  */
 void DENDOU_VIEW_UpdateActors(DendouViewWork *work)
 {

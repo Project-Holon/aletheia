@@ -156,7 +156,7 @@ unsigned short *UTF8ToUCS2StringAllocLen(char *theUTF8String, int theUTF8StringL
 /*
  * Transcode the null-terminated text at `src` into 16-bit units at `out`,
  * asking _ReadUCS2CharFromUTF8String to consume one character at a time from the remaining
- * `size` bytes, until the input ends, `max` units have been produced, or the
+ * `size` bytes, until the input ends, `max` + 1 units have been produced, or the
  * input is exhausted.  Returns one past the number of units written, or 0 on
  * a decoding failure; a null source writes a lone terminator and returns 1.
  */

@@ -8,7 +8,7 @@
  * isa: thumb
  * status: EXACT
  * symbols:
- *   BOX2_SEQ_SetSlotDim 0x021ED6E4 thumb ov170
+ *   BOX2_SEQ_ShowIconOutline 0x021ED6E4 thumb ov170
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb ov170
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb ov170
  *   BOX2_MAIN_ResetMovers 0x021DE728 thumb ov170
@@ -17,7 +17,7 @@
  *   CURSOR_MOVE_SetState 0x020260F4 thumb
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb ov170
  */
-extern void BOX2_SEQ_SetSlotDim(char **p, int v);
+extern void BOX2_SEQ_ShowIconOutline(char **p, int v);
 extern void BOX2_SEQ_ShowWindowObject(char *w, int v);
 extern void BOX2_MAIN_RefreshCursorBox(char *p);
 extern void BOX2_MAIN_ResetMovers(unsigned char *p);
@@ -31,7 +31,7 @@ extern void BOX2_SEQ_SetCursorDraw(char **p, int flag);
 #define WORK(p) (*(char **)((p) + 0x2C))
 int BOX2_SEQ_StateUseItemWait(unsigned char *p)
 {
-    BOX2_SEQ_SetSlotDim((char **)p, 0);
+    BOX2_SEQ_ShowIconOutline((char **)p, 0);
     BOX2_SEQ_ShowWindowObject(WORK(p), 0x18);
     BOX2_MAIN_RefreshCursorBox((char *)p);
     BOX2_MAIN_ResetMovers(p);

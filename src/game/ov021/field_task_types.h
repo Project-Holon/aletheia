@@ -3,9 +3,10 @@
 
 #include "../types.h"
 
-/* One queued field task: a state, a work block and a per-frame check callback. */
+/* Per-frame callback of a field task: gets the task's work and returns 1 when the task is done. */
 typedef int (*FieldTaskCheckFunc)(void *work);
 
+/* One queued field task: a state, a work block and a per-frame check callback. */
 typedef struct FieldTask {
     u32 state;                 /* 0 created, 1 running, 2 finished */
     u32 *work;                 /* heap block owned by the task */

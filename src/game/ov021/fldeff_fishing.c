@@ -58,7 +58,7 @@
 
 typedef struct ArcHandle ArcHandle;
 
-/* Converts a float constant to 20.12 fixed point, rounding away from zero. */
+/* Converts a float constant to 20.12 fixed point, rounded to nearest. */
 #define FX_F32_TO_FX32(x) \
     ((int)(((x) > 0) ? (x) * 4096 + 0.5f : (x) * 4096 - 0.5f))
 

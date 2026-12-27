@@ -289,7 +289,7 @@ int FIELD_GIMMICK_PLATE_DOORS_FindDoor(FieldGimmickPlateDoorsWork *work, int cel
 }
 
 /*
- * Starts the event for the door that the player faces: pushing the open door,
+ * Creates and returns the event for the door that the player faces: pushing the open door,
  * or bumping the closed one or the side of a door.
  */
 struct GameEvent *FIELD_GIMMICK_PLATE_DOORS_StartDoorEvent(struct GameSystem *gameSystem, int cellX, int cellZ)
@@ -646,7 +646,7 @@ int FIELD_GIMMICK_PLATE_DOORS_EventBumpClosedDoor(struct GameEvent *event, int *
     return 0;
 }
 
-/* Script command: starts the press event of a switch. */
+/* Script command: creates and returns the press event of a switch. */
 struct GameEvent *FIELD_GIMMICK_PLATE_DOORS_StartSwitchEvent(struct GameSystem *gameSystem, int switchIdx)
 {
     FieldGimmickPlateDoorsRuntime *runtime = FIELDMAP_GetCommonWork((struct FieldMap *)GAMESYSTEM_GetFieldMap(gameSystem), 1);
@@ -655,7 +655,7 @@ struct GameEvent *FIELD_GIMMICK_PLATE_DOORS_StartSwitchEvent(struct GameSystem *
     return GAME_EVENT_Create(gameSystem, 0, FIELD_GIMMICK_PLATE_DOORS_EventPressSwitch, 0);
 }
 
-/* Script command: starts the press event of a plate. */
+/* Script command: creates and returns the press event of a plate. */
 struct GameEvent *FIELD_GIMMICK_PLATE_DOORS_StartPlateEvent(struct GameSystem *gameSystem, int plateIdx)
 {
     FieldGimmickPlateDoorsRuntime *runtime = FIELDMAP_GetCommonWork((struct FieldMap *)GAMESYSTEM_GetFieldMap(gameSystem), 1);
@@ -664,7 +664,7 @@ struct GameEvent *FIELD_GIMMICK_PLATE_DOORS_StartPlateEvent(struct GameSystem *g
     return GAME_EVENT_Create(gameSystem, 0, FIELD_GIMMICK_PLATE_DOORS_EventPressPlate, 0);
 }
 
-/* Script command: starts the scripted event, whose script depends on the variant. */
+/* Script command: creates and returns the scripted event, whose script depends on the variant. */
 struct GameEvent *FIELD_GIMMICK_PLATE_DOORS_StartScriptedEvent(struct GameSystem *gameSystem, int variant)
 {
     FieldGimmickPlateDoorsRuntime *runtime = FIELDMAP_GetCommonWork((struct FieldMap *)GAMESYSTEM_GetFieldMap(gameSystem), 1);

@@ -4,7 +4,7 @@
 
 #include "../ov123/gsync_common_types.h"
 
-/* Key bits of the pad word read in the main loop (DS pad register layout). */
+/* Status bits of WIH_DWC_PollStatus(0), read in the main loop. */
 #define GSYNC_WIRELESS_KNOWN_GAME    0x40
 #define GSYNC_WIRELESS_TAGGED_GAME  0x80
 #define GSYNC_WIRELESS_OPEN_NETWORK     0x100

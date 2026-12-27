@@ -10,9 +10,9 @@
  * status:   EXACT
  *
  * symbols:
- *   sSubMenuActorPosX     0x021D3F98  data   a1
- *   sSubMenuActorPosY     0x021D3FA4  data   a1
- *   sSubMenuActorAnim     0x021D3F90  data   a1
+ *   sPartyMenuActorPosX     0x021D3F98  data   a1
+ *   sPartyMenuActorPosY     0x021D3FA4  data   a1
+ *   sPartyMenuActorAnim     0x021D3F90  data   a1
  *   IRCBATTLEMENU_DeleteMenuActors  0x02197058  thumb  ov021
  *   CLACT_CreateActor  0x0204B294  arm
  *   CLACT_SetActorAutoAnim  0x0204B92C  arm
@@ -49,9 +49,9 @@ typedef struct {
     Sub sub;
 } Obj;
 
-extern const B3 sSubMenuActorPosX;
-extern const B3 sSubMenuActorPosY;
-extern const B3 sSubMenuActorAnim;
+extern const B3 sPartyMenuActorPosX;
+extern const B3 sPartyMenuActorPosY;
+extern const B3 sPartyMenuActorAnim;
 extern void IRCBATTLEMENU_DeleteMenuActors(Obj *);
 struct Obj;
 extern struct Obj *CLACT_CreateActor(void *, unsigned int, unsigned int, unsigned int, const void *, u16, u16);
@@ -62,9 +62,9 @@ extern void CLACT_SetActorObjMode(struct Actor *actor, u32 value);
 
 void IRCBATTLEMENU_CreatePartyMenuActors(Obj *p)
 {
-    B3 x0 = sSubMenuActorPosX;
-    B3 x1 = sSubMenuActorPosY;
-    B3 x2 = sSubMenuActorAnim;
+    B3 x0 = sPartyMenuActorPosX;
+    B3 x1 = sPartyMenuActorPosY;
+    B3 x2 = sPartyMenuActorAnim;
     Rect r;
     int i;
 

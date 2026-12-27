@@ -1,5 +1,5 @@
 /*
- * function: BOX2_SEQ_SetSlotDimB
+ * function: BOX2_SEQ_SetOutlinePriority
  * address:  0x021ED75C
  * packet:   pkt_ov170_021ED75C
  * region:   ov170
@@ -23,7 +23,7 @@ extern u32 CLACT_GetActorBgPriority(u8 *a0);
 extern void BOX2_SEQ_SetActorBgPriority(char *p, int i, int c);
 extern void BOX2_SEQ_SetActorDrawPriority(char *p, int i, int c);
 
-void BOX2_SEQ_SetSlotDimB(char **p, int i)
+void BOX2_SEQ_SetOutlinePriority(char **p, int i)
 {
     unsigned char k = *(unsigned char *)(p[11] + i + 0x3DD2);
     int a = CLACT_GetActorDrawPriority(*(int *)(p[11] + k * 4 + 0x9E74));

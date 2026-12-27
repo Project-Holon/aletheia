@@ -1359,7 +1359,8 @@ int SCRCMD_MUSICAL_WaitCommAttach(ScriptVm *vm, void *scriptWork)
     return 0;
 }
 
-/* Wait: the comm is gone and the musical event is idle (command 11). */
+/* Wait: ends when the comm is gone, or at once when the musical event was
+ * aborted (command 11). */
 int SCRCMD_MUSICAL_WaitCommIdle(ScriptVm *vm, void *scriptWork)
 {
     struct GameComm *gameComm;

@@ -645,7 +645,7 @@ void NNSi_G3dFuncSbc_SHP_InternalDefault(NNSG3dRS *pRS, u32 opt, const NNSG3dRes
 
 /*
  * NNSi_G3dFuncSbc_SHP: the two-byte SHP command (opcode, shape index).  When
- * the draw is not skipped, the material is current and not transparent, it
+ * the draw is not skipped, the node is visible and the material not transparent, it
  * looks the shape up in pResShp and dispatches through the shape-type table on
  * the item tag with (state, option, shape data, shape index).  The stream
  * advances by two.

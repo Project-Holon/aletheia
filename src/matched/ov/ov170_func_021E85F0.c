@@ -12,8 +12,8 @@
  *   BOX2_SEQ_SetCursorDraw 0x021ED55C thumb ov170
  *   BOX2_SEQ_ShowWindowObject 0x021EBA5C thumb ov170
  *   BOX2_MAIN_RefreshCursorBox 0x021DD14C thumb ov170
- *   BOX2_UI_DeleteSlotObjects 0x021EE038 thumb ov170
- *   BOX2_UI_OpenListPack 0x021EF57C thumb ov170
+ *   BOX2_UI_SetActors678Mode 0x021EE038 thumb ov170
+ *   BOX2_UI_SlideListOut 0x021EF57C thumb ov170
  *   BOX2_SEQ_SetSeqThird 0x021E8FC0 thumb ov170
  *   BOX2_MAIN_IsWindowMoving 0x021E0190 thumb ov170
  *   BOX2_UI_ToggleSlotPair 0x021ED888 thumb ov170
@@ -31,8 +31,8 @@ struct WinMgr;
 extern void BOX2_SEQ_SetCursorDraw(char **p, int flag);
 extern void BOX2_SEQ_ShowWindowObject(char *, int);
 extern void BOX2_MAIN_RefreshCursorBox(char *);
-extern void BOX2_UI_DeleteSlotObjects(char *, int, int, int);
-extern void BOX2_UI_OpenListPack(struct WinMgr *mgr);
+extern void BOX2_UI_SetActors678Mode(char *, int, int, int);
+extern void BOX2_UI_SlideListOut(struct WinMgr *mgr);
 extern int BOX2_SEQ_SetSeqThird(char *, int, int);
 extern int BOX2_MAIN_IsWindowMoving(char *);
 extern void BOX2_UI_ToggleSlotPair(char *, int);
@@ -49,8 +49,8 @@ int BOX2_SEQ_StateMoveMenu(char *p)
         BOX2_SEQ_SetCursorDraw((char **)p, 0);
         BOX2_SEQ_ShowWindowObject(W, 24);
         BOX2_MAIN_RefreshCursorBox(p);
-        BOX2_UI_DeleteSlotObjects(p, 0, 0, 1);
-        BOX2_UI_OpenListPack(*(struct WinMgr **)(W + 0x74));
+        BOX2_UI_SetActors678Mode(p, 0, 0, 1);
+        BOX2_UI_SlideListOut(*(struct WinMgr **)(W + 0x74));
         S++;
         return BOX2_SEQ_SetSeqThird(p, (int)BOX2_MAIN_IsWindowMoving, 0x5f);
     case 1:

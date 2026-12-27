@@ -353,7 +353,8 @@ int SCRCMD_SYMBOL_ApplyLinkRecord(ScriptVm *vm, ScrcmdWork *cmdWork)
     return 0;
 }
 
-/* Symbol script command: moves a field model's symbol entry to the symbol save index of its key. */
+/* Symbol script command: removes the symbol entry of the field model from the save
+ * (SYMBOL_SAVE_RemoveSlotAndCommit). */
 int SCRCMD_SYMBOL_RemoveObjectEntry(ScriptVm *vm, ScrcmdWork *cmdWork)
 {
     int objId;

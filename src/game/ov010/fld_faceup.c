@@ -103,7 +103,7 @@ int FLD_FACEUP_ScrCmdStart(struct ScriptVm *vm, struct ScrcmdWork *work)
     return 1;
 }
 
-/* Script command: finishes the face-up scene on the field map. */
+/* Script command: resumes the lip sync of the face-up scene (FLD_FACEUP_ResumeLipSync). */
 int FLD_FACEUP_ScrCmdPrepareField(struct ScriptVm *vm, struct ScrcmdWork *work)
 {
     struct GameSystem *gameSystem;
@@ -136,7 +136,8 @@ int FLD_FACEUP_Finish(FaceUpEndWork *work)
     return 1;
 }
 
-/* Event: step 0 starts the face-up end request, step 1 releases it and the overlay. */
+/* Event: step 0 calls the event that closes the scene (FLD_FACEUP_StartClose), step 1
+ * clears script check flag 7 and unloads overlay 52. */
 int FLD_FACEUP_EndEvent(struct GameEvent *event, int *seq)
 {
     struct GameSystem *gameSystem = GAME_EVENT_GetGameSystem(event);

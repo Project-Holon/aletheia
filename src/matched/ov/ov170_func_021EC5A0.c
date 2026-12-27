@@ -1,5 +1,5 @@
 /*
- * function: BOX2_SEQ_HidePartialSlots
+ * function: BOX2_SEQ_PlacePartyIconsLeftLow
  * address:  0x021EC5A0
  * packet:   pkt_ov170_021EC5A0
  * region:   ov170
@@ -24,7 +24,7 @@ extern void BOX2_SEQ_SetSlotDrawPriority(char *p, unsigned i, int flag);
 extern void BOX2_SEQ_SetActorDrawEnable(char *p, int i, int v);
 extern const Pos d_021EFD4C[];
 
-void BOX2_SEQ_HidePartialSlots(char **p, int flag)
+void BOX2_SEQ_PlacePartyIconsLeftLow(char **p, int flag)
 {
     unsigned n = POKEPARTY_GetCount(((void **)p[0])[2]);
     unsigned i;
