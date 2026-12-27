@@ -1131,7 +1131,7 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *pRS, u32 opt)
     sum.N.m[2][1] += (w * pN->m[2][1]) >> 12;
     sum.N.m[2][2] += (w * pN->m[2][2]) >> 12;
 
-    G3_LoadMtx43(&sum.N);
+    G3_LoadMtx43(&sum.N); /* loads 12 bytes past N as the translation; harmless: the position matrix is loaded next, normals use no translation */
     REG_MTX_MODE = 1;
     G3_LoadMtx43(&sum.M);
 
