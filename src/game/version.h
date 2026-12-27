@@ -125,6 +125,20 @@ extern int g_pm_language;
 #define PM_LANG_JA(english, japanese) (english)
 #endif
 
+/* A value that the Japanese and Korean cartridges share: a name is 5 characters in both, not 10. */
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
+#define PM_LANG_JA_KO(other, japanese_korean) (japanese_korean)
+#else
+#define PM_LANG_JA_KO(other, japanese_korean) (other)
+#endif
+
+/* A value that is different in the Korean cartridge only. */
+#if LANGUAGE == LANGUAGE_KOREAN
+#define PM_LANG_KO(other, korean) (korean)
+#else
+#define PM_LANG_KO(other, korean) (other)
+#endif
+
 /* Wi-Fi match key: players are matched only with the same language and version. */
 #define PM_LANG_VERSION_KEY ((PM_LANG_ID << 16) | PM_VERSION_ID)
 

@@ -41,6 +41,10 @@ void GF_FONT_DecodeGlyph8x16(const u8 *src, u32 lastGroupBits, u16 *dst);
 void GF_FONT_DecodeGlyph16x8(const u8 *src, u32 lastGroupBits, u16 *dst);
 void GF_FONT_DecodeGlyph16x16(const u8 *src, u32 lastGroupBits, u16 *dst);
 struct WordSet *WORDSET_CreateDefault(u16 heapId);
+#if LANGUAGE == LANGUAGE_KOREAN
+u32 GF_FONT_HasGlyph(struct GfFont *font, u16 ch);
+u32 GF_FONT_SearchGlyphIndex(struct GfFont *font, u16 ch);
+#endif
 /* END mkheaders: generated region */
 
 #endif

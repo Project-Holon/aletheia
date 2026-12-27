@@ -2028,7 +2028,7 @@ void C_GEAR_UpdateClock(CGearWork *work)
     int digit;
 
     GF_STANDARD_GetCachedTime(&time);
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
     actor = work->hudActors[0];
     digit = time.hour / 12;
     SetActorAnimFrame(actor, digit);
@@ -2049,7 +2049,7 @@ void C_GEAR_UpdateClock(CGearWork *work)
     }
 
     actor = work->hudActors[2];
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
     digit = time.hour % 12 % 10;
 #else
     digit = time.hour % 10;

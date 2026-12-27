@@ -49,8 +49,12 @@
  *   MSGDATA_GetMessageCount  0x02045F50  arm
  *   MSGDATA_ReadString  0x02045CAC  arm
  *   _u32_div_f                   0x0209C2B0  arm
+ *   MSGDATA_ReadUnits  0x02045F5C  arm
+ *   JOSA_Select  0x0202FC40  thumb ko
+ *   JOSA_SelectForDecoWord  0x0202FCA8  thumb ko
  */
 #include "../version.h"
+#include "hangul_input.h"
 
 /* Message banks that the Japanese cartridge numbers one off. */
 #if LANGUAGE == LANGUAGE_JAPANESE
@@ -200,7 +204,7 @@ void WORDSET_SetSlotFromMsg38(struct WordSet *words, u32 slot, u32 entryIndex);
 
 void WORDSET_SetSlotWeekday(struct WordSet *words, u32 slot, u32 entryIndex);
 
-#if LANGUAGE != LANGUAGE_JAPANESE
+#if LANGUAGE != LANGUAGE_JAPANESE && LANGUAGE != LANGUAGE_KOREAN
 void WORDSET_SetSlotMonth(struct WordSet *words, u32 slot, u32 entryIndex);
 #endif
 
@@ -231,6 +235,27 @@ extern u16  gDigitGlyphsHalfWidth[];
 extern u32  gPowersOfTen[];
 
 extern const u16 gPackedCharTable[];
+
+#if LANGUAGE == LANGUAGE_KOREAN
+/*
+ * Message 0x13 of bank 0xB0 is a word whose particle is chosen as if it ended
+ * in the syllable U+C5D4, not from its own last character.
+ */
+#define JOSA_EXCEPTION_LENGTH 0x10
+#define JOSA_EXCEPTION_READING 0xC5D4
+
+/* The bit of a tag's particle code that ends the output with a 0xBD tag of kind 1. */
+#define JOSA_FLAG_APPEND_TAG 0x10
+
+extern struct {
+    u32 loaded;
+    u16 word[JOSA_EXCEPTION_LENGTH];
+} josaException_ko_02146E68;
+
+void WORDSET_LoadJosaException(u16 heapId);
+u16 WORDSET_GetLastChar(struct Strbuf *text, u32 start);
+
+#endif
 
 /*
  * wordset.c's constructor, the function src/matched/unit_0201EC64.c tail
@@ -292,8 +317,12 @@ extern const u16 gPackedCharTable[];
 struct WordSet *WORDSET_Create(u32 slotCount, u32 textCapacity, u16 heapId)
 {
     struct WordSet *words;
-    u32 slot = 0;
+    u32 slot;
 
+#if LANGUAGE == LANGUAGE_KOREAN
+    WORDSET_LoadJosaException(heapId);
+#endif
+    slot = 0;
     words = GFL_HEAP_Alloc(heapId, sizeof(*words), 0, gWordsetFileName, PM_SRC_LINE(0x9F, 0x9F - 40));
     if (words == 0) {
         goto fail;
@@ -410,6 +439,24 @@ void WORDSET_ResetSlot(struct WordSet *words, u32 slot)
     STRBUF_Clear(words->slots[slot].text);
 }
 
+#if LANGUAGE == LANGUAGE_KOREAN
+void WORDSET_LoadJosaException(u16 heapId)
+{
+    struct MsgBank *bank;
+
+    if (josaException_ko_02146E68.loaded == 0) {
+        bank = MSGDATA_CreateFromArchive(0, 2, 0xB0, heapId);
+        if (bank != 0) {
+            MSGDATA_ReadUnits(bank, 0x13, josaException_ko_02146E68.word, JOSA_EXCEPTION_LENGTH);
+            MSGDATA_Delete(bank);
+            josaException_ko_02146E68.loaded = 1;
+        } else {
+            josaException_ko_02146E68.word[0] = STRBUF_GetEosChar();
+        }
+    }
+}
+#endif
+
 void WORDSET_SetSlotText(struct WordSet *words, u32 slot, struct Strbuf *src,
                    const struct WordTag *tag)
 {
@@ -515,7 +562,11 @@ void WORDSET_SetSlotFromMsg117(struct WordSet *words, u32 slot, u32 entryIndex)
 
 void WORDSET_SetSlotFromMsg118(struct WordSet *words, u32 slot, u32 entryIndex)
 {
+#if LANGUAGE == LANGUAGE_KOREAN
+    WORDSET_SetSlotFromMsg36(words, slot, entryIndex);
+#else
     WORDSET_SetSlotFromMessage(words, slot, 0x118, entryIndex);
+#endif
 }
 
 void WORDSET_SetSlotFromBank(struct WordSet *words, u32 slot, u32 entryIndex, u32 useFirstBank, u32 useSecondBank)
@@ -796,7 +847,7 @@ void WORDSET_SetSlotWeekday(struct WordSet *words, u32 slot, u32 weekday)
     }
 }
 
-#if LANGUAGE != LANGUAGE_JAPANESE
+#if LANGUAGE != LANGUAGE_JAPANESE && LANGUAGE != LANGUAGE_KOREAN
 void WORDSET_SetSlotMonth(struct WordSet *words, u32 slot, u32 month)
 {
     if (month < 1) {
@@ -862,6 +913,12 @@ void WORDSET_CopyTaggedText(struct WordSet *words, struct Strbuf *dst, struct St
     u16 *cursor;
     u32 slot;
     struct WordSlot *entry;
+#if LANGUAGE == LANGUAGE_KOREAN
+    u32 length;
+    u32 josaCode;
+    u16 lastChar;
+    u16 josa;
+#endif
 
     cursor = STRBUF_GetChars(src);
     STRBUF_Clear(dst);
@@ -883,7 +940,29 @@ void WORDSET_CopyTaggedText(struct WordSet *words, struct Strbuf *dst, struct St
                     PRINTSYS_AppendTag(entry->text, 0xBD, 4, 1, &tagParams[0]);
 #endif
                 }
-#if LANGUAGE != LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_KOREAN
+                length = STRBUF_GetLength(dst);
+                WORDSET_AppendUnpackedString(dst, words->slots[slot].text);
+                /* Parameter 1 of the tag asks for the particle that fits the word. */
+                josaCode = PRINTSYS_GetTagParam(cursor, 1);
+                if (words->slots[slot].tag.addsMarker != 0) {
+                    josa = JOSA_SelectForDecoWord(words->slots[slot].tag.addsMarker, josaCode);
+                } else {
+                    if (WORDSET_IsStringEqual(STRBUF_GetChars(words->slots[slot].text),
+                                              josaException_ko_02146E68.word)) {
+                        lastChar = JOSA_EXCEPTION_READING;
+                    } else {
+                        lastChar = WORDSET_GetLastChar(dst, length - 1);
+                    }
+                    josa = JOSA_Select(lastChar, josaCode);
+                }
+                if (josaCode & JOSA_FLAG_APPEND_TAG) {
+                    PRINTSYS_AppendTag(dst, 0xBD, 1, 0, 0);
+                }
+                if (josa != 0) {
+                    STRBUF_AppendChar(dst, josa);
+                }
+#elif LANGUAGE != LANGUAGE_JAPANESE
                 WORDSET_AppendUnpackedString(dst, words->slots[slot].text);
 #else
                 STRBUF_Append(dst, words->slots[slot].text);
@@ -1088,6 +1167,30 @@ u32 WORDSET_IsStringEqual(const u16 *left, const u16 *right)
  *       --addr 0x0201F47C --thumb
  */
 #if LANGUAGE != LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_KOREAN
+/* The last character from position start on, tags skipped. */
+u16 WORDSET_GetLastChar(struct Strbuf *text, u32 start)
+{
+    u16 *cursor = STRBUF_GetChars(text);
+    u16 terminator = STRBUF_GetEosChar();
+    u32 tagMarker = PRINTSYS_GetTagChar();
+    u16 last = terminator;
+    u16 ch;
+
+    cursor += start;
+    ch = *cursor++;
+    while (terminator != ch) {
+        if (ch == tagMarker) {
+            cursor = PRINTSYS_SkipTag(cursor - 1);
+        } else {
+            last = ch;
+        }
+        ch = *cursor++;
+    }
+    return last;
+}
+#endif
+
 u32 WORDSET_IsPackedString(struct Strbuf *text)
 {
     if (STRBUF_GetLength(text) != 0 && *STRBUF_GetChars(text) == 0xF100) {

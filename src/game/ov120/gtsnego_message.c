@@ -316,15 +316,14 @@ extern const char sGtsnegoMsgHeapName[];
 #define GTSNEGO_LIST_ACTOR_X 24
 #define GTSNEGO_LIST_WIN_X 7
 #define GTSNEGO_LIST_WIN_W 22
-#define GTSNEGO_TEXT_X 1
 #define GTSNEGO_SINGLE_TEXT_Y 2
 #else
 #define GTSNEGO_LIST_ACTOR_X 16
 #define GTSNEGO_LIST_WIN_X 6
 #define GTSNEGO_LIST_WIN_W 24
-#define GTSNEGO_TEXT_X 2
 #define GTSNEGO_SINGLE_TEXT_Y 0
 #endif
+#define GTSNEGO_TEXT_X PM_LANG_JA_KO(2, 1)
 
 extern const int gGtsnegoButtonYesNo[];
 extern const u16 gGtsnegoRowLabelA[],gGtsnegoRowLabelB[];

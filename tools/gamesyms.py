@@ -87,7 +87,7 @@ def lint(raw):
     last_row = max((i for i, l in enumerate(body) if row_like(l)), default=-1)
     bad = []
     for i, l in enumerate(body[:last_row + 1]):
-        if match.SYMBOL_RE.match(l):
+        if match.SYMBOL_RE.match(l) or match.OTHER_LANG_ROW_RE.match(l):
             continue
         if not l.strip() or l.strip() == '*':
             bad.append((l, 'blank line before a later row'))

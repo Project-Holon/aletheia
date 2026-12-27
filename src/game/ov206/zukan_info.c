@@ -142,10 +142,15 @@ struct Rec;
 #if LANGUAGE == LANGUAGE_JAPANESE
 #define ZUKAN_INFO_HEIGHT_VALUE_X 0x5d
 #define ZUKAN_INFO_WEIGHT_VALUE_X 0x64
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define ZUKAN_INFO_HEIGHT_VALUE_X 0x5e
+#define ZUKAN_INFO_WEIGHT_VALUE_X 0x64
 #else
 #define ZUKAN_INFO_HEIGHT_VALUE_X PM_LANG_EU(0x65, 0x5e, 0x5e, 0x5e, 0x5e)
 #define ZUKAN_INFO_WEIGHT_VALUE_X PM_LANG_EU(0x66, 0x64, 0x64, 0x64, 0x64)
 #endif
+/* The Pokedex entry page with the Japanese text, the one that prints its number with mode 0. */
+#define ZUKAN_INFO_JAPANESE_PAGE PM_LANG_KO(0, 5)
 #include "../sdk_ioreg.h"
 
 struct ClactVec2;
@@ -1020,7 +1025,7 @@ void ZUKAN_INFO_DrawPage(char *p, int idx)
 #if LANGUAGE == LANGUAGE_JAPANESE
         WORDSET_SetSlotNumber((struct WordSet *)h, 0, c, 3, 2, 0);
 #else
-        if (idx == 0) {
+        if (idx == ZUKAN_INFO_JAPANESE_PAGE) {
             WORDSET_SetSlotNumber((struct WordSet *)h, 0, c, 3, 2, 0);
         } else {
             WORDSET_SetSlotNumber((struct WordSet *)h, 0, c, 3, 2, 1);

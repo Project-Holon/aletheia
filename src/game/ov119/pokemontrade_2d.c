@@ -468,7 +468,9 @@ extern VecFx32 gCameraTargetC, gCameraTargetB, gCameraTargetA;
 extern const s16 gCameraParams[];
 extern const struct BgTemplate gSubBgTemplate4,gSubBgTemplate5,gSubBgTemplate7,gSubBgTemplate6;
 extern const char gDisplayConfig[];
-extern PointU32 gSubScreenWindowPos[PM_LANG_JA(26, 44)];
+/* The name initials on the sub screen: 26 letters, 44 kana or the 14 basic Hangul consonants. */
+#define POKETRADE_2D_INITIAL_COUNT PM_LANG_KO(PM_LANG_JA(26, 44), 14)
+extern PointU32 gSubScreenWindowPos[POKETRADE_2D_INITIAL_COUNT];
 extern const Pokemontrade2dCoords gSummaryIconCoords;
 extern const States gSummaryIconStates;
 extern const int gOfferIconPosA[6][2];
@@ -1584,7 +1586,7 @@ void POKETRADE_2D_LoadSubScreenGfx(TradeWork *p)
     BG_SYS_ChangeScrollImmediate(6, 0, -4);
     ARC_TOOL_DeleteHandle(h);
     GF_FONT_SetTextColor(1, 2, 15);
-    for (i = 0; i < PM_LANG_JA(26, 44); i++) {
+    for (i = 0; i < POKETRADE_2D_INITIAL_COUNT; i++) {
         p->subScreenWin[i] = (void *)BMP_WIN_Create(6, (u8)gSubScreenWindowPos[i].x, (u8)gSubScreenWindowPos[i].y, 2, 2, 14, 0);
         MSGDATA_ReadString((struct MsgBank *)(p->messageBank), i + 0x35, (void *)(p->infoTextOut));
         PRINTSYS_Print(BMP_WIN_GetBmp(p->subScreenWin[i]), 0, 0, (*(void * *)&p->infoTextOut), p->font);
@@ -1607,7 +1609,7 @@ void POKETRADE_2D_ClearSubScreen(TradeWork *p)
     BG_SYS_ChangeScrollImmediate(6, 0, 0);
     if (p->cursorActor) CLACT_SetActorDrawEnable((struct ClactActor *)p->cursorActor, 1);
     if (p->actorF18) CLACT_SetActorDrawEnable((struct ClactActor *)p->actorF18, 1);
-    for (i = 0; i < PM_LANG_JA(26, 44); i++) {
+    for (i = 0; i < POKETRADE_2D_INITIAL_COUNT; i++) {
         if (p->subScreenWin[i]) {
             BMP_WIN_ClearScreen((struct BmpWin *)(p->subScreenWin[i]));
             BMP_MENUWORK_ClearWindowBorder(p->subScreenWin[i], 2);

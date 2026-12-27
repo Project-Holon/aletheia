@@ -15,6 +15,9 @@
  * The last initial (26) lists every word that is not one of the 10 excluded
  * characters in the table at sPmsiSearchExcludedChars.
  *
+ * Korean has 20 Hangul initials.  The keys type jamo, which the ARM9 syllable
+ * composer joins, so the search keeps the finished syllables beside the typed keys.
+ *
  * symbols:
  *   GFL_HEAP_Alloc 0x02030734 arm
  *   GFL_HEAP_Free 0x020307B0 arm
@@ -63,22 +66,43 @@
  *   PMS_INPUT_DATA_GetInitialWordId 0x021B99F0 thumb ov110
  *   PMS_INPUT_DATA_GetWordString 0x021B9A3C thumb ov110
  *   PMS_INPUT_DATA_GetInvalidWordId 0x021B9A48 thumb ov110
+ *   STRBUF_AppendChar 0x02045AFC arm
+ *   HANGUL_IsJamo 0x0202FCE4 thumb ko
+ *   HANGUL_Create 0x0202FEEC thumb ko
+ *   HANGUL_SetFont 0x0202FF10 thumb ko
+ *   HANGUL_Delete 0x0202FF14 thumb ko
+ *   HANGUL_Input 0x0202FF1C thumb ko
+ *   HANGUL_Backspace 0x0202FFB8 thumb ko
+ *   HANGUL_Flush 0x0202FFCC thumb ko
+ *   HANGUL_Clear 0x0202FFE0 thumb ko
+ *   HANGUL_HasChar 0x0202FFE8 thumb ko
+ *   HANGUL_GetChar 0x0202FFF8 thumb ko
+ *   HANGUL_GetLength 0x02030014 thumb ko
  */
 #include "pms_input_data_shared_types.h"
 #include "pms_input_view_shared_types.h"
 #include "pmsi_search_shared_types.h"
 #include "../types.h"
 #include "../version.h"
+#include "../arm9/hangul_input.h"
 #include "../ov067/msgsearch_types.h"
 extern void *__builtin__clear(void *dest, unsigned long size);
 
-/* Japanese searches 45 kana initials and takes 7 keys; the other languages use 27 letters and 13 keys. */
+/* Japanese searches 45 kana initials and takes 7 keys, Korean 20 Hangul initials and 28 keys
+ * (at most 7 syllables), the other languages 27 letters and 13 keys. */
 #if LANGUAGE == LANGUAGE_JAPANESE
 #define PMSI_SEARCH_INITIAL_COUNT 45
 #define PMSI_SEARCH_OTHER_INITIAL 44
 #define PMSI_SEARCH_INPUT_MAX 7
 #define PMSI_SEARCH_STRBUF_SIZE 15
 #define PMSI_SEARCH_KEY_COUNT 0x30
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define PMSI_SEARCH_INITIAL_COUNT 20
+#define PMSI_SEARCH_OTHER_INITIAL 19
+#define PMSI_SEARCH_INPUT_MAX 28
+#define PMSI_SEARCH_STRBUF_SIZE 57
+#define PMSI_SEARCH_KEY_COUNT 0x22
+#define PMSI_SEARCH_SYLLABLE_MAX 7
 #else
 #define PMSI_SEARCH_INITIAL_COUNT 27
 #define PMSI_SEARCH_OTHER_INITIAL 26
@@ -91,6 +115,8 @@ extern void *__builtin__clear(void *dest, unsigned long size);
 /* Words in the search index differ per language, so the result list is sized per language. */
 #if LANGUAGE == LANGUAGE_JAPANESE
 #define PMSI_SEARCH_RESULT_MAX 106
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define PMSI_SEARCH_RESULT_MAX 299
 #else
 #define PMSI_SEARCH_RESULT_MAX PM_LANG_EU(264, 196, 235, 235, 175)
 #endif
@@ -115,6 +141,12 @@ struct PmsiSearch {
     } results[PMSI_SEARCH_RESULT_CAP];
     u16 wordIds[PMSI_SEARCH_RESULT_CAP + 1];
     struct U16Vec *inputText;
+#if LANGUAGE == LANGUAGE_KOREAN
+    struct HangulComposer *composer;
+    u16 composed[PMSI_SEARCH_SYLLABLE_MAX + 1];
+    u16 composedEnd[PMSI_SEARCH_SYLLABLE_MAX + 1]; /* [n] is the number of keys typed for the first n syllables */
+    u16 composedCount;
+#endif
     u16 inputKeys[PMSI_SEARCH_INPUT_MAX];
     u16 reserved;
     u8 inputCount;
@@ -146,6 +178,12 @@ extern const u16 sPmsiSearchBankFileIds[];
 extern const u16 sPmsiSearchExcludedChars[10];
 extern const struct KanaKey sPmsiKanaKeys[];
 
+#if LANGUAGE == LANGUAGE_KOREAN
+
+void PMSI_SEARCH_PushSyllable(struct PmsiSearch *s, u16 syllable, u16 keyEnd);
+u16 PMSI_SEARCH_PopSyllable(struct PmsiSearch *s);
+#endif
+
 struct PmsiSearch *PMSI_SEARCH_Create(void *owner, struct PmsInputData *wordData, u16 heap);
 void PMSI_SEARCH_Delete(struct PmsiSearch *s);
 void PMSI_SEARCH_PushKey(struct PmsiSearch *s, int key);
@@ -175,6 +213,11 @@ struct PmsiSearch *PMSI_SEARCH_Create(void *owner, struct PmsInputData *wordData
     s->owner = owner;
     s->wordData = wordData;
     s->heapId = heap;
+#if LANGUAGE == LANGUAGE_KOREAN
+    s->composer = HANGUL_Create(0, heap);
+    s->composedCount = 0;
+    s->composedEnd[0] = 0;
+#endif
     PMSI_SEARCH_ClearInput(s);
     for (i = 0; i < PMSI_SEARCH_INITIAL_COUNT; i++) s->messageBanks[i] = MSGDATA_CreateFromArchive(1, 2, sPmsiSearchBankFileIds[i], heap);
     s->messageSearch = MSGSEARCH_Create(s->messageBanks, PMSI_SEARCH_INITIAL_COUNT, s->heapId);
@@ -182,9 +225,19 @@ struct PmsiSearch *PMSI_SEARCH_Create(void *owner, struct PmsInputData *wordData
     return s;
 }
 
+#if LANGUAGE == LANGUAGE_KOREAN
+void PMSI_SEARCH_SetFont(struct PmsiSearch *s, struct GfFont *font)
+{
+    HANGUL_SetFont(s->composer, font);
+}
+#endif
+
 void PMSI_SEARCH_Delete(struct PmsiSearch *s)
 {
     int i;
+#if LANGUAGE == LANGUAGE_KOREAN
+    HANGUL_Delete(s->composer);
+#endif
     STRBUF_Delete((struct Strbuf *)s->inputText);
     MSGSEARCH_Delete(s->messageSearch);
     for (i = 0; i < PMSI_SEARCH_INITIAL_COUNT; i++) MSGDATA_Delete(s->messageBanks[i]);
@@ -194,6 +247,24 @@ void PMSI_SEARCH_Delete(struct PmsiSearch *s)
 void PMSI_SEARCH_PushKey(struct PmsiSearch *s, int key)
 {
     int n;
+#if LANGUAGE == LANGUAGE_KOREAN
+    u16 ch;
+    u16 syllable;
+    if (s->composedCount >= PMSI_SEARCH_SYLLABLE_MAX) return;
+    ch = PMSI_SEARCH_GetKeyChar(key);
+    if (HANGUL_IsJamo(ch)) {
+        if (!HANGUL_Input(s->composer, ch, &syllable, s->composedCount >= PMSI_SEARCH_SYLLABLE_MAX - 1)) return;
+        if (syllable != 0) PMSI_SEARCH_PushSyllable(s, syllable, s->inputCount + 1 - HANGUL_GetLength(s->composer));
+    } else {
+        /* a key that is not a jamo ends the syllable being composed and is a syllable of its own */
+        syllable = HANGUL_Flush(s->composer);
+        if (syllable != 0) {
+            PMSI_SEARCH_PushSyllable(s, syllable, s->inputCount);
+            if (s->composedCount >= PMSI_SEARCH_SYLLABLE_MAX) return;
+        }
+        PMSI_SEARCH_PushSyllable(s, ch, s->inputCount + 1);
+    }
+#endif
     s->inputKeys[s->inputCount] = key;
     n = s->inputCount + 1;
     if (n > PMSI_SEARCH_INPUT_MAX - 1) n = PMSI_SEARCH_INPUT_MAX - 1;
@@ -204,10 +275,36 @@ void PMSI_SEARCH_PushKey(struct PmsiSearch *s, int key)
 int PMSI_SEARCH_PopKey(struct PmsiSearch *s)
 {
     if (s->inputCount == 0) return 0;
+#if LANGUAGE == LANGUAGE_KOREAN
+    if (!HANGUL_HasChar(s->composer)) {
+        /* no syllable is being composed: remove all the keys of the last finished one */
+        u16 start = PMSI_SEARCH_PopSyllable(s);
+        u16 i;
+        for (i = start; i <= s->inputCount; i++) s->inputKeys[i] = PMSI_SEARCH_KEY_NONE;
+        s->inputCount = start;
+        return 1;
+    }
+    HANGUL_Backspace(s->composer);
+#endif
     if (s->inputKeys[PMSI_SEARCH_INPUT_MAX - 1] == PMSI_SEARCH_KEY_NONE) --s->inputCount;
     s->inputKeys[s->inputCount] = PMSI_SEARCH_KEY_NONE;
     return 1;
 }
+
+#if LANGUAGE == LANGUAGE_KOREAN
+void PMSI_SEARCH_PushSyllable(struct PmsiSearch *s, u16 syllable, u16 keyEnd)
+{
+    s->composedEnd[s->composedCount + 1] = keyEnd;
+    s->composed[s->composedCount] = syllable;
+    s->composedCount++;
+}
+
+u16 PMSI_SEARCH_PopSyllable(struct PmsiSearch *s)
+{
+    s->composedCount--;
+    return s->composedEnd[s->composedCount];
+}
+#endif
 
 u8 PMSI_SEARCH_GetInputCount(struct PmsiSearch *s)
 {
@@ -220,6 +317,10 @@ void PMSI_SEARCH_ClearInput(struct PmsiSearch *s)
     for (i = 0; i < PMSI_SEARCH_INPUT_MAX; i++) s->inputKeys[i] = PMSI_SEARCH_KEY_NONE;
     s->inputCount = 0;
     s->hasResults = 0;
+#if LANGUAGE == LANGUAGE_KOREAN
+    HANGUL_Clear(s->composer);
+    s->composedCount = 0;
+#endif
 }
 
 /*
@@ -238,6 +339,16 @@ void PMSI_SEARCH_BuildInputText(struct PmsiSearch *s, struct U16Vec *out)
     text[PMSI_SEARCH_INPUT_MAX] = STRBUF_GetEosChar();
     STRBUF_SetString((struct Strbuf *)out, text);
 }
+
+#if LANGUAGE == LANGUAGE_KOREAN
+/* The finished syllables and the one being composed, for the title line. */
+void PMSI_SEARCH_GetComposedText(struct PmsiSearch *s, struct U16Vec *out)
+{
+    s->composed[s->composedCount] = STRBUF_GetEosChar();
+    STRBUF_SetString((struct Strbuf *)out, s->composed);
+    if (HANGUL_HasChar(s->composer)) STRBUF_AppendChar((struct Strbuf *)out, HANGUL_GetChar(s->composer));
+}
+#endif
 
 /*
  * evidence: ov110 loads ov067 at 021C0134; 021BAEDC creates messageSearch via ov067 021B6C74.

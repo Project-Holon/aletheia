@@ -120,6 +120,12 @@ def align(items, timg, tbase, windows, hint=None, reach=0x800, pin=None, wword=N
         m = pat.match(timg, t - tbase, t - tbase + sz)
         return bool(m) and m.end() == t - tbase + sz
 
+    def used(i):
+        """Size without the zero bytes (up to 3) that pad the object to its neighbour: the neighbour
+        can be another one in the target, with other padding."""
+        d = items[i]["data"]
+        return items[i]["size"] - min(3, len(d) - len(d.rstrip(b"\0")))
+
     for sec in windows:
         idx = [i for i in range(n) if items[i]["sec"] == sec]
         # pinned objects first, in link order: each pin must start after the pin before it (an
@@ -235,7 +241,7 @@ def align(items, timg, tbase, windows, hint=None, reach=0x800, pin=None, wword=N
             if before and max(res[j] for j in before) == lo_:
                 continue
             pj = max(before, key=lambda j: res[j]) if before else None
-            if pj is None or res[pj] + items[pj]["size"] <= lo_:
+            if pj is None or res[pj] + used(pj) <= lo_:
                 res[i] = cand[i]
         _trace("moved", idx, res, items, pins, cand)
         # unmatched objects before a matched one: backward from it
@@ -263,6 +269,18 @@ def align(items, timg, tbase, windows, hint=None, reach=0x800, pin=None, wword=N
                     t = hint(items[i]["addr"])
                     if t is not None and t >= lo and t + items[i]["size"] <= hi and at(i, t):
                         res[i] = t
+        # an unplaced object whose content, without its padding, stands at exactly one free place
+        for i in idx:
+            u = used(i)
+            if res[i] is not None or u < 8 or not info[i][0]:
+                continue
+            pat, lo, hi = _pattern(items[i]["addr"], items[i]["data"], u), windows[sec][0], windows[sec][1]
+            occ, m = [], pat.search(timg, lo - tbase, hi - tbase)
+            while m and len(occ) < 2:
+                occ.append(tbase + m.start())
+                m = pat.search(timg, m.start() + 1, hi - tbase)
+            if len(occ) == 1 and not any(res[j] is not None and res[j] < occ[0] + u and occ[0] < res[j] + used(j) for j in idx):
+                res[i] = occ[0]
         # an unplaced object of 8 bytes or more whose size is exactly a hole between placed objects,
         # with content that fits there (a table the target moved before its neighbour)
         for i in idx:

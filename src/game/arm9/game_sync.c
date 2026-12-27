@@ -15,8 +15,10 @@
  * symbols:
  *   MIi_CpuClear32  0x02082A7C  arm
  *   SAVE_CONTROL_GetBlock    0x020071CC  thumb
+ *   WIFI_HISTORY_SetCountryRegionState  0x020094D8  thumb
  */
 #include "game_sync_shared_types.h"
+#include "../version.h"
 
 #define GAME_SYNC_BLOCK_ID 0x23
 
@@ -35,6 +37,14 @@ struct WifiHistoryBlock {
 #include "save_control.h"
 
 #include "mi_memory.h"
+
+#if LANGUAGE == LANGUAGE_KOREAN
+#include "wifi_history.h"
+
+/* The Wi-Fi country code the Korean cartridge starts with, and the map state of the player's own region. */
+#define COUNTRY_KOREA 0xAA
+#define COUNTRY_REGION_OWN 3
+#endif
 
 struct DreamWorldSave *DREAM_WORLD_SAVE_GetBlock(struct SaveControl *saveControl);
 
@@ -85,4 +95,8 @@ u32 WIFI_HISTORY_GetBlockSize(void)
 void WIFI_HISTORY_ClearBlock(struct WifiHistoryBlock *data)
 {
     MI_CpuClear32(data, sizeof(struct WifiHistoryBlock));
+#if LANGUAGE == LANGUAGE_KOREAN
+    /* The same save block, with the layout of wifi_history.c. */
+    WIFI_HISTORY_SetCountryRegionState((struct WifiHistory *)data, COUNTRY_KOREA, 0, COUNTRY_REGION_OWN);
+#endif
 }

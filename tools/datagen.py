@@ -549,7 +549,9 @@ def _file_list(rg):
             continue
         raw = open(fp, encoding="latin1").read()
         h, _st = gamebuild._settings(raw)
-        res.append(dict(name=f, path=fp, raw=raw, addr=int(h["address"], 16), hsyms=gl.header_symbols(raw)))
+        addr = gl.file_address(raw, int(h["address"], 16), rg)
+        if addr is not None:
+            res.append(dict(name=f, path=fp, raw=raw, addr=addr, hsyms=gl.header_symbols(raw)))
     res.sort(key=lambda x: x["addr"])
     return res
 
@@ -583,8 +585,8 @@ def _names_in(raw, lo, hi):
     """name_XXXXXXXX tokens of a file that point into [lo, hi)."""
     for m in re.finditer(r"\b([A-Za-z_]\w*_([0-9A-Fa-f]{8}))\b", raw):
         a = int(m.group(2), 16)
-        if lo <= a < hi and not m.group(1).startswith(("func_", "sub_")) and "_ja_" not in m.group(1):
-            yield m.group(1), a            # `<name>_ja_XXXXXXXX` holds a black_ja address, not a Black one
+        if lo <= a < hi and not m.group(1).startswith(("func_", "sub_")) and not re.search(r"_(?:ja|ko)_", m.group(1)):
+            yield m.group(1), a            # `<name>_ja_XXXXXXXX` holds a black_ja address (`_ko_`: black_ko), not a Black one
 
 
 def companions(rg, out=None, relink=False):
@@ -639,19 +641,31 @@ def companions(rg, out=None, relink=False):
     pool_refs = {}          # target -> set(file index)
     hdr_names = {}          # addr -> {file index: [names]}
 
+    # addresses that a file's header gives to another overlay (`name 0x... data ov171`): overlays share
+    # addresses, and such a word is no reference into this region's .bss
+    foreign = [{int(m.group(1), 16) for m in re.finditer(
+        r"^\s*\*\s+\S+\s+0x([0-9A-Fa-f]+)\s+data\b.*?\s(ov\d+)\b", f["raw"].replace("\r\n", "\n").split("*/", 1)[0], re.M)
+        if m.group(2) != rg} for f in files]
+
     def refs_into(lo, hi, acc):
+        in_bss = lo >= end
         for site, v in words:
             if site < t0 and lo <= v < hi:
                 fi = bisect.bisect_right(fstarts, site) - 1
+                if in_bss and fi >= 0 and v in foreign[fi]:
+                    continue
                 if fi >= 0:
                     pool_refs.setdefault(v, set()).add(fi)
                 acc.add(v)
         for fi, f in enumerate(files):
             for n, (a, k) in f["hsyms"].items():
-                if k == "data" and lo <= a < hi and re.fullmatch(r"[A-Za-z_]\w*", n) and "_ja_" not in n:
+                if k == "data" and lo <= a < hi and re.fullmatch(r"[A-Za-z_]\w*", n) and not re.search(r"_(?:ja|ko)_", n) \
+                        and not (in_bss and a in foreign[fi]):
                     hdr_names.setdefault(a, {}).setdefault(fi, []).append(n)
                     acc.add(a)
             for n, a in _names_in(f["raw"], lo, hi):
+                if in_bss and a in foreign[fi]:
+                    continue
                 lstn = hdr_names.setdefault(a, {}).setdefault(fi, [])
                 if n not in lstn:
                     lstn.append(n)
@@ -896,7 +910,7 @@ def companions(rg, out=None, relink=False):
                 if k_:
                     return k_[-1][2] + (a_ - k_[-1][0])
             return white_map.to_white(a_, reg_)
-        if TARGET.endswith("_ja"):
+        if targets.east_asian(TARGET):
             import jatail
             _lj0 = json.load(open(os.path.join(targets.layout_dir(TARGET), "layout.json"), encoding="utf-8"))
             _oj0 = [x for x in _lj0["overlays"] if "ov%03d" % x["id"] == rg][0]
@@ -904,7 +918,9 @@ def companions(rg, out=None, relink=False):
             _own_it = [dict(addr=a_, size=b_ - a_, data=img[a_ - base:b_ - base], inner=[], own=True,
                             sec=".rodata" if a_ < s0 else ".data") for a_, b_ in own_occ if b_ > a_]
             _tl = sorted(_tl + _own_it, key=lambda x: x["addr"])
-            _win = {".rodata": (_oj0["ram_start"], _oj0["static_init_start"]),
+            # the tail starts after the target's code: an object that matches nothing must not
+            # take a place inside the code
+            _win = {".rodata": (white_map.code_end_ov(rg, t0) or _oj0["ram_start"], _oj0["static_init_start"]),
                     ".data": ((_oj0["static_init_end"] + 31) & ~31, _oj0["ram_start"] + _oj0["code_size"])}
             _pm = dict(white_map.ja_pool_map(rg))
             try:
@@ -941,6 +957,17 @@ def companions(rg, out=None, relink=False):
                 ob["size"] = cut - ob["addr"]
                 ob["data"] = ob["data"][:ob["size"]]
                 ob["ptrs"] = {k: v for k, v in ob["ptrs"].items() if 4 * k + 4 <= ob["size"]}
+            # an object whose first part the code finds at a pinned place, while the function pointers
+            # after it stand elsewhere: two tables in the target.  The names of its start are the
+            # pinned address
+            for ob, t_ in _placed:
+                pn_ = _pm.get(ob["addr"])
+                if pn_ is None or pn_ == t_ or ob.get("own") or ob["addr"] % 4 or not ob["name"].startswith("dg_"):
+                    continue
+                n1_ = next((k_ for k_ in range(0, len(ob["data"]) - 3, 4)
+                            if jatail._addr_like(struct.unpack_from("<I", ob["data"], k_)[0])), 0)
+                if n1_ and wimg[pn_ - wo["ram_start"]:pn_ - wo["ram_start"] + n1_] == ob["data"][:n1_]:
+                    ob.setdefault("ja_abs", {})[ob["addr"]] = pn_
             for n_, (ob, t_) in enumerate(_placed):
                 # the next object in target order (the target can reorder a file's objects)
                 nx = min([t2 for ob2, t2 in _placed if ob2["sec"] == ob["sec"] and t2 > t_] + [_win[ob["sec"]][1]])
@@ -1017,26 +1044,26 @@ def companions(rg, out=None, relink=False):
             try:
                 # (a Japanese target plans from the pools, not from an earlier link of its own: the
                 # result must not depend on which link ran before)
-                m0 = white_map.to_white(ob["addr"], rg, exact=not TARGET.endswith("_ja"))
+                m0 = white_map.to_white(ob["addr"], rg, exact=not targets.east_asian(TARGET))
             except KeyError:
                 m0 = None
             tl.append(white_map.refine(ob["addr"], m0) if m0 is not None else None)
             ref_.append(m0 is not None and tl[-1] != m0)
         tl.append(_ow2["bss_end"])
-        if os.environ.get("JATAIL_DEBUG") and TARGET.endswith("_ja"):
+        if os.environ.get("JATAIL_DEBUG") and targets.east_asian(TARGET):
             for _i, _ob in enumerate(bl):
                 print("  bssobj %08X size %X target %s" % (_ob["addr"], _ob["size"], "None" if tl[_i] is None else "%08X" % tl[_i]))
         ref_.append(False)
         _bs0 = [ob["size"] for ob in bl]
         for i, ob in enumerate(bl):
             if tl[i] is not None and tl[i + 1] is not None \
-                    and ((ref_[i] and ref_[i + 1]) if TARGET.endswith("_ja") else (ref_[i] or ref_[i + 1])) \
-                    and 0 < tl[i + 1] - tl[i] != ob["size"]                     and (not TARGET.endswith("_ja") or (abs(tl[i + 1] - tl[i] - ob["size"]) <= 0x40
+                    and ((ref_[i] and ref_[i + 1]) if targets.east_asian(TARGET) else (ref_[i] or ref_[i + 1])) \
+                    and 0 < tl[i + 1] - tl[i] != ob["size"]                     and (not targets.east_asian(TARGET) or (abs(tl[i + 1] - tl[i] - ob["size"]) <= 0x40
                                                       and (tl[i + 1] - tl[i] - ob["size"]) % 4 == 0)):
                 if os.environ.get("JATAIL_DEBUG"):
                     print("  bss %08X size %X -> %X (target %X..%X)" % (ob["addr"], ob["size"], tl[i + 1] - tl[i], tl[i], tl[i + 1]))
                 ob["size"] = tl[i + 1] - tl[i]
-        if TARGET.endswith("_ja") and sum(ob["size"] for ob in bl) != sum(_bs0):
+        if targets.east_asian(TARGET) and sum(ob["size"] for ob in bl) != sum(_bs0):
             for ob, z_ in zip(bl, _bs0):        # the bss of both games has one size: resizes that do not cancel are wrong
                 ob["size"] = z_
         white_map.set_context(None)
@@ -1077,6 +1104,9 @@ def companions(rg, out=None, relink=False):
             for run in runs:
                 a_, b_ = objs[run[0]]["addr"], objs[run[-1]]["addr"] + objs[run[-1]]["size"]
                 ta, tb = t0_t + (a_ - t0), s0_t - (s0 - b_)
+                nx_ = objs[run[-1] + 1] if run[-1] + 1 < len(objs) else None
+                if nx_ and nx_["sec"] == ".rodata" and nx_.get("tt") is not None:
+                    tb = nx_["tt"]      # placed by content: the tables after the run can change size too
                 if tb <= ta:
                     blockers.append("volatile run %08X..%08X has size %d in the target" % (a_, b_, tb - ta))
                     continue
@@ -1108,7 +1138,7 @@ def companions(rg, out=None, relink=False):
     # its place so the names point at the real data
     ja_gaps = 0
     _ja_t0 = None
-    if WHITE and TARGET.endswith("_ja"):
+    if WHITE and targets.east_asian(TARGET):
         import white_map
         _lj = json.load(open(os.path.join(targets.layout_dir(TARGET), "layout.json"), encoding="utf-8"))
         _oj = [x for x in _lj["overlays"] if "ov%03d" % x["id"] == rg][0]
@@ -1450,9 +1480,9 @@ def companions(rg, out=None, relink=False):
         with open(os.path.join(out, stem + suffix + ".c"), "w", encoding="latin1", newline="\n") as fh:
             fh.write(body)
     plan = [("%08X" % ob["addr"], ob["size"], ob["sec"], files[ob["owner"]]["name"], ob["name"]) for ob in objs]
-    if WHITE and TARGET.endswith("_ja") and wt0 is None and _ja_t0 is not None:
+    if WHITE and targets.east_asian(TARGET) and wt0 is None and _ja_t0 is not None:
         wt0 = _ja_t0        # the lowest target address of the tail's objects (the target can reorder them)
-    if WHITE and TARGET.endswith("_ja") and wt0 is None and not any(ob["sec"] == ".rodata" for ob in objs)             and not any(a_ < s0 for a_, _b in own_occ):
+    if WHITE and targets.east_asian(TARGET) and wt0 is None and not any(ob["sec"] == ".rodata" for ob in objs)             and not any(a_ < s0 for a_, _b in own_occ):
         # no .rodata in the tail: it starts at the target's static-initialiser table
         wt0 = [x for x in json.load(open(os.path.join(targets.layout_dir(TARGET), "layout.json"), encoding="utf-8"))["overlays"]
                if "ov%03d" % x["id"] == rg][0]["static_init_start"]

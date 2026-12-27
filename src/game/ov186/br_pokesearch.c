@@ -182,7 +182,7 @@ extern const struct BrListMenuConfig gBrPokeSearchListConfig;
 extern const char gBrPokeSearchHitTable[];
 extern const u16 gBrPokeSearchGroupStart[];
 
-typedef char BrPokeSearchCheckSize[(sizeof(void *) != 4 || (sizeof(struct BrPokeSearch) == 0x6c + 4 * BR_POKESEARCH_GROUP_COUNT)) ? 1 : -1];
+typedef char BrPokeSearchCheckSize[(sizeof(void *) != 4 || (sizeof(struct BrPokeSearch) == 0x60 + 4 * BR_POKESEARCH_GROUP_COUNT + ((BR_POKESEARCH_GROUP_COUNT + 3) & ~3))) ? 1 : -1];
 typedef char BrListMenuConfigCheckSize[(sizeof(void *) != 4 || (sizeof(struct BrListMenuConfig) == 40)) ? 1 : -1];
 
 /* Phases of the screen state machine. */
@@ -377,11 +377,13 @@ void BR_POKESEARCH_CreateGroupWindows(struct BrPokeSearch *ps)
     for (i = 0; i < BR_POKESEARCH_GROUP_COUNT; i++) {
 #if LANGUAGE == LANGUAGE_JAPANESE
         x = (i >= 5 ? (i - 5) * 6 : i * 6) + 3;
+#elif LANGUAGE == LANGUAGE_KOREAN
+        x = (i % 4) * 6 + 5;
 #else
         x = (i % 5) * 6 + 2;
 #endif
         y = 6;
-        if (i < 5) y = 0;
+        if (i < PM_LANG_KO(5, 4)) y = 0; /* the windows in the upper row */
         ps->groupWin[i] = BR_UTIL_Create(4, (unsigned char)x, (unsigned char)(y + 4), PM_LANG_JA((unsigned)4, 2u), 2, 14, ps->printQue, ps->heapId);
         color = 0x3da0;
         if (!ps->groupHasSeen[i]) color = 0x2da0;

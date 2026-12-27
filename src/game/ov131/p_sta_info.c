@@ -75,6 +75,9 @@
 
 #include "../version.h"
 
+/* Red text of a female trainer's name: letter 3 shadow 4, in Korean 13 and 14. */
+#define P_STA_INFO_OT_FEMALE_COLOR PM_LANG_KO(0xc80, 0x35c0)
+
 /* Source line number passed to the work allocation. */
 /* Text and icon columns of the info page; Spanish and German print one pixel further right. */
 #if LANGUAGE == LANGUAGE_JAPANESE
@@ -386,7 +389,7 @@ void P_STA_INFO_DrawStats(PStatusWork *wk, PStaInfoWork *work, void *mon)
         tmpValue=POKE_TOOL_GetBoxValue(mon,0x9a,(uptr)otName);
 #endif
         if(tmpValue==0) color=0x14c0;
-        else if(tmpValue==1) color=0xc80;
+        else if(tmpValue==1) color=P_STA_INFO_OT_FEMALE_COLOR;
 #ifdef __MWERKS__
         POKE_TOOL_GetBoxValue(mon,0x8d,otName);
 #else

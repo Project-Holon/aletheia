@@ -1222,7 +1222,7 @@ void WIFICLUB_DrawPlayerInfoWindow(WifiClubWork *work)
     if (MYSTATUS_GetSex(myStatus) == 0)
         GF_FONT_SetTextColor(5, 6, 0);
     else
-        GF_FONT_SetTextColor(3, 4, 0);
+        GF_FONT_SetTextColor(PM_LANG_KO(3, 13), PM_LANG_KO(4, 14), 0);
     PRINTSYS_Print(BMP_WIN_GetBmp(work->playerInfoWin), 32, 0, (struct Strbuf *)name, work->textFont);
     STRBUF_Delete((struct Strbuf *)name);
     kind = WIFICLUB_GetStatusKind(work, work->localStatus);
@@ -1236,7 +1236,7 @@ void WIFICLUB_DrawPlayerInfoWindow(WifiClubWork *work)
             if (sex == 0)
                 GF_FONT_SetTextColor(5, 6, 0);
             else if (sex == 1)
-                GF_FONT_SetTextColor(3, 4, 0);
+                GF_FONT_SetTextColor(PM_LANG_KO(3, 13), PM_LANG_KO(4, 14), 0);
             WIFILIST_CopyFriendNameToStrbuf(work->friendList, DWC_RAP_GetTargetFriendIndex(), (struct Strbuf *)work->rawText);
         }
     } else {

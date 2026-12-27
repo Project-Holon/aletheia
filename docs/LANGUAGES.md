@@ -127,5 +127,34 @@ literal pools of the functions whose code matches (`white_map.ja_pool_map`). The
 (`tools/arm9data.py`) is placed the same way. A few objects that no pool of the listings places
 are found from a first data-mode link: where the linked code loads another address than the
 target's code at the same place, `tools/jafix.py` records the target's address, and the next
-link uses it. `romlink.py --relink` runs these passes itself for the Japanese targets.
+link uses it. `romlink.py --relink` runs these passes itself for the Japanese and Korean targets.
+The search starts where the target's code ends, and the link fails when the data of an overlay
+covers its code.
 
+## Korean
+
+The Korean cartridges (`black_ko`, `white_ko`) are a build of the same program as the European
+ones, with a text system of their own:
+
+- Hangul is composed while the player types. `arm9/hangul_input.c` splits a syllable into its
+  jamo, combines them again and keeps the syllable being typed. Name entry (`ov194`) and the
+  easy-chat search (`ov110`) use it, and their key tables are Korean.
+- A Korean particle (josa) has two forms, for a word that ends in a vowel or in a consonant.
+  The word set picks the form from the last character of the word (`arm9/wordset.c`). A list
+  read from a message archive holds the exceptions.
+- The species lists of the GTS have 14 entries, one per initial consonant. A name is 5
+  characters, as in Japanese.
+
+`version.h` has two more names for these sites:
+
+| Name | Meaning |
+|---|---|
+| `PM_LANG_KO(other, korean)` | a value that differs only in Korean |
+| `PM_LANG_JA_KO(other, japanese_korean)` | a value that Japanese and Korean share |
+
+Data that only Korean has is declared as `<prefix>_ko_<address>` with its Korean Black address.
+A function that only Korean has gets a `symbols:` row that ends in `ko`, with that address. A
+file that only the Korean cartridges have carries `cartridge: ko` in its header block, and its
+`address:` is the Korean Black one. The tools leave the file out of every other target.
+
+The data after the code is placed with the rules described under Japanese.

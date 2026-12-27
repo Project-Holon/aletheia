@@ -32,4 +32,9 @@ int PMSI_SEARCH_GetKeyRight(int i);
 u8 PMSI_SEARCH_GetKeyKind(u32 i);
 /* END mkheaders: generated region */
 
+/* Only the Korean cartridges compose syllables from the typed jamo. */
+struct GfFont;
+void PMSI_SEARCH_SetFont(struct PmsiSearch *s, struct GfFont *font);
+void PMSI_SEARCH_GetComposedText(struct PmsiSearch *s, struct U16Vec *out);
+
 #endif

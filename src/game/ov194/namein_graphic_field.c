@@ -62,12 +62,21 @@
  *   NAMEIN_GRAPHIC_GetGridWidth 0x021F4D9C thumb ov194
  *   d_021F5544 0x021F5544 data a4
  *   d_021F5550 0x021F5550 data a4
+ *   HANGUL_Create  0x0202FEEC  thumb ko
+ *   HANGUL_Delete  0x0202FF14  thumb ko
+ *   HANGUL_Input  0x0202FF1C  thumb ko
+ *   HANGUL_Backspace  0x0202FFB8  thumb ko
+ *   HANGUL_Flush  0x0202FFCC  thumb ko
+ *   HANGUL_Clear  0x0202FFE0  thumb ko
+ *   HANGUL_HasChar  0x0202FFE8  thumb ko
+ *   HANGUL_GetChar  0x0202FFF8  thumb ko
  */
 /* The DS code passes the heap id as a word (the original prototypes); the definitions take a halfword. The host build uses the header. */
 #ifdef __MWERKS__
 #define NAMEIN_GRAPHIC_LoadCharMember NAMEIN_GRAPHIC_LoadCharMember_header
 #define NAMEIN_GRAPHIC_LoadPairMember NAMEIN_GRAPHIC_LoadPairMember_header
 #endif
+#include "../arm9/hangul_input.h"
 #include "namein_graphic_shared_types.h"
 #include "namein_data.h"
 #ifdef __MWERKS__
@@ -223,6 +232,9 @@ void NAMEIN_GRAPHIC_InitInputField(u8 *p, struct Strbuf *a, u16 b, NameinFontArg
     ((struct NameinGraphicInputField *)p)->font = (struct GfFont *)c;
     ((struct NameinGraphicInputField *)p)->maxLength = b;
     ((struct NameinGraphicInputField *)p)->printSys = d;
+#if LANGUAGE == LANGUAGE_KOREAN
+    ((struct NameinGraphicInputField *)p)->composer = HANGUL_Create((struct GfFont *)c, f);
+#endif
     h = BMP_WIN_Create(0, 8, 2, 0x18, 2, 15, 1);
     ((struct NameinGraphicInputField *)p)->bmpWin = h;
     BMP_WIN_TransferChars((struct BmpWin *)h);
@@ -230,7 +242,7 @@ void NAMEIN_GRAPHIC_InitInputField(u8 *p, struct Strbuf *a, u16 b, NameinFontArg
     BG_SYS_PushTile(BMP_WIN_GetBgLayer((struct BmpWin *)h));
     ((struct NameinGraphicInputField *)p)->win = ((struct NameinGraphicInputField *)p)->bmpWin;
     ((struct NameinGraphicInputField *)p)->drawDone = i;
-    ((struct NameinGraphicInputField *)p)->strbuf = STRBUF_Create(0xe, f);
+    ((struct NameinGraphicInputField *)p)->strbuf = STRBUF_Create(PM_LANG_KO(0xe, 0xc), f);
     for (i = 0; i < 3; i++) {
         ((struct NameinGraphicInputField *)p)->charMember[i] = NAMEIN_GRAPHIC_LoadCharMember(i, f);
     }
@@ -273,14 +285,18 @@ void NAMEIN_GRAPHIC_InitInputField(u8 *p, struct Strbuf *a, u16 b, NameinFontArg
 
 void NAMEIN_GRAPHIC_DeleteInputField(u8 *p) { int i;NAMEIN_GRAPHIC_FreePairMember(((NameinGraphicInputField *)p)->pairMember);
 for(i=0;i<3;i++)NAMEIN_GRAPHIC_FreeHandle(((struct NameinGraphicInputField *)p)->charMember[(u32)i]);
-STRBUF_Delete(((NameinGraphicInputField *)p)->strbuf);BMP_WIN_Delete((struct BmpWin *)(((NameinGraphicInputField *)p)->bmpWin));MI_CpuFill8(p,0,sizeof(NameinGraphicInputField)); }
+STRBUF_Delete(((NameinGraphicInputField *)p)->strbuf);BMP_WIN_Delete((struct BmpWin *)(((NameinGraphicInputField *)p)->bmpWin));
+#if LANGUAGE == LANGUAGE_KOREAN
+HANGUL_Delete(((NameinGraphicInputField *)p)->composer);
+#endif
+MI_CpuFill8(p,0,sizeof(NameinGraphicInputField)); }
 
 /*
  * lever: load window in each print arm; p+i*4+0x44 preserves per-element bases and constant registers.
  */
 int NAMEIN_GRAPHIC_RefreshInputField(u8 *p)
 {
- u16 table[14];
+ u16 table[PM_LANG_KO(14, 12)];
  u16 pair[2];
  int i;
 #if LANGUAGE == LANGUAGE_JAPANESE
@@ -289,12 +305,33 @@ int NAMEIN_GRAPHIC_RefreshInputField(u8 *p)
  int x;
 #endif
  void *window;
+#if LANGUAGE == LANGUAGE_KOREAN
+ int length;
+ int total;
+ int composing;
+#endif
  if(((NameinGraphicInputField *)p)->needsRefresh){
+#if LANGUAGE == LANGUAGE_KOREAN
+  length=((NameinGraphicInputField *)p)->primaryLength;
+  total=length;
+  if(length)WORDSET_CopyString((u16 *)p,table,length+1);
+  /* The syllable being composed follows the text. */
+  composing=HANGUL_HasChar(((NameinGraphicInputField *)p)->composer);
+  if(composing>0){
+   table[length]=HANGUL_GetChar(((NameinGraphicInputField *)p)->composer);
+   table[length+1]=STRBUF_GetEosChar();
+   total++;
+  }
+  if(total>0){
+   BMP_Clear(BMP_WIN_GetBmp(((NameinGraphicInputField *)p)->bmpWin),0);
+   for(i=0;i<total;i++){
+#else
   if(((NameinGraphicInputField *)p)->primaryLength)WORDSET_CopyString((u16 *)p,table,((NameinGraphicInputField *)p)->primaryLength+1);
   if(((NameinGraphicInputField *)p)->secondaryLength)WORDSET_CopyString((u16 *)(((struct NameinGraphicInputField *)p)->secondary),table+((NameinGraphicInputField *)p)->primaryLength,((NameinGraphicInputField *)p)->secondaryLength+1);
   if(((NameinGraphicInputField *)p)->primaryLength+((NameinGraphicInputField *)p)->secondaryLength>0){
    BMP_Clear(BMP_WIN_GetBmp(((NameinGraphicInputField *)p)->bmpWin),0);
    for(i=0;i<((NameinGraphicInputField *)p)->primaryLength+((NameinGraphicInputField *)p)->secondaryLength;i++){
+#endif
     pair[0]=table[i];pair[1]=STRBUF_GetEosChar();
     STRBUF_SetStringN(((NameinGraphicInputField *)p)->strbuf,pair,2);
 #if LANGUAGE == LANGUAGE_JAPANESE
@@ -333,6 +370,12 @@ int NAMEIN_GRAPHIC_RefreshInputField(u8 *p)
 
 int NAMEIN_GRAPHIC_Backspace(unsigned char *p)
 {
+#if LANGUAGE == LANGUAGE_KOREAN
+    if (HANGUL_Backspace(((NameinGraphicInputField *)p)->composer)) {
+        ((NameinGraphicInputField *)p)->needsRefresh = 1;
+        return 1;
+    }
+#else
     if (((NameinGraphicInputField *)p)->secondaryLength != 0) {
         ((NameinGraphicInputField *)p)->secondaryLength -= 1;
         ((NameinGraphicInputField *)p)->secondary[((NameinGraphicInputField *)p)->secondaryLength] =
@@ -340,6 +383,7 @@ int NAMEIN_GRAPHIC_Backspace(unsigned char *p)
         ((NameinGraphicInputField *)p)->needsRefresh = 1;
         return 1;
     }
+#endif
     if (((NameinGraphicInputField *)p)->primaryLength != 0) {
         ((NameinGraphicInputField *)p)->primaryLength -= 1;
         *(unsigned short *)(p + ((NameinGraphicInputField *)p)->primaryLength * 2) =
@@ -365,6 +409,22 @@ int NAMEIN_GRAPHIC_AppendChar(char *p, unsigned short v)
 
 int NAMEIN_GRAPHIC_AppendCandidate(unsigned char *p, unsigned short a, u32 b)
 {
+#if LANGUAGE == LANGUAGE_KOREAN
+    u16 commit;
+    int isLast = ((NameinGraphicInputField *)p)->primaryLength >= ((NameinGraphicInputField *)p)->maxLength - 1;
+
+    if (((NameinGraphicInputField *)p)->primaryLength >= ((NameinGraphicInputField *)p)->maxLength) {
+        return 0;
+    }
+    if (HANGUL_Input(((NameinGraphicInputField *)p)->composer, a, &commit, isLast)) {
+        if (commit != 0) {
+            NAMEIN_GRAPHIC_AppendChar((char *)p, commit);
+        }
+        ((NameinGraphicInputField *)p)->needsRefresh = 1;
+        return 1;
+    }
+    return 0;
+#else
     if (((NameinGraphicInputField *)p)->primaryLength < ((NameinGraphicInputField *)p)->maxLength &&
         ((NameinGraphicInputField *)p)->secondaryLength < 3) {
         ((NameinGraphicInputField *)p)->secondary[((NameinGraphicInputField *)p)->secondaryLength] = a;
@@ -376,6 +436,7 @@ int NAMEIN_GRAPHIC_AppendCandidate(unsigned char *p, unsigned short a, u32 b)
         return 1;
     }
     return 0;
+#endif
 }
 
 /*
@@ -433,6 +494,12 @@ void NAMEIN_GRAPHIC_CopyToStrbuf(char *self, struct Strbuf *dst)
 
 void NAMEIN_GRAPHIC_ClearSecondary(char *p)
 {
+#if LANGUAGE == LANGUAGE_KOREAN
+    if (HANGUL_HasChar(((NameinGraphicInputField *)p)->composer)) {
+        HANGUL_Clear(((NameinGraphicInputField *)p)->composer);
+        ((NameinGraphicInputField *)p)->needsRefresh = 1;
+    }
+#else
     if (((NameinGraphicInputField *)p)->secondaryLength != 0)
     {
         unsigned int v;
@@ -441,11 +508,23 @@ void NAMEIN_GRAPHIC_ClearSecondary(char *p)
         ((NameinGraphicInputField *)p)->secondary[((NameinGraphicInputField *)p)->secondaryLength] = v;
         ((NameinGraphicInputField *)p)->needsRefresh = 1;
     }
+#endif
 }
 
+#if LANGUAGE == LANGUAGE_KOREAN
+void NAMEIN_GRAPHIC_CommitSecondary(char *p)
+{
+    if (HANGUL_HasChar(((NameinGraphicInputField *)p)->composer)) {
+        NAMEIN_GRAPHIC_AppendChar(p, HANGUL_Flush(((NameinGraphicInputField *)p)->composer));
+    }
+    ((NameinGraphicInputField *)p)->needsRefresh = 1;
+}
+#else
 void NAMEIN_GRAPHIC_CommitSecondary(char *p) { int i; 
 for(i=0;i<((NameinGraphicInputField *)p)->secondaryLength;i++)NAMEIN_GRAPHIC_AppendChar(p,((struct NameinGraphicInputField *)p)->secondary[(u32)i]);
 ((NameinGraphicInputField *)p)->secondaryLength=0;((NameinGraphicInputField *)p)->secondary[((NameinGraphicInputField *)p)->secondaryLength]=STRBUF_GetEosChar();((NameinGraphicInputField *)p)->needsRefresh=1; }
+
+#endif
 
 void NAMEIN_GRAPHIC_ClearPrimary(u8 *p) {if(((NameinGraphicInputField *)p)->primaryLength) {((NameinGraphicInputField *)p)->primaryLength=0;*(u16 *)(p+((NameinGraphicInputField *)p)->primaryLength*2)=STRBUF_GetEosChar();((NameinGraphicInputField *)p)->needsRefresh=1;}NAMEIN_GRAPHIC_ClearSecondary((char *)p);}
 
@@ -458,6 +537,7 @@ int NAMEIN_GRAPHIC_IsFieldFull(char *p)
 
 u32 NAMEIN_GRAPHIC_GetLength(const u8 *p) {return ((NameinGraphicInputField *)p)->primaryLength;}
 
+#if LANGUAGE != LANGUAGE_KOREAN
 u32 NAMEIN_GRAPHIC_GetSecondaryLength(const u8 *p) {return ((NameinGraphicInputField *)p)->secondaryLength;}
 
 /*
@@ -490,6 +570,8 @@ int NAMEIN_GRAPHIC_PickCandidate(u8 *p,int direction)
  }
  return 0;
 }
+
+#endif
 
 int NAMEIN_GRAPHIC_HasNonSpace(u8 *p) {int i,spaces,n;n=*(volatile u16 *)&((NameinGraphicInputField *)p)->primaryLength;if(!n) return 0;spaces=0;i=0;while(i<n) {if(*(u16 *)(p+i*2)==PM_LANG_JA(32,0x3000)) spaces++;n=*(volatile u16 *)&((NameinGraphicInputField *)p)->primaryLength;i++;}return i!=spaces;}
 

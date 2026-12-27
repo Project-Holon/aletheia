@@ -353,7 +353,7 @@ def companions(out=None, relink=False, data_start=DATA_START):
         # content (tools/jatail.py), objects the code references first, through the literal pools
         # of matching functions (white_map.ja_pool_map); tw() is then the map for the tail
         jt_place, jt_size, _pm = {}, {}, {}
-        if datagen.TARGET.endswith("_ja"):
+        if targets.east_asian(datagen.TARGET):
             import jatail
             _pm = dict(white_map.ja_pool_map("arm9"))
             try:
@@ -565,6 +565,33 @@ def companions(out=None, relink=False, data_start=DATA_START):
                 if not ok_:
                     del ob["ptrs"][k]
                     ob["wraw"].add(k)
+
+    # ---- .bss of a Japanese or Korean target: where the literal pools of the matching functions find an
+    # object at another distance from the one before it than in Black, either the target has an object
+    # of its own there (a raw one is added before it), or the object before it is shorter
+    if WHITE and targets.east_asian(datagen.TARGET):
+        import white_map
+        _pm = white_map.ja_pool_map("arm9")
+        shift, k = None, 0
+        while k < len(objs):
+            ob = objs[k]
+            t_ = _pm.get(ob["addr"]) if ob["sec"] == ".bss" else None
+            if t_ is not None:
+                sh_ = t_ - ob["addr"]
+                if shift is not None and sh_ != shift:
+                    pv, d_ = objs[k - 1], sh_ - shift
+                    if d_ > 0:
+                        n_ = "dgw_%08X" % (ob["addr"] + shift)
+                        objs.insert(k, dict(addr=ob["addr"], size=d_, sec=".bss", data=None, inner=[], ptrs={},
+                                            owner=pv["owner"], direct=[], ptrown=[], refown=[], names={}, name=n_,
+                                            src_name=n_, inner_names=[], wonly=True, wraw=set()))
+                        k += 1
+                    elif pv["size"] + d_ > 0:
+                        pv["size"] += d_
+                    else:
+                        blockers.append(".bss %08X: %d bytes less than Black before it" % (ob["addr"], -d_))
+                shift = sh_
+            k += 1
 
     # ---- emit
     out = out or os.path.join(datagen.datac_out(), RG)
@@ -786,9 +813,9 @@ def companions(out=None, relink=False, data_start=DATA_START):
               aliases=aliases, renames=renames, own=own_secs, stats=stats, blockers=blockers, plan=plan,
               shifted=[("%08X" % ob["addr"], ob["size"], files[ob["owner"]]["name"], [files[c]["name"] for c in ob["shifted"]])
                        for ob in objs if ob.get("shifted")])
+    stats["secure_arrays"], stats["secure_bytes"], dl["stand_ins"] = secure_area(out, base, img, bsecs)
     with open(os.path.join(out, "datalink.json"), "w", newline="\n") as fh:
         json.dump(dl, fh, indent=1)
-    stats["secure_arrays"], stats["secure_bytes"] = secure_area(out, base, img, bsecs)
     return dict(out=out, stats=stats, blockers=blockers)
 
 
@@ -805,7 +832,7 @@ def secure_area(out, base, img, bsecs):
     the arrays of one file into one section, and these must sit apart); the first 12 bytes
     (0xE7FFDEFF x3) are their own array.  Each header names its array as a data symbol at the
     original address, so gamelink places the section there, as for any data section whose file
-    names its address.  Returns (number of arrays, their bytes)."""
+    names its address.  Returns (number of arrays, their bytes, stand-in addresses: see below)."""
     for f in os.listdir(out):
         if re.fullmatch(r"secure_area(_[0-9A-F]+)?\.c", f):
             os.remove(os.path.join(out, f))
@@ -832,17 +859,22 @@ def secure_area(out, base, img, bsecs):
             parts.append((a, a + 12, True))
             a += 12
         parts.append((a, b, False))
+    # An array that starts where Black has a thunk would be mapped as that thunk: its header carries
+    # a stand-in address inside the array, and gamelink maps the stand-in to the real start
+    stand = {}
     if WHITE:
         import white_map
-        clash = [hex(a) for a, _b, _m in parts if str(a) in white_map._load().get("secure_map", {})]
-        if clash:
-            raise RuntimeError("White secure area: a filler array starts at the Black address of a thunk %s" % clash)
+        thunks = {int(k) for k in white_map._load().get("secure_map", {})}
+        for a, b, _m in parts:
+            if a in thunks:
+                stand[a] = next(x for x in range(a + 2, b, 2) if x not in thunks)
     for a, b, mark in parts:
         n = "secure_area_%X" % (a - base)
+        at = stand.get(a, a)
         text = ["/*",
                 " * file:     %s.c" % n,
                 " * function: none",
-                " * address:  0x%08X" % a,
+                " * address:  0x%08X" % at,
                 " * region:   arm9",
                 " * compiler: dsi/1.1p1",
                 " * flags:    -O4,p",
@@ -854,7 +886,7 @@ def secure_area(out, base, img, bsecs):
                 " * exists), generated from the user's dump by tools/arm9data.py.  Never committed.",
                 " *",
                 " * symbols:",
-                " *   %s  0x%08X  data" % (n, a),
+                " *   %s  0x%08X  data" % (n, at),
                 " */",
                 "",
                 "typedef unsigned char u8;",
@@ -870,7 +902,7 @@ def secure_area(out, base, img, bsecs):
             text.append("};")
         with open(os.path.join(out, n + ".c"), "w", encoding="latin1", newline="\n") as fh:
             fh.write("\n".join(text) + "\n")
-    return len(parts), sum(b - a for a, b, _m in parts)
+    return len(parts), sum(b - a for a, b, _m in parts), {str(v): k for k, v in stand.items()}
 
 
 def main():

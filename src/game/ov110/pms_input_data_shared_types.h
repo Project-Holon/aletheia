@@ -5,9 +5,12 @@
 #include "../version.h"
 
 #define PMS_INPUT_DATA_CATEGORY_COUNT 12
-/* Japanese sorts the words by 45 kana initials, the other languages by 27 letters. */
+/* Japanese sorts the words by 45 kana initials, Korean by 20 Hangul initials, the other
+ * languages by 27 letters. */
 #if LANGUAGE == LANGUAGE_JAPANESE
 #define PMS_INPUT_DATA_INITIAL_COUNT 45
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define PMS_INPUT_DATA_INITIAL_COUNT 20
 #else
 #define PMS_INPUT_DATA_INITIAL_COUNT 27
 #endif

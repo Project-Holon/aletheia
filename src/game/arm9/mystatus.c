@@ -25,6 +25,11 @@
 #include "../version.h"
 #include "config_shared_types.h"
 
+#if LANGUAGE == LANGUAGE_KOREAN
+/* The Wi-Fi country code a new player starts with on the Korean cartridge. */
+#define COUNTRY_KOREA 0xAA
+#endif
+
 struct Strbuf;
 
 #include "mi_memory.h"
@@ -42,6 +47,8 @@ struct Strbuf;
 extern char mystatus_file_name[];
 
 void MYSTATUS_Init(struct MyStatus *mystatus);
+
+void MYSTATUS_SetNationAndArea(struct MyStatus *mystatus, u8 nation, u8 area);
 
 void MYSTATUS_SetRomCode(struct MyStatus *mystatus, u8 rom_code);
 
@@ -64,6 +71,9 @@ void MYSTATUS_Init(struct MyStatus *mystatus)
     MI_CpuFill8(mystatus, 0, sizeof(struct MyStatus));
     mystatus->language = PM_LANG_ID;
     MYSTATUS_SetRomCode(mystatus, PM_VERSION_ID);
+#if LANGUAGE == LANGUAGE_KOREAN
+    MYSTATUS_SetNationAndArea(mystatus, COUNTRY_KOREA, 0);
+#endif
 }
 
 /* Non-zero when all eight name characters are zero. */

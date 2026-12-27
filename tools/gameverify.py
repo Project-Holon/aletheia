@@ -47,6 +47,7 @@ sys.path.insert(0, HERE)
 import protofix as pf  # noqa: E402
 import restructure as rs  # noqa: E402
 import gamesyms as gs  # noqa: E402
+import targets  # noqa: E402
 
 
 def settings_of(raw):
@@ -163,6 +164,10 @@ def main():
             if raw.startswith('\xef\xbb\xbf'):
                 raw = raw[3:]
             h, st = settings_of(raw)
+            only = re.search(r'^ \* cartridge:\s*(\w+)\s*$', raw.replace('\r\n', '\n')[:20000], re.M)
+            if only and not targets.current().endswith('_' + only.group(1)):
+                print('SKIPPED    %s  only in the %s cartridges' % (p, only.group(1)))
+                continue
             try:
                 addr = int(h.get('address', '0'), 16)
             except ValueError:

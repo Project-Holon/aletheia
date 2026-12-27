@@ -6707,7 +6707,7 @@ LEGACY_MANIFEST = os.path.join(ROOT, "layout", "matched.json")
 MANIFEST = MANIFEST_DIR
 
 HEADER_RE = re.compile(
-    r"^\s*\*?\s*(address|region|compiler|flags|lang|isa|status|function|unit"
+    r"^\s*\*?\s*(address|cartridge|region|compiler|flags|lang|isa|status|function|unit"
     r"|packet|contiguous)\s*:\s*(.+?)\s*$",
     re.IGNORECASE)
 
@@ -6727,6 +6727,11 @@ SYMBOL_RE = re.compile(
     r"(thumb|arm|data)(?:\s+(ov230d|ov\d{3}|twl|arm9|a\d{1,2}))?"
     r"(?:\s+(ov230d|ov\d{3}|twl|arm9|a\d{1,2}))?"
     r"\s*$")
+# A row that ends in `ja` or `ko` names something only the Japanese or Korean cartridge has: its
+# address is one of black_ja or black_ko.  tools/gamelink.py reads it for those targets; it is no
+# claim about English Black, so it is left out here.
+OTHER_LANG_ROW_RE = re.compile(
+    r"^\s*\*\s+[A-Za-z_]\w*\s+0[xX][0-9A-Fa-f]{8}\s+(?:thumb|arm|data)(?:\s+(?:ov\d{3}|arm9))?\s+(?:ja|ko)\s*$")
 # The start of a `symbols:` line (name and address), whatever follows.  A
 # line inside the block that has this shape but not SYMBOL_RE's is an error,
 # never the end of the block: before 2026-09-29 an `arm9` token silently
@@ -6759,6 +6764,8 @@ def read_header(path):
         for line in fh:
             if line.lstrip().startswith("*/"):
                 break
+            if in_symbols and OTHER_LANG_ROW_RE.match(line):
+                continue
             if in_symbols:
                 m = SYMBOL_RE.match(line)
                 if m:

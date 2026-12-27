@@ -41,14 +41,12 @@ enum {
 
 #include "../version.h"
 
-#if LANGUAGE == LANGUAGE_JAPANESE
-#define FIELD_PLACE_NAME_MAX_LETTERS 28
-#else
-#define FIELD_PLACE_NAME_MAX_LETTERS 30
-#endif
+#define FIELD_PLACE_NAME_MAX_LETTERS PM_LANG_JA_KO(30, 28)
+/* Characters of a place name message, spaces included. */
+#define FIELD_PLACE_NAME_MAX_MESSAGE_CHARS PM_LANG_JA_KO(32, 28)
 #define FIELD_PLACE_NAME_NO_CHAR_OFFSET (-1)
 
-/* The banner work (0x154 bytes). Created by FIELDMAP, stored at FieldMap+0x30. */
+/* The banner work (0x154 bytes, 0x13C in Korean), made by FIELDMAP and stored at FieldMap+0x30. The offsets are English. */
 typedef struct FieldPlaceName {
     struct GameSystem *gameSystem;                                  /* 0x00 */
     struct GameData *gameData;                                      /* 0x04 */
@@ -77,7 +75,7 @@ typedef struct FieldPlaceName {
     unsigned int forceShowRequested;                                /* 0x4C */
     struct PlaceNameLetter *letters[FIELD_PLACE_NAME_MAX_LETTERS];  /* 0x50: letter pool */
 #if LANGUAGE != LANGUAGE_JAPANESE
-    struct PlaceNameLetter *shownLetters[32];                       /* 0xC8: letter per message character */
+    struct PlaceNameLetter *shownLetters[FIELD_PLACE_NAME_MAX_MESSAGE_CHARS]; /* 0xC8: letter per message character */
 #endif
     unsigned char spawnedCount;                                     /* 0x148 */
     unsigned char launchedCount;                                    /* 0x149 */

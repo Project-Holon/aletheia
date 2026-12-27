@@ -59,7 +59,7 @@ struct BigObj;
 #include "../version.h"
 
 /* Tile width of the two status icons (selection mode and link) and the column of the link icon. */
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
 #define INFOWIN_SEL_WIDTH 4
 #define INFOWIN_LINK_X 14
 #define INFOWIN_LINK_WIDTH 4
@@ -129,7 +129,7 @@ struct InfoWinDrawBuffer {
     u16 scr[4];     /* +0x00 */
     struct Sel6 sel; /* +0x08 */
     u16 col[2];     /* +0x0E */
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
     u16 ap[4];      /* 12-hour clock marker */
 #endif
     struct Ofs6 ofs; /* +0x12 */
@@ -382,7 +382,7 @@ void INFOWIN_DrawTask(struct TcbTask *task, void *work)
         buf.clk[8] = buf.clk[3] + 0x10;
         buf.clk[9] = buf.clk[4] + 0x10;
         BG_SYS_DrawTileEx(gInfoWin->bgFrame, 1, 0, 5, 2, (void *)buf.clk, 0, 0, 5, 2);
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
         if (gInfoWin->isPm == 1) {
             buf.ap[0] = ((gInfoWin->palette << 12) + 0xD) + gInfoWin->charBase;
             buf.ap[2] = ((gInfoWin->palette << 12) + 0x1D) + gInfoWin->charBase;
@@ -535,7 +535,7 @@ void INFOWIN_UpdateClock(void)
     if (time.hour != gInfoWin->hour) {
         gInfoWin->hour = time.hour;
         if (gInfoWin->hour >= 0xc) {
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
             gInfoWin->hour -= 0xc;
 #endif
             gInfoWin->isPm = 1;

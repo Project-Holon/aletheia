@@ -179,6 +179,7 @@ def listing_functions(region, path):
 
 def unit_files(srcdir):
     """{stem: dict(path, split)} for the top-level .c files of a src/game folder."""
+    import gamelink
     d = os.path.join(GAME, srcdir)
     if not os.path.isdir(d):
         return {}
@@ -187,6 +188,8 @@ def unit_files(srcdir):
     for f in os.listdir(d):
         p = os.path.join(d, f)
         if f.endswith(".c") and not f.startswith("_") and os.path.isfile(p):
+            if gamelink.other_cartridge(open(p, encoding="latin1", newline="").read()):
+                continue        # a file that only the Japanese or Korean cartridges have
             files[f[:-2]] = p
             m = PART.match(f)
             if m:

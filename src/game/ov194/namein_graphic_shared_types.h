@@ -17,6 +17,7 @@ struct GfFont;
 struct MsgBank;
 struct WordSet;
 struct U16Vec;
+struct HangulComposer;
 
 typedef struct { int x, y; } NameinGraphicPair;
 
@@ -60,11 +61,19 @@ typedef struct NameinGraphicIcon {
 /* The name-entry input field (the 0x94 block at work+0x68). */
 typedef struct NameinGraphicInputField {
     unsigned short primary[11];    /* 0x00 primary text, up to maxLength code units */
+#if LANGUAGE == LANGUAGE_KOREAN
+    /* Korean composes one Hangul syllable in place of the candidate text, so every later
+     * member is 4 bytes lower and the block is 0x90 bytes. */
+    struct HangulComposer *composer; /* 0x18 */
+    unsigned short primaryLength;  /* 0x1C */
+    unsigned short maxLength;      /* 0x1E */
+#else
     unsigned short secondary[3];   /* 0x16 candidate text */
     unsigned char pad_1C[2];
     unsigned short primaryLength;  /* 0x1E */
     unsigned short secondaryLength;/* 0x20 */
     unsigned short maxLength;      /* 0x22 */
+#endif
     unsigned char pad_24[4];
     int needsRefresh;              /* 0x28 */
     void *win;                     /* 0x2C window handle */

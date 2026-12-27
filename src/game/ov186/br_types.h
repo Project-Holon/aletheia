@@ -293,22 +293,25 @@ struct BrProfileScreen {
     u32 trainerCell;                 /* 0x40 */
 };
 
-/* Japanese sorts species by the ten kana rows, other languages by nine letter groups. */
+/* Japanese sorts species by the ten kana rows, Korean by seven groups of initials, other languages by
+ * nine letter groups. */
 #if LANGUAGE == LANGUAGE_JAPANESE
 #define BR_POKESEARCH_GROUP_COUNT 10
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define BR_POKESEARCH_GROUP_COUNT 7
 #else
 #define BR_POKESEARCH_GROUP_COUNT 9
 #endif
 
-/* Pokemon search screen work (nine name groups, then a list of the seen species), 0x90 bytes. */
+/* Pokemon search screen work (the name groups, then a list of the seen species), 0x90 bytes in English. */
 struct BrPokeSearch {
     int state;
     int nextState;            /* state to enter once the fade out has finished */
     int result;               /* 0 none, 1 back, 2 species picked */
-    int touchedGroup;         /* group index touched, 9 when none */
+    int touchedGroup;         /* group index touched, the group count when none */
     int listChoice;           /* species id chosen in the list, -1 when none */
     u8 groupHasSeen[BR_POKESEARCH_GROUP_COUNT];
-    u8 pad1D[12 - BR_POKESEARCH_GROUP_COUNT]; /* alignment before the next word */
+    u8 pad1D[((BR_POKESEARCH_GROUP_COUNT + 3) & ~3) - BR_POKESEARCH_GROUP_COUNT]; /* alignment before the next word */
     int done;
     u16 heapId;
     u16 pad26;                /* alignment */

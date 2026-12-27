@@ -252,6 +252,9 @@ struct Tcbl;
 #define BEACON_DETAIL_PLAYTIME_TILE_X 9
 #define BEACON_DETAIL_PLAYTIME_TEXT_X 0
 #define BEACON_DETAIL_PLAYTIME_WIDTH 10
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define BEACON_DETAIL_PLAYTIME_TILE_X 9
+#define BEACON_DETAIL_PLAYTIME_WIDTH 10
 #else
 #define BEACON_DETAIL_PLAYTIME_TILE_X PM_LANG_EU(6, 10, 9, 12, 7)
 #define BEACON_DETAIL_PLAYTIME_WIDTH PM_LANG_EU(13, 9, 10, 7, 12)
@@ -1490,7 +1493,7 @@ void BEACON_DETAIL_GRA_UpdateSlotInfo(char *p)
     }
     BMP_Clear((struct Bmp *)((struct BeaconDetailGraWork *)p)->infoWindow.buffer,15);
     high=(u8)(((struct BeaconDetailGraWork *)p)->level>>8);
-    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,0,PM_LANG_JA(high,high%12),2,0,PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,0,PM_LANG_JA_KO(high,high%12),2,0,PM_LANG_HALF_WIDTH_DIGITS);
     WORDSET_SetSlotNumber(*(struct WordSet * *)&((struct BeaconDetailGraWork *)p)->wordSet,1,(u8)((struct BeaconDetailGraWork *)p)->level,2,2,PM_LANG_HALF_WIDTH_DIGITS);
     BEACON_DETAIL_GRA_PrintMsg((u8 *)p,(high/12)+13);
     BEACON_DETAIL_GRA_DrawRecord(p,(char *)&((struct BeaconDetailGraWork *)p)->infoWindow,0,0,((struct BeaconDetailGraWork *)p)->textBuf2,0x1d0f);

@@ -692,11 +692,11 @@ void WORLDTRADE_DETAIL_PrintMonInfo(void *bank, void *names, void *words, void *
     if (mode != 3 && flag != 0) {
         WORLDTRADE_INPUT_PrintStringAlignedLine(win[0], smode, 0x40, 0, 0, WORLDTRADE_DETAIL_GetModeColor(mode), printer);
     }
-    WORLDTRADE_INPUT_PrintStringAlignedLine(win[1], sname, PM_LANG_JA(1, 0), 0, 0, 0x440, printer);
+    WORLDTRADE_INPUT_PrintStringAlignedLine(win[1], sname, PM_LANG_JA_KO(1, 0), 0, 0, 0x440, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(win[2], s70, 0, 0, 0, 0x440, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(win[3], s71, 0, 0, 0, 0x440, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(win[4], s4f, 0, 0, 0, 0x3C40, printer);
-    WORLDTRADE_INPUT_PrintStringAlignedLine(win[5], ot, PM_LANG_JA(1, 0), 0, 0, 0x440, printer);
+    WORLDTRADE_INPUT_PrintStringAlignedLine(win[5], ot, PM_LANG_JA_KO(1, 0), 0, 0, 0x440, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(win[6], s41, 0, 0, 0, 0x3C40, printer);
     STRBUF_Delete(s4f);
     STRBUF_Delete(ot);
@@ -724,7 +724,7 @@ void WORLDTRADE_DETAIL_PrintMonName(void *bank, Pane2 *pane, const u16 *name, vo
     WORLDTRADE_INPUT_PrintStringAlignedLine(pane->win0, t0, 0, 0, 0, 0x3C40, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(pane->win1, s0, 0, 0, 0, 0x440, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(pane2->win0, t1, 0, 0, 0, 0x3C40, printer);
-    WORLDTRADE_INPUT_PrintStringAlignedLine(pane2->win1, s1, PM_LANG_JA(1, 0), 0, 0, 0x440, printer);
+    WORLDTRADE_INPUT_PrintStringAlignedLine(pane2->win1, s1, PM_LANG_JA_KO(1, 0), 0, 0, 0x440, printer);
     STRBUF_Delete(t0);
     STRBUF_Delete(s0);
     STRBUF_Delete(t1);

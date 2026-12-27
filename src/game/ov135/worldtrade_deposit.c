@@ -1024,7 +1024,7 @@ void WORLDTRADE_DEPOSIT_DrawRequestWindow(void *bank, void *names, int unused, v
     void *str;
     int show = 1;
     str = MSGDATA_AllocString(bank, 0x6b);
-    WORLDTRADE_INPUT_PrintStringAlignedLine(win[0], str, PM_LANG_JA(1, 0), 0, 0, 0x440, printer);
+    WORLDTRADE_INPUT_PrintStringAlignedLine(win[0], str, PM_LANG_JA_KO(1, 0), 0, 0, 0x440, printer);
     for (i = 1; i < 3; i++)
         BMP_Clear(BMP_WIN_GetBmp(win[i]), 0);
     WORLDTRADE_DEPOSIT_PrintName(win[1], names, index, 0, 0, 0x440, printer);
@@ -1088,7 +1088,7 @@ void WORLDTRADE_DEPOSIT_PrintMonSummary(void *bank, void *ws, void **win, void *
     for (i = 0; i < 3; i++) {
         BMP_Clear(BMP_WIN_GetBmp(win[i]), 0);
     }
-    WORLDTRADE_INPUT_PrintStringAlignedLine(win[0], title, PM_LANG_JA(1, 0), 0, 0, 0x3C40, printer);
+    WORLDTRADE_INPUT_PrintStringAlignedLine(win[0], title, PM_LANG_JA_KO(1, 0), 0, 0, 0x3C40, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(win[1], name, 0, 0, 0, 0x3C40, printer);
     WORLDTRADE_INPUT_PrintStringAlignedLine(win[2], place, 0, 0, 2, 0x3C40, printer);
     if (form != 3 && has != 0) {
@@ -1115,7 +1115,7 @@ u16 *WORLDTRADE_DEPOSIT_LoadSpeciesList(u32 heap, u32 unused, u32 *count)
 
 void WORLDTRADE_DEPOSIT_GetSpeciesRange(u32 kind, int *start, int *end)
 {
-    if (kind >= PM_LANG_JA(0x1B, 0x2D)) {
+    if (kind >= PM_LANG_KO(PM_LANG_JA(0x1B, 0x2D), 0xF)) {
         GF_PANIC_Fail(PM_LANG_JA((void *)0x02203C18, str_ja_02203D54), PM_SRC_LINE(0, 0x74A), PM_LANG_JA((void *)0x02203C18, str_ja_02203D6C));
     }
     *start = tbl_0220307C[kind];
@@ -1301,7 +1301,7 @@ int WORLDTRADE_DEPOSIT_GetListRange(u32 id, u32 *start)
 {
     int i;
 
-    for (i = 0; i < PM_LANG_JA(28, 35); i++) {
+    for (i = 0; i < PM_LANG_KO(PM_LANG_JA(28, 35), 16); i++) {
         if (id == tbl_02202F0C[i].id) {
             *start = tbl_02202F0C[i].start;
             return tbl_02202F0C[i + 1].start - tbl_02202F0C[i].start;

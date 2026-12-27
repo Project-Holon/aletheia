@@ -1888,7 +1888,7 @@ void OEKAKI_RefreshNamePlates(struct BmpWin **windows, u16 color, OekakiWork *p)
             MYSTATUS_NameToStrbuf((const u16 *)p->memberSlot[i].current, p->playerName[i]);
             if (selfId == i) {
                 printer = p->namePrinter;
-                PRINTSYS_PrintQueColor(printer, BMP_WIN_GetBmp(p->printJob[i].window), 0, 0, p->playerName[i], p->font, 0xc80);
+                PRINTSYS_PrintQueColor(printer, BMP_WIN_GetBmp(p->printJob[i].window), 0, 0, p->playerName[i], p->font, PM_LANG_KO(0xc80, 0x35c0)); /* own name: letter 3 shadow 4, Korean 13 and 14 */
                 p->printJob[i].busy = 1;
             } else {
                 printer = p->namePrinter;

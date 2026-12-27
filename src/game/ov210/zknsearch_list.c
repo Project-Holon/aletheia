@@ -46,6 +46,9 @@ void ZKNSEARCH_LIST_InitFrameList2(ZknSearchWork *ctx);
 extern const Template d_021C0C70;
 extern const Template d_021C0C48;
 
+/* The name initials of the search list: 26 letters, or the 14 basic Hangul consonants. */
+#define ZKNSEARCH_INITIAL_COUNT PM_LANG_KO(26, 14)
+
 void ZKNSEARCH_LIST_InitFrameList(ZknSearchWork *ctx)
 {
     void *archive = ARC_TOOL_CreateHandle(159, 0x807b);
@@ -63,7 +66,7 @@ void ZKNSEARCH_LIST_InitFrameList(ZknSearchWork *ctx)
 #if LANGUAGE == LANGUAGE_JAPANESE
     for (i = 0x33; i <= 0x5E; i++) { FRAME_LIST_AddItem(ctx->frameList, 0, i - 0x33); ctx->entries[i - 0x33] = MSGDATA_AllocString(ctx->msgBank, i); }
 #else
-    for (i = 0; i < 26; i++) { FRAME_LIST_AddItem(ctx->frameList, 0, i); ctx->entries[i] = MSGDATA_AllocString(ctx->msgBank, i + 51); }
+    for (i = 0; i < ZKNSEARCH_INITIAL_COUNT; i++) { FRAME_LIST_AddItem(ctx->frameList, 0, i); ctx->entries[i] = MSGDATA_AllocString(ctx->msgBank, i + 51); }
 #endif
 }
 

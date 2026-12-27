@@ -36,6 +36,9 @@ typedef struct {
 #define WORLDTRADE_MSG(id) (id)
 #endif
 
+/* Species lists of the search menu: one for each letter, kana or (Korean) initial consonant. */
+#define WORLDTRADE_SPECIES_LISTS PM_LANG_KO(PM_LANG_JA(26, 50), 14)
+
 /* The adapter's printer object (0x13C bytes).  It is the block embedded at
  * WorldtradeWork+0xFA0: a font, the TCB task and its argument, the print queue, the
  * yes/no print stream, 24 print slots and the key cursor. */
@@ -84,11 +87,7 @@ typedef struct {
     s16 page;
     int total;
     int listKind;
-#if LANGUAGE == LANGUAGE_JAPANESE
-    u8 flags[0x92 - 0x60];
-#else
-    u8 flags[0x7A - 0x60];
-#endif
+    u8 flags[WORLDTRADE_SPECIES_LISTS];
     u8 last;
     u8 pad7B;
     Printer g;

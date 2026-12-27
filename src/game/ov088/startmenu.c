@@ -429,6 +429,8 @@ extern void SAVE_OUTSIDE_CopyPayload(struct SaveOutsideWork *p, void *ctrl);
 /* Width and left edge of a menu row in tiles; the longer Spanish and German labels need more. */
 #define STARTMENU_ROW_TILES PM_LANG_EU(0x1a, 0x1a, 0x1d, 0x1a, 0x1b)
 #define STARTMENU_ROW_TILE_X PM_LANG_EU(3, 3, 2, 3, 3)
+/* Text colors of a female player's name in the Continue box (Korean uses other palette entries). */
+#define STARTMENU_FEMALE_NAME_COLOR PM_LANG_KO(0x14C0, 0x1D00)
 
 struct SaveOutsideWork;
 struct VecFx32;
@@ -2140,7 +2142,7 @@ void STARTMENU_CreateRowWindows(StartMenuWork *work)
         work->windows[1].textPending = 1;
     } else {
         printSys = work->printSys;
-        PRINTSYS_PrintQueColor(printSys, BMP_WIN_GetBmp(work->windows[1].window), 0, 0, work->stringBuf, work->font, 0x14C0);
+        PRINTSYS_PrintQueColor(printSys, BMP_WIN_GetBmp(work->windows[1].window), 0, 0, work->stringBuf, work->font, STARTMENU_FEMALE_NAME_COLOR);
         work->windows[1].textPending = 1;
     }
     STRBUF_Delete(msgStr);
@@ -2837,11 +2839,7 @@ void STARTMENU_ReplaceWithBattleFlagProcNoSave(void)
  * copy loop and reuses it for the unload); the ov204 id is spelled
  * directly and reloaded from the pool for each call.
  */
-#if LANGUAGE == LANGUAGE_JAPANESE
-#define STARTMENU_PLAYER_NAME_MAX 5
-#else
-#define STARTMENU_PLAYER_NAME_MAX 7
-#endif
+#define STARTMENU_PLAYER_NAME_MAX PM_LANG_JA_KO(7, 5)
 
 int STARTMENU_NewGameIntroInit(struct Proc *proc)
 {

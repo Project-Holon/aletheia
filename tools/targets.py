@@ -62,6 +62,19 @@ TARGETS = {
 GAMECODES = tuple(t[2].encode() for t in TARGETS.values())
 
 
+def language_home(target):
+    """The Black cartridge of the target's language: names of objects that only one language has
+    (`<name>_ja_XXXXXXXX`, `<name>_ko_XXXXXXXX`) hold an address of this cartridge."""
+    return "black" + target[5:]
+
+
+def east_asian(target):
+    """True for the Japanese and the Korean cartridges.  Their code and tables changed length in many
+    places, so the link tools place data by content and by the literal pools of matching functions
+    instead of by the shift that fits the European cartridges."""
+    return target.endswith(("_ja", "_ko"))
+
+
 def current(default="black"):
     """The target named by ALETHEIA_TARGET, else ALETHEIA_VERSION (black or white), else default."""
     t = os.environ.get("ALETHEIA_TARGET") or os.environ.get("ALETHEIA_VERSION") or default

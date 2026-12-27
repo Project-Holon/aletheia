@@ -49,7 +49,7 @@
  *   SHINKA_CHECK_CheckEvolution  0x0201B2B0  thumb
  *   ov119_id       0x00000077  data  a1
  *   ov195_id       0x000000C3  data  a1
- *   d_021E75A8     0x021E75A8  data  a4
+ *   d_021E75A8     0x021E75A8  data  ov119  a4
  *   d_02208C40     0x02208C40  data  ov195  a4
  *   GAMESYSTEM_GetGameData  0x020120F4  thumb
  *   GAME_DATA_GetMyParty  0x02012934  thumb

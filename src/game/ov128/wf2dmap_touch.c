@@ -265,8 +265,8 @@ NameInArgs *WF2DMAP_TOUCH_CreateNameEntry(void *unused,char *q,int mode,int heap
  v=MISC_GetBlock(GAME_DATA_GetSaveControl(((Wf2dmapTouchFriendData *)q)->saveData));
  base=(void *)GAME_DATA_GetWifiList(((Wf2dmapTouchFriendData *)q)->saveData);idx=((Wf2dmapTouchFriendData *)q)->entryIndex[*(signed char *)&((Wf2dmapTouchFriendData *)q)->index];
  kind=WIFILIST_GetFriendInfoField(base,idx,9);
- if(mode==1 || kind==2) ret=NAMEIN_SETUP_CreateArgs(heap,4,65535,0,PM_LANG_JA(7,5),0,v);
- else ret=NAMEIN_SETUP_CreateArgs(heap,4,WIFILIST_GetFriendInfoField(base,idx,8),0,PM_LANG_JA(7,5),0,v);
+ if(mode==1 || kind==2) ret=NAMEIN_SETUP_CreateArgs(heap,4,65535,0,PM_LANG_JA_KO(7,5),0,v);
+ else ret=NAMEIN_SETUP_CreateArgs(heap,4,WIFILIST_GetFriendInfoField(base,idx,8),0,PM_LANG_JA_KO(7,5),0,v);
  if(((Wf2dmapTouchFriendData *)q)->nameFlag==1) {STRBUF_SetString(ret->name,(const u16 *)(((Wf2dmapTouchFriendData *)q)->nameText));((Wf2dmapTouchFriendData *)q)->nameFlag=0;}
  return ret;
 }

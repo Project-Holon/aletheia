@@ -1738,7 +1738,7 @@ void ITEMMENU_TaskTossAskQuantity(ItemMenuWork *work)
     work->listCount = 1;
     ITEMMENU_ShowQuantityWindows(work, 1);
     MSGDATA_ReadString(work->msgBank, 0x35, work->tempString);
-    if (PM_LANGUAGE_IS(LANGUAGE_JAPANESE) || PM_LANGUAGE_IS(LANGUAGE_FRENCH) || PM_LANGUAGE_IS(LANGUAGE_ITALIAN) || PM_LANGUAGE_IS(LANGUAGE_SPANISH)) {
+    if (PM_LANGUAGE_IS(LANGUAGE_JAPANESE) || PM_LANGUAGE_IS(LANGUAGE_FRENCH) || PM_LANGUAGE_IS(LANGUAGE_ITALIAN) || PM_LANGUAGE_IS(LANGUAGE_SPANISH) || PM_LANGUAGE_IS(LANGUAGE_KOREAN)) {
         ITEMMENU_RegisterItemName(work, 0, work->selectedItemId);
     } else {
         ITEMMENU_RegisterItemNameCounted(work, 0, work->selectedItemId, 1, 0);

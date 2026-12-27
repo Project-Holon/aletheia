@@ -70,6 +70,10 @@ void WORDSET_CopyString(const u16 *src, u16 *dst, u32 maxLength);
 u32 WORDSET_IsStringEqual(const u16 *left, const u16 *right);
 u32 WORDSET_IsPackedString(struct Strbuf *text);
 void WORDSET_AppendUnpackedString(struct Strbuf *dst, struct Strbuf *src);
+#if LANGUAGE == LANGUAGE_KOREAN
+void WORDSET_LoadJosaException(u16 heapId);
+u16 WORDSET_GetLastChar(struct Strbuf *text, u32 start);
+#endif
 /* END mkheaders: generated region */
 
 #endif

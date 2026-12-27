@@ -84,7 +84,7 @@ extern const char g_pmsWordSourceFile[];
 extern const u16 g_pmsWordBankFileIds[];
 extern const u16 g_pmsWordBankSizes[];
 extern const u8 g_pmsWordDefaultFlagTable[][2];
-#define PMS_WORD_GROUP_COUNT PM_LANG_EU(13, 12, 7, 2, 10)
+#define PMS_WORD_GROUP_COUNT PM_LANG_KO(PM_LANG_EU(13, 12, 7, 2, 10), 4)
 
 #if LANGUAGE != LANGUAGE_JAPANESE
 extern const Group g_pmsWordSimilarGroups[];

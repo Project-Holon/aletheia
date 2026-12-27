@@ -106,6 +106,14 @@ void GF_FONT_ReadGlyph(struct GfFont *font, u16 ch, void *dst, u8 *metrics);
 
 u32 GF_FONT_GetGlyphIndex(struct GfFont *font, u16 ch);
 
+#if LANGUAGE == LANGUAGE_KOREAN
+/* What the character-map search returns for a code that has no glyph. */
+#define GF_FONT_NO_GLYPH 0xFFFFFFFF
+
+u32 GF_FONT_HasGlyph(struct GfFont *font, u16 ch);
+u32 GF_FONT_SearchGlyphIndex(struct GfFont *font, u16 ch);
+#endif
+
 void GF_FONT_ReadPreloadedGlyph(const struct GfFont *font, u32 glyphIndex, void *dst, u8 *metrics);
 
 void GF_FONT_ReadStreamedGlyph(const struct GfFont *font, u32 glyphIndex, void *dst, u8 *metrics);
@@ -507,7 +515,33 @@ void GF_FONT_ReadGlyph(struct GfFont *font, u16 ch, void *dst, u8 *metrics)
  *   python tools/match.py one --src src/matched/GF_FONT_GetGlyphIndex.c \
  *       --func GF_FONT_GetGlyphIndex --addr 0x0201DB20 --cc 1.1p1 --thumb
  */
+#if LANGUAGE == LANGUAGE_KOREAN
+/*
+ * A Korean font does not hold every Hangul syllable, so Hangul input asks
+ * whether a syllable has a glyph.  The search is split out for both uses.
+ */
+u32 GF_FONT_HasGlyph(struct GfFont *font, u16 ch)
+{
+    if (GF_FONT_SearchGlyphIndex(font, ch) != GF_FONT_NO_GLYPH) {
+        return 1;
+    }
+    return 0;
+}
+
 u32 GF_FONT_GetGlyphIndex(struct GfFont *font, u16 ch)
+{
+    u32 glyphIndex = GF_FONT_SearchGlyphIndex(font, ch);
+
+    if (glyphIndex == GF_FONT_NO_GLYPH) {
+        glyphIndex = font->missingGlyphIndex;
+    }
+    return glyphIndex;
+}
+
+u32 GF_FONT_SearchGlyphIndex(struct GfFont *font, u16 ch)
+#else
+u32 GF_FONT_GetGlyphIndex(struct GfFont *font, u16 ch)
+#endif
 {
     struct CMap *map;
     s32 low;
@@ -538,7 +572,11 @@ u32 GF_FONT_GetGlyphIndex(struct GfFont *font, u16 ch)
                 break;
             }
             }
+#if LANGUAGE == LANGUAGE_KOREAN
+            return GF_FONT_NO_GLYPH;
+#else
             return font->missingGlyphIndex;
+#endif
         }
         next = map->pNext;
         if (next != 0)

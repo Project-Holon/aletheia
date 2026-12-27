@@ -1915,7 +1915,7 @@ void Wf2dmapFriend_DrawEntrySlot(u8 *p, void *a, u8 *b, int unused, int i, void 
     int result8, result9;
     void *str;
     local.colors[0] = 0x14c0;
-    local.colors[1] = 0xc80;
+    local.colors[1] = PM_LANG_KO(0xc80, 0x35c0); /* letter 3 shadow 4, Korean 13 and 14 */
     local.colors[2] = 0x440;
     result8 = WIFILIST_GetFriendInfoField(base, idx, 8);
     result9 = WIFILIST_GetFriendInfoField(base, idx, 9);

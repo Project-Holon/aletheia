@@ -1433,7 +1433,7 @@ void MONOLITH_TOOL_STATS_Draw(MonolithToolProcArgs *args, MonolithToolWork *work
         minutes = seconds / 60;
     }
     MSGDATA_ReadString(work->msgBank[3], 0xb, labelText);
-    WORDSET_SetSlotNumber(work->wordSet, 0, hours, 3, 1, PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(work->wordSet, 0, hours, 3, PM_LANG_KO(1, 0), PM_LANG_HALF_WIDTH_DIGITS);
     WORDSET_SetSlotNumber(work->wordSet, 1, minutes, 2, 2, PM_LANG_HALF_WIDTH_DIGITS);
     WORDSET_CopyTaggedText(work->wordSet, lineText, labelText);
     drawText(work, screen->text[3].window, 0, 0, lineText);

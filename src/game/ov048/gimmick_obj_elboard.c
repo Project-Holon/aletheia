@@ -427,7 +427,7 @@ void GIMMICK_OBJ_ELBOARD_AddDateMessage(GateWork *work)
     WORDSET_SetSlotNumber(wordSet, 1, locals.date.day, 2, 1, 1);
 #else
     WORDSET_SetSlotNumber(wordSet, 2, locals.date.year, 2, 2, 1);
-    if (PM_LANGUAGE_IS(LANGUAGE_SPANISH)) {
+    if (PM_LANGUAGE_IS(LANGUAGE_SPANISH) || PM_LANGUAGE_IS(LANGUAGE_KOREAN)) {
         WORDSET_SetSlotNumber(wordSet, 0, locals.date.month, 2, 0, 1);
     } else {
         WORDSET_SetSlotMonth(wordSet, 0, locals.date.month);

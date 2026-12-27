@@ -39,9 +39,9 @@ same program; [LANGUAGES.md](LANGUAGES.md) describes what differs.
 
 ## Korean
 
-The Korean cartridges are a build of the same program as the European ones: 11 of 237
-overlays have another size, and the ARM9 module is 0x6E0 bytes longer. They extract and
-delink; the source does not build them byte-identical yet.
+The source builds both Korean cartridges byte-identical. They are a build of the same program
+as the European ones: 11 of 237 overlays have another size, and the ARM9 module is 0x6E0
+bytes longer.
 
 | File | Target | No-Intro name | Game code | SHA-1 |
 |---|---|---|---|---|

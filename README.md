@@ -39,6 +39,7 @@ Decompiled C source code is located in `src/game/` across 1,392 files. File name
   - [x] Pokémon White
   - [x] French, German, Italian and Spanish
   - [x] Japanese
+  - [x] Korean
 - [ ] **Milestone 5**: Native PC port ([eidos](https://github.com/Project-Holon/eidos))
   - [x] 64-bit ready source (real pointer types)
   - [x] Recovered structs for code that still reads fields by offset

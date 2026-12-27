@@ -47,10 +47,12 @@
 #include "../version.h"
 
 /* source line number of the heap allocation */
-/* The Wi-Fi utility numbers its languages from English (1) on: French 2, German 3, Italian 4, Spanish 5. */
+/* The Wi-Fi utility numbers its languages from English (1) on: French 2, German 3, Italian 4, Spanish 5, Korean 6. */
 #if LANGUAGE == LANGUAGE_JAPANESE
 #define DWC_UTILITY_LANGUAGE 0
 #define DWC_UTILITY_PARAM 0x10
+#elif LANGUAGE == LANGUAGE_KOREAN
+#define DWC_UTILITY_LANGUAGE 6
 #else
 #define DWC_UTILITY_LANGUAGE PM_LANG_EU(1, 2, 3, 4, 5)
 #endif

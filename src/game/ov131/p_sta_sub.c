@@ -625,7 +625,7 @@ void P_STA_SUB_PrintWindows(PStatusWork *wk, PStaSubWork *work, void *mon)
         STRBUF_Delete(levelText); STRBUF_Delete(buf); WORDSET_Delete(wordSet);
     }
     buf = MSGDATA_AllocString(wk->msgData, 4);
-    PRINTSYS_PrintQueColor(wk->printQue, BMP_WIN_GetBmp(work->itemWin), PM_LANG_JA(10, 9), 1, buf, wk->font, 1088);
+    PRINTSYS_PrintQueColor(wk->printQue, BMP_WIN_GetBmp(work->itemWin), PM_LANG_JA_KO(10, 9), 1, buf, wk->font, 1088);
     STRBUF_Delete(buf);
     {
         struct Strbuf *itemText;
@@ -633,7 +633,7 @@ void P_STA_SUB_PrintWindows(PStatusWork *wk, PStaSubWork *work, void *mon)
         WORDSET_SetSlotFromMsg36(wordSet, 0, POKE_TOOL_GetBoxValue(mon, 6, 0));
         itemText = MSGDATA_AllocString(wk->msgData, 5);
         WORDSET_CopyTaggedText(wordSet, buf, itemText);
-        PRINTSYS_PrintQueColor(wk->printQue, BMP_WIN_GetBmp(work->itemWin), PM_LANG_JA(6, 5), 17, buf, wk->font, 1088);
+        PRINTSYS_PrintQueColor(wk->printQue, BMP_WIN_GetBmp(work->itemWin), PM_LANG_JA_KO(6, 5), 17, buf, wk->font, 1088);
         STRBUF_Delete(itemText); STRBUF_Delete(buf); WORDSET_Delete(wordSet);
     }
 }

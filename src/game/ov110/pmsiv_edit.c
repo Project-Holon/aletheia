@@ -12,6 +12,10 @@
  *
  * Cut from pmsiv_edit.c by tools/splitfile.py.
  *
+ * In Korean a word in a sentence template is followed by its particle, whose
+ * form depends on the last letter of the word, so the template's word tag also
+ * names the particle.
+ *
  * symbols:
  *   GFL_HEAP_Alloc 0x02030734 arm
  *   GFL_HEAP_Free 0x020307B0 arm
@@ -100,6 +104,11 @@
  *   BMP_WIN_GetPosY 0x02045760 arm
  *   BG_SYS_GetPriority 0x020416D4 arm
  *   PMS_WORD_LoadString 0x02024838 thumb
+ *   STRBUF_Clear 0x0204581C arm
+ *   STRBUF_AppendChar 0x02045AFC arm
+ *   WORDSET_GetLastChar 0x0201F528 thumb ko
+ *   JOSA_Select 0x0202FC40 thumb ko
+ *   JOSA_SelectForDecoWord 0x0202FCA8 thumb ko
  */
 #include "pms_input_data_shared_types.h"
 #include "../sdk_ioreg.h"
@@ -152,6 +161,9 @@ struct PmsivTextParser {
     u32 state;
 #if LANGUAGE != LANGUAGE_JAPANESE
     u16 slotWordId;
+#endif
+#if LANGUAGE == LANGUAGE_KOREAN
+    u32 josaType; /* the particle that follows the slot's word */
 #endif
 };
 
@@ -299,6 +311,8 @@ struct PmsInput;
 
 #include "../arm9/pms_word.h"
 #include "../version.h"
+#include "../arm9/hangul_input.h"
+#include "../arm9/wordset.h"
 
 struct PmsivEdit *PMSIV_EDIT_Create(struct PmsInputView *view, struct PmsInputState *input, void *param);
 
@@ -624,12 +638,15 @@ int PMSIV_EDIT_DrawFreeText(struct PmsivEdit *p, struct BmpWin *window, u8 scree
 #if LANGUAGE != LANGUAGE_JAPANESE
     u16 wordId;
 #endif
-    int running, slotCount, x, y;
+#if LANGUAGE == LANGUAGE_KOREAN
+    u32 word;
+    u16 josa;
+#endif
+    int y, running, slotCount, x;
     struct GfFont *font;
     run = PMS_INPUT_GetSentenceString((struct PmsInput *)p->input, PMSIV_EDIT_HEAP);
     font = PMS_INPUT_VIEW_GetFont(p->view);
-    running = 1;
-    slotCount = 0; y = 0; x = 0;
+    slotCount = 0; y = 0; running = 1; x = 0;
     PMSIV_EDIT_ParserInit(&p->parser, p);
     do {
         switch (PMSIV_EDIT_ParserNext(&p->parser, run)) {
@@ -646,9 +663,35 @@ int PMSIV_EDIT_DrawFreeText(struct PmsivEdit *p, struct BmpWin *window, u8 scree
             p->slotPos[slotCount].x = x + 50;
             p->slotPos[slotCount].y = y + 8;
             PMSIV_EDIT_ClearSlotBox(window, &p->slotPos[slotCount]);
+#if LANGUAGE == LANGUAGE_KOREAN
+            word = PMS_INPUT_GetWord((struct PmsInput *)p->input, wordId);
+            PMSIV_EDIT_DrawSlotWord(p, window, &p->slotPos[slotCount], word, p->wordIcons[slotCount][screen]);
+#else
             PMSIV_EDIT_DrawSlotWord(p, window, &p->slotPos[slotCount], PMS_INPUT_GetWord((struct PmsInput *)p->input, PM_LANG_JA(wordId, slotCount)), p->wordIcons[slotCount][screen]);
+#endif
             slotCount++;
             x += 100;
+#if LANGUAGE == LANGUAGE_KOREAN
+            if (PMSI_PARAM_IsDecoWord(word)) {
+                josa = JOSA_SelectForDecoWord(PMSI_PARAM_GetDecoId(word), p->parser.josaType);
+            } else {
+                u16 lastChar;
+                if (word != 0xffff) {
+                    PMS_WORD_LoadString(word, p->text, PMSIV_EDIT_HEAP);
+                    lastChar = WORDSET_GetLastChar((struct Strbuf *)p->text, 0);
+                } else {
+                    lastChar = L' ';
+                }
+                josa = JOSA_Select(lastChar, p->parser.josaType);
+            }
+            if (josa != 0) {
+                STRBUF_Clear((struct Strbuf *)p->text);
+                STRBUF_AppendChar((struct Strbuf *)p->text, josa);
+                GF_FONT_SetTextColor(1, 2, 15);
+                PRINTSYS_Print(BMP_WIN_GetBmp((struct BmpWin *)window), x, y, (struct Strbuf *)p->text, font);
+                x += PRINTSYS_MeasureWidestLine((struct Strbuf *)p->text, font, 0);
+            }
+#endif
             break;
         }
         case PMSIV_EDIT_TOKEN_NEWLINE: y += 16; x = 0; break;
@@ -696,6 +739,9 @@ int PMSIV_EDIT_ParserNext(struct PmsivTextParser *parser, struct U16Vec *out)
     case 1:
 #if LANGUAGE != LANGUAGE_JAPANESE
         parser->slotWordId = PRINTSYS_GetTagParam(start, 0);
+#endif
+#if LANGUAGE == LANGUAGE_KOREAN
+        parser->josaType = PRINTSYS_GetTagParam(parser->cursor, 1);
 #endif
         parser->cursor = PRINTSYS_SkipTag(parser->cursor);
         token = PMSIV_EDIT_TOKEN_SLOT;

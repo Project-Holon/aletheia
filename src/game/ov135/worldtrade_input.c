@@ -211,9 +211,10 @@ extern const u8 data_022032AE[9][2];
 enum {
     WTMENU_MSGWIN = PM_LANG_JA(14, 10),
     WTMENU_TITLEWIN = PM_LANG_JA(15, 11),
-    WTMENU_GRID_WINS = PM_LANG_JA(9, 10),
-    WTMENU_CAT5_WINS = PM_LANG_JA(4, 6),
-    WTMENU_BOTTOM_BTN = PM_LANG_JA(3, 5)
+    WTMENU_GRID_WINS = PM_LANG_KO(PM_LANG_JA(9, 10), 14),
+    WTMENU_GRID_COLUMNS = PM_LANG_KO(3, 5),     /* not used by Japanese: its grid has fixed rows of five */
+    WTMENU_CAT5_WINS = PM_LANG_KO(PM_LANG_JA(4, 6), 2),
+    WTMENU_BOTTOM_BTN = PM_LANG_KO(PM_LANG_JA(3, 5), 1)
 };
 
 #if LANGUAGE == LANGUAGE_JAPANESE
@@ -329,14 +330,14 @@ void WORLDTRADE_INPUT_CreateModeWindows(WorldtradeMenu *p, u32 mode)
         p->wins[WTMENU_MSGWIN] = (void *)BMP_WIN_Create((u8)p->layer, 9, 17, 6, 2, 1, 1);
         BMP_Clear((struct Bmp *)(BMP_WIN_GetBmp((struct BmpWin *)p->wins[WTMENU_MSGWIN])), 10);
         for (i = 0; i < WTMENU_GRID_WINS; i++) {
-            p->wins[i] = (void *)BMP_WIN_Create((u8)p->layer, data_022032AE[i][0], data_022032AE[i][1], PM_LANG_JA(3, 2), 2, 1, 1);
+            p->wins[i] = (void *)BMP_WIN_Create((u8)p->layer, data_022032AE[i][0], data_022032AE[i][1], PM_LANG_JA_KO(3, 2), 2, 1, 1);
             BMP_Clear((struct Bmp *)(BMP_WIN_GetBmp((struct BmpWin *)p->wins[i])), 10);
         }
         break;
     case 5:
         p->wins[WTMENU_MSGWIN] = (void *)BMP_WIN_Create((u8)p->layer, 9, 17, 6, 2, 1, 1);
         BMP_Clear((struct Bmp *)(BMP_WIN_GetBmp((struct BmpWin *)p->wins[WTMENU_MSGWIN])), 10);
-        p->wins[0] = (void *)BMP_WIN_Create((u8)p->layer, PM_LANG_JA(2, 1), 2, PM_LANG_JA(3, 2), 2, 1, 1);
+        p->wins[0] = (void *)BMP_WIN_Create((u8)p->layer, PM_LANG_JA_KO(2, 1), 2, PM_LANG_JA_KO(3, 2), 2, 1, 1);
         BMP_Clear((struct Bmp *)(BMP_WIN_GetBmp((struct BmpWin *)p->wins[0])), 7);
         for (i = 1; i < WTMENU_CAT5_WINS; i++) {
             p->wins[i] = (void *)BMP_WIN_Create((u8)p->layer, data_022032AE[i - 1][0], data_022032AE[i - 1][1], 2, 2, 1, 1);
@@ -357,7 +358,7 @@ void WORLDTRADE_INPUT_CreateModeWindows(WorldtradeMenu *p, u32 mode)
         p->wins[WTMENU_MSGWIN] = (void *)BMP_WIN_Create((u8)p->layer, 9, 17, 6, 2, 1, 1);
         BMP_Clear((struct Bmp *)(BMP_WIN_GetBmp((struct BmpWin *)p->wins[WTMENU_MSGWIN])), 10);
         for (i = 0; i < WTMENU_GRID_WINS; i++) {
-            p->wins[i] = (void *)BMP_WIN_Create((u8)p->layer, data_022032AE[i][0], data_022032AE[i][1], PM_LANG_JA(3, 2), 2, 1, 1);
+            p->wins[i] = (void *)BMP_WIN_Create((u8)p->layer, data_022032AE[i][0], data_022032AE[i][1], PM_LANG_JA_KO(3, 2), 2, 1, 1);
             BMP_Clear((struct Bmp *)(BMP_WIN_GetBmp((struct BmpWin *)p->wins[i])), 10);
         }
         p->wins[WTMENU_TITLEWIN] = (void *)BMP_WIN_Create((u8)p->layer, 1, 2, 9, 2, 1, 1);
@@ -779,7 +780,7 @@ WorldtradeMenu *WORLDTRADE_INPUT_MenuCreate(WorldtradeInputInit *init, u32 layer
     m->state = 0;
     m->mgr = BGWINFRM_Create(2, 1, 0x48);
     BGWINFRM_AddFrame(m->mgr, 0, 2, 0x20, 0x14);
-    WORLDTRADE_SetActorPos(m->cursor, PM_LANG_JA(0x90, 0x88), 0x28);
+    WORLDTRADE_SetActorPos(m->cursor, PM_LANG_JA_KO(0x90, 0x88), 0x28);
     CLACT_SetActorAnimSeq((struct ClactActor *)m->cursor, 4);
     CLACT_SetActorAutoAnim((struct ClactActor *)m->cursor, 1);
     CLACT_SetActorDrawEnable((struct ClactActor *)m->cursor, 0);
@@ -877,8 +878,8 @@ extern const char str_ja_02203E9C[];
 #endif
 
 /*
- * Cursor input for the ten-entry mode-4 menu: the mode-6 grid of nine
- * entries with one button (9). Returns the entry, -2 for cancel (B or
+ * Cursor input for the mode-4 menu: the mode-6 grid (nine
+ * entries, Korean fourteen) with one button. Returns the entry, -2 for cancel (B or
  * the button), -1 for nothing or an entry `enable` marks off. A grid
  * position past 9 under A reports through GF_PANIC_Fail (raw address
  * 0x02203CEC, a plain constant as in WORLDTRADE_ADAPTER_QueueMessagePrint).
@@ -926,16 +927,16 @@ int WORLDTRADE_INPUT_UpdateCategoryGrid(WorldtradeMenu *p, u8 *enable)
         }
     }
 #else
-    if (old >= 9 && p->pos < 9) {
+    if (old >= WTMENU_GRID_WINS && p->pos < WTMENU_GRID_WINS) {
         if (KEY_GetRepeat() & 0x40) {
             p->pos = p->last;
-            while (p->pos + 3 < 9) {
-                p->pos += 3;
+            while (p->pos + WTMENU_GRID_COLUMNS < WTMENU_GRID_WINS) {
+                p->pos += WTMENU_GRID_COLUMNS;
             }
         } else if (KEY_GetRepeat() & 0x80) {
             p->pos = p->last;
-            while (p->pos - 3 >= 0) {
-                p->pos -= 3;
+            while (p->pos - WTMENU_GRID_COLUMNS >= 0) {
+                p->pos -= WTMENU_GRID_COLUMNS;
             }
         }
     }
@@ -946,7 +947,7 @@ int WORLDTRADE_INPUT_UpdateCategoryGrid(WorldtradeMenu *p, u8 *enable)
         if (p->pos == WTMENU_GRID_WINS) {
             CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), 5);
         } else {
-            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA(0x12, 4));
+            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA_KO(0x12, 4));
         }
     }
     ret = -1;
@@ -957,7 +958,7 @@ int WORLDTRADE_INPUT_UpdateCategoryGrid(WorldtradeMenu *p, u8 *enable)
             CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), 5);
         } else {
             p->pos = r;
-            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA(0x12, 4));
+            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA_KO(0x12, 4));
         }
         if (r == WTMENU_GRID_WINS) {
             GFL_USE_PlaySeDefaultVolume(0x551);
@@ -1013,8 +1014,8 @@ int WORLDTRADE_INPUT_ClampPageChoice(WorldtradeMenu *p, int choice)
     }
     return -2;
 #else
-    if (choice != 3) {
-        if (p->layout <= 8) {
+    if (choice != WTMENU_BOTTOM_BTN) {
+        if (p->layout <= WTMENU_GRID_WINS - 1) {
             if (choice >= tbl_022033FC[p->layout].count) {
                 choice = -1;
             }
@@ -1439,17 +1440,17 @@ int WORLDTRADE_INPUT_UpdatePagedList4Alt(WorldtradeMenu *menu)
 int WORLDTRADE_INPUT_MapModeToLabel(int unused, int mode)
 {
     switch (mode) {
-    case PM_LANG_JA(9, 10):
+    case WTMENU_GRID_WINS:
         return ~1;
-    case PM_LANG_JA(10, 11):
-        return PM_LANG_JA(10, 11);
+    case WTMENU_GRID_WINS + 1:
+        return WTMENU_GRID_WINS + 1;
     default:
         return mode;
     }
 }
 
 /*
- * Cursor input for the eleven-entry mode-6 menu: a 3-column grid of nine
+ * Cursor input for the mode-6 menu: a 3-column grid of nine (Korean 5 columns, fourteen)
  * entries plus two buttons (9, 10). Leaving a button with up or down
  * returns to the last grid entry (+0x7A) moved to the bottom or top row.
  * A touch (WORLDTRADE_INPUT_CheckTouch) or A selects. Returns the entry, -2 for cancel
@@ -1500,16 +1501,16 @@ int WORLDTRADE_INPUT_UpdateCategoryGridAlt(WorldtradeMenu *p, u8 *enable)
         }
     }
 #else
-    if (old >= 9 && p->pos < 9) {
+    if (old >= WTMENU_GRID_WINS && p->pos < WTMENU_GRID_WINS) {
         if (KEY_GetRepeat() & 0x40) {
             p->pos = p->last;
-            while (p->pos + 3 < 9) {
-                p->pos += 3;
+            while (p->pos + WTMENU_GRID_COLUMNS < WTMENU_GRID_WINS) {
+                p->pos += WTMENU_GRID_COLUMNS;
             }
         } else if (KEY_GetRepeat() & 0x80) {
             p->pos = p->last;
-            while (p->pos - 3 >= 0) {
-                p->pos -= 3;
+            while (p->pos - WTMENU_GRID_COLUMNS >= 0) {
+                p->pos -= WTMENU_GRID_COLUMNS;
             }
         }
     }
@@ -1525,7 +1526,7 @@ int WORLDTRADE_INPUT_UpdateCategoryGridAlt(WorldtradeMenu *p, u8 *enable)
             CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), 6);
             break;
         default:
-            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA(0x12, 4));
+            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA_KO(0x12, 4));
             break;
         }
     }
@@ -1540,7 +1541,7 @@ int WORLDTRADE_INPUT_UpdateCategoryGridAlt(WorldtradeMenu *p, u8 *enable)
             CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), 6);
             break;
         default:
-            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA(0x12, 4));
+            CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)((struct WorldtradeObj *)p->cursor)), PM_LANG_JA_KO(0x12, 4));
             p->pos = r;
             break;
         }
@@ -1709,9 +1710,9 @@ void WORLDTRADE_INPUT_DrawFrame(WorldtradeMenu *p, int mode, int pos)
     BGWINFRM_GetFrameBuffer(p->mgr, 0);
     WORLDTRADE_INPUT_CreateModeWindows(p, mode);
     WORLDTRADE_INPUT_PrintFrameStringAlt(p->mgr, p->bank, p->wins[WTMENU_MSGWIN], 74, &p->g);
-    MI_CpuFill8(p->flags, 1, PM_LANG_JA(26, 50));
+    MI_CpuFill8(p->flags, 1, WORLDTRADE_SPECIES_LISTS);
     g = (u8 *)p;
-    g += PM_LANG_JA(124, 148);
+    g += PM_LANG_KO(PM_LANG_JA(124, 148), 112);
     for (i = 0; i < WTMENU_GRID_WINS; i++) {
         str = MSGDATA_AllocString(p->bank, i + 116);
         if (mode == 4) {
@@ -1872,7 +1873,7 @@ int WORLDTRADE_INPUT_StateStartFrameOut(WorldtradeMenu *p)
     return -1;
 }
 
-int WORLDTRADE_INPUT_StateStartCategoryScreen(WorldtradeMenu *p) {WORLDTRADE_INPUT_DrawFrame(p,4,32);CLACT_SetActorAnimSeq((*(void * *)&p->cursor),PM_LANG_JA(18, 4));WORLDTRADE_SetActorPos(p->cursor,PM_LANG_JA(144, 136),40);BGWINFRM_StartMove(p->mgr,0,-4,0,4);(p->state)=1;(p->nextState)=7;p->layout=-1;return -1;}
+int WORLDTRADE_INPUT_StateStartCategoryScreen(WorldtradeMenu *p) {WORLDTRADE_INPUT_DrawFrame(p,4,32);CLACT_SetActorAnimSeq((*(void * *)&p->cursor),PM_LANG_JA_KO(18, 4));WORLDTRADE_SetActorPos(p->cursor,PM_LANG_JA_KO(144, 136),40);BGWINFRM_StartMove(p->mgr,0,-4,0,4);(p->state)=1;(p->nextState)=7;p->layout=-1;return -1;}
 
 int WORLDTRADE_INPUT_StateCategoryInput(WorldtradeMenu *p)
 {
@@ -1905,9 +1906,9 @@ int WORLDTRADE_INPUT_StateCategoryInput(WorldtradeMenu *p)
     return -1;
 #else
     if (sel != -2) {
-        if (sel <= 8) {
+        if (sel <= WTMENU_GRID_WINS - 1) {
             CLACT_SetActorDrawEnable((*(void * *)&p->cursor), 1);
-            CLACT_SetActorAnimSeq((*(void * *)&p->cursor), 19);
+            CLACT_SetActorAnimSeq((*(void * *)&p->cursor), PM_LANG_KO(19, 13));
             p->state = 8;
             p->layout = sel;
         }
@@ -1952,7 +1953,7 @@ int WORLDTRADE_INPUT_DrawCategoryScreen(WorldtradeMenu *p)
     BGWINFRM_GetFrameBuffer(p->mgr, 0);
     WORLDTRADE_INPUT_CreateModeWindows(p, 4);
     WORLDTRADE_INPUT_PrintFrameStringAlt(p->mgr, p->bank, p->wins[WTMENU_MSGWIN], 74, &p->g);
-    MI_CpuFill8(p->flags, 1, PM_LANG_JA(26, 50));
+    MI_CpuFill8(p->flags, 1, WORLDTRADE_SPECIES_LISTS);
     g = (u8 *)&p->g;
     for (i = 0; i < WTMENU_GRID_WINS; i++) {
         str = MSGDATA_AllocString(p->bank, i + 116);
@@ -1968,7 +1969,7 @@ int WORLDTRADE_INPUT_DrawCategoryScreen(WorldtradeMenu *p)
     }
     BGWINFRM_PutFrame(p->mgr, 0, 16, 0);
     BGWINFRM_ShowFrame(p->mgr, 0);
-    CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_JA(18, 4));
+    CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_JA_KO(18, 4));
     WORLDTRADE_SetActorPos(p->cursor, (tbl_022032C6[p->layout].x + 16) * 8, tbl_022032C6[p->layout].y * 8);
     p->pos = p->layout;
     CLACT_SetActorDrawEnable((struct ClactActor *)p->cursor, 1);
@@ -1989,7 +1990,7 @@ int WORLDTRADE_INPUT_DrawSubCategoryScreen(WorldtradeMenu *menu)
     BGWINFRM_SetFrameDataArc(menu->mgr, 0, 0x60, 0x1A, 1);
     BGWINFRM_GetFrameBuffer(menu->mgr, 0);
     WORLDTRADE_INPUT_CreateModeWindows(menu, 5);
-    MI_CpuFill8(menu->flags, 1, PM_LANG_JA(0x1A, 0x32));
+    MI_CpuFill8(menu->flags, 1, WORLDTRADE_SPECIES_LISTS);
 #if LANGUAGE == LANGUAGE_JAPANESE
     WORLDTRADE_INPUT_PrintFrameString(menu->mgr, menu->bank, menu->wins[0], tbl_02203440[tbl_022033F8[menu->layout].first], 0x3DC2, &menu->g);
 #else
@@ -2006,7 +2007,7 @@ int WORLDTRADE_INPUT_DrawSubCategoryScreen(WorldtradeMenu *menu)
 #if LANGUAGE == LANGUAGE_JAPANESE
         WORLDTRADE_INPUT_PrintFrameString(menu->mgr, menu->bank, menu->wins[i], tbl_02203440[i + tbl_022033F8[menu->layout].first - 1], color, &menu->g);
 #else
-        WORLDTRADE_INPUT_PrintFrameString(menu->mgr, menu->bank, menu->wins[i], tbl_02203440[i + tbl_022033F8[menu->layout].first - 1], 5, color, &menu->g);
+        WORLDTRADE_INPUT_PrintFrameString(menu->mgr, menu->bank, menu->wins[i], tbl_02203440[i + tbl_022033F8[menu->layout].first - 1], PM_LANG_KO(5, 2), color, &menu->g);
 #endif
     }
     WORLDTRADE_INPUT_PrintFrameStringAlt(menu->mgr, menu->bank, menu->wins[WTMENU_MSGWIN], 0x4A, &menu->g);
@@ -2228,11 +2229,11 @@ int WORLDTRADE_INPUT_StateSpeciesListClose(WorldtradeMenu *p) { if(CLACT_IsActor
 int WORLDTRADE_INPUT_StateStartCategoryScreenAlt(WorldtradeMenu *p)
 {
     WORLDTRADE_INPUT_DrawFrame(p, 6, 0x20);
-    CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_JA(18, 4));
+    CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_JA_KO(18, 4));
     BGWINFRM_StartMove(p->mgr, 0, -4, 0, 4);
     p->state = 1;
     p->nextState = 19;
-    p->pos = PM_LANG_JA(10, 11);
+    p->pos = WTMENU_GRID_WINS + 1;
     p->layout = -1;
     WORLDTRADE_SetActorPos(p->cursor, (tbl_02203298[p->pos].x + 16) * 8, tbl_02203298[p->pos].y * 8);
     CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), 6);
@@ -2251,7 +2252,7 @@ int WORLDTRADE_INPUT_StateCategoryInputAlt(WorldtradeMenu *p)
         p->nextState = 20;
         p->layout = -1;
         break;
-    case PM_LANG_JA(10, 11):
+    case WTMENU_GRID_WINS + 1:
         CLACT_SetActorDrawEnable((struct ClactActor *)p->cursor, 1);
         CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), CLACT_GetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor))) + 9);
         p->state = 3;
@@ -2267,7 +2268,7 @@ int WORLDTRADE_INPUT_StateCategoryInputAlt(WorldtradeMenu *p)
 #if LANGUAGE == LANGUAGE_JAPANESE
         CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), CLACT_GetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor))) + 9);
 #else
-        CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), 19);
+        CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_KO(19, 13));
 #endif
         p->layout = r;
         p->state = 20;
@@ -2307,7 +2308,7 @@ int WORLDTRADE_INPUT_StateCategorySelectedAlt(WorldtradeMenu *p)
 int WORLDTRADE_INPUT_StateReturnToCategoryAlt(WorldtradeMenu *p)
 {
     WORLDTRADE_INPUT_DrawFrame(p, 6, 0x10);
-    CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_JA(18, 4));
+    CLACT_SetActorAnimSeq((struct ClactActor *)((struct Actor *)(p->cursor)), PM_LANG_JA_KO(18, 4));
     CLACT_SetActorDrawEnable((struct ClactActor *)p->cursor, 1);
     p->pos = p->layout;
     WORLDTRADE_SetActorPos(p->cursor, (tbl_02203298[p->pos].x + 16) * 8, tbl_02203298[p->pos].y * 8);
@@ -2325,13 +2326,13 @@ int WORLDTRADE_INPUT_DrawSubCategoryScreenAlt(WorldtradeMenu *p)
     BGWINFRM_SetFrameDataArc(p->mgr, 0, 0x60, 0x1A, 1);
     BGWINFRM_GetFrameBuffer(p->mgr, 0);
     WORLDTRADE_INPUT_CreateModeWindows(p, 5);
-    MI_CpuFill8(p->flags, 1, PM_LANG_JA(0x1A, 0x32));
+    MI_CpuFill8(p->flags, 1, WORLDTRADE_SPECIES_LISTS);
 #if LANGUAGE == LANGUAGE_JAPANESE
     WORLDTRADE_INPUT_PrintFrameString(p->mgr, p->bank, p->wins[0], tbl_02203440[tbl_022033F8[p->layout].first], 0x3DC2, &p->g);
 #else
     WORLDTRADE_INPUT_PrintFrameString(p->mgr, p->bank, p->wins[0], p->layout + 0x74, 2, 0x3DC2, &p->g);
 #endif
-    for (i = 1; i < PM_LANG_JA(4, 6); i++) {
+    for (i = 1; i < WTMENU_CAT5_WINS; i++) {
         if (WORLDTRADE_INPUT_GetListRangeCount(p, (sptr)tbl_02203324[p->layout] + i - 1) > 0) {
             color = 0x3DC2;
             p->flags[(sptr)tbl_02203324[p->layout] + i - 1] = 1;
@@ -2342,7 +2343,7 @@ int WORLDTRADE_INPUT_DrawSubCategoryScreenAlt(WorldtradeMenu *p)
 #if LANGUAGE == LANGUAGE_JAPANESE
         WORLDTRADE_INPUT_PrintFrameString(p->mgr, p->bank, p->wins[i], tbl_02203440[tbl_022033F8[p->layout].first + i - 1], color, &p->g);
 #else
-        WORLDTRADE_INPUT_PrintFrameString(p->mgr, p->bank, p->wins[i], tbl_02203440[tbl_022033F8[p->layout].first + i - 1], 5, color, &p->g);
+        WORLDTRADE_INPUT_PrintFrameString(p->mgr, p->bank, p->wins[i], tbl_02203440[tbl_022033F8[p->layout].first + i - 1], PM_LANG_KO(5, 2), color, &p->g);
 #endif
     }
     WORLDTRADE_INPUT_PrintFrameStringAlt(p->mgr, p->bank, p->wins[WTMENU_MSGWIN], 0x4A, &p->g);

@@ -32,7 +32,9 @@ import re
 import difflib
 import json
 import os
+import struct
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -149,6 +151,28 @@ def _rows():
 _OVB = {}
 
 
+def _in_place(region, ob, ow, wb, ww):
+    """True when the target holds overlay `region` in place: the same size, the initialiser table at
+    the same offset, and in the code no more than 3 changed words in a row.  A table with another
+    order of entries (the country list of ov218) is then still the same object at the same offset,
+    where the word alignment would pair its entries with others.  `wb`, `ww`: masked words."""
+    if len(wb) != len(ww) or ob["static_init_start"] - ob["ram_start"] != ow["static_init_start"] - ow["ram_start"]:
+        return False
+    code_end = 0
+    with open(os.path.join(ROOT, "layout", "function_addrs.tsv"), encoding="utf-8") as fh:
+        next(fh)
+        for line in fh:
+            f = line.split("\t")
+            if f[0] == region:
+                code_end = max(code_end, (int(f[1], 16) & ~1) + int(f[4]))
+    run = 0
+    for i in range(min(len(wb), (code_end - ob["ram_start"]) // 4)):
+        run = run + 1 if wb[i] != ww[i] else 0
+        if run > 3:
+            return False
+    return code_end > 0
+
+
 def _ov_blocks(region, t=None, anchor=True):
     """Word alignment of overlay `region` in Black and the target (relocation-wildcarded words,
     difflib, like the ARM9 map): [black start, black end, target start] address blocks, cached
@@ -169,7 +193,10 @@ def _ov_blocks(region, t=None, anchor=True):
         rb = D.rd(os.path.join(targets.extract_dir("black"), ob.get("decompressed_file") or ob["file"]))
         rw = D.rd(os.path.join(targets.extract_dir(t), ow.get("decompressed_file") or ow["file"]))
         blocks = []
-        for tag, i1, i2, j1, j2 in D.aligned_ops(mask_words(rb), mask_words(rw)):
+        wb, ww = mask_words(rb), mask_words(rw)
+        if _in_place(region, ob, ow, wb, ww):
+            blocks = [[ob["ram_start"], ob["ram_start"] + len(rb), ow["ram_start"]]]
+        for tag, i1, i2, j1, j2 in [] if blocks else D.aligned_ops(wb, ww):
             if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
                 blocks.append([ob["ram_start"] + i1 * 4, ob["ram_start"] + i2 * 4, ow["ram_start"] + j1 * 4])
         os.makedirs(os.path.dirname(cache), exist_ok=True)
@@ -192,7 +219,7 @@ def _ja_tail(region):
     """Content placement of the data tail of `region` in a _ja target (written by datagen
     companions to build/<t>/jatail_ovNNN.json), or None."""
     t = target()
-    if not t.endswith("_ja"):
+    if not targets.east_asian(t):
         return None
     if (t, region) not in _JT:
         try:
@@ -220,6 +247,13 @@ def to_white_ov(region, a):
     if a < e:
         return w + (a - s)
     return a + (w - s)
+
+
+def code_end_ov(region, t0):
+    """Target address where the code of overlay `region` ends: the aligned blocks of the code in
+    front of its Black data tail (`t0`), or None.  Never above the end of the target's code."""
+    ends = [min(w + (e - s), w + (t0 - s)) for s, e, w in _ov_blocks(region)[0] if s < t0]
+    return max(ends) if ends else None
 
 
 def to_black_ov(region, w):
@@ -282,7 +316,8 @@ def irregular(t=None):
     """The overlays the link treats as moved (gamelink OWN_OVERLAY): code that moved inside, a
     size that differs, or a load address that is not the window's shift.  White keeps the list
     it was proven with (IRREGULAR); every other target gets its list from the alignment
-    (cached in build/<t>/irregular.json, made by `white_map.py --target T scan`)."""
+    (cached in build/<t>/irregular.json, made by `white_map.py --target T scan`).  A Japanese or a
+    Korean target lists every overlay: its data is placed by the overlay's own layout."""
     t = t or target()
     if t == "white":
         return IRREGULAR
@@ -293,7 +328,7 @@ def irregular(t=None):
         pass
     g = global_shift(t)
     res = tuple(sorted(r for r, v in overlay_report(t).items()
-                       if v["size_differs"] or len(v["shifts"]) > 1 or v["shift"] != g))
+                       if v["size_differs"] or len(v["shifts"]) > 1 or v["shift"] != g or targets.east_asian(t)))
     os.makedirs(os.path.dirname(cache), exist_ok=True)
     with open(cache, "w", newline="\n") as fh:
         json.dump(res, fh)
@@ -487,7 +522,9 @@ def refine(a, m, t=None):
     reg = _CTX["region"] or os.environ.get("ALETHEIA_CTX_REGION")
     if t == "black" or not reg or not (reg == "arm9" or reg.startswith("ov")) or a < 0x02000000 or a >= MAIN_MEMORY_END:
         return m
-    if t.endswith("_ja") and reg.startswith("ov"):
+    if targets.east_asian(t) and _load(t)["black_end"] <= a < _lay("black")["arm9"]["static"]["bss_end"]:
+        return m            # .bss of the ARM9: to_white places it from the literal pools
+    if targets.east_asian(t) and reg.startswith("ov"):
         # the literal pools of the matching functions, then the content placement of the data
         # tail, before the pairing of pool words by count below
         x = ja_pool_map(reg, t).get(a)
@@ -628,7 +665,15 @@ def _fn_pairs(t, region):
     tmp = "%s.%d" % (cp, os.getpid())
     with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         json.dump({str(k): v for k, v in res.items()}, fh)
-    os.replace(tmp, cp)
+    # another job can be reading the cache at this moment (Windows refuses the move then);
+    # the result does not depend on it
+    for attempt in range(6):
+        try:
+            os.replace(tmp, cp)
+            return res
+        except PermissionError:
+            time.sleep(0.05 * (attempt + 1))
+    os.remove(tmp)
     return res
 
 
@@ -667,7 +712,7 @@ def ja_pool_map(region, t=None):
     if key in _POOLMAP:
         return _POOLMAP[key]
     res = {}
-    if t.endswith("_ja") and (region.startswith("ov") or region == "arm9"):
+    if targets.east_asian(t) and (region.startswith("ov") or region == "arm9"):
         sub, fn = ("arm9", "main.s") if region == "arm9" else ("overlays", region + ".s")
         try:
             pb = _pools(os.path.join(ROOT, "asm", sub, fn))
@@ -751,7 +796,7 @@ def fn_lookup(region, a, t=None):
     (_fn_pairs), then a confident pair of tools/langcheck.py (build/<t>/langcheck_map.json, key
     "region:ADDR" -> [target address, match]).  None when no pair is confident."""
     t = t or target()
-    if not t.endswith("_ja"):
+    if not targets.east_asian(t):
         return None
     if region == "arm9" and 0x02004000 <= (a & ~1) < 0x02008000:
         x = _svc_map(t).get(a & ~1)
@@ -787,7 +832,7 @@ def to_white(a, region=None, exact=True):
     `exact`: use the symbols of a passing link of the target (exact_map) before the alignment."""
     bit = a & 1
     ctx = _CTX["region"] or os.environ.get("ALETHEIA_CTX_REGION")
-    if exact and ctx and (ctx.startswith("ov") or ctx == "arm9") and target().endswith("_ja"):
+    if exact and ctx and (ctx.startswith("ov") or ctx == "arm9") and targets.east_asian(target()):
         # an address in another module that the linked module's matching functions load from
         # their literal pools: the target's word at the same place is the address
         lay_ = _lay("black")
@@ -804,7 +849,7 @@ def to_white(a, region=None, exact=True):
         elif region is None:
             region = ctx        # its own data tail: the content placement of jatail.py
     if (a & ~1) >= MAIN_MEMORY_END:
-        if region and region.startswith("ov") and target().endswith("_ja"):
+        if region and region.startswith("ov") and targets.east_asian(target()):
             x = fn_lookup(region, a & ~1)       # a Japanese DSi overlay moves inside its window
             if x is not None:
                 return x | bit
@@ -838,6 +883,16 @@ def to_white(a, region=None, exact=True):
             return x | bit
     if a >= MAIN_MEMORY_END:
         return a | bit      # DTCM, shared WRAM, IO, VRAM, outside every region
+    if targets.east_asian(target()) and m["black_end"] <= a < _lay("black")["arm9"]["static"]["bss_end"]:
+        # .bss of the ARM9 has no bytes to align: the literal pools of the matching functions place an
+        # object, and one that no pool names keeps the distance of the object before it
+        pm = ja_pool_map("arm9")
+        if (target(), "bss") not in _POOLMAP:
+            _POOLMAP[(target(), "bss")] = sorted(x for x in pm if m["black_end"] <= x < _lay("black")["arm9"]["static"]["bss_end"])
+        ks = _POOLMAP[(target(), "bss")]
+        k = bisect.bisect_right(ks, a) - 1
+        if k >= 0:
+            return a + pm[ks[k]] - ks[k] | bit
     if a >= m["black_end"]:
         if target() != "white":
             if exact and region is None:
@@ -866,23 +921,25 @@ _JAB = {}
 
 
 def _ja_blocks(dst, module):
-    """Word alignment of `module` ("arm9" or "ovNNN") between black_ja and target `dst`:
-    ([black_ja start, end, target start] blocks, starts), cached per process."""
+    """Word alignment of `module` ("arm9" or "ovNNN") between the Black cartridge of the target's
+    language (black_ja, black_ko) and target `dst`: ([home start, end, target start] blocks, starts),
+    cached per process."""
+    home = targets.language_home(dst)
     key = (dst, module)
     if key not in _JAB:
         import white_diff as D
         from white_align import mask_words
-        ls, ld = _lay("black_ja"), _lay(dst)
+        ls, ld = _lay(home), _lay(dst)
         if module == "arm9":
             ss, sd = ls["arm9"]["static"], ld["arm9"]["static"]
-            ds = open(os.path.join(targets.extract_dir("black_ja"), "arm9_dec.bin"), "rb").read()[:ss["size"]]
+            ds = open(os.path.join(targets.extract_dir(home), "arm9_dec.bin"), "rb").read()[:ss["size"]]
             dd = open(os.path.join(targets.extract_dir(dst), "arm9_dec.bin"), "rb").read()[:sd["size"]]
             bs, bd = ss["ram_start"], sd["ram_start"]
         else:
             n = int(module[2:])
             os_, od = _ov_rec(ls, n), _ov_rec(ld, n)
             bs, bd = os_["ram_start"], od["ram_start"]
-            ds = D.rd(os.path.join(targets.extract_dir("black_ja"), os_.get("decompressed_file") or os_["file"]))
+            ds = D.rd(os.path.join(targets.extract_dir(home), os_.get("decompressed_file") or os_["file"]))
             dd = D.rd(os.path.join(targets.extract_dir(dst), od.get("decompressed_file") or od["file"]))
         blocks = []
         for tag, i1, i2, j1, j2 in D.aligned_ops(mask_words(ds), mask_words(dd)):
@@ -894,16 +951,36 @@ def _ja_blocks(dst, module):
 
 def ja_to_target(a, region=None):
     """Address in the current target of the object that sits at address `a` in black_ja (a
-    Japanese-only string or table that the C names `<name>_ja_XXXXXXXX`).  black_ja: `a` itself.
+    Japanese-only string or table that the C names `<name>_ja_XXXXXXXX`; for a Korean target the same
+    with black_ko and `_ko_`).  black_ja: `a` itself.
     Another target of the same game family (white_ja): through the word alignment of the module that
     holds `a` (the ARM9 static module, else the overlay `region` when it covers `a`, else the one
     overlay of black_ja that does).  KeyError when the object has no twin."""
     t = target()
-    if t == "black_ja":
+    home = targets.language_home(t)
+    if t == home:
         return a
-    ls = _lay("black_ja")
+    ls = _lay(home)
     st = ls["arm9"]["static"]
     mods = []
+    if st["bss_start"] <= a < st["bss_end"]:
+        # an object in the ARM9's .bss: the words of the aligned code that hold its address say where
+        # the target keeps it
+        ld = _lay(t)["arm9"]["static"]
+        src = open(os.path.join(targets.extract_dir(home), "arm9_dec.bin"), "rb").read()[:st["size"]]
+        dst = open(os.path.join(targets.extract_dir(t), "arm9_dec.bin"), "rb").read()[:ld["size"]]
+        res, pat = set(), struct.pack("<I", a)
+        for s_, e_, t_ in _ja_blocks(t, "arm9")[0]:
+            i = src.find(pat, s_ - st["ram_start"], e_ - st["ram_start"])
+            while i >= 0:
+                if i % 4 == 0:
+                    w = struct.unpack_from("<I", dst, t_ - ld["ram_start"] + i - (s_ - st["ram_start"]))[0]
+                    if ld["bss_start"] <= w < ld["bss_end"]:
+                        res.add(w)
+                i = src.find(pat, i + 1, e_ - st["ram_start"])
+        if len(res) != 1:
+            raise KeyError("0x%08X (%s) has no unique %s twin" % (a, home, t))
+        return res.pop()
     if st["ram_start"] <= a < st["ram_start"] + st["size"]:
         mods = ["arm9"]
     else:
@@ -919,7 +996,7 @@ def ja_to_target(a, region=None):
         if k >= 0 and a < blocks[k][1]:
             res.add(blocks[k][2] + (a - blocks[k][0]))
     if len(res) != 1:
-        raise KeyError("0x%08X (black_ja) has no unique %s twin" % (a, t))
+        raise KeyError("0x%08X (%s) has no unique %s twin" % (a, home, t))
     return res.pop()
 
 

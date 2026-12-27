@@ -221,7 +221,7 @@ void CTVT_DRAW_Free(CtvtWork *work, CtvtDrawScene *scene)
 
 /* Builds the drawing board screen: loads the graphics, creates the button and picker
  * sprites, opens the title window and clears the state. */
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
 #define CTVT_DRAW_TITLE_X 0
 #else
 #define CTVT_DRAW_TITLE_X 1

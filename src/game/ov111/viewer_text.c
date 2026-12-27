@@ -710,8 +710,8 @@ void VIEWER_TEXT_PrintStringClipped(ViewerWork *p, void *win, int x, int ofs, in
     WORDSET_SetSlotNumber(p->wordSet, 0, p->info->year2 + 2000, 4, mode, PM_LANG_HALF_WIDTH_DIGITS);
     VIEWER_SET_MONTH(p->wordSet, 1, p->info->month2, mode);
     WORDSET_SetSlotNumber(p->wordSet, 2, p->info->day2, 2, mode, PM_LANG_HALF_WIDTH_DIGITS);
-    WORDSET_SetSlotNumber(p->wordSet, 3, p->info->row2Value, 2, PM_LANG_JA(2, mode), PM_LANG_HALF_WIDTH_DIGITS);
-    WORDSET_SetSlotNumber(p->wordSet, 4, p->info->row5Value, 2, PM_LANG_JA(2, mode), PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(p->wordSet, 3, p->info->row2Value, 2, PM_LANG_JA_KO(2, mode), PM_LANG_HALF_WIDTH_DIGITS);
+    WORDSET_SetSlotNumber(p->wordSet, 4, p->info->row5Value, 2, PM_LANG_JA_KO(2, mode), PM_LANG_HALF_WIDTH_DIGITS);
     WORDSET_CopyTaggedText(p->wordSet, str, p->taggedText[3]);
     w = PRINTSYS_MeasureWidestLine(str, p->font, 0);
     PRINTSYS_PrintColor(BMP_WIN_GetBmp(win), x - (w + ofs), y, str, p->font, d_021C8768[col]);

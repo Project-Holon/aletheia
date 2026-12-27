@@ -146,6 +146,8 @@
  *   PMSI_SEARCH_GetInputCount  0x021BAFDC  thumb  ov110
  *   PMSI_PARAM_GetSourceString  0x0202441C  thumb  arm9
  *   _u32_div_f                   0x0209C2B0  arm
+ *   PMSI_SEARCH_SetFont 0x021BB670 thumb ko
+ *   PMSI_SEARCH_GetComposedText 0x021BB8C4 thumb ko
  */
 #include "pms_input_types.h"
 #include "pmsiv_wordwin_types.h"
@@ -246,6 +248,11 @@ extern void PMS_INPUT_SubHandleCancel(PmsInput *input, unsigned int *state);
 extern int PMS_INPUT_IsComplete(PmsInput *input);
 
 extern void PMS_INPUT_ResetCursor(PmsInput *input);
+#if LANGUAGE == LANGUAGE_KOREAN
+/* the key the cursor starts on when the Hangul keys are shown */
+#define PMS_INPUT_HANGUL_FIRST_KEY 8
+void PMS_INPUT_SetCursor(PmsInput *input, u16 cursorPos);
+#endif
 
 extern char ov067_id[];
 
@@ -329,6 +336,9 @@ int PMS_INPUT_ProcInit(struct Proc *proc, int *seq, struct PmsiParam *param, voi
     case 1:
         input = work;
         if (PMS_INPUT_VIEW_IsIdle(input->view)) {
+#if LANGUAGE == LANGUAGE_KOREAN
+            PMSI_SEARCH_SetFont((struct PmsiSearch *)input->search, PMS_INPUT_VIEW_GetFont(input->view));
+#endif
             if (input->inputMode == PMS_INPUT_MODE_SENTENCE) input->wordSlotCount = PMS_INPUT_VIEW_GetEditValue(input->view);
             else input->wordSlotCount = 0;
             PMS_INPUT_VIEW_StartTask(input->view, 4);
@@ -1005,7 +1015,12 @@ void PMS_INPUT_HandleBrowseKeys(struct PmsInput *input, unsigned int *state)
     if(input->lastButton==0 || (input->keyTrg&PMS_KEY_SELECT)) {
         GFL_USE_PlaySeDefaultVolume(PMS_SE_TAB);
         input->browseMode^=1;
+#if LANGUAGE == LANGUAGE_KOREAN
+        if(input->browseMode==1) PMS_INPUT_SetCursor(input,PMS_INPUT_HANGUL_FIRST_KEY);
+        else PMS_INPUT_ResetCursor(input);
+#else
         PMS_INPUT_ResetCursor(input);
+#endif
         PMS_INPUT_VIEW_StartTask(input->view,25);
         *state=4;
         return;
@@ -1157,7 +1172,12 @@ void PMS_INPUT_HandleBrowseTouch(struct PmsInput *input, unsigned int *state)
     case 2:
         GFL_USE_PlaySeDefaultVolume(PMS_SE_TAB);
         input->browseMode^=1;
+#if LANGUAGE == LANGUAGE_KOREAN
+        if(input->browseMode==1) PMS_INPUT_SetCursor(input,PMS_INPUT_HANGUL_FIRST_KEY);
+        else PMS_INPUT_ResetCursor(input);
+#else
         PMS_INPUT_ResetCursor(input);
+#endif
         PMS_INPUT_VIEW_StartTask(input->view,25);
         *state=4;
         return;
@@ -1428,6 +1448,33 @@ end64: return 1;
         } else {
             if((unsigned)(y-27) <= 2) { input->cursorPos=y; goto end128; }
             else { input->cursorPos=28; goto end128; }
+        }
+end128: return 1;
+#elif LANGUAGE == LANGUAGE_KOREAN
+    } else if(input->keyRepeat&PMS_KEY_UP) {
+        if(input->prevCursorPos<=33) y=PMSI_SEARCH_GetKeyKind(input->prevCursorPos); else y=255;
+        if(input->cursorPos==252) {
+            if(y>=14 && y<=17) { input->cursorPos=y; goto end64; }
+            else { input->cursorPos=14; goto end64; }
+        } else if(input->cursorPos==253) {
+            if(y==18 || y==31 || y==32) { input->cursorPos=y; goto end64; }
+            else { input->cursorPos=31; goto end64; }
+        } else {
+            if(y==33 || y==30 || y==19) { input->cursorPos=y; goto end64; }
+            else { input->cursorPos=19; goto end64; }
+        }
+end64: return 1;
+    } else if(input->keyRepeat&PMS_KEY_DOWN) {
+        if(input->prevCursorPos<=33) y=PMSI_SEARCH_GetKeyKind(input->prevCursorPos); else y=255;
+        if(input->cursorPos==252) {
+            if(y==1 || y==4 || y==8 || y==13) { input->cursorPos=y; goto end128; }
+            else { input->cursorPos=4; goto end128; }
+        } else if(input->cursorPos==253) {
+            if(y==10 || y==22 || y==23) { input->cursorPos=y; goto end128; }
+            else { input->cursorPos=22; goto end128; }
+        } else {
+            if(y==24 || y==20 || y==21) { input->cursorPos=y; goto end128; }
+            else { input->cursorPos=20; goto end128; }
         }
 end128: return 1;
 #else
@@ -1959,7 +2006,11 @@ u32 PMS_INPUT_HasInitialSentence(PmsInput *input) { return PMSI_PARAM_HasInitial
 struct TcbSystem *PMS_INPUT_GetTasks(PmsInput *input) { return input->tasks; }
 
 /* Passes a value to the initial letter search. */
+#if LANGUAGE == LANGUAGE_KOREAN
+void PMS_INPUT_SetSearchArg(PmsInput *input, void *arg) { PMSI_SEARCH_GetComposedText((struct PmsiSearch *)input->search, arg); }
+#else
 void PMS_INPUT_SetSearchArg(PmsInput *input, void *arg) { PMSI_SEARCH_BuildInputText((struct PmsiSearch *)input->search, arg); }
+#endif
 
 /* Resets the initial letter search. */
 void PMS_INPUT_ResetSearch(PmsInput *input) { PMSI_SEARCH_ClearInput((struct PmsiSearch *)input->search); }
@@ -1988,3 +2039,12 @@ void PMS_INPUT_ResetCursor(PmsInput *input) {
     input->prevCursorPos=255;
     input->savedCursorPos=253;
 }
+
+#if LANGUAGE == LANGUAGE_KOREAN
+/* Puts the browse cursor on a given cell. */
+void PMS_INPUT_SetCursor(PmsInput *input, u16 cursorPos) {
+    input->cursorPos=cursorPos;
+    input->prevCursorPos=255;
+    input->savedCursorPos=253;
+}
+#endif

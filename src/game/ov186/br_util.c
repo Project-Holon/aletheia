@@ -1304,7 +1304,7 @@ struct BrProfileScreen *BR_UTIL_CreateProfileScreen(void *prof,struct BrRes *q,v
             v=GDS_PROFILE_GetBirthMonth(prof);
             text=STRBUF_Create(0x80,(u16)heap);
             msg=MSGDATA_AllocString(bank,BR_PROFILE_WIN_TABLE[i].msg);
-#if LANGUAGE == LANGUAGE_JAPANESE
+#if LANGUAGE == LANGUAGE_JAPANESE || LANGUAGE == LANGUAGE_KOREAN
             WORDSET_SetSlotNumber(words,0,v,2,1,PM_LANG_HALF_WIDTH_DIGITS);
 #else
             WORDSET_SetSlotMonth(words,0,v);

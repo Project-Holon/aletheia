@@ -20,9 +20,11 @@
  *   WORDSET_CopyString 0x0201F41C thumb
  *   STRBUF_GetEosChar 0x02045A98 arm
  *   ARC_UTIL_LoadMember 0x0204A1BC arm
+ *   HANGUL_IsHangul  0x0202FCC4  thumb ko
  */
 #include "../types.h"
 #include "../version.h"
+#include "../arm9/hangul_input.h"
 
 #include "../arm9/mi_memory.h"
 
@@ -152,6 +154,7 @@ int NAMEIN_GRAPHIC_PickTable8(const char *p, int idx, unsigned short *tab, int v
     return i != 0;
 }
 
+#if LANGUAGE != LANGUAGE_KOREAN
 int NAMEIN_GRAPHIC_PickTableE(const char *p, int idx, unsigned short *tab, int val, unsigned char *out)
 {
     unsigned char i;
@@ -176,6 +179,8 @@ int NAMEIN_GRAPHIC_PickTable14(char *p, int index, unsigned short *table, unsign
     if (out != 0) *out = i;
     return i != 0;
 }
+
+#endif
 
 u16 NAMEIN_GRAPHIC_FindTableIndex(const char *p,const u16 *b) {int n=NAMEIN_GRAPHIC_GetTableCount((const u16 *)p);int i;for(i=0;i<n;i++){if(NAMEIN_GRAPHIC_CompareEntry((const u16 *)(p+2+i*24),b))return i;}return 65535;}
 
@@ -261,6 +266,10 @@ u32 NAMEIN_GRAPHIC_IsNameCharValid(u16 *s, u32 x)
                 if (s[idx] == NAMEIN_GRAPHIC_GetPairEntry((char *)h, (u16)t, (u16)m)) found = 1;
             }
         }
+#if LANGUAGE == LANGUAGE_KOREAN
+        /* Composed syllables are on no page of the keyboard. */
+        if (HANGUL_IsHangul(s[idx])) found = 1;
+#endif
         if (found == 0) {
             ret = 0;
             break;

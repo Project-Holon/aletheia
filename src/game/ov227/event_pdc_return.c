@@ -66,6 +66,7 @@
  *   PROCSYS_Push  0x02031348  arm
  *   ov207_id  0x000000CF  data
  *   ov194_id  0x000000C2  data
+ *   gNameInProcData  0x021F5580  data  ov194  a4
  *   MSGDATA_CreateFromArchive  0x02045B38  arm
  *   MSGDATA_Delete  0x02045C04  arm
  *   MSGDATA_AllocString  0x02045EC0  arm
@@ -152,6 +153,7 @@ u32 EVENT_PDC_RETURN_Step(u32 task, u32 *state, EventPdcReturnArgs *c, EventPdcR
 extern const char d_021B98C0[];
 extern unsigned char ov207_id[];
 extern unsigned char ov194_id[];
+extern char gNameInProcData;
 
 void *EVENT_PDC_RETURN_CreateArgs(const struct GameData *gameData, int mode, struct PokemonParam *mon, u32 heap){
     EventPdcReturnArgs *args = GFL_HEAP_Alloc(heap, sizeof(EventPdcReturnArgs), 0, d_021B98C0, 94);
@@ -250,8 +252,8 @@ u32 EVENT_PDC_RETURN_Step(u32 task, u32 *state, EventPdcReturnArgs *args, EventP
             wantsNickname = 1;
         }
         if (wantsNickname) {
-            work->nameArgs = NAMEIN_SETUP_CreateCaptureArgs((u32)work->heapId, (void *)args->partyMon, (u32)PM_LANG_JA(0xa, 5), (struct Strbuf *)0, work->partyFullMessage, tmp, (u32)work->freeBoxFound, (void *)MISC_GetBlock(GAME_DATA_GetSaveControl((struct GameData *)args->gameData)));
-            PROCSYS_Push(work->procSys, (uptr)ov194_id, (const ProcData *)(0x021F5580), (void *)work->nameArgs);
+            work->nameArgs = NAMEIN_SETUP_CreateCaptureArgs((u32)work->heapId, (void *)args->partyMon, (u32)PM_LANG_JA_KO(0xa, 5), (struct Strbuf *)0, work->partyFullMessage, tmp, (u32)work->freeBoxFound, (void *)MISC_GetBlock(GAME_DATA_GetSaveControl((struct GameData *)args->gameData)));
+            PROCSYS_Push(work->procSys, (uptr)ov194_id, (const ProcData *)&gNameInProcData, (void *)work->nameArgs);
             (*state)++;
             break;
         }

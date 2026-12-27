@@ -35,7 +35,7 @@
  *   RECORD_AddOne  0x02008DF0  thumb
  *   NAMEIN_SETUP_FreeArgs  0x0216C0C0  thumb  ov010
  *   ov171_id       0x000000AB  data  a1
- *   gSubProcTable    0x021DEA44  data  ov021  a1
+ *   gSubProcTable    0x021DEA44  data  ov171  a1
  */
 #include "../types.h"
 #include "../version.h"
@@ -185,7 +185,7 @@ struct GameEvent *SCRCMD_CreateNicknameEvent(void *gameSystem, u16 *result, int 
     nameSave = MISC_GetBlock(GAME_DATA_GetSaveControl(gameData));
     species = POKE_TOOL_GetPartyValue(mon, POKE_TOOL_PARAM_SPECIES, 0);
     traits = POKE_TOOL_GetPartyValue(mon, POKE_TOOL_PARAM_FORM, 0) | (POKE_TOOL_GetPartyValue(mon, POKE_TOOL_PARAM_GENDER, 0) << 8);
-    work->nameIn = (NameInArgs *)NAMEIN_SETUP_CreateArgs(4, 1, species, traits, PM_LANG_JA(0xa, 5), 0, nameSave);
+    work->nameIn = (NameInArgs *)NAMEIN_SETUP_CreateArgs(4, 1, species, traits, PM_LANG_JA_KO(0xa, 5), 0, nameSave);
     work->mon = mon;
     return event;
 }

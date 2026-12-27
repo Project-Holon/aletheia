@@ -230,7 +230,7 @@ def relink_all(lay, jobs, only=None, white=False):
     log.append(r.stdout.strip()[-300:])
     # a Japanese target: the pool words of the link place the data objects the listings could
     # not (tools/jafix.py); each pass can uncover the next, so up to three more
-    for _pass in range(3 if VERSION.endswith("_ja") and "arm9_main PASS" not in r.stdout else 0):
+    for _pass in range(3 if targets.east_asian(VERSION) and "arm9_main PASS" not in r.stdout else 0):
         sh([PY, "tools/jafix.py", "arm9", "--target", VERSION])
         sh([PY, "tools/arm9data.py"] + v)
         r = sh([PY, "tools/gamelink.py", "arm9_main", "--data", "--extra=build/datac%s/arm9" % sfx()] + v)
@@ -518,7 +518,7 @@ def main(argv=None):
                     ok = None
                 if ok is False:
                     again.append(o["id"])
-            if again and VERSION.endswith("_ja"):
+            if again and targets.east_asian(VERSION):
                 # the pool words of a Japanese overlay's own link place the data objects the
                 # Black listing could not (tools/jafix.py); the second pass reads them
                 for i in again:

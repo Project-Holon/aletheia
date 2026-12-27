@@ -180,11 +180,14 @@
  *   BG_SYS_Update  0x020419E4  arm  arm9
  *   BG_SYS_FreeLayerBuf  0x020403F4  arm  arm9
  *   NAMEIN_GRAPHIC_LoadIconMember 0x021F51E4 thumb ov194
+ *   HANGUL_IsJamo 0x0202FCE4 thumb ko
+ *   HANGUL_HasChar 0x0202FFE8 thumb ko
  */
 /* DS-original prototypes: the DS code was built against narrower or wider integer parameters than the header; the host build uses the header. */
 #ifdef __MWERKS__
 #define NAMEIN_GRAPHIC_DrawCellTips NAMEIN_GRAPHIC_DrawCellTips_header
 #endif
+#include "../arm9/hangul_input.h"
 #include "namein_graphic_shared_types.h"
 #include "../sdk_ioreg.h"
 #include "namein_graphic_field.h"
@@ -1016,6 +1019,8 @@ void NAMEIN_GRAPHIC_ApplyKanaAction(char *p,int *input)
     case 0:break;
 #if LANGUAGE == LANGUAGE_JAPANESE
     case 1:((NameinGraphicGrid *)p)->action=(((NameinGraphicGrid *)p)->mode==NAMEIN_GRAPHIC_MODE_SYMBOL)?2:1;((NameinGraphicGrid *)p)->state=1;break;
+#elif LANGUAGE == LANGUAGE_KOREAN
+    case 1:((NameinGraphicGrid *)p)->action=HANGUL_IsJamo(((NameinGraphicGrid *)p)->actionValue)?2:1;((NameinGraphicGrid *)p)->state=1;break;
 #else
     case 1:((NameinGraphicGrid *)p)->action=1;((NameinGraphicGrid *)p)->state=1;break;
 #endif
@@ -1509,7 +1514,11 @@ int NAMEIN_GRAPHIC_IsNameValid(char *p)
     int *q = *(int * *)&((NameinGraphicWork *)p)->args;
 
     if (*q == 0 || *q == 3) {
+#if LANGUAGE == LANGUAGE_KOREAN
+        if (NAMEIN_GRAPHIC_GetLength((const u8 *)(((void *)&((struct NameinGraphicWork *)p)->inputField))) == 0 && !HANGUL_HasChar(((NameinGraphicWork *)p)->inputField.composer)) {
+#else
         if (NAMEIN_GRAPHIC_GetLength((const u8 *)(((void *)&((struct NameinGraphicWork *)p)->inputField))) == 0 && NAMEIN_GRAPHIC_GetSecondaryLength((const u8 *)(((void *)&((struct NameinGraphicWork *)p)->inputField))) == 0) {
+#endif
             return 0;
         }
         if (NAMEIN_GRAPHIC_HasNonSpace((u8 *)(((void *)&((struct NameinGraphicWork *)p)->inputField))) == 0) {
@@ -1616,15 +1625,29 @@ void NAMEIN_GRAPHIC_CallbackGridAction(NameinGraphicCallback *owner,void *unused
         }
     }
     switch(action) {
-    case 1: if(NAMEIN_GRAPHIC_AppendChar(((void *)&((struct NameinGraphicWork *)p)->inputField),selected)) GFL_USE_PlaySeDefaultVolume(0x54c); else GFL_USE_PlaySeDefaultVolume(0x557); break;
+    case 1:
+#if LANGUAGE == LANGUAGE_KOREAN
+        NAMEIN_GRAPHIC_CommitSecondary(((void *)&((struct NameinGraphicWork *)p)->inputField));
+#endif
+        if(NAMEIN_GRAPHIC_AppendChar(((void *)&((struct NameinGraphicWork *)p)->inputField),selected)) GFL_USE_PlaySeDefaultVolume(0x54c); else GFL_USE_PlaySeDefaultVolume(0x557); break;
     case 2: if(NAMEIN_GRAPHIC_AppendCandidate((unsigned char *)(((void *)&((struct NameinGraphicWork *)p)->inputField)),selected,value)) GFL_USE_PlaySeDefaultVolume(0x54c); else GFL_USE_PlaySeDefaultVolume(0x557); break;
     case 3: if(invert(((void *)&((struct NameinGraphicWork *)p)->inputField),0)) GFL_USE_PlaySeDefaultVolume(0x54c); else GFL_USE_PlaySeDefaultVolume(0x557); break;
     case 4: if(invert(((void *)&((struct NameinGraphicWork *)p)->inputField),1)) GFL_USE_PlaySeDefaultVolume(0x54c); else GFL_USE_PlaySeDefaultVolume(0x557); break;
     case 10: if(NAMEIN_GRAPHIC_RevertChar(((void *)&((struct NameinGraphicWork *)p)->inputField))) GFL_USE_PlaySeDefaultVolume(0x54c); else GFL_USE_PlaySeDefaultVolume(0x557); break;
     case 5: if(NAMEIN_GRAPHIC_Backspace((unsigned char *)(((void *)&((struct NameinGraphicWork *)p)->inputField)))) GFL_USE_PlaySeDefaultVolume(0x553); else GFL_USE_PlaySeDefaultVolume(0x557); break;
+#if LANGUAGE == LANGUAGE_KOREAN
+    /* A page change keeps the syllable being composed. */
+    case 6: NAMEIN_GRAPHIC_CommitSecondary(((void *)&((struct NameinGraphicWork *)p)->inputField)); break;
+#else
     case 6: NAMEIN_GRAPHIC_ClearSecondary(((void *)&((struct NameinGraphicWork *)p)->inputField)); break;
+#endif
     case 11: NAMEIN_GRAPHIC_CommitSecondary(((void *)&((struct NameinGraphicWork *)p)->inputField)); break;
-    case 7: if(NAMEIN_GRAPHIC_GetSecondaryLength((const u8 *)((((void *)&((struct NameinGraphicWork *)p)->inputField))))==0) {
+    case 7:
+#if LANGUAGE == LANGUAGE_KOREAN
+        if(!HANGUL_HasChar(((NameinGraphicWork *)p)->inputField.composer)) {
+#else
+        if(NAMEIN_GRAPHIC_GetSecondaryLength((const u8 *)((((void *)&((struct NameinGraphicWork *)p)->inputField))))==0) {
+#endif
         if(NAMEIN_GRAPHIC_IsNameValid(p)==0) {GFL_USE_PlaySeDefaultVolume(0x557);NAMEIN_GRAPHIC_PrintMsg(((void *)&((struct NameinGraphicWork *)p)->msgBox),8);((NameinGraphicWork *)p)->pendingMsg=1;}
         else {
             if(PROF_WORD_FindMatch((const Resources *)((NameinGraphicWork *)p)->profWord,((void *)&((struct NameinGraphicWork *)p)->inputField),30)) GFL_USE_PlaySeDefaultVolume(0x557);
