@@ -28,6 +28,8 @@
  * (swi 0x24 init, 0x25 update, 0x26 final) and the 64-byte key that follows
  * the code, then compares the result with digest (swi 0x28). Returns TRUE
  * when they are equal.
+ * The key comes from the user's own ROM: tools/gendata.py writes the
+ * words to build/gen/itcm_01FF8328.inc (gitignored).
  */
 /* hand-written in the original: Thumb code built on swi calls, with its key in the code section */
 asm BOOL OSi_VerifyStaticSegmentHash(const u8 *src, u32 len, const void *digest)
@@ -99,22 +101,7 @@ asm BOOL OSi_VerifyStaticSegmentHash(const u8 *src, u32 len, const void *digest)
     ADD     SP, #0xB8
     POP     {R3, R4, R5, R6, R7, PC}
     NOP
-    dcd 0xDEC00621
-    dcd 0x3FCE98BA
-    dcd 0x9DE392A6
-    dcd 0x01EDF246
-    dcd 0x08CCE376
-    dcd 0xFA632356
-    dcd 0xDFECD4CA
-    dcd 0x3478629A
-    dcd 0x3C636D8F
-    dcd 0x92CA22FE
-    dcd 0x23978820
-    dcd 0xC2AECFD2
-    dcd 0xFE8D6732
-    dcd 0x986483CA
-    dcd 0x373EFDAC
-    dcd 0x24584687
+#include "../../../build/gen/itcm_01FF8328.inc"
 }
 
 #pragma thumb off

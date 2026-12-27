@@ -31,6 +31,8 @@ OUT_DIR = os.path.join(ROOT, "build", "gen")
 # name -> (address, size in bytes, region)
 SPECS = {
     "twl_0272EB9C": (0x0272EB9C, 64, "twl"),
+    # os_reset.c: the HMAC-SHA1 key behind OSi_VerifyStaticSegmentHash
+    "itcm_01FF8328": (0x01FF8328, 64, "arm9_autoload0_ITCM"),
     "microcode_02004F94": (0x02004F94, 28, "arm9"),
     "microcode_02004FD4": (0x02004FD4, 40, "arm9"),
     "microcode_02004FFC": (0x02004FFC, 52, "arm9"),
