@@ -6838,7 +6838,7 @@ arm9	0x0209C77C	__fmul	arm	480	src/game/arm9/cw_runtime.c	no
 arm9	0x0209C95C	__fadd	arm	1204	src/game/arm9/cw_runtime.c	no
 arm9	0x0209CE10	__fdiv	arm	976	src/game/arm9/cw_runtime.c	no
 arm9	0x0209D1E0	__ddiv	arm	1348	src/game/arm9/cw_runtime.c	no
-arm9	0x0209D724	MSL_CONSOLE_IO_NoopFinalizer	arm	4	src/game/arm9/msl_console_io.c	no
+arm9	0x0209D724	_fp_init	arm	4	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D728	MSL_CONSOLE_IO_RegisterDestructor	arm	76	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D774	MSL_CONSOLE_IO_WriteChar	arm	4	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D778	MSL_CONSOLE_IO_WriteString	arm	4	src/game/arm9/msl_console_io.c	no
@@ -6846,7 +6846,7 @@ arm9	0x0209D77C	MSL_CONSOLE_IO_ReadChar	arm	8	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D784	MSL_CONSOLE_IO_ReadConsole	arm	80	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D7D4	MSL_CONSOLE_IO_WriteConsole	arm	68	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D818	MSL_CONSOLE_IO_CloseConsole	arm	8	src/game/arm9/msl_console_io.c	no
-arm9	0x0209D820	MSL_CONSOLE_IO_RunInitHandlers	arm	48	src/game/arm9/msl_console_io.c	no
+arm9	0x0209D820	__call_static_initializers	arm	48	src/game/arm9/msl_console_io.c	no
 arm9	0x0209D850	__register_global_object	arm	32	src/game/arm9/msl_console_io.c	no
 arm9_autoload0_ITCM	0x01FF8020	MIi_DmaSetParameters	arm	208	src/game/arm9_autoload0_ITCM/mi_dma.c	no
 arm9_autoload0_ITCM	0x01FF80F0	OS_IrqHandler	arm	88	src/game/arm9_autoload0_ITCM/os_irqhandler.c	no

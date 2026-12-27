@@ -1,6 +1,6 @@
 /*
  * unit:     no
- * function: MSL_CONSOLE_IO_RunInitHandlers
+ * function: __call_static_initializers
  * address:  0x0209D820
  * packet:   pkt_0209D784
  * region:   arm9
@@ -20,7 +20,7 @@
 
 typedef void (*Handler)(void);
 
-void MSL_CONSOLE_IO_RunInitHandlers(void)
+void __call_static_initializers(void)
 {
     Handler *p = (Handler *)0x020A64F8;
     while (p != 0 && *p != 0)

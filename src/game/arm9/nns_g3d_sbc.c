@@ -1047,8 +1047,10 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *pRS, u32 opt)
     u32 numMtx;
     u32 i;
     fx64 w = 0;
-    MtxFx33 sumN;
-    MtxFx43 sumM;
+    struct {
+        MtxFx43 M;
+        MtxFx33 N;
+    } sum;
     u8 *p;
     const NNSG3dResMdl *mdl = pRS->pRenderObj->resMdl;
     MtxFx44 *pM;
@@ -1057,7 +1059,7 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *pRS, u32 opt)
     numMtx = NNS_G3D_SBC_BYTE(pRS, 2);
     evpMtx = (const NNSG3dEvpMtx *)((u8 *)mdl + mdl->ofsEvpMtx);
     p = (u8 *)pRS->c + 3;
-    MIi_CpuClearFast(0, &sumM, sizeof(sumM) + sizeof(sumN));
+    MIi_CpuClearFast(0, &sum, sizeof(sum));
     NNS_G3dGeFlushBuffer();
 
     REG_MTX_MODE = 0;
@@ -1079,15 +1081,15 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *pRS, u32 opt)
         }
 
         if (i != 0) {
-            sumN.m[0][0] += (w * pN->m[0][0]) >> 12;
-            sumN.m[0][1] += (w * pN->m[0][1]) >> 12;
-            sumN.m[0][2] += (w * pN->m[0][2]) >> 12;
-            sumN.m[1][0] += (w * pN->m[1][0]) >> 12;
-            sumN.m[1][1] += (w * pN->m[1][1]) >> 12;
-            sumN.m[1][2] += (w * pN->m[1][2]) >> 12;
-            sumN.m[2][0] += (w * pN->m[2][0]) >> 12;
-            sumN.m[2][1] += (w * pN->m[2][1]) >> 12;
-            sumN.m[2][2] += (w * pN->m[2][2]) >> 12;
+            sum.N.m[0][0] += (w * pN->m[0][0]) >> 12;
+            sum.N.m[0][1] += (w * pN->m[0][1]) >> 12;
+            sum.N.m[0][2] += (w * pN->m[0][2]) >> 12;
+            sum.N.m[1][0] += (w * pN->m[1][0]) >> 12;
+            sum.N.m[1][1] += (w * pN->m[1][1]) >> 12;
+            sum.N.m[1][2] += (w * pN->m[1][2]) >> 12;
+            sum.N.m[2][0] += (w * pN->m[2][0]) >> 12;
+            sum.N.m[2][1] += (w * pN->m[2][1]) >> 12;
+            sum.N.m[2][2] += (w * pN->m[2][2]) >> 12;
         }
 
         if (!cached) {
@@ -1098,18 +1100,18 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *pRS, u32 opt)
         }
 
         w = p[2] << 4;
-        sumM.m[0][0] += (w * pM->m[0][0]) >> 12;
-        sumM.m[0][1] += (w * pM->m[0][1]) >> 12;
-        sumM.m[0][2] += (w * pM->m[0][2]) >> 12;
-        sumM.m[1][0] += (w * pM->m[1][0]) >> 12;
-        sumM.m[1][1] += (w * pM->m[1][1]) >> 12;
-        sumM.m[1][2] += (w * pM->m[1][2]) >> 12;
-        sumM.m[2][0] += (w * pM->m[2][0]) >> 12;
-        sumM.m[2][1] += (w * pM->m[2][1]) >> 12;
-        sumM.m[2][2] += (w * pM->m[2][2]) >> 12;
-        sumM.m[3][0] += (w * pM->m[3][0]) >> 12;
-        sumM.m[3][1] += (w * pM->m[3][1]) >> 12;
-        sumM.m[3][2] += (w * pM->m[3][2]) >> 12;
+        sum.M.m[0][0] += (w * pM->m[0][0]) >> 12;
+        sum.M.m[0][1] += (w * pM->m[0][1]) >> 12;
+        sum.M.m[0][2] += (w * pM->m[0][2]) >> 12;
+        sum.M.m[1][0] += (w * pM->m[1][0]) >> 12;
+        sum.M.m[1][1] += (w * pM->m[1][1]) >> 12;
+        sum.M.m[1][2] += (w * pM->m[1][2]) >> 12;
+        sum.M.m[2][0] += (w * pM->m[2][0]) >> 12;
+        sum.M.m[2][1] += (w * pM->m[2][1]) >> 12;
+        sum.M.m[2][2] += (w * pM->m[2][2]) >> 12;
+        sum.M.m[3][0] += (w * pM->m[3][0]) >> 12;
+        sum.M.m[3][1] += (w * pM->m[3][1]) >> 12;
+        sum.M.m[3][2] += (w * pM->m[3][2]) >> 12;
 
         p += 3;
         pN = (MtxFx33 *)((u8 *)&gEvpCache[0].N + off);
@@ -1119,19 +1121,19 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *pRS, u32 opt)
         }
     }
 
-    sumN.m[0][0] += (w * pN->m[0][0]) >> 12;
-    sumN.m[0][1] += (w * pN->m[0][1]) >> 12;
-    sumN.m[0][2] += (w * pN->m[0][2]) >> 12;
-    sumN.m[1][0] += (w * pN->m[1][0]) >> 12;
-    sumN.m[1][1] += (w * pN->m[1][1]) >> 12;
-    sumN.m[1][2] += (w * pN->m[1][2]) >> 12;
-    sumN.m[2][0] += (w * pN->m[2][0]) >> 12;
-    sumN.m[2][1] += (w * pN->m[2][1]) >> 12;
-    sumN.m[2][2] += (w * pN->m[2][2]) >> 12;
+    sum.N.m[0][0] += (w * pN->m[0][0]) >> 12;
+    sum.N.m[0][1] += (w * pN->m[0][1]) >> 12;
+    sum.N.m[0][2] += (w * pN->m[0][2]) >> 12;
+    sum.N.m[1][0] += (w * pN->m[1][0]) >> 12;
+    sum.N.m[1][1] += (w * pN->m[1][1]) >> 12;
+    sum.N.m[1][2] += (w * pN->m[1][2]) >> 12;
+    sum.N.m[2][0] += (w * pN->m[2][0]) >> 12;
+    sum.N.m[2][1] += (w * pN->m[2][1]) >> 12;
+    sum.N.m[2][2] += (w * pN->m[2][2]) >> 12;
 
-    G3_LoadMtx43(&sumN);
+    G3_LoadMtx43(&sum.N);
     REG_MTX_MODE = 1;
-    G3_LoadMtx43(&sumM);
+    G3_LoadMtx43(&sum.M);
 
     REG_MTX_MODE = 0;
     REG_MTX_RESTORE = 1;

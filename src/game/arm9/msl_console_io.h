@@ -8,7 +8,7 @@ struct DestructorChain;
 
 #include "../types.h"
 
-void MSL_CONSOLE_IO_NoopFinalizer(void);
+void _fp_init(void);
 int MSL_CONSOLE_IO_RegisterDestructor(int destructor);
 void MSL_CONSOLE_IO_WriteChar(void *string);
 void MSL_CONSOLE_IO_WriteString(void *string);
@@ -16,7 +16,7 @@ int MSL_CONSOLE_IO_ReadChar(void);
 u32 MSL_CONSOLE_IO_ReadConsole(u32 handle, char *dest, u32 *count);
 int MSL_CONSOLE_IO_WriteConsole(int handle, u8 *buffer, u32 *count);
 int MSL_CONSOLE_IO_CloseConsole(int handle);
-void MSL_CONSOLE_IO_RunInitHandlers(void);
+void __call_static_initializers(void);
 void __register_global_object(u32 object, u32 destructor, struct DestructorChain *chain);
 /* END mkheaders: generated region */
 

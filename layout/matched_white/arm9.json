@@ -6802,7 +6802,7 @@
   {"name": "__fsub", "black_address": "0x0209CB8C", "white_address": "0x0209CBA4", "size": 644, "diff": "shifted", "source": "src/game/arm9/cw_runtime.c", "version_switch": false, "status": "EXACT"},
   {"name": "__fdiv", "black_address": "0x0209CE10", "white_address": "0x0209CE28", "size": 976, "diff": "shifted", "source": "src/game/arm9/cw_runtime.c", "version_switch": false, "status": "EXACT"},
   {"name": "__ddiv", "black_address": "0x0209D1E0", "white_address": "0x0209D1F8", "size": 1348, "diff": "shifted", "source": "src/game/arm9/cw_runtime.c", "version_switch": false, "status": "EXACT"},
-  {"name": "MSL_CONSOLE_IO_NoopFinalizer", "black_address": "0x0209D724", "white_address": "0x0209D73C", "size": 4, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
+  {"name": "_fp_init", "black_address": "0x0209D724", "white_address": "0x0209D73C", "size": 4, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
   {"name": "MSL_CONSOLE_IO_RegisterDestructor", "black_address": "0x0209D728", "white_address": "0x0209D740", "size": 76, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
   {"name": "MSL_CONSOLE_IO_WriteChar", "black_address": "0x0209D774", "white_address": "0x0209D78C", "size": 4, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
   {"name": "MSL_CONSOLE_IO_WriteString", "black_address": "0x0209D778", "white_address": "0x0209D790", "size": 4, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
@@ -6810,7 +6810,7 @@
   {"name": "MSL_CONSOLE_IO_ReadConsole", "black_address": "0x0209D784", "white_address": "0x0209D79C", "size": 80, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
   {"name": "MSL_CONSOLE_IO_WriteConsole", "black_address": "0x0209D7D4", "white_address": "0x0209D7EC", "size": 76, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
   {"name": "MSL_CONSOLE_IO_CloseConsole", "black_address": "0x0209D818", "white_address": "0x0209D830", "size": 8, "diff": "mapped", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
-  {"name": "MSL_CONSOLE_IO_RunInitHandlers", "black_address": "0x0209D820", "white_address": "0x0209D838", "size": 48, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
+  {"name": "__call_static_initializers", "black_address": "0x0209D820", "white_address": "0x0209D838", "size": 48, "diff": "shifted", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"},
   {"name": "__register_global_object", "black_address": "0x0209D850", "white_address": "0x0209D868", "size": 36016, "diff": "differs", "source": "src/game/arm9/msl_console_io.c", "version_switch": false, "status": "EXACT"}
  ]
 }

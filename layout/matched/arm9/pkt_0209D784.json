@@ -19,7 +19,7 @@
    "status": "EXACT"
   },
   {
-   "name": "MSL_CONSOLE_IO_RunInitHandlers",
+   "name": "__call_static_initializers",
    "address": "0x0209D820",
    "kind": "game",
    "region": "arm9",
