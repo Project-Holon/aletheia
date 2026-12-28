@@ -36,7 +36,7 @@ functions were rewritten from the binary.
 ## Companion project
 
 The native port, eidos (https://github.com/Project-Holon/eidos), is original code
-under the MIT License. It contains no game data and no reverse-engineered game
+under the GNU GPL, version 3 (see its own `LEGAL.md`). It contains no game data and no reverse-engineered game
 source; it consumes those from the user's own checkout of this repository.
 
 ## Trademarks
