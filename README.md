@@ -63,6 +63,8 @@ All tools are written in Python 3. Run `python tools/env.py` to view detected to
 - **Linux**: Install Wine (`apt install wine` or equivalent) to run CodeWarrior binaries.
 - **macOS**: Install Wine (`brew install --cask wine-stable`).
 
+A compile has no time limit. If Wine freezes on a file, set `ALETHEIA_COMPILE_TIMEOUT` to a number of seconds to stop any compile that takes longer.
+
 The 14 ROMs are verified on Windows. The build under Wine is new and not fully tested yet.
 
 For step 3, unpack xPack `arm-none-eabi-gcc` into `tools/gcc-arm/`.

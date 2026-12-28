@@ -181,9 +181,11 @@ def compile_tu(src, version, flags, thumb, lang, workdir, sdk_include=True,
         cmd = toolenv.windows_cmd(cmd)
     except toolenv.EnvError as exc:
         return None, cmd, str(exc), 127
+    limit = float(os.environ.get("ALETHEIA_COMPILE_TIMEOUT") or 0) or None      # seconds, no limit by default
     try:
-        p = subprocess.run(cmd, cwd=workdir, capture_output=True, timeout=900, env=env)
-
+        p = subprocess.run(cmd, cwd=workdir, capture_output=True, env=env, timeout=limit)
+    except subprocess.TimeoutExpired:
+        return None, cmd, "stopped after %g s (ALETHEIA_COMPILE_TIMEOUT)" % limit, 127
     except Exception as exc:
         return None, cmd, str(exc), 127
     text = (p.stdout + b"\n" + p.stderr).decode("latin1", "replace")
