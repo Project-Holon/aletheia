@@ -123,15 +123,6 @@ typedef struct tagMEMSSL {
     bool           sound[2];          /* 0x46 */
 } MEMSSL;
 
-/* scenesetlist.o .bss at 0x021DE5EC, members at their vendor offsets */
-typedef struct {
-    unsigned char  Focus;             /* 0x00 */
-    unsigned char  RetScene;          /* 0x01 */
-    unsigned char  FocusClm;          /* 0x02 */
-    unsigned short Pos;               /* 0x04 */
-    MEMSSL        *MemSsl;            /* 0x08 */
-} SCENESETLIST_BSS;
-
 /* scenesetlist.o .rodata at 0x021DA61C, members at their vendor offsets */
 typedef struct {
     unsigned char  PALETTE_NUM[3];    /* 0x00 */
@@ -180,7 +171,6 @@ extern unsigned short sSceneSetTestPathJbBgStep3Char[];
 extern unsigned short sSceneSetTestPathYbBgStep3Pltt[];
 extern unsigned short sSceneSetTestPathXb4MultiScr[];
 extern ACConfig sSceneSetTestConfig;
-extern SCENESETLIST_BSS scenesetlist_bss;
 extern const SCENESETLIST_RODATA scenesetlist_rodata;
 
 static void initGraphics(void);

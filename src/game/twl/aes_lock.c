@@ -12,7 +12,7 @@
  * sdk:      libaes.TWL.HYB.a aes_lock.o
  *
  * symbols:
- *   gMslRefToken  0x02150FEC  data  arm9
+ *   OSi_ThreadInfo  0x02150FEC  data  arm9
  */
 #include "../types.h"
 #include "../sdk_os.h"
@@ -22,13 +22,8 @@ typedef struct {
     u32 count;
     OSThreadQueue queue;
 } SysLockLike;
-typedef struct {
-    u32 reserved;
-    OSThread *current;
-} ThreadInfoLike;
-
 extern SysLockLike g_02735B20;
-extern ThreadInfoLike gMslRefToken;
+extern OSThreadInfo OSi_ThreadInfo;
 #include "../arm9/os_system.h"
 #include "../arm9/os_thread.h"
 
@@ -48,7 +43,7 @@ void AESi_InitLock(void)
 int AESi_TryLock(void)
 {
     int enabled = OS_DisableInterrupts();
-    OSThread *cur = gMslRefToken.current;
+    OSThread *cur = OSi_ThreadInfo.current;
     int ok;
     if ((*(OSThread * volatile *)&g_02735B20.owner) == 0) {
         (*(OSThread * volatile *)&g_02735B20.owner) = cur;
@@ -67,7 +62,7 @@ int AESi_TryLock(void)
 void AESi_Lock(void)
 {
     int enabled = OS_DisableInterrupts();
-    OSThread *cur = gMslRefToken.current;
+    OSThread *cur = OSi_ThreadInfo.current;
     for (;;) {
         if (g_02735B20.owner == 0) {
             g_02735B20.owner = cur;

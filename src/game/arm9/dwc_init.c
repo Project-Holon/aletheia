@@ -28,7 +28,6 @@
  *   DWCi_Auth_InitInterface        0x02178C88 arm ov009
  *   gsiMemoryCallbacksSet          0x0217EA9C arm ov009
  *   strcpy                         0x02094798 arm
- *   dwci_gamecode                  0x02146AAC data a4
  *   DWCi_GsMalloc                  0x0205A26C arm
  *   DWCi_GsFree                    0x0205A29C arm
  *   DWCi_GsRealloc                 0x0205A280 arm
@@ -37,7 +36,6 @@
  *   StatsServerHostname            0x021A5850 data a1
  *   @16103                         0x020A8070 data a1
  *   @16104                         0x020A8084 data a1
- *   s_data_02146AAC  0x02146AAC  data
  *   dwc_init_state  0x02146AAC  data  a4
  */
 #include "../libc/string.h"
@@ -51,7 +49,7 @@
 #include "dwc_init.h"
 
 typedef struct {
-    u32 gameCode;   /* aliases dwci_gamecode */
+    u32 gameCode;
     int initFlag;
 } DWCInitState;
 
@@ -65,10 +63,9 @@ extern int  DWCi_Init(int authserver, const char *gameName, u32 gameCode, DWCiMe
 #include "../ov009/dwc_auth_interface.h"
 #include "../ov009/gsmemory.h"
 extern char id_string_production[68];
-extern u32  dwci_gamecode;
 extern char gcd_gamename[];
 extern char StatsServerHostname[];
-extern u32 s_data_02146AAC;
+static DWCInitState dwc_init_state;
 
 /*
  * sdk:      DWC_InitForProduction (libdwccommon.TWL.HYB.a dwc_init.o)
@@ -117,7 +114,7 @@ int DWCi_Init(int authserver, const char *gameName, u32 gameCode, DWCiMemAlloc a
     }
 
     DWCi_Auth_InitInterface(authserver);
-    dwci_gamecode = gameCode;
+    dwc_init_state.gameCode = gameCode;
     gsiMemoryCallbacksSet(DWCi_GsMalloc, DWCi_GsFree, DWCi_GsRealloc, DWCi_GsMemalign);
     if (gameName != 0)
         strcpy(gcd_gamename, gameName);
@@ -131,10 +128,9 @@ int DWCi_Init(int authserver, const char *gameName, u32 gameCode, DWCiMemAlloc a
 
 u32 DWCi_GetGamecode(void)
 {
-    return s_data_02146AAC;
+    return dwc_init_state.gameCode;
 }
 
-static DWCInitState dwc_init_state;
 
 void DWCi_Np_SetInitFlag(int initialized)
 {

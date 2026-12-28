@@ -44,8 +44,6 @@
  *   unit_number    0x0217AAB1  data
  *   sIrcRetryCount    0x0217ABA8  data
  *   sIrcBuf        0x0217ABD8  data
- *   gIrcBuffer     0x0217ABD8  data
- *   gIrcBufferPayload     0x0217ABDC  data
  *   IRCi_End  0x0217A648  arm  ov015
  *   OS_GetTick  0x020870D0  arm
  *   _ll_udiv       0x0209C00C  arm
@@ -88,23 +86,19 @@ void IRC_SetUnitNumber(unsigned int n);
 unsigned int IRC_GetUnitNumber(void);
 
 
-static u8 unit_number = 0xFF;
 static u8 myUnitNumber = 0xFF;
+static u8 unit_number = 0xFF;
 static u8 sIrcRetryCount = 0;
-static BOOL isSender = 0;
-static IRCConnectCallback sConnectCallback = 0;
 static BOOL flg_restore = 0;
+static BOOL isSender = 0;
 static IRCShutdownCallback sShutdownCallback = 0;
-static int cnt_retry = 0;
 static IRCRecvCallback sRecvCallback = 0;
+static IRCConnectCallback sConnectCallback = 0;
 static BOOL isTry = 0;
+static int cnt_retry = 0;
 static IRCStatus sStatus = {0};
 static OSTick timeout = 0;
-/* Matching device: the packet functions reach this buffer through the extern alias below,
-   which the original compiler addressed from its own literal-pool word. */
-static u8 sIrcBuf[184] = {0};
-extern unsigned char gIrcBuffer[184];
-extern unsigned char gIrcBufferPayload[184];
+static u8 sIrcBuf[184];
 
 /*
  * sdk:      IRCi_CalcSum (libirc.a irc.o)
@@ -206,7 +200,7 @@ unsigned int IRC_IsConnect(void)
 
 
 /*
- * notes:    w9_nm2: DIFF 10 B (was 16). A dedicated local buf = gIrcBuffer assigned after the copy loop (declared before pHeader) puts i in ip and the pointers in r6/r5; the final call keeps the pool word. Left: object stores sumLo before sumHi (scheduler swaps; tried order, masks, byte pointer, locals) and loop 2 counter is r1 not ip (tried i=0 hoists).
+ * notes:    w9_nm2: DIFF 10 B (was 16). A dedicated local buf = sIrcBuf assigned after the copy loop (declared before pHeader) puts i in ip and the pointers in r6/r5; the final call keeps the pool word. Left: object stores sumLo before sumHi (scheduler swaps; tried order, masks, byte pointer, locals) and loop 2 counter is r1 not ip (tried i=0 hoists).
  *           The image keeps the XOR counter i in r12/ip and therefore stores
  *           sumLo/sumHi in source order; mwcc here colours the fresh zero of
  *           the second loop r1 (freeing r1 first, so the two strb swap) and
@@ -260,22 +254,22 @@ void IRCi_Send(unsigned char *data, unsigned char size, int command, unsigned ch
     unsigned char *buf;
     IRCHeader *pHeader;
 
-    pHeader = (IRCHeader *)gIrcBuffer;
+    pHeader = (IRCHeader *)sIrcBuf;
     pHeader->command = command;
     pHeader->id = id;
     pHeader->sumLo = 0;
     pHeader->sumHi = 0;
-    p = gIrcBufferPayload;
+    p = &sIrcBuf[4];
     for (i = 0; (i < size) ? 1 : 0; i++)
         *p++ = *data++;
     size += 4;
-    buf = gIrcBuffer;
+    buf = sIrcBuf;
     sum = IRCi_CalcSum(buf, size);
     pHeader->sumLo = sum;
     pHeader->sumHi = sum >> 8;
     for (i = 0; (i < size) ? 1 : 0; i++)
         buf[i] ^= 0xAA;
-    IRCi_Write(gIrcBuffer, size);
+    IRCi_Write(sIrcBuf, size);
 }
 
 
@@ -340,7 +334,7 @@ int IRCi_CheckLength(unsigned long n)
     if (n == 1) {
         if (sStatus.flg_connect)
             return 1;
-        return gIrcBuffer[0] != IRC_CMD_DISCONNECT;
+        return sIrcBuf[0] != IRC_CMD_DISCONNECT;
     }
     switch (n) {
     case 2:
@@ -380,7 +374,7 @@ int IRCi_CheckTimeout(void)
  */
 int IRCi_CheckPacket(unsigned long n)
 {
-    unsigned char *pk = gIrcBuffer;
+    unsigned char *pk = sIrcBuf;
     unsigned long i;
     unsigned short sum;
     unsigned short calc;
@@ -427,7 +421,7 @@ int IRC_Move(void)
     u32 n;
     u8 *pk;
 
-    n = IRCi_Read(gIrcBuffer);
+    n = IRCi_Read(sIrcBuf);
     if (IRCi_CheckLength(n))
         n = 0;
     if (n == 0)
@@ -435,7 +429,7 @@ int IRC_Move(void)
     if (!IRCi_CheckPacket(n))
         return 0;
     timeout = OS_GetTick();
-    pk = gIrcBuffer;
+    pk = sIrcBuf;
     if (pk[0] < 0xF0) {
         if (sStatus.flg_connect == 0)
             return 0;
@@ -496,7 +490,7 @@ int IRC_Move(void)
         break;
     default:
         if (flg_restore != 1 && sStatus.flg_connect != 0)
-            sRecvCallback(gIrcBufferPayload, n - 4, gIrcBuffer[0], gIrcBuffer[1]);
+            sRecvCallback(&sIrcBuf[4], n - 4, sIrcBuf[0], sIrcBuf[1]);
         break;
     }
     return 0;

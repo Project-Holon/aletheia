@@ -3,10 +3,7 @@
 /*
  * Shared libcps (network.o and friends) types for ov009 cps_network.
  * One definition per object; every field sits at the offset the parts
- * used. gCpsNetVars is network.o's block of file statics, read through
- * one base: wfailed, ip_conflict, ipid, mymss, eport, pingseq,
- * CPSDhcpMode, cps, CPSMyMac, CPSDnsIp and the random context follow
- * each other from 0x021A826C to 0x021A82FC.
+ * used.
  */
 
 #include "../types.h"
@@ -79,43 +76,6 @@ typedef struct CPSConfig {
 
 extern CPSConfig SOCLiCPSConfig;
 
-struct CPSNetVars {
-    u8 wfailed;                     /* 0x00 */
-    u8 ip_conflict;                 /* 0x01 */
-    u16 ipid;                       /* 0x02 */
-    u16 mymss;                      /* 0x04 */
-    u16 eport;                      /* 0x06 */
-    u32 pingseq;                    /* 0x08 */
-    u32 mode;                       /* 0x0C */
-    u32 netmask;                    /* 0x10 */
-    void *(*alloc)(u32);            /* 0x14 */
-    int (*link_is_on)(void);        /* 0x18 */
-    u32 dhcp_server_ip;             /* 0x1C */
-    u8 *buf;                        /* 0x20 */
-    u8 pad24[0x28 - 0x24];
-    void (*fixed_ip_hook)(void);    /* 0x28 */
-    u32 gateway_ip;                 /* 0x2C */
-    u32 xid;                        /* 0x30 */
-    void (*periodic)(void);         /* 0x34 */
-    u32 offered_myip;               /* 0x38 */
-    u32 lease_time;                 /* 0x3C */
-    u32 lease_sleep;                /* 0x40 */
-    void (*free)(void *);           /* 0x44 */
-    int (*dhcp_callback)(void);     /* 0x48 */
-    u32 dhcp_state;                 /* 0x4C */
-    u32 myip;                       /* 0x50 */
-    void *thread;                   /* 0x54 */
-    u32 calm;                       /* 0x58 */
-    volatile u32 bufsize;           /* 0x5C */
-    volatile u32 putpnt;            /* 0x60 */
-    volatile u32 getpnt;            /* 0x64 */
-    u8 mac[8];                      /* 0x68 */
-    u32 dns[2];                     /* 0x70 */
-    u64 rand_state;                 /* 0x78 */
-    u64 rand_mult;                  /* 0x80 */
-    u64 rand_inc;                   /* 0x88 */
-};
-
 #ifndef ALETHEIA_G_CPSFRAGTABLE_H
 #define ALETHEIA_G_CPSFRAGTABLE_H
 /* gCpsFragTable: IP reassembly table, 8 slots */
@@ -134,7 +94,6 @@ struct CPSFragTable {
 #endif
 typedef struct CPSFragTable CPSFragTable;
 
-extern struct CPSNetVars gCpsNetVars;
 extern struct CPSFragTable gCpsFragTable[8];
 extern struct _OSThread gCpsDackTimerThread;
 extern struct _OSThread gCpsScavengerThread;

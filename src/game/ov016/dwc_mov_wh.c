@@ -14,7 +14,6 @@
  *
  * symbols:
  *   WM_StartKeySharing             0x02090B9C  arm  arm9
- *   dwc_mov_wh_bss                   0x021DE660  data
  *   wh_statenames                    0x021DBD8C  data
  *   dwc_mov_wh_str_13637             0x021DBDB4  data
  *   dwc_mov_wh_str_13638             0x021DBDBC  data
@@ -60,12 +59,6 @@
  *   WM_GetSharedDataAddress  0x02090B18  arm  arm9
  *   WM_EndKeySharing  0x02090BB8  arm  arm9
  */
-struct WHWork;
-struct DWC_MOV_WH_BSS {
-    void (*wh_trace)();
-    struct WHWork *wh;
-};
-
 /*
  * dwc_mov_wh.o's .bss (sDwcMovWhWhTrace, wh) at 0x021DE660, one object in the vendor order.
  * The work area wh points at has no DWARF layout in the object; members are named by offset.
@@ -112,11 +105,6 @@ typedef struct WHWork {
     char            receiveData[1];    /* 0x1C00, struct WMDataSet */
 } WHWork;
 
-typedef struct {
-    void  (*wh_trace)(int level, const char *fmt, ...);
-    WHWork *wh;
-} DWC_MOV_WH_BSS;
-
 #include "../types.h"
 
 #include "../sdk_wm.h"
@@ -131,20 +119,6 @@ typedef struct {
 #include "../arm9/wm_standard.h"
 #include "../arm9/wm_sync.h"
 #include "../arm9/wm_system.h"
-
-typedef struct {
-    u32 reserved00;
-    u16 reserved04;
-    u8 pad0[0x48 - 6];
-    u32 reserved48;
-    u32 reserved4c;
-    u16 reserved50;
-    u16 reserved52;
-    u32 reserved54;
-    u8 pad1[0x12a0 - 0x58];
-    u32 reserved12a0;
-    u32 reserved12a4;
-} Wh;
 
 struct WMParentParam;
 struct WMDataSharingInfo;
@@ -179,7 +153,8 @@ int DWCi_MOV_WH_StepDS(void *data);
 void DWCi_MOV_WH_Reset(void);
 void DWCi_MOV_WH_Finalize(void);
 int DWCi_MOV_WH_End(void);
-extern struct DWC_MOV_WH_BSS dwc_mov_wh_bss;
+static void (*sDwcMovWhWhTrace)(int level, const char *fmt, ...) = 0;
+static WHWork *wh = 0;
 extern const char *const wh_statenames[];
 extern const char dwc_mov_wh_str_13637[];
 extern const char dwc_mov_wh_str_13638[];
@@ -226,20 +201,20 @@ static void DWCi_MOV_WH_StateOutInitialize(void *arg);
 
 void DWCi_MOV_WH_MemInit(void *mw)
 {
-    dwc_mov_wh_bss.wh = (WHWork *)mw;
-    dwc_mov_wh_bss.wh->sysState = 0;
-    dwc_mov_wh_bss.wh->f_13A8 = 0;
-    dwc_mov_wh_bss.wh->parentWEPKeyGenerator = 0;
-    dwc_mov_wh_bss.wh->f_13B0 = 0;
+    wh = (WHWork *)mw;
+    wh->sysState = 0;
+    wh->f_13A8 = 0;
+    wh->parentWEPKeyGenerator = 0;
+    wh->f_13B0 = 0;
 }
 
 static void DWCi_MOV_WH_ChangeSysState(int state)
 {
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13637, wh_statenames[dwc_mov_wh_bss.wh->sysState]);
-    dwc_mov_wh_bss.wh->sysState = state;
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13638, wh_statenames[dwc_mov_wh_bss.wh->sysState]);
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13637, wh_statenames[wh->sysState]);
+    wh->sysState = state;
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13638, wh_statenames[wh->sysState]);
 }
 
 /*
@@ -252,7 +227,7 @@ static void DWCi_MOV_WH_ChangeSysState(int state)
  */
 void DWCi_MOV_WH_SetError(unsigned int v)
 {
-    WHWork *q = dwc_mov_wh_bss.wh;
+    WHWork *q = wh;
     if ((unsigned int)q->sysState - 9 > 1)
         q->f_54 = v;
 }
@@ -266,7 +241,7 @@ int DWCi_MOV_WH_StateInSetParentParam(void)
     int rs;
 
     DWCi_MOV_WH_ChangeSysState(3);
-    rs = WM_SetParentParameter((WMCallbackFunc)0x021D2AA8, (struct WMParentParam *)dwc_mov_wh_bss.wh);
+    rs = WM_SetParentParameter((WMCallbackFunc)0x021D2AA8, (struct WMParentParam *)wh);
     if (rs == 2)
         return 1;
     DWCi_MOV_WH_SetError(rs);
@@ -283,7 +258,7 @@ static void DWCi_MOV_WH_StateOutSetParentParam(void *arg)
         DWCi_MOV_WH_ChangeSysState(9);
         return;
     }
-    if (dwc_mov_wh_bss.wh->parentWEPKeyGenerator != 0) {
+    if (wh->parentWEPKeyGenerator != 0) {
         if (!DWCi_MOV_WH_StateInSetParentWEPKey())
             DWCi_MOV_WH_ChangeSysState(9);
     } else {
@@ -298,8 +273,8 @@ static int DWCi_MOV_WH_StateInSetParentWEPKey(void)
     int result;
 
     DWCi_MOV_WH_ChangeSysState(3);
-    wepmode = dwc_mov_wh_bss.wh->parentWEPKeyGenerator(dwc_mov_wh_bss.wh->wepkey, dwc_mov_wh_bss.wh);
-    result = WM_SetWEPKey(DWCi_MOV_WH_StateOutSetParentWEPKey, wepmode, dwc_mov_wh_bss.wh->wepkey);
+    wepmode = wh->parentWEPKeyGenerator(wh->wepkey, wh);
+    result = WM_SetWEPKey(DWCi_MOV_WH_StateOutSetParentWEPKey, wepmode, wh->wepkey);
     if (result == 2)
         return 1;
     DWCi_MOV_WH_SetError(result);
@@ -324,15 +299,15 @@ static int DWCi_MOV_WH_StateInStartParent(void)
 {
     int result;
 
-    if (dwc_mov_wh_bss.wh->sysState == 6 || dwc_mov_wh_bss.wh->sysState == 5 || dwc_mov_wh_bss.wh->sysState == 4)
+    if (wh->sysState == 6 || wh->sysState == 5 || wh->sysState == 4)
         return 1;
     result = WM_StartParent(DWCi_MOV_WH_StateOutStartParent);
     if (result != 2) {
         DWCi_MOV_WH_SetError(result);
         return 0;
     }
-    dwc_mov_wh_bss.wh->f_50 = 0;
-    dwc_mov_wh_bss.wh->bitmap = 1;
+    wh->f_50 = 0;
+    wh->bitmap = 1;
     return 1;
 }
 
@@ -349,9 +324,9 @@ static void DWCi_MOV_WH_StateOutStartParent(void *arg)
     }
     switch (cb->state) {
     case 7:
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13726, cb->aid);
-        if (dwc_mov_wh_bss.wh->judgeAcceptFunc != 0 && !dwc_mov_wh_bss.wh->judgeAcceptFunc(cb)) {
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13726, cb->aid);
+        if (wh->judgeAcceptFunc != 0 && !wh->judgeAcceptFunc(cb)) {
             result = WM_Disconnect(0, cb->aid);
             if (result == 2)
                 return;
@@ -359,12 +334,12 @@ static void DWCi_MOV_WH_StateOutStartParent(void *arg)
             DWCi_MOV_WH_ChangeSysState(9);
             return;
         }
-        dwc_mov_wh_bss.wh->bitmap |= target_bitmap;
+        wh->bitmap |= target_bitmap;
         break;
     case 9:
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13728, cb->aid);
-        dwc_mov_wh_bss.wh->bitmap &= ~target_bitmap;
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13728, cb->aid);
+        wh->bitmap &= ~target_bitmap;
         break;
     case 0:
         if (!DWCi_MOV_WH_StateInStartParentMP())
@@ -373,8 +348,8 @@ static void DWCi_MOV_WH_StateOutStartParent(void *arg)
     case 2:
         break;
     default:
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13730, cb->state);
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13730, cb->state);
         break;
     }
 }
@@ -383,12 +358,12 @@ static int DWCi_MOV_WH_StateInStartParentMP(void)
 {
     int result;
 
-    if (dwc_mov_wh_bss.wh->sysState == 6 || dwc_mov_wh_bss.wh->sysState == 5 || dwc_mov_wh_bss.wh->sysState == 4)
+    if (wh->sysState == 6 || wh->sysState == 5 || wh->sysState == 4)
         return 1;
     DWCi_MOV_WH_ChangeSysState(4);
     result = WM_StartMP(DWCi_MOV_WH_StateOutStartParentMP,
-                        dwc_mov_wh_bss.wh->recvBuf, (unsigned short)dwc_mov_wh_bss.wh->recvBufSize,
-                        dwc_mov_wh_bss.wh->sendBuf, (unsigned short)dwc_mov_wh_bss.wh->sendBufSize, 1);
+                        wh->recvBuf, (unsigned short)wh->recvBufSize,
+                        wh->sendBuf, (unsigned short)wh->sendBufSize, 1);
     if (result == 2)
         return 1;
     DWCi_MOV_WH_SetError(result);
@@ -407,19 +382,19 @@ static void DWCi_MOV_WH_StateOutStartParentMP(void *arg)
     }
     switch (cb->state) {
     case 10:
-        if (dwc_mov_wh_bss.wh->connectMode == 2) {
-            if (dwc_mov_wh_bss.wh->sysState == 4) {
+        if (wh->connectMode == 2) {
+            if (wh->sysState == 4) {
                 if (DWCi_MOV_WH_StateInStartParentKeyShare())
                     return;
-                if (dwc_mov_wh_bss.wh_trace)
-                    dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13783);
+                if (sDwcMovWhWhTrace)
+                    sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13783);
                 DWCi_MOV_WH_ChangeSysState(9);
                 return;
-            } else if (dwc_mov_wh_bss.wh->sysState == 6) {
+            } else if (wh->sysState == 6) {
                 return;
             }
-        } else if (dwc_mov_wh_bss.wh->connectMode == 4) {
-            result = WM_StartDataSharing((struct WMDataSharingInfo *)(dwc_mov_wh_bss.wh->dsInfo), 13, 7, 0x44, 1);
+        } else if (wh->connectMode == 4) {
+            result = WM_StartDataSharing((struct WMDataSharingInfo *)(wh->dsInfo), 13, 7, 0x44, 1);
             if (result != 0) {
                 DWCi_MOV_WH_SetError(result);
                 DWCi_MOV_WH_ChangeSysState(9);
@@ -435,8 +410,8 @@ static void DWCi_MOV_WH_StateOutStartParentMP(void *arg)
     case 12:
     case 13:
     default:
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13730, cb->state);
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13730, cb->state);
         break;
     }
 }
@@ -450,7 +425,7 @@ int DWCi_MOV_WH_StateInStartParentKeyShare(void)
     int rs;
 
     DWCi_MOV_WH_ChangeSysState(6);
-    rs = WM_StartKeySharing((char *)dwc_mov_wh_bss.wh + 0x1e00, 0xd);
+    rs = WM_StartKeySharing((char *)wh + 0x1e00, 0xd);
     if (rs == 2)
         return 1;
     DWCi_MOV_WH_SetError(rs);
@@ -465,7 +440,7 @@ int DWCi_MOV_WH_StateInEndParentKeyShare(void)
 {
     int rs;
 
-    rs = WM_EndKeySharing((char *)dwc_mov_wh_bss.wh + 0x1e00);
+    rs = WM_EndKeySharing((char *)wh + 0x1e00);
     if (rs == 2)
         return 1;
     DWCi_MOV_WH_SetError(rs);
@@ -495,8 +470,8 @@ static void DWCi_MOV_WH_StateOutEndParentMP(void *arg)
     }
     if (DWCi_MOV_WH_StateInEndParent())
         return;
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13805);
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13805);
     DWCi_MOV_WH_Reset();
 }
 
@@ -530,10 +505,10 @@ int DWCi_MOV_WH_StateInEndChildKeyShare(void)
 {
     int rs;
 
-    if (dwc_mov_wh_bss.wh->sysState != 6)
+    if (wh->sysState != 6)
         return 0;
     DWCi_MOV_WH_ChangeSysState(3);
-    rs = WM_EndKeySharing((char *)dwc_mov_wh_bss.wh + 0x1e00);
+    rs = WM_EndKeySharing((char *)wh + 0x1e00);
     if (rs == 2)
         return 1;
     DWCi_MOV_WH_SetError(rs);
@@ -635,7 +610,7 @@ static void DWCi_MOV_WH_StateOutEnd(void *arg)
  */
 void DWCi_MOV_WH_SetGgid(unsigned int v)
 {
-    WHWork *q = dwc_mov_wh_bss.wh;
+    WHWork *q = wh;
     ((unsigned int *)((char *)q + 4))[1] = v;
 }
 
@@ -649,7 +624,7 @@ void DWCi_MOV_WH_SetGgid(unsigned int v)
  */
 unsigned short DWCi_MOV_WH_GetBitmap(void)
 {
-    return dwc_mov_wh_bss.wh->bitmap;
+    return wh->bitmap;
 }
 
 /*
@@ -662,7 +637,7 @@ unsigned short DWCi_MOV_WH_GetBitmap(void)
  */
 unsigned int DWCi_MOV_WH_GetSystemState(void)
 {
-    return dwc_mov_wh_bss.wh->sysState;
+    return wh->sysState;
 }
 
 static inline unsigned long OS_GetVBlankCount(void)
@@ -676,10 +651,10 @@ int DWCi_MOV_WH_StartMeasureChannel(void)
     unsigned short result;
 
     OS_GetMacAddress(macAddr);
-    dwc_mov_wh_bss.wh->randSeed = (unsigned long)(OS_GetVBlankCount() + *(unsigned short *)&macAddr[0] + *(unsigned short *)&macAddr[2] + *(unsigned short *)&macAddr[4]);
-    dwc_mov_wh_bss.wh->randSeed = dwc_mov_wh_bss.wh->randSeed * 69069 + 12345;
-    dwc_mov_wh_bss.wh->channel = 0;
-    dwc_mov_wh_bss.wh->minBusyRatio = 101;
+    wh->randSeed = (unsigned long)(OS_GetVBlankCount() + *(unsigned short *)&macAddr[0] + *(unsigned short *)&macAddr[2] + *(unsigned short *)&macAddr[4]);
+    wh->randSeed = wh->randSeed * 69069 + 12345;
+    wh->channel = 0;
+    wh->minBusyRatio = 101;
     DWCi_MOV_WH_ChangeSysState(3);
     result = DWCi_MOV_WH_StateInMeasureChannel(1);
     if (result == 24) {
@@ -729,14 +704,14 @@ static void DWCi_MOV_WH_StateOutMeasureChannel(void *arg)
         DWCi_MOV_WH_ChangeSysState(9);
         return;
     }
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14186, cb->channel, cb->ccaBusyRatio);
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14186, cb->channel, cb->ccaBusyRatio);
     channel = cb->channel;
-    if (dwc_mov_wh_bss.wh->minBusyRatio > cb->ccaBusyRatio) {
-        dwc_mov_wh_bss.wh->minBusyRatio = cb->ccaBusyRatio;
-        dwc_mov_wh_bss.wh->busyChannelBitmap = 1 << (channel - 1);
-    } else if (dwc_mov_wh_bss.wh->minBusyRatio == cb->ccaBusyRatio) {
-        dwc_mov_wh_bss.wh->busyChannelBitmap |= 1 << (channel - 1);
+    if (wh->minBusyRatio > cb->ccaBusyRatio) {
+        wh->minBusyRatio = cb->ccaBusyRatio;
+        wh->busyChannelBitmap = 1 << (channel - 1);
+    } else if (wh->minBusyRatio == cb->ccaBusyRatio) {
+        wh->busyChannelBitmap |= 1 << (channel - 1);
     }
     result = DWCi_MOV_WH_StateInMeasureChannel(++channel);
     if (result == 24) {
@@ -754,13 +729,13 @@ static int WHi_MeasureChannel(void (*func)(void *), unsigned short channel)
 
 unsigned short DWCi_MOV_WH_GetMeasureChannel(void)
 {
-    if (dwc_mov_wh_bss.wh->sysState != 7)
+    if (wh->sysState != 7)
         OS_Terminate();
     DWCi_MOV_WH_ChangeSysState(1);
-    dwc_mov_wh_bss.wh->channel = SelectChannel(dwc_mov_wh_bss.wh->busyChannelBitmap);
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14204, dwc_mov_wh_bss.wh->channel);
-    return dwc_mov_wh_bss.wh->channel;
+    wh->channel = SelectChannel(wh->busyChannelBitmap);
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14204, wh->channel);
+    return wh->channel;
 }
 
 static short SelectChannel(unsigned short bitmap)
@@ -778,8 +753,8 @@ static short SelectChannel(unsigned short bitmap)
     }
     if (num <= 1)
         return channel;
-    dwc_mov_wh_bss.wh->randSeed = dwc_mov_wh_bss.wh->randSeed * 69069 + 12345;
-    select = (unsigned short)((num * (dwc_mov_wh_bss.wh->randSeed & 0xFF)) >> 8);
+    wh->randSeed = wh->randSeed * 69069 + 12345;
+    select = (unsigned short)((num * (wh->randSeed & 0xFF)) >> 8);
     for (i = 0; i < 16; i++) {
         if (bitmap & 1) {
             if (select == 0)
@@ -790,10 +765,6 @@ static short SelectChannel(unsigned short bitmap)
     }
     return 0;
 }
-
-static void *sDwcMovWhWhTrace = 0;
-
-static Wh *wh = 0;
 
 /*
  * closed 2026-10-01 (ov SDK wave 4): the tail is `switch (call) { case 0:
@@ -872,15 +843,15 @@ static Wh *wh = 0;
  */
 int DWCi_MOV_WH_Initialize(void)
 {
-    wh->reserved12a4 = 0;
-    wh->reserved12a0 = 0;
-    wh->reserved48 = 0;
-    wh->reserved50 = 0;
-    wh->reserved52 = 1;
-    wh->reserved54 = 0;
-    wh->reserved00 = 0;
-    wh->reserved04 = 0;
-    wh->reserved4c = 0;
+    wh->recvBufSize = 0;
+    wh->sendBufSize = 0;
+    wh->f_48 = 0;
+    wh->f_50 = 0;
+    wh->bitmap = 1;
+    wh->f_54 = 0;
+    wh->f_00 = 0;
+    wh->f_04 = 0;
+    wh->judgeAcceptFunc = 0;
     switch (DWCi_MOV_WH_StateInInitialize())
     {
     case 0:
@@ -909,7 +880,7 @@ int DWCi_MOV_WH_StateInInitialize(void)
     int rs;
 
     DWCi_MOV_WH_ChangeSysState(3);
-    rs = WM_Initialize((char *)dwc_mov_wh_bss.wh + 0x80, (WMCallbackFunc)0x021D371C, 2);
+    rs = WM_Initialize((char *)wh + 0x80, (WMCallbackFunc)0x021D371C, 2);
     if (rs == 2)
         return 1;
     DWCi_MOV_WH_SetError(rs);
@@ -938,34 +909,34 @@ static void DWCi_MOV_WH_StateOutInitialize(void *arg)
 
 int DWCi_MOV_WH_ParentConnect(int mode, unsigned short tgid, unsigned short channel)
 {
-    if (dwc_mov_wh_bss.wh->sysState != 1)
+    if (wh->sysState != 1)
         OS_Terminate();
-    dwc_mov_wh_bss.wh->recvBufSize = 0x180;
-    dwc_mov_wh_bss.wh->sendBufSize = 0xE0;
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13820, dwc_mov_wh_bss.wh->recvBufSize);
-    if (dwc_mov_wh_bss.wh_trace)
-        dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_13821, dwc_mov_wh_bss.wh->sendBufSize);
-    dwc_mov_wh_bss.wh->connectMode = mode;
+    wh->recvBufSize = 0x180;
+    wh->sendBufSize = 0xE0;
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13820, wh->recvBufSize);
+    if (sDwcMovWhWhTrace)
+        sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_13821, wh->sendBufSize);
+    wh->connectMode = mode;
     DWCi_MOV_WH_ChangeSysState(3);
-    dwc_mov_wh_bss.wh->tgid = tgid;
-    dwc_mov_wh_bss.wh->pchannel = channel;
-    dwc_mov_wh_bss.wh->f_18 = WM_GetDispersionBeaconPeriod();
-    dwc_mov_wh_bss.wh->f_34 = 0xD0;
-    dwc_mov_wh_bss.wh->f_36 = 0x44;
-    dwc_mov_wh_bss.wh->f_10 = 2;
-    dwc_mov_wh_bss.wh->f_16 = 0;
-    dwc_mov_wh_bss.wh->f_12 = 0;
-    dwc_mov_wh_bss.wh->f_0E = 1;
-    dwc_mov_wh_bss.wh->f_14 = (mode == 2) ? 1 : 0;
+    wh->tgid = tgid;
+    wh->pchannel = channel;
+    wh->f_18 = WM_GetDispersionBeaconPeriod();
+    wh->f_34 = 0xD0;
+    wh->f_36 = 0x44;
+    wh->f_10 = 2;
+    wh->f_16 = 0;
+    wh->f_12 = 0;
+    wh->f_0E = 1;
+    wh->f_14 = (mode == 2) ? 1 : 0;
     switch (mode) {
     case 0:
     case 2:
     case 4:
         return DWCi_MOV_WH_StateInSetParentParam();
     default:
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14263, mode);
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14263, mode);
         return 0;
     }
 }
@@ -980,7 +951,7 @@ int DWCi_MOV_WH_ParentConnect(int mode, unsigned short tgid, unsigned short chan
  */
 void DWCi_MOV_WH_SetJudgeAcceptFunc(int (*v)(void *cb))
 {
-    dwc_mov_wh_bss.wh->judgeAcceptFunc = v;
+    wh->judgeAcceptFunc = v;
 }
 
 /*
@@ -989,7 +960,7 @@ void DWCi_MOV_WH_SetJudgeAcceptFunc(int (*v)(void *cb))
  */
 u16 *DWCi_MOV_WH_GetSharedDataAdr(u16 a)
 {
-    WHWork *p = dwc_mov_wh_bss.wh;
+    WHWork *p = wh;
 
     return WM_GetSharedDataAddress((struct WMDataSharingInfo *)p->dsInfo, (struct WMDataSet *)p->receiveData, a);
 }
@@ -998,15 +969,15 @@ int DWCi_MOV_WH_StepDS(void *data)
 {
     int result;
 
-    result = WM_StepDataSharing((struct WMDataSharingInfo *)(dwc_mov_wh_bss.wh->dsInfo), (unsigned short *)data, (struct WMDataSet *)(dwc_mov_wh_bss.wh->receiveData));
+    result = WM_StepDataSharing((struct WMDataSharingInfo *)(wh->dsInfo), (unsigned short *)data, (struct WMDataSet *)(wh->receiveData));
     if (result == 7) {
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14361);
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14361);
         return 0;
     }
     if (result == 5) {
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14362);
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14362);
         DWCi_MOV_WH_SetError(result);
         return 0;
     }
@@ -1026,19 +997,19 @@ void DWCi_MOV_WH_Reset(void)
 
 void DWCi_MOV_WH_Finalize(void)
 {
-    if (dwc_mov_wh_bss.wh->sysState == 1) {
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14400);
+    if (wh->sysState == 1) {
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14400);
     } else {
-        if (dwc_mov_wh_bss.wh_trace)
-            dwc_mov_wh_bss.wh_trace(0x8000000, dwc_mov_wh_str_14401, dwc_mov_wh_bss.wh->sysState);
-        if (dwc_mov_wh_bss.wh->sysState != 6 && dwc_mov_wh_bss.wh->sysState != 5 && dwc_mov_wh_bss.wh->sysState != 4) {
+        if (sDwcMovWhWhTrace)
+            sDwcMovWhWhTrace(0x8000000, dwc_mov_wh_str_14401, wh->sysState);
+        if (wh->sysState != 6 && wh->sysState != 5 && wh->sysState != 4) {
             DWCi_MOV_WH_ChangeSysState(3);
             DWCi_MOV_WH_Reset();
             return;
         }
         DWCi_MOV_WH_ChangeSysState(3);
-        switch (dwc_mov_wh_bss.wh->connectMode) {
+        switch (wh->connectMode) {
         case 3:
             if (!DWCi_MOV_WH_StateInEndChildKeyShare())
                 DWCi_MOV_WH_Reset();
@@ -1067,7 +1038,7 @@ void DWCi_MOV_WH_Finalize(void)
  */
 int DWCi_MOV_WH_End(void)
 {
-    if (dwc_mov_wh_bss.wh->sysState != 1)
+    if (wh->sysState != 1)
         OS_Terminate();
     DWCi_MOV_WH_ChangeSysState(3);
     if (WM_End((WMCallbackFunc)0x021D3200) == 2)

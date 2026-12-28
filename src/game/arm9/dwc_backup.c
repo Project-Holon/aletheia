@@ -26,7 +26,6 @@
  *   OS_Terminate             0x02088234 arm
  *   MATH_CalcCRC16           0x02081B64 arm
  *   sDwcBackupAddress     0x02146A90 data a4
- *   g_02146A94  0x02146A94  data
  */
 #define GAME_TYPES_U32_LONG
 #define GAME_TYPES_S32_LONG
@@ -45,13 +44,6 @@ typedef struct tagMEMSWI {
 } MEMSWI;
 
 #include "dwc_backup.h"
-
-/* dwc_backup.o's statics from Address on, in their laid-out order: the object writes
- * sDwcBackupWifi[5], sDwcBackupWifi[10] and sDwcBackupWifi[11] off the .bss+0 literal while the copies take sDwcBackupWifi's own */
-typedef struct {
-    u32 Address;
-    u8  Wifi[14];
-} DWCBackupStatics;
 
 extern int ReadSlotInfo(NCFGSlotInfo *buf, int offset, unsigned long num);
 extern int ReadSlotInfoEx(NCFGSlotInfoEx *buf, int offset, unsigned long num);
@@ -74,9 +66,8 @@ int DWC_BACKUPlCheckIp(u8 *ip, u8 *mask);
 int DWC_BACKUPlCheckAddress(unsigned char *address);
 int writeDisable(void);
 void *DWCi_BACKUPlGetWifi(void);
-static u8 sDwcBackupWifi[14];
-extern DWCBackupStatics sDwcBackupAddress;
-extern char g_02146A94[];
+static u32 sDwcBackupAddress = 0;
+static u8 sDwcBackupWifi[14] = {0};
 
 int DWCi_BM_GetApInfo(void *buf)
 {
@@ -184,7 +175,6 @@ int DWCi_BACKUPlWritePage(DWCMemMap *data, int *page, void *work)
     return writeDisable() ? 1 : 0;
 }
 
-static unsigned char sDwcBackupWifi[14];
 
 void DWCi_BACKUPlSetWiFi(unsigned char *wifi)
 {
@@ -257,16 +247,16 @@ u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info)
 
     tmp = info->notAttestedId;
     MI_CpuCopy8(&info->attestedUserId, &sDwcBackupWifi[0], 5);
-    sDwcBackupAddress.Wifi[5] = (u8)(((info->attestedUserId >> 40) & 7) | ((tmp & 0x1F) << 3));
+    sDwcBackupWifi[5] = (u8)(((info->attestedUserId >> 40) & 7) | ((tmp & 0x1F) << 3));
     tmp >>= 5;
     MI_CpuCopy8(&tmp, &sDwcBackupWifi[6], 4);
-    sDwcBackupAddress.Wifi[10] = (u8)(((tmp >> 32) & 0x3F) | ((info->pass & 3) << 6));
-    sDwcBackupAddress.Wifi[11] = (u8)(info->pass >> 2);
+    sDwcBackupWifi[10] = (u8)(((tmp >> 32) & 0x3F) | ((info->pass & 3) << 6));
+    sDwcBackupWifi[11] = (u8)(info->pass >> 2);
     MI_CpuCopy8(&info->randomHistory, &sDwcBackupWifi[12], 2);
     return sDwcBackupWifi;
 }
 
 void *DWCi_BACKUPlGetWifi(void)
 {
-    return g_02146A94;
+    return sDwcBackupWifi;
 }

@@ -20,7 +20,7 @@
  *   OS_WakeupThreadDirect 0x02085868 arm
  *   NHTTPi_CommThreadProc 0x021B9C60 arm ov114
  *   OS_Terminate 0x02088234 arm
- *   gMslRefToken 0x02150FEC data
+ *   OSi_ThreadInfo 0x02150FEC data
  *   NHTTPi_CommThreadProcMain  0x021BE4D4  arm  ov114
  *   OS_JoinThread  0x02085710  arm  arm9
  *   OS_SendMessage  0x02085DBC  arm  arm9
@@ -30,11 +30,6 @@
 
 #include "../types.h"
 #include "../arm9/os_thread.h"
-
-typedef struct {
-    int pad;
-    int *current;
-} OSInfo;
 
 #include "nhttp_thread.h"
 #include "../sdk_os.h"
@@ -47,7 +42,7 @@ void NHTTPi_destroyCommThread(NHTTPThreadInfo *threadInfo_p, NHTTPBgnEndInfo *bg
 void NHTTPi_idleCommThread(NHTTPThreadInfo *threadInfo_p);
 void NHTTPi_kickCommThread(NHTTPThreadInfo *threadInfo_p);
 void NHTTPi_CheckCurrentThread(NHTTPThreadInfo *threadInfo_p, int isCommThread);
-extern OSInfo gMslRefToken;
+extern OSThreadInfo OSi_ThreadInfo;
 
 int NHTTPi_createCommThread(NHTTPThreadInfo *threadInfo_p, unsigned long priority, unsigned long *stack_p)
 {
@@ -82,7 +77,7 @@ void NHTTPi_kickCommThread(NHTTPThreadInfo *threadInfo_p)
 void NHTTPi_CheckCurrentThread(NHTTPThreadInfo *threadInfo_p, int isCommThread)
 {
     int *commThread_p = (int *)&threadInfo_p->commThread;
-    int *currentThread_p = gMslRefToken.current;
+    int *currentThread_p = (int *)OSi_ThreadInfo.current;
 
     if (currentThread_p) {
         if ((isCommThread == 0 && currentThread_p != commThread_p) || (isCommThread != 0 && currentThread_p == commThread_p)) {

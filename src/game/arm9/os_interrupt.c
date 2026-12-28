@@ -14,14 +14,12 @@
  *
  * symbols:
  *   g_02FE00A0  0x02FE00A0  data  a4
- *   g_02150F38                     0x02150F38  data
  *   g_02FE0020                     0x02FE0020  data
  *   OSi_EnterNDmaCallback_ltdmain  0x0273126C  arm  twl
  *   OSi_IrqCallbackInfo  0x02150F38  data
  *   SDK_AUTOLOAD_DTCM_START        0x02FE0000  data
  *   SDK_IRQ_STACKSIZE              0x00000800  data
  */
-#define OSi_IrqCallbackInfo g_02150F38
 #define OS_IRQTable g_02FE0020
 #define reg_OS_IME (*(vu16 *)REG_IME_ADDR)
 #define reg_OS_IE  (*(vu32 *)REG_IE_ADDR)
@@ -49,7 +47,6 @@ OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 OSIrqMask OS_ResetRequestIrqMask(OSIrqMask intr);
 void OS_SetIrqStackChecker(void);
 extern int g_02FE00A0[2];
-extern OSIrqCallbackInfo g_02150F38[];   /* OSi_IrqCallbackInfo */
 extern OSIrqFunction g_02FE0020[];       /* OS_IRQTable (DTCM) */
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
 extern char SDK_AUTOLOAD_DTCM_START[];

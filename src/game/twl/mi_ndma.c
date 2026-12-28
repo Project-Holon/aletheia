@@ -12,7 +12,7 @@
  * sdk:      libmi.TWL.HYB.a mi_ndma.o
  *
  * symbols:
- *   data_02150FEC  0x02150FEC  data
+ *   OSi_ThreadInfo  0x02150FEC  data
  *   OS_GetBootType  0x02087B04  arm
  *   MI_CpuCopy8  0x02082D44  arm
  *   OS_SleepThread  0x020857B0  arm

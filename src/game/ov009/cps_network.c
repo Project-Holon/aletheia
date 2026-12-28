@@ -54,13 +54,11 @@
  *   OS_WakeupThreadDirect  0x02085868  arm
  *   OS_RestoreInterrupts  0x0208799C  arm
  *   gCpsScavengerThread  0x021A85E4  data
- *   gCpsNetVars  0x021A826C  data
  *   OS_JoinThread  0x02085710  arm
  *   OS_DestroyThread  0x020855BC  arm
  *   OS_CancelAlarm  0x020873F8  arm
  *   reset_network_vars  0x02157290  arm  ov009
  *   gCpsTcpipThread  0x021A86A4  data
- *   gCpsDackTimerAlarm  0x021A82FC  data
  *   gCpsDackTimerThread  0x021A8524  data
  *   OS_SetThreadPriority             0x02085988 arm
  *   is_broadcast  0x021578EC  arm  ov009
@@ -143,11 +141,11 @@ typedef struct CpsArpEntry {
     unsigned short when;
 } CpsArpEntry;
 
-#define NET_THREAD (*(void *volatile *)&gCpsNetVars.thread)
+#define NET_THREAD (*(void *volatile *)&receiver_thread)
 #define BSWAP16(x) ((unsigned short)(((x) >> 8) | ((x) << 8)))
 #define HTONS(x) ((u16)(((u16)(x) >> 8) | ((u16)(x) << 8)))
-#define IPID gCpsNetVars.ipid
-#define MYIP gCpsNetVars.myip
+#define IPID sCpsNetworkIpid
+#define MYIP CPSMyIp
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define SET32(p, v) (*(u16 *)(p) = HTONS((v) >> 16), *(u16 *)((p) + 2) = HTONS(v))
 #define TCPDATA(p) ((p) + (((p)[12] & 0xF0u) >> 2))
@@ -341,7 +339,6 @@ extern struct _OSThread tcpip_thread;
 extern u8 dacktimer_stack[0x800];
 extern u8 scavenger_stack[0x800];
 extern u8 tcpip_stack[0x800];
-extern char gCpsDackTimerAlarm[];
 extern u8 gCpsUdpHeaderTemplate[];
 extern unsigned char CPSMyMac[6];
 extern unsigned char gCpsBroadcastMac[6];
@@ -437,9 +434,9 @@ static int default_link_is_on(void);
 u32 CPSGatewayIp = 0;
 static int (*checkNConfig_callback)(void) = 0;
 u32 CPSNetMask = 0;
-static u32 wlan_getpnt = 0;
-static u32 wlan_putpnt = 0;
-static u32 wlan_buflen = 0;
+static volatile u32 wlan_getpnt = 0;
+static volatile u32 wlan_putpnt = 0;
+static volatile u32 wlan_buflen = 0;
 static u32 scavenger_force_exit = 0;
 static void *receiver_thread = 0;
 u32 CPSMyIp = 0;
@@ -451,7 +448,7 @@ static u8 sCpsNetworkWfailed = 0;
 static u16 sCpsNetworkIpid = 0;
 static u8 sCpsNetworkIpConflict = 0;
 static u16 sCpsNetworkMymss = 0;
-static void *scavenger_callback = 0;
+static void (*scavenger_callback)(void) = 0;
 static u32 offered_myip = 0;
 static u32 yield_wait = 0;
 static u8 *wlan_buf = 0;
@@ -527,7 +524,6 @@ static inline unsigned short swap16(unsigned short x)
 
 
 /* the ARP receive path reads the state block through its base address */
-#define NV(off, type) (*(type *)((char *)&gCpsNetVars + (off)))
 
 
 
@@ -537,7 +533,7 @@ static inline unsigned short swap16(unsigned short x)
 
 static inline int dhcp_denied(void)
 {
-    return gCpsNetVars.dhcp_callback ? gCpsNetVars.dhcp_callback() == 0 : 0;
+    return checkNConfig_callback ? checkNConfig_callback() == 0 : 0;
 }
 
 
@@ -852,7 +848,7 @@ u32 resolve_common(u8 *name, u32 type, u16 id, u8 *rname, u32 rname_max)
     d[4] = 1;
     CPS_SocWrite(outbuf, d + 5 - outbuf);
     start = TICK();
-    while (gCpsNetVars.link_is_on() && ip == 0 && (int)(TICK() - start) < 0xf) {
+    while (link_is_on() && ip == 0 && (int)(TICK() - start) < 0xf) {
         if (CPS_SocGetLength() == 0) {
             OS_Sleep(10);
             continue;
@@ -925,15 +921,15 @@ void dhcp_release_server(void)
 
 	CPS_SocUse();
 	CPS_SocDatagramMode();
-	CPS_SocBind(0x44, 0x43, gCpsNetVars.dhcp_server_ip);
+	CPS_SocBind(0x44, 0x43, CPSDhcpServerIp);
 	buf = gCpsDhcpBuffer;
 	d = dhcp_setcommon(buf, 7);
 	*d++ = 0x36;
 	*d++ = 4;
-	*d++ = (unsigned short)(gCpsNetVars.dhcp_server_ip >> 16) >> 8;
-	*d++ = gCpsNetVars.dhcp_server_ip >> 16;
-	*d++ = (unsigned short)gCpsNetVars.dhcp_server_ip >> 8;
-	*d++ = gCpsNetVars.dhcp_server_ip;
+	*d++ = (unsigned short)(CPSDhcpServerIp >> 16) >> 8;
+	*d++ = CPSDhcpServerIp >> 16;
+	*d++ = (unsigned short)CPSDhcpServerIp >> 8;
+	*d++ = CPSDhcpServerIp;
 	*d++ = 0xff;
 	d = pad_mem(0, 300, d, d - buf);
 	CPS_SocWrite(buf, d - buf);
@@ -1142,22 +1138,22 @@ unsigned long dhcp_send_request(int mode)
 	if (mode == 0) {
 		d[0] = 0x32;
 		d[1] = 4;
-		d[2] = (unsigned char)(HI16(gCpsNetVars.offered_myip) >> 8);
-		d[3] = (unsigned char)HI16(gCpsNetVars.offered_myip);
-		d[4] = (unsigned char)(LO16(gCpsNetVars.offered_myip) >> 8);
-		d[5] = (unsigned char)LO16(gCpsNetVars.offered_myip);
+		d[2] = (unsigned char)(HI16(offered_myip) >> 8);
+		d[3] = (unsigned char)HI16(offered_myip);
+		d[4] = (unsigned char)(LO16(offered_myip) >> 8);
+		d[5] = (unsigned char)LO16(offered_myip);
 		d[6] = 0x36;
 		d[7] = 4;
-		d[8] = (unsigned char)(HI16(gCpsNetVars.dhcp_server_ip) >> 8);
-		d[9] = (unsigned char)HI16(gCpsNetVars.dhcp_server_ip);
-		d[10] = (unsigned char)(LO16(gCpsNetVars.dhcp_server_ip) >> 8);
-		d[11] = (unsigned char)LO16(gCpsNetVars.dhcp_server_ip);
+		d[8] = (unsigned char)(HI16(CPSDhcpServerIp) >> 8);
+		d[9] = (unsigned char)HI16(CPSDhcpServerIp);
+		d[10] = (unsigned char)(LO16(CPSDhcpServerIp) >> 8);
+		d[11] = (unsigned char)LO16(CPSDhcpServerIp);
 		d += 12;
 	}
 	*d++ = 0xff;
 	d = pad_mem(0, 300, d, d - buf);
 	CPS_SocWrite(buf, d - buf);
-	return gCpsNetVars.xid;
+	return xid;
 }
 
 
@@ -1175,21 +1171,21 @@ unsigned long dhcp_send_discover(void)
 	unsigned char *buf = gCpsDhcpBuffer;
 	unsigned char *d;
 
-	gCpsNetVars.rand_state = gCpsNetVars.rand_mult * gCpsNetVars.rand_state + gCpsNetVars.rand_inc;
-	gCpsNetVars.xid = (unsigned long)(gCpsNetVars.rand_state >> 32);
+	CPSiRand32ctx.x = CPSiRand32ctx.mul * CPSiRand32ctx.x + CPSiRand32ctx.add;
+	xid = (unsigned long)(CPSiRand32ctx.x >> 32);
 	d = dhcp_setcommon(buf, 1);
-	if (gCpsNetVars.offered_myip != 0) {
+	if (offered_myip != 0) {
 		*d++ = 0x32;
 		*d++ = 4;
-		*d++ = (unsigned short)(gCpsNetVars.offered_myip >> 16) >> 8;
-		*d++ = gCpsNetVars.offered_myip >> 16;
-		*d++ = (unsigned short)gCpsNetVars.offered_myip >> 8;
-		*d++ = gCpsNetVars.offered_myip;
+		*d++ = (unsigned short)(offered_myip >> 16) >> 8;
+		*d++ = offered_myip >> 16;
+		*d++ = (unsigned short)offered_myip >> 8;
+		*d++ = offered_myip;
 	}
 	*d++ = 0xff;
 	d = pad_mem(0, 300, d, d - buf);
 	CPS_SocWrite(buf, d - buf);
-	return gCpsNetVars.xid;
+	return xid;
 }
 
 
@@ -1226,10 +1222,10 @@ unsigned char *dhcp_setcommon(unsigned char *d, int type)
 	MI_CpuFill8(d, 0, 0xec);
 	*(unsigned short *)(d + 0) = 0x0101;
 	d[2] = 6;
-	*(unsigned short *)(d + 4) = SWAP16((unsigned short)(gCpsNetVars.xid >> 16));
-	*(unsigned short *)(d + 6) = SWAP16((unsigned short)gCpsNetVars.xid);
-	*(unsigned short *)(d + 12) = SWAP16((unsigned short)(gCpsNetVars.myip >> 16));
-	*(unsigned short *)(d + 14) = SWAP16((unsigned short)gCpsNetVars.myip);
+	*(unsigned short *)(d + 4) = SWAP16((unsigned short)(xid >> 16));
+	*(unsigned short *)(d + 6) = SWAP16((unsigned short)xid);
+	*(unsigned short *)(d + 12) = SWAP16((unsigned short)(CPSMyIp >> 16));
+	*(unsigned short *)(d + 14) = SWAP16((unsigned short)CPSMyIp);
 	MI_CpuCopy(CPSMyMac, d + 0x1c, 6);
 	*(unsigned short *)(d + 0xec) = 0x8263;
 	*(unsigned short *)(d + 0xee) = 0x6353;
@@ -1319,8 +1315,8 @@ void dacktimer_reschedule(void)
 		}
 	}
 	if (nextdelay != 0xffffffff) {
-		OS_CancelAlarm((struct OSiAlarm *)gCpsDackTimerAlarm);
-		OS_SetAlarm((struct OSiAlarm *)gCpsDackTimerAlarm, nextdelay, dacktimer_alarmhandler, 0);
+		OS_CancelAlarm(&dacktimer_alarm);
+		OS_SetAlarm(&dacktimer_alarm, nextdelay, dacktimer_alarmhandler, 0);
 	}
 	OS_RestoreInterrupts(enabled);
 }
@@ -1334,8 +1330,7 @@ void dacktimer_reschedule(void)
 /*
  * sdk:      scavenger (libcps.TWL.HYB.a network.o, static)
  *
- * gCpsNetVars is network.o's block of file statics (first symbol sCpsNetworkWfailed);
- * the fields below are named by the offsets this function touches.
+ * The file statics of network.o follow each other from sCpsNetworkWfailed on.
  *
  * Case 0 spells the callback test out with a flag; cases 1 and 2 use the
  * ternary helper. The object compiles the two shapes differently.
@@ -1354,7 +1349,7 @@ void scavenger(void * unused0)
     int denied;
 
     dhcp_state = 0;
-    gCpsNetVars.calm = 0;
+    scavenger_force_exit = 0;
     MI_CpuFill8(&gCpsRecvSoc, 0, sizeof(CPSSoc));
     gCpsRecvSoc.rcvbuf.size = sizeof(gCpsRecvBuffer);
     gCpsRecvSoc.rcvbuf.data = gCpsRecvBuffer;
@@ -1364,20 +1359,20 @@ void scavenger(void * unused0)
     gwcache_sleep = 1;
     dhcp_sleep = 1;
     first = 1;
-    gCpsNetVars.dhcp_state = 1;
+    CPSNoIpReason = 1;
 
     for (;;)
     {
         OS_Sleep(1000);
-        if (gCpsNetVars.calm)
+        if (scavenger_force_exit)
             break;
         now = (unsigned long)(OS_GetTick() >> 16);
 
-        if (gCpsNetVars.link_is_on())
+        if (link_is_on())
         {
             if (--dhcp_sleep == 0)
             {
-                if (gCpsNetVars.mode & 1)
+                if (CPSDhcpMode & 1)
                 {
                     if (dhcp_state == 0)
                     {
@@ -1392,7 +1387,7 @@ void scavenger(void * unused0)
                     case 0:
                         if (first)
                         {
-                            gCpsNetVars.dhcp_state = 2;
+                            CPSNoIpReason = 2;
                             first = 0;
                         }
                         if (!dhcp_discover_server() || !dhcp_request_server(&dhcp_sleep, 0))
@@ -1403,9 +1398,9 @@ void scavenger(void * unused0)
                         else
                         {
                             denied = 0;
-                            if (gCpsNetVars.dhcp_callback)
+                            if (checkNConfig_callback)
                             {
-                                if (gCpsNetVars.dhcp_callback() == 0)
+                                if (checkNConfig_callback() == 0)
                                     denied = 1;
                             }
                             if (denied)
@@ -1490,9 +1485,9 @@ void scavenger(void * unused0)
                 arp->ip = 0;
         }
 
-        if (gCpsNetVars.gateway_ip && --gwcache_sleep == 0)
+        if (CPSGatewayIp && --gwcache_sleep == 0)
         {
-            send_arprequest(gCpsNetVars.gateway_ip);
+            send_arprequest(CPSGatewayIp);
             gwcache_sleep = 105;
         }
 
@@ -1529,17 +1524,17 @@ void scavenger(void * unused0)
             CPSFragTable *f = &gCpsFragTable[i];
             if (f->count && (long)(now - f->time) > 239)
             {
-                gCpsNetVars.free(f->buf);
+                CPSiFree(f->buf);
                 f->count = 0;
             }
         }
 
         CPSi_SslPeriodical(now);
-        if (gCpsNetVars.periodic)
-            gCpsNetVars.periodic();
+        if (scavenger_callback)
+            scavenger_callback();
     }
 
-    if (!(gCpsNetVars.mode & 1) && dhcp_state != 3)
+    if (!(CPSDhcpMode & 1) && dhcp_state != 3)
         dhcp_release_server();
     CPS_SocUnRegister();
 }
@@ -1555,8 +1550,8 @@ void scavenger(void * unused0)
  */
 void set_fixed_ip(void)
 {
-    gCpsNetVars.fixed_ip_hook();
-    if (gCpsNetVars.myip == 0)
+    dhcp_callback();
+    if (CPSMyIp == 0)
         return;
     if (garprequest() != 0)
         return;
@@ -1576,12 +1571,12 @@ int garprequest(void)
 {
     unsigned long start;
 
-    send_arprequest(gCpsNetVars.myip);
+    send_arprequest(CPSMyIp);
     OS_Sleep(100);
-    send_arprequest(gCpsNetVars.myip);
+    send_arprequest(CPSMyIp);
     start = (unsigned long)(OS_GetTick() >> 16);
-    while (gCpsNetVars.link_is_on() != 0 && (int)((unsigned long)(OS_GetTick() >> 16) - start) < 0x17) {
-        if (gCpsNetVars.ip_conflict != 0)
+    while (link_is_on() != 0 && (int)((unsigned long)(OS_GetTick() >> 16) - start) < 0x17) {
+        if (sCpsNetworkIpConflict != 0)
             return 0;
         OS_Sleep(100);
     }
@@ -1702,7 +1697,7 @@ unsigned long CPSi_SocWrite2(unsigned char *buf, unsigned long len, unsigned cha
 		} else {
 			total_written = CPSi_TcpWrite2Raw(buf, len, buf2, len2, (struct CPSSoc *)soc);
 		}
-		if (!gCpsNetVars.wfailed)
+		if (!sCpsNetworkWfailed)
 			return total_written;
 	}
 	return 0;
@@ -1731,14 +1726,14 @@ u32 CPSi_TcpWrite2Raw(u8 *buf, u32 len, u8 *buf2, u32 len2, struct CPSSoc *soc)
     need_probe = 0;
     soc->ackrcvd = 0;
     start_time = TICK();
-    while (gCpsNetVars.link_is_on() && len != 0 && soc->state == 4 && (int)(TICK() - start_time) < 0x9f) {
+    while (link_is_on() && len != 0 && soc->state == 4 && (int)(TICK() - start_time) < 0x9f) {
         seqno = soc->seqno;
         tcp_write_do2(buf, len, buf2, len2, soc, need_probe);
         {
             u32 t = TICK();
             do {
                 OS_YieldThread__();
-                if (!gCpsNetVars.link_is_on())
+                if (!link_is_on())
                     break;
                 if (soc->state != 4)
                     break;
@@ -1758,7 +1753,7 @@ u32 CPSi_TcpWrite2Raw(u8 *buf, u32 len, u8 *buf2, u32 len2, struct CPSSoc *soc)
         if (soc->state == 4 && soc->remote_win == 0 && acked_len == 0) {
             if (need_probe == 0) {
                 u32 t = TICK();
-                while (gCpsNetVars.link_is_on() && (int)(TICK() - t) < 0xf) {
+                while (link_is_on() && (int)(TICK() - t) < 0xf) {
                     OS_YieldThread__();
                     if (soc->remote_win != 0)
                         break;
@@ -1823,8 +1818,8 @@ unsigned long tcp_write_do(unsigned char *buf, unsigned long len, struct CPSSoc 
 		thislen = soc->remote_mss;
 		if (thislen >= remote_win)
 			thislen = remote_win;
-		if (gCpsNetVars.mymss < thislen)
-			thislen = gCpsNetVars.mymss;
+		if (sCpsNetworkMymss < thislen)
+			thislen = sCpsNetworkMymss;
 		if (!need_probe)
 			thislen &= ~1;
 		if (len < thislen)
@@ -2042,7 +2037,7 @@ void CPS_TcpClose(void)
     if (soc->ssl != 0)
         CPSi_SslClose(soc);
     start = (unsigned long)(OS_GetTick() >> 16);
-    while (gCpsNetVars.link_is_on() != 0 && soc->state != 0 &&
+    while (link_is_on() != 0 && soc->state != 0 &&
            (int)((unsigned long)(OS_GetTick() >> 16) - start) < 0x27)
         OS_YieldThread__();
     soc->state = 0;
@@ -2153,14 +2148,14 @@ unsigned long CPSi_TcpConnectRaw(struct CPSSoc *soc)
 		soc->when = (unsigned long)(OS_GetTick() >> 16);
 		_tcp_send_handshake(soc, 2);
 		enabled = OS_DisableInterrupts();
-		if (soc->state == 2 && gCpsNetVars.myip != 0) {
+		if (soc->state == 2 && CPSMyIp != 0) {
 			soc->block_type = 1;
 			OS_SleepThread(0);
 		}
 		OS_RestoreInterrupts(enabled);
 		if (soc->state == 4)
 			return 0;
-		if (gCpsNetVars.myip == 0)
+		if (CPSMyIp == 0)
 			break;
 	}
 	return 1;
@@ -2274,7 +2269,7 @@ void CPS_SocBind(unsigned short local_port, unsigned short remote_port, unsigned
     if (soc == 0)
         return;
     if (remote_ip == 0x7f000001)
-        remote_ip = gCpsNetVars.myip;
+        remote_ip = CPSMyIp;
     soc->remote_port_bound = remote_port;
     soc->remote_port = soc->remote_port_bound;
     soc->remote_ip_bound = remote_ip;
@@ -2366,8 +2361,8 @@ void CPS_SocRegister(void *v)
 
 unsigned long get_seqno(void)
 {
-    gCpsNetVars.rand_state = gCpsNetVars.rand_mult * gCpsNetVars.rand_state + gCpsNetVars.rand_inc;
-    return (unsigned long)(gCpsNetVars.rand_state >> 32);
+    CPSiRand32ctx.x = CPSiRand32ctx.mul * CPSiRand32ctx.x + CPSiRand32ctx.add;
+    return (unsigned long)(CPSiRand32ctx.x >> 32);
 }
 
 
@@ -2392,18 +2387,18 @@ unsigned short CPS_SocGetEport(void)
 
 	do {
 		conflict = 0;
-		gCpsNetVars.eport++;
-		if (gCpsNetVars.eport < 0x400 || gCpsNetVars.eport >= 5000)
-			gCpsNetVars.eport = 0x400;
+		sCpsNetworkEport++;
+		if (sCpsNetworkEport < 0x400 || sCpsNetworkEport >= 5000)
+			sCpsNetworkEport = 0x400;
 		for (t = OSi_ThreadInfo.list; t != 0; t = t->next) {
 			soc = t->specific[0];
-			if (soc != 0 && soc->thread != 0 && soc->local_port == gCpsNetVars.eport) {
+			if (soc != 0 && soc->thread != 0 && soc->local_port == sCpsNetworkEport) {
 				conflict = 1;
 				break;
 			}
 		}
 	} while (conflict);
-	return gCpsNetVars.eport;
+	return sCpsNetworkEport;
 }
 
 
@@ -2486,7 +2481,7 @@ void dispatch_ip(u8 *buf, u32 len)
             return;
         if (calc_checksum(buf, (buf[0] & 0xf) << 2) != 0xffff)
             return;
-        if (gCpsNetVars.myip == NTOHL(buf + 0x10))
+        if (CPSMyIp == NTOHL(buf + 0x10))
             reg_arpcache((u8 (*)[6])(buf - 8), NTOHL(buf + 0xc), 1);
     }
     buf = check_frag(buf, &fragmented);
@@ -2498,14 +2493,14 @@ void dispatch_ip(u8 *buf, u32 len)
     len = NTOHS(buf + 2) - header_len;
     if (type == 0x11) {
         dispatch_udp(buf, data, len);
-    } else if (gCpsNetVars.myip != 0) {
+    } else if (CPSMyIp != 0) {
         if (type == 1)
             dispatch_icmp(buf, data, len);
         else if (type == 6)
             dispatch_tcp(buf, data, len);
     }
     if (fragmented)
-        gCpsNetVars.free(buf - 14);
+        CPSiFree(buf - 14);
 }
 
 
@@ -2563,7 +2558,7 @@ u8 *check_frag(u8 *buf, u32 *fragmented)
         if (unused == 0 || size > 0x1000)
             return 0;
         p = unused;
-        p->buf = gCpsNetVars.alloc(header_len + 0xe + 0x1000);
+        p->buf = CPSiAlloc(header_len + 0xe + 0x1000);
         if (p->buf == 0)
             return 0;
         p->ipfrom = ipfrom;
@@ -2575,7 +2570,7 @@ u8 *check_frag(u8 *buf, u32 *fragmented)
     }
     if (p->count == 8 || size > 0x1000) {
         p->count = 0;
-        gCpsNetVars.free(p->buf);
+        CPSiFree(p->buf);
         return 0;
     }
     frag_last = frag_ofs + ((frag_size + 7) >> 3);
@@ -3770,7 +3765,7 @@ void dispatch_arp(unsigned char *buf, unsigned long len)
 
 	if (len < 0x1c)
 		return;
-	if (maccmp((short unsigned int *)(buf + 8), (short unsigned int *)CPSMyMac) == 0 || NV(0x50, long) == 0)
+	if (maccmp((short unsigned int *)(buf + 8), (short unsigned int *)CPSMyMac) == 0 || CPSMyIp == 0)
 		return;
 	if (*(unsigned short *)buf != 0x100 || *(unsigned short *)(buf + 2) != 8 || *(unsigned short *)(buf + 4) != 0x406)
 		return;
@@ -3778,8 +3773,8 @@ void dispatch_arp(unsigned char *buf, unsigned long len)
 	if (op != 1 && op != 2)
 		return;
 	ipfrom = GET32(buf + 0xe);
-	from_me = (ipfrom == NV(0x50, unsigned long));
-	to_me = (NV(0x50, unsigned long) == GET32(buf + 0x18));
+	from_me = (ipfrom == CPSMyIp);
+	to_me = (CPSMyIp == GET32(buf + 0x18));
 	if (!from_me)
 		reg_arpcache((unsigned char (*)[6])(buf + 8), ipfrom, to_me);
 	if (op == 1 && to_me) {
@@ -3787,7 +3782,7 @@ void dispatch_arp(unsigned char *buf, unsigned long len)
 		return;
 	}
 	if (op == 2 && to_me && from_me)
-		NV(1, unsigned char) = 1;
+		sCpsNetworkIpConflict = 1;
 }
 
 
@@ -3819,9 +3814,9 @@ void reply_arp(unsigned char *buf)
 	*(unsigned short *)(buf + 6) = 0x200;
 	MI_CpuCopy(buf + 8, buf + 0x12, 10);
 	MI_CpuCopy(CPSMyMac, buf + 8, 6);
-	v = (unsigned short)(gCpsNetVars.myip >> 16);
+	v = (unsigned short)(CPSMyIp >> 16);
 	*(unsigned short *)(buf + 0xe) = (v >> 8) | (v << 8);
-	v = (unsigned short)gCpsNetVars.myip;
+	v = (unsigned short)CPSMyIp;
 	*(unsigned short *)(buf + 0x10) = (v >> 8) | (v << 8);
 	MI_CpuCopy(buf + 0x12, buf - 0xe, 6);
 	MI_CpuCopy(CPSMyMac, buf - 8, 6);
@@ -3842,7 +3837,6 @@ void reply_arp(unsigned char *buf)
  * sdk:      _send_tcp (libcps.TWL.HYB.a network.o, static)
  *
  * gCpsSendHeader is tmpbuf (90 bytes); the object addresses tmpbuf + 0x22.
- * gCpsNetVars is network.o's block of file statics (first symbol sCpsNetworkWfailed).
  *
  * The checksum goes through a u16 local: HTONS names its operand twice, and
  * with the calls inline the checksum is computed twice and len takes the
@@ -3899,8 +3893,8 @@ u32 _send_tcp(u8 *data, u32 len, CPSSoc *soc, u8 flag)
         SET32(hdr + 20, 0x01010500 | (sack_count * 8 + 2));
         this_tcp_size = 24 + sack_count * 8;
         mss = soc->remote_mss;
-        if (mss >= gCpsNetVars.mymss)
-            mss = gCpsNetVars.mymss;
+        if (mss >= sCpsNetworkMymss)
+            mss = sCpsNetworkMymss;
         if (len > mss - 4 - sack_count * 8)
             len = (mss - 4 - sack_count * 8) & ~1;
     }
@@ -3909,7 +3903,7 @@ u32 _send_tcp(u8 *data, u32 len, CPSSoc *soc, u8 flag)
         this_tcp_size = 20;
     }
 
-    SET32(hdr - 12, gCpsNetVars.myip);
+    SET32(hdr - 12, CPSMyIp);
     SET32(hdr - 8, soc->remote_ip);
     *(u16 *)(hdr - 4) = HTONS(6);
     *(u16 *)(hdr - 2) = HTONS(this_tcp_size + len);
@@ -3925,7 +3919,7 @@ u32 _send_tcp(u8 *data, u32 len, CPSSoc *soc, u8 flag)
     *(u16 *)(hdr + 18) = 0;
     if (flag & 2)
     {
-        SET32(hdr + 20, 0x02040000u + gCpsNetVars.mymss);
+        SET32(hdr + 20, 0x02040000u + sCpsNetworkMymss);
         SET32(hdr + 24, 0x01010402);
     }
     if (flag & 0x10)
@@ -3959,8 +3953,8 @@ void send_udp(unsigned char *data, unsigned long len, struct CPSSoc *soc)
 	unsigned char *hdr;
 
 	hdr = soc->sndbuf.data + 0x22;
-	*(unsigned short *)(hdr - 0xc) = swap16((unsigned short)(gCpsNetVars.myip >> 16));
-	*(unsigned short *)(hdr - 0xa) = swap16((unsigned short)gCpsNetVars.myip);
+	*(unsigned short *)(hdr - 0xc) = swap16((unsigned short)(CPSMyIp >> 16));
+	*(unsigned short *)(hdr - 0xa) = swap16((unsigned short)CPSMyIp);
 	*(unsigned short *)(hdr - 0x8) = swap16((unsigned short)(soc->remote_ip >> 16));
 	*(unsigned short *)(hdr - 0x6) = swap16((unsigned short)soc->remote_ip);
 	*(unsigned short *)(hdr - 0x4) = 0x1100;
@@ -4008,7 +4002,7 @@ void send_udp(unsigned char *data, unsigned long len, struct CPSSoc *soc)
  *     across the first strh (vendor hoists both bases; ours sinks the second) plus the seq home
  *     (vendor lr, ours ip). DWARF order reproduced gets the pool words right but not the schedule.
  *
- * w8 re-probed-2 (all parked at 46 B unless stated): making gCpsNetVars `const` AND storing ping_seq
+ * w8 re-probed-2 (all parked at 46 B unless stated): making the file statics `const` AND storing ping_seq
  *     through a const-stripping cast does NOT let its base win the materialisation race -- still
  *     OSi first, same as OSi const alone, so the flip is not about the write. A `const unsigned
  *     long *osi = OSi_ThreadInfo` local with `(u16)osi[1]` also leaves 46 B. DWARF order plus
@@ -4139,9 +4133,9 @@ void send_ip_frag(unsigned char *hdr, unsigned long hdr_len, unsigned char *body
 	*(unsigned short *)(hdr - 0xe) = swap16((unsigned short)offset);
 	*(unsigned short *)(hdr - 0xa) = 0;
 	*(unsigned short *)(hdr - 0xa) = swap16(calc_checksum(hdr - 0x14, 0x14));
-	if (ip_to != 0x7f000001 && ip_to != gCpsNetVars.myip)
+	if (ip_to != 0x7f000001 && ip_to != CPSMyIp)
 		send_ether(hdr - 0x14, hdr_len + 0x14, body, body_len, ip_to, 0x800);
-	if (ip_to != 0x7f000001 && ip_to != gCpsNetVars.myip && !is_multicast(ip_to))
+	if (ip_to != 0x7f000001 && ip_to != CPSMyIp && !is_multicast(ip_to))
 		return;
 	MI_CpuCopy(gCpsUdpHeaderTemplate, hdr - 0x1c, 8);
 	enabled = OS_DisableInterrupts();
@@ -4221,7 +4215,7 @@ void reg_arpcache(unsigned char (*mac)[6], unsigned long ip, int new_entry)
 	unsigned short now;
 	unsigned short oldest_time;
 
-	if (ip == 0x7f000001 || ip == gCpsNetVars.myip)
+	if (ip == 0x7f000001 || ip == CPSMyIp)
 		return;
 	if (!ip_islocal(ip))
 		return;
@@ -4266,7 +4260,7 @@ unsigned char *arprequest(unsigned long ip)
     for (retry1 = 0; retry1 < 6; retry1++) {
         send_arprequest(ip);
         for (retry2 = 0; retry2 < gCpsRetryDelays[retry1] / 100; retry2++) {
-            if (gCpsNetVars.myip == 0)
+            if (CPSMyIp == 0)
                 return 0;
             OS_Sleep(100);
             r = inq_arpcache(ip);
@@ -4298,7 +4292,7 @@ void send_arprequest(unsigned long ip)
 	*(unsigned short *)(buf + 18) = 0x0406;
 	buf[21] = 1;
 	MI_CpuCopy(CPSMyMac, buf + 22, 6);
-	put_ip(buf + 28, gCpsNetVars.myip);
+	put_ip(buf + 28, CPSMyIp);
 	put_ip(buf + 38, ip);
 	send_packet(buf, 42, 0, 0);
 }
@@ -4319,7 +4313,7 @@ unsigned char *inq_arpcache(unsigned long ip)
 
 	enabled = OS_DisableInterrupts();
 	result = 0;
-	if (ip == 0x7f000001 || ip == gCpsNetVars.myip) {
+	if (ip == 0x7f000001 || ip == CPSMyIp) {
 		result = (unsigned char (*)[6])CPSMyMac;
 	} else if (is_broadcast(ip) || is_multicast(ip)) {
 		result = (unsigned char (*)[6])gCpsBroadcastMac;
@@ -4351,9 +4345,9 @@ void throw_packet(void)
 {
     unsigned long en = OS_DisableInterrupts();
 
-    gCpsNetVars.getpnt += *(unsigned short *)(gCpsNetVars.buf + gCpsNetVars.getpnt);
-    if (gCpsNetVars.getpnt >= gCpsNetVars.bufsize)
-        gCpsNetVars.getpnt = 0;
+    wlan_getpnt += *(unsigned short *)(wlan_buf + wlan_getpnt);
+    if (wlan_getpnt >= wlan_buflen)
+        wlan_getpnt = 0;
     OS_RestoreInterrupts(en);
 }
 
@@ -4376,22 +4370,22 @@ unsigned char *receive_packet(unsigned long *len)
 	unsigned char *buf;
 
 	enable = OS_DisableInterrupts();
-	while (gCpsNetVars.getpnt == gCpsNetVars.putpnt) {
-		gCpsNetVars.thread = cur_thread();
+	while (wlan_getpnt == wlan_putpnt) {
+		receiver_thread = cur_thread();
 		OS_SleepThread(0);
-		gCpsNetVars.thread = 0;
+		receiver_thread = 0;
 	}
 	OS_RestoreInterrupts(enable);
-	buf = gCpsNetVars.buf;
+	buf = wlan_buf;
 	do {
-		if (gCpsNetVars.bufsize - gCpsNetVars.getpnt < 2)
-			gCpsNetVars.getpnt = 0;
-		blocklen = *(unsigned short *)(buf + gCpsNetVars.getpnt);
+		if (wlan_buflen - wlan_getpnt < 2)
+			wlan_getpnt = 0;
+		blocklen = *(unsigned short *)(buf + wlan_getpnt);
 		if (blocklen == 0)
-			gCpsNetVars.getpnt = 0;
+			wlan_getpnt = 0;
 	} while (blocklen == 0);
 	*len = blocklen - 2;
-	return gCpsNetVars.buf + gCpsNetVars.getpnt + 2;
+	return wlan_buf + wlan_getpnt + 2;
 }
 
 
@@ -4432,7 +4426,7 @@ void put_in_buffer(u8 *srcAddr, u8 *dstAddr, u8 *buf1, u32 size1, u8 *buf2, u32 
     u32 new_putpnt;
     u16 blocklen;
 
-    if (gCpsNetVars.buf == 0 || gCpsNetVars.bufsize == 0)
+    if (wlan_buf == 0 || wlan_buflen == 0)
         return;
     size = size1 + size2;
     if (size < 8 || size > 0x5e4)
@@ -4442,30 +4436,30 @@ void put_in_buffer(u8 *srcAddr, u8 *dstAddr, u8 *buf1, u32 size1, u8 *buf2, u32 
     if (buf1[7] != 0 && buf1[7] != 6)
         return;
     blocklen = (u16)((size + 9) & ~1);
-    new_putpnt = gCpsNetVars.putpnt + blocklen;
-    if (gCpsNetVars.putpnt < gCpsNetVars.getpnt && gCpsNetVars.getpnt <= new_putpnt)
+    new_putpnt = wlan_putpnt + blocklen;
+    if (wlan_putpnt < wlan_getpnt && wlan_getpnt <= new_putpnt)
         return;
-    if (new_putpnt == gCpsNetVars.bufsize) {
+    if (new_putpnt == wlan_buflen) {
         new_putpnt = 0;
-        if (gCpsNetVars.getpnt == 0)
+        if (wlan_getpnt == 0)
             return;
-    } else if (new_putpnt > gCpsNetVars.bufsize) {
+    } else if (new_putpnt > wlan_buflen) {
         new_putpnt = blocklen;
-        if (gCpsNetVars.getpnt <= blocklen)
+        if (wlan_getpnt <= blocklen)
             return;
     }
-    if (gCpsNetVars.putpnt + blocklen > gCpsNetVars.bufsize) {
-        if (gCpsNetVars.bufsize - gCpsNetVars.putpnt >= 2)
-            *(u16 *)(gCpsNetVars.buf + gCpsNetVars.putpnt) = 0;
-        gCpsNetVars.putpnt = 0;
+    if (wlan_putpnt + blocklen > wlan_buflen) {
+        if (wlan_buflen - wlan_putpnt >= 2)
+            *(u16 *)(wlan_buf + wlan_putpnt) = 0;
+        wlan_putpnt = 0;
     }
-    *(u16 *)(gCpsNetVars.buf + gCpsNetVars.putpnt) = blocklen;
-    MI_CpuCopy(dstAddr, gCpsNetVars.buf + gCpsNetVars.putpnt + 2, 6);
-    MI_CpuCopy(srcAddr, gCpsNetVars.buf + gCpsNetVars.putpnt + 8, 6);
-    MI_CpuCopy(buf1 + 6, gCpsNetVars.buf + gCpsNetVars.putpnt + 14, size1 - 6);
+    *(u16 *)(wlan_buf + wlan_putpnt) = blocklen;
+    MI_CpuCopy(dstAddr, wlan_buf + wlan_putpnt + 2, 6);
+    MI_CpuCopy(srcAddr, wlan_buf + wlan_putpnt + 8, 6);
+    MI_CpuCopy(buf1 + 6, wlan_buf + wlan_putpnt + 14, size1 - 6);
     if (buf2 != 0 && size2 != 0)
-        MI_CpuCopy(buf2, gCpsNetVars.buf + gCpsNetVars.putpnt + 8 + size1, size2);
-    gCpsNetVars.putpnt = new_putpnt;
+        MI_CpuCopy(buf2, wlan_buf + wlan_putpnt + 8 + size1, size2);
+    wlan_putpnt = new_putpnt;
 }
 
 
@@ -4478,7 +4472,7 @@ void put_in_buffer(u8 *srcAddr, u8 *dstAddr, u8 *buf1, u32 size1, u8 *buf2, u32 
 void send_packet(unsigned char *hdr, unsigned long hdr_len, unsigned char *body, unsigned long body_len)
 {
     MI_CpuCopy(gCpsUdpHeaderTemplate, hdr + 6, 6);
-    gCpsNetVars.wfailed = WCM_SendDCFDataEx(hdr, hdr + 6, hdr_len - 6, body, body_len) < 0;
+    sCpsNetworkWfailed = WCM_SendDCFDataEx(hdr, hdr + 6, hdr_len - 6, body, body_len) < 0;
 }
 
 
@@ -4508,7 +4502,7 @@ int maccmp(unsigned short *a, unsigned short *b)
  */
 unsigned long ip_isme(unsigned long ip)
 {
-    unsigned long my = gCpsNetVars.myip;
+    unsigned long my = CPSMyIp;
     int d = 1;
     int c = 1;
     int b = 1;
@@ -4546,7 +4540,7 @@ static unsigned long is_broadcast(unsigned long ip)
 
 	if (ip_islocal(ip)) {
 #ifdef __MWERKS__
-		unsigned long mask = *(unsigned long *)((char *)&sCpsNetworkWfailed + 0x10);
+		unsigned long mask = CPSNetMask;
 #else
 		unsigned long mask = CPSNetMask; /* 0x021A827C */
 #endif
@@ -4566,7 +4560,7 @@ static unsigned long get_targetip(unsigned long ip)
 {
 	if (ip_islocal(ip) == 0)
 #ifdef __MWERKS__
-		ip = *(unsigned long *)((char *)&sCpsNetworkWfailed + 0x2c);
+		ip = CPSGatewayIp;
 #else
 		ip = CPSGatewayIp; /* 0x021A8298 */
 #endif
@@ -4584,12 +4578,12 @@ static unsigned long ip_islocal(unsigned long ip)
 
 	if (ip != 0xffffffff && ip != 0x7f000001) {
 #ifdef __MWERKS__
-		unsigned long mask = *(unsigned long *)((char *)&sCpsNetworkWfailed + 0x10);
+		unsigned long mask = CPSNetMask;
 #else
 		unsigned long mask = CPSNetMask; /* 0x021A827C */
 #endif
 #ifdef __MWERKS__
-		unsigned long myip = *(unsigned long *)((char *)&sCpsNetworkWfailed + 0x50);
+		unsigned long myip = CPSMyIp;
 #else
 		unsigned long myip = CPSMyIp; /* 0x021A82BC */
 #endif
@@ -4745,16 +4739,16 @@ void CPS_Cleanup(void)
     CPS_CalmDown();
     OS_JoinThread(&gCpsScavengerThread);
     OS_DestroyThread(&gCpsTcpipThread);
-    OS_CancelAlarm((struct OSiAlarm *)gCpsDackTimerAlarm);
+    OS_CancelAlarm(&dacktimer_alarm);
     enable = OS_DisableInterrupts();
     if (!OS_IsThreadTerminated(&gCpsDackTimerThread))
         OS_WakeupThreadDirect((struct _OSThread *)(((char *)&gCpsDackTimerThread)));
     OS_RestoreInterrupts(enable);
     OS_JoinThread(&gCpsDackTimerThread);
-    gCpsNetVars.thread = 0;
+    receiver_thread = 0;
     reset_network_vars(0);
-    gCpsNetVars.buf = 0;
-    gCpsNetVars.bufsize = 0;
+    wlan_buf = 0;
+    wlan_buflen = 0;
 }
 
 
@@ -4767,7 +4761,7 @@ void CPS_Cleanup(void)
  */
 void CPS_SetScavengerCallback(void (*callback)(void))
 {
-    gCpsNetVars.periodic = callback;
+    scavenger_callback = callback;
 }
 
 
@@ -4783,8 +4777,8 @@ int CPS_CalmDown(void)
     unsigned long enable = OS_DisableInterrupts();
     int result = OS_IsThreadTerminated(&gCpsScavengerThread);
 
-    if (result == 0 && gCpsNetVars.calm == 0) {
-        gCpsNetVars.calm = 1;
+    if (result == 0 && scavenger_force_exit == 0) {
+        scavenger_force_exit = 1;
         OS_WakeupThreadDirect((struct _OSThread *)(((char *)&gCpsScavengerThread)));
     }
     OS_RestoreInterrupts(enable);

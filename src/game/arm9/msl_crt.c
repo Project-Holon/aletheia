@@ -24,7 +24,7 @@
  *   OS_TryLockMutex  0x020860D0  arm
  *   OS_UnlockMutex  0x02086078  arm
  *   MSL_CONSOLE_IO_RegisterDestructor  0x0209D728  arm
- *   gMslRefToken  0x02150FEC  data
+ *   OSi_ThreadInfo  0x02150FEC  data
  *   g_02153B8C  0x02153B8C  data
  *   g_02153BB0  0x02153BB0  data
  *   gMslMutexTable  0x02153BD4  data
@@ -109,7 +109,7 @@ void MSL_C_LIB_NopBufferHookB(void *a, void *b);
 
 extern u8 gMslTwlFlag;
 
-extern struct MslRefBlock gMslRefToken;
+extern OSThreadInfo OSi_ThreadInfo;
 
 extern u32 g_02153B8C;
 
@@ -226,7 +226,7 @@ void MSL_C_LIB_SetTwlFlag(int x)
  *     +0010 OS_TryLockMutex [label x20]   +0070 OS_LockMutex [label x25]
  *     +0090 MSL_CONSOLE_IO_RegisterDestructor [UNRESOLVED - no witness outside this range]
  *     +00B0 OS_UnlockMutex [label x25]
- *     +00BC gMslMutexTable [literal x15]    +00C0 gMslRefToken [literal x60]
+ *     +00BC gMslMutexTable [literal x15]    +00C0 OSi_ThreadInfo [literal x60]
  *     +00C4 g_02153B8C [literal x15]    +00C8 g_02153BB0 [literal x15]
  *   every concrete byte right, no wildcard byte is inside a branch opcode.
  */
@@ -235,13 +235,13 @@ u32 MSL_C_LIB_LockRegisterDestructor(u32 arg)
     u32 r;
 
     if (OS_TryLockMutex((struct OSMutex *)gMslMutexTable) == 0) {
-        g_02153B8C = gMslRefToken.refs[0x1b];
+        g_02153B8C = OSi_ThreadInfo.current->id;
         g_02153BB0 = 1;
-    } else if (g_02153B8C == gMslRefToken.refs[0x1b]) {
+    } else if (g_02153B8C == OSi_ThreadInfo.current->id) {
         g_02153BB0 = g_02153BB0 + 1;
     } else {
         OS_LockMutex((struct OSMutex *)gMslMutexTable);
-        g_02153B8C = gMslRefToken.refs[0x1b];
+        g_02153B8C = OSi_ThreadInfo.current->id;
         g_02153BB0 = 1;
     }
     r = MSL_CONSOLE_IO_RegisterDestructor(arg);

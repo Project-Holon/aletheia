@@ -54,7 +54,6 @@
  *   DWCi_TSKlForm                    0x021D7680  arm
  *   calcParam                        0x021C86B8  arm
  *   initGraphics                     0x021C84BC  arm
- *   scenesetlist_bss                 0x021DE5EC  data
  *   scenesetlist_rodata              0x021DA61C  data
  *   DWCi_ARClReadEx                  0x021D4B68  arm
  *   DWCi_CMNlLoadResource            0x021BD1D4  arm
@@ -215,15 +214,6 @@ typedef struct tagMEMSSL {
     bool           sound[2];          /* 0x46 */
 } MEMSSL;
 
-/* scenesetlist.o .bss at 0x021DE5EC, members at their vendor offsets */
-typedef struct {
-    unsigned char  Focus;             /* 0x00 */
-    unsigned char  RetScene;          /* 0x01 */
-    unsigned char  FocusClm;          /* 0x02 */
-    unsigned short Pos;               /* 0x04 */
-    MEMSSL        *MemSsl;            /* 0x08 */
-} SCENESETLIST_BSS;
-
 /* scenesetlist.o .rodata at 0x021DA61C, members at their vendor offsets */
 typedef struct {
     unsigned char  PALETTE_NUM[3];    /* 0x00 */
@@ -357,7 +347,11 @@ void taskPushCount(void * unused0, void * unused1);
 void pushButtonYesNo(void);
 bool isCorrect(void);
 void DWCi_SetListReturn(unsigned char v);
-extern SCENESETLIST_BSS scenesetlist_bss;
+static unsigned char  sScenesetlistFocus = 0;
+static unsigned char  sScenesetlistFocusClm = 0;
+static unsigned char  sScenesetlistRetScene = 0;
+static unsigned short sScenesetlistPos = 0;
+static MEMSSL        *sScenesetlistMemSsl = 0;
 extern const SCENESETLIST_RODATA scenesetlist_rodata;
 extern char scenesetlist_str_21706[];
 extern char scenesetlist_str_21707[];
@@ -411,33 +405,33 @@ void DWCi_SceneSetList(void)
     int i;
 
     info = ((SETTINGINFO *)DWCi_SETTIGNlGet());
-    scenesetlist_bss.MemSsl = DWCi_HEAPlAllocEx(sizeof(MEMSSL), 4);
-    scenesetlist_bss.MemSsl->lastDns = info->dnsAuto;
-    scenesetlist_bss.MemSsl->focusLast = 12;
+    sScenesetlistMemSsl = DWCi_HEAPlAllocEx(sizeof(MEMSSL), 4);
+    sScenesetlistMemSsl->lastDns = info->dnsAuto;
+    sScenesetlistMemSsl->focusLast = 12;
     calcParam();
     initGraphics();
-    if (scenesetlist_bss.RetScene == 0)
+    if (sScenesetlistRetScene == 0)
         DWCi_COMMENTlDispEx(0x30, scenesetlist_rodata.MSG_IDX[DWCi_Language()], info->idx + 1);
     else
         DWCi_COMMENTlDispEx(0x45, -1, 0);
     DWCi_CMNlStep(1);
     DWCi_HLlLoadList();
-    DWCi_SBlInit(2, 0x55, 0xF1, 0x41, scenesetlist_bss.Pos * 55 / 145);
-    scenesetlist_bss.MemSsl->canv = DWCi_FNTlFormBgEx(0, 1);
+    DWCi_SBlInit(2, 0x55, 0xF1, 0x41, sScenesetlistPos * 55 / 145);
+    sScenesetlistMemSsl->canv = DWCi_FNTlFormBgEx(0, 1);
     for (i = 0; i < 7; i++)
-        scenesetlist_bss.MemSsl->obj[i] = DWCi_CEINlSetExObj(0, 0x29);
+        sScenesetlistMemSsl->obj[i] = DWCi_CEINlSetExObj(0, 0x29);
     switch (info->ap.setType) {
     case 1:
-        scenesetlist_bss.MemSsl->icon = DWCi_CEINlSetExObj(0, 0x50);
-        G2_SetOBJPriority(scenesetlist_bss.MemSsl->icon, 3);
+        sScenesetlistMemSsl->icon = DWCi_CEINlSetExObj(0, 0x50);
+        G2_SetOBJPriority(sScenesetlistMemSsl->icon, 3);
         break;
     case 2:
-        scenesetlist_bss.MemSsl->icon = DWCi_CEINlSetExObj(0, 0x51);
-        G2_SetOBJPriority(scenesetlist_bss.MemSsl->icon, 3);
+        sScenesetlistMemSsl->icon = DWCi_CEINlSetExObj(0, 0x51);
+        G2_SetOBJPriority(sScenesetlistMemSsl->icon, 3);
         break;
     }
-    scenesetlist_bss.MemSsl->taskV = DWCi_TSKlForm(1, taskVBlank, 0, 0x6E);
-    scenesetlist_bss.MemSsl->push.task = DWCi_TSKlForm(0, taskPushCount, 0, 0x78);
+    sScenesetlistMemSsl->taskV = DWCi_TSKlForm(1, taskVBlank, 0, 0x6E);
+    sScenesetlistMemSsl->push.task = DWCi_TSKlForm(0, taskPushCount, 0, 0x78);
     drawWindow();
     dispFocus();
     DWCi_ChangeScene(procInit);
@@ -487,13 +481,13 @@ static void initGraphics(void)
     DWCi_CMNlLoadResource(PLLT.s, GX_LoadBGPltt);
     DWCi_CMNlLoadResource(scenesetlist_str_21709, GX_LoadBG3Scr);
     n = (char *)DWCi_Char((unsigned char *)SCR_BACK.s);
-    scenesetlist_bss.MemSsl->back = DWCi_ARClReadEx(n, 0, 4);
-    DWCi_SCREENlInit(scenesetlist_bss.MemSsl->back);
+    sScenesetlistMemSsl->back = DWCi_ARClReadEx(n, 0, 4);
+    DWCi_SCREENlInit(sScenesetlistMemSsl->back);
     DWCi_SCREENlRenew();
     n = (char *)DWCi_Char((unsigned char *)PLLT.s);
-    scenesetlist_bss.MemSsl->pltt[0] = DWCi_ARClReadEx(n, 0, 4);
+    sScenesetlistMemSsl->pltt[0] = DWCi_ARClReadEx(n, 0, 4);
     n = (char *)DWCi_Char((unsigned char *)PLLT_PUSH.s);
-    scenesetlist_bss.MemSsl->pltt[1] = DWCi_ARClReadEx(n, 0, 4);
+    sScenesetlistMemSsl->pltt[1] = DWCi_ARClReadEx(n, 0, 4);
     SetBGPriority((volatile unsigned short *)REG_DB_BG0CNT_ADDR, 3);
     SetBGPriority((volatile unsigned short *)REG_DB_BG1CNT_ADDR, 3);
     SetBGPriority((volatile unsigned short *)REG_BG0CNT_ADDR, 3);
@@ -505,16 +499,14 @@ static void initGraphics(void)
 
 static void calcParam(void)
 {
-    unsigned char *g = (unsigned char *)0x021DE5EC;
-    sptr z = 0;
     int v;
 
     DWCi_SETTIGNlGet();
-    DWCi_GetParam2_((unsigned int *)z, (unsigned int *)(&v));
+    DWCi_GetParam2_(0, (unsigned int *)(&v));
     if (v == 0) {
-        *(unsigned short *)(g + 4) = z;
-        *(unsigned char *)g = z;
-        *(unsigned char *)(g + 2) = z;
+        sScenesetlistPos = 0;
+        sScenesetlistFocus = 0;
+        sScenesetlistFocusClm = 0;
     }
 }
 
@@ -572,48 +564,48 @@ static void procScene(void)
 
 static void input(void)
 {
-    if (scenesetlist_bss.MemSsl->task != 0 || scenesetlist_bss.MemSsl->scroll != 0)
+    if (sScenesetlistMemSsl->task != 0 || sScenesetlistMemSsl->scroll != 0)
         return;
     if (inputWinButton())
         return;
     if (DWCi_IPTlCheckTrigger(1)) {
-        pushWinButton(scenesetlist_bss.Focus);
+        pushWinButton(sScenesetlistFocus);
     } else if (DWCi_IPTlCheckTrigger(2)) {
         DWCi_SNDlPlay(7);
-        scenesetlist_bss.MemSsl->choose = 13;
+        sScenesetlistMemSsl->choose = 13;
         DWCi_ChangeScene(endScene);
     } else if (DWCi_IPTlCheckRepeat(0x200)) {
-        if (scenesetlist_bss.Pos == 145) {
-            if (!scenesetlist_bss.MemSsl->sound[1]) {
+        if (sScenesetlistPos == 145) {
+            if (!sScenesetlistMemSsl->sound[1]) {
                 DWCi_SNDlPlay(9);
-                scenesetlist_bss.MemSsl->sound[1] = 1;
+                sScenesetlistMemSsl->sound[1] = 1;
             }
         } else {
             DWCi_SNDlPlay(0x13);
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
         }
     } else if (DWCi_IPTlCheckRelease(0x200)) {
-        scenesetlist_bss.MemSsl->sound[1] = 0;
+        sScenesetlistMemSsl->sound[1] = 0;
     } else if (DWCi_IPTlCheckRepeat(0x100)) {
-        if (scenesetlist_bss.Pos == 0) {
-            if (!scenesetlist_bss.MemSsl->sound[1]) {
+        if (sScenesetlistPos == 0) {
+            if (!sScenesetlistMemSsl->sound[1]) {
                 DWCi_SNDlPlay(9);
-                scenesetlist_bss.MemSsl->sound[1] = 1;
+                sScenesetlistMemSsl->sound[1] = 1;
             }
         } else {
             DWCi_SNDlPlay(0x13);
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
         }
     } else if (DWCi_IPTlCheckRelease(0x100)) {
-        scenesetlist_bss.MemSsl->sound[1] = 0;
+        sScenesetlistMemSsl->sound[1] = 0;
     } else if (DWCi_IPTlCheckRepeat(0x40)) {
         moveFocus(1);
     } else if (DWCi_IPTlCheckRelease(0x40)) {
-        scenesetlist_bss.MemSsl->sound[1] = 0;
+        sScenesetlistMemSsl->sound[1] = 0;
     } else if (DWCi_IPTlCheckRepeat(0x80)) {
         moveFocus(3);
     } else if (DWCi_IPTlCheckRelease(0x80)) {
-        scenesetlist_bss.MemSsl->sound[1] = 0;
+        sScenesetlistMemSsl->sound[1] = 0;
     } else if (DWCi_IPTlCheckRepeat(0x20)) {
         moveFocus(0);
     } else if (DWCi_IPTlCheckRepeat(0x10)) {
@@ -672,7 +664,7 @@ void pushWinButton(int focus)
         pushDnsAuto(((focus - 7) ^ 1) != 0);
         return;
     }
-    scenesetlist_bss.MemSsl->choose = focus;
+    sScenesetlistMemSsl->choose = focus;
     if (focus == 11 || focus == 12) {
         dispPushButton();
         if (!isCorrect()) {
@@ -707,10 +699,10 @@ void pushIpAuto(bool yes)
         return;
     if (yes) {
         dns = 1;
-        if (scenesetlist_bss.MemSsl->lastDns == 0)
+        if (sScenesetlistMemSsl->lastDns == 0)
             dns = 0;
     } else {
-        scenesetlist_bss.MemSsl->lastDns = info->dnsAuto;
+        sScenesetlistMemSsl->lastDns = info->dnsAuto;
         dns = 0;
     }
     DWCi_SETTINGlSetIpAuto(yes);
@@ -725,7 +717,7 @@ void pushDnsAuto(bool yes)
 
     if (info->dnsAuto == yes)
         return;
-    scenesetlist_bss.MemSsl->lastDns = yes;
+    sScenesetlistMemSsl->lastDns = yes;
     DWCi_SETTINGlSetDnsAuto(yes);
     drawWindow();
 }
@@ -735,62 +727,62 @@ static void draw(void)
 {
     int def;
 
-    if (scenesetlist_bss.MemSsl->task)
+    if (sScenesetlistMemSsl->task)
         return;
-    if (scenesetlist_bss.MemSsl->disp)
-        scenesetlist_bss.MemSsl->disp--;
+    if (sScenesetlistMemSsl->disp)
+        sScenesetlistMemSsl->disp--;
     switch (DWCi_SBlGetState()) {
     case 0:
         break;
     case 1:
-        scenesetlist_bss.MemSsl->scroll = 1;
+        sScenesetlistMemSsl->scroll = 1;
         break;
     case 2:
-        if (scenesetlist_bss.MemSsl->disp)
+        if (sScenesetlistMemSsl->disp)
             break;
         DWCi_FOCUSlDelete();
-        scenesetlist_bss.Pos = DWCi_SBlGet() * 145 / 55;
+        sScenesetlistPos = DWCi_SBlGet() * 145 / 55;
         drawWindow();
-        scenesetlist_bss.MemSsl->disp = 4;
+        sScenesetlistMemSsl->disp = 4;
         break;
     case 3:
-        scenesetlist_bss.MemSsl->scroll = 0;
-        scenesetlist_bss.Pos = DWCi_SBlGet() * 145 / 55;
+        sScenesetlistMemSsl->scroll = 0;
+        sScenesetlistPos = DWCi_SBlGet() * 145 / 55;
         DWCi_SNDlPlay(0x13);
         drawWindow();
-        def = FX_ModS32(scenesetlist_bss.Pos, 29);
+        def = FX_ModS32(sScenesetlistPos, 29);
         if (def == 0)
             applyForcus();
         else if (def < 16)
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
         else
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
         break;
     case 4:
-        if (scenesetlist_bss.Pos == 0) {
-            if (!scenesetlist_bss.MemSsl->sound[0]) {
+        if (sScenesetlistPos == 0) {
+            if (!sScenesetlistMemSsl->sound[0]) {
                 DWCi_SNDlPlay(9);
-                scenesetlist_bss.MemSsl->sound[0] = 1;
+                sScenesetlistMemSsl->sound[0] = 1;
             }
         } else {
             DWCi_SNDlPlay(0x13);
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
         }
         break;
     case 6:
-        if (scenesetlist_bss.Pos == 145) {
-            if (!scenesetlist_bss.MemSsl->sound[0]) {
+        if (sScenesetlistPos == 145) {
+            if (!sScenesetlistMemSsl->sound[0]) {
                 DWCi_SNDlPlay(9);
-                scenesetlist_bss.MemSsl->sound[0] = 1;
+                sScenesetlistMemSsl->sound[0] = 1;
             }
         } else {
             DWCi_SNDlPlay(0x13);
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
         }
         break;
     case 5:
     case 7:
-        scenesetlist_bss.MemSsl->sound[0] = 0;
+        sScenesetlistMemSsl->sound[0] = 0;
         break;
     }
 }
@@ -824,31 +816,31 @@ static void endScene2(void)
         return;
     if (DWCi_EFFlCheck(0))
         return;
-    DWCi_TSKlDeleteEx(0, scenesetlist_bss.MemSsl->push.task);
-    DWCi_TSKlDeleteEx(1, scenesetlist_bss.MemSsl->taskV);
+    DWCi_TSKlDeleteEx(0, sScenesetlistMemSsl->push.task);
+    DWCi_TSKlDeleteEx(1, sScenesetlistMemSsl->taskV);
     for (i = 0; i < 7; i++)
-        DWCi_OBJlDelete((unsigned int *)scenesetlist_bss.MemSsl->obj[i]);
-    if (scenesetlist_bss.MemSsl->icon)
-        DWCi_OBJlDelete((unsigned int *)scenesetlist_bss.MemSsl->icon);
+        DWCi_OBJlDelete((unsigned int *)sScenesetlistMemSsl->obj[i]);
+    if (sScenesetlistMemSsl->icon)
+        DWCi_OBJlDelete((unsigned int *)sScenesetlistMemSsl->icon);
     DWCi_SBlEnd();
     DWCi_FNTlDeleteBgLcd(0);
     DWCi_FOCUSlDelete();
-    if (scenesetlist_bss.MemSsl->choose != 12)
+    if (sScenesetlistMemSsl->choose != 12)
         DWCi_COMMENTlDelete();
     DWCi_SCREENlEnd();
-    DWCi_ARClRelease(scenesetlist_bss.MemSsl->back);
+    DWCi_ARClRelease(sScenesetlistMemSsl->back);
     for (i = 0; i < 2; i++)
-        DWCi_ARClRelease(scenesetlist_bss.MemSsl->pltt[i]);
+        DWCi_ARClRelease(sScenesetlistMemSsl->pltt[i]);
     DWCi_CMNlLoadResource(scenesetlist_str_21900, GX_LoadOBJPltt);
     DWCi_GXlInvisible(1, 1);
     DWCi_GXlInvisible(0, 0x1D);
     *(volatile unsigned long *)0x04000010 = 0;
     *(volatile unsigned long *)0x04000018 = 0;
     *(volatile unsigned short *)0x0400000C = (unsigned short)((*(volatile unsigned short *)0x0400000C & 0x43) | 0xE10);
-    switch (scenesetlist_bss.MemSsl->choose) {
+    switch (sScenesetlistMemSsl->choose) {
     case 0:
     case 1:
-        DWCi_SetParam2_(scenesetlist_bss.MemSsl->choose, 0);
+        DWCi_SetParam2_(sScenesetlistMemSsl->choose, 0);
         DWCi_SetParam_(2, 0);
         DWCi_ChangeScene(DWCi_SceneSetEdit32);
         break;
@@ -857,8 +849,8 @@ static void endScene2(void)
     case 6:
     case 9:
     case 10:
-        ix = scenesetlist_bss.MemSsl->choose - 4;
-        if (scenesetlist_bss.MemSsl->choose >= 9)
+        ix = sScenesetlistMemSsl->choose - 4;
+        if (sScenesetlistMemSsl->choose >= 9)
             ix -= 2;
         DWCi_SetParam_(2, 0);
         DWCi_SetParam2_(ix, 0);
@@ -884,7 +876,7 @@ static void endScene2(void)
         DWCi_ChangeScene(DWCi_SceneSetListSave);
         break;
     case 13:
-        if (scenesetlist_bss.RetScene == 0) {
+        if (sScenesetlistRetScene == 0) {
             DWCi_SetParam_(2, 1);
             DWCi_ChangeScene(DWCi_SceneSetSelectAp);
         } else {
@@ -894,7 +886,7 @@ static void endScene2(void)
         }
         break;
     }
-    DWCi_HEAPlFree_((void **)&scenesetlist_bss.MemSsl);
+    DWCi_HEAPlFree_((void **)&sScenesetlistMemSsl);
 }
 
 
@@ -904,15 +896,15 @@ void drawWindow(void)
     int idx;
     int i;
 
-    cell = FX_DivS32(scenesetlist_bss.Pos, 29);
-    DWCi_FNTlClear(scenesetlist_bss.MemSsl->canv, 0);
+    cell = FX_DivS32(sScenesetlistPos, 29);
+    DWCi_FNTlClear(sScenesetlistMemSsl->canv, 0);
     for (i = 0, idx = cell; i < 5; i++, idx++)
         drawColumnChar(idx, i);
-    DWCi_SCREENlCopy((unsigned short *)scenesetlist_bss.MemSsl->back + scenesetlist_rodata.BACK_POS[cell], 0, 30, 19);
+    DWCi_SCREENlCopy((unsigned short *)sScenesetlistMemSsl->back + scenesetlist_rodata.BACK_POS[cell], 0, 30, 19);
     for (idx = 0; idx < 5; idx++, cell++)
         drawColumnObj(cell, idx);
     DWCi_SCREENlRenew();
-    DWCi_FNTlRenewBg(scenesetlist_bss.MemSsl->canv);
+    DWCi_FNTlRenewBg(sScenesetlistMemSsl->canv);
     setOffset();
 }
 
@@ -998,9 +990,9 @@ void drawColumnObj(int column, int idx)
             kind = 2;
             kind1 = 3;
         }
-        if (scenesetlist_bss.MemSsl->push.count[0])
+        if (sScenesetlistMemSsl->push.count[0])
             st = 1;
-        if (scenesetlist_bss.MemSsl->push.count[1])
+        if (sScenesetlistMemSsl->push.count[1])
             st1 = 1;
         dispObj(kind1, st1, idx);
         break;
@@ -1024,9 +1016,9 @@ void drawColumnObj(int column, int idx)
             kind = 2;
             kind1 = 3;
         }
-        if (scenesetlist_bss.MemSsl->push.count[2])
+        if (sScenesetlistMemSsl->push.count[2])
             st = 1;
-        if (scenesetlist_bss.MemSsl->push.count[3])
+        if (sScenesetlistMemSsl->push.count[3])
             st1 = 1;
         dispObj(kind1, st1, idx);
         break;
@@ -1092,12 +1084,12 @@ void dispObj(int kind, int st, int idx)
     X[2] = 0xC0;
     X[3] = 0x8F;
     X[4] = 0x8F;
-    ob = &scenesetlist_bss.MemSsl->obj[idx];
+    ob = &sScenesetlistMemSsl->obj[idx];
     if (kind == 1 || kind == 2) {
         if (calcIdxColumn(idx) == 2)
-            ob = &scenesetlist_bss.MemSsl->obj[5];
+            ob = &sScenesetlistMemSsl->obj[5];
         else
-            ob = &scenesetlist_bss.MemSsl->obj[6];
+            ob = &sScenesetlistMemSsl->obj[6];
     }
     if (scenesetlist_rodata.CELL_IDX[kind][st] != 0) {
         DWCi_CEINlSet(0, scenesetlist_rodata.CELL_IDX[kind][st], *ob);
@@ -1131,7 +1123,7 @@ void drawString(unsigned char *txt, int idx)
     y = idx * 29 + 2;
     if (len <= 16)
         y += 5;
-    DWCi_FNTlDrawStringEx(scenesetlist_bss.MemSsl->canv, 0x48, y, 2, 8, buf, 1);
+    DWCi_FNTlDrawStringEx(sScenesetlistMemSsl->canv, 0x48, y, 2, 8, buf, 1);
     if (len <= 16)
         return;
     MI_CpuFill8(buf, 0, sizeof(buf));
@@ -1142,7 +1134,7 @@ void drawString(unsigned char *txt, int idx)
         else
             buf[i] = txt[i + 16];
     }
-    DWCi_FNTlDrawStringEx(scenesetlist_bss.MemSsl->canv, 0x48, y + 12, 2, 8, buf, 1);
+    DWCi_FNTlDrawStringEx(sScenesetlistMemSsl->canv, 0x48, y + 12, 2, 8, buf, 1);
 }
 
 
@@ -1153,7 +1145,7 @@ void drawAddress(const unsigned char *addr, int idx)
 
     OS_SNPrintf(tmpbuf, 16, scenesetlist_str_22070, addr[0], addr[1], addr[2], addr[3]);
     DWCi_STRlConvertStringAsciiToUnicode(buf, (unsigned char *)tmpbuf, 16);
-    DWCi_FNTlDrawStringEx(scenesetlist_bss.MemSsl->canv, 0x5F, idx * 29 + 8, 2, 7, buf, 1);
+    DWCi_FNTlDrawStringEx(sScenesetlistMemSsl->canv, 0x5F, idx * 29 + 8, 2, 7, buf, 1);
 }
 
 
@@ -1173,48 +1165,33 @@ static void setOffset(void)
     int y;
     int i;
 
-    cell = FX_DivS32(scenesetlist_bss.Pos, 29);
-    dif = 0x34 - FX_ModS32(scenesetlist_bss.Pos, 29);
-    if (scenesetlist_bss.MemSsl->icon) {
+    cell = FX_DivS32(sScenesetlistPos, 29);
+    dif = 0x34 - FX_ModS32(sScenesetlistPos, 29);
+    if (sScenesetlistMemSsl->icon) {
         if (!cell)
             x = 38;
         else
             x = 256;
-        G2_SetOBJPosition(scenesetlist_bss.MemSsl->icon, x, dif);
+        G2_SetOBJPosition(sScenesetlistMemSsl->icon, x, dif);
     }
     for (i = 0, cy = dif; i < 5; i++, cy += 29) {
-        G2_GetOBJPosition(scenesetlist_bss.MemSsl->obj[i], (unsigned long *)&x, (unsigned long *)&y);
-        G2_SetOBJPosition(scenesetlist_bss.MemSsl->obj[i], x, cy);
+        G2_GetOBJPosition(sScenesetlistMemSsl->obj[i], (unsigned long *)&x, (unsigned long *)&y);
+        G2_SetOBJPosition(sScenesetlistMemSsl->obj[i], x, cy);
     }
     if (cell <= 2) {
-        G2_GetOBJPosition(scenesetlist_bss.MemSsl->obj[5], (unsigned long *)&x, (unsigned long *)&y);
-        G2_SetOBJPosition(scenesetlist_bss.MemSsl->obj[5], x, (2 - cell) * 29 + dif);
+        G2_GetOBJPosition(sScenesetlistMemSsl->obj[5], (unsigned long *)&x, (unsigned long *)&y);
+        G2_SetOBJPosition(sScenesetlistMemSsl->obj[5], x, (2 - cell) * 29 + dif);
     } else {
-        G2_SetOBJPosition(scenesetlist_bss.MemSsl->obj[5], 256, 0);
+        G2_SetOBJPosition(sScenesetlistMemSsl->obj[5], 256, 0);
     }
     if (cell >= 2 && cell <= 6) {
-        G2_GetOBJPosition(scenesetlist_bss.MemSsl->obj[6], (unsigned long *)&x, (unsigned long *)&y);
-        G2_SetOBJPosition(scenesetlist_bss.MemSsl->obj[6], x, (6 - cell) * 29 + dif);
+        G2_GetOBJPosition(sScenesetlistMemSsl->obj[6], (unsigned long *)&x, (unsigned long *)&y);
+        G2_SetOBJPosition(sScenesetlistMemSsl->obj[6], x, (6 - cell) * 29 + dif);
     } else {
-        G2_SetOBJPosition(scenesetlist_bss.MemSsl->obj[6], 256, 0);
+        G2_SetOBJPosition(sScenesetlistMemSsl->obj[6], 256, 0);
     }
-    scenesetlist_bss.MemSsl->renew = 1;
+    sScenesetlistMemSsl->renew = 1;
 }
-
-
-static unsigned char  sScenesetlistFocusClm = 0;
-
-
-static unsigned char  sScenesetlistRetScene = 0;
-
-
-static unsigned char  sScenesetlistFocus = 0;
-
-
-static unsigned short sScenesetlistPos = 0;
-
-
-static MEMSSL        *sScenesetlistMemSsl = 0;
 
 
 static const unsigned char sScenesetlistPaletteNum[3] = { 6, 8, 7 };
@@ -1323,9 +1300,8 @@ int isPush(void)
  */
 static int calcColumnIdx(int a)
 {
-    unsigned char *g = (unsigned char *)0x021DE5EC;
     int i;
-    int v = FX_DivS32(*(unsigned short *)(g + 4), 0x1d);
+    int v = FX_DivS32(sScenesetlistPos, 29);
 
     for (i = 0; i < 4; i++) {
         if (v == a)
@@ -1357,8 +1333,7 @@ static int calcColumnIdx(int a)
  */
 static int calcIdxColumn(int a)
 {
-    unsigned char *g = (unsigned char *)0x021DE5EC;
-    int v = FX_DivS32(*(unsigned short *)(g + 4), 0x1d);
+    int v = FX_DivS32(sScenesetlistPos, 29);
 
     return v + a;
 }
@@ -1370,26 +1345,26 @@ static void taskUp(void *task, void *work)
 
     DWCi_SBlDisable();
     DWCi_FOCUSlDelete();
-    if (scenesetlist_bss.Pos > 6)
-        scenesetlist_bss.Pos -= 6;
+    if (sScenesetlistPos > 6)
+        sScenesetlistPos -= 6;
     else
-        scenesetlist_bss.Pos = 0;
-    def = FX_ModS32(scenesetlist_bss.Pos, 29);
+        sScenesetlistPos = 0;
+    def = FX_ModS32(sScenesetlistPos, 29);
     if (def == 23) {
         drawWindow();
         return;
     }
     if (def > 23) {
-        scenesetlist_bss.Pos += 29 - def;
+        sScenesetlistPos += 29 - def;
         def = 0;
     }
     setOffset();
     if (def != 0)
         return;
-    DWCi_SBlDisp(scenesetlist_bss.Pos * 55 / 145);
+    DWCi_SBlDisp(sScenesetlistPos * 55 / 145);
     DWCi_SBlEnable();
     applyForcus();
-    scenesetlist_bss.MemSsl->task = 0;
+    sScenesetlistMemSsl->task = 0;
     DWCi_TSKlDelete(0, task);
 }
 
@@ -1400,17 +1375,17 @@ static void taskDown(void *task, void *work)
 
     DWCi_SBlDisable();
     DWCi_FOCUSlDelete();
-    scenesetlist_bss.Pos += 6;
-    def = FX_ModS32(scenesetlist_bss.Pos, 29);
+    sScenesetlistPos += 6;
+    def = FX_ModS32(sScenesetlistPos, 29);
     if (def >= 6) {
         setOffset();
     } else {
-        scenesetlist_bss.Pos -= def;
+        sScenesetlistPos -= def;
         drawWindow();
-        DWCi_SBlDisp(scenesetlist_bss.Pos * 55 / 145);
+        DWCi_SBlDisp(sScenesetlistPos * 55 / 145);
         DWCi_SBlEnable();
         applyForcus();
-        scenesetlist_bss.MemSsl->task = 0;
+        sScenesetlistMemSsl->task = 0;
         DWCi_TSKlDelete(0, task);
     }
 }
@@ -1421,13 +1396,13 @@ static void taskVBlank(void *task, void *work)
     int cell;
     int oft;
 
-    if (!scenesetlist_bss.MemSsl->renew)
+    if (!sScenesetlistMemSsl->renew)
         return;
-    cell = FX_DivS32(scenesetlist_bss.Pos, 29);
-    oft = FX_ModS32(scenesetlist_bss.Pos, 29) - 0x33;
+    cell = FX_DivS32(sScenesetlistPos, 29);
+    oft = FX_ModS32(sScenesetlistPos, 29) - 0x33;
     *(volatile unsigned long *)0x04000010 = (unsigned long)((oft << 16) & 0x01FF0000);
     *(volatile unsigned long *)0x04000018 = (unsigned long)(((oft + scenesetlist_rodata.OFS_BACK[cell]) << 16) & 0x01FF0000);
-    scenesetlist_bss.MemSsl->renew = 0;
+    sScenesetlistMemSsl->renew = 0;
 }
 
 
@@ -1437,14 +1412,14 @@ static void dispFocus(void)
     RECT r;
     int type;
 
-    type = TYEP.v[scenesetlist_bss.Focus];
+    type = TYEP.v[sScenesetlistFocus];
     if (type >= 3) {
         DWCi_FOCUSlDisp(3, scenesetlist_rodata.R_FOCUS[type].l, scenesetlist_rodata.R_FOCUS[type].r,
                         scenesetlist_rodata.R_FOCUS[type].t);
         return;
     }
     r = scenesetlist_rodata.R_FOCUS[type];
-    r.t += scenesetlist_bss.FocusClm * 29;
+    r.t += sScenesetlistFocusClm * 29;
     DWCi_FOCUSlDisp(1, r.l, r.r, r.t);
 }
 
@@ -1454,27 +1429,27 @@ void applyForcus(void)
     SETTINGINFO *info;
     int c;
 
-    if (scenesetlist_bss.Focus == 11 || scenesetlist_bss.Focus == 12 || scenesetlist_bss.Focus == 13) {
+    if (sScenesetlistFocus == 11 || sScenesetlistFocus == 12 || sScenesetlistFocus == 13) {
         dispFocus();
         return;
     }
     info = ((SETTINGINFO *)DWCi_SETTIGNlGet());
-    c = scenesetlist_bss.FocusClm + FX_DivS32(scenesetlist_bss.Pos, 29);
+    c = sScenesetlistFocusClm + FX_DivS32(sScenesetlistPos, 29);
     switch (c) {
     case 2:
         if (info->ipAuto)
-            scenesetlist_bss.Focus = 2;
+            sScenesetlistFocus = 2;
         else
-            scenesetlist_bss.Focus = 3;
+            sScenesetlistFocus = 3;
         break;
     case 6:
         if (info->dnsAuto)
-            scenesetlist_bss.Focus = 7;
+            sScenesetlistFocus = 7;
         else
-            scenesetlist_bss.Focus = 8;
+            sScenesetlistFocus = 8;
         break;
     default:
-        scenesetlist_bss.Focus = scenesetlist_rodata.CLM2FCS_TBL[c];
+        sScenesetlistFocus = scenesetlist_rodata.CLM2FCS_TBL[c];
         break;
     }
     dispFocus();
@@ -1487,10 +1462,8 @@ void applyForcus(void)
  */
 static void applyForcus1(int a)
 {
-    unsigned char *g = (unsigned char *)0x021DE5EC;
-
-    *g = a;
-    *(unsigned char *)(g + 2) = calcColumnIdx(gSceneSetListFocusColumnTable[a]);
+    sScenesetlistFocus = a;
+    sScenesetlistFocusClm = calcColumnIdx(gSceneSetListFocusColumnTable[a]);
     dispFocus();
 }
 
@@ -1503,7 +1476,7 @@ static void moveFocus(int dir)
 
     info = ((SETTINGINFO *)DWCi_SETTIGNlGet());
     move = 0;
-    f = scenesetlist_bss.Focus;
+    f = sScenesetlistFocus;
     if (f == 8 && !info->ipAuto) {
         if (dir == 0 || dir == 2)
             return;
@@ -1511,36 +1484,36 @@ static void moveFocus(int dir)
     switch (f) {
     case 0:
         if (dir == 1) {
-            scenesetlist_bss.Focus = 11;
+            sScenesetlistFocus = 11;
             break;
         }
         if (dir == 3)
-            scenesetlist_bss.FocusClm++;
+            sScenesetlistFocusClm++;
         else
             move = 2;
         break;
     case 10:
         if (dir == 1) {
-            scenesetlist_bss.FocusClm--;
+            sScenesetlistFocusClm--;
             break;
         }
         if (dir == 3)
-            scenesetlist_bss.Focus = scenesetlist_bss.MemSsl->focusLast;
+            sScenesetlistFocus = sScenesetlistMemSsl->focusLast;
         else
             move = 2;
         break;
     case 11:
         if (dir == 1) {
-            if (!scenesetlist_bss.MemSsl->sound[1]) {
+            if (!sScenesetlistMemSsl->sound[1]) {
                 DWCi_SNDlPlay(9);
-                scenesetlist_bss.MemSsl->sound[1] = 1;
+                sScenesetlistMemSsl->sound[1] = 1;
             }
             return;
         }
         if (dir == 3) {
-            scenesetlist_bss.Focus = 0;
-            scenesetlist_bss.FocusClm = 0;
-            scenesetlist_bss.Pos = 0;
+            sScenesetlistFocus = 0;
+            sScenesetlistFocusClm = 0;
+            sScenesetlistPos = 0;
             drawWindow();
             DWCi_SBlDisp(0);
         } else {
@@ -1549,55 +1522,55 @@ static void moveFocus(int dir)
         break;
     case 12:
     case 13:
-        scenesetlist_bss.MemSsl->focusLast = f;
+        sScenesetlistMemSsl->focusLast = f;
         if (dir == 1) {
-            scenesetlist_bss.Focus = 10;
-            scenesetlist_bss.FocusClm = 3;
-            scenesetlist_bss.Pos = 145;
+            sScenesetlistFocus = 10;
+            sScenesetlistFocusClm = 3;
+            sScenesetlistPos = 145;
             drawWindow();
             DWCi_SBlDisp(55);
             break;
         }
         if (dir == 3) {
-            if (!scenesetlist_bss.MemSsl->sound[1]) {
+            if (!sScenesetlistMemSsl->sound[1]) {
                 DWCi_SNDlPlay(9);
-                scenesetlist_bss.MemSsl->sound[1] = 1;
+                sScenesetlistMemSsl->sound[1] = 1;
             }
             return;
         }
         if (f == 12)
-            scenesetlist_bss.Focus = 13;
+            sScenesetlistFocus = 13;
         else
-            scenesetlist_bss.Focus = 12;
+            sScenesetlistFocus = 12;
         break;
     default:
         if (dir == 1) {
-            if (scenesetlist_bss.FocusClm) {
-                scenesetlist_bss.FocusClm--;
+            if (sScenesetlistFocusClm) {
+                sScenesetlistFocusClm--;
                 break;
             }
             DWCi_SNDlPlay(0x13);
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskUp, 0, 0x78);
             return;
         }
         if (dir == 3) {
-            if (scenesetlist_bss.FocusClm < 3) {
-                scenesetlist_bss.FocusClm++;
+            if (sScenesetlistFocusClm < 3) {
+                sScenesetlistFocusClm++;
                 break;
             }
             DWCi_SNDlPlay(0x13);
-            scenesetlist_bss.MemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
+            sScenesetlistMemSsl->task = DWCi_TSKlForm(0, taskDown, 0, 0x78);
             return;
         }
         move = 2;
         if (f == 2)
-            scenesetlist_bss.Focus = 3;
+            sScenesetlistFocus = 3;
         else if (f == 3)
-            scenesetlist_bss.Focus = 2;
+            sScenesetlistFocus = 2;
         else if (f == 7)
-            scenesetlist_bss.Focus = 8;
+            sScenesetlistFocus = 8;
         else if (f == 8)
-            scenesetlist_bss.Focus = 7;
+            sScenesetlistFocus = 7;
         else
             break;
         DWCi_SNDlPlay(8);
@@ -1618,11 +1591,9 @@ static void moveFocus(int dir)
  */
 static void dispPushButton(void)
 {
-    unsigned char *g = (unsigned char *)0x021DE5EC;
-    int i = *g - 0xb;
-    int y = gSceneSetListPushPaletteTable[i];
+    int y = gSceneSetListPushPaletteTable[sScenesetlistFocus - 11];
 
-    DWCi_SCREENlCopyPalette(((SCENESETLIST_BSS *)g)->MemSsl->pltt[1], y, y);
+    DWCi_SCREENlCopyPalette(sScenesetlistMemSsl->pltt[1], y, y);
 }
 
 
@@ -1631,9 +1602,9 @@ void taskPushCount(void * unused0, void * unused1)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (scenesetlist_bss.MemSsl->push.count[i] != 0) {
-            scenesetlist_bss.MemSsl->push.count[i]--;
-            if (scenesetlist_bss.MemSsl->push.count[i] == 0)
+        if (sScenesetlistMemSsl->push.count[i] != 0) {
+            sScenesetlistMemSsl->push.count[i]--;
+            if (sScenesetlistMemSsl->push.count[i] == 0)
                 drawWindow();
         }
     }
@@ -1646,12 +1617,12 @@ void pushButtonYesNo(void)
     int i;
 
     for (i = 0; i < 4; i++) {
-        if (scenesetlist_bss.Focus == FCS.v[i]) {
-            scenesetlist_bss.MemSsl->push.count[i] = 20;
+        if (sScenesetlistFocus == FCS.v[i]) {
+            sScenesetlistMemSsl->push.count[i] = 20;
             if (i & 1)
-                scenesetlist_bss.MemSsl->push.count[i - 1] = 0;
+                sScenesetlistMemSsl->push.count[i - 1] = 0;
             else
-                scenesetlist_bss.MemSsl->push.count[i + 1] = 0;
+                sScenesetlistMemSsl->push.count[i + 1] = 0;
             break;
         }
     }
@@ -1684,13 +1655,11 @@ bool isCorrect(void)
  */
 static void procError(void)
 {
-    unsigned char *g = (unsigned char *)0x021DE5EC;
-
     if (DWCi_WINlGet() != 0)
         return;
     DWCi_SNDlPlay(6);
     DWCi_WINlEnd();
-    DWCi_SCREENlSetPalette(scenesetlist_bss.MemSsl->pltt[0]);
+    DWCi_SCREENlSetPalette(sScenesetlistMemSsl->pltt[0]);
     DWCi_ChangeScene(procError1);
 }
 
@@ -1708,6 +1677,5 @@ static void procError1(void)
 
 void DWCi_SetListReturn(unsigned char v)
 {
-    unsigned char *p = (unsigned char *)0x021DE5EC;
-    p[1] = v;
+    sScenesetlistRetScene = v;
 }

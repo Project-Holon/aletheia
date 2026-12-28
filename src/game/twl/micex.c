@@ -19,7 +19,7 @@
  *   OS_InitMessageQueue  0x02085D94  arm  arm9
  *   OS_SendMessage  0x02085DBC  arm  arm9
  *   OS_ReceiveMessage  0x02085E50  arm  arm9
- *   data_02150FEC                0x02150FEC  data
+ *   OSi_ThreadInfo                0x02150FEC  data
  */
 #include "../types.h"
 #include "../arm9/mic.h"
@@ -38,7 +38,7 @@ typedef struct {
 
 #include "../arm9/os_message.h"
 #include "../arm9/pxi_fifo.h"
-extern u32 data_02150FEC[];
+extern OSThreadInfo OSi_ThreadInfo;
 
 MICResult MICEXi_StartLimitedSampling(const MICAutoParam *param);
 MICResult MICEXi_StartLimitedSamplingAsync(const MICAutoParam *param, MICCallback callback, void *arg);
@@ -53,7 +53,7 @@ MICResult MICEXi_StartLimitedSampling(const MICAutoParam *param) {
     u32 buf;
     u32 queue[8];
 
-    if (data_02150FEC[1] == 0) {
+    if (OSi_ThreadInfo.current == 0) {
         return 5;
     }
     OS_InitMessageQueue((struct OSMessageQueue *)queue, (void **)(&buf), 1);
@@ -142,7 +142,7 @@ u32 MICEXi_StopLimitedSampling(void) {
     u32 buf;
     u32 res;
 
-    if (data_02150FEC[1] == 0) {
+    if (OSi_ThreadInfo.current == 0) {
         return 5;
     }
     OS_InitMessageQueue((struct OSMessageQueue *)queue, (void **)(&buf), 1);

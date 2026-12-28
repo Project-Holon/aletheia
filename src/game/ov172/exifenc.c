@@ -23,14 +23,14 @@
  * a 4-byte id at `local` (0 unless OS_IsRunOnTwl() reports the firmware id, in
  * which case the hardware word at 0x02FFE230 is taken), copies it into the
  * local buf and NUL-terminates so SSP_SetJpegEncoderSoftware can publish it as the string
- * length.  Then, if the global-outstanding flag g_021CADF0.dateTimeDataFlag is clear, it
+ * length.  Then, if the global-outstanding flag sExifencDateTimeDataFlag is clear, it
  * spins on SSP_SetJpegEncoderDateTimeNow (RTC string rebuild) with 5-tick sleeps until the
  * RTC is readable, and finally runs the Exif/JPEG encoder jpeg_encode_main with
  * encode_option = (a4 != 0) and thumb data a3/thumb_size a4; a non-1 result is
- * a fatal error (OS_Terminate).  The tail clears the g_021CADF0 state and
+ * a fatal error (OS_Terminate).  The tail clears the state and
  * returns its +4 slot, which the encoder filled with the result.
- * The opening block keeps gExifMakerNoteConfig in ip and g_021CADF0 in lr; storing
- * g_021CADF0.dst before the config block is what reproduces that allocator
+ * The opening block keeps gExifMakerNoteConfig in ip and the .bss base in lr; storing
+ * sExifencDst before the config block is what reproduces that allocator
  * choice (see docs/idioms/two-live-pool-global-bases-swap-ip-and-lr.md).
  * Addresses are Black-image addresses.
  *
@@ -68,7 +68,6 @@
  *   STD_TSPrintf  0x0208D7E0  arm  arm9
  *   @12445  0x021C719C  data
  *   @12604         0x021C7194  data
- *   g_021CADF0  0x021CADF0  data  ov172
  *   OS_IsRunOnTwl  0x02085D3C  arm  arm9
  *   MI_CpuFill8  0x02082BCC  arm  arm9
  *   MI_CpuCopy8  0x02082D44  arm  arm9
@@ -161,19 +160,6 @@ struct SlotManager
   u32 thumbLength;
 };
 
-struct Adf0 {
-    u32 dateTimeDataFlag;
-    u32 encodeFileSize;
-    u32 encodeSignCheckMode;
-    u32 softwareSize;
-    u32 makerNoteUserBufferSize;
-    u32 dst;
-    u32 makerNoteBufferSize;
-    u32 makerNoteBuffer;
-    u32 makerNoteUserBuffer;
-    u8  dateTime[20];   /* sExifencDateTimeData: "YYYY:MM:DD HH:MM:SS" plus NUL (EXIF DateTime, 20 bytes) */
-};
-
 void MI_CpuCopy(const void *src, void *dst, u32 n);
 extern int RTC_GetDateTime(struct RTCDate *date, struct RTCTime *time);
 int STD_TSPrintf(char *dst, const char *fmt, ...);
@@ -210,8 +196,6 @@ extern struct ExifencSlot gExifMakerNoteConfig;
 extern char gExifMakerNoteConfigData[];
 extern const char gExifInteropIndex[];
 extern const char gExifRelatedImageFormat[];
-extern struct Adf0 g_021CADF0;
-
 static int sExifencDateTimeDataFlag = 0;
 
 static u8 *SSPiMakerNoteUserBuffer = 0;
@@ -626,7 +610,7 @@ short jpeg_encode_exif(jpeg_exif_data_structure *jexif, short option,
 /*
  * sdk:      jpeg_encode_main (libssp.TWL.HYB.a(exifenc.o))
  *
- * notes: EXACT 2026-10-01 (lane29), was 22 B. The old `g_021CADF0` struct is
+ * notes: EXACT 2026-10-01 (lane29), was 22 B. The state is
  *   the object's separate .bss statics anchored at sExifencDateTimeDataFlag
  *   (encode_file_size +4, SSPiEncodeSignCheckMode +8 (global),
  *   SSPiSoftwareSize +0xc, SSPiMakerNoteUserBufferSize +0x10, dst +0x14,
@@ -1141,7 +1125,7 @@ u32 SSP_ExifEncode(int dstBuffer, int width, int height, u8 *thumbSrc, u32 thumb
     char buf[0x20];
     u32 local;
 
-    g_021CADF0.dst = dstBuffer;
+    sExifencDst = (u8 *)dstBuffer;
     gExifMakerNoteConfig.tag = 0x1000;
     gExifMakerNoteConfig.type = 7;
     gExifMakerNoteConfig.count = 0x1C;
@@ -1161,12 +1145,12 @@ u32 SSP_ExifEncode(int dstBuffer, int width, int height, u8 *thumbSrc, u32 thumb
     buf[4] = 0;
     SSP_SetJpegEncoderSoftware(buf);
 
-    if (g_021CADF0.dateTimeDataFlag == 0) {
+    if (sExifencDateTimeDataFlag == 0) {
         while (SSP_SetJpegEncoderDateTimeNow() == 0)
             OS_SpinWaitSysCycles(5);
     }
 
-    g_021CADF0.encodeFileSize = 0;
+    encode_file_size = 0;
     if (thumbSize == 0) {
         if (jpeg_encode_main((s16)width, (s16)height, 0, thumbSrc, thumbSize) != 1)
             OS_Terminate();
@@ -1175,10 +1159,10 @@ u32 SSP_ExifEncode(int dstBuffer, int width, int height, u8 *thumbSrc, u32 thumb
             OS_Terminate();
     }
 
-    g_021CADF0.makerNoteBuffer = 0;
-    g_021CADF0.makerNoteBufferSize = 0;
-    g_021CADF0.makerNoteUserBuffer = 0;
-    g_021CADF0.makerNoteUserBufferSize = 0;
-    g_021CADF0.dateTimeDataFlag = 0;
-    return g_021CADF0.encodeFileSize;
+    SSPiMakerNoteBuffer = 0;
+    SSPiMakerNoteBufferSize = 0;
+    SSPiMakerNoteUserBuffer = 0;
+    SSPiMakerNoteUserBufferSize = 0;
+    sExifencDateTimeDataFlag = 0;
+    return encode_file_size;
 }

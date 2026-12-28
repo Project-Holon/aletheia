@@ -16,7 +16,7 @@
  *   OS_LockMutex  0x02086028  arm
  *   OS_TryLockMutex  0x020860D0  arm
  *   OS_UnlockMutex  0x02086078  arm
- *   gMslRefToken  0x02150FEC  data
+ *   OSi_ThreadInfo  0x02150FEC  data
  *   gMslMutexTable  0x02153BD4  data
  *   gMslStream0  0x020A8730  data
  *   gMslRefGen  0x02153B8C  data
@@ -159,7 +159,7 @@ u32 MSL_C_LIB_WideToNarrow(u8 *dst, const u16 *src, u32 max);
 
 #include "msl_wchar.h"
 
-extern struct MslRefBlock gMslRefToken;
+extern OSThreadInfo OSi_ThreadInfo;
 
 extern u8 gMslMutexTable[];
 
@@ -299,7 +299,7 @@ int __flush_buffer(struct MslStream *stream, u32 *bytes_flushed)
  * an allocator tie.  The sibling's exact shape -- the `cur`/`ref` pair named
  * as two locals in the else arm, the two table stores written out in full in
  * BOTH the then arm and the inner else arm rather than factored, and
- * `gMslRefToken.refs[0x1b]` re-read at each of its three use sites -- closes
+ * `OSi_ThreadInfo.current->id` re-read at each of its three use sites -- closes
  * it with no permuter run at all.  The `str r3,[r2,r6,lsl #2]` addressing-
  * mode store and the per-site pool reloads the note despaired of follow from
  * writing the arms out rather than from any register hint.
@@ -315,17 +315,17 @@ int fread(void *ptr, u32 memb_size, u32 num_memb, FILE *stream)
     int r;
 
     if (OS_TryLockMutex((struct OSMutex *)blk) == 0) {
-        gMslRefGen[idx] = gMslRefToken.refs[0x1b];
+        gMslRefGen[idx] = OSi_ThreadInfo.current->id;
         gMslRefCount[idx] = 1;
     } else {
         u32 cur = gMslRefGen[idx];
-        u32 ref = gMslRefToken.refs[0x1b];
+        u32 ref = OSi_ThreadInfo.current->id;
 
         if (cur == ref) {
             gMslRefCount[idx]++;
         } else {
             OS_LockMutex((struct OSMutex *)blk);
-            gMslRefGen[idx] = gMslRefToken.refs[0x1b];
+            gMslRefGen[idx] = OSi_ThreadInfo.current->id;
             gMslRefCount[idx] = 1;
         }
     }
@@ -677,7 +677,7 @@ int __ftell(struct MslStream *stream)
  * src/matched/fread.c the four-argument one with a two-way dispatch).
  * Three-way id dispatch on a0, block base 0x02153BD4 with a 0x18 stride, the
  * two parallel arrays gMslRefGen / gMslRefCount, and the reference token
- * gMslRefToken.refs[0x1b].
+ * OSi_ThreadInfo.current->id.
  *
  * docs/notes/pkt_02091D38.c.txt left this at 265 of 268 bytes with a
  * three-instruction residue on the equality compare, and named the fix it had
@@ -685,7 +685,7 @@ int __ftell(struct MslStream *stream)
  * outer else, ARRAY ELEMENT FIRST --
  *
  *     u32 cur = gMslRefGen[idx];
- *     u32 ref = gMslRefToken.refs[0x1b];
+ *     u32 ref = OSi_ThreadInfo.current->id;
  *     if (cur == ref) ... else ...
  *
  * not an `else if` on the bare expression.  Two live named temporaries on the
@@ -693,9 +693,9 @@ int __ftell(struct MslStream *stream)
  * canonicalises either operand order to the swapped pair.  That spelling
  * closes it, exactly as the note predicted from 0x02092004.
  *
- * gMslRefToken is a two-word object whose SECOND word is the pointer: the pool
+ * OSi_ThreadInfo.current is the SECOND word of its object: the pool
  * word is 0x02150FEC itself, so the field must be reached through
- * `gMslRefToken.refs`, never through a symbol named for 0x02150FF0.  The three
+ * `OSi_ThreadInfo.current`, never through a symbol named for 0x02150FF0.  The three
  * id constants are ADDRESSES compared against a0, so they are declared as
  * objects and their address taken; declaring them `u32` makes the compiler
  * dereference them.
@@ -712,17 +712,17 @@ int ftell(FILE *stream)
     int r;
 
     if (OS_TryLockMutex((struct OSMutex *)blk) == 0) {
-        gMslRefGen[idx] = gMslRefToken.refs[0x1b];
+        gMslRefGen[idx] = OSi_ThreadInfo.current->id;
         gMslRefCount[idx] = 1;
     } else {
         u32 cur = gMslRefGen[idx];
-        u32 ref = gMslRefToken.refs[0x1b];
+        u32 ref = OSi_ThreadInfo.current->id;
 
         if (cur == ref) {
             gMslRefCount[idx]++;
         } else {
             OS_LockMutex((struct OSMutex *)blk);
-            gMslRefGen[idx] = gMslRefToken.refs[0x1b];
+            gMslRefGen[idx] = OSi_ThreadInfo.current->id;
             gMslRefCount[idx] = 1;
         }
     }
@@ -817,17 +817,17 @@ int fseek(FILE *stream, u32 pos, u32 whence)
     int r;
 
     if (OS_TryLockMutex((struct OSMutex *)blk) == 0) {
-        gMslRefGen[idx] = gMslRefToken.refs[0x1b];
+        gMslRefGen[idx] = OSi_ThreadInfo.current->id;
         gMslRefCount[idx] = 1;
     } else {
         u32 cur = gMslRefGen[idx];
-        u32 ref = gMslRefToken.refs[0x1b];
+        u32 ref = OSi_ThreadInfo.current->id;
 
         if (cur == ref) {
             gMslRefCount[idx]++;
         } else {
             OS_LockMutex((struct OSMutex *)blk);
-            gMslRefGen[idx] = gMslRefToken.refs[0x1b];
+            gMslRefGen[idx] = OSi_ThreadInfo.current->id;
             gMslRefCount[idx] = 1;
         }
     }

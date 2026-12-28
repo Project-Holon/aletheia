@@ -21,40 +21,31 @@
  * The paired store is an inline stm.
  *
  * symbols:
- *   stDwcError  0x02146AA4  data  a4
  *   stDwcLastError 0x02146AA4 data a4
- *   g_02146AA4  0x02146AA4  data  a4
  */
 typedef struct {
     int lastError;
     int errorCode;
 } DWCErrorState;
 
-typedef struct {
-    int error;
-    int errorCode;
-} DWCErrorInfo;
-
 int DWC_GetLastError(int *errorCode);
 int DWC_GetLastErrorEx(int *errorCode, int *errorType);
 void DWC_ClearError(void);
 int DWCi_IsError(void);
 void DWCi_SetError(int error, int errorCode);
-extern DWCErrorInfo stDwcLastError;
-extern int g_02146AA4;
 
 
 
-static DWCErrorState stDwcError;
+static DWCErrorState stDwcLastError;
 
 
 
 int DWC_GetLastError(int *errorCode)
 {
     if (errorCode != 0) {
-        *errorCode = stDwcError.errorCode;
+        *errorCode = stDwcLastError.errorCode;
     }
-    return stDwcError.lastError;
+    return stDwcLastError.lastError;
 }
 
 
@@ -67,7 +58,7 @@ int DWC_GetLastErrorEx(int *errorCode, int *errorType)
     if (errorCode != 0)
         *errorCode = stDwcLastError.errorCode;
     if (errorType != 0) {
-        switch (stDwcLastError.error) {
+        switch (stDwcLastError.lastError) {
         case 2:
         case 3:
         case 4:
@@ -114,30 +105,30 @@ int DWC_GetLastErrorEx(int *errorCode, int *errorType)
             break;
         }
     }
-    return stDwcLastError.error;
+    return stDwcLastError.lastError;
 }
 
 
 
 void DWC_ClearError(void)
 {
-    if (stDwcError.lastError != 9) {
-        stDwcError.lastError = 0;
-        stDwcError.errorCode = 0;
+    if (stDwcLastError.lastError != 9) {
+        stDwcLastError.lastError = 0;
+        stDwcLastError.errorCode = 0;
     }
 }
 
 
 int DWCi_IsError(void)
 {
-    return g_02146AA4 != 0;
+    return stDwcLastError.lastError != 0;
 }
 
 
 void DWCi_SetError(int error, int errorCode)
 {
-    if (stDwcError.lastError != 9) {
-        stDwcError.lastError = error;
-        stDwcError.errorCode = errorCode;
+    if (stDwcLastError.lastError != 9) {
+        stDwcLastError.lastError = error;
+        stDwcLastError.errorCode = errorCode;
     }
 }
