@@ -138,12 +138,12 @@ def compile_tu(src, version, flags, thumb, lang, workdir, sdk_include=True,
     # (build/gen, gitignored; tools/gendata.py) gets it written first.
     try:
         with open(src, encoding="latin1") as fh:
-            needs_gen = "build/gen/" in fh.read()
+            body = fh.read()
     except OSError:
-        needs_gen = False
-    if needs_gen:
+        body = ""
+    if "build/gen/" in body:
         import gendata
-        gendata.generate_all()
+        gendata.generate_all(text=body)
     exe = compiler_path(version)
     cmd = [exe] + list(BASE_FLAGS) + list(flags)
     if thumb:

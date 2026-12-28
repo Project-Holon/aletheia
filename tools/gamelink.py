@@ -104,6 +104,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import match            # noqa: E402
+import env as toolenv   # noqa: E402
 import gamebuild        # noqa: E402
 import objcache         # noqa: E402
 import protofix as pf   # noqa: E402
@@ -1671,7 +1672,7 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
               ["-nostdlib", "-nodefaults", "-nodeadstrip", "-main", "", "-application", "-map",
                "-o", "ov.elf", "ov.lcf"] + names
         env = dict(os.environ)
-        p = subprocess.run(cmd, cwd=work, capture_output=True, text=True, env=env)
+        p = subprocess.run(toolenv.windows_cmd(cmd), cwd=work, capture_output=True, text=True, env=toolenv.wine_env(env))
         log = p.stdout + p.stderr
         open(os.path.join(work, "link.log"), "w").write(log)
         elf = os.path.join(work, "ov.elf")

@@ -129,7 +129,7 @@ def key_of(src, version, flags, thumb, lang):
     body = _read(src)
     if b"build/gen/" in body:
         import gendata
-        gendata.generate_all()         # as match.compile_tu does before it compiles
+        gendata.generate_all(text=body.decode("latin1"))         # as match.compile_tu does before it compiles
     if target != "black" and "game" in os.path.abspath(src).replace("\\", "/").split("/"):
         import white_map
         body = white_map.remap_source(body.decode("latin1"), os.path.abspath(src)).encode("latin1")

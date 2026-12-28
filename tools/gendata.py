@@ -74,10 +74,13 @@ def generate(name, addr, size, region, out=None):
     return path
 
 
-def generate_all(missing_only=True):
-    """Write every SPECS entry (only the missing ones by default)."""
+def generate_all(missing_only=True, text=None):
+    """Write every SPECS entry (only the missing ones by default).  With `text`, a source file, only
+    the entries it includes: the twl one needs the DSi key, and no other file may ask for it."""
     out = []
     for n in sorted(SPECS):
+        if text is not None and "build/gen/%s.inc" % n not in text:
+            continue
         path = os.path.join(OUT_DIR, n + ".inc")
         if missing_only and os.path.exists(path):
             continue

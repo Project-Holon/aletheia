@@ -73,7 +73,7 @@ def capture_one(r):
 
         def run(self, cmd, *a, **kw):
             p = real.run(cmd, *a, **kw)
-            if cmd and cmd[0] == gl.LD and p.returncode == 0:
+            if gl.LD in cmd[:2] and p.returncode == 0:
                 cwd = kw["cwd"]
                 shutil.rmtree(snap, ignore_errors=True)
                 os.makedirs(snap)
@@ -495,7 +495,8 @@ def run_link(regs, plan, work, a):
     print("regions %d, objects %d, memory regions %d, unresolved stubs %d, added symbols %s, command %d chars" % (
         len(regs), len(names), len(mem_lines), len(plan["unresolved"]), plan["added"], sum(len(x) + 1 for x in cmd)))
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=work, capture_output=True, text=True)
+    p = subprocess.run(gl.toolenv.windows_cmd(cmd), cwd=work, capture_output=True, text=True,
+                       env=gl.toolenv.wine_env(dict(os.environ)))
     log = p.stdout + p.stderr
     open(os.path.join(work, "link.log"), "w").write(log)
     print("mwldarm: rc %d, %.0f s" % (p.returncode, time.time() - t0))

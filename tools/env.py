@@ -104,6 +104,10 @@ def arm_toolchain(explicit=None):
 # CodeWarrior (mwccarm, Windows binaries)
 # ---------------------------------------------------------------------------
 
+# the versions the headers of src/game name; the first two are under dsi/
+NEEDED_MWCC = ("1.1p1", "1.2", "2.0/sp2", "2.0/sp1p2", "2.0/sp2p2", "1.2/sp2")
+
+
 def mwcc_dir():
     """Root of the CodeWarrior collection: dsi/<version>/ holds the TWL line."""
     return os.path.join(TOOLS, "mwccarm", "mwccarm")
@@ -211,6 +215,8 @@ def report():
         out.append("arm binutils  MISSING: %s" % exc)
     vers = sorted(os.listdir(os.path.join(mwcc_dir(), "dsi"))) if os.path.isdir(os.path.join(mwcc_dir(), "dsi")) else []
     out.append("mwccarm dir   %s  (dsi: %s)" % (mwcc_dir(), " ".join(vers) or "none"))
+    need = [v for v in NEEDED_MWCC if not os.path.exists(mwcc_exe(v))]
+    out.append("compilers     %s" % ("MISSING: " + ", ".join(need) if need else "all there (%s)" % ", ".join(NEEDED_MWCC)))
     try:
         r = wine_runner()
         out.append("mwcc runner   %s" % (r[0] if r else "direct (Windows)"))

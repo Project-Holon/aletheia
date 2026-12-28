@@ -199,8 +199,12 @@ def link_ov230_blobs(lay, white=False):
         if f.startswith("sealed_blob_"):
             os.remove(os.path.join(oc, f))
     extra = "--extra=" + os.path.relpath(oc, ROOT).replace(os.sep, "/")
-    sh([PY, "tools/gamelink.py", "230", "--data", extra] + vflag(white))
-    j = json.load(open(os.path.join(GLD, "ov230" + sfx(), "ov.json")))
+    r = sh([PY, "tools/gamelink.py", "230", "--data", extra] + vflag(white))
+    jpath = os.path.join(GLD, "ov230" + sfx(), "ov.json")
+    if not os.path.exists(jpath):
+        raise SystemExit("overlay 230 did not link: %s\nA new checkout needs tools/delink.py and tools/disasm.py "
+                         "first (README.md, Usage)" % (r.stdout + r.stderr).strip()[-600:])
+    j = json.load(open(jpath))
     with open(os.path.join(GLD, "ov230" + sfx(), "blobs.json"), "w") as fh:
         json.dump([list(x) for x in j["gaps"]], fh)
     for a, b in j["gaps"]:
@@ -228,6 +232,9 @@ def relink_all(lay, jobs, only=None, white=False):
     v = vflag(white)
     r = sh([PY, "tools/datamode_all.py", "--jobs", str(jobs)] + v + [str(i) for i in (only or [])])
     log.append(r.stdout.strip())
+    for line in (r.stdout + r.stderr).splitlines():
+        if " FAIL" in line or "Error" in line:
+            print(line, flush=True)        # at once: a later step can stop on what is missing here
     if not only or 230 in only:
         log.append(link_ov230_blobs(lay, white).strip()[-300:])
     r = sh([PY, "tools/arm9data.py"] + v)
