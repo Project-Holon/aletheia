@@ -141,6 +141,7 @@ typedef struct TrainerCardProfile {
     unsigned int hasRecordSum8 : 1;
     unsigned int hasRecordFlag78 : 1;
     unsigned int hasRecordFlag79 : 1;
+    unsigned int padBits : 27;
     unsigned short beaconRecord[4];        /* 0x6C */
     unsigned char signatureBitmap[0x600];      /* 0x74 */
 } TrainerCardProfile;
