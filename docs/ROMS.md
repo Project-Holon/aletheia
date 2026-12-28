@@ -50,6 +50,10 @@ bytes longer.
 
 ## Unpack and build a target
 
+English Black comes first, for every target: the tools take the structure of the data from it.
+Do step 1 and the two `disasm.py` commands of step 2 in the [README](../README.md) with
+`black.nds`. Then, for example, French Black:
+
     python tools/ndsrom.py extract black_fr.nds -o extract_black_fr
     python tools/delink.py -e extract_black_fr -l build/black_fr/layout
     python tools/romlink.py --target black_fr --relink
@@ -59,7 +63,13 @@ A Japanese or Korean target needs its listings before the last command:
     python tools/disasm.py -e extract_black_ja -l build/black_ja/layout -o build/black_ja/asm arm9
     python tools/disasm.py -e extract_black_ja -l build/black_ja/layout -o build/black_ja/asm overlay --all
 
+White Japanese and White Korean read the listings of the Black cartridge of their language, so
+that one has to be unpacked and listed too.
+
 The last command builds `build/rom/black_fr.nds` from `src/game` and compares its SHA-1 with
 the table above. How the languages differ in the source: [LANGUAGES.md](LANGUAGES.md).
 
-White keeps its older paths (`extract_white/`, `build/white/layout/`).
+English White follows the same pattern: `extract_white/`, `build/white/layout/` and
+`--target white`.
+
+Build one target at a time. They share files under `build/`.

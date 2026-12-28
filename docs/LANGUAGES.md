@@ -2,12 +2,13 @@
 
 Pokémon Black and White were sold in one cartridge per language. The English cartridge
 (USA, Europe) is the reference: its layout is `layout/` and every address in `src/game` is an
-English Black address. The same source builds the French, German, Italian and Spanish
-cartridges of both games, byte-identical to the dumps in [ROMS.md](ROMS.md).
+English Black address. The same source builds the French, German, Italian, Spanish, Japanese
+and Korean cartridges of both games, byte-identical to the dumps in [ROMS.md](ROMS.md).
 
 ## How much differs
 
-Measured against the English cartridge of the same game:
+The four European languages, measured against the English cartridge of the same game
+([Japanese](#japanese) and [Korean](#korean) differ more and have their own sections):
 
 - The file system has the same 247 files in the same order. 51 to 57 files hold other content
   (text, fonts, graphics with text). The two download-play images carry the language in their
@@ -50,7 +51,7 @@ A PC build that defines neither `__MWERKS__` nor `LANGUAGE` reads the language a
 `PM_LANGUAGE_RUNTIME` is 1, `PM_LANGUAGE_IS` and `PM_LANG_ID` read `g_pm_language`, and the
 port defines that variable and sets it from the cartridge before the game's first frame. The
 build has the English layout; arrays sized per language take the largest size
-(`PMSI_SEARCH_RESULT_CAP`). Japanese is not part of this choice.
+(`PMSI_SEARCH_RESULT_CAP`). Japanese and Korean are not part of this choice.
 
 The game works the same way: a PC build that defines neither `__MWERKS__` nor `VERSION` reads
 it from `g_pm_version` (`VERSION_BLACK` or `VERSION_WHITE`). `PM_VERSION_IS(version)` tests it,

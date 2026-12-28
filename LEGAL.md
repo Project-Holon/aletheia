@@ -2,8 +2,8 @@
 
 ## What this repository is
 
-aletheia is a reverse-engineering project: the Pokémon Black (Nintendo DS)
-ARM9 program is disassembled and rewritten as C that the original compiler
+aletheia is a reverse-engineering project: the ARM9 program of Pokémon Black
+and Pokémon White (Nintendo DS) is disassembled and rewritten as C that the original compiler
 turns back into the same bytes. The C under `src/` is derived from the game's
 own binary by that process. It is not a clean-room reimplementation, and this
 project does not claim it is.
