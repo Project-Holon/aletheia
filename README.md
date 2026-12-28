@@ -69,15 +69,25 @@ All tools are written in Python 3. Run `python tools/env.py` to view detected to
 python tools/ndsrom.py extract "<your-rom>.nds" -o extract
 python tools/ndsrom.py build extract -o build/pokeblack.nds
 python tools/ndsrom.py verify extract build/pokeblack.nds
+python tools/delink.py
 ```
+
+`delink.py` unpacks the ARM9 program and the overlays (`extract/arm9_dec.bin`, `extract/overlays_dec/`). The next steps and the eidos build read them.
 
 ### 2. Build from C Source
 
-Build the complete ROM from `src/game/`:
+Write the assembly listings, which the link tools read, then build the complete ROM from `src/game/`:
 
 ```bash
-python tools/romlink.py
+pip install capstone
+python tools/disasm.py arm9 --split
+python tools/disasm.py overlay --all
+python tools/romlink.py --relink
 ```
+
+`--relink` links every region first, which a new checkout needs. Without it, `romlink.py` packs the links that already exist.
+
+To build [eidos](https://github.com/Project-Holon/eidos), step 1 is enough. It compiles the sources itself.
 
 Build another cartridge (its extract and layout first, see [docs/ROMS.md](docs/ROMS.md)):
 
@@ -94,13 +104,9 @@ python tools/gamelink.py 12              # overlay 12
 
 ### 3. Reassembly and Validation
 
-To delink, disassemble, and verify assembly listings:
+To reassemble the listings from step 2 and compare them with the original program:
 
 ```bash
-pip install capstone
-python tools/delink.py
-python tools/disasm.py arm9 --split
-python tools/disasm.py overlay --all
 python tools/build.py --arm9-image
 ```
 
