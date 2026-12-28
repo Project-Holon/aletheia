@@ -1245,6 +1245,11 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
         aliases = []
         # gaps between files, as binary sections from the image
         gaps = []
+        tail_w = None       # the target start of the data tail, for the gaps and for .dtail
+        if data_tail and OWN_OVERLAY:
+            tail_w = W(data_tail[0])
+            if OWN_OVERLAY["region"] != "arm9":
+                tail_w = data_wt0 or W(data_tail[0], OWN_OVERLAY["region"] if targets.east_asian(TARGET) else None)
         if pas == 2 and pad_ok:
             # arm9_main data mode: the 2 zero bytes after a Thumb file (next file at a
             # multiple of 4) are made by the linker (ALIGN(4) in the file's section),
@@ -1267,10 +1272,10 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                 occ.append((data_tail[0], data_tail[3]))
                 if OWN_OVERLAY and tus:
                     # a tail placed over the files would hide the gaps between them
-                    tail_w, code_w = data_wt0 or W(data_tail[0]), max(W(p["addr"]) for t in tus for p in t["pieces"])
-                    if min(tail_w, W(data_tail[0])) <= code_w:
+                    code_w = max(W(p["addr"]) for t in tus for p in t["pieces"])
+                    if tail_w <= code_w:
                         return dict(ov=ovid, ok=False, why="data tail at %08X covers code up to %08X"
-                                    % (min(tail_w, W(data_tail[0])), code_w))
+                                    % (tail_w, code_w))
             gaps_w[:] = []
             size_over[:] = []
             if OWN_OVERLAY:
@@ -1278,8 +1283,8 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                 # size.  Lay the files out at their White starts and read the gaps off that; the
                 # Black twin of each gap (for classifying callees) is the inverse mapping.
                 # the data tail runs to the end of White's image (its length differs from Black's)
-                occw = sorted((W(a), (wend if data_tail and (a, b) == (data_tail[0], data_tail[3]) else W(a) + (b - a)), a)
-                              for a, b in occ)
+                occw = sorted((tail_w, wend, a) if data_tail and (a, b) == (data_tail[0], data_tail[3])
+                              else (W(a), W(a) + (b - a), a) for a, b in occ)
                 cur = wbase
                 for a, b, _a0 in occw:
                     if a > cur:
@@ -1397,6 +1402,13 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                     t["own_tail"].append((oa, kinds[si][0], ren[si]))
                     if oa % 4 == 0 and kinds[si][1] < 4:
                         set_align(os.path.join(work, "t%d.o" % i), {si: 4})
+            if TARGET != "black" and not is_companion(t["stem"]):
+                # a literal (@NNN) that only this target has (br_musicallook_proc.c, Japanese) is not in
+                # datalink.json "own"; every literal of the original starts at a multiple of 4
+                lits = {x["idx"]: 4 for x in t["tail_secs"] if x["idx"] not in ren and x["align"] < 4
+                        and any(y["shndx"] == x["idx"] and y["name"].startswith("@") for y in t["osyms"])}
+                if lits:
+                    set_align(os.path.join(work, "t%d.o" % i), lits)
             t["own_tail"].sort()
             if ren:
                 rename_sections(os.path.join(work, "t%d.o" % i), ren)
@@ -1430,7 +1442,7 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                     _s1w = _ow["static_init_end"]
                     if s1 != _ob["static_init_end"] or (e0 > s1 and _s1w % 32):
                         _s1w = (_s1w + 31) & ~31
-                    wtail_mem["dtail"] = (data_wt0 or W(t0, OWN_OVERLAY["region"] if targets.east_asian(TARGET) else None), _s1w)
+                    wtail_mem["dtail"] = (tail_w, _s1w)
                     wtail_mem["ddata"] = (_s1w, wend)
                     sinit_pad = _s1w > _ow["static_init_end"]
 

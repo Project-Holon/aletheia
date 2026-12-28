@@ -1121,7 +1121,9 @@ def companions(rg, out=None, relink=False):
                     runs.append([i])
         if runs:
             if t0_t is None:
-                t0_t = wt0 = white_map.to_white(t0, rg)
+                # no plain link of the target: the data starts where the last function ends (the map
+                # of an address inside the data can be off, French ov110)
+                t0_t = wt0 = white_map.to_white(cend - 2, rg) + 2 + max(0, t0 - cend)
             s0_t = _ow["static_init_start"]
             drop, newobjs = set(), {}
             for run in runs:
