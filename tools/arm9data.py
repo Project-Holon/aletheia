@@ -118,11 +118,9 @@ def companions(out=None, relink=False, data_start=DATA_START):
     s0 = data_start
     fnames = {}
     thumb_at = set(y["value"] & ~1 for y in bsyms if y["name"] == "$t")
-    for y in bsyms:
-        if y["name"] and not y["name"].startswith("$") and y["shndx"] and (y["info"] & 15) == 2 \
-                and "__" not in y["name"].lstrip("_"):    # name__file is a label of the link, __name a real name
-            a_ = y["value"] & ~1
-            fnames.setdefault(a_, (y["name"], 1 if (y["value"] & 1 or a_ in thumb_at) else 0))
+    for n_, y in datagen.real_functions(bsyms):
+        a_ = y["value"] & ~1
+        fnames.setdefault(a_, (n_, 1 if (y["value"] & 1 or a_ in thumb_at) else 0))
     fbyname = {}
     for a, (n, _th) in fnames.items():
         fbyname.setdefault(n, a)

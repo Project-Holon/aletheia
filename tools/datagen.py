@@ -533,6 +533,31 @@ def white_ptr_word(kind, black_word, target_addr):
 VOLATILE_RUNS = {"ov021": ["scrcmd_proc_fld.c"], "ov110": ["pms_input_data.c"], "ov206": ["zukan_info.c"]}
 
 
+def real_functions(syms):
+    """The function symbols of a link as (name, symbol), without the labels tools/gamelink.py makes up.
+    A label is NAME__something where NAME is a function at the same address, in
+    layout/function_addrs.tsv or in the link itself (a second prototype: NAME__v1), or NAME__ADDRESS
+    with its own address.  Any other name with two underscores is a real one."""
+    listed = defaultdict(set)
+    with open(os.path.join(ROOT, "layout", "function_addrs.tsv"), encoding="utf-8") as fh:
+        for row in fh:
+            c = row.rstrip("\n").split("\t")
+            if c[1].startswith("0x"):
+                listed[int(c[1], 16)].add(c[2])
+    funcs = [y for y in syms if y["name"] and not y["name"].startswith("$") and y["shndx"] and (y["info"] & 15) == 2]
+    known = defaultdict(set)
+    for y in funcs:
+        known[y["value"] & ~1].add(y["name"])
+    out = []
+    for y in funcs:
+        n, a = y["name"], y["value"] & ~1
+        cuts = [m.start() for m in re.finditer("(?=__)", n) if m.start()]
+        if n not in listed[a] and (n.endswith("__%X" % a) or any(n[:i] in listed[a] or n[:i] in known[a] for i in cuts)):
+            continue
+        out.append((n, y))
+    return out
+
+
 def _gl():
     import gamelink
     return gamelink
@@ -622,10 +647,8 @@ def companions(rg, out=None, relink=False):
     if t0 < cend <= s0:
         t0 = cend
     fnames = {}             # address -> (name, thumb)
-    for y in bsyms:
-        if y["name"] and not y["name"].startswith("$") and y["shndx"] and (y["info"] & 15) == 2 \
-                and "__" not in y["name"]:
-            fnames.setdefault(y["value"] & ~1, (y["name"], y["value"] & 1))
+    for n_, y in real_functions(bsyms):
+        fnames.setdefault(y["value"] & ~1, (n_, y["value"] & 1))
     fbyname = {}
     for a, (n, _th) in fnames.items():
         fbyname.setdefault(n, a)
