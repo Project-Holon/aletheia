@@ -1394,6 +1394,10 @@ def companions(rg, out=None, relink=False):
     def inc(ob):
         return ("%s/%08X.inc" % (gen, ob["addr"])).replace("\\", "/")
 
+    def include_path(ob):
+        """The path for #include: relative to the file, the compiler under Wine does not open /home/..."""
+        return os.path.relpath(inc(ob), out).replace("\\", "/")
+
     def write_inc(ob, vals):
         with open(inc(ob), "w", newline="\n") as fh:
             for k in range(0, len(vals), 16):
@@ -1457,7 +1461,7 @@ def companions(rg, out=None, relink=False):
                 write_inc(ob, vals)
                 decl = "void (*%s%s[%d])(void)" % (cq, name, len(words))
                 fwd.append("extern %s;" % decl)
-                defs.append("%s = {\n#include \"%s\"\n};" % (decl, inc(ob)))
+                defs.append("%s = {\n#include \"%s\"\n};" % (decl, include_path(ob)))
                 stats["typed"] += 1
             elif ob["ptrs"] and words is not None:
                 fields, vals = [], []
@@ -1471,7 +1475,7 @@ def companions(rg, out=None, relink=False):
                 write_inc(ob, vals)
                 fwd.append("struct %s_t { %s };" % (name, " ".join(fields)))
                 fwd.append("extern %sstruct %s_t %s;" % (cq, name, name))
-                defs.append("%sstruct %s_t %s = {\n#include \"%s\"\n};" % (cq, name, name, inc(ob)))
+                defs.append("%sstruct %s_t %s = {\n#include \"%s\"\n};" % (cq, name, name, include_path(ob)))
                 stats["raw"] += 1
             elif base_t and ob["size"] % SCALAR[base_t][0] == 0 and ob["addr"] % SCALAR[base_t][0] == 0:
                 sz, sg = SCALAR[base_t]
@@ -1483,14 +1487,14 @@ def companions(rg, out=None, relink=False):
                     {1: "signed char", 2: "short", 4: "long"}[sz] if sg else
                     {1: "unsigned char", 2: "unsigned short", 4: "unsigned long"}[sz])
                 fwd.append("extern %s%s %s[%d];" % (cq, bt2, name, ob["size"] // sz))
-                defs.append("%s%s %s[%d] = {\n#include \"%s\"\n};" % (cq, bt2, name, ob["size"] // sz, inc(ob)))
+                defs.append("%s%s %s[%d] = {\n#include \"%s\"\n};" % (cq, bt2, name, ob["size"] // sz, include_path(ob)))
                 stats["typed"] += 1
             else:
                 if vdata == bytes(len(vdata)) and not cq:
                     blockers.append("%s: all-zero object in .data (mwccarm would put it in .bss)" % name)
                 write_inc(ob, ["0x%02X" % c for c in vdata])
                 fwd.append("extern %sunsigned char %s[%d];" % (cq, name, ob["size"]))
-                defs.append("%sunsigned char %s[%d] = {\n#include \"%s\"\n};" % (cq, name, ob["size"], inc(ob)))
+                defs.append("%sunsigned char %s[%d] = {\n#include \"%s\"\n};" % (cq, name, ob["size"], include_path(ob)))
                 stats["raw"] += 1
             if ob.get("al") and len(defs) > _nd:        # alignment the target needs (jatail padding)
                 defs[-1] = defs[-1].replace(" = {", " __attribute__((aligned(%d))) = {" % ob["al"], 1)
