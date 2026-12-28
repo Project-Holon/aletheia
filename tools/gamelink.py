@@ -98,12 +98,14 @@ import struct
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import match            # noqa: E402
 import gamebuild        # noqa: E402
+import objcache         # noqa: E402
 import protofix as pf   # noqa: E402
 import targets          # noqa: E402
 
@@ -184,11 +186,34 @@ def W(a, region=None):
 
 # ---------------------------------------------------------------- ELF32 LE io
 
+_EDIT = {}       # the objects of the link while they are changed: path -> content
+_WROTE = {}      # what _flush wrote last
+
+
+def _load(path):
+    return _EDIT[path] if path in _EDIT else open(path, "rb").read()
+
+
+def _save(path, data):
+    if path in _EDIT:
+        _EDIT[path] = data
+    else:
+        open(path, "wb").write(data)
+
+
+def _flush(path):
+    """Write a changed object once, and not again in the second pass when it is the same."""
+    data = _EDIT.pop(path)
+    if _WROTE.get(path) != data:
+        open(path, "wb").write(data)
+        _WROTE[path] = data
+
+
 def read_elf(path):
     """Returns (sections, symbols).  sections: list of dict(name, type, flags,
     addr, off, size, align, idx); symbols: list of dict(name, value, size, info,
     shndx)."""
-    d = open(path, "rb").read()
+    d = _load(path)
     shoff, = struct.unpack_from("<I", d, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     raw = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
@@ -208,6 +233,16 @@ def read_elf(path):
                 o, v, sz, info, oth, shn = struct.unpack_from("<IIIBBH", d, s["off"] + k * 16)
                 syms.append(dict(name=nm(o, strb), value=v, size=sz, info=info, shndx=shn))
     return d, secs, syms
+
+
+_OBJ = {}
+
+
+def read_obj(path):
+    """read_elf() of a compiled object (tu.o), kept: nothing writes to it after the compile."""
+    if path not in _OBJ:
+        _OBJ[path] = read_elf(path)
+    return _OBJ[path]
 
 
 def write_elf(path, sections, symbols):
@@ -303,7 +338,7 @@ def add_alias_symbols(path, aliases):
     shent, = struct.unpack_from("<H", d, 0x2E)
     struct.pack_into("<II", buf, shoff + st["idx"] * shent + 16, so, len(sym))
     struct.pack_into("<II", buf, shoff + sx["idx"] * shent + 16, to, len(strtab))
-    open(path, "wb").write(bytes(buf))
+    _save(path, bytes(buf))
 
 
 def rename_symbols(path, ren):
@@ -332,25 +367,25 @@ def rename_symbols(path, ren):
     shent, = struct.unpack_from("<H", d, 0x2E)
     struct.pack_into("<II", buf, shoff + st["idx"] * shent + 16, so, len(sym))
     struct.pack_into("<II", buf, shoff + sx["idx"] * shent + 16, to, len(strtab))
-    open(path, "wb").write(bytes(buf))
+    _save(path, bytes(buf))
 
 
 def set_align(path, al):
     """Set the alignment of sections ({index: align}); for a file that starts at
     an address that is not a multiple of 4."""
-    d = bytearray(open(path, "rb").read())
+    d = bytearray(_load(path))
     shoff, = struct.unpack_from("<I", d, 0x20)
     shent, = struct.unpack_from("<H", d, 0x2E)
     for i, a in al.items():
         struct.pack_into("<I", d, shoff + i * shent + 32, a)
-    open(path, "wb").write(bytes(d))
+    _save(path, bytes(d))
 
 
 def rename_sections(path, ren):
     """Give sections of the object at `path` new names ({index: name}) by
     appending to .shstrtab, so each data section can get its own place in the
     linker command file."""
-    d = bytearray(open(path, "rb").read())
+    d = bytearray(_load(path))
     shoff, = struct.unpack_from("<I", d, 0x20)
     shent, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     so, ss = struct.unpack_from("<II", d, shoff + shstrndx * shent + 16)
@@ -363,7 +398,7 @@ def rename_sections(path, ren):
     no = len(d)
     d += tab
     struct.pack_into("<II", d, shoff + shstrndx * shent + 16, no, len(tab))
-    open(path, "wb").write(bytes(d))
+    _save(path, bytes(d))
 
 
 def externalize_sections(path, secs, names):
@@ -405,7 +440,7 @@ def externalize_sections(path, secs, names):
     shent, = struct.unpack_from("<H", d, 0x2E)
     struct.pack_into("<II", buf, shoff + st["idx"] * shent + 16, so, len(sym))
     struct.pack_into("<II", buf, shoff + sx["idx"] * shent + 16, to, len(strtab))
-    open(path, "wb").write(bytes(buf))
+    _save(path, bytes(buf))
 
 
 CALL_RELS = (1, 10, 28, 29, 30, 109)   # PC24, THM_PC22, CALL, JUMP24, THM_JUMP24, ...
@@ -414,7 +449,7 @@ CALL_RELS = (1, 10, 28, 29, 30, 109)   # PC24, THM_PC22, CALL, JUMP24, THM_JUMP2
 def call_sites(path):
     """[(name, rela section offset in file, index)] of every branch-and-link
     relocation against an undefined global symbol, in object order."""
-    d, secs, syms = read_elf(path)
+    d, secs, syms = read_obj(path)
     res = []
     for s in secs:
         if s["type"] != 4:
@@ -461,7 +496,7 @@ def dup_call_symbols(path, newnames):
     shent, = struct.unpack_from("<H", d, 0x2E)
     struct.pack_into("<II", buf, shoff + st["idx"] * shent + 16, so, len(sym))
     struct.pack_into("<II", buf, shoff + sx["idx"] * shent + 16, to, len(strtab))
-    open(path, "wb").write(bytes(buf))
+    _save(path, bytes(buf))
 
 
 # -------------------------------------------------------------------- driver
@@ -569,7 +604,7 @@ def infer_from_relocs(t, name, img, base, rname, secaddr, branch_only=False, sit
     the target of a branch-and-link.  `secaddr` maps an object section index to
     its linked address (from a first link).  Uses the image.  None if no site
     can be decoded."""
-    d, secs, syms = read_elf(t["obj"])
+    d, secs, syms = read_obj(t["obj"])
     off = secaddr
     for s in secs:
         if s["type"] != 4 or s["info"] not in off:
@@ -685,7 +720,7 @@ def unit_room(tus, i, a, end):
 def referenced_sections(d, path):
     """Indices of the sections that a relocation of the object at `path` points
     into (through a symbol defined there)."""
-    _d, secs, syms = read_elf(path)
+    _d, secs, syms = read_obj(path)
     res = set()
     for s in secs:
         if s["type"] != 4:
@@ -925,6 +960,8 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
         # (to try a source change without touching src/)
         mine = set(f for f in os.listdir(extra) if f.endswith(".c"))
         files = [(x, f) for x, f in files if f not in mine] + [(extra, f) for f in sorted(mine)]
+    # objects come from tools/objcache.py; the files that need the compiler run a few at a time
+    todo, pool = [], ThreadPoolExecutor(int(os.environ.get("GAMELINK_JOBS", "4")))
     for d, f in files:
         if not f.endswith(".c") or f.startswith("_") or not os.path.isfile(os.path.join(d, f)):
             continue
@@ -940,12 +977,14 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
         tsyms.update(header_symbols(raw))
         sub = os.path.join(work, f[:-2])
         os.makedirs(sub)
-        obj, cmd, log, rc = match.compile_tu(os.path.join(d, f), st["compiler"],
-                                             st["flags"].split(), st["isa"] == "thumb",
-                                             st["lang"] or None, sub)
+        todo.append((f, addr, tsyms, pool.submit(objcache.compile_tu, os.path.join(d, f), st["compiler"],
+                                                 st["flags"].split(), st["isa"] == "thumb", st["lang"] or None, sub)))
+    pool.shutdown()
+    for f, addr, tsyms, job in todo:
+        obj, cmd, log, rc = job.result()
         if obj is None:
             return dict(ov=ovid, ok=False, why="compile %s: %s" % (f, "; ".join(l for l in log.splitlines() if "warning" not in l and l.strip())[:600]))
-        _d, secs, osyms = read_elf(obj)
+        _d, secs, osyms = read_obj(obj)
         alloc = [s for s in secs if s["flags"] & 2]
         names = sorted(set(s["name"] for s in alloc))
         tus.append(dict(addr=addr, stem=f[:-2], obj=obj, secs=alloc, osyms=osyms, names=names, syms=tsyms,
@@ -1320,8 +1359,18 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                     return i
             return None
 
+        tu_spans = []          # the pieces of all files, joined where they touch
+        for a0, a1 in sorted((p["addr"], p["end"]) for t in tus for p in t["pieces"] if p["addr"] < p["end"]):
+            if tu_spans and a0 <= tu_spans[-1][1]:
+                tu_spans[-1][1] = max(tu_spans[-1][1], a1)
+            else:
+                tu_spans.append([a0, a1])
+        tu_starts = [x[0] for x in tu_spans]
+        all_defs = set().union(*(t["defs"] for t in tus))
+
         def in_tu(a):
-            return any(p["addr"] <= a < p["end"] for t in tus for p in t["pieces"])
+            k = bisect.bisect_right(tu_starts, a) - 1
+            return k >= 0 and a < tu_spans[k][1]
 
         # classify undefined names
         ext_funcs, gap_funcs, absol, missing = [], {}, [], []
@@ -1340,7 +1389,7 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                     absol.append((n, a | (k == "thumb")))
                 elif in_gap(a) is not None:
                     gap_funcs.setdefault(in_gap(a), []).append((n, a, k))
-                elif in_tu(a) or (pas == 1 and base <= a < end) or ("__" in n and any(n.rsplit("__", 1)[0] in t["defs"] for t in tus)):
+                elif in_tu(a) or (pas == 1 and base <= a < end) or ("__" in n and n.rsplit("__", 1)[0] in all_defs):
                     if pas == 2 and "__" in n and any(f[2] == n.rsplit("__", 1)[0] for f in funcs1):
                         # NAME__ADDR (rename pair) names the function NAME of a file; in a language target
                         # the Black address ADDR may hold another function, so NAME decides
@@ -1367,7 +1416,7 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
         mem, sect = [], []
         names = []
         for i, t in enumerate(tus):
-            shutil.copy(t["obj"], os.path.join(work, "t%d.o" % i))
+            _EDIT[os.path.join(work, "t%d.o" % i)] = t["odata"]
             gdefs = set(t["rename"].get(y["name"], y["name"]) for y in t["osyms"]
                         if y["name"] and y["shndx"] != 0 and (y["info"] >> 4) == 1)
             # a global target: the file that defines it globally (other files may
@@ -1423,6 +1472,7 @@ def _link_overlay(ovid, interworking=True, absolute_only=False, verbose=True, sk
                     continue      # a file with data only
                 mem.append((tag, p["addr"], p["size"] if pas == 2 else p["wroom"] + (0x10000 if OWN_OVERLAY else 0)))
                 sect.append(" .%s : { t%d.o (%s)%s } > %s" % (tag, i, p["sec"], " . = ALIGN(4);" if p.get("pad") else "", tag))
+            _flush(os.path.join(work, "t%d.o" % i))
             names.append("t%d.o" % i)
         wtail_mem = {}
         sinit_pad = False       # the target's data starts above the end of its table: ALIGN(32) pads it

@@ -86,6 +86,7 @@ def main():
     a = ap.parse_args()
     t = a.target or a.version or "black"
     ids = [x if x == "twl" else int(x) for x in a.ids] or code_overlays() + ["twl"]
+    os.environ.setdefault("GAMELINK_JOBS", "2")       # compiler runs per link, a.jobs links at a time
     with ThreadPoolExecutor(a.jobs) as ex:
         res = sorted(ex.map(lambda n: one(n, t), ids), key=lambda r: (r[0] == "twl", r[0]))
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
